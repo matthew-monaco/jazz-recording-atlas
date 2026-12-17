@@ -6,7 +6,7 @@ import requests
 
 from scripts.ingest_musicbrainz import (
     MusicBrainzClient, SOURCE_ID, artist_credit_entries, normalize_artist_type, import_recording_artist_credits, choose_exact_artist,
-    register_source, stable_id, work_relationship_entries, import_work_relationships,
+    register_source, stable_id, work_relationship_entries, import_work_relationships,\n    import_artist_work_relationships,
 )
 
 
@@ -144,6 +144,43 @@ class MusicBrainzIngestionTests(unittest.TestCase):
             db.execute("SELECT COUNT(*) FROM source_assertion WHERE entity_type='work'").fetchone()[0],
             3,
         )
+        db.close()
+
+    def test_artist_work_browse_links_composer_and_lyricist_to_recording(self):
+        db = sqlite3.connect(":memory:")
+        db.executescript(open("data/schema.sql", encoding="utf-8").read())
+        register_source(db)
+        db.execute("INSERT INTO recording(id,canonical_title) VALUES(?,?)", ("rec-local", "Blue Bossa"))
+        db.execute(
+            """INSERT INTO external_identifier
+               (id,entity_type,entity_id,namespace,external_id,source_id)
+               VALUES(?,?,?,?,?,?)""",
+            ("xid-rec", "recording", "rec-local", "musicbrainz-recording", "rec-mbid", SOURCE_ID),
+        )
+        work = {
+            "id": "work-mbid", "title": "Blue Bossa",
+            "relations": [
+                {"type": "composer", "target-type": "artist",
+                 "artist": {"id": "kenny-mbid", "name": "Kenny Dorham"}},
+                {"type": "lyricist", "target-type": "artist",
+                 "artist": {"id": "jon-mbid", "name": "Jon Hendricks"}},
+                {"type": "performance", "target-type": "recording",
+                 "recording": {"id": "rec-mbid", "title": "Blue Bossa"}},
+            ],
+        }
+        class FakeClient:
+            def get(self, entity, params):
+                self.entity, self.params = entity, params
+                return {"works": [work], "work-count": 1}
+        client = FakeClient()
+        self.assertEqual(import_artist_work_relationships(db, client, "artist-mbid"), (1, 1))
+        self.assertEqual(client.entity, "work")
+        self.assertEqual(client.params["inc"], "artist-rels+recording-rels")
+        self.assertEqual(
+            db.execute("SELECT role FROM work_credit ORDER BY role").fetchall(),
+            [("composer",), ("lyricist",)],
+        )
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM recording_work").fetchone()[0], 1)
         db.close()
 
     def test_registered_source_survives_later_transaction_rollback(self):
