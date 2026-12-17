@@ -34,6 +34,21 @@ class CatalogAuditTests(unittest.TestCase):
         self.assertEqual(report["possibleDuplicateTitleGroups"], 1)
         self.assertEqual(report["creditedGroups"], 1)
 
+    def test_unique_people_count_includes_composers_and_lyricists(self):
+        records = [{
+            "id": "r1", "title": "Blue Bossa",
+            "credits": [{"creditType": "performer", "personId": "performer-1"}],
+            "works": [{"credits": [
+                {"role": "composer", "personId": "composer-1"},
+                {"role": "lyricist", "personId": "lyricist-1"},
+            ]}],
+            "artistCredits": [],
+        }]
+        report = audit(records)
+        self.assertEqual(report["uniquePeopleReferenced"], 3)
+        self.assertEqual(report["uniqueComposers"], 1)
+        self.assertEqual(report["uniqueLyricists"], 1)
+
     def test_rejects_empty_catalog(self):
         with self.assertRaises(ValueError):
             audit([])

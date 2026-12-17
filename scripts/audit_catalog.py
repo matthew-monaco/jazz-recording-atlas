@@ -25,7 +25,7 @@ def audit(records: list[dict]) -> dict:
     performer_count = composer_count = lyricist_count = 0
     no_performers = no_recording_date = no_release_date = 0
     no_spotify = 0
-    artist_ids, group_names, sources = set(), set(), Counter()
+    artist_ids, composer_ids, lyricist_ids, group_names, sources = set(), set(), set(), set(), Counter()
     review_status = Counter()
     recording_precision = Counter()
     release_precision = Counter()
@@ -37,15 +37,22 @@ def audit(records: list[dict]) -> dict:
         performer_count += len(performers)
         if not performers:
             no_performers += 1
-        for credit in performers:
+        for credit in credits:
             if credit.get("personId"):
                 artist_ids.add(credit["personId"])
         for work in works:
             for credit in work.get("credits") or []:
+                person_id = credit.get("personId")
+                if person_id:
+                    artist_ids.add(person_id)
                 if credit.get("role") == "composer":
                     composer_count += 1
+                    if person_id:
+                        composer_ids.add(person_id)
                 elif credit.get("role") == "lyricist":
                     lyricist_count += 1
+                    if person_id:
+                        lyricist_ids.add(person_id)
         for credit in record.get("artistCredits") or []:
             if credit.get("personId"):
                 artist_ids.add(credit["personId"])
@@ -82,6 +89,8 @@ def audit(records: list[dict]) -> dict:
         "recordingsWithoutPerformerCredits": no_performers,
         "composerCredits": composer_count,
         "lyricistCredits": lyricist_count,
+        "uniqueComposers": len(composer_ids),
+        "uniqueLyricists": len(lyricist_ids),
         "recordingsWithoutRecordingDate": no_recording_date,
         "recordingsWithoutEarliestReleaseDate": no_release_date,
         "recordingDatePrecision": dict(recording_precision),

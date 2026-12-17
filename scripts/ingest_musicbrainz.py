@@ -210,6 +210,65 @@ def import_work_relationships(
     return imported
 
 
+
+def import_artist_work_relationships(
+    db: sqlite3.Connection, client: "MusicBrainzClient", artist_mbid: str
+) -> tuple[int, int]:
+    """Browse an artist's works and link writer credits to already-known recordings.
+
+    This is deliberately a work browse rather than relying on work-level relations
+    embedded in a recording browse response. MusicBrainz exposes composer/lyricist
+    relationships on the Work entity; the browse returns both recording links and
+    artist relationships so one request can enrich multiple catalog recordings.
+    """
+    offset = work_count = linked_count = 0
+    while True:
+        result = client.get("work", {
+            "artist": artist_mbid,
+            "limit": 100,
+            "offset": offset,
+            "inc": "artist-rels+recording-rels",
+        })
+        works = result.get("works", []) or []
+        if not works:
+            break
+        for work in works:
+            recording_mbids = {
+                str((relation.get("recording") or {}).get("id"))
+                for relation in work.get("relations", []) or []
+                if relation.get("target-type") == "recording"
+                and (relation.get("recording") or {}).get("id")
+            }
+            for recording_mbid in recording_mbids:
+                match = db.execute(
+                    """SELECT entity_id FROM external_identifier
+                       WHERE entity_type='recording'
+                         AND namespace='musicbrainz-recording' AND external_id=?""",
+                    (recording_mbid,),
+                ).fetchone()
+                if not match:
+                    continue
+                synthetic_recording = {
+                    "relations": [{
+                        "type": "performance",
+                        "target-type": "work",
+                        "work": work,
+                    }]
+                }
+                linked_count += import_work_relationships(db, match[0], synthetic_recording)
+        work_count += len(works)
+        offset += len(works)
+        total = result.get("work-count")
+        try:
+            if total is not None and offset >= int(total):
+                break
+        except (TypeError, ValueError):
+            pass
+        if len(works) < 100:
+            break
+    return work_count, linked_count
+
+
 def person_life_span(artist: dict[str, Any]) -> tuple[str | None, str | None]:
     """Return MusicBrainz birth/death dates when the search result supplies them."""
     span = artist.get("life-span") or {}
@@ -337,7 +396,7 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
                 related = client.get("recording", {
                     "artist": mbid,
                     "limit": per_artist_limit,
-                    "inc": "artist-credits+work-rels+work-level-rels+artist-rels",
+                    "inc": "artist-credits+work-rels+artist-rels",
                 })
                 recording_relations = {
                     str(recording.get("id")): recording
@@ -400,6 +459,13 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
                 if related_recording:
                     import_work_relationships(db, rid, related_recording)
                 recording_count += 1
+            # MusicBrainz stores writer credits on Work entities. Browse works
+            # for this artist and link those credits back to every known recording.
+            try:
+                works_seen, work_links = import_artist_work_relationships(db, client, mbid)
+                print(f"WORKS {requested}: {works_seen} works browsed, {work_links} recording links enriched")
+            except requests.RequestException as exc:
+                print(f"WARN {requested}: work-credit browse unavailable: {exc}")
             db.commit()
             print(f"OK {requested}: {len(found_recordings.get('recordings', []))} recording candidates")
         except requests.RequestException as exc:
@@ -411,7 +477,7 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--db", default=str(ROOT / "data" / "atlas.sqlite3"))
-    parser.add_argument("--per-artist-limit", type=int, default=30)
+    parser.add_argument("--per-artist-limit", type=int, default=100)
     parser.add_argument("--artists", nargs="*", default=SEED_ARTISTS)
     parser.add_argument("--pause", type=float, default=1.1)
     parser.add_argument("--max-retries", type=int, default=5)
