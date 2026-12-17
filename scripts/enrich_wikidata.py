@@ -261,6 +261,99 @@ def enrich(db: sqlite3.Connection, client: WikidataClient, batch_size: int = 80)
         print(f"Wikidata batch {start // batch_size + 1}: matched {len(bindings)} result rows")
     return matched, updated
 
+def enrich_spotify(
+    db: sqlite3.Connection, client: WikidataClient, batch_size: int = 80
+) -> tuple[int, int]:
+    """Join MusicBrainz recording IDs to Wikidata Spotify track IDs (P4404 + P2207)."""
+    register_source(db)
+    rows = db.execute(
+        """SELECT entity_id, external_id FROM external_identifier
+        WHERE entity_type='recording' AND namespace='musicbrainz-recording'"""
+    ).fetchall()
+    by_mbid = {mbid: recording_id for recording_id, mbid in rows}
+    mbids = sorted(by_mbid)
+    matched = ambiguous = 0
+    for start in range(0, len(mbids), batch_size):
+        batch = mbids[start:start + batch_size]
+        bindings = client.lookup_spotify(batch)
+        candidates: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+        for binding in bindings:
+            mbid = binding.get("mbid", {}).get("value", "").rsplit("/", 1)[-1]
+            spotify_id = binding.get("spotifyId", {}).get("value", "").strip()
+            qid = binding.get("item", {}).get("value", "").rsplit("/", 1)[-1]
+            if mbid not in by_mbid or not re.fullmatch(r"[A-Za-z0-9]{22}", spotify_id):
+                continue
+            if not qid.startswith("Q"):
+                continue
+            candidates[mbid][spotify_id].add(qid)
+
+        for mbid, spotify_candidates in candidates.items():
+            recording_id = by_mbid[mbid]
+            if len(spotify_candidates) == 1:
+                spotify_id = next(iter(spotify_candidates))
+                qid = sorted(spotify_candidates[spotify_id])[0]
+                db.execute(
+                    """INSERT INTO spotify_match
+                    (recording_id,spotify_track_id,spotify_uri,spotify_url,match_status,
+                     match_score,matched_at,query_used,notes)
+                    VALUES(?,?,?,?,'matched',0.98,?,?,?)
+                    ON CONFLICT(recording_id) DO UPDATE SET
+                      spotify_track_id=excluded.spotify_track_id,
+                      spotify_uri=excluded.spotify_uri,
+                      spotify_url=excluded.spotify_url,
+                      match_status='matched',
+                      match_score=excluded.match_score,
+                      matched_at=excluded.matched_at,
+                      query_used=excluded.query_used,
+                      notes=excluded.notes""",
+                    (
+                        recording_id, spotify_id, f"spotify:track:{spotify_id}",
+                        f"https://open.spotify.com/track/{spotify_id}",
+                        datetime.now(timezone.utc).isoformat(),
+                        "Wikidata P4404 + P2207",
+                        "Direct MusicBrainz recording ID to Spotify track ID link from Wikidata; no Spotify Web API metadata imported.",
+                    ),
+                )
+                assertion_value = json.dumps(
+                    {"spotify_track_id": spotify_id, "musicbrainz_recording_id": mbid},
+                    ensure_ascii=False,
+                )
+                db.execute(
+                    """INSERT OR IGNORE INTO source_assertion
+                    (id,entity_type,entity_id,field_name,asserted_value,source_id,
+                     source_url,confidence,assertion_status,notes)
+                    VALUES(?, 'recording', ?, 'spotify_track_id', ?, ?, ?, 'medium', 'candidate', ?)""",
+                    (
+                        stable_id("wikidata-spotify-assertion", f"{qid}:{mbid}:{spotify_id}"),
+                        recording_id, assertion_value, SOURCE_ID,
+                        f"https://www.wikidata.org/wiki/{qid}",
+                        "Wikidata P4404 and P2207 identifiers; verify the linked track if multiple versions exist.",
+                    ),
+                )
+                matched += 1
+            else:
+                ids = sorted(spotify_candidates)
+                db.execute(
+                    """INSERT INTO spotify_match
+                    (recording_id,match_status,query_used,notes)
+                    VALUES(?,'needs_review',?,?)
+                    ON CONFLICT(recording_id) DO UPDATE SET
+                      spotify_track_id=NULL,spotify_uri=NULL,spotify_url=NULL,
+                      match_status='needs_review',match_score=NULL,
+                      query_used=excluded.query_used,notes=excluded.notes""",
+                    (
+                        recording_id, "Wikidata P4404 + P2207",
+                        "Multiple Spotify track IDs linked to this MusicBrainz recording: " + ", ".join(ids),
+                    ),
+                )
+                ambiguous += 1
+        db.commit()
+        print(
+            f"Wikidata Spotify batch {start // batch_size + 1}: "
+            f"{len(candidates)} recordings with Spotify IDs."
+        )
+    return matched, ambiguous
+
 
 def main() -> None:
     parser = argparse.ArgumentParser()
@@ -273,8 +366,11 @@ def main() -> None:
     with sqlite3.connect(args.db) as db:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
-        matched, updated = enrich(db, WikidataClient(args.pause), args.batch_size)
+        client = WikidataClient(args.pause)
+        matched, updated = enrich(db, client, args.batch_size)
+        spotify_matched, spotify_ambiguous = enrich_spotify(db, client, args.batch_size)
     print(f"Wikidata matched {matched} people; filled {updated} missing life-date fields.")
+    print(f"Wikidata linked {spotify_matched} Spotify tracks; {spotify_ambiguous} need review.")
 
 
 if __name__ == "__main__":
