@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Build a conservative, provenance-tracked starter catalog from MusicBrainz.
+
+MusicBrainz recording search provides recording-level artist credits and first
+release dates, but those credits are NOT complete session personnel. Everything
+imported here remains a candidate until independently reviewed.
+"""
+from __future__ import annotations
+
+import argparse
+import sqlite3
+import time
+import uuid
+from pathlib import Path
+from typing import Any
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+API = "https://musicbrainz.org/ws/2"
+SOURCE_ID = "musicbrainz-core"
+SOURCE_URL = "https://musicbrainz.org/"
+NAMESPACE = uuid.UUID("4a8d3d7d-14c8-4bb8-9f3b-40c71a12c8e7")
+SEED_ARTISTS = [
+    "Louis Armstrong", "Duke Ellington", "Count Basie", "Billie Holiday",
+    "Charlie Parker", "Dizzy Gillespie", "Thelonious Monk", "Miles Davis",
+    "John Coltrane", "Art Blakey", "Charles Mingus", "Ella Fitzgerald",
+    "Sarah Vaughan", "Sonny Rollins", "Ornette Coleman", "Herbie Hancock",
+    "Wayne Shorter", "Bud Powell", "Coleman Hawkins", "Django Reinhardt",
+]
+
+
+def stable_id(kind: str, value: str) -> str:
+    return str(uuid.uuid5(NAMESPACE, f"{kind}:{value}"))
+
+
+def artist_credit_entries(credit: Any) -> list[dict[str, str]]:
+    """Normalize MusicBrainz artist-credit arrays; ignore join-phrase entries."""
+    result: list[dict[str, str]] = []
+    if not isinstance(credit, list):
+        return result
+    for item in credit:
+        if not isinstance(item, dict):
+            continue
+        artist = item.get("artist") or {}
+        mbid = artist.get("id")
+        name = item.get("name") or artist.get("name")
+        if mbid and name:
+            result.append({"id": str(mbid), "name": str(name)})
+    return result
+
+
+def choose_exact_artist(results: list[dict[str, Any]], requested: str) -> dict[str, Any] | None:
+    wanted = " ".join(requested.casefold().split())
+    exact = [a for a in results if " ".join(str(a.get("name", "")).casefold().split()) == wanted]
+    if not exact:
+        return None
+    # Prefer person entities and jazz-related disambiguations where duplicate names exist.
+    exact.sort(key=lambda a: (
+        0 if a.get("type") == "Person" else 1,
+        0 if "jazz" in str(a.get("disambiguation", "")).casefold() else 1,
+        str(a.get("id", "")),
+    ))
+    return exact[0]
+
+
+class MusicBrainzClient:
+    def __init__(self, pause: float = 1.1) -> None:
+        self.pause = max(1.05, pause)
+        self.last_request = 0.0
+        self.session = requests.Session()
+        self.session.headers.update({
+            "User-Agent": "JazzRecordingAtlas/0.1 (https://github.com/matthew-monaco/jazz-recording-atlas)"
+        })
+
+    def get(self, entity: str, params: dict[str, Any]) -> dict[str, Any]:
+        wait = self.pause - (time.monotonic() - self.last_request)
+        if wait > 0:
+            time.sleep(wait)
+        response = self.session.get(f"{API}/{entity}", params={**params, "fmt": "json"}, timeout=45)
+        self.last_request = time.monotonic()
+        if response.status_code == 503:
+            time.sleep(max(self.pause, 2.0))
+            response = self.session.get(f"{API}/{entity}", params={**params, "fmt": "json"}, timeout=45)
+            self.last_request = time.monotonic()
+        response.raise_for_status()
+        return response.json()
+
+
+def register_source(db: sqlite3.Connection) -> None:
+    db.execute("""INSERT OR IGNORE INTO source
+        (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
+        VALUES(?,?,?,?,?,?,?,?)""", (
+        SOURCE_ID, "MusicBrainz Core", "database", SOURCE_URL, "CC0 1.0",
+        "https://musicbrainz.org/doc/About/Data_License",
+        "Data from MusicBrainz; core database data is made available under CC0.",
+        "Starter ingestion via the public web service. Verify source-specific terms before combining datasets.",
+    ))
+
+
+def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], per_artist_limit: int) -> tuple[int, int]:
+    register_source(db)
+    artist_count = recording_count = 0
+    for requested in names:
+        try:
+            found = client.get("artist", {"query": f'artist:"{requested}"', "limit": 10})
+            artist = choose_exact_artist(found.get("artists", []), requested)
+            if not artist:
+                print(f"SKIP artist not resolved exactly: {requested}")
+                continue
+            artist_count += 1
+            mbid = artist["id"]
+            db.execute("INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",
+                       (stable_id("person", mbid), artist.get("name", requested), mbid))
+            db.execute("""INSERT OR IGNORE INTO external_identifier
+                (id,entity_type,entity_id,namespace,external_id,source_id)
+                VALUES(?,?,?,?,?,?)""",
+                (stable_id("person-xid", mbid), "person", stable_id("person", mbid), "musicbrainz-artist", mbid, SOURCE_ID))
+
+            found_recordings = client.get("recording", {
+                "query": f"arid:{mbid}", "limit": per_artist_limit,
+            })
+            for item in found_recordings.get("recordings", []):
+                recording_mbid = item.get("id")
+                title = (item.get("title") or "").strip()
+                if not recording_mbid or not title:
+                    continue
+                rid = stable_id("recording", recording_mbid)
+                length = item.get("length")
+                try:
+                    duration_ms = int(length) if length is not None and int(length) > 0 else None
+                except (TypeError, ValueError):
+                    duration_ms = None
+                first_release = item.get("first-release-date") or None
+                precision = "day" if first_release and len(first_release) >= 10 else (
+                    "month" if first_release and len(first_release) >= 7 else (
+                    "year" if first_release and len(first_release) >= 4 else "unknown"))
+                db.execute("""INSERT OR IGNORE INTO recording
+                    (id,canonical_title,duration_ms,earliest_release_date,earliest_release_precision,review_status)
+                    VALUES(?,?,?,?,?,'candidate')""", (rid, title, duration_ms, first_release, precision))
+                db.execute("""INSERT OR IGNORE INTO external_identifier
+                    (id,entity_type,entity_id,namespace,external_id,source_id)
+                    VALUES(?,?,?,?,?,?)""",
+                    (stable_id("recording-xid", recording_mbid), "recording", rid, "musicbrainz-recording", recording_mbid, SOURCE_ID))
+                assertions = [("title", title)]
+                if duration_ms is not None:
+                    assertions.append(("duration_ms", str(duration_ms)))
+                if first_release:
+                    assertions.append(("earliest_release_date", first_release))
+                for field, value in assertions:
+                    db.execute("""INSERT INTO source_assertion
+                        (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,confidence,assertion_status)
+                        VALUES(?,?,?,?,?,?,?,?,?)""",
+                        (stable_id(f"assertion:{field}", recording_mbid), "recording", rid, field,
+                         value, SOURCE_ID, f"https://musicbrainz.org/recording/{recording_mbid}",
+                         "medium", "candidate"))
+
+                credits = artist_credit_entries(item.get("artist-credit"))
+                for order, credit in enumerate(credits, start=1):
+                    person_id = stable_id("person", credit["id"])
+                    db.execute("INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",
+                               (person_id, credit["name"], credit["id"]))
+                    db.execute("""INSERT OR IGNORE INTO external_identifier
+                        (id,entity_type,entity_id,namespace,external_id,source_id)
+                        VALUES(?,?,?,?,?,?)""",
+                        (stable_id("person-xid", credit["id"]), "person", person_id, "musicbrainz-artist", credit["id"], SOURCE_ID))
+                    credit_id = stable_id("recording-credit", f"{recording_mbid}:{credit['id']}")
+                    db.execute("""INSERT OR IGNORE INTO recording_credit
+                        (id,recording_id,person_id,credit_type,credited_as,source_status,display_order)
+                        VALUES(?,?,?,'performer',?,'candidate',?)""",
+                        (credit_id, rid, person_id, credit["name"], order))
+                recording_count += 1
+            db.commit()
+            print(f"OK {requested}: {len(found_recordings.get('recordings', []))} recording candidates")
+        except requests.RequestException as exc:
+            db.rollback()
+            print(f"ERROR {requested}: {exc}")
+    return artist_count, recording_count
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--db", default=str(ROOT / "data" / "atlas.sqlite3"))
+    parser.add_argument("--per-artist-limit", type=int, default=30)
+    parser.add_argument("--artists", nargs="*", default=SEED_ARTISTS)
+    parser.add_argument("--pause", type=float, default=1.1)
+    args = parser.parse_args()
+    if not 1 <= args.per_artist_limit <= 100:
+        raise SystemExit("--per-artist-limit must be between 1 and 100")
+    path = Path(args.db)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(path) as db:
+        db.execute("PRAGMA foreign_keys=ON")
+        db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
+        artists, recordings = ingest(db, MusicBrainzClient(args.pause), args.artists, args.per_artist_limit)
+    print(f"Resolved {artists} seed artists; imported {recordings} recording candidates.")
+
+
+if __name__ == "__main__":
+    main()

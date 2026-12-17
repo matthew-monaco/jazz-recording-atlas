@@ -1,36 +1,30 @@
 # Jazz Recording Atlas
 
-A public, metadata-first discovery archive for jazz recordings.
+A recording-first jazz discography: performances, musicians, instruments, compositions, release history, provenance, and Spotify playback.
 
-The Atlas is organized around **unique recordings**, not album listings. It aims to connect tracks to the musicians who performed on them, their instruments, the works and writers behind them, recording dates, and the earliest known release of each recording. Reissues and compilations are treated as release appearances of an existing recording wherever the evidence supports that match.
+## Current data pipeline
 
-## Project goals
+The GitHub Pages deployment initializes a temporary SQLite catalog, imports a bounded starter set of recording candidates from the MusicBrainz web service, and exports those candidates to the site. The starter set is intentionally capped per artist and API requests are paced to respect MusicBrainz service limits.
 
-- Cover jazz and closely related styles, from foundational historical sessions to a broad range of later artists.
-- Credit the album artist and track-level sidemen, with instruments and biographical dates where reliable.
-- Distinguish a work (the composition), a recording (a particular performance), and a release (an issue containing that recording).
-- Preserve source evidence, uncertainty, date precision, and competing claims rather than silently presenting guesses as facts.
-- Find Spotify playback matches in batches where possible; show an explicit “not found on Spotify” state when no reliable match exists.
-- Offer search and sorting by shuffle, title, recording date, and earliest release date.
+**Important:** MusicBrainz recording artist credits are not complete session personnel. Imported entries are visibly marked as candidates; do not interpret those credits as a verified sideman list. Instrumentation, composer/lyricist credits, recording dates, original release chronology, and conflicting evidence require additional sources and review.
 
-## Status
+The seed roster and per-artist cap are maintained in `scripts/ingest_musicbrainz.py`. Run locally with:
 
-Early foundation stage. The schema, ingestion pipeline, source policies, and interface are being established before large-scale data import. Sample interface content, when present, is illustrative and is not verified archive data.
+```bash
+python scripts/init_db.py
+python scripts/ingest_musicbrainz.py --per-artist-limit 30
+python scripts/export_site.py --include-candidates
+```
 
-## Planned architecture
+The public site is rebuilt from scratch on each deployment, so ingestion is repeatable and does not depend on a committed local database. MusicBrainz core data is offered under CC0; see [MusicBrainz data licensing](https://musicbrainz.org/doc/About/Data_License). The code license in this repository does not change the terms of third-party data or assets.
 
-- **Data ingestion and curation:** Python tooling for bulk imports, normalization, candidate matching, and review.
-- **Canonical metadata store:** relational schema with source assertions and reversible merge decisions.
-- **Public site:** React, TypeScript, and Vite, consuming generated static JSON.
-- **Hosting:** GitHub Pages.
-- **Playback:** Spotify's supported embed/player interfaces, subject to their current platform terms and capabilities.
+## Development
 
-See [Architecture](docs/architecture.md), [Data model](docs/data-model.md), and [Sources and licensing](docs/sources-and-licensing.md).
+```bash
+npm install
+npm run dev
+python -m unittest discover -s tests -v
+npm run build
+```
 
-## Data and licensing
-
-The repository's MIT license applies to the project's code unless a file says otherwise. It does **not** automatically relicense imported metadata, images, audio, or third-party databases. Each source must be used under its own terms, with provenance and required attribution retained. See [Sources and licensing](docs/sources-and-licensing.md).
-
-## Contributing
-
-The most useful contributions are well-sourced corrections to personnel, instruments, session dates, composition credits, and earliest-release evidence. Please include the source and explain whether a claim is directly documented, inferred, or uncertain. Avoid adding unsourced credits or treating a reissue date as the first release date.
+See [docs/architecture.md](docs/architecture.md), [docs/data-model.md](docs/data-model.md), and [docs/sources-and-licensing.md](docs/sources-and-licensing.md) for the model, evidence policy, and source strategy.
