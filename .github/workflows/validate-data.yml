@@ -21,8 +21,17 @@ jobs:
       - name: Detect JTD importer changes
         id: jtd-paths
         run: |
-          git fetch origin main --depth=1
-          changed="$(git diff --name-only origin/main...HEAD)"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base_sha="${{ github.event.pull_request.base.sha }}"
+          else
+            base_sha="${{ github.event.before }}"
+          fi
+          if [ -z "$base_sha" ] || [ "$base_sha" = "0000000000000000000000000000000000000000" ]; then
+            changed="$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA")"
+          else
+            git fetch origin "$base_sha" --depth=1
+            changed="$(git diff --name-only "$base_sha" "$GITHUB_SHA")"
+          fi
           if printf '%s\n' "$changed" | grep -Fxq "scripts/ingest_jtd.py"; then
             echo "jtd=true" >> "$GITHUB_OUTPUT"
           else
