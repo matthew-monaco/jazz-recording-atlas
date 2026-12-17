@@ -12,10 +12,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verify-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    outputs:
+      has_catalog: ${{ steps.catalog.outputs.has_catalog }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,18 +27,33 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Test data pipeline
         run: python -m unittest discover -s tests -v
-      - name: Initialize catalog database
-        run: python scripts/init_db.py
-      - name: Ingest MusicBrainz starter catalog
-        run: python scripts/ingest_musicbrainz.py --per-artist-limit 30
-      - name: Export candidate recordings for the public catalog
-        run: python scripts/export_site.py --include-candidates
+      - name: Check committed catalog
+        id: catalog
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          data = json.loads(Path("src/recordings.json").read_text(encoding="utf-8"))
+          has_catalog = bool(data)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"has_catalog={'true' if has_catalog else 'false'}\\n")
+          print(f"Catalog records available: {len(data)}")
+          PY
       - name: Install frontend dependencies
+        if: steps.catalog.outputs.has_catalog == 'true'
         run: npm install
       - name: Typecheck and build
+        if: steps.catalog.outputs.has_catalog == 'true'
         run: npm run build
+      - uses: actions/configure-pages@v5
+        if: steps.catalog.outputs.has_catalog == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.catalog.outputs.has_catalog == 'true'
         with:
           path: dist
       - id: deployment
+        if: steps.catalog.outputs.has_catalog == 'true'
         uses: actions/deploy-pages@v4
+      - name: Preserve current site until first catalog refresh
+        if: steps.catalog.outputs.has_catalog != 'true'
+        run: echo "No committed catalog yet; skipping Pages deployment so the currently published site remains available."
