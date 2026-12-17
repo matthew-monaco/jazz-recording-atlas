@@ -77,14 +77,14 @@ WHERE {{
 
 def build_spotify_query(mbids: list[str]) -> str:
     values = " ".join('"' + mbid.replace('"', '') + '"' for mbid in mbids)
-    return f"""
-SELECT DISTINCT ?mbid ?item ?spotifyId
-WHERE {
-  VALUES ?mbid { {values} }
-  ?item wdt:P4404 ?mbid ;
-        wdt:P2207 ?spotifyId .
-}
-"""
+    return (
+        "SELECT DISTINCT ?mbid ?item ?spotifyId\\n"
+        "WHERE {\\n"
+        f"  VALUES ?mbid {{ {values} }}\\n"
+        "  ?item wdt:P4404 ?mbid ;\\n"
+        "        wdt:P2207 ?spotifyId .\\n"
+        "}\\n"
+    )
 
 class WikidataClient:
     def __init__(self, pause: float = 1.0, max_retries: int = 3) -> None:
