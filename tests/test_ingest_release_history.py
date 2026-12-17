@@ -52,6 +52,20 @@ class ReleaseHistoryTests(unittest.TestCase):
         import_release_appearance(self.db,later)
         self.assertEqual(self.db.execute("SELECT earliest_release_date FROM recording").fetchone()[0],"1957-09")
 
+    def test_partial_date_does_not_overwrite_more_precise_date(self):
+        self.db.execute("UPDATE recording SET earliest_release_date='1957-09' WHERE id='recording-local'")
+        earlier_but_imprecise=self.release()
+        earlier_but_imprecise["date"]="1957"
+        import_release_appearance(self.db,earlier_but_imprecise)
+        self.assertEqual(self.db.execute("SELECT earliest_release_date FROM recording").fetchone()[0],"1957-09")
+
+    def test_earlier_month_in_same_year_updates_known_release_date(self):
+        self.db.execute("UPDATE recording SET earliest_release_date='1957-09' WHERE id='recording-local'")
+        earlier=self.release()
+        earlier["date"]="1957-08"
+        import_release_appearance(self.db,earlier)
+        self.assertEqual(self.db.execute("SELECT earliest_release_date FROM recording").fetchone()[0],"1957-08")
+
     def test_release_track_parser_preserves_disc_and_track_positions(self):
         entries=release_track_entries(self.release())
         self.assertEqual((entries[0]["discNumber"],entries[0]["trackNumber"]),(1,1))
