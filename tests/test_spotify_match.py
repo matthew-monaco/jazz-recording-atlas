@@ -3,11 +3,11 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from scripts.spotify_match import (
     apply_cache, load_cache, normalize, query_for, save_cache, score_track,
-    spotify_get,
+    spotify_get, run_matching, SpotifyQuotaExceeded,
 )
 
 
@@ -65,6 +65,17 @@ class SpotifyMatchingTests(unittest.TestCase):
         session.get.side_effect = [response_429, response_ok]
         response = spotify_get(session, "https://api.spotify.com/v1/search", {}, {})
         self.assertIs(response, response_ok)
+
+    def test_quota_exhaustion_stops_matching_and_saves_cache(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "matches.json"
+            db = sqlite3.connect(":memory:")
+            with patch("scripts.spotify_match.recording_rows", return_value=[{"id": "r1"}]), \
+                 patch("scripts.spotify_match.match_one", side_effect=SpotifyQuotaExceeded("quota exceeded")):
+                self.assertEqual(run_matching(db, Mock(), "token", path, limit=1), (0, 0))
+            self.assertEqual(load_cache(path), {})
+            self.assertTrue(path.exists())
+            db.close()
 
     def test_quota_exceeded_is_not_retried(self):
         response = Mock(status_code=429, headers={"Retry-After": "1"})

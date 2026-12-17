@@ -23,6 +23,10 @@ TOKEN_URL = "https://accounts.spotify.com/api/token"
 DEFAULT_CACHE = ROOT / "data" / "spotify-matches.json"
 
 
+class SpotifyQuotaExceeded(RuntimeError):
+    """Spotify development quota is exhausted; stop matching but keep catalog refresh alive."""
+
+
 def normalize(value: str | None) -> str:
     if not value:
         return ""
@@ -88,7 +92,7 @@ def spotify_get(
                 body = {}
             reason = (body.get("error") or {}).get("reason")
             if reason == "QUOTA_EXCEEDED":
-                raise RuntimeError("Spotify development-mode quota exceeded; stop and retry after quota resets.")
+                raise SpotifyQuotaExceeded("Spotify development-mode quota exceeded; stop and retry after quota resets.")
             if attempt >= max_retries:
                 response.raise_for_status()
             retry_after = response.headers.get("Retry-After", "1")
@@ -231,6 +235,11 @@ def run_matching(
     for index, row in enumerate(rows, 1):
         try:
             result = match_one(session, headers, row, pause=pause)
+        except SpotifyQuotaExceeded as exc:
+            # Spotify quota exhaustion must not block catalog export/deployment.
+            # Completed matches are saved below before this function returns.
+            print(f"Spotify matching paused: {exc}")
+            break
         except PermissionError:
             # Refresh once on token expiry; a second failure is surfaced.
             refreshed = get_token(
