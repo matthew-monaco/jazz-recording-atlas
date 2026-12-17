@@ -1,5 +1,6 @@
 import sqlite3
 import unittest
+from pathlib import Path
 
 from scripts.ingest_discogs import (
     credit_applies_to_position, import_releases, instrument_names,
@@ -52,20 +53,15 @@ class DiscogsMatchingTests(unittest.TestCase):
 
     def test_import_adds_only_track_level_performer_credits(self):
         db = sqlite3.connect(":memory:")
-        db.executescript("""
-            CREATE TABLE source(id TEXT PRIMARY KEY,name TEXT,source_type TEXT,url TEXT,license_name TEXT,terms_url TEXT,attribution_text TEXT,notes TEXT);
-            CREATE TABLE person(id TEXT PRIMARY KEY,canonical_name TEXT NOT NULL,sort_name TEXT,birth_date TEXT,birth_precision TEXT DEFAULT 'unknown',death_date TEXT,death_precision TEXT DEFAULT 'unknown',biography TEXT,wikidata_id TEXT,musicbrainz_id TEXT);
-            CREATE TABLE person_alias(person_id TEXT,alias TEXT,source_id TEXT,PRIMARY KEY(person_id,alias));
-            CREATE TABLE instrument(id TEXT PRIMARY KEY,name TEXT UNIQUE,family TEXT);
-            CREATE TABLE recording(id TEXT PRIMARY KEY,canonical_title TEXT,duration_ms INTEGER);
-            CREATE TABLE recording_artist_credit(recording_id TEXT,credited_name TEXT);
-            CREATE TABLE recording_credit(id TEXT PRIMARY KEY,recording_id TEXT,person_id TEXT,credit_type TEXT,credited_as TEXT,role_note TEXT,source_status TEXT,UNIQUE(recording_id,person_id,credit_type,credited_as));
-            CREATE TABLE recording_credit_instrument(credit_id TEXT,instrument_id TEXT,PRIMARY KEY(credit_id,instrument_id));
-            CREATE TABLE external_identifier(id TEXT PRIMARY KEY,entity_type TEXT,entity_id TEXT,namespace TEXT,external_id TEXT,source_id TEXT,UNIQUE(namespace,external_id));
-            CREATE TABLE source_assertion(id TEXT PRIMARY KEY,entity_type TEXT,entity_id TEXT,field_name TEXT,asserted_value TEXT,source_id TEXT,source_url TEXT,confidence TEXT,assertion_status TEXT,notes TEXT);
-        """)
-        db.execute("INSERT INTO recording VALUES('r1','So What',562000)")
-        db.execute("INSERT INTO recording_artist_credit VALUES('r1','Miles Davis')")
+        schema = Path(__file__).resolve().parents[1] / "data" / "schema.sql"
+        db.executescript(schema.read_text(encoding="utf-8"))
+        db.execute("INSERT INTO recording(id,canonical_title,duration_ms) VALUES('r1','So What',562000)")
+        db.execute("INSERT INTO person(id,canonical_name,musicbrainz_id) VALUES('p1','Miles Davis','mbid-miles')")
+        db.execute(
+            """INSERT INTO recording_artist_credit
+            (id,recording_id,artist_mbid,credited_name,artist_type,person_id)
+            VALUES('rac1','r1','mbid-miles','Miles Davis','person','p1')"""
+        )
         release = {
             "discogs_release_id": "100", "source_url": "https://www.discogs.com/release/100",
             "artists": [{"name": "Miles Davis", "discogs_artist_id": "1"}],
