@@ -6,7 +6,7 @@ The Atlas needs broad bulk catalogs plus specialist discographies and primary re
 
 - **MusicBrainz:** broad structured coverage, relationships, works, recordings, releases, artist credits, and identifiers. Its core database is offered under CC0; supplementary datasets and services can have separate terms. Prefer official database exports for bulk ingestion. API lookups should be selective, cached, and rate-limited.
 - **Discogs:** useful release-level coverage, labels, catalog numbers, formats, and track listings. Monthly dumps are a bulk starting point. Review the applicable database data license and attribution/share-alike obligations before redistributing derived data.
-- **Wikidata:** useful for identity reconciliation and biographical dates, but not a substitute for specialist sessionography. Query in batches and retain item IDs and references.
+- **Wikidata:** structured data is CC0. Use targeted SPARQL enrichment keyed by existing MusicBrainz artist identifiers rather than the very large full dump. Retain item IDs, date precision, source assertions, and conflicting claims; never silently overwrite existing dates. Wikidata is not a substitute for specialist sessionography.
 - **Specialist discographies and institutional archives:** essential for session-level personnel, matrix/session context, and historical recordings. Evaluate the Discography of American Historical Recordings (UCSB), institutional collections, and documented artist discographies.
 - **Primary sources:** original labels, session logs, contemporary trade publications, liner notes, and archival catalogs should be preferred when resolving conflicts.
 
