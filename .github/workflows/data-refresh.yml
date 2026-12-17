@@ -12,7 +12,6 @@ on:
       - "scripts/enrich_wikidata.py"
       - "scripts/ingest_jtd.py"
       - "scripts/spotify_match.py"
-      - "data/spotify-matches.json"
       - "data/schema.sql"
 permissions:
   contents: write
@@ -70,7 +69,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/recordings.json
+          git add src/recordings.json data/spotify-matches.json
           if git diff --cached --quiet; then
             echo "Catalog is unchanged."
           else
