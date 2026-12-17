@@ -1,0 +1,31 @@
+name: Smoke test Discogs monthly dump access
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/ingest_discogs.py"
+      - "scripts/parse_discogs.py"
+      - ".github/workflows/discogs-smoke.yml"
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Open current Discogs dump and verify gzip XML stream
+        run: |
+          python - <<'PY'
+          from scripts.ingest_discogs import open_discogs_dump
+
+          with open_discogs_dump() as stream:
+              prefix = stream.read(8192)
+              if not prefix or b"<releases" not in prefix:
+                  raise SystemExit("Discogs response did not yield a valid releases XML stream.")
+              print(f"Discogs live dump smoke test passed; read {len(prefix)} decompressed bytes.")
+          PY
