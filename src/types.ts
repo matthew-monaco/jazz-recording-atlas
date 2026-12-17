@@ -1,0 +1,4 @@
+export type DatePrecision = "year" | "month" | "day" | "unknown";
+export type DateEvidence = { value: string | null; precision: DatePrecision; confidence: "high" | "medium" | "low" | "unknown"; note?: string };
+export type Credit = { personId: string; name: string; lifeDates?: string; instruments: string[]; creditType: "performer" | "leader" | "composer" | "lyricist" | "arranger"; sourceStatus: "verified" | "candidate" | "disputed" };
+export type Recording = { id: string; title: string; durationSeconds: number | null; recordingDate: DateEvidence; earliestReleaseDate: DateEvidence; groupName?: string; label?: string; credits: Credit[]; spotify: { status: "matched" | "not_found" | "pending"; trackId?: string; url?: string }; genres: string[]; provenance: string[]; reviewStatus: "verified" | "needs_review" | "candidate" };
