@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Generate pairwise, take-aware duplicate candidates; never merges automatically."""
+from __future__ import annotations
+import argparse, json, re, unicodedata
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+
+TAKE_PATTERNS = (
+    re.compile(r"\b(?:take|tk)\s*[-#:]?\s*(\d+|[a-z])\b", re.I),
+    re.compile(r"\b(alternate|alt\.?)\s+take\b", re.I),
+    re.compile(r"\b(?:live|studio|broadcast|rehearsal)\b", re.I),
+)
+
+def key(value: str) -> str:
+    value = unicodedata.normalize("NFKD", value or "").casefold()
+    value = "".join(c for c in value if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", value).strip()
+
+def artists(record: dict) -> set[str]:
+    return {key(a.get("name", "")) for a in record.get("artistCredits", []) if key(a.get("name", ""))}
+
+def identifiers(record: dict) -> dict[str, set[str]]:
+    result = defaultdict(set)
+    for item in record.get("externalIdentifiers", []):
+        namespace, value = item.get("namespace"), item.get("value")
+        if namespace and value:
+            result[namespace].add(value)
+    return result
+
+def release_date(record: dict) -> str | None:
+    value = (record.get("earliestReleaseDate") or {}).get("value")
+    if not value:
+        return None
+    try:
+        date.fromisoformat(value if len(value) == 10 else value + "-01-01" if len(value) == 4 else value + "-01")
+        return value
+    except ValueError:
+        return None
+
+def take_signals(record: dict) -> set[str]:
+    """Extract only explicit performance/session distinctions, not inferred takes."""
+    fields = [record.get("title", ""), record.get("disambiguation", ""), record.get("notes", "")]
+    signals = set()
+    for field in fields:
+        value = str(field or "")
+        for pattern in TAKE_PATTERNS:
+            for match in pattern.finditer(value):
+                signals.add(key(match.group(0)))
+    return signals
+
+def contradiction(left: dict, right: dict) -> str | None:
+    left_takes, right_takes = take_signals(left), take_signals(right)
+    if left_takes and right_takes and left_takes.isdisjoint(right_takes):
+        return "conflicting_explicit_take_or_performance_markers"
+    # A single explicit alternate/take marker against an unmarked title is not
+    # proof of a different take, but it is insufficient evidence for merging.
+    if left_takes != right_takes and (left_takes or right_takes):
+        return "inconsistent_take_or_performance_metadata"
+    return None
+
+def candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[dict]:
+    """Return independent pairs. Never turn a connected component into an equivalence class."""
+    valid = [r for r in records if r.get("id") and r.get("title")]
+    by_title = defaultdict(list)
+    for r in valid:
+        normalized = key(r["title"])
+        if normalized:
+            by_title[normalized].append(r)
+    pairs = {}
+    for normalized, group in by_title.items():
+        for i, left in enumerate(group):
+            for right in group[i + 1:]:
+                conflict = contradiction(left, right)
+                if conflict:
+                    continue
+                shared_artists = artists(left) & artists(right)
+                ld, rd = left.get("durationSeconds"), right.get("durationSeconds")
+                if (shared_artists and isinstance(ld, (int, float)) and
+                    isinstance(rd, (int, float)) and abs(ld-rd) <= duration_tolerance):
+                    ids = tuple(sorted((left["id"], right["id"])))
+                    pairs[ids] = {
+                        "recordingIds": list(ids), "normalizedTitle": normalized,
+                        "sharedArtists": sorted(shared_artists),
+                        "durationDifferenceSeconds": abs(ld-rd),
+                        "evidence": ["normalized_title", "shared_artist_credit", "close_duration"],
+                        "classification": "likely_duplicate",
+                        "mergeEligible": False,
+                    }
+    # Exact identifiers are additional evidence, not an unconditional command
+    # to merge: bad source data and take conflicts remain possible.
+    indexed = defaultdict(list)
+    for record in valid:
+        for namespace, values in identifiers(record).items():
+            if namespace in {"musicbrainz-recording", "isrc"}:
+                for value in values:
+                    indexed[(namespace, value)].append(record)
+    for (namespace, value), group in indexed.items():
+        for i, left in enumerate(group):
+            for right in group[i + 1:]:
+                if contradiction(left, right):
+                    continue
+                ids = tuple(sorted((left["id"], right["id"])))
+                item = pairs.setdefault(ids, {
+                    "recordingIds": list(ids), "normalizedTitle": key(left["title"]),
+                    "sharedArtists": sorted(artists(left) & artists(right)),
+                    "durationDifferenceSeconds": None, "evidence": [],
+                    "classification": "strong_identifier_candidate", "mergeEligible": False,
+                })
+                item["evidence"].append("shared_" + namespace + "_identifier")
+                if namespace == "musicbrainz-recording":
+                    item["classification"] = "confirmed_identity_candidate"
+                    item["mergeEligible"] = True
+                elif namespace == "isrc" and item["classification"] == "likely_duplicate":
+                    item["classification"] = "strong_identifier_candidate"
+    return sorted(pairs.values(), key=lambda item: (item["normalizedTitle"], item["recordingIds"]))
+
+def build_report(records: list[dict]) -> dict:
+    lookup = {r["id"]: r for r in records if r.get("id")}
+    pairs = candidate_pairs(records)
+    # Pairwise review is intentional: A~B and B~C does not prove A=C.
+    reviewed_pairs = []
+    for pair in pairs:
+        members = [lookup[rid] for rid in pair["recordingIds"]]
+        dated = sorted(
+            ((release_date(r), r["id"]) for r in members if release_date(r)),
+            key=lambda item: (item[0], item[1]),
+        )
+        pair = dict(pair)
+        pair["suggestedCanonicalId"] = dated[0][1] if dated else None
+        pair["earliestKnownReleaseDate"] = dated[0][0] if dated else None
+        pair["members"] = [{
+            "id": r["id"], "title": r["title"],
+            "durationSeconds": r.get("durationSeconds"),
+            "recordingDate": (r.get("recordingDate") or {}).get("value"),
+            "earliestReleaseDate": release_date(r),
+            "artistCredits": [a.get("name") for a in r.get("artistCredits", [])],
+            "disambiguation": r.get("disambiguation"),
+        } for r in sorted(members, key=lambda r: (release_date(r) or "9999", r["id"]))]
+        reviewed_pairs.append(pair)
+    return {
+        "candidatePairCount": len(reviewed_pairs),
+        "candidateRecordingCount": len({rid for pair in reviewed_pairs for rid in pair["recordingIds"]}),
+        "automaticMergesPerformed": 0,
+        "policy": (
+            "Pairwise review only; candidate links are not equivalence classes. "
+            "Distinct takes, live/studio versions, and alternate performances remain separate. "
+            "Exact shared MusicBrainz recording identifiers are strong identity evidence but "
+            "must still be checked for contradictory take metadata. Confirmed duplicate releases "
+            "share one canonical recording selected by earliest verified release; later release "
+            "appearances remain attached as history. Likely matches are not merged."
+        ),
+        "pairs": reviewed_pairs,
+    }
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", default="src/recordings.json")
+    parser.add_argument("--output", default="duplicate-candidates.json")
+    args = parser.parse_args()
+    records = json.loads(Path(args.input).read_text(encoding="utf-8"))
+    report = build_report(records)
+    Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Found {report['candidatePairCount']} pair candidates; no merges performed.")
+
+if __name__ == "__main__":
+    main()
