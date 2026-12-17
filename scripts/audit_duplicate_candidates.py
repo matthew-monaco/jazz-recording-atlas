@@ -109,12 +109,19 @@ def candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[di
                 })
                 item["evidence"].append("shared_" + namespace + "_identifier")
                 ld, rd = left.get("durationSeconds"), right.get("durationSeconds")
+                left_session_date = (left.get("recordingDate") or {}).get("value")
+                right_session_date = (right.get("recordingDate") or {}).get("value")
+                session_dates_agree = (
+                    not left_session_date or not right_session_date
+                    or left_session_date == right_session_date
+                )
                 corroborated = (
                     namespace == "isrc"
                     and key(left.get("title", "")) == key(right.get("title", ""))
                     and bool(artists(left) & artists(right))
                     and isinstance(ld, (int, float)) and isinstance(rd, (int, float))
                     and abs(ld - rd) <= 2
+                    and session_dates_agree
                 )
                 if corroborated:
                     item["evidence"].extend(["normalized_title", "shared_artist_credit", "close_duration"])
