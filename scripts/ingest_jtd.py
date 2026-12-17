@@ -157,19 +157,26 @@ def find_or_create_recording(
     recording_id = existing[0] if existing else stable_id("recording", mbid)
     created = existing is None
     if created:
-        db.execute(
-            """INSERT OR IGNORE INTO recording
-            (id,canonical_title,recording_date,recording_date_precision,
-             recording_date_confidence,review_status)
-            VALUES(?,?,?,'year','medium','candidate')""",
-            (recording_id, title or "Untitled recording", year),
-        )
+        if year:
+            db.execute(
+                """INSERT OR IGNORE INTO recording
+                (id,canonical_title,recording_date,recording_date_precision,
+                 recording_date_confidence,review_status)
+                VALUES(?,?,?,'year','medium','candidate')""",
+                (recording_id, title or "Untitled recording", year),
+            )
+        else:
+            db.execute(
+                """INSERT OR IGNORE INTO recording(id,canonical_title,review_status)
+                VALUES(?,?,'candidate')""",
+                (recording_id, title or "Untitled recording"),
+            )
         db.execute(
             """INSERT OR IGNORE INTO external_identifier
             (id,entity_type,entity_id,namespace,external_id,source_id)
             VALUES(?,?,?,?,?,?)""",
             (stable_id("recording-xid", mbid), "recording", recording_id,
-             "musicbrainz-recording", mbid, "musicbrainz-core"),
+             "musicbrainz-recording", mbid, SOURCE_ID),
         )
     elif year:
         current = db.execute(
@@ -226,7 +233,7 @@ def add_credit(
     credit_id = stable_id(
         f"jtd-{credit_type}-credit", f"{mbid}:{person_id}:{normalize_name(name)}"
     )
-    db.execute(
+    cursor = db.execute(
         """INSERT OR IGNORE INTO recording_credit
         (id,recording_id,person_id,credit_type,credited_as,role_note,source_status)
         VALUES(?,?,?,?,?,?,'candidate')""",
@@ -261,7 +268,7 @@ def add_credit(
         assertion_value,
         "Jazz Trio Database metadata; audio files are not imported.",
     )
-    return True
+    return cursor.rowcount == 1
 
 
 def import_records(
