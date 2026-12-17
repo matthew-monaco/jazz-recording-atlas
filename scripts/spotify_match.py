@@ -127,6 +127,8 @@ def save_cache(path: Path, matches: dict[str, dict[str, Any]]) -> None:
 
 def apply_cache(db: sqlite3.Connection, matches: dict[str, dict[str, Any]]) -> None:
     for recording_id, match in matches.items():
+        if not db.execute("SELECT 1 FROM recording WHERE id=?", (recording_id,)).fetchone():
+            continue
         db.execute(
             """INSERT INTO spotify_match
                (recording_id,spotify_track_id,spotify_uri,spotify_url,match_status,
@@ -231,9 +233,11 @@ def run_matching(
             result = match_one(session, headers, row, pause=pause)
         except PermissionError:
             # Refresh once on token expiry; a second failure is surfaced.
-            headers["Authorization"] = f"Bearer {get_token(
-                session, os.environ["SPOTIFY_CLIENT_ID"], os.environ["SPOTIFY_CLIENT_SECRET"]
-            )}"
+            refreshed = get_token(
+                session, os.environ.get("SPOTIFY_CLIENT_ID", ""),
+                os.environ.get("SPOTIFY_CLIENT_SECRET", ""),
+            )
+            headers["Authorization"] = f"Bearer {refreshed}"
             result = match_one(session, headers, row, pause=pause)
         matches[row["id"]] = result
         if result["status"] == "matched":
