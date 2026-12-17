@@ -23,12 +23,42 @@ API = "https://musicbrainz.org/ws/2"
 SOURCE_ID = "musicbrainz-core"
 SOURCE_URL = "https://musicbrainz.org/"
 NAMESPACE = uuid.UUID("4a8d3d7d-14c8-4bb8-9f3b-40c71a12c8e7")
+# Broad starter coverage across early jazz, swing, bebop, hard bop,
+# cool/West Coast, modal, free, Latin, fusion, vocal, and modern scenes.
+# Stable MusicBrainz IDs deduplicate recordings appearing under multiple leaders.
 SEED_ARTISTS = [
     "Louis Armstrong", "Duke Ellington", "Count Basie", "Billie Holiday",
     "Charlie Parker", "Dizzy Gillespie", "Thelonious Monk", "Miles Davis",
     "John Coltrane", "Art Blakey", "Charles Mingus", "Ella Fitzgerald",
     "Sarah Vaughan", "Sonny Rollins", "Ornette Coleman", "Herbie Hancock",
     "Wayne Shorter", "Bud Powell", "Coleman Hawkins", "Django Reinhardt",
+    "Benny Goodman", "Fletcher Henderson", "Jelly Roll Morton", "King Oliver",
+    "Bix Beiderbecke", "Sidney Bechet", "Fats Waller", "Earl Hines",
+    "Lester Young", "Ben Webster", "Roy Eldridge", "Mary Lou Williams",
+    "Teddy Wilson", "Art Tatum", "Lionel Hampton", "Woody Herman",
+    "Stan Kenton", "Woody Shaw", "Clifford Brown", "Max Roach",
+    "Kenny Clarke", "Oscar Peterson", "Ray Brown", "Milt Jackson",
+    "Cannonball Adderley", "Hank Mobley", "Lee Morgan", "Freddie Hubbard",
+    "Horace Silver", "Kenny Dorham", "Jackie McLean", "Dexter Gordon",
+    "Sonny Stitt", "Tadd Dameron", "Gerry Mulligan", "Chet Baker",
+    "Stan Getz", "Shorty Rogers", "Shelly Manne", "Dave Brubeck",
+    "Paul Desmond", "Ahmad Jamal", "Bill Evans", "Wes Montgomery",
+    "Grant Green", "Jimmy Smith", "Kenny Burrell", "Tal Farlow",
+    "Joe Henderson", "McCoy Tyner", "Elvin Jones", "Pharoah Sanders",
+    "Alice Coltrane", "Cecil Taylor", "Sun Ra", "Albert Ayler",
+    "Eric Dolphy", "Anthony Braxton", "Sam Rivers", "Andrew Hill",
+    "Chick Corea", "Keith Jarrett", "Pat Metheny", "John McLaughlin",
+    "Weather Report", "Mahavishnu Orchestra", "Return to Forever",
+    "Charles Lloyd", "Bobby Hutcherson", "Roy Haynes", "Paul Chambers",
+    "Jimmy Garrison", "Ron Carter", "Tony Williams", "Jack DeJohnette",
+    "Jaco Pastorius", "Nina Simone", "Dinah Washington", "Betty Carter",
+    "Carmen McRae", "Abbey Lincoln", "Shirley Horn", "Mel Torme",
+    "Bobby McFerrin", "Dianne Reeves", "Wynton Marsalis", "Branford Marsalis",
+    "Joshua Redman", "Brad Mehldau", "Jason Moran", "Esperanza Spalding",
+    "Kamasi Washington", "Robert Glasper", "Christian McBride",
+    "Arturo Sandoval", "Dizzy Gillespie", "Machito", "Tito Puente",
+    "Chico O'Farrill", "Cal Tjader", "Mongo Santamaria", "Chucho Valdes",
+    "Paquito D'Rivera", "Baden Powell", "Hermeto Pascoal", "Naná Vasconcelos",
 ]
 
 
@@ -50,6 +80,14 @@ def artist_credit_entries(credit: Any) -> list[dict[str, str]]:
         if mbid and name:
             result.append({"id": str(mbid), "name": str(name)})
     return result
+
+
+def person_life_span(artist: dict[str, Any]) -> tuple[str | None, str | None]:
+    """Return MusicBrainz birth/death dates when the search result supplies them."""
+    span = artist.get("life-span") or {}
+    begin = span.get("begin") or None
+    end = span.get("end") or None
+    return (str(begin) if begin else None, str(end) if end else None)
 
 
 def choose_exact_artist(results: list[dict[str, Any]], requested: str) -> dict[str, Any] | None:
@@ -144,8 +182,18 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
             artist_count += 1
             mbid = artist["id"]
             person_id = stable_id("person", mbid)
-            db.execute("INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",
-                       (person_id, artist.get("name", requested), mbid))
+            birth_date, death_date = person_life_span(artist)
+            db.execute("""INSERT OR IGNORE INTO person
+                (id,canonical_name,musicbrainz_id,birth_date,death_date)
+                VALUES(?,?,?,?,?)""",
+                (person_id, artist.get("name", requested), mbid, birth_date, death_date))
+            # A person may first appear as a recording credit and only later be
+            # resolved as a seed artist; fill biographical dates without overwriting
+            # any existing values.
+            db.execute("""UPDATE person SET
+                birth_date=COALESCE(birth_date,?),
+                death_date=COALESCE(death_date,?)
+                WHERE id=?""", (birth_date, death_date, person_id))
             db.execute("""INSERT OR IGNORE INTO external_identifier
                 (id,entity_type,entity_id,namespace,external_id,source_id)
                 VALUES(?,?,?,?,?,?)""",

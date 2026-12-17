@@ -40,6 +40,14 @@ class MusicBrainzIngestionTests(unittest.TestCase):
     def test_stable_ids_are_repeatable(self):
         self.assertEqual(stable_id("recording", "mbid"), stable_id("recording", "mbid"))
 
+    def test_person_life_span_extracts_available_dates(self):
+        from scripts.ingest_musicbrainz import person_life_span
+        self.assertEqual(
+            person_life_span({"life-span": {"begin": "1926-05-26", "end": "1991-09-28"}}),
+            ("1926-05-26", "1991-09-28"),
+        )
+        self.assertEqual(person_life_span({}), (None, None))
+
     def test_registered_source_survives_later_transaction_rollback(self):
         db = sqlite3.connect(":memory:")
         db.executescript("""
