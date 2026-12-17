@@ -13,7 +13,7 @@ def main() -> None:
     db = sqlite3.connect(args.db); db.row_factory = sqlite3.Row
     statuses = ("verified", "needs_review", "candidate") if args.include_candidates else ("verified",)
     marks = ",".join("?" for _ in statuses); output = []
-    for row in db.execute("SELECT * FROM recording WHERE review_status IN ("+marks+") ORDER BY canonical_title COLLATE NOCASE", statuses):
+    for row in db.execute("SELECT r.*,g.name AS group_name FROM recording r LEFT JOIN musical_group g ON g.id=r.group_id WHERE r.review_status IN ("+marks+") ORDER BY r.canonical_title COLLATE NOCASE", statuses):
         credits = []
         sql = """SELECT rc.*,p.canonical_name,p.birth_date,p.death_date,GROUP_CONCAT(i.name,'|') instruments
                  FROM recording_credit rc JOIN person p ON p.id=rc.person_id
@@ -28,11 +28,13 @@ def main() -> None:
                 "instruments":c["instruments"].split("|") if c["instruments"] else [],
                 "creditType":c["credit_type"],"sourceStatus":c["source_status"]})
         spotify = db.execute("SELECT * FROM spotify_match WHERE recording_id=?", (row["id"],)).fetchone()
+        genres = [g[0] for g in db.execute("SELECT genre.name FROM recording_genre JOIN genre ON genre.id=recording_genre.genre_id WHERE recording_genre.recording_id=? ORDER BY genre.name", (row["id"],))]
+        provenance = [src[0] for src in db.execute("SELECT DISTINCT source.name FROM source_assertion JOIN source ON source.id=source_assertion.source_id WHERE source_assertion.entity_type=? AND source_assertion.entity_id=? ORDER BY source.name", ("recording", row["id"]))]
         output.append({"id":row["id"],"title":row["canonical_title"],
             "durationSeconds":round(row["duration_ms"]/1000) if row["duration_ms"] else None,
             "recordingDate":{"value":row["recording_date"],"precision":row["recording_date_precision"],"confidence":row["recording_date_confidence"]},
             "earliestReleaseDate":{"value":row["earliest_release_date"],"precision":row["earliest_release_precision"],"confidence":"unknown"},
-            "groupName":None,"label":row["label"],"credits":credits,"genres":[],"provenance":[],
+            "groupName":row["group_name"],"label":row["label"],"credits":credits,"genres":genres,"provenance":provenance,
             "reviewStatus":row["review_status"],"spotify":{"status":spotify["match_status"] if spotify else "pending",
             "trackId":spotify["spotify_track_id"] if spotify else None,"url":spotify["spotify_url"] if spotify else None}})
     out = Path(args.out); out.parent.mkdir(parents=True, exist_ok=True)
