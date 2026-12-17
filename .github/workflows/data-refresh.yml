@@ -11,6 +11,7 @@ on:
       - "scripts/audit_catalog.py"
       - "scripts/enrich_wikidata.py"
       - "scripts/ingest_jtd.py"
+      - "scripts/spotify_match.py"
       - "data/schema.sql"
 permissions:
   contents: write
@@ -40,6 +41,16 @@ jobs:
         run: python scripts/ingest_jtd.py
       - name: Enrich musician identities and life dates from Wikidata
         run: python scripts/enrich_wikidata.py --batch-size 80
+      - name: Match recordings to Spotify
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+        run: |
+          if [ -n "$SPOTIFY_CLIENT_ID" ] && [ -n "$SPOTIFY_CLIENT_SECRET" ]; then
+            python scripts/spotify_match.py --limit 1000 --cache data/spotify-matches.json
+          else
+            echo "Spotify matching skipped: add SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET repository secrets."
+          fi
       - name: Export candidate recordings
         run: python scripts/export_site.py --include-candidates
       - name: Audit catalog coverage and quality
@@ -59,6 +70,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/recordings.json
+          if [ -f data/spotify-matches.json ]; then git add data/spotify-matches.json; fi
           if git diff --cached --quiet; then
             echo "Catalog is unchanged."
           else

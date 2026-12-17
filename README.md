@@ -35,3 +35,17 @@ See [docs/architecture.md](docs/architecture.md), [docs/data-model.md](docs/data
 The catalog keeps individual people, musical groups, recording artist credits, and release/album artist credits distinct. A MusicBrainz recording artist credit is not treated as proof that every named artist performed on the session. It is stored in `recording_artist_credit` with a typed person/group/unresolved identity; only separately sourced individual personnel belong in `recording_credit`. Release-level artist credits have their own `release_artist_credit` relationship. Group names are displayed as a group tag, not as musicians. Unknown artist entity types remain unresolved instead of being guessed.
 
 Title alphabetization ignores leading punctuation, apostrophes, parentheses, and brackets. Numeric-leading titles sort before A–Z; punctuation does not push a title ahead of A.
+
+
+## Spotify matching and playback
+
+Spotify matching runs only in the server-side GitHub Actions catalog refresh. It uses the Spotify Web API Client Credentials flow to search public track metadata; no Spotify user login or listening-history permission is requested. The Client Secret is never shipped to the browser. Confirmed track IDs are rendered with Spotify's official embedded player in the persistent bottom dock.
+
+To enable matching, add these repository Actions secrets:
+
+- `SPOTIFY_CLIENT_ID`
+- `SPOTIFY_CLIENT_SECRET`
+
+Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard). Spotify's current Development Mode requirements include a Premium account for the developer. See [Client Credentials](https://developer.spotify.com/documentation/web-api/concepts/client-credentials-flow) and [Development Mode changes](https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security).
+
+The matcher processes up to 1,000 previously unmatched recordings per catalog refresh and stores results in `data/spotify-matches.json`, so routine rebuilds do not repeat completed searches. Strong matches are selected automatically; ambiguous candidates remain marked for review. Spotify API rate limits and quota-exceeded responses are handled explicitly.
