@@ -7,6 +7,7 @@ import json
 import os
 import re
 import sqlite3
+import sys
 import tempfile
 import unicodedata
 import zipfile
@@ -17,9 +18,11 @@ from typing import Iterator
 
 import requests
 
-from scripts.ingest_musicbrainz import stable_id
-
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.ingest_musicbrainz import stable_id
 JTD_ARCHIVE_URL = (
     "https://github.com/HuwCheston/Jazz-Trio-Database/releases/download/"
     "v02-zenodo/jazz-trio-database-v02.zip"
