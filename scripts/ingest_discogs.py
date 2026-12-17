@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Conservatively match Discogs track-level credits to MusicBrainz recordings.
-
-The monthly dump reader streams gzip data directly from the public S3 object.
-"""
+"""Conservatively match Discogs track-level credits to MusicBrainz recordings."""
 from __future__ import annotations
 
 import argparse
@@ -113,8 +110,8 @@ def credit_applies_to_position(track_credit: dict, position: str | None, positio
 def discogs_dump_url(dump_date: date) -> str:
     stamp = dump_date.strftime("%Y%m%d")
     return (
-        "https://discogs-data-dumps.s3.us-west-2.amazonaws.com/"
-        f"data/{dump_date.year}/discogs_{stamp}_releases.xml.gz"
+        "https://data.discogs.com/?download="
+        f"data%2F{dump_date.year}%2Fdiscogs_{stamp}_releases.xml.gz"
     )
 
 
@@ -146,7 +143,8 @@ def open_discogs_dump(input_path: str | None = None, dump_date: str | None = Non
 
     session = requests.Session()
     session.headers.update({
-        "User-Agent": "JazzRecordingAtlas/0.1 (https://github.com/matthew-monaco/jazz-recording-atlas)"
+        "User-Agent": "JazzRecordingAtlas/0.1 (https://github.com/matthew-monaco/jazz-recording-atlas)",
+        "Accept": "*/*",
     })
     last_error = None
     for candidate in candidates:

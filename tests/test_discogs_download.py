@@ -32,7 +32,7 @@ class DiscogsDumpDownloadTests(unittest.TestCase):
     def test_dump_url_uses_official_monthly_s3_object(self):
         self.assertEqual(
             discogs_dump_url(date(2026, 12, 1)),
-            "https://discogs-data-dumps.s3.us-west-2.amazonaws.com/data/2026/discogs_20261201_releases.xml.gz",
+            "https://data.discogs.com/?download=data%2F2026%2Fdiscogs_20261201_releases.xml.gz",
         )
 
     def test_current_and_previous_month_candidates(self):
