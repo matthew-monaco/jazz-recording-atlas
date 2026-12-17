@@ -89,6 +89,8 @@ def audit(records: list[dict]) -> dict:
         "recordingsWithoutPerformerCredits": no_performers,
         "composerCredits": composer_count,
         "lyricistCredits": lyricist_count,
+        "uniqueComposers": len(composer_ids),
+        "uniqueLyricists": len(lyricist_ids),
         "recordingsWithoutRecordingDate": no_recording_date,
         "recordingsWithoutEarliestReleaseDate": no_release_date,
         "recordingDatePrecision": dict(recording_precision),
