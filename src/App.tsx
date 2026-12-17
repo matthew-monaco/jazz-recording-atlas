@@ -42,6 +42,36 @@ const matchesQuery = (recording: Recording, query: string, field: SearchField) =
 };
 const workRoleLabel = (role: WorkCredit["role"]) => role === "composer" ? "Music" : role === "lyricist" ? "Lyrics" : role;
 
+const albumArtistsFor = (recording: Recording) => {
+  const credits = recording.artistCredits ?? [];
+  if (credits.length) return credits;
+  return recording.groupName ? [{ name: recording.groupName, entityType: "group" as const, sourceStatus: "candidate" as const }] : [];
+};
+
+const personnelFor = (recording: Recording) => {
+  const performers = recording.credits.filter(c => c.creditType === "performer");
+  const albumArtists = albumArtistsFor(recording).filter(c => c.entityType === "person");
+  const included = new Set<string>();
+  const albumArtistPeople = albumArtists.flatMap(artist => {
+    const match = performers.find(c =>
+      (artist.personId && c.personId === artist.personId) || normalize(c.name) === normalize(artist.name)
+    );
+    if (match) {
+      included.add(match.personId);
+      return [match];
+    }
+    return [{
+      personId: artist.personId ?? "album-artist:" + normalize(artist.name),
+      name: artist.name,
+      aliases: [],
+      instruments: [],
+      creditType: "performer" as const,
+      sourceStatus: artist.sourceStatus,
+    }];
+  });
+  return [...albumArtistPeople, ...performers.filter(c => !included.has(c.personId))];
+};
+
 export default function App() {
   const [query, setQuery] = useState("");
   const [searchField, setSearchField] = useState<SearchField>("all");
@@ -68,10 +98,11 @@ export default function App() {
         <label className="verified-toggle"><input type="checkbox" checked={verified} onChange={e => setVerified(e.target.checked)}/><span>Reviewed only</span></label>
       </div>
       {visible.length === 0 ? <div className="empty-state"><div className="empty-icon"><Disc3 size={34} strokeWidth={1.2}/></div><div className="eyebrow">THE FIRST GROOVE IS LOADING</div><h3>{query ? "No recordings match that search." : "The archive is being assembled."}</h3><p>{query ? "Try another name or title, choose a different search category, or clear your search." : "The site is live, and its data foundation is in place. The next stage is importing source discographies, reconciling duplicate recordings, and reviewing track-level personnel before entries appear here."}</p>{query && <button className="text-button" onClick={() => setQuery("")}>Clear search →</button>}<div className="pipeline"><div className="pipeline-step done"><span>01</span><div><b>Recording-first data model</b><small>Separate works, performances, and releases</small></div><i>READY</i></div><div className="pipeline-step active"><span>02</span><div><b>Source ingestion & reconciliation</b><small>Bulk discographies, credits, dates, provenance</small></div><i>IN PROGRESS</i></div><div className="pipeline-step"><span>03</span><div><b>Spotify matching & playback</b><small>Candidate matching, review, persistent player</small></div><i>PLANNED</i></div></div></div> : <div className="recording-list">{visible.map((r, i) => {
-        const performers = r.credits.filter(c => c.creditType === "performer");
+        const performers = personnelFor(r);
+        const albumArtists = albumArtistsFor(r);
         const works = r.works ?? [];
         const legacyWorks = r.credits.filter(c => c.creditType === "composer" || c.creditType === "lyricist");
-        return <article className="record-row" key={r.id}><span className="row-index">{String(i + 1).padStart(3, "0")}</span><button className="row-play" onClick={() => setPlayer(r)} aria-label={"Select " + r.title}><Play size={15} fill="currentColor"/></button><div className="record-main"><h3>{r.title}</h3><p>{performers.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "") + (c.instruments.length ? " — " + c.instruments.join(", ") : "")).join(" · ") || "Personnel pending"}{r.groupName && <span className="group-tag"> · GROUP: {r.groupName}</span>}{(r.artistCredits ?? []).length > 0 && <span className="artist-credit-tag"> · CREDITED ARTIST: {(r.artistCredits ?? []).map(c => c.name + (c.entityType === "group" ? " [group]" : c.entityType === "unknown" ? " [unresolved]" : "")).join(" / ")}</span>}{works.map(work => work.credits.length ? <span className="work-credits" key={work.id}> · {work.title}: {work.credits.map(c => workRoleLabel(c.role) + ": " + c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(", ")}</span> : null)}{legacyWorks.length > 0 && <span className="work-credits"> · {legacyWorks.map(c => (c.creditType === "composer" ? "Music: " : "Lyrics: ") + c.name).join(", ")}</span>}</p></div><div className="record-date"><CalendarDays size={13}/><span>{fmtDate(r.recordingDate.value, r.recordingDate.precision)}</span></div><div className="record-release"><span>FIRST RELEASE</span><b>{fmtDate(r.earliestReleaseDate.value, r.earliestReleaseDate.precision)}</b></div><div className="record-duration">{fmtDuration(r.durationSeconds)}</div><span className={"review-pill " + r.reviewStatus}>{r.reviewStatus === "verified" ? "REVIEWED" : r.reviewStatus === "candidate" ? "CANDIDATE" : "NEEDS REVIEW"}</span></article>;
+        return <article className="record-row" key={r.id}><span className="row-index">{String(i + 1).padStart(3, "0")}</span><button className="row-play" onClick={() => setPlayer(r)} aria-label={"Select " + r.title}><Play size={15} fill="currentColor"/></button><div className="record-main"><h3>{r.title}</h3><p className="record-artist"><span className="credit-label">ALBUM ARTIST</span>{albumArtists.map(c => c.name).join(" / ") || "Artist not listed"}</p><p className="record-personnel"><span className="credit-label">PERSONNEL</span>{performers.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "") + (c.instruments.length ? " — " + c.instruments.join(", ") : "")).join(" · ") || "Personnel pending"}</p>{works.map(work => work.credits.length ? <p className="work-credits" key={work.id}>{work.title}: {work.credits.map(c => workRoleLabel(c.role) + ": " + c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(", ")}</p> : null)}{legacyWorks.length > 0 && <p className="work-credits">{legacyWorks.map(c => (c.creditType === "composer" ? "Music: " : "Lyrics: ") + c.name).join(", ")}</p>}</div><div className="record-date"><CalendarDays size={13}/><span>{fmtDate(r.recordingDate.value, r.recordingDate.precision)}</span></div><div className="record-release"><span>FIRST RELEASE</span><b>{fmtDate(r.earliestReleaseDate.value, r.earliestReleaseDate.precision)}</b></div><div className="record-duration">{fmtDuration(r.durationSeconds)}</div><span className={"review-pill " + r.reviewStatus}>{r.reviewStatus === "verified" ? "REVIEWED" : r.reviewStatus === "candidate" ? "CANDIDATE" : "NEEDS REVIEW"}</span></article>;
       })}</div>}
     </section>
     <footer className="footer"><div className="footer-brand">JAZZ RECORDING <b>ATLAS</b></div><span>BUILT FOR THE MUSIC AND THE PEOPLE BEHIND IT.</span><a href="https://github.com/matthew-monaco/jazz-recording-atlas">OPEN SOURCE ↗</a></footer>
