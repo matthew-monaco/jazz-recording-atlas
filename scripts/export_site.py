@@ -27,6 +27,23 @@ def main() -> None:
             credits.append({"personId":c["person_id"],"name":c["canonical_name"],"lifeDates":life,
                 "instruments":c["instruments"].split("|") if c["instruments"] else [],
                 "creditType":c["credit_type"],"sourceStatus":c["source_status"]})
+        # Composition credits belong to the underlying work, not a release.
+        # Carry linked composer/lyricist evidence onto each recording view.
+        work_sql = """SELECT DISTINCT wc.person_id,wc.role,wc.source_status,
+                      p.canonical_name,p.birth_date,p.death_date
+                      FROM recording_work rw
+                      JOIN work_credit wc ON wc.work_id=rw.work_id
+                      JOIN person p ON p.id=wc.person_id
+                      WHERE rw.recording_id=? ORDER BY wc.role,p.canonical_name"""
+        for wc in db.execute(work_sql, (row["id"],)):
+            life = ""
+            if wc["birth_date"] or wc["death_date"]:
+                life = "("+(wc["birth_date"] or "????")[:4]+"–"+(wc["death_date"] or "")[:4]+")"
+            role = "lyricist" if wc["role"] == "lyricist" else (
+                "composer" if wc["role"] == "composer" else "arranger")
+            credits.append({"personId":wc["person_id"],"name":wc["canonical_name"],
+                "lifeDates":life,"instruments":[],"creditType":role,
+                "sourceStatus":wc["source_status"]})
         spotify = db.execute("SELECT * FROM spotify_match WHERE recording_id=?", (row["id"],)).fetchone()
         genres = [g[0] for g in db.execute("SELECT genre.name FROM recording_genre JOIN genre ON genre.id=recording_genre.genre_id WHERE recording_genre.recording_id=? ORDER BY genre.name", (row["id"],))]
         provenance = [src[0] for src in db.execute("SELECT DISTINCT source.name FROM source_assertion JOIN source ON source.id=source_assertion.source_id WHERE source_assertion.entity_type=? AND source_assertion.entity_id=? ORDER BY source.name", ("recording", row["id"]))]
