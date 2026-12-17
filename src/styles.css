@@ -62,6 +62,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#29221b 0%,#11100f 47rem)}
 
 /* Track cards separate the credited album artist from the session personnel. */
 .record-main .record-artist,.record-main .record-personnel{margin:0 0 3px;line-height:1.45}
+.record-main .record-composers,.record-main .record-lyricists{display:block;margin:0 0 3px;color:#d7c6aa;font-size:11px;line-height:1.5}
+.record-main .record-composers .credit-label,.record-main .record-lyricists .credit-label{color:#d3a36b}
 .record-main .record-artist{color:#d8c7ae}
 .record-main .record-personnel{color:#aaa69c}
 .record-main .credit-label{display:inline-block;margin-right:8px;color:#b58d61;font:8px 'IBM Plex Mono',monospace;letter-spacing:.09em}
