@@ -22,8 +22,8 @@ jobs:
         id: changed-paths
         run: |
           git fetch origin main --depth=1
-          if git diff --name-only origin/main...HEAD | grep -qE '^scripts/(ingest_discogs|parse_discogs)\\.py
-; then
+          changed="$(git diff --name-only origin/main...HEAD)"
+          if printf '%s\n' "$changed" | grep -Fxq "scripts/ingest_discogs.py" || printf '%s\n' "$changed" | grep -Fxq "scripts/parse_discogs.py"; then
             echo "discogs=true" >> "$GITHUB_OUTPUT"
           else
             echo "discogs=false" >> "$GITHUB_OUTPUT"
