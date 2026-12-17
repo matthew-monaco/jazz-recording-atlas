@@ -6,6 +6,19 @@ CREATE TABLE IF NOT EXISTS musical_group (id TEXT PRIMARY KEY,name TEXT NOT NULL
 CREATE TABLE IF NOT EXISTS instrument (id TEXT PRIMARY KEY,name TEXT NOT NULL UNIQUE,family TEXT);
 CREATE TABLE IF NOT EXISTS musical_work (id TEXT PRIMARY KEY,canonical_title TEXT NOT NULL,subtitle TEXT,work_type TEXT NOT NULL DEFAULT 'composition',musicbrainz_id TEXT,notes TEXT);
 CREATE TABLE IF NOT EXISTS work_credit (id TEXT PRIMARY KEY,work_id TEXT NOT NULL REFERENCES musical_work(id) ON DELETE CASCADE,person_id TEXT NOT NULL REFERENCES person(id),role TEXT NOT NULL CHECK(role IN('composer','lyricist','librettist','arranger','translator','other')),source_status TEXT NOT NULL DEFAULT 'candidate' CHECK(source_status IN('verified','candidate','disputed')),UNIQUE(work_id,person_id,role));
+CREATE TABLE IF NOT EXISTS group_membership (
+ id TEXT PRIMARY KEY,
+ group_id TEXT NOT NULL REFERENCES musical_group(id) ON DELETE CASCADE,
+ person_id TEXT NOT NULL REFERENCES person(id),
+ instrument_id TEXT REFERENCES instrument(id),
+ role_note TEXT,
+ valid_from TEXT,
+ valid_to TEXT,
+ source_id TEXT REFERENCES source(id),
+ source_status TEXT NOT NULL DEFAULT 'candidate' CHECK(source_status IN('verified','candidate','disputed')),
+ notes TEXT,
+ UNIQUE(group_id,person_id,valid_from,valid_to)
+);
 CREATE TABLE IF NOT EXISTS recording (id TEXT PRIMARY KEY,canonical_title TEXT NOT NULL,duration_ms INTEGER CHECK(duration_ms IS NULL OR duration_ms>0),recording_date TEXT,recording_date_precision TEXT NOT NULL DEFAULT 'unknown' CHECK(recording_date_precision IN('year','month','day','unknown')),recording_date_confidence TEXT NOT NULL DEFAULT 'unknown' CHECK(recording_date_confidence IN('high','medium','low','unknown')),earliest_release_date TEXT,earliest_release_precision TEXT NOT NULL DEFAULT 'unknown' CHECK(earliest_release_precision IN('year','month','day','unknown')),group_id TEXT REFERENCES musical_group(id),label TEXT,review_status TEXT NOT NULL DEFAULT 'candidate' CHECK(review_status IN('verified','needs_review','candidate')),merge_cluster_id TEXT,notes TEXT,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS recording_work (recording_id TEXT NOT NULL REFERENCES recording(id) ON DELETE CASCADE,work_id TEXT NOT NULL REFERENCES musical_work(id),work_order INTEGER NOT NULL DEFAULT 1,relationship TEXT NOT NULL DEFAULT 'performance',PRIMARY KEY(recording_id,work_id,work_order));
 CREATE TABLE IF NOT EXISTS recording_credit (id TEXT PRIMARY KEY,recording_id TEXT NOT NULL REFERENCES recording(id) ON DELETE CASCADE,person_id TEXT NOT NULL REFERENCES person(id),credit_type TEXT NOT NULL CHECK(credit_type IN('leader','performer','composer','arranger','conductor','producer','engineer','other')),credited_as TEXT,role_note TEXT,source_status TEXT NOT NULL DEFAULT 'candidate' CHECK(source_status IN('verified','candidate','disputed')),display_order INTEGER NOT NULL DEFAULT 100,UNIQUE(recording_id,person_id,credit_type,credited_as));
@@ -51,3 +64,5 @@ CREATE INDEX IF NOT EXISTS idx_release_track_recording ON release_track(recordin
 
 CREATE INDEX IF NOT EXISTS idx_recording_artist_credit ON recording_artist_credit(recording_id,display_order);
 CREATE INDEX IF NOT EXISTS idx_release_artist_credit ON release_artist_credit(release_id,display_order);
+
+CREATE INDEX IF NOT EXISTS idx_group_membership_group ON group_membership(group_id,valid_from,valid_to);

@@ -5,12 +5,15 @@ The relational schema is in ../data/schema.sql. It is normalized so that new met
 | Entity | Meaning |
 |---|---|
 | Person and alias | Musician, writer, contributor, canonical and alternate names |
-| Musical group | Named ensemble or session group |
+| Musical group | Named ensemble or session group, distinct from a person |
+| Group membership | Source-backed, optionally time-bounded membership and instrument/role |
+| Recording artist credit | Name credited on a recording, typed as person, group, or unresolved |
+| Release artist credit | Album/release-level artist credit, separate from recording credits |
 | Instrument | Controlled instrument vocabulary |
 | Musical work | Composition independent of any performance |
 | Work credit | Composer, lyricist, arranger, librettist, translator |
 | Recording | One unique captured performance |
-| Recording credit | Leader, sideman, and other recording-level personnel |
+| Recording credit | Individual leader, sideman, and other recording-level personnel only |
 | Credit instrument | One or more instruments for a performer on a recording |
 | Release and release track | Every album/single/reissue appearance |
 | Source assertion | Source-backed claim about an entity field |
@@ -20,7 +23,7 @@ The relational schema is in ../data/schema.sql. It is normalized so that new met
 
 ## People and credits
 
-A person has canonical name and optional birth/death dates with precision. The display layer can render Name (YYYY–YYYY), instrument while retaining structured dates. Credits are recording-specific, so personnel can differ between tracks on one album. One credit can carry multiple instruments.
+A person has canonical name and optional birth/death dates with precision. The display layer can render Name (YYYY–YYYY), instrument while retaining structured dates. Credits are recording-specific, so personnel can differ between tracks on one album. One credit can carry multiple instruments. A recording's artist credit is not proof of who performed; it is stored separately from personnel. A band name is a musical group, never a person. Group memberships are separate, time-bounded evidence and are not automatically copied onto every recording in the group's discography.
 
 ## Works and writers
 
@@ -33,3 +36,7 @@ Dates use ISO-like strings plus precision (year, month, day, unknown). Confidenc
 ## Extending the schema
 
 Add rows, controlled vocabularies, and migrations rather than artist-specific columns. New source types, identifiers, roles, instruments, genres, and review states should be documented. Never delete raw source evidence when canonical entities are merged.
+
+## Artist credits versus performers
+
+MusicBrainz recording artist credits are preserved in `recording_artist_credit`. Their MusicBrainz entity type determines whether the credited entity is a person or group; if the type is unavailable, the credit remains unresolved rather than being guessed. Album/release artist credits belong in `release_artist_credit`. Only individually sourced session personnel belong in `recording_credit`, with instrument assignments. This prevents a name such as “Bill Evans Trio” from appearing as one performer or from being mistaken for three named musicians without session evidence.
