@@ -28,7 +28,7 @@ NAMESPACE = uuid.UUID("4a8d3d7d-14c8-4bb8-9f3b-40c71a12c8e7")
 # Stable MusicBrainz IDs deduplicate recordings appearing under multiple leaders.
 SEED_ARTISTS = [
     "Louis Armstrong", "Duke Ellington", "Count Basie", "Billie Holiday",
-    "Charlie Parker", "Dizzy Gillespie", "Thelonious Monk", "Miles Davis",
+    "Charlie Parker", "Thelonious Monk", "Miles Davis",
     "John Coltrane", "Art Blakey", "Charles Mingus", "Ella Fitzgerald",
     "Sarah Vaughan", "Sonny Rollins", "Ornette Coleman", "Herbie Hancock",
     "Wayne Shorter", "Bud Powell", "Coleman Hawkins", "Django Reinhardt",
@@ -48,7 +48,6 @@ SEED_ARTISTS = [
     "Alice Coltrane", "Cecil Taylor", "Sun Ra", "Albert Ayler",
     "Eric Dolphy", "Anthony Braxton", "Sam Rivers", "Andrew Hill",
     "Chick Corea", "Keith Jarrett", "Pat Metheny", "John McLaughlin",
-    "Weather Report", "Mahavishnu Orchestra", "Return to Forever",
     "Charles Lloyd", "Bobby Hutcherson", "Roy Haynes", "Paul Chambers",
     "Jimmy Garrison", "Ron Carter", "Tony Williams", "Jack DeJohnette",
     "Jaco Pastorius", "Nina Simone", "Dinah Washington", "Betty Carter",
