@@ -111,6 +111,8 @@ def candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[di
                 if namespace == "musicbrainz-recording":
                     item["classification"] = "confirmed_identity_candidate"
                     item["mergeEligible"] = True
+                elif namespace == "isrc" and item["classification"] == "likely_duplicate":
+                    item["classification"] = "strong_identifier_candidate"
     return sorted(pairs.values(), key=lambda item: (item["normalizedTitle"], item["recordingIds"]))
 
 def build_report(records: list[dict]) -> dict:
