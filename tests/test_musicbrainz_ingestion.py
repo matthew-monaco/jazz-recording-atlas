@@ -6,7 +6,7 @@ import requests
 
 from scripts.ingest_musicbrainz import (
     MusicBrainzClient, SOURCE_ID, artist_credit_entries, choose_exact_artist,
-    register_source, stable_id,
+    register_source, stable_id, work_relationship_entries, import_work_relationships,
 )
 
 
@@ -47,6 +47,75 @@ class MusicBrainzIngestionTests(unittest.TestCase):
             ("1926-05-26", "1991-09-28"),
         )
         self.assertEqual(person_life_span({}), (None, None))
+
+
+    def test_extracts_composition_roles_from_recording_work_relations(self):
+        recording = {
+            "relations": [{
+                "type": "performance",
+                "target-type": "work",
+                "work": {
+                    "id": "work-mbid",
+                    "title": "Blue Bossa",
+                    "relations": [
+                        {"type": "composer", "target-type": "artist",
+                         "artist": {"id": "composer-mbid", "name": "Kenny Dorham"}},
+                        {"type": "lyricist", "target-type": "artist",
+                         "artist": {"id": "lyricist-mbid", "name": "Jon Hendricks"}},
+                        {"type": "instrument arranger", "target-type": "artist",
+                         "artist": {"id": "arranger-mbid", "name": "Example Arranger"}},
+                    ],
+                },
+            }],
+        }
+        entries = work_relationship_entries(recording)
+        self.assertEqual(entries[0]["title"], "Blue Bossa")
+        self.assertEqual(
+            [(credit["name"], credit["role"]) for credit in entries[0]["credits"]],
+            [("Kenny Dorham", "composer"), ("Jon Hendricks", "lyricist")],
+        )
+
+    def test_imports_work_title_and_role_credits_as_candidates(self):
+        db = sqlite3.connect(":memory:")
+        db.executescript(open("data/schema.sql", encoding="utf-8").read())
+        register_source(db)
+        db.execute(
+            "INSERT INTO recording(id,canonical_title,review_status) VALUES(?,?,?)",
+            ("recording-local", "Blue Bossa", "candidate"),
+        )
+        recording = {
+            "relations": [{
+                "type": "performance",
+                "target-type": "work",
+                "work": {
+                    "id": "work-mbid",
+                    "title": "Blue Bossa",
+                    "relations": [
+                        {"type": "composer", "target-type": "artist",
+                         "artist": {"id": "composer-mbid", "name": "Kenny Dorham"}},
+                        {"type": "lyricist", "target-type": "artist",
+                         "artist": {"id": "lyricist-mbid", "name": "Jon Hendricks"}},
+                    ],
+                },
+            }],
+        }
+        self.assertEqual(import_work_relationships(db, "recording-local", recording), 1)
+        self.assertEqual(
+            db.execute("SELECT canonical_title FROM musical_work").fetchone()[0],
+            "Blue Bossa",
+        )
+        self.assertEqual(
+            db.execute("SELECT COUNT(*) FROM recording_work").fetchone()[0], 1
+        )
+        self.assertEqual(
+            db.execute("SELECT role FROM work_credit ORDER BY role").fetchall(),
+            [("composer",), ("lyricist",)],
+        )
+        self.assertEqual(
+            db.execute("SELECT COUNT(*) FROM source_assertion WHERE entity_type='work'").fetchone()[0],
+            3,
+        )
+        db.close()
 
     def test_registered_source_survives_later_transaction_rollback(self):
         db = sqlite3.connect(":memory:")
