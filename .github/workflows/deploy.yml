@@ -32,6 +32,8 @@ jobs:
         run: python scripts/init_db.py
       - name: Ingest MusicBrainz starter catalog
         run: python scripts/ingest_musicbrainz.py --per-artist-limit 30
+      - name: Enrich musician identities and life dates from Wikidata
+        run: python scripts/enrich_wikidata.py --batch-size 80
       - name: Export candidate recordings for the public catalog
         run: python scripts/export_site.py --include-candidates
       - name: Install frontend dependencies
