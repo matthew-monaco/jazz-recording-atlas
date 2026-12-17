@@ -127,7 +127,8 @@ def dump_date_candidates(today: date | None = None) -> list[date]:
 def open_discogs_dump(input_path: str | None = None, dump_date: str | None = None):
     """Open a local dump or stream the newest available official monthly dump."""
     if input_path:
-        with gzip.open(input_path, "rb") as stream:
+        opener = gzip.open if input_path.lower().endswith(".gz") else open
+        with opener(input_path, "rb") as stream:
             yield stream
         return
 
@@ -155,21 +156,23 @@ def open_discogs_dump(input_path: str | None = None, dump_date: str | None = Non
                 response.close()
                 continue
             response.raise_for_status()
+        except requests.RequestException as exc:
+            last_error = str(exc)
+            if response is not None:
+                response.close()
+            if dump_date:
+                raise
+            continue
+
+        try:
             response.raw.decode_content = False
             size = response.headers.get("Content-Length", "unknown")
             print(f"Streaming Discogs release dump {candidate.isoformat()} ({size} compressed bytes)")
             with gzip.GzipFile(fileobj=response.raw, mode="rb") as stream:
                 yield stream
             return
-        except (requests.RequestException, OSError) as exc:
-            last_error = str(exc)
-            if response is not None:
-                response.close()
-            if dump_date:
-                raise
         finally:
-            if response is not None:
-                response.close()
+            response.close()
     raise RuntimeError(f"Could not open a Discogs monthly releases dump: {last_error}")
 
 
