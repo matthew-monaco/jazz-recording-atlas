@@ -108,8 +108,18 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
         if row["group_name"] and row["group_name"] not in group_names:
             group_names.insert(0, row["group_name"])
 
+        external_identifiers = [
+            {"namespace": item["namespace"], "value": item["external_id"]}
+            for item in db.execute(
+                """SELECT namespace,external_id FROM external_identifier
+                   WHERE entity_type='recording' AND entity_id=?
+                   ORDER BY namespace,external_id""", (row["id"],)
+            )
+        ]
+
         output.append({
             "id": row["id"],
+            "externalIdentifiers": external_identifiers,
             "title": row["canonical_title"],
             "durationSeconds": round(row["duration_ms"] / 1000) if row["duration_ms"] else None,
             "recordingDate": {
