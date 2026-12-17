@@ -45,20 +45,27 @@ def get_with_retry(session: requests.Session, url: str, params: dict) -> request
 def main() -> None:
     session = requests.Session()
     session.headers.update(HEADERS)
-    response = get_with_retry(
-        session,
-        f"{BASE}/url/",
-        {
-            "query": 'url_ancestor:"https://open.spotify.com/track" AND relationtype:"free streaming" AND targettype:recording',
-            "fmt": "json",
-            "limit": 1,
-        },
-    )
-    result = response.json()
-    urls = result.get("urls", [])
-    print(f"Spotify URL search returned {len(urls)} URL(s); keys={list(urls[0]) if urls else []}")
+    queries = [
+        'url:"https://open.spotify.com/track"',
+        'url_ancestor:"https://open.spotify.com"',
+        'url:open.spotify.com',
+        'url:spotify.com',
+    ]
+    urls = []
+    for query in queries:
+        response = get_with_retry(
+            session,
+            f"{BASE}/url/",
+            {"query": query, "fmt": "json", "limit": 2},
+        )
+        result = response.json()
+        urls = result.get("urls", [])
+        print(f"MusicBrainz URL query {query!r} returned {len(urls)} URL(s).")
+        if urls:
+            break
+        time.sleep(1.1)
     if not urls:
-        raise SystemExit("MusicBrainz URL search returned no Spotify track links.")
+        raise SystemExit("MusicBrainz URL search returned no Spotify URLs.")
     url_entity = urls[0]
     print(f"Sample URL entity: {url_entity}")
     time.sleep(1.1)
@@ -69,11 +76,13 @@ def main() -> None:
     )
     full = lookup.json()
     relations = full.get("relations", [])
-    recording_targets = [
-        relation.get("recording", {}).get("id")
-        for relation in relations if relation.get("recording")
-    ]
-    print(f"URL lookup included {len(relations)} relationships; recording targets={recording_targets}")
+    targets = []
+    for relation in relations:
+        for entity_type in ("recording", "release", "release-group", "artist"):
+            entity = relation.get(entity_type)
+            if entity:
+                targets.append((entity_type, entity.get("id"), relation.get("type")))
+    print(f"URL lookup included {len(relations)} relationships; targets={targets}")
     print(f"Spotify resource: {full.get('resource')}")
     if not relations:
         raise SystemExit("MusicBrainz URL lookup did not return URL relationships.")
