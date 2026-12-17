@@ -36,7 +36,7 @@ jobs:
           data = json.loads(Path("src/recordings.json").read_text(encoding="utf-8"))
           has_catalog = bool(data)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"has_catalog={'true' if has_catalog else 'false'}\\n")
+              output.write(f"has_catalog={'true' if has_catalog else 'false'}\n")
           print(f"Catalog records available: {len(data)}")
           PY
       - name: Install frontend dependencies
