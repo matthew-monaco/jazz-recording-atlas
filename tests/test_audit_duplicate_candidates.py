@@ -47,8 +47,8 @@ class DuplicateCandidateTests(unittest.TestCase):
 
     def test_isrc_alone_is_not_auto_merge_eligible(self):
         x=[{"namespace":"isrc","value":"USAAA0000001"}]
-        records=[self.record("a","Song",180,"1950",ids=x),
-                 self.record("b","Song",180,"1951",ids=x)]
+        records=[self.record("a","Song A",180,"1950",ids=x),
+                 self.record("b","Song B",180,"1951",ids=x)]
         pair=candidate_pairs(records)[0]
         self.assertEqual(pair["classification"],"strong_identifier_candidate")
         self.assertFalse(pair["mergeEligible"])

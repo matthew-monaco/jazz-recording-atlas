@@ -38,7 +38,7 @@ class ConfirmedMergeTests(unittest.TestCase):
         merge_recording(db,"keep","drop")
         self.assertIsNone(db.execute("SELECT id FROM recording WHERE id='drop'").fetchone())
         self.assertEqual(db.execute("SELECT recording_id FROM release_track WHERE id='rt'").fetchone()[0],"keep")
-        self.assertEqual(db.execute("SELECT recording_id FROM recording_credit WHERE id='rc'").fetchone()[0],"keep")
+        self.assertEqual(db.execute("SELECT recording_id FROM recording_credit WHERE recording_id='keep' AND person_id='p'").fetchone()[0],"keep")
         self.assertEqual(db.execute("SELECT instrument_id FROM recording_credit_instrument WHERE credit_id='rc'").fetchone()[0],"i")
         self.assertEqual(db.execute("SELECT recording_id FROM recording_work").fetchone()[0],"keep")
         self.assertEqual(db.execute("SELECT recording_id FROM recording_identifier_observation").fetchone()[0],"keep")
