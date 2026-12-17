@@ -4,3 +4,6 @@
 @media(max-width:560px){.spotify-frame{max-width:48vw;height:80px}.player-dock{height:88px}.player-art{display:none}}
 
 .record-main .work-credits{color:#777b6e}.review-pill.candidate{color:#e1c58a;border-color:#6b5939}.review-pill.needs_review{color:#d9a08c;border-color:#765044}
+
+
+.search-field{height:48px;border:1px solid #383b33;display:flex;align-items:center;gap:8px;padding:0 11px;color:#85867e;font:9px 'DM Mono';letter-spacing:.1em;white-space:nowrap}.search-field select{background:transparent;color:#deded4;border:0;outline:0;font:12px 'DM Sans';max-width:118px}.search-field option{background:#171915}@media(max-width:850px){.search-field{flex:1}.search-field select{max-width:none}}@media(max-width:560px){.search-field{flex:1 1 44%}.sort-control{flex:1 1 44%}.search-field select{width:100%}}

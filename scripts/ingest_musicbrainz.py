@@ -81,6 +81,94 @@ def artist_credit_entries(credit: Any) -> list[dict[str, str]]:
     return result
 
 
+def work_relationship_entries(recording: dict[str, Any]) -> list[dict[str, Any]]:
+    """Extract linked compositions and their writer relationships from a recording browse result."""
+    entries: list[dict[str, Any]] = []
+    for relation in recording.get("relations", []):
+        if relation.get("target-type") != "work":
+            continue
+        work = relation.get("work") or {}
+        work_mbid = work.get("id")
+        title = (work.get("title") or "").strip()
+        if not work_mbid or not title:
+            continue
+        credits = []
+        for writer in work.get("relations", []):
+            artist = writer.get("artist") or {}
+            role = str(writer.get("type") or "").casefold()
+            if writer.get("target-type") != "artist" or not artist.get("id") or not artist.get("name"):
+                continue
+            if role not in {"composer", "lyricist", "arranger", "librettist", "translator"}:
+                continue
+            credits.append({"id": str(artist["id"]), "name": str(artist["name"]), "role": role})
+        entries.append({
+            "id": str(work_mbid), "title": title,
+            "relationship": str(relation.get("type") or "performance"),
+            "credits": credits,
+        })
+    return entries
+
+
+def import_work_relationships(
+    db: sqlite3.Connection, recording_id: str, recording_data: dict[str, Any]
+) -> int:
+    """Persist MusicBrainz work links and composition credits as candidate evidence."""
+    imported = 0
+    for work in work_relationship_entries(recording_data):
+        work_id = stable_id("work", work["id"])
+        db.execute(
+            """INSERT OR IGNORE INTO musical_work(id,canonical_title,musicbrainz_id)
+               VALUES(?,?,?)""", (work_id, work["title"], work["id"])
+        )
+        db.execute(
+            """INSERT OR IGNORE INTO external_identifier
+               (id,entity_type,entity_id,namespace,external_id,source_id)
+               VALUES(?,?,?,?,?,?)""",
+            (stable_id("work-xid", work["id"]), "work", work_id, "musicbrainz-work", work["id"], SOURCE_ID),
+        )
+        db.execute(
+            """INSERT OR IGNORE INTO recording_work(recording_id,work_id,work_order,relationship)
+               VALUES(?,?,?,?)""",
+            (recording_id, work_id, imported + 1, work["relationship"]),
+        )
+        db.execute(
+            """INSERT OR IGNORE INTO source_assertion
+               (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,confidence,assertion_status)
+               VALUES(?,?,?,?,?,?,?,?,?)""",
+            (stable_id("assertion:work-title", work["id"]), "work", work_id, "title",
+             work["title"], SOURCE_ID, f"https://musicbrainz.org/work/{work['id']}", "medium", "candidate"),
+        )
+        for credit in work["credits"]:
+            person_id = stable_id("person", credit["id"])
+            db.execute(
+                "INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",
+                (person_id, credit["name"], credit["id"]),
+            )
+            db.execute(
+                """INSERT OR IGNORE INTO external_identifier
+                   (id,entity_type,entity_id,namespace,external_id,source_id)
+                   VALUES(?,?,?,?,?,?)""",
+                (stable_id("person-xid", credit["id"]), "person", person_id,
+                 "musicbrainz-artist", credit["id"], SOURCE_ID),
+            )
+            db.execute(
+                """INSERT OR IGNORE INTO work_credit(id,work_id,person_id,role,source_status)
+                   VALUES(?,?,?,?, 'candidate')""",
+                (stable_id("work-credit", f"{work['id']}:{credit['id']}:{credit['role']}"),
+                 work_id, person_id, credit["role"]),
+            )
+            db.execute(
+                """INSERT OR IGNORE INTO source_assertion
+                   (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,confidence,assertion_status)
+                   VALUES(?,?,?,?,?,?,?,?,?)""",
+                (stable_id(f"assertion:work-credit:{credit['role']}", f"{work['id']}:{credit['id']}"),
+                 "work", work_id, credit["role"], credit["name"], SOURCE_ID,
+                 f"https://musicbrainz.org/work/{work['id']}", "medium", "candidate"),
+            )
+        imported += 1
+    return imported
+
+
 def person_life_span(artist: dict[str, Any]) -> tuple[str | None, str | None]:
     """Return MusicBrainz birth/death dates when the search result supplies them."""
     span = artist.get("life-span") or {}
@@ -201,7 +289,36 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
             found_recordings = client.get("recording", {
                 "query": f"arid:{mbid}", "limit": per_artist_limit,
             })
-            for item in found_recordings.get("recordings", []):
+            # Browse the same artist's recordings once to obtain linked works and
+            # their composer/lyricist relationships without one request per track.
+            recording_relations: dict[str, dict[str, Any]] = {}
+            try:
+                related = client.get("recording", {
+                    "artist": mbid,
+                    "limit": per_artist_limit,
+                    "inc": "artist-credits+work-rels+work-level-rels+artist-rels",
+                })
+                recording_relations = {
+                    str(recording.get("id")): recording
+                    for recording in related.get("recordings", [])
+                    if recording.get("id")
+                }
+            except requests.RequestException as exc:
+                print(f"WARN {requested}: work-credit browse unavailable: {exc}")
+            # Union search results (which carry first-release dates) with browse
+            # results (which carry linked works and writer relationships).
+            recording_items = {
+                str(item.get("id")): item
+                for item in found_recordings.get("recordings", [])
+                if item.get("id")
+            }
+            for recording_mbid, related_recording in recording_relations.items():
+                merged = {**related_recording, **recording_items.get(recording_mbid, {})}
+                merged["relations"] = related_recording.get("relations", [])
+                if not merged.get("artist-credit"):
+                    merged["artist-credit"] = related_recording.get("artist-credit", [])
+                recording_items[recording_mbid] = merged
+            for item in recording_items.values():
                 recording_mbid = item.get("id")
                 title = (item.get("title") or "").strip()
                 if not recording_mbid or not title:
@@ -250,6 +367,9 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
                         (id,recording_id,person_id,credit_type,credited_as,source_status,display_order)
                         VALUES(?,?,?,'performer',?,'candidate',?)""",
                         (credit_id, rid, person_id, credit["name"], order))
+                related_recording = recording_relations.get(str(recording_mbid))
+                if related_recording:
+                    import_work_relationships(db, rid, related_recording)
                 recording_count += 1
             db.commit()
             print(f"OK {requested}: {len(found_recordings.get('recordings', []))} recording candidates")

@@ -1,4 +1,29 @@
 export type DatePrecision = "year" | "month" | "day" | "unknown";
 export type DateEvidence = { value: string | null; precision: DatePrecision; confidence: "high" | "medium" | "low" | "unknown"; note?: string };
-export type Credit = { personId: string; name: string; lifeDates?: string; instruments: string[]; creditType: "performer" | "leader" | "composer" | "lyricist" | "arranger"; sourceStatus: "verified" | "candidate" | "disputed" };
-export type Recording = { id: string; title: string; durationSeconds: number | null; recordingDate: DateEvidence; earliestReleaseDate: DateEvidence; groupName?: string | null; label?: string | null; credits: Credit[]; spotify: { status: "matched" | "not_found" | "pending"; trackId?: string | null; url?: string | null }; genres: string[]; provenance: string[]; reviewStatus: "verified" | "needs_review" | "candidate" };
+export type CreditRole = "performer" | "leader" | "composer" | "lyricist" | "arranger" | "conductor" | "producer" | "engineer" | "other";
+export type Credit = {
+  personId: string;
+  name: string;
+  aliases: string[];
+  lifeDates?: string;
+  instruments: string[];
+  creditType: CreditRole;
+  sourceStatus: "verified" | "candidate" | "disputed";
+};
+export type WorkCredit = {
+  personId: string;
+  name: string;
+  aliases: string[];
+  lifeDates?: string;
+  role: "composer" | "lyricist" | "arranger" | "librettist" | "translator" | "other";
+  sourceStatus: "verified" | "candidate" | "disputed";
+};
+export type MusicalWork = { id: string; title: string; credits: WorkCredit[] };
+export type Recording = {
+  id: string; title: string; durationSeconds: number | null;
+  recordingDate: DateEvidence; earliestReleaseDate: DateEvidence;
+  groupName?: string | null; label?: string | null; credits: Credit[];
+  works?: MusicalWork[];
+  spotify: { status: "matched" | "not_found" | "pending"; trackId?: string | null; url?: string | null };
+  genres: string[]; provenance: string[]; reviewStatus: "verified" | "needs_review" | "candidate";
+};

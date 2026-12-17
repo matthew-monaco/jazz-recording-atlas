@@ -1,22 +1,75 @@
 import { useMemo, useState } from "react";
 import { Disc3, Search, CalendarDays, ArrowUpDown, Play, ExternalLink, AudioLines } from "lucide-react";
 import { recordings } from "./data";
-import type { Recording } from "./types";
+import type { Recording, WorkCredit } from "./types";
+
 type SortMode = "shuffle" | "title" | "recording" | "release";
-const fmtDate=(v:string|null,p:string)=>!v?"Date unknown":p==="year"?v.slice(0,4):p==="month"?v.slice(0,7):v;
-const fmtDuration=(s:number|null)=>s==null?"—":Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
-const hash=(v:string)=>{let h=0;for(const c of v)h=Math.imul(31,h)+c.charCodeAt(0)|0;return Math.abs(h)};
-export default function App(){
- const [query,setQuery]=useState("");const [sort,setSort]=useState<SortMode>("title");const [player,setPlayer]=useState<Recording|null>(null);const [verified,setVerified]=useState(false);
- const visible=useMemo(()=>{const q=query.trim().toLocaleLowerCase();const rows=recordings.filter(r=>{const hay=[r.title,r.groupName,r.label,...r.genres,...r.credits.map(c=>c.name),...r.credits.flatMap(c=>c.instruments)].join(" ").toLocaleLowerCase();return(!q||hay.includes(q))&&(!verified||r.reviewStatus==="verified")});if(sort==="shuffle")return [...rows].sort((a,b)=>hash(a.id)-hash(b.id));return [...rows].sort((a,b)=>sort==="title"?a.title.localeCompare(b.title):((sort==="recording"?a.recordingDate.value:a.earliestReleaseDate.value)??"9999").localeCompare((sort==="recording"?b.recordingDate.value:b.earliestReleaseDate.value)??"9999"))},[query,sort,verified]);
- return <main className="app-shell">
-  <header className="topbar"><a className="brand" href="#top"><span className="brand-mark"><AudioLines size={19}/></span><span>JAZZ RECORDING <b>ATLAS</b></span></a><div className="top-meta"><span className="live-dot"/><span>AN OPEN DISCOGRAPHY PROJECT</span><a href="https://github.com/matthew-monaco/jazz-recording-atlas" target="_blank" rel="noreferrer">GITHUB <ExternalLink size={12}/></a></div></header>
-  <section className="hero" id="top"><div className="eyebrow">THE MUSIC, THE PEOPLE, THE SESSIONS <span className="eyebrow-line"/></div><h1>Every session<br/><em>has a story.</em></h1><p className="hero-copy">A growing map of jazz recordings: who played, what they played, when it was recorded, and when the world first heard it.</p><div className="hero-stats"><div><strong>{recordings.length.toLocaleString()}</strong><span>RECORDINGS INDEXED</span></div><div><strong>{new Set(recordings.flatMap(r=>r.credits.map(c=>c.personId))).size.toLocaleString()}</strong><span>MUSICIANS CREDITED</span></div><div><strong>{recordings.filter(r=>r.reviewStatus==="verified").length.toLocaleString()}</strong><span>REVIEWED ENTRIES</span></div></div></section>
-  <section className="archive-section"><div className="section-heading"><div><div className="eyebrow">THE ARCHIVE <span className="eyebrow-line"/></div><h2>Find a recording<span className="accent">.</span></h2></div><div className="archive-count">{visible.length.toLocaleString()} RESULTS</div></div>
-   <div className="toolbar"><label className="search-box"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search titles, musicians, instruments, labels…"/><kbd>↵</kbd></label><div className="sort-control"><ArrowUpDown size={15}/><select value={sort} onChange={e=>setSort(e.target.value as SortMode)} aria-label="Sort recordings"><option value="title">A–Z title</option><option value="recording">Recording date</option><option value="release">First release</option><option value="shuffle">Shuffle</option></select></div><label className="verified-toggle"><input type="checkbox" checked={verified} onChange={e=>setVerified(e.target.checked)}/><span>Reviewed only</span></label></div>
-   {visible.length===0?<div className="empty-state"><div className="empty-icon"><Disc3 size={34} strokeWidth={1.2}/></div><div className="eyebrow">THE FIRST GROOVE IS LOADING</div><h3>{query?"No recordings match that search.":"The archive is being assembled."}</h3><p>{query?"Try another title, musician, instrument, or clear your search.":"The site is live, and its data foundation is in place. The next stage is importing source discographies, reconciling duplicate recordings, and reviewing track-level personnel before entries appear here."}</p>{query&&<button className="text-button" onClick={()=>setQuery("")}>Clear search →</button>}<div className="pipeline"><div className="pipeline-step done"><span>01</span><div><b>Recording-first data model</b><small>Separate works, performances, and releases</small></div><i>READY</i></div><div className="pipeline-step active"><span>02</span><div><b>Source ingestion & reconciliation</b><small>Bulk discographies, credits, dates, provenance</small></div><i>IN PROGRESS</i></div><div className="pipeline-step"><span>03</span><div><b>Spotify matching & playback</b><small>Candidate matching, review, persistent player</small></div><i>PLANNED</i></div></div></div>:<div className="recording-list">{visible.map((r,i)=><article className="record-row" key={r.id}><span className="row-index">{String(i+1).padStart(3,"0")}</span><button className="row-play" onClick={()=>setPlayer(r)} aria-label={"Select "+r.title}><Play size={15} fill="currentColor"/></button><div className="record-main"><h3>{r.title}</h3><p>{r.credits.filter(c=>c.creditType==="performer"||c.creditType==="leader").map(c=>c.name+(c.lifeDates?" "+c.lifeDates:"")+(c.instruments.length?" — "+c.instruments.join(", "):"")).join(" · ")||"Personnel pending"}{r.credits.some(c=>c.creditType==="composer"||c.creditType==="lyricist")&&<span className="work-credits"> · Composed by {r.credits.filter(c=>c.creditType==="composer").map(c=>c.name+(c.lifeDates?" "+c.lifeDates:"")).join(", ")||"—"}{r.credits.some(c=>c.creditType==="lyricist")?" · Lyrics: "+r.credits.filter(c=>c.creditType==="lyricist").map(c=>c.name+(c.lifeDates?" "+c.lifeDates:"")).join(", "):""}</span>}</p></div><div className="record-date"><CalendarDays size={13}/><span>{fmtDate(r.recordingDate.value,r.recordingDate.precision)}</span></div><div className="record-release"><span>FIRST RELEASE</span><b>{fmtDate(r.earliestReleaseDate.value,r.earliestReleaseDate.precision)}</b></div><div className="record-duration">{fmtDuration(r.durationSeconds)}</div><span className={"review-pill "+r.reviewStatus}>{r.reviewStatus==="verified"?"REVIEWED":r.reviewStatus==="candidate"?"CANDIDATE":"NEEDS REVIEW"}</span></article>)}</div>}
-  </section>
-  <footer className="footer"><div className="footer-brand">JAZZ RECORDING <b>ATLAS</b></div><span>BUILT FOR THE MUSIC AND THE PEOPLE BEHIND IT.</span><a href="https://github.com/matthew-monaco/jazz-recording-atlas">OPEN SOURCE ↗</a></footer>
-  <div className="player-dock"><div className="player-art"><Disc3 size={22}/></div><div className="player-info"><b>{player?.title??"Select a recording to begin"}</b><span>{player?player.credits.filter(c=>c.creditType==="performer"||c.creditType==="leader").map(c=>c.name).join(" · ")||"Personnel not yet listed":"Your listening session lives here"}</span></div>{player?.spotify.status==="matched"&&player.spotify.trackId?<iframe className="spotify-frame" title={"Spotify player: "+player.title} src={"https://open.spotify.com/embed/track/"+player.spotify.trackId+"?utm_source=generator&theme=0"} width="352" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"/>:<div className="player-status">{player?.spotify.status==="not_found"?"NOT FOUND ON SPOTIFY":player?"SPOTIFY MATCH PENDING":"PLAYER READY"}</div>}</div>
- </main>
+type SearchField = "all" | "performers" | "composers" | "lyricists" | "titles";
+
+const fmtDate = (v: string | null, p: string) => !v ? "Date unknown" : p === "year" ? v.slice(0, 4) : p === "month" ? v.slice(0, 7) : v;
+const fmtDuration = (s: number | null) => s == null ? "—" : Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const hash = (v: string) => { let h = 0; for (const c of v) h = Math.imul(31, h) + c.charCodeAt(0) | 0; return Math.abs(h); };
+const normalize = (value: string) => value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+const valuesFor = (recording: Recording, field: SearchField): string[] => {
+  const works = recording.works ?? [];
+  const performers = recording.credits.filter(c => c.creditType === "performer" || c.creditType === "leader");
+  const legacyComposers = recording.credits.filter(c => c.creditType === "composer");
+  const legacyLyricists = recording.credits.filter(c => c.creditType === "lyricist");
+  const workCredits = works.flatMap(work => work.credits);
+  const names = (credits: Array<{ name: string; aliases?: string[] }>) => credits.flatMap(c => [c.name, ...(c.aliases ?? [])]);
+  if (field === "titles") return [recording.title, ...works.map(work => work.title)];
+  if (field === "performers") return names(performers);
+  if (field === "composers") return names([...workCredits.filter(c => c.role === "composer"), ...legacyComposers]);
+  if (field === "lyricists") return names([...workCredits.filter(c => c.role === "lyricist"), ...legacyLyricists]);
+  return [
+    recording.title, recording.groupName ?? "", recording.label ?? "", ...recording.genres,
+    ...works.map(work => work.title), ...names(performers), ...names(workCredits),
+    ...names(legacyComposers), ...names(legacyLyricists), ...recording.credits.flatMap(c => c.instruments),
+  ];
+};
+
+const matchesQuery = (recording: Recording, query: string, field: SearchField) => {
+  const terms = normalize(query).split(/\s+/).filter(Boolean);
+  if (!terms.length) return true;
+  const searchable = normalize(valuesFor(recording, field).join(" "));
+  return terms.every(term => searchable.includes(term));
+};
+const workRoleLabel = (role: WorkCredit["role"]) => role === "composer" ? "Music" : role === "lyricist" ? "Lyrics" : role;
+
+export default function App() {
+  const [query, setQuery] = useState("");
+  const [searchField, setSearchField] = useState<SearchField>("all");
+  const [sort, setSort] = useState<SortMode>("title");
+  const [player, setPlayer] = useState<Recording | null>(null);
+  const [verified, setVerified] = useState(false);
+
+  const visible = useMemo(() => {
+    const rows = recordings.filter(r => matchesQuery(r, query, searchField) && (!verified || r.reviewStatus === "verified"));
+    if (sort === "shuffle") return [...rows].sort((a, b) => hash(a.id) - hash(b.id));
+    return [...rows].sort((a, b) => sort === "title" ? a.title.localeCompare(b.title) :
+      ((sort === "recording" ? a.recordingDate.value : a.earliestReleaseDate.value) ?? "9999").localeCompare(
+        (sort === "recording" ? b.recordingDate.value : b.earliestReleaseDate.value) ?? "9999"));
+  }, [query, searchField, sort, verified]);
+
+  return <main className="app-shell">
+    <header className="topbar"><a className="brand" href="#top"><span className="brand-mark"><AudioLines size={19}/></span><span>JAZZ RECORDING <b>ATLAS</b></span></a><div className="top-meta"><span className="live-dot"/><span>AN OPEN DISCOGRAPHY PROJECT</span><a href="https://github.com/matthew-monaco/jazz-recording-atlas" target="_blank" rel="noreferrer">GITHUB <ExternalLink size={12}/></a></div></header>
+    <section className="hero" id="top"><div className="eyebrow">THE MUSIC, THE PEOPLE, THE SESSIONS <span className="eyebrow-line"/></div><h1>Every session<br/><em>has a story.</em></h1><p className="hero-copy">A growing map of jazz recordings: who played, what they played, when it was recorded, and when the world first heard it.</p><div className="hero-stats"><div><strong>{recordings.length.toLocaleString()}</strong><span>RECORDINGS INDEXED</span></div><div><strong>{new Set(recordings.flatMap(r => r.credits.map(c => c.personId))).size.toLocaleString()}</strong><span>MUSICIANS CREDITED</span></div><div><strong>{recordings.filter(r => r.reviewStatus === "verified").length.toLocaleString()}</strong><span>REVIEWED ENTRIES</span></div></div></section>
+    <section className="archive-section"><div className="section-heading"><div><div className="eyebrow">THE ARCHIVE <span className="eyebrow-line"/></div><h2>Find a recording<span className="accent">.</span></h2></div><div className="archive-count">{visible.length.toLocaleString()} RESULTS</div></div>
+      <div className="toolbar">
+        <label className="search-box"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search performers, composers, lyricists, or song titles…" aria-label="Search the discography"/><kbd>↵</kbd></label>
+        <label className="search-field"><span>IN</span><select value={searchField} onChange={e => setSearchField(e.target.value as SearchField)} aria-label="Search category"><option value="all">All fields</option><option value="performers">Performers</option><option value="composers">Composers</option><option value="lyricists">Lyricists</option><option value="titles">Song titles</option></select></label>
+        <div className="sort-control"><ArrowUpDown size={15}/><select value={sort} onChange={e => setSort(e.target.value as SortMode)} aria-label="Sort recordings"><option value="title">A–Z title</option><option value="recording">Recording date</option><option value="release">First release</option><option value="shuffle">Shuffle</option></select></div>
+        <label className="verified-toggle"><input type="checkbox" checked={verified} onChange={e => setVerified(e.target.checked)}/><span>Reviewed only</span></label>
+      </div>
+      {visible.length === 0 ? <div className="empty-state"><div className="empty-icon"><Disc3 size={34} strokeWidth={1.2}/></div><div className="eyebrow">THE FIRST GROOVE IS LOADING</div><h3>{query ? "No recordings match that search." : "The archive is being assembled."}</h3><p>{query ? "Try another name or title, choose a different search category, or clear your search." : "The site is live, and its data foundation is in place. The next stage is importing source discographies, reconciling duplicate recordings, and reviewing track-level personnel before entries appear here."}</p>{query && <button className="text-button" onClick={() => setQuery("")}>Clear search →</button>}<div className="pipeline"><div className="pipeline-step done"><span>01</span><div><b>Recording-first data model</b><small>Separate works, performances, and releases</small></div><i>READY</i></div><div className="pipeline-step active"><span>02</span><div><b>Source ingestion & reconciliation</b><small>Bulk discographies, credits, dates, provenance</small></div><i>IN PROGRESS</i></div><div className="pipeline-step"><span>03</span><div><b>Spotify matching & playback</b><small>Candidate matching, review, persistent player</small></div><i>PLANNED</i></div></div></div> : <div className="recording-list">{visible.map((r, i) => {
+        const performers = r.credits.filter(c => c.creditType === "performer" || c.creditType === "leader");
+        const works = r.works ?? [];
+        const legacyWorks = r.credits.filter(c => c.creditType === "composer" || c.creditType === "lyricist");
+        return <article className="record-row" key={r.id}><span className="row-index">{String(i + 1).padStart(3, "0")}</span><button className="row-play" onClick={() => setPlayer(r)} aria-label={"Select " + r.title}><Play size={15} fill="currentColor"/></button><div className="record-main"><h3>{r.title}</h3><p>{performers.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "") + (c.instruments.length ? " — " + c.instruments.join(", ") : "")).join(" · ") || "Personnel pending"}{works.map(work => work.credits.length ? <span className="work-credits" key={work.id}> · {work.title}: {work.credits.map(c => workRoleLabel(c.role) + ": " + c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(", ")}</span> : null)}{legacyWorks.length > 0 && <span className="work-credits"> · {legacyWorks.map(c => (c.creditType === "composer" ? "Music: " : "Lyrics: ") + c.name).join(", ")}</span>}</p></div><div className="record-date"><CalendarDays size={13}/><span>{fmtDate(r.recordingDate.value, r.recordingDate.precision)}</span></div><div className="record-release"><span>FIRST RELEASE</span><b>{fmtDate(r.earliestReleaseDate.value, r.earliestReleaseDate.precision)}</b></div><div className="record-duration">{fmtDuration(r.durationSeconds)}</div><span className={"review-pill " + r.reviewStatus}>{r.reviewStatus === "verified" ? "REVIEWED" : r.reviewStatus === "candidate" ? "CANDIDATE" : "NEEDS REVIEW"}</span></article>;
+      })}</div>}
+    </section>
+    <footer className="footer"><div className="footer-brand">JAZZ RECORDING <b>ATLAS</b></div><span>BUILT FOR THE MUSIC AND THE PEOPLE BEHIND IT.</span><a href="https://github.com/matthew-monaco/jazz-recording-atlas">OPEN SOURCE ↗</a></footer>
+    <div className="player-dock"><div className="player-art"><Disc3 size={22}/></div><div className="player-info"><b>{player?.title ?? "Select a recording to begin"}</b><span>{player ? player.credits.filter(c => c.creditType === "performer" || c.creditType === "leader").map(c => c.name).join(" · ") || "Personnel not yet listed" : "Your listening session lives here"}</span></div>{player?.spotify.status === "matched" && player.spotify.trackId ? <iframe className="spotify-frame" title={"Spotify player: " + player.title} src={"https://open.spotify.com/embed/track/" + player.spotify.trackId + "?utm_source=generator&theme=0"} width="352" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"/> : <div className="player-status">{player?.spotify.status === "not_found" ? "NOT FOUND ON SPOTIFY" : player ? "SPOTIFY MATCH PENDING" : "PLAYER READY"}</div>}</div>
+  </main>;
 }
