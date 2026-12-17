@@ -6,7 +6,7 @@ import time
 import requests
 
 BASE = "https://musicbrainz.org/ws/2"
-MILES_DAVIS_MBID = "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+MILES_DAVIS_MBID = "561d854a-6a28-4aa7-8c99-323e6ce46c2a"
 HEADERS = {"User-Agent": "JazzRecordingAtlas/0.1 (https://github.com/matthew-monaco/jazz-recording-atlas)"}
 
 
