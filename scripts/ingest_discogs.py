@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Conservatively match Discogs track-level credits to MusicBrainz recordings."""
+"""Conservatively match Discogs track-level credits to MusicBrainz recordings.
+
+The monthly dump reader streams gzip data directly from the public S3 object.
+"""
 from __future__ import annotations
 
 import argparse

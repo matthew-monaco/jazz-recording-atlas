@@ -11,10 +11,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install Python dependencies
         run: python -m pip install -r requirements.txt
+      - name: Detect Discogs importer changes
+        id: changed-paths
+        run: |
+          git fetch origin main --depth=1
+          if git diff --name-only origin/main...HEAD | grep -qE '^scripts/(ingest_discogs|parse_discogs)\\.py
+; then
+            echo "discogs=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "discogs=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Test data pipeline
         run: python -m unittest discover -s tests -v
+      - name: Smoke test the live Discogs gzip XML stream
+        if: steps.changed-paths.outputs.discogs == 'true'
+        run: |
+          python - <<'PY'
+          from scripts.ingest_discogs import open_discogs_dump
+
+          with open_discogs_dump() as stream:
+              prefix = stream.read(8192)
+              if not prefix or b"<releases" not in prefix:
+                  raise SystemExit("Discogs response did not yield a valid releases XML stream.")
+              print(f"Discogs live dump smoke test passed; read {len(prefix)} decompressed bytes.")
+          PY
