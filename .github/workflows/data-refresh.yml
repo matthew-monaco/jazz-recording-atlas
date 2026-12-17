@@ -12,6 +12,7 @@ on:
       - "data/schema.sql"
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: catalog-refresh
   cancel-in-progress: false
@@ -56,5 +57,11 @@ jobs:
             echo "Catalog is unchanged."
           else
             git commit -m "Refresh MusicBrainz recording catalog"
+            git fetch origin main
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
+      - name: Trigger Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
