@@ -9,7 +9,6 @@ on:
       - "scripts/ingest_musicbrainz.py"
       - "scripts/export_site.py"
       - "data/schema.sql"
-      - ".github/workflows/data-refresh.yml"
 permissions:
   contents: write
 concurrency:
