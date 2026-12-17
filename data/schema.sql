@@ -9,10 +9,34 @@ CREATE TABLE IF NOT EXISTS work_credit (id TEXT PRIMARY KEY,work_id TEXT NOT NUL
 CREATE TABLE IF NOT EXISTS recording (id TEXT PRIMARY KEY,canonical_title TEXT NOT NULL,duration_ms INTEGER CHECK(duration_ms IS NULL OR duration_ms>0),recording_date TEXT,recording_date_precision TEXT NOT NULL DEFAULT 'unknown' CHECK(recording_date_precision IN('year','month','day','unknown')),recording_date_confidence TEXT NOT NULL DEFAULT 'unknown' CHECK(recording_date_confidence IN('high','medium','low','unknown')),earliest_release_date TEXT,earliest_release_precision TEXT NOT NULL DEFAULT 'unknown' CHECK(earliest_release_precision IN('year','month','day','unknown')),group_id TEXT REFERENCES musical_group(id),label TEXT,review_status TEXT NOT NULL DEFAULT 'candidate' CHECK(review_status IN('verified','needs_review','candidate')),merge_cluster_id TEXT,notes TEXT,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS recording_work (recording_id TEXT NOT NULL REFERENCES recording(id) ON DELETE CASCADE,work_id TEXT NOT NULL REFERENCES musical_work(id),work_order INTEGER NOT NULL DEFAULT 1,relationship TEXT NOT NULL DEFAULT 'performance',PRIMARY KEY(recording_id,work_id,work_order));
 CREATE TABLE IF NOT EXISTS recording_credit (id TEXT PRIMARY KEY,recording_id TEXT NOT NULL REFERENCES recording(id) ON DELETE CASCADE,person_id TEXT NOT NULL REFERENCES person(id),credit_type TEXT NOT NULL CHECK(credit_type IN('leader','performer','composer','arranger','conductor','producer','engineer','other')),credited_as TEXT,role_note TEXT,source_status TEXT NOT NULL DEFAULT 'candidate' CHECK(source_status IN('verified','candidate','disputed')),display_order INTEGER NOT NULL DEFAULT 100,UNIQUE(recording_id,person_id,credit_type,credited_as));
+CREATE TABLE IF NOT EXISTS recording_artist_credit (
+ id TEXT PRIMARY KEY, recording_id TEXT NOT NULL REFERENCES recording(id) ON DELETE CASCADE,
+ artist_mbid TEXT NOT NULL, credited_name TEXT NOT NULL,
+ artist_type TEXT NOT NULL CHECK(artist_type IN('person','group','unknown')),
+ person_id TEXT REFERENCES person(id), group_id TEXT REFERENCES musical_group(id),
+ source_status TEXT NOT NULL DEFAULT 'candidate' CHECK(source_status IN('verified','candidate','disputed')),
+ display_order INTEGER NOT NULL DEFAULT 100,
+ CHECK((artist_type='person' AND person_id IS NOT NULL AND group_id IS NULL)
+ OR (artist_type='group' AND group_id IS NOT NULL AND person_id IS NULL)
+ OR (artist_type='unknown' AND person_id IS NULL AND group_id IS NULL)),
+ UNIQUE(recording_id,artist_mbid,display_order)
+);
 CREATE TABLE IF NOT EXISTS recording_credit_instrument (credit_id TEXT NOT NULL REFERENCES recording_credit(id) ON DELETE CASCADE,instrument_id TEXT NOT NULL REFERENCES instrument(id),PRIMARY KEY(credit_id,instrument_id));
 CREATE TABLE IF NOT EXISTS genre (id TEXT PRIMARY KEY,name TEXT NOT NULL UNIQUE,parent_id TEXT REFERENCES genre(id));
 CREATE TABLE IF NOT EXISTS recording_genre (recording_id TEXT NOT NULL REFERENCES recording(id) ON DELETE CASCADE,genre_id TEXT NOT NULL REFERENCES genre(id),PRIMARY KEY(recording_id,genre_id));
 CREATE TABLE IF NOT EXISTS release (id TEXT PRIMARY KEY,title TEXT NOT NULL,release_date TEXT,release_date_precision TEXT NOT NULL DEFAULT 'unknown' CHECK(release_date_precision IN('year','month','day','unknown')),country TEXT,label TEXT,catalog_number TEXT,format TEXT,musicbrainz_release_id TEXT,discogs_release_id TEXT,notes TEXT);
+CREATE TABLE IF NOT EXISTS release_artist_credit (
+ id TEXT PRIMARY KEY, release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,
+ artist_mbid TEXT NOT NULL, credited_name TEXT NOT NULL,
+ artist_type TEXT NOT NULL CHECK(artist_type IN('person','group','unknown')),
+ person_id TEXT REFERENCES person(id), group_id TEXT REFERENCES musical_group(id),
+ source_status TEXT NOT NULL DEFAULT 'candidate' CHECK(source_status IN('verified','candidate','disputed')),
+ display_order INTEGER NOT NULL DEFAULT 100,
+ CHECK((artist_type='person' AND person_id IS NOT NULL AND group_id IS NULL)
+ OR (artist_type='group' AND group_id IS NOT NULL AND person_id IS NULL)
+ OR (artist_type='unknown' AND person_id IS NULL AND group_id IS NULL)),
+ UNIQUE(release_id,artist_mbid,display_order)
+);
 CREATE TABLE IF NOT EXISTS release_track (id TEXT PRIMARY KEY,release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,recording_id TEXT REFERENCES recording(id),disc_number INTEGER NOT NULL DEFAULT 1,track_number INTEGER NOT NULL,track_title TEXT NOT NULL,duration_ms INTEGER,UNIQUE(release_id,disc_number,track_number));
 CREATE TABLE IF NOT EXISTS external_identifier (id TEXT PRIMARY KEY,entity_type TEXT NOT NULL CHECK(entity_type IN('person','work','recording','release','group')),entity_id TEXT NOT NULL,namespace TEXT NOT NULL,external_id TEXT NOT NULL,source_id TEXT REFERENCES source(id),UNIQUE(namespace,external_id));
 CREATE TABLE IF NOT EXISTS source_assertion (id TEXT PRIMARY KEY,entity_type TEXT NOT NULL,entity_id TEXT NOT NULL,field_name TEXT NOT NULL,asserted_value TEXT NOT NULL,source_id TEXT NOT NULL REFERENCES source(id),source_url TEXT,source_locator TEXT,confidence TEXT NOT NULL DEFAULT 'medium' CHECK(confidence IN('high','medium','low','unknown')),assertion_status TEXT NOT NULL DEFAULT 'candidate' CHECK(assertion_status IN('accepted','candidate','rejected','disputed')),observed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,notes TEXT);
@@ -24,3 +48,6 @@ CREATE INDEX IF NOT EXISTS idx_credit_person ON recording_credit(person_id);
 CREATE INDEX IF NOT EXISTS idx_release_date ON release(release_date);
 CREATE INDEX IF NOT EXISTS idx_assertion_entity ON source_assertion(entity_type,entity_id,field_name);
 CREATE INDEX IF NOT EXISTS idx_release_track_recording ON release_track(recording_id);
+
+CREATE INDEX IF NOT EXISTS idx_recording_artist_credit ON recording_artist_credit(recording_id,display_order);
+CREATE INDEX IF NOT EXISTS idx_release_artist_credit ON release_artist_credit(release_id,display_order);

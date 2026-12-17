@@ -5,7 +5,7 @@ from unittest.mock import Mock, patch
 import requests
 
 from scripts.ingest_musicbrainz import (
-    MusicBrainzClient, SOURCE_ID, artist_credit_entries, choose_exact_artist,
+    MusicBrainzClient, SOURCE_ID, artist_credit_entries, normalize_artist_type, import_recording_artist_credits, choose_exact_artist,
     register_source, stable_id, work_relationship_entries, import_work_relationships,
 )
 
@@ -19,12 +19,41 @@ class MusicBrainzIngestionTests(unittest.TestCase):
         ]
         self.assertEqual(
             artist_credit_entries(credit),
-            [{"id": "abc", "name": "Miles Davis"}, {"id": "def", "name": "Gil Evans"}],
+            [{"id": "abc", "name": "Miles Davis", "entityType": "unknown"}, {"id": "def", "name": "Gil Evans", "entityType": "unknown"}],
         )
 
     def test_artist_credit_handles_missing_data(self):
         self.assertEqual(artist_credit_entries(None), [])
         self.assertEqual(artist_credit_entries([{"name": "Unknown"}]), [])
+
+
+    def test_artist_credit_distinguishes_people_groups_and_unknowns(self):
+        credits = [
+            {"artist": {"id": "person-id", "name": "Bill Evans", "type": "Person"}},
+            {"artist": {"id": "group-id", "name": "Bill Evans Trio", "type": "Group"}},
+            {"artist": {"id": "unknown-id", "name": "Unresolved Act"}},
+            {"artist": {"id": "seed-id", "name": "Thelonious Monk"}},
+        ]
+        entries = artist_credit_entries(credits, {"seed-id": "Person"})
+        self.assertEqual([entry["entityType"] for entry in entries], ["person", "group", "unknown", "person"])
+        self.assertEqual(normalize_artist_type("Orchestra"), "group")
+        self.assertEqual(normalize_artist_type("Person"), "person")
+
+    def test_recording_artist_group_is_not_inserted_as_a_performer(self):
+        db = sqlite3.connect(":memory:")
+        db.executescript(open("data/schema.sql", encoding="utf-8").read())
+        register_source(db)
+        db.execute("INSERT INTO recording(id,canonical_title) VALUES(?,?)", ("rec", "Waltz for Debby"))
+        entries = artist_credit_entries([
+            {"artist": {"id": "trio-mbid", "name": "Bill Evans Trio", "type": "Group"}},
+            {"artist": {"id": "bill-mbid", "name": "Bill Evans", "type": "Person"}},
+        ])
+        self.assertEqual(import_recording_artist_credits(db, "rec", entries), 2)
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM recording_credit").fetchone()[0], 0)
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM musical_group").fetchone()[0], 1)
+        self.assertEqual(db.execute("SELECT artist_type FROM recording_artist_credit ORDER BY display_order").fetchall(), [("group",), ("person",)])
+        self.assertIsNotNone(db.execute("SELECT group_id FROM recording WHERE id='rec'").fetchone()[0])
+        db.close()
 
     def test_exact_artist_resolution_does_not_accept_partial_name(self):
         results = [{"id": "1", "name": "Miles Davis Quartet", "type": "Group"}]
