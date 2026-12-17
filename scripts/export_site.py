@@ -113,7 +113,10 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
             for item in db.execute(
                 """SELECT namespace,external_id FROM external_identifier
                    WHERE entity_type='recording' AND entity_id=?
-                   ORDER BY namespace,external_id""", (row["id"],)
+                   UNION
+                   SELECT namespace,external_id FROM recording_identifier_observation
+                   WHERE recording_id=?
+                   ORDER BY namespace,external_id""", (row["id"], row["id"])
             )
         ]
 

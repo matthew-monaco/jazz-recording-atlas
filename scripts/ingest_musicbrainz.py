@@ -269,6 +269,25 @@ def import_artist_work_relationships(
     return work_count, linked_count
 
 
+
+def import_recording_identifiers(db: sqlite3.Connection, recording_id: str, recording_mbid: str, isrcs: list[str]) -> int:
+    """Preserve per-recording ISRC assertions, including source reuse across recordings."""
+    imported = 0
+    for raw in isrcs or []:
+        value = str(raw).strip().upper()
+        if not value:
+            continue
+        db.execute(
+            """INSERT OR IGNORE INTO recording_identifier_observation
+               (id,recording_id,namespace,external_id,source_id,source_url)
+               VALUES(?,?,?,?,?,?)""",
+            (stable_id("recording-isrc", f"{recording_mbid}:{value}"), recording_id,
+             "isrc", value, SOURCE_ID, f"https://musicbrainz.org/recording/{recording_mbid}"),
+        )
+        imported += 1
+    return imported
+
+
 def person_life_span(artist: dict[str, Any]) -> tuple[str | None, str | None]:
     """Return MusicBrainz birth/death dates when the search result supplies them."""
     span = artist.get("life-span") or {}
@@ -396,7 +415,7 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
                 related = client.get("recording", {
                     "artist": mbid,
                     "limit": per_artist_limit,
-                    "inc": "artist-credits+work-rels+artist-rels",
+                    "inc": "artist-credits+work-rels+artist-rels+isrcs",
                 })
                 recording_relations = {
                     str(recording.get("id")): recording
@@ -440,6 +459,7 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
                     (id,entity_type,entity_id,namespace,external_id,source_id)
                     VALUES(?,?,?,?,?,?)""",
                     (stable_id("recording-xid", recording_mbid), "recording", rid, "musicbrainz-recording", recording_mbid, SOURCE_ID))
+                import_recording_identifiers(db, rid, str(recording_mbid), item.get("isrcs", []))
                 assertions = [("title", title)]
                 if duration_ms is not None:
                     assertions.append(("duration_ms", str(duration_ms)))

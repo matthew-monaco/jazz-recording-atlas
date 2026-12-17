@@ -108,11 +108,21 @@ def candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[di
                     "classification": "strong_identifier_candidate", "mergeEligible": False,
                 })
                 item["evidence"].append("shared_" + namespace + "_identifier")
-                # A shared source identifier is strong evidence, but not proof:
-                # upstream IDs can be misapplied and cannot override performance
-                # distinctions. Keep every pair reviewable and never imply that
-                # identifier equality alone authorizes a merge.
-                item["classification"] = "strong_identifier_candidate"
+                ld, rd = left.get("durationSeconds"), right.get("durationSeconds")
+                corroborated = (
+                    namespace == "isrc"
+                    and key(left.get("title", "")) == key(right.get("title", ""))
+                    and bool(artists(left) & artists(right))
+                    and isinstance(ld, (int, float)) and isinstance(rd, (int, float))
+                    and abs(ld - rd) <= 2
+                )
+                if corroborated:
+                    item["evidence"].extend(["normalized_title", "shared_artist_credit", "close_duration"])
+                    item["classification"] = "high_confidence_duplicate"
+                    item["mergeEligible"] = True
+                else:
+                    # Identifier equality alone is strong evidence, not proof.
+                    item["classification"] = "strong_identifier_candidate"
     return sorted(pairs.values(), key=lambda item: (item["normalizedTitle"], item["recordingIds"]))
 
 def build_report(records: list[dict]) -> dict:
