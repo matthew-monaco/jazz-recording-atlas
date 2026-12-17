@@ -6,7 +6,8 @@ import requests
 
 from scripts.ingest_musicbrainz import (
     MusicBrainzClient, SOURCE_ID, artist_credit_entries, normalize_artist_type, import_recording_artist_credits, choose_exact_artist,
-    register_source, stable_id, work_relationship_entries, import_work_relationships,\n    import_artist_work_relationships,
+    register_source, stable_id, work_relationship_entries, import_work_relationships,
+    import_artist_work_relationships,
 )
 
 
