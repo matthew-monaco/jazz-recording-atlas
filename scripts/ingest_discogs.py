@@ -10,8 +10,12 @@ import sqlite3
 import unicodedata
 import uuid
 from collections import defaultdict
+from contextlib import contextmanager
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, BinaryIO, Iterator
+
+import requests
 
 from scripts.parse_discogs import iter_jazz_releases
 
@@ -100,6 +104,73 @@ def credit_applies_to_position(track_credit: dict, position: str | None, positio
                 if positions.index(start) <= index <= positions.index(end):
                     return True
     return False
+
+
+
+def discogs_dump_url(dump_date: date) -> str:
+    stamp = dump_date.strftime("%Y%m%d")
+    return (
+        "https://discogs-data-dumps.s3.us-west-2.amazonaws.com/"
+        f"data/{dump_date.year}/discogs_{stamp}_releases.xml.gz"
+    )
+
+
+def dump_date_candidates(today: date | None = None) -> list[date]:
+    today = today or datetime.now(timezone.utc).date()
+    current = today.replace(day=1)
+    previous_day = current - timedelta(days=1)
+    previous = previous_day.replace(day=1)
+    return [current, previous]
+
+
+@contextmanager
+def open_discogs_dump(input_path: str | None = None, dump_date: str | None = None):
+    """Open a local dump or stream the newest available official monthly dump."""
+    if input_path:
+        with gzip.open(input_path, "rb") as stream:
+            yield stream
+        return
+
+    if dump_date:
+        try:
+            requested = datetime.strptime(dump_date, "%Y%m%d").date()
+        except ValueError as exc:
+            raise SystemExit("--dump-date must use YYYYMMDD") from exc
+        candidates = [requested]
+    else:
+        candidates = dump_date_candidates()
+
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": "JazzRecordingAtlas/0.1 (https://github.com/matthew-monaco/jazz-recording-atlas)"
+    })
+    last_error = None
+    for candidate in candidates:
+        url = discogs_dump_url(candidate)
+        response = None
+        try:
+            response = session.get(url, stream=True, timeout=(20, 300))
+            if response.status_code in {403, 404}:
+                last_error = f"HTTP {response.status_code} for {url}"
+                response.close()
+                continue
+            response.raise_for_status()
+            response.raw.decode_content = False
+            size = response.headers.get("Content-Length", "unknown")
+            print(f"Streaming Discogs release dump {candidate.isoformat()} ({size} compressed bytes)")
+            with gzip.GzipFile(fileobj=response.raw, mode="rb") as stream:
+                yield stream
+            return
+        except (requests.RequestException, OSError) as exc:
+            last_error = str(exc)
+            if response is not None:
+                response.close()
+            if dump_date:
+                raise
+        finally:
+            if response is not None:
+                response.close()
+    raise RuntimeError(f"Could not open a Discogs monthly releases dump: {last_error}")
 
 
 def build_recording_index(db: sqlite3.Connection) -> tuple[dict[str, list[dict]], dict[str, set[str]]]:
@@ -317,11 +388,12 @@ def import_releases(db: sqlite3.Connection, releases: Iterator[dict]) -> tuple[i
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", required=True, help="Local Discogs releases XML.GZ dump")
+    parser.add_argument("--input", default=None, help="Optional local Discogs releases XML.GZ dump; otherwise stream the latest monthly dump")
+    parser.add_argument("--dump-date", default=None, help="Optional exact dump date (YYYYMMDD) when downloading")
     parser.add_argument("--db", default=str(ROOT / "data" / "atlas.sqlite3"))
     parser.add_argument("--limit", type=int, default=None, help="Optional Jazz release limit for smoke tests")
     args = parser.parse_args()
-    with gzip.open(args.input, "rb") as source, sqlite3.connect(args.db) as db:
+    with open_discogs_dump(args.input, args.dump_date) as source, sqlite3.connect(args.db) as db:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
         releases = iter_jazz_releases(source, args.limit)
