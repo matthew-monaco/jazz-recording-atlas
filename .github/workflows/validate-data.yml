@@ -28,8 +28,16 @@ jobs:
           else
             echo "jtd=false" >> "$GITHUB_OUTPUT"
           fi
+          if printf '%s\n' "$changed" | grep -Fxq "scripts/probe_mb_spotify.py"; then
+            echo "mbspotify=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "mbspotify=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Test data pipeline
         run: python -m unittest discover -s tests -v
       - name: Smoke test the live JTD metadata archive
         if: steps.jtd-paths.outputs.jtd == 'true'
         run: python scripts/ingest_jtd.py --db /tmp/jtd-smoke.sqlite3 --limit 3
+      - name: Probe MusicBrainz Spotify URL relationships
+        if: steps.jtd-paths.outputs.mbspotify == 'true'
+        run: python scripts/probe_mb_spotify.py
