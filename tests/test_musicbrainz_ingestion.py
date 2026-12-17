@@ -1,5 +1,13 @@
+import sqlite3
 import unittest
-from scripts.ingest_musicbrainz import artist_credit_entries, choose_exact_artist, stable_id
+from unittest.mock import Mock, patch
+
+import requests
+
+from scripts.ingest_musicbrainz import (
+    MusicBrainzClient, SOURCE_ID, artist_credit_entries, choose_exact_artist,
+    register_source, stable_id,
+)
 
 
 class MusicBrainzIngestionTests(unittest.TestCase):
@@ -31,6 +39,35 @@ class MusicBrainzIngestionTests(unittest.TestCase):
 
     def test_stable_ids_are_repeatable(self):
         self.assertEqual(stable_id("recording", "mbid"), stable_id("recording", "mbid"))
+
+    def test_registered_source_survives_later_transaction_rollback(self):
+        db = sqlite3.connect(":memory:")
+        db.executescript("""
+            CREATE TABLE source (
+                id TEXT PRIMARY KEY, name TEXT, source_type TEXT, url TEXT,
+                license_name TEXT, terms_url TEXT, attribution_text TEXT, notes TEXT
+            );
+        """)
+        register_source(db)
+        db.rollback()
+        self.assertIsNotNone(db.execute("SELECT id FROM source WHERE id=?", (SOURCE_ID,)).fetchone())
+
+    @patch("scripts.ingest_musicbrainz.time.sleep")
+    @patch("scripts.ingest_musicbrainz.random.uniform", return_value=0)
+    def test_retries_service_unavailable_then_succeeds(self, _jitter, _sleep):
+        client = MusicBrainzClient(max_retries=2)
+        unavailable = Mock(status_code=503, headers={})
+        unavailable.raise_for_status.side_effect = requests.HTTPError("503")
+        success = Mock(status_code=200)
+        success.json.return_value = {"artists": []}
+        client.session.get = Mock(side_effect=[unavailable, success])
+        self.assertEqual(client.get("artist", {"query": "test"}), {"artists": []})
+        self.assertEqual(client.session.get.call_count, 2)
+
+    @patch("scripts.ingest_musicbrainz.time.sleep")
+    def test_honors_retry_after_header(self, _sleep):
+        response = Mock(headers={"Retry-After": "7"})
+        self.assertEqual(MusicBrainzClient._retry_after(response), 7.0)
 
 
 if __name__ == "__main__":

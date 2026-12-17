@@ -8,9 +8,11 @@ imported here remains a candidate until independently reviewed.
 from __future__ import annotations
 
 import argparse
+import random
 import sqlite3
 import time
 import uuid
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
@@ -55,7 +57,6 @@ def choose_exact_artist(results: list[dict[str, Any]], requested: str) -> dict[s
     exact = [a for a in results if " ".join(str(a.get("name", "")).casefold().split()) == wanted]
     if not exact:
         return None
-    # Prefer person entities and jazz-related disambiguations where duplicate names exist.
     exact.sort(key=lambda a: (
         0 if a.get("type") == "Person" else 1,
         0 if "jazz" in str(a.get("disambiguation", "")).casefold() else 1,
@@ -65,26 +66,56 @@ def choose_exact_artist(results: list[dict[str, Any]], requested: str) -> dict[s
 
 
 class MusicBrainzClient:
-    def __init__(self, pause: float = 1.1) -> None:
+    def __init__(self, pause: float = 1.1, max_retries: int = 5) -> None:
         self.pause = max(1.05, pause)
+        self.max_retries = max(0, min(8, max_retries))
         self.last_request = 0.0
         self.session = requests.Session()
         self.session.headers.update({
             "User-Agent": "JazzRecordingAtlas/0.1 (https://github.com/matthew-monaco/jazz-recording-atlas)"
         })
 
+    @staticmethod
+    def _retry_after(response: requests.Response | None) -> float | None:
+        if response is None:
+            return None
+        value = response.headers.get("Retry-After")
+        if not value:
+            return None
+        try:
+            return max(0.0, float(value))
+        except ValueError:
+            try:
+                return max(0.0, (parsedate_to_datetime(value).timestamp() - time.time()))
+            except (TypeError, ValueError, OverflowError):
+                return None
+
     def get(self, entity: str, params: dict[str, Any]) -> dict[str, Any]:
-        wait = self.pause - (time.monotonic() - self.last_request)
-        if wait > 0:
-            time.sleep(wait)
-        response = self.session.get(f"{API}/{entity}", params={**params, "fmt": "json"}, timeout=45)
-        self.last_request = time.monotonic()
-        if response.status_code == 503:
-            time.sleep(max(self.pause, 2.0))
-            response = self.session.get(f"{API}/{entity}", params={**params, "fmt": "json"}, timeout=45)
-            self.last_request = time.monotonic()
-        response.raise_for_status()
-        return response.json()
+        url = f"{API}/{entity}"
+        request_params = {**params, "fmt": "json"}
+        for attempt in range(self.max_retries + 1):
+            wait = self.pause - (time.monotonic() - self.last_request)
+            if wait > 0:
+                time.sleep(wait)
+            response = None
+            try:
+                response = self.session.get(url, params=request_params, timeout=45)
+                self.last_request = time.monotonic()
+                if response.status_code == 429 or response.status_code >= 500:
+                    if attempt >= self.max_retries:
+                        response.raise_for_status()
+                    retry_after = self._retry_after(response)
+                    delay = retry_after if retry_after is not None else min(60.0, 2.0 ** attempt)
+                    time.sleep(max(self.pause, delay) + random.uniform(0, 0.25))
+                    continue
+                response.raise_for_status()
+                return response.json()
+            except (requests.ConnectionError, requests.Timeout):
+                self.last_request = time.monotonic()
+                if attempt >= self.max_retries:
+                    raise
+                time.sleep(max(self.pause, min(60.0, 2.0 ** attempt)) + random.uniform(0, 0.25))
+        raise RuntimeError("MusicBrainz request retry loop exited unexpectedly")
 
 
 def register_source(db: sqlite3.Connection) -> None:
@@ -96,6 +127,8 @@ def register_source(db: sqlite3.Connection) -> None:
         "Data from MusicBrainz; core database data is made available under CC0.",
         "Starter ingestion via the public web service. Verify source-specific terms before combining datasets.",
     ))
+    # Keep the source row durable if a later per-artist transaction rolls back.
+    db.commit()
 
 
 def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], per_artist_limit: int) -> tuple[int, int]:
@@ -110,12 +143,13 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
                 continue
             artist_count += 1
             mbid = artist["id"]
+            person_id = stable_id("person", mbid)
             db.execute("INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",
-                       (stable_id("person", mbid), artist.get("name", requested), mbid))
+                       (person_id, artist.get("name", requested), mbid))
             db.execute("""INSERT OR IGNORE INTO external_identifier
                 (id,entity_type,entity_id,namespace,external_id,source_id)
                 VALUES(?,?,?,?,?,?)""",
-                (stable_id("person-xid", mbid), "person", stable_id("person", mbid), "musicbrainz-artist", mbid, SOURCE_ID))
+                (stable_id("person-xid", mbid), "person", person_id, "musicbrainz-artist", mbid, SOURCE_ID))
 
             found_recordings = client.get("recording", {
                 "query": f"arid:{mbid}", "limit": per_artist_limit,
@@ -148,7 +182,7 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
                 if first_release:
                     assertions.append(("earliest_release_date", first_release))
                 for field, value in assertions:
-                    db.execute("""INSERT INTO source_assertion
+                    db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,confidence,assertion_status)
                         VALUES(?,?,?,?,?,?,?,?,?)""",
                         (stable_id(f"assertion:{field}", recording_mbid), "recording", rid, field,
@@ -184,6 +218,7 @@ def main() -> None:
     parser.add_argument("--per-artist-limit", type=int, default=30)
     parser.add_argument("--artists", nargs="*", default=SEED_ARTISTS)
     parser.add_argument("--pause", type=float, default=1.1)
+    parser.add_argument("--max-retries", type=int, default=5)
     args = parser.parse_args()
     if not 1 <= args.per_artist_limit <= 100:
         raise SystemExit("--per-artist-limit must be between 1 and 100")
@@ -192,7 +227,7 @@ def main() -> None:
     with sqlite3.connect(path) as db:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
-        artists, recordings = ingest(db, MusicBrainzClient(args.pause), args.artists, args.per_artist_limit)
+        artists, recordings = ingest(db, MusicBrainzClient(args.pause, args.max_retries), args.artists, args.per_artist_limit)
     print(f"Resolved {artists} seed artists; imported {recordings} recording candidates.")
 
 
