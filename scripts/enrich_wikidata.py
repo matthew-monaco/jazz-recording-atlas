@@ -142,6 +142,38 @@ class WikidataClient:
                 time.sleep(min(30, 2 ** attempt))
         return []
 
+    def lookup_spotify(self, mbids: list[str]) -> list[dict[str, Any]]:
+        if not mbids:
+            return []
+        query = build_spotify_query(mbids)
+        for attempt in range(self.max_retries + 1):
+            wait = self.pause - (time.monotonic() - self.last_request)
+            if wait > 0:
+                time.sleep(wait)
+            try:
+                response = self.session.post(
+                    ENDPOINT,
+                    params={"timeout": "50s"},
+                    data=query,
+                    headers={"Content-Type": "application/sparql-query"},
+                    timeout=60,
+                )
+                self.last_request = time.monotonic()
+                if response.status_code == 429 or response.status_code >= 500:
+                    if attempt >= self.max_retries:
+                        response.raise_for_status()
+                    retry_after = self._retry_after(response)
+                    time.sleep(retry_after if retry_after is not None else min(30, 2 ** attempt))
+                    continue
+                response.raise_for_status()
+                return response.json().get("results", {}).get("bindings", [])
+            except (requests.ConnectionError, requests.Timeout):
+                self.last_request = time.monotonic()
+                if attempt >= self.max_retries:
+                    raise
+                time.sleep(min(30, 2 ** attempt))
+        return []
+
 
 def register_source(db: sqlite3.Connection) -> None:
     db.execute(
