@@ -47,33 +47,36 @@ def main() -> None:
     session.headers.update(HEADERS)
     response = get_with_retry(
         session,
-        f"{BASE}/recording/",
+        f"{BASE}/url/",
         {
-            "query": f'recording:"So What" AND arid:{MILES_DAVIS_MBID}',
+            "query": 'url_ancestor:"https://open.spotify.com/track" AND relationtype:"free streaming" AND targettype:recording',
             "fmt": "json",
             "limit": 1,
-            "inc": "url-rels",
         },
     )
     result = response.json()
-    recordings = result.get("recordings", [])
-    print(f"Search returned {len(recordings)} recording(s); keys={list(recordings[0]) if recordings else []}")
-    if not recordings:
-        raise SystemExit("MusicBrainz returned no sample recording.")
-    recording = recordings[0]
-    print(f"Search result included {len(recording.get('relations', []))} URL/other relationships.")
+    urls = result.get("urls", [])
+    print(f"Spotify URL search returned {len(urls)} URL(s); keys={list(urls[0]) if urls else []}")
+    if not urls:
+        raise SystemExit("MusicBrainz URL search returned no Spotify track links.")
+    url_entity = urls[0]
+    print(f"Sample URL entity: {url_entity}")
     time.sleep(1.1)
     lookup = get_with_retry(
         session,
-        f"{BASE}/recording/{recording['id']}",
+        f"{BASE}/url/{url_entity['id']}",
         {"fmt": "json", "inc": "url-rels"},
     )
     full = lookup.json()
-    urls = spotify_urls(full)
-    print(f"Lookup included {len(full.get('relations', []))} relationships.")
-    print(f"Spotify track links found: {urls}")
-    if "relations" not in full:
-        raise SystemExit("MusicBrainz lookup did not return URL relationships.")
+    relations = full.get("relations", [])
+    recording_targets = [
+        relation.get("recording", {}).get("id")
+        for relation in relations if relation.get("recording")
+    ]
+    print(f"URL lookup included {len(relations)} relationships; recording targets={recording_targets}")
+    print(f"Spotify resource: {full.get('resource')}")
+    if not relations:
+        raise SystemExit("MusicBrainz URL lookup did not return URL relationships.")
 
 
 if __name__ == "__main__":
