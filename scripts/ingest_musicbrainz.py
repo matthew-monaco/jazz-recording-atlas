@@ -65,9 +65,20 @@ def stable_id(kind: str, value: str) -> str:
     return str(uuid.uuid5(NAMESPACE, f"{kind}:{value}"))
 
 
-def artist_credit_entries(credit: Any) -> list[dict[str, str]]:
-    """Normalize MusicBrainz artist-credit arrays; ignore join-phrase entries."""
+def normalize_artist_type(value: Any) -> str:
+    """Map MusicBrainz artist entity types without treating ensembles as people."""
+    kind = str(value or "").strip().casefold()
+    if kind == "person":
+        return "person"
+    if kind in {"group", "orchestra", "choir"}:
+        return "group"
+    return "unknown"
+
+
+def artist_credit_entries(credit: Any, known_types: dict[str, Any] | None = None) -> list[dict[str, str]]:
+    """Preserve credited artists as typed people, groups, or unresolved entities."""
     result: list[dict[str, str]] = []
+    known_types = known_types or {}
     if not isinstance(credit, list):
         return result
     for item in credit:
@@ -77,8 +88,38 @@ def artist_credit_entries(credit: Any) -> list[dict[str, str]]:
         mbid = artist.get("id")
         name = item.get("name") or artist.get("name")
         if mbid and name:
-            result.append({"id": str(mbid), "name": str(name)})
+            raw_type = artist.get("type") or known_types.get(str(mbid))
+            result.append({"id": str(mbid), "name": str(name), "entityType": normalize_artist_type(raw_type)})
     return result
+
+
+def import_recording_artist_credits(db: sqlite3.Connection, recording_id: str, credits: list[dict[str, str]]) -> int:
+    """Store credited artists separately from individual performance personnel."""
+    imported = 0
+    for order, credit in enumerate(credits, start=1):
+        artist_type = credit["entityType"]
+        person_id = group_id = None
+        if artist_type == "person":
+            person_id = stable_id("person", credit["id"])
+            db.execute("INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",
+                       (person_id, credit["name"], credit["id"]))
+            db.execute("""INSERT OR IGNORE INTO external_identifier
+                (id,entity_type,entity_id,namespace,external_id,source_id) VALUES(?,?,?,?,?,?)""",
+                (stable_id("person-xid", credit["id"]), "person", person_id, "musicbrainz-artist", credit["id"], SOURCE_ID))
+        elif artist_type == "group":
+            group_id = stable_id("group", credit["id"])
+            db.execute("INSERT OR IGNORE INTO musical_group(id,name) VALUES(?,?)", (group_id, credit["name"]))
+            db.execute("""INSERT OR IGNORE INTO external_identifier
+                (id,entity_type,entity_id,namespace,external_id,source_id) VALUES(?,?,?,?,?,?)""",
+                (stable_id("group-xid", credit["id"]), "group", group_id, "musicbrainz-artist", credit["id"], SOURCE_ID))
+            db.execute("UPDATE recording SET group_id=COALESCE(group_id,?) WHERE id=?", (group_id, recording_id))
+        db.execute("""INSERT OR IGNORE INTO recording_artist_credit
+            (id,recording_id,artist_mbid,credited_name,artist_type,person_id,group_id,source_status,display_order)
+            VALUES(?,?,?,?,?,?,?,'candidate',?)""",
+            (stable_id("recording-artist-credit", f"{recording_id}:{credit['id']}"),
+             recording_id, credit["id"], credit["name"], artist_type, person_id, group_id, order))
+        imported += 1
+    return imported
 
 
 def work_relationship_entries(recording: dict[str, Any]) -> list[dict[str, Any]]:
@@ -353,20 +394,8 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
                          value, SOURCE_ID, f"https://musicbrainz.org/recording/{recording_mbid}",
                          "medium", "candidate"))
 
-                credits = artist_credit_entries(item.get("artist-credit"))
-                for order, credit in enumerate(credits, start=1):
-                    person_id = stable_id("person", credit["id"])
-                    db.execute("INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",
-                               (person_id, credit["name"], credit["id"]))
-                    db.execute("""INSERT OR IGNORE INTO external_identifier
-                        (id,entity_type,entity_id,namespace,external_id,source_id)
-                        VALUES(?,?,?,?,?,?)""",
-                        (stable_id("person-xid", credit["id"]), "person", person_id, "musicbrainz-artist", credit["id"], SOURCE_ID))
-                    credit_id = stable_id("recording-credit", f"{recording_mbid}:{credit['id']}")
-                    db.execute("""INSERT OR IGNORE INTO recording_credit
-                        (id,recording_id,person_id,credit_type,credited_as,source_status,display_order)
-                        VALUES(?,?,?,'performer',?,'candidate',?)""",
-                        (credit_id, rid, person_id, credit["name"], order))
+                credits = artist_credit_entries(item.get("artist-credit"), {mbid: artist.get("type")})
+                import_recording_artist_credits(db, rid, credits)
                 related_recording = recording_relations.get(str(recording_mbid))
                 if related_recording:
                     import_work_relationships(db, rid, related_recording)

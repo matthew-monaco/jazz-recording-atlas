@@ -28,3 +28,10 @@ npm run build
 ```
 
 See [docs/architecture.md](docs/architecture.md), [docs/data-model.md](docs/data-model.md), and [docs/sources-and-licensing.md](docs/sources-and-licensing.md) for the model, evidence policy, and source strategy.
+
+
+## Credits and entity types
+
+The catalog keeps individual people, musical groups, recording artist credits, and release/album artist credits distinct. A MusicBrainz recording artist credit is not treated as proof that every named artist performed on the session. It is stored in `recording_artist_credit` with a typed person/group/unresolved identity; only separately sourced individual personnel belong in `recording_credit`. Release-level artist credits have their own `release_artist_credit` relationship. Group names are displayed as a group tag, not as musicians. Unknown artist entity types remain unresolved instead of being guessed.
+
+Title alphabetization ignores leading punctuation, apostrophes, parentheses, and brackets. Numeric-leading titles sort before A–Z; punctuation does not push a title ahead of A.

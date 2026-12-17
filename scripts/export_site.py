@@ -91,6 +91,23 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                WHERE source_assertion.entity_type=? AND source_assertion.entity_id=?
                ORDER BY source.name""", ("recording", row["id"])
         )]
+        artist_credits = []
+        artist_credit_sql = """SELECT rac.*,g.name AS group_name
+                               FROM recording_artist_credit rac
+                               LEFT JOIN musical_group g ON g.id=rac.group_id
+                               WHERE rac.recording_id=? ORDER BY rac.display_order"""
+        group_names = []
+        for credit in db.execute(artist_credit_sql, (row["id"],)):
+            artist_credits.append({
+                "name": credit["credited_name"], "entityType": credit["artist_type"],
+                "personId": credit["person_id"], "groupId": credit["group_id"],
+                "sourceStatus": credit["source_status"],
+            })
+            if credit["artist_type"] == "group" and credit["group_name"]:
+                group_names.append(credit["group_name"])
+        if row["group_name"] and row["group_name"] not in group_names:
+            group_names.insert(0, row["group_name"])
+
         output.append({
             "id": row["id"],
             "title": row["canonical_title"],
@@ -103,7 +120,8 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                 "value": row["earliest_release_date"], "precision": row["earliest_release_precision"],
                 "confidence": "unknown",
             },
-            "groupName": row["group_name"], "label": row["label"],
+            "groupName": " · ".join(dict.fromkeys(group_names)) or None,
+            "artistCredits": artist_credits, "label": row["label"],
             "credits": credits, "works": works, "genres": genres, "provenance": provenance,
             "reviewStatus": row["review_status"],
             "spotify": {

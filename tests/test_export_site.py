@@ -56,6 +56,25 @@ class ExportSearchMetadataTests(unittest.TestCase):
     def tearDown(self):
         self.db.close()
 
+
+    def test_group_artist_credit_exports_as_group_not_personnel(self):
+        self.db.execute(
+            "INSERT INTO musical_group(id,name) VALUES(?,?)",
+            ("g-bill-evans-trio", "Bill Evans Trio"),
+        )
+        self.db.execute(
+            """INSERT INTO recording_artist_credit
+               (id,recording_id,artist_mbid,credited_name,artist_type,group_id,source_status,display_order)
+               VALUES(?,?,?,?,?,?,?,?)""",
+            ("rac-1", "r-1", "mbid-trio", "Bill Evans Trio", "group",
+             "g-bill-evans-trio", "candidate", 1),
+        )
+        recording = export_catalog(self.db)[0]
+        self.assertEqual(recording["groupName"], "Bill Evans Trio")
+        self.assertEqual(recording["artistCredits"][0]["entityType"], "group")
+        self.assertEqual(recording["artistCredits"][0]["name"], "Bill Evans Trio")
+        self.assertEqual([credit["name"] for credit in recording["credits"]], ["Miles Davis"])
+
     def test_export_keeps_performance_and_work_credits_separate(self):
         recording = export_catalog(self.db)[0]
         self.assertEqual([credit["name"] for credit in recording["credits"]], ["Miles Davis"])
