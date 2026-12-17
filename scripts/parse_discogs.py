@@ -131,11 +131,13 @@ def is_jazz_release(record: dict) -> bool:
 
 def iter_jazz_releases(stream: BinaryIO, limit: int | None = None) -> Iterator[dict]:
     emitted = 0
-    for _event, element in ET.iterparse(stream, events=("end",)):
-        if element.tag != "release":
+    context = ET.iterparse(stream, events=("start", "end"))
+    _event, root = next(context)
+    for event, element in context:
+        if event != "end" or element.tag != "release":
             continue
         record = parse_release(element)
-        element.clear()
+        root.remove(element)
         if not is_jazz_release(record):
             continue
         yield record
