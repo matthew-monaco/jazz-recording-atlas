@@ -7,9 +7,12 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-from scripts.ingest_musicbrainz import (
-    MusicBrainzClient, SOURCE_ID, stable_id,
-)
+try:
+    # Running as "python scripts/ingest_release_history.py" puts scripts/
+    # on sys.path; the fallback supports unittest imports from the repo root.
+    from ingest_musicbrainz import MusicBrainzClient, SOURCE_ID, stable_id
+except ModuleNotFoundError:
+    from scripts.ingest_musicbrainz import MusicBrainzClient, SOURCE_ID, stable_id
 
 def date_precision(value: str | None) -> str:
     if not value:
