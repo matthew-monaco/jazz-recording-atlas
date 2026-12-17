@@ -21,7 +21,7 @@ jobs:
         run: |
           git fetch origin main --depth=1
           changed="$(git diff --name-only origin/main...HEAD)"
-          if printf '%s\\n' "$changed" | grep -Fxq "scripts/ingest_jtd.py"; then
+          if printf '%s\n' "$changed" | grep -Fxq "scripts/ingest_jtd.py"; then
             echo "jtd=true" >> "$GITHUB_OUTPUT"
           else
             echo "jtd=false" >> "$GITHUB_OUTPUT"
