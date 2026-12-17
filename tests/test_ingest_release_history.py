@@ -1,0 +1,74 @@
+import sqlite3
+import unittest
+from unittest.mock import Mock
+
+from scripts.ingest_musicbrainz import register_source
+from scripts.ingest_release_history import (
+    import_release_appearance, release_track_entries, browse_artist_releases,
+)
+
+class ReleaseHistoryTests(unittest.TestCase):
+    def setUp(self):
+        self.db=sqlite3.connect(":memory:")
+        self.db.execute("PRAGMA foreign_keys=ON")
+        self.db.executescript(open("data/schema.sql",encoding="utf-8").read())
+        register_source(self.db)
+        self.db.execute("INSERT INTO recording(id,canonical_title) VALUES('recording-local','Blue Train')")
+        self.db.execute("""INSERT INTO external_identifier
+            (id,entity_type,entity_id,namespace,external_id,source_id)
+            VALUES('xid','recording','recording-local','musicbrainz-recording','recording-mbid',?)""",
+            ("musicbrainz-core",))
+        self.db.commit()
+
+    def tearDown(self):
+        self.db.close()
+
+    def release(self):
+        return {
+            "id":"release-mbid","title":"Blue Train","date":"1957-09",
+            "country":"US","label-info":[{"catalog-number":"CL 1093","label":{"name":"Columbia"}}],
+            "media":[{"position":1,"format":"12\\\" Vinyl","tracks":[
+                {"position":1,"title":"Blue Train","length":640000,
+                 "recording":{"id":"recording-mbid","title":"Blue Train","length":639000}},
+                {"position":2,"title":"Moment's Notice","recording":{"id":"unknown-mbid","title":"Moment's Notice"}},
+            ]}],
+        }
+
+    def test_release_tracks_are_linked_to_known_recordings(self):
+        releases, tracks=import_release_appearance(self.db,self.release())
+        self.assertEqual((releases,tracks),(1,2))
+        row=self.db.execute("""SELECT r.title,r.release_date,r.label,r.catalog_number,
+            rt.recording_id,rt.track_number,rt.track_title
+            FROM release_track rt JOIN release r ON r.id=rt.release_id
+            WHERE rt.track_number=1""").fetchone()
+        self.assertEqual(row,("Blue Train","1957-09","Columbia","CL 1093","recording-local",1,"Blue Train"))
+        self.assertIsNone(self.db.execute("SELECT recording_id FROM release_track WHERE track_number=2").fetchone()[0])
+
+    def test_earlier_release_updates_recording_but_later_does_not(self):
+        self.db.execute("UPDATE recording SET earliest_release_date='1960' WHERE id='recording-local'")
+        import_release_appearance(self.db,self.release())
+        self.assertEqual(self.db.execute("SELECT earliest_release_date FROM recording").fetchone()[0],"1957-09")
+        later=self.release(); later["id"]="later"; later["date"]="1962"
+        import_release_appearance(self.db,later)
+        self.assertEqual(self.db.execute("SELECT earliest_release_date FROM recording").fetchone()[0],"1957-09")
+
+    def test_release_track_parser_preserves_disc_and_track_positions(self):
+        entries=release_track_entries(self.release())
+        self.assertEqual((entries[0]["discNumber"],entries[0]["trackNumber"]),(1,1))
+        self.assertEqual(entries[0]["durationMs"],640000)
+
+    def test_browse_queries_release_and_track_artist_credits(self):
+        client=Mock()
+        client.get.side_effect=[
+            {"releases":[{"id":"release-1"}]},
+            {"releases":[{"id":"release-1"},{"id":"release-2"}]},
+        ]
+        result=browse_artist_releases(client,"artist-mbid",100)
+        self.assertEqual({item["id"] for item in result},{"release-1","release-2"})
+        first_params=client.get.call_args_list[0].args[1]
+        second_params=client.get.call_args_list[1].args[1]
+        self.assertEqual(first_params["artist"],"artist-mbid")
+        self.assertEqual(second_params["track_artist"],"artist-mbid")
+
+if __name__=="__main__":
+    unittest.main()

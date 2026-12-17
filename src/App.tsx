@@ -72,6 +72,22 @@ const personnelFor = (recording: Recording) => {
   return [...albumArtistPeople, ...performers.filter(c => !included.has(c.personId))];
 };
 
+const laterReleaseAppearancesFor = (recording: Recording) => {
+  const appearances = recording.releaseAppearances ?? [];
+  if (appearances.length < 2) return [];
+  if (!appearances.some(appearance => appearance.date)) return appearances;
+  const dateKey = (value: string | null) => {
+    if (!value) return "9999-99-99";
+    const parts = value.split("-");
+    return [parts[0] ?? "9999", (parts[1] ?? "00").padStart(2, "0"), (parts[2] ?? "00").padStart(2, "0")].join("-");
+  };
+  let earliestIndex = 0;
+  for (let i = 1; i < appearances.length; i++) {
+    if (dateKey(appearances[i].date) < dateKey(appearances[earliestIndex].date)) earliestIndex = i;
+  }
+  return appearances.filter((_, index) => index !== earliestIndex);
+};
+
 export default function App() {
   const [query, setQuery] = useState("");
   const [searchField, setSearchField] = useState<SearchField>("all");
@@ -102,7 +118,8 @@ export default function App() {
         const albumArtists = albumArtistsFor(r);
         const works = r.works ?? [];
         const legacyWorks = r.credits.filter(c => c.creditType === "composer" || c.creditType === "lyricist");
-        return <article className="record-row" key={r.id}><span className="row-index">{String(i + 1).padStart(3, "0")}</span><button className="row-play" onClick={() => setPlayer(r)} aria-label={"Select " + r.title}><Play size={15} fill="currentColor"/></button><div className="record-main"><h3>{r.title}</h3><p className="record-artist"><span className="credit-label">ALBUM ARTIST</span>{albumArtists.map(c => c.name).join(" / ") || "Artist not listed"}</p><p className="record-personnel"><span className="credit-label">PERSONNEL</span>{performers.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "") + (c.instruments.length ? ", " + c.instruments.join(", ") : "")).join(" · ") || "Personnel pending"}</p>{works.map(work => work.credits.length ? <p className="work-credits" key={work.id}>{work.title}: {work.credits.map(c => workRoleLabel(c.role) + ": " + c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(", ")}</p> : null)}{legacyWorks.length > 0 && <p className="work-credits">{legacyWorks.map(c => (c.creditType === "composer" ? "Music: " : "Lyrics: ") + c.name).join(", ")}</p>}</div><div className="record-date"><CalendarDays size={13}/><span>{fmtDate(r.recordingDate.value, r.recordingDate.precision)}</span></div><div className="record-release"><span>FIRST RELEASE</span><b>{fmtDate(r.earliestReleaseDate.value, r.earliestReleaseDate.precision)}</b></div><div className="record-duration">{fmtDuration(r.durationSeconds)}</div><span className={"review-pill " + r.reviewStatus}>{r.reviewStatus === "verified" ? "REVIEWED" : r.reviewStatus === "candidate" ? "CANDIDATE" : "NEEDS REVIEW"}</span></article>;
+        const laterAppearances = laterReleaseAppearancesFor(r);
+        return <article className="record-row" key={r.id}><span className="row-index">{String(i + 1).padStart(3, "0")}</span><button className="row-play" onClick={() => setPlayer(r)} aria-label={"Select " + r.title}><Play size={15} fill="currentColor"/></button><div className="record-main"><h3>{r.title}</h3><p className="record-artist"><span className="credit-label">ALBUM ARTIST</span>{albumArtists.map(c => c.name).join(" / ") || "Artist not listed"}</p><p className="record-personnel"><span className="credit-label">PERSONNEL</span>{performers.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "") + (c.instruments.length ? ", " + c.instruments.join(", ") : "")).join(" · ") || "Personnel pending"}</p>{works.map(work => work.credits.length ? <p className="work-credits" key={work.id}>{work.title}: {work.credits.map(c => workRoleLabel(c.role) + ": " + c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(", ")}</p> : null)}{legacyWorks.length > 0 && <p className="work-credits">{legacyWorks.map(c => (c.creditType === "composer" ? "Music: " : "Lyrics: ") + c.name).join(", ")}</p>}{laterAppearances.length > 0 && <details className="duplicate-appearances"><summary>Likely duplicates ({laterAppearances.length})</summary><ul>{laterAppearances.map(a => <li key={a.releaseId + ":" + a.discNumber + ":" + a.trackNumber}><b>{a.title}</b> — {fmtDate(a.date, a.datePrecision)}{a.label ? " · " + a.label : ""}{a.catalogNumber ? " · " + a.catalogNumber : ""} · Disc {a.discNumber}, track {a.trackNumber}{a.trackTitle && a.trackTitle !== r.title ? " · " + a.trackTitle : ""}</li>)}</ul></details>}</div><div className="record-date"><CalendarDays size={13}/><span>{fmtDate(r.recordingDate.value, r.recordingDate.precision)}</span></div><div className="record-release"><span>FIRST RELEASE</span><b>{fmtDate(r.earliestReleaseDate.value, r.earliestReleaseDate.precision)}</b></div><div className="record-duration">{fmtDuration(r.durationSeconds)}</div><span className={"review-pill " + r.reviewStatus}>{r.reviewStatus === "verified" ? "REVIEWED" : r.reviewStatus === "candidate" ? "CANDIDATE" : "NEEDS REVIEW"}</span></article>;
       })}</div>}
     </section>
     <footer className="footer"><div className="footer-brand">JAZZ RECORDING <b>ATLAS</b></div><span>BUILT FOR THE MUSIC AND THE PEOPLE BEHIND IT.</span><a href="https://github.com/matthew-monaco/jazz-recording-atlas">OPEN SOURCE ↗</a></footer>

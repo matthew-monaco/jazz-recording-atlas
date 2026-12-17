@@ -66,3 +66,10 @@ body{background:radial-gradient(ellipse at 50% 0%,#29221b 0%,#11100f 47rem)}
 .record-main .record-personnel{color:#aaa69c}
 .record-main .credit-label{display:inline-block;margin-right:8px;color:#b58d61;font:8px 'IBM Plex Mono',monospace;letter-spacing:.09em}
 .record-main .work-credits{display:block;margin-top:3px}
+
+.duplicate-appearances{margin-top:7px;color:#b9aa96;font-size:10px;line-height:1.55}
+.duplicate-appearances summary{display:inline-flex;align-items:center;gap:6px;color:#d4ad78;cursor:pointer;font:9px 'IBM Plex Mono',monospace;letter-spacing:.04em;list-style-position:inside}
+.duplicate-appearances summary:hover{color:#ead0aa}
+.duplicate-appearances ul{margin:7px 0 2px;padding:8px 12px 8px 25px;border-left:1px solid #594632;background:#1b1714}
+.duplicate-appearances li{padding:3px 0;color:#b9aa96}
+.duplicate-appearances li b{color:#e5d8c8;font-weight:600}

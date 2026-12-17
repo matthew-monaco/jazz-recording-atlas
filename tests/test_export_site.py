@@ -75,6 +75,24 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(recording["artistCredits"][0]["name"], "Bill Evans Trio")
         self.assertEqual([credit["name"] for credit in recording["credits"]], ["Miles Davis"])
 
+    def test_export_includes_release_appearances_for_recording(self):
+        self.db.execute(
+            "INSERT INTO release(id,title,release_date,release_date_precision,label,catalog_number,format,country) VALUES(?,?,?,?,?,?,?,?)",
+            ("rel-1", "Blue Train", "1957-09", "month", "Columbia", "CL 1093", "12-inch vinyl", "US"),
+        )
+        self.db.execute(
+            "INSERT INTO release_track(id,release_id,recording_id,disc_number,track_number,track_title,duration_ms) VALUES(?,?,?,?,?,?,?)",
+            ("rt-1", "rel-1", "r-1", 1, 3, "'Round Midnight", 340000),
+        )
+        recording = export_catalog(self.db)[0]
+        self.assertEqual(len(recording["releaseAppearances"]), 1)
+        appearance = recording["releaseAppearances"][0]
+        self.assertEqual(appearance["title"], "Blue Train")
+        self.assertEqual(appearance["date"], "1957-09")
+        self.assertEqual(appearance["label"], "Columbia")
+        self.assertEqual(appearance["catalogNumber"], "CL 1093")
+        self.assertEqual((appearance["discNumber"], appearance["trackNumber"]), (1, 3))
+
     def test_export_keeps_performance_and_work_credits_separate(self):
         recording = export_catalog(self.db)[0]
         self.assertEqual([credit["name"] for credit in recording["credits"]], ["Miles Davis"])
