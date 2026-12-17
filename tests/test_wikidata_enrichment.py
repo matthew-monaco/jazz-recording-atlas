@@ -1,8 +1,10 @@
 import sqlite3
 import unittest
+from unittest.mock import Mock, patch
 
 from scripts.enrich_wikidata import (
-    SOURCE_ID, build_query, enrich, normalize_wikidata_date, precision_name,
+    ENDPOINT, SOURCE_ID, WikidataClient, build_query, enrich,
+    normalize_wikidata_date, precision_name,
 )
 
 
@@ -24,6 +26,23 @@ class WikidataEnrichmentTests(unittest.TestCase):
         self.assertIn("wdt:P434", query)
         self.assertIn('"abc-123"', query)
         self.assertIn("wikibase:timePrecision", query)
+
+    def test_client_uses_v2_post_api(self):
+        client = WikidataClient()
+        response = Mock(status_code=200, headers={})
+        response.json.return_value = {"results": {"bindings": []}}
+        client.session.post = Mock(return_value=response)
+        with patch("scripts.enrich_wikidata.time.sleep"):
+            self.assertEqual(client.lookup(["mbid-1"]), [])
+        args, kwargs = client.session.post.call_args
+        self.assertEqual(args[0], ENDPOINT)
+        self.assertEqual(kwargs["params"], {"timeout": "50s"})
+        self.assertEqual(kwargs["headers"]["Content-Type"], "application/sparql-query")
+        self.assertIn('"mbid-1"', kwargs["data"])
+
+    def test_retry_after_header_is_honored(self):
+        response = Mock(headers={"Retry-After": "7"})
+        self.assertEqual(WikidataClient._retry_after(response), 7.0)
 
     def test_enrichment_fills_missing_dates_and_preserves_existing_conflicts(self):
         db = sqlite3.connect(":memory:")

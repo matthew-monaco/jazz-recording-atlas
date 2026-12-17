@@ -6,13 +6,14 @@ import argparse
 import sqlite3
 import time
 import uuid
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
-ENDPOINT = "https://query.wikidata.org/sparql"
+ENDPOINT = "https://query-next.wikidata.org/sparql"
 SOURCE_ID = "wikidata-structured-data"
 SOURCE_URL = "https://www.wikidata.org/"
 NAMESPACE = uuid.UUID("4a8d3d7d-14c8-4bb8-9f3b-40c71a12c8e7")
@@ -41,7 +42,6 @@ def normalize_wikidata_date(value: str | None, precision: Any = None) -> str | N
         return raw[:7]
     if level == "day" and len(raw) >= 10:
         return raw[:10]
-    # Conservative fallback for malformed or non-standard precision metadata.
     if len(raw) >= 10 and raw[4] == "-" and raw[7] == "-" and raw[5:7] != "00" and raw[8:10] != "00":
         return raw[:10]
     if len(raw) >= 7 and raw[4] == "-" and raw[5:7] != "00":
@@ -88,6 +88,19 @@ class WikidataClient:
             "Accept": "application/sparql-results+json",
         })
 
+    @staticmethod
+    def _retry_after(response: requests.Response) -> float | None:
+        value = response.headers.get("Retry-After")
+        if not value:
+            return None
+        try:
+            return max(0.0, float(value))
+        except ValueError:
+            try:
+                return max(0.0, parsedate_to_datetime(value).timestamp() - time.time())
+            except (TypeError, ValueError, OverflowError):
+                return None
+
     def lookup(self, mbids: list[str]) -> list[dict[str, Any]]:
         if not mbids:
             return []
@@ -97,14 +110,19 @@ class WikidataClient:
             if wait > 0:
                 time.sleep(wait)
             try:
-                response = self.session.get(
-                    ENDPOINT, params={"query": query, "format": "json"}, timeout=90
+                response = self.session.post(
+                    ENDPOINT,
+                    params={"timeout": "50s"},
+                    data=query,
+                    headers={"Content-Type": "application/sparql-query"},
+                    timeout=60,
                 )
                 self.last_request = time.monotonic()
                 if response.status_code == 429 or response.status_code >= 500:
                     if attempt >= self.max_retries:
                         response.raise_for_status()
-                    time.sleep(min(30, 2 ** attempt))
+                    retry_after = self._retry_after(response)
+                    time.sleep(retry_after if retry_after is not None else min(30, 2 ** attempt))
                     continue
                 response.raise_for_status()
                 return response.json().get("results", {}).get("bindings", [])
@@ -125,7 +143,7 @@ def register_source(db: sqlite3.Connection) -> None:
             SOURCE_ID, "Wikidata structured data", "database", SOURCE_URL,
             "CC0 1.0", "https://www.wikidata.org/wiki/Wikidata:Licensing",
             "Structured data from Wikidata (CC0); retain item identifiers and claim references.",
-            "Targeted lookup by MusicBrainz artist ID; not a full Wikidata dump.",
+            "Targeted lookup by MusicBrainz artist ID using the current WDQS v2 endpoint.",
         ),
     )
     db.commit()
