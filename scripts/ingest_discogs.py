@@ -73,6 +73,10 @@ def instrument_names(role: str | None) -> list[str]:
         if not match:
             continue
         value = label or (match.group(1).title() + " Saxophone")
+        if value == "Saxophone" and any(item.endswith("Saxophone") for item in found):
+            continue
+        if value == "Bass" and "Double Bass" in found:
+            continue
         if value not in found:
             found.append(value)
     return found
@@ -239,6 +243,14 @@ def import_credit(
         VALUES(?,?,?,'performer',?,?,'candidate')""",
         (credit_id, recording_id, person_id, credited_as, role),
     )
+    existing_credit = db.execute(
+        """SELECT id FROM recording_credit
+        WHERE recording_id=? AND person_id=? AND credit_type='performer' AND credited_as=?""",
+        (recording_id, person_id, credited_as),
+    ).fetchone()
+    if not existing_credit:
+        return 0
+    credit_id = existing_credit[0]
     for instrument in instruments:
         instrument_id = stable_id("instrument", instrument.casefold())
         db.execute(
