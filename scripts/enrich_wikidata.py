@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import json
+import re
 import sqlite3
 import time
 import uuid
+from collections import defaultdict
+from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
@@ -71,6 +75,16 @@ WHERE {{
 }}
 """
 
+def build_spotify_query(mbids: list[str]) -> str:
+    values = " ".join('"' + mbid.replace('"', '') + '"' for mbid in mbids)
+    return f"""
+SELECT DISTINCT ?mbid ?item ?spotifyId
+WHERE {
+  VALUES ?mbid { {values} }
+  ?item wdt:P4404 ?mbid ;
+        wdt:P2207 ?spotifyId .
+}
+"""
 
 class WikidataClient:
     def __init__(self, pause: float = 1.0, max_retries: int = 3) -> None:
