@@ -16,17 +16,29 @@ def date_precision(value: str | None) -> str:
         return "unknown"
     return "day" if len(value) >= 10 else "month" if len(value) >= 7 else "year" if len(value) >= 4 else "unknown"
 
-def date_key(value: str | None) -> tuple[int, int, int]:
-    if not value:
-        return (9999, 99, 99)
-    parts = value.split("-")
+def is_clearly_earlier(candidate: str | None, current: str | None) -> bool:
+    if not candidate:
+        return False
+    if not current:
+        return True
+    candidate_parts = candidate.split("-")
+    current_parts = current.split("-")
     try:
-        year = int(parts[0])
-        month = int(parts[1]) if len(parts) > 1 else 0
-        day = int(parts[2]) if len(parts) > 2 else 0
-        return (year, month, day)
+        candidate_year, current_year = int(candidate_parts[0]), int(current_parts[0])
+        if candidate_year != current_year:
+            return candidate_year < current_year
+        # Within the same year, require comparable precision before moving
+        # the canonical date; a year-only date cannot displace a known month.
+        if len(candidate_parts) < 2 or len(current_parts) < 2:
+            return False
+        candidate_month, current_month = int(candidate_parts[1]), int(current_parts[1])
+        if candidate_month != current_month:
+            return candidate_month < current_month
+        if len(candidate_parts) < 3 or len(current_parts) < 3:
+            return False
+        return int(candidate_parts[2]) < int(current_parts[2])
     except (ValueError, IndexError):
-        return (9999, 99, 99)
+        return False
 
 def recording_id_for_mbid(db: sqlite3.Connection, mbid: str | None) -> str | None:
     if not mbid:
@@ -126,7 +138,7 @@ def import_release_appearance(db: sqlite3.Connection, release: dict[str, Any]) -
                 (recording_id,),
             ).fetchone()
             current_date = current[0] if current else None
-            if not current_date or date_key(release_date) < date_key(current_date):
+            if is_clearly_earlier(release_date, current_date):
                 db.execute(
                     """UPDATE recording SET earliest_release_date=?,earliest_release_precision=?
                        WHERE id=?""",
