@@ -93,6 +93,18 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(appearance["catalogNumber"], "CL 1093")
         self.assertEqual((appearance["discNumber"], appearance["trackNumber"]), (1, 3))
 
+    def test_export_includes_recording_isrc_observations(self):
+        from scripts.ingest_musicbrainz import SOURCE_ID
+        self.db.execute("INSERT INTO source(id,name,source_type) VALUES(?,?,?)",
+                        (SOURCE_ID, "MusicBrainz Core", "database"))
+        self.db.execute(
+            """INSERT INTO recording_identifier_observation
+               (id,recording_id,namespace,external_id,source_id) VALUES(?,?,?,?,?)""",
+            ("obs-isrc", "r-1", "isrc", "USAAA1234567", SOURCE_ID),
+        )
+        recording = export_catalog(self.db)[0]
+        self.assertIn({"namespace": "isrc", "value": "USAAA1234567"}, recording["externalIdentifiers"])
+
     def test_export_keeps_performance_and_work_credits_separate(self):
         recording = export_catalog(self.db)[0]
         self.assertEqual([credit["name"] for credit in recording["credits"]], ["Miles Davis"])

@@ -7,7 +7,7 @@ import requests
 from scripts.ingest_musicbrainz import (
     MusicBrainzClient, SOURCE_ID, artist_credit_entries, normalize_artist_type, import_recording_artist_credits, choose_exact_artist,
     register_source, stable_id, work_relationship_entries, import_work_relationships,
-    import_artist_work_relationships,
+    import_artist_work_relationships, import_recording_identifiers,
 )
 
 
@@ -182,6 +182,18 @@ class MusicBrainzIngestionTests(unittest.TestCase):
             [("composer",), ("lyricist",)],
         )
         self.assertEqual(db.execute("SELECT COUNT(*) FROM recording_work").fetchone()[0], 1)
+        db.close()
+
+    def test_imports_reused_isrc_for_each_recording(self):
+        db = sqlite3.connect(":memory:")
+        db.executescript(open("data/schema.sql", encoding="utf-8").read())
+        register_source(db)
+        db.executemany("INSERT INTO recording(id,canonical_title) VALUES(?,?)",
+                       [("r1", "Song"), ("r2", "Song")])
+        import_recording_identifiers(db, "r1", "mbid-1", ["usaaa1234567"])
+        import_recording_identifiers(db, "r2", "mbid-2", ["USAAA1234567"])
+        rows = db.execute("SELECT recording_id,external_id FROM recording_identifier_observation ORDER BY recording_id").fetchall()
+        self.assertEqual(rows, [("r1", "USAAA1234567"), ("r2", "USAAA1234567")])
         db.close()
 
     def test_registered_source_survives_later_transaction_rollback(self):

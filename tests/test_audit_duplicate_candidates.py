@@ -29,6 +29,24 @@ class DuplicateCandidateTests(unittest.TestCase):
                  self.record("b","Song (Alternate Take)",180,"1950")]
         self.assertEqual(candidate_pairs(records),[])
 
+    def test_isrc_with_title_artist_and_duration_is_high_confidence(self):
+        ids=[{"namespace":"isrc","value":"USAAA0000001"}]
+        records=[self.record("a","Blue Bossa",300,"1963",ids=ids),
+                 self.record("b","Blue Bossa",301,"1964",ids=ids)]
+        pair=candidate_pairs(records)[0]
+        self.assertEqual(pair["classification"],"high_confidence_duplicate")
+        self.assertTrue(pair["mergeEligible"])
+
+    def test_conflicting_recording_session_dates_prevent_auto_merge(self):
+        ids=[{"namespace":"isrc","value":"USAAA0000002"}]
+        records=[
+            self.record("a","Blue Bossa",300,"1963",ids=ids,recordingDate={"value":"1958-01-01"}),
+            self.record("b","Blue Bossa",301,"1964",ids=ids,recordingDate={"value":"1958-01-02"}),
+        ]
+        pair=candidate_pairs(records)[0]
+        self.assertEqual(pair["classification"],"strong_identifier_candidate")
+        self.assertFalse(pair["mergeEligible"])
+
     def test_shared_recording_identifier_is_strong_candidate(self):
         x=[{"namespace":"musicbrainz-recording","value":"mbid-1"}]
         records=[self.record("a","Song A",None,None,ids=x),
@@ -39,8 +57,8 @@ class DuplicateCandidateTests(unittest.TestCase):
 
     def test_isrc_alone_is_not_auto_merge_eligible(self):
         x=[{"namespace":"isrc","value":"USAAA0000001"}]
-        records=[self.record("a","Song",180,"1950",ids=x),
-                 self.record("b","Song",180,"1951",ids=x)]
+        records=[self.record("a","Song A",180,"1950",ids=x),
+                 self.record("b","Song B",180,"1951",ids=x)]
         pair=candidate_pairs(records)[0]
         self.assertEqual(pair["classification"],"strong_identifier_candidate")
         self.assertFalse(pair["mergeEligible"])

@@ -66,3 +66,15 @@ CREATE INDEX IF NOT EXISTS idx_recording_artist_credit ON recording_artist_credi
 CREATE INDEX IF NOT EXISTS idx_release_artist_credit ON release_artist_credit(release_id,display_order);
 
 CREATE INDEX IF NOT EXISTS idx_group_membership_group ON group_membership(group_id,valid_from,valid_to);
+
+CREATE TABLE IF NOT EXISTS recording_identifier_observation (
+ id TEXT PRIMARY KEY,
+ recording_id TEXT NOT NULL REFERENCES recording(id) ON DELETE CASCADE,
+ namespace TEXT NOT NULL,
+ external_id TEXT NOT NULL,
+ source_id TEXT NOT NULL REFERENCES source(id),
+ source_url TEXT,
+ UNIQUE(recording_id,namespace,external_id)
+);
+CREATE INDEX IF NOT EXISTS idx_recording_identifier_value
+ ON recording_identifier_observation(namespace,external_id);

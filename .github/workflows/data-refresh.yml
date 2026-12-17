@@ -54,7 +54,11 @@ jobs:
           else
             echo "Spotify matching skipped: add SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET repository secrets."
           fi
-      - name: Export candidate recordings
+      - name: Export candidate recordings for duplicate review
+        run: python scripts/export_site.py --include-candidates
+      - name: Merge only high-confidence duplicate performances
+        run: python scripts/merge_confirmed_duplicates.py --db data/atlas.sqlite3 --input src/recordings.json
+      - name: Re-export canonical recordings and release appearances
         run: python scripts/export_site.py --include-candidates
       - name: Audit catalog coverage and quality
         run: python scripts/audit_catalog.py --input src/recordings.json --output catalog-audit.json
