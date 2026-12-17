@@ -75,6 +75,7 @@ const personnelFor = (recording: Recording) => {
 const laterReleaseAppearancesFor = (recording: Recording) => {
   const appearances = recording.releaseAppearances ?? [];
   if (appearances.length < 2) return [];
+  if (!appearances.some(appearance => appearance.date)) return appearances;
   const dateKey = (value: string | null) => {
     if (!value) return "9999-99-99";
     const parts = value.split("-");
