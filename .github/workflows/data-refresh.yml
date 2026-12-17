@@ -10,6 +10,7 @@ on:
       - "scripts/export_site.py"
       - "scripts/audit_catalog.py"
       - "scripts/enrich_wikidata.py"
+      - "scripts/ingest_jtd.py"
       - "data/schema.sql"
 permissions:
   contents: write
@@ -35,6 +36,8 @@ jobs:
         run: python scripts/init_db.py
       - name: Ingest MusicBrainz starter catalog
         run: python scripts/ingest_musicbrainz.py --per-artist-limit 30
+      - name: Enrich piano-trio recordings and session personnel from JTD
+        run: python scripts/ingest_jtd.py
       - name: Enrich musician identities and life dates from Wikidata
         run: python scripts/enrich_wikidata.py --batch-size 80
       - name: Export candidate recordings

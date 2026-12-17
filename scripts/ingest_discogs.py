@@ -7,6 +7,7 @@ import gzip
 import json
 import re
 import sqlite3
+import sys
 import unicodedata
 import uuid
 from collections import defaultdict
@@ -17,9 +18,11 @@ from typing import Any, BinaryIO, Iterator
 
 import requests
 
-from scripts.parse_discogs import iter_jazz_releases
-
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.parse_discogs import iter_jazz_releases
 SOURCE_ID = "discogs-data-dump"
 SOURCE_URL = "https://www.discogs.com/"
 NAMESPACE = uuid.UUID("4a8d3d7d-14c8-4bb8-9f3b-40c71a12c8e7")
