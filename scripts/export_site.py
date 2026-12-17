@@ -117,8 +117,32 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
             )
         ]
 
+        release_appearances = [
+            {
+                "releaseId": item["release_id"], "title": item["release_title"],
+                "date": item["release_date"], "datePrecision": item["release_date_precision"],
+                "label": item["release_label"], "catalogNumber": item["catalog_number"],
+                "format": item["release_format"], "country": item["country"],
+                "discNumber": item["disc_number"], "trackNumber": item["track_number"],
+                "trackTitle": item["track_title"],
+                "durationSeconds": round(item["duration_ms"] / 1000) if item["duration_ms"] else None,
+            }
+            for item in db.execute(
+                """SELECT r.id AS release_id,r.title AS release_title,r.release_date,
+                          r.release_date_precision,r.label AS release_label,r.catalog_number,
+                          r.format AS release_format,r.country,rt.disc_number,rt.track_number,
+                          rt.track_title,rt.duration_ms
+                   FROM release_track rt JOIN release r ON r.id=rt.release_id
+                   WHERE rt.recording_id=?
+                   ORDER BY CASE WHEN r.release_date IS NULL THEN 1 ELSE 0 END,
+                            r.release_date,rt.disc_number,rt.track_number,r.title COLLATE NOCASE""",
+                (row["id"],)
+            )
+        ]
+
         output.append({
             "id": row["id"],
+            "releaseAppearances": release_appearances,
             "externalIdentifiers": external_identifiers,
             "title": row["canonical_title"],
             "durationSeconds": round(row["duration_ms"] / 1000) if row["duration_ms"] else None,

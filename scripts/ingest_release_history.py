@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Import MusicBrainz release appearances for known recording candidates."""
+from __future__ import annotations
+import argparse
+import re
+import sqlite3
+from pathlib import Path
+from typing import Any
+
+from scripts.ingest_musicbrainz import (
+    MusicBrainzClient, SOURCE_ID, stable_id,
+)
+
+def date_precision(value: str | None) -> str:
+    if not value:
+        return "unknown"
+    return "day" if len(value) >= 10 else "month" if len(value) >= 7 else "year" if len(value) >= 4 else "unknown"
+
+def date_key(value: str | None) -> tuple[int, int, int]:
+    if not value:
+        return (9999, 99, 99)
+    parts = value.split("-")
+    try:
+        year = int(parts[0])
+        month = int(parts[1]) if len(parts) > 1 else 0
+        day = int(parts[2]) if len(parts) > 2 else 0
+        return (year, month, day)
+    except (ValueError, IndexError):
+        return (9999, 99, 99)
+
+def recording_id_for_mbid(db: sqlite3.Connection, mbid: str | None) -> str | None:
+    if not mbid:
+        return None
+    row = db.execute(
+        """SELECT entity_id FROM external_identifier
+           WHERE entity_type='recording' AND namespace='musicbrainz-recording' AND external_id=?""",
+        (mbid,),
+    ).fetchone()
+    return row[0] if row else None
+
+def release_track_entries(release: dict[str, Any]) -> list[dict[str, Any]]:
+    entries = []
+    for medium in release.get("media", []) or []:
+        try:
+            disc_number = int(medium.get("position") or 1)
+        except (TypeError, ValueError):
+            disc_number = 1
+        for index, track in enumerate(medium.get("tracks", []) or [], start=1):
+            try:
+                track_number = int(track.get("position") or index)
+            except (TypeError, ValueError):
+                match = re.match(r"\s*(\d+)", str(track.get("number") or ""))
+                track_number = int(match.group(1)) if match else index
+            recording = track.get("recording") or {}
+            length = track.get("length") or recording.get("length")
+            try:
+                duration_ms = int(length) if length is not None and int(length) > 0 else None
+            except (TypeError, ValueError):
+                duration_ms = None
+            title = (track.get("title") or recording.get("title") or "").strip()
+            entries.append({
+                "discNumber": disc_number,
+                "trackNumber": track_number,
+                "trackTitle": title or "Untitled track",
+                "durationMs": duration_ms,
+                "recordingMbid": recording.get("id"),
+            })
+    return entries
+
+def import_release_appearance(db: sqlite3.Connection, release: dict[str, Any]) -> tuple[int, int]:
+    mbid = release.get("id")
+    title = (release.get("title") or "").strip()
+    if not mbid or not title:
+        return (0, 0)
+    release_id = stable_id("release", str(mbid))
+    release_date = release.get("date") or None
+    label_info = release.get("label-info") or []
+    first_label = next((item for item in label_info if (item.get("label") or {}).get("name")), {})
+    label = (first_label.get("label") or {}).get("name")
+    catalog_number = first_label.get("catalog-number")
+    formats = [medium.get("format") for medium in release.get("media", []) or [] if medium.get("format")]
+    db.execute(
+        """INSERT INTO release
+           (id,title,release_date,release_date_precision,country,label,catalog_number,format,musicbrainz_release_id)
+           VALUES(?,?,?,?,?,?,?,?,?)
+           ON CONFLICT(id) DO UPDATE SET
+             title=excluded.title,
+             release_date=COALESCE(release.release_date,excluded.release_date),
+             release_date_precision=CASE WHEN release.release_date IS NULL THEN excluded.release_date_precision ELSE release.release_date_precision END,
+             country=COALESCE(release.country,excluded.country),
+             label=COALESCE(release.label,excluded.label),
+             catalog_number=COALESCE(release.catalog_number,excluded.catalog_number),
+             format=COALESCE(release.format,excluded.format)""",
+        (release_id, title, release_date, date_precision(release_date),
+         release.get("country"), label, catalog_number, " / ".join(dict.fromkeys(formats)) or None, mbid),
+    )
+    db.execute(
+        """INSERT OR IGNORE INTO external_identifier
+           (id,entity_type,entity_id,namespace,external_id,source_id)
+           VALUES(?,?,?,?,?,?)""",
+        (stable_id("release-xid", str(mbid)), "release", release_id,
+         "musicbrainz-release", str(mbid), SOURCE_ID),
+    )
+    inserted = 0
+    for entry in release_track_entries(release):
+        recording_id = recording_id_for_mbid(db, entry["recordingMbid"])
+        track_id = stable_id(
+            "release-track",
+            f"{mbid}:{entry['discNumber']}:{entry['trackNumber']}",
+        )
+        db.execute(
+            """INSERT INTO release_track
+               (id,release_id,recording_id,disc_number,track_number,track_title,duration_ms)
+               VALUES(?,?,?,?,?,?,?)
+               ON CONFLICT(id) DO UPDATE SET
+                 recording_id=COALESCE(excluded.recording_id,release_track.recording_id),
+                 track_title=excluded.track_title,
+                 duration_ms=COALESCE(excluded.duration_ms,release_track.duration_ms)""",
+            (track_id, release_id, recording_id, entry["discNumber"], entry["trackNumber"],
+             entry["trackTitle"], entry["durationMs"]),
+        )
+        inserted += 1
+        if recording_id and release_date:
+            current = db.execute(
+                "SELECT earliest_release_date FROM recording WHERE id=?",
+                (recording_id,),
+            ).fetchone()
+            current_date = current[0] if current else None
+            if not current_date or date_key(release_date) < date_key(current_date):
+                db.execute(
+                    """UPDATE recording SET earliest_release_date=?,earliest_release_precision=?
+                       WHERE id=?""",
+                    (release_date, date_precision(release_date), recording_id),
+                )
+                db.execute(
+                    """INSERT OR IGNORE INTO source_assertion
+                       (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                        source_locator,confidence,assertion_status,notes)
+                       VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                    (stable_id("assertion:earliest-release", f"{recording_id}:{mbid}"),
+                     "recording", recording_id, "earliest_release_date", release_date,
+                     SOURCE_ID, f"https://musicbrainz.org/release/{mbid}",
+                     f"release-track:{entry['discNumber']}:{entry['trackNumber']}",
+                     "medium", "candidate", "Earlier release appearance found in MusicBrainz release tracklist."),
+                )
+    return (1, inserted)
+
+def browse_artist_releases(client: MusicBrainzClient, artist_mbid: str, release_limit: int = 100) -> list[dict[str, Any]]:
+    """Browse both release-level and track-level artist credits."""
+    releases: dict[str, dict[str, Any]] = {}
+    for relation in ("artist", "track_artist"):
+        result = client.get("release", {
+            relation: artist_mbid,
+            "limit": release_limit,
+            "inc": "recordings+media+labels+artist-credits",
+        })
+        for release in result.get("releases", []) or []:
+            if release.get("id"):
+                releases[str(release["id"])] = release
+    return list(releases.values())
+
+def import_catalog_release_history(
+    db: sqlite3.Connection,
+    client: MusicBrainzClient,
+    artist_limit: int = 100,
+    release_limit: int = 100,
+) -> tuple[int, int, int]:
+    artists = db.execute(
+        """SELECT artist_mbid,MAX(credited_name) AS credited_name,COUNT(*) AS credit_count
+           FROM recording_artist_credit
+           WHERE artist_type IN ('person','group')
+           GROUP BY artist_mbid
+           ORDER BY credit_count DESC,credited_name COLLATE NOCASE
+           LIMIT ?""",
+        (artist_limit,),
+    ).fetchall()
+    artist_count = release_count = track_count = 0
+    for artist_mbid, artist_name, _ in artists:
+        try:
+            releases = browse_artist_releases(client, artist_mbid, release_limit)
+            local_releases = local_tracks = 0
+            for release in releases:
+                added_releases, added_tracks = import_release_appearance(db, release)
+                local_releases += added_releases
+                local_tracks += added_tracks
+            db.commit()
+            artist_count += 1
+            release_count += local_releases
+            track_count += local_tracks
+            print(f"OK {artist_name}: {local_releases} releases, {local_tracks} release tracks")
+        except Exception as exc:
+            db.rollback()
+            print(f"WARN {artist_name} ({artist_mbid}): release-history import failed: {exc}")
+    return artist_count, release_count, track_count
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--db", default="data/atlas.sqlite3")
+    parser.add_argument("--artist-limit", type=int, default=100)
+    parser.add_argument("--release-limit", type=int, default=100)
+    parser.add_argument("--pause", type=float, default=1.1)
+    parser.add_argument("--max-retries", type=int, default=5)
+    args = parser.parse_args()
+    if args.artist_limit < 1 or not 1 <= args.release_limit <= 100:
+        raise SystemExit("--artist-limit must be positive and --release-limit must be 1..100")
+    with sqlite3.connect(args.db) as db:
+        db.execute("PRAGMA foreign_keys=ON")
+        db.executescript((Path(__file__).resolve().parents[1] / "data" / "schema.sql").read_text(encoding="utf-8"))
+        artists, releases, tracks = import_catalog_release_history(
+            db, MusicBrainzClient(args.pause, args.max_retries),
+            args.artist_limit, args.release_limit,
+        )
+    print(f"Imported release history for {artists} artists: {releases} releases, {tracks} tracks.")
+
+if __name__ == "__main__":
+    main()

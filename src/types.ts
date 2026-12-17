@@ -20,10 +20,16 @@ export type WorkCredit = {
 };
 export type MusicalWork = { id: string; title: string; credits: WorkCredit[] };
 export type ArtistCredit = { name: string; entityType: "person" | "group" | "unknown"; personId?: string | null; groupId?: string | null; sourceStatus: "verified" | "candidate" | "disputed" };
+export type ReleaseAppearance = {
+  releaseId: string; title: string; date: string | null; datePrecision: DatePrecision;
+  label?: string | null; catalogNumber?: string | null; format?: string | null; country?: string | null;
+  discNumber: number; trackNumber: number; trackTitle: string; durationSeconds: number | null;
+};
 export type Recording = {
   id: string; title: string; durationSeconds: number | null;
   recordingDate: DateEvidence; earliestReleaseDate: DateEvidence;
-  groupName?: string | null; artistCredits?: ArtistCredit[]; label?: string | null; credits: Credit[];
+  groupName?: string | null; artistCredits?: ArtistCredit[]; label?: string | null;
+  releaseAppearances?: ReleaseAppearance[]; credits: Credit[];
   works?: MusicalWork[];
   spotify: { status: "matched" | "not_found" | "pending"; trackId?: string | null; url?: string | null };
   genres: string[]; provenance: string[]; reviewStatus: "verified" | "needs_review" | "candidate";
