@@ -38,7 +38,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
-    if: github.event_name != 'push' || !contains(github.event.head_commit.removed, 'scripts/full-discogs-import.trigger')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -110,15 +109,11 @@ jobs:
               raise SystemExit("Refusing to publish an empty catalog.")
           print(f"Prepared {len(records)} recording candidates.")
           PY
-      - name: Consume one-time full Discogs import trigger
-        if: github.event_name == 'push' && contains(github.event.head_commit.added, 'scripts/full-discogs-import.trigger')
-        run: rm scripts/full-discogs-import.trigger
       - name: Commit refreshed catalog
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/recordings.json
-          git add -A scripts/full-discogs-import.trigger
           if [ -f data/spotify-matches.json ]; then git add data/spotify-matches.json; fi
           if git diff --cached --quiet; then
             echo "Catalog is unchanged."
