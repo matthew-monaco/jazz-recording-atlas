@@ -258,17 +258,12 @@ def resolve_person(
     if not name:
         return None
     artist_id = str(credit.get("discogs_artist_id") or "").strip()
-    # Prefer an established Discogs identity mapping over name matching. Names
-    # alone are not globally unique, and a Discogs artist ID is the strongest
-    # identity key available in this source.
+    mapped = None
     if artist_id:
         mapped = db.execute(
-            """SELECT entity_id FROM external_identifier
-            WHERE entity_type='person' AND namespace='discogs-artist' AND external_id=?""",
+            "SELECT entity_id FROM external_identifier WHERE entity_type='person' AND namespace='discogs-artist' AND external_id=?",
             (artist_id,),
         ).fetchone()
-    else:
-        mapped = None
     if mapped:
         person_id = mapped[0]
     else:
@@ -278,35 +273,20 @@ def resolve_person(
         elif len(existing) > 1:
             return None
         elif artist_id:
-        person_id = stable_id("discogs-person", artist_id)
-        db.execute(
-            "INSERT OR IGNORE INTO person(id,canonical_name) VALUES(?,?)",
-            (person_id, name),
-        )
-        person_index[normalize_name(name)].add(person_id)
-    else:
-        person_id = stable_id("discogs-person-name", normalize_name(name))
-        db.execute(
-            "INSERT OR IGNORE INTO person(id,canonical_name) VALUES(?,?)",
-            (person_id, name),
-        )
-        person_index[normalize_name(name)].add(person_id)
+            person_id = stable_id("discogs-person", artist_id)
+            db.execute("INSERT OR IGNORE INTO person(id,canonical_name) VALUES(?,?)", (person_id, name))
+            person_index[normalize_name(name)].add(person_id)
+        else:
+            person_id = stable_id("discogs-person-name", normalize_name(name))
+            db.execute("INSERT OR IGNORE INTO person(id,canonical_name) VALUES(?,?)", (person_id, name))
+            person_index[normalize_name(name)].add(person_id)
     if artist_id:
         db.execute(
-            """INSERT OR IGNORE INTO external_identifier
-            (id,entity_type,entity_id,namespace,external_id,source_id)
-            VALUES(?,?,?,?,?,?)""",
-            (stable_id("discogs-artist-xid", artist_id), "person", person_id,
-             "discogs-artist", artist_id, SOURCE_ID),
+            "INSERT OR IGNORE INTO external_identifier (id,entity_type,entity_id,namespace,external_id,source_id) VALUES(?,?,?,?,?,?)",
+            (stable_id("discogs-artist-xid", artist_id), "person", person_id, "discogs-artist", artist_id, SOURCE_ID),
         )
-    if name:
-        db.execute(
-            "INSERT OR IGNORE INTO person_alias(person_id,alias,source_id) VALUES(?,?,?)",
-            (person_id, name, SOURCE_ID),
-        )
+    db.execute("INSERT OR IGNORE INTO person_alias(person_id,alias,source_id) VALUES(?,?,?)", (person_id, name, SOURCE_ID))
     return person_id
-
-
 def import_credit(
     db: sqlite3.Connection,
     recording_id: str,
