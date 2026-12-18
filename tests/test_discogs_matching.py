@@ -97,6 +97,28 @@ class DiscogsMatchingTests(unittest.TestCase):
         self.assertEqual(resolved, "p1")
         self.assertEqual(db.execute("SELECT COUNT(*) FROM person").fetchone()[0], 1)
 
+    def test_distinct_discogs_artist_ids_are_not_merged_by_name(self):
+        db = sqlite3.connect(":memory:")
+        schema = Path(__file__).resolve().parents[1] / "data" / "schema.sql"
+        db.executescript(schema.read_text(encoding="utf-8"))
+        db.execute("INSERT INTO source(id,name,source_type) VALUES('discogs-data-dump','Discogs','database')")
+        db.execute("INSERT INTO person(id,canonical_name) VALUES('existing','John Smith')")
+        person_index = {"john smith": {"existing"}}
+        resolved = resolve_person(
+            db, {"name": "John Smith", "discogs_artist_id": "artist-456"}, person_index
+        )
+        self.assertNotEqual(resolved, "existing")
+        self.assertEqual(
+            db.execute("SELECT COUNT(*) FROM person WHERE canonical_name='John Smith'").fetchone()[0],
+            2,
+        )
+        self.assertEqual(
+            db.execute(
+                "SELECT entity_id FROM external_identifier WHERE namespace='discogs-artist' AND external_id='artist-456'"
+            ).fetchone()[0],
+            resolved,
+        )
+
     def test_import_adds_only_track_level_performer_credits(self):
         db = sqlite3.connect(":memory:")
         schema = Path(__file__).resolve().parents[1] / "data" / "schema.sql"
