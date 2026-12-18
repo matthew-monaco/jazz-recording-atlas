@@ -2,7 +2,7 @@
 """Generate pairwise, take-aware duplicate candidates; never merges automatically."""
 from __future__ import annotations
 import argparse, json, re, unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
@@ -178,7 +178,13 @@ def main():
     records = json.loads(Path(args.input).read_text(encoding="utf-8"))
     report = build_report(records)
     Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Found {report['candidatePairCount']} pair candidates; no merges performed.")
+    classifications = Counter(pair["classification"] for pair in report["pairs"])
+    print(
+        f"Found {report['candidatePairCount']} pair candidates across "
+        f"{report['candidateRecordingCount']} recordings; no merges performed."
+    )
+    for classification, count in sorted(classifications.items()):
+        print(f"  {classification}: {count}")
 
 if __name__ == "__main__":
     main()
