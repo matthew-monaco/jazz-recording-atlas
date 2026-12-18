@@ -6,6 +6,57 @@ import type { Recording, WorkCredit } from "./types";
 type SortMode = "shuffle" | "title" | "recording" | "release";
 type SearchField = "all" | "performers" | "composers" | "lyricists" | "titles";
 
+type SearchSuggestion = { id: string; label: string; detail: string; count: number; matchKeys: string[] };
+const personSuggestions: SearchSuggestion[] = (() => {
+  const map = new Map<string, SearchSuggestion>();
+  const add = (id: string, label: string, detail: string, keys: string[]) => {
+    const current = map.get(id);
+    if (current) { current.count += 1; current.matchKeys.push(...keys); if (!current.detail && detail) current.detail = detail; }
+    else map.set(id, { id, label, detail, count: 1, matchKeys: keys });
+  };
+  for (const r of recordings) {
+    for (const artist of r.artistCredits ?? []) {
+      if (artist.entityType === "group") add("group:" + (artist.groupId || normalize(artist.name)), artist.name, "Group", [artist.name]);
+      else if (artist.entityType === "person") {
+        const credit = r.credits.find(x => x.creditType === "performer" && ((artist.personId && x.personId === artist.personId) || normalize(x.name) === normalize(artist.name)));
+        add("person:" + (artist.personId || credit?.personId || normalize(artist.name)), artist.name, [credit?.lifeDates, ...(credit?.instruments ?? [])].filter(Boolean).join(", "), [artist.name, ...(credit?.aliases ?? [])]);
+      } else add("artist:" + normalize(artist.name), artist.name, "Artist", [artist.name]);
+    }
+    for (const credit of r.credits.filter(x => x.creditType === "performer")) {
+      add("person:" + credit.personId, credit.name, [credit.lifeDates, ...credit.instruments].filter(Boolean).join(", "), [credit.name, ...credit.aliases]);
+    }
+  }
+  return [...map.values()].sort((x,y) => y.count - x.count || x.label.localeCompare(y.label));
+})();
+const writerSuggestions: SearchSuggestion[] = (() => {
+  const map = new Map<string, SearchSuggestion>();
+  const add = (credit: {personId: string; name: string; aliases?: string[]; lifeDates?: string}) => {
+    const id = credit.personId || normalize(credit.name), current = map.get(id);
+    if (current) current.count += 1;
+    else map.set(id, { id, label: credit.name, detail: credit.lifeDates ?? "", count: 1, matchKeys: [credit.name, ...(credit.aliases ?? [])] });
+  };
+  for (const r of recordings) {
+    for (const w of r.works ?? []) for (const x of w.credits) if (x.role === "composer" || x.role === "lyricist") add(x);
+    for (const x of r.credits) if (x.creditType === "composer" || x.creditType === "lyricist") add(x);
+  }
+  return [...map.values()].sort((x,y) => y.count - x.count || x.label.localeCompare(y.label));
+})();
+const titleSuggestions: SearchSuggestion[] = (() => {
+  const map = new Map<string, SearchSuggestion>();
+  for (const r of recordings) {
+    const key = normalize(r.title), current = map.get(key);
+    if (current) current.count += 1;
+    else map.set(key, { id: key, label: r.title, detail: "", count: 1, matchKeys: [r.title] });
+  }
+  return [...map.values()].sort((x,y) => y.count - x.count || x.label.localeCompare(y.label));
+})();
+const rankedSuggestions = (items: SearchSuggestion[], query: string) => {
+  const q = normalize(query);
+  if (!q) return [];
+  return items.filter(x => [x.label, ...x.matchKeys].some(v => normalize(v).startsWith(q))).slice(0, 5);
+};
+
+
 const fmtDate = (v: string | null, p: string) => !v ? "Date unknown" : p === "year" ? v.slice(0, 4) : p === "month" ? v.slice(0, 7) : v;
 const fmtDuration = (s: number | null) => s == null ? "—" : Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 const hash = (v: string) => { let h = 0; for (const c of v) h = Math.imul(31, h) + c.charCodeAt(0) | 0; return Math.abs(h); };
@@ -94,8 +145,11 @@ const laterReleaseAppearancesFor = (recording: Recording) => {
 };
 
 export default function App() {
-  const [query, setQuery] = useState("");
-  const [searchField, setSearchField] = useState<SearchField>("all");
+  const [artistInput, setArtistInput] = useState("");
+  const [selectedArtists, setSelectedArtists] = useState<SearchSuggestion[]>([]);
+  const [writerInput, setWriterInput] = useState("");
+  const [selectedWriters, setSelectedWriters] = useState<SearchSuggestion[]>([]);
+  const [titleQuery, setTitleQuery] = useState("");
   const [instrumentFilter, setInstrumentFilter] = useState("all");
   const [sort, setSort] = useState<SortMode>("title");
   const [player, setPlayer] = useState<Recording | null>(null);
@@ -107,27 +161,44 @@ export default function App() {
   const personLink = (personId: string, name: string, suffix = "") => <button className="person-link" onClick={() => { setSelectedPersonId(personId); window.scrollTo({ top: 0, behavior: "smooth" }); }} title={"View " + name + " profile"}>{name}{suffix}</button>;
 
 
+  const artistMatches = (r: Recording, selected: SearchSuggestion) => {
+    const keys = new Set<string>();
+    for (const x of r.artistCredits ?? []) keys.add((x.entityType === "group" ? "group:" + (x.groupId || normalize(x.name)) : x.entityType === "person" ? "person:" + (x.personId || normalize(x.name)) : "artist:" + normalize(x.name)));
+    for (const x of r.credits.filter(x => x.creditType === "performer")) keys.add("person:" + x.personId);
+    return keys.has(selected.id) || selected.matchKeys.some(k => [...(r.artistCredits ?? []).map(x => x.name), ...r.credits.filter(x => x.creditType === "performer").flatMap(x => [x.name, ...x.aliases])].some(v => normalize(v) === normalize(k)));
+  };
+  const writerMatches = (r: Recording, selected: SearchSuggestion) => {
+    const credits = [...(r.works ?? []).flatMap(w => w.credits.filter(x => x.role === "composer" || x.role === "lyricist")), ...r.credits.filter(x => x.creditType === "composer" || x.creditType === "lyricist")];
+    return credits.some(x => x.personId === selected.id || normalize(x.name) === normalize(selected.label) || (x.aliases ?? []).some(alias => selected.matchKeys.some(k => normalize(alias) === normalize(k))));
+  };
+  const artistOptions = rankedSuggestions(personSuggestions, artistInput).filter(x => !selectedArtists.some(s => s.id === x.id));
+  const writerOptions = rankedSuggestions(writerSuggestions, writerInput).filter(x => !selectedWriters.some(s => s.id === x.id));
+  const titleOptions = rankedSuggestions(titleSuggestions, titleQuery).filter(x => normalize(x.label) !== normalize(titleQuery)).slice(0, 5);
+
   const visible = useMemo(() => {
-    const rows = recordings.filter(r => matchesQuery(r, query, searchField) && (!verified || r.reviewStatus === "verified") && (instrumentFilter === "all" || r.credits.some(c => c.creditType === "performer" && c.instruments.includes(instrumentFilter))));
+    const rows = recordings.filter(r => selectedArtists.every(x => artistMatches(r, x)) && selectedWriters.every(x => writerMatches(r, x)) && (!titleQuery || normalize(r.title).includes(normalize(titleQuery))) && (!verified || r.reviewStatus === "verified") && (instrumentFilter === "all" || r.credits.some(c => c.creditType === "performer" && c.instruments.includes(instrumentFilter))));
     if (sort === "shuffle") return [...rows].sort((a, b) => hash(a.id) - hash(b.id));
     return [...rows].sort((a, b) => sort === "title" ? titleSortKey(a.title).localeCompare(titleSortKey(b.title), undefined, {numeric:true}) :
       ((sort === "recording" ? a.recordingDate.value : a.earliestReleaseDate.value) ?? "9999").localeCompare(
         (sort === "recording" ? b.recordingDate.value : b.earliestReleaseDate.value) ?? "9999"));
-  }, [query, searchField, instrumentFilter, sort, verified]);
+  }, [selectedArtists, selectedWriters, titleQuery, instrumentFilter, sort, verified]);
 
   return <main className="app-shell">
     <header className="topbar"><a className="brand" href="#top"><span className="brand-mark"><AudioLines size={19}/></span><span>JAZZ RECORDING <b>ATLAS</b></span></a><div className="top-meta"><span className="live-dot"/><span>AN OPEN DISCOGRAPHY PROJECT</span><a href="https://github.com/matthew-monaco/jazz-recording-atlas" target="_blank" rel="noreferrer">GITHUB <ExternalLink size={12}/></a></div></header>
     <section className="hero" id="top"><div className="hero-stats"><div><strong>{recordings.length.toLocaleString()}</strong><span>RECORDINGS INDEXED</span></div><div><strong>{new Set(recordings.flatMap(r => r.credits.filter(c => c.creditType === "performer").map(c => c.personId))).size.toLocaleString()}</strong><span>MUSICIANS CREDITED</span></div><div><strong>{recordings.filter(r => r.reviewStatus === "verified").length.toLocaleString()}</strong><span>REVIEWED ENTRIES</span></div></div></section>
     {selectedPersonId && selectedPerson ? <section className="person-profile"><button className="text-button profile-back" onClick={() => setSelectedPersonId(null)}>← Back to archive</button><div className="eyebrow">MUSICIAN PROFILE <span className="eyebrow-line"/></div><h2>{selectedPerson.name}<span className="accent">.</span></h2>{selectedPerson.lifeDates && <p className="profile-life-dates">{selectedPerson.lifeDates}</p>}<div className="profile-stats"><div><strong>{selectedPersonRecordings.length}</strong><span>RECORDINGS CREDITED</span></div><div><strong>{selectedPersonInstruments.length}</strong><span>INSTRUMENTS</span></div></div>{selectedPersonInstruments.length > 0 && <p className="profile-instruments"><span className="credit-label">INSTRUMENTS</span>{selectedPersonInstruments.join(" · ")}</p>}<h3>Recordings in the archive</h3><div className="profile-recordings">{selectedPersonRecordings.slice().sort((x,y) => (x.recordingDate.value ?? "9999").localeCompare(y.recordingDate.value ?? "9999")).map(r => { const credit = r.credits.find(c => c.personId === selectedPersonId && c.creditType === "performer"); return <article key={r.id}><b>{r.title}</b><span>{fmtDate(r.recordingDate.value, r.recordingDate.precision)} · {credit?.instruments.join(", ") || "Instrument not specified"} · {r.reviewStatus.replace("_", " ")}</span></article>; })}</div></section> : null}
     <section className="archive-section"><div className="section-heading"><div><div className="eyebrow">THE ARCHIVE <span className="eyebrow-line"/></div><h2>Find a recording<span className="accent">.</span></h2></div><div className="archive-count">{visible.length.toLocaleString()} RESULTS</div></div>
+      <div className="search-grid">
+        <div className="autocomplete-field"><label>ARTISTS</label><div className="search-box"><Search size={17}/><div className="selected-chips">{selectedArtists.map(x => <button key={x.id} className="search-chip" onClick={() => setSelectedArtists(old => old.filter(y => y.id !== x.id))}>{x.label} <span>×</span></button>)}<input value={artistInput} onChange={e => setArtistInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && artistOptions[0]) { setSelectedArtists(old => [...old, artistOptions[0]]); setArtistInput(""); } }} placeholder="Find performers or groups…" aria-label="Search artists"/></div></div>{artistOptions.length > 0 && <div className="suggestion-list">{artistOptions.map(x => <button key={x.id} onClick={() => { setSelectedArtists(old => [...old, x]); setArtistInput(""); }}><span><b>{x.label}</b>{x.detail && <small>{x.detail}</small>}</span><em>{x.count.toLocaleString()} recordings</em></button>)}</div>}</div>
+        <div className="autocomplete-field"><label>COMPOSERS / LYRICISTS</label><div className="search-box"><Search size={17}/><div className="selected-chips">{selectedWriters.map(x => <button key={x.id} className="search-chip" onClick={() => setSelectedWriters(old => old.filter(y => y.id !== x.id))}>{x.label} <span>×</span></button>)}<input value={writerInput} onChange={e => setWriterInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && writerOptions[0]) { setSelectedWriters(old => [...old, writerOptions[0]]); setWriterInput(""); } }} placeholder="Find composers or lyricists…" aria-label="Search composers and lyricists"/></div></div>{writerOptions.length > 0 && <div className="suggestion-list">{writerOptions.map(x => <button key={x.id} onClick={() => { setSelectedWriters(old => [...old, x]); setWriterInput(""); }}><span><b>{x.label}</b>{x.detail && <small>{x.detail}</small>}</span><em>{x.count.toLocaleString()} recordings</em></button>)}</div>}</div>
+        <div className="autocomplete-field"><label>SONG NAME</label><div className="search-box"><Search size={17}/><input value={titleQuery} onChange={e => setTitleQuery(e.target.value)} placeholder="Find a song title…" aria-label="Search song titles"/>{titleQuery && <button className="clear-search" onClick={() => setTitleQuery("")}>×</button>}</div>{titleOptions.length > 0 && <div className="suggestion-list">{titleOptions.map(x => <button key={x.id} onClick={() => setTitleQuery(x.label)}><span><b>{x.label}</b></span><em>{x.count.toLocaleString()} appearances</em></button>)}</div>}</div>
+      </div>
       <div className="toolbar">
-        <label className="search-box"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search performers, composers, lyricists, or song titles…" aria-label="Search the discography"/><kbd>↵</kbd></label>
-        <label className="search-field"><span>IN</span><select value={searchField} onChange={e => setSearchField(e.target.value as SearchField)} aria-label="Search category"><option value="all">All fields</option><option value="performers">Performers</option><option value="composers">Composers</option><option value="lyricists">Lyricists</option><option value="titles">Song titles</option></select></label>
         <label className="instrument-filter"><span>INSTRUMENT</span><select value={instrumentFilter} onChange={e => setInstrumentFilter(e.target.value)} aria-label="Filter by instrument"><option value="all">All instruments</option>{instrumentOptions.map(instrument => <option key={instrument} value={instrument}>{instrument}</option>)}</select></label>
         <div className="sort-control"><ArrowUpDown size={15}/><select value={sort} onChange={e => setSort(e.target.value as SortMode)} aria-label="Sort recordings"><option value="title">A–Z title</option><option value="recording">Recording date</option><option value="release">First release</option><option value="shuffle">Shuffle</option></select></div>
         <label className="verified-toggle"><input type="checkbox" checked={verified} onChange={e => setVerified(e.target.checked)}/><span>Reviewed only</span></label>
       </div>
-      {visible.length === 0 ? <div className="empty-state"><div className="empty-icon"><Disc3 size={34} strokeWidth={1.2}/></div><div className="eyebrow">THE FIRST GROOVE IS LOADING</div><h3>{query ? "No recordings match that search." : "The archive is being assembled."}</h3><p>{query ? "Try another name or title, choose a different search category, or clear your search." : "The site is live, and its data foundation is in place. The next stage is importing source discographies, reconciling duplicate recordings, and reviewing track-level personnel before entries appear here."}</p>{query && <button className="text-button" onClick={() => setQuery("")}>Clear search →</button>}<div className="pipeline"><div className="pipeline-step done"><span>01</span><div><b>Recording-first data model</b><small>Separate works, performances, and releases</small></div><i>READY</i></div><div className="pipeline-step active"><span>02</span><div><b>Source ingestion & reconciliation</b><small>Bulk discographies, credits, dates, provenance</small></div><i>IN PROGRESS</i></div><div className="pipeline-step"><span>03</span><div><b>Spotify matching & playback</b><small>Candidate matching, review, persistent player</small></div><i>PLANNED</i></div></div></div> : <div className="recording-list">{visible.map((r, i) => {
+      {visible.length === 0 ? <div className="empty-state"><div className="empty-icon"><Disc3 size={34} strokeWidth={1.2}/></div><div className="eyebrow">THE FIRST GROOVE IS LOADING</div><h3>{(artistInput || writerInput || titleQuery || selectedArtists.length || selectedWriters.length) ? "No recordings match those filters." : "The archive is being assembled."}</h3><p>{(artistInput || writerInput || titleQuery || selectedArtists.length || selectedWriters.length) ? "Try adjusting or removing one of the selected filters." : "The site is live, and its data foundation is in place. The next stage is importing source discographies, reconciling duplicate recordings, and reviewing track-level personnel before entries appear here."}</p>{(titleQuery || selectedArtists.length || selectedWriters.length) && <button className="text-button" onClick={() => { setTitleQuery(""); setSelectedArtists([]); setSelectedWriters([]); }}>Clear search →</button>}<div className="pipeline"><div className="pipeline-step done"><span>01</span><div><b>Recording-first data model</b><small>Separate works, performances, and releases</small></div><i>READY</i></div><div className="pipeline-step active"><span>02</span><div><b>Source ingestion & reconciliation</b><small>Bulk discographies, credits, dates, provenance</small></div><i>IN PROGRESS</i></div><div className="pipeline-step"><span>03</span><div><b>Spotify matching & playback</b><small>Candidate matching, review, persistent player</small></div><i>PLANNED</i></div></div></div> : <div className="recording-list">{visible.map((r, i) => {
         const performers = personnelFor(r);
         const albumArtists = albumArtistsFor(r);
         const works = r.works ?? [];
