@@ -6,6 +6,16 @@ import type { Recording, WorkCredit } from "./types";
 type SortMode = "shuffle" | "title" | "recording" | "release";
 type SearchField = "all" | "performers" | "composers" | "lyricists" | "titles";
 
+const fmtDate = (v: string | null, p: string) => !v ? "Date unknown" : p === "year" ? v.slice(0, 4) : p === "month" ? v.slice(0, 7) : v;
+const fmtDuration = (s: number | null) => s == null ? "—" : Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const hash = (v: string) => { let h = 0; for (const c of v) h = Math.imul(31, h) + c.charCodeAt(0) | 0; return Math.abs(h); };
+const normalize = (value: string) => value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const titleSortKey = (value: string) => {
+  const normalized = value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase();
+  const significant = normalized.replace(/^[^\p{L}\p{N}]+/u, "");
+  return (/^\p{N}/u.test(significant) ? "0 " : "1 ") + significant;
+};
+
 type SearchSuggestion = { id: string; label: string; detail: string; count: number; matchKeys: string[] };
 const personSuggestions: SearchSuggestion[] = (() => {
   const map = new Map<string, SearchSuggestion>();
@@ -56,16 +66,6 @@ const rankedSuggestions = (items: SearchSuggestion[], query: string) => {
   return items.filter(x => [x.label, ...x.matchKeys].some(v => normalize(v).startsWith(q))).slice(0, 5);
 };
 
-
-const fmtDate = (v: string | null, p: string) => !v ? "Date unknown" : p === "year" ? v.slice(0, 4) : p === "month" ? v.slice(0, 7) : v;
-const fmtDuration = (s: number | null) => s == null ? "—" : Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-const hash = (v: string) => { let h = 0; for (const c of v) h = Math.imul(31, h) + c.charCodeAt(0) | 0; return Math.abs(h); };
-const normalize = (value: string) => value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-const titleSortKey = (value: string) => {
-  const normalized = value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase();
-  const significant = normalized.replace(/^[^\p{L}\p{N}]+/u, "");
-  return (/^\p{N}/u.test(significant) ? "0 " : "1 ") + significant;
-};
 
 const valuesFor = (recording: Recording, field: SearchField): string[] => {
   const works = recording.works ?? [];
