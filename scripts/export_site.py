@@ -20,7 +20,7 @@ def life_dates(birth: str | None, death: str | None) -> str:
     return "(" + (birth or "????")[:4] + "–" + (death or "")[:4] + ")"
 
 
-def credit_evidence_for(db: sqlite3.Connection, recording_id: str, credited_as: str | None, role_note: str | None) -> list[dict]:
+def credit_evidence_for(db: sqlite3.Connection, recording_id: str, person_id: str, credited_as: str | None, role_note: str | None) -> list[dict]:
     """Return source assertions that support this specific candidate performer credit."""
     if not credited_as:
         return []
@@ -43,6 +43,30 @@ def credit_evidence_for(db: sqlite3.Connection, recording_id: str, credited_as: 
             continue
         if role_note and asserted.get("role") != role_note:
             continue
+        asserted_person_id = asserted.get("person_id")
+        discogs_artist_id = asserted.get("discogs_artist_id")
+        if asserted_person_id:
+            if asserted_person_id != person_id:
+                continue
+        elif discogs_artist_id:
+            mapped = db.execute(
+                "SELECT entity_id FROM external_identifier WHERE entity_type='person' AND namespace='discogs-artist' AND external_id=?",
+                (str(discogs_artist_id),),
+            ).fetchone()
+            if not mapped or mapped[0] != person_id:
+                continue
+        else:
+            # Legacy name-only assertions are safe only when the credited name and
+            # role identify one person on this recording. Never spread evidence
+            # across homonyms.
+            matches = db.execute(
+                """SELECT COUNT(DISTINCT person_id) FROM recording_credit
+                   WHERE recording_id=? AND credit_type='performer'
+                     AND credited_as=? AND COALESCE(role_note,'')=COALESCE(?,'')""",
+                (recording_id, credited_as, role_note),
+            ).fetchone()[0]
+            if matches != 1:
+                continue
         evidence.append({
             "source": row["name"], "url": row["source_url"],
             "locator": row["source_locator"], "confidence": row["confidence"],
@@ -80,7 +104,7 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                 "instruments": credit["instruments"].split("|") if credit["instruments"] else [],
                 "creditType": credit["credit_type"],
                 "sourceStatus": credit["source_status"],
-                "sourceEvidence": credit_evidence_for(db, row["id"], credit["credited_as"], credit["role_note"]),
+                "sourceEvidence": credit_evidence_for(db, row["id"], credit["person_id"], credit["credited_as"], credit["role_note"]),
             })
 
         # A performance can realize one or more musical works. Keep composition
