@@ -132,6 +132,46 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(credit["sourceEvidence"][0]["locator"], "Release 123; track 2")
         self.assertEqual(credit["sourceEvidence"][0]["source"], "Discogs Release Dump")
 
+    def test_candidate_evidence_does_not_cross_attach_between_homonyms(self):
+        from scripts.ingest_discogs import SOURCE_ID
+        self.db.execute(
+            "INSERT INTO source(id,name,source_type) VALUES(?,?,?)",
+            (SOURCE_ID, "Discogs Release Dump", "discography"),
+        )
+        self.db.execute("INSERT INTO person(id,canonical_name) VALUES(?,?)", ("p-homonym", "Miles Davis"))
+        self.db.executemany(
+            """INSERT INTO recording_credit
+               (id,recording_id,person_id,credit_type,credited_as,role_note,source_status)
+               VALUES(?,?,?,'performer',?,?, 'candidate')""",
+            [
+                ("rc-miles-1","r-1","p-performer","Miles Davis","Trumpet"),
+                ("rc-miles-2","r-1","p-homonym","Miles Davis","Trumpet"),
+            ],
+        )
+        self.db.executemany(
+            """INSERT INTO external_identifier
+               (id,entity_type,entity_id,namespace,external_id,source_id)
+               VALUES(?, 'person', ?, 'discogs-artist', ?, ?)""",
+            [
+                ("xid-1","p-performer","artist-1",SOURCE_ID),
+                ("xid-2","p-homonym","artist-2",SOURCE_ID),
+            ],
+        )
+        for n, person, artist in [(1,"Miles Davis","artist-1"),(2,"Miles Davis","artist-2")]:
+            self.db.execute(
+                """INSERT INTO source_assertion
+                   (id,entity_type,entity_id,field_name,asserted_value,source_id,
+                    source_locator,confidence,assertion_status)
+                   VALUES(?, 'recording', 'r-1', 'performer_credit', ?, ?, ?, 'medium', 'candidate')""",
+                (f"assertion-{n}", __import__("json").dumps({
+                    "person": person, "discogs_artist_id": artist, "role": "Trumpet"
+                }), SOURCE_ID, f"Release {n}; track A1"),
+            )
+        recording = export_catalog(self.db)[0]
+        evidence = {credit["personId"]: credit["sourceEvidence"] for credit in recording["credits"]}
+        self.assertEqual(evidence["p-performer"][0]["locator"], "Release 1; track A1")
+        self.assertEqual(evidence["p-homonym"][0]["locator"], "Release 2; track A1")
+
     def test_export_keeps_performance_and_work_credits_separate(self):
         recording = export_catalog(self.db)[0]
         self.assertEqual([credit["name"] for credit in recording["credits"]], ["Miles Davis"])
