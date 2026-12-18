@@ -4,7 +4,7 @@ from pathlib import Path
 
 from scripts.ingest_discogs import (
     credit_applies_to_position, import_releases, instrument_names,
-    match_recording, normalize_name,
+    match_recording, normalize_name, resolve_person,
 )
 
 
@@ -50,6 +50,52 @@ class DiscogsMatchingTests(unittest.TestCase):
         ]}
         track = {"title": "So What", "duration_ms": 562000, "artists": [{"name": "Miles Davis"}]}
         self.assertIsNone(match_recording(track, [], index))
+
+    def test_import_is_idempotent_and_reuses_preexisting_instrument(self):
+        db = sqlite3.connect(":memory:")
+        schema = Path(__file__).resolve().parents[1] / "data" / "schema.sql"
+        db.executescript(schema.read_text(encoding="utf-8"))
+        db.execute("INSERT INTO recording(id,canonical_title,duration_ms) VALUES('r1','So What',562000)")
+        db.execute("INSERT INTO person(id,canonical_name,musicbrainz_id) VALUES('p1','Miles Davis','mbid-miles')")
+        db.execute(
+            """INSERT INTO recording_artist_credit
+            (id,recording_id,artist_mbid,credited_name,artist_type,person_id)
+            VALUES('rac1','r1','mbid-miles','Miles Davis','person','p1')"""
+        )
+        db.execute("INSERT INTO instrument(id,name) VALUES('existing-piano','Piano')")
+        release = {
+            "discogs_release_id": "101", "source_url": "https://www.discogs.com/release/101",
+            "artists": [{"name": "Miles Davis", "discogs_artist_id": "1"}],
+            "tracks": [{
+                "position": "A1", "title": "So What", "duration_ms": 562000,
+                "artists": [{"name": "Miles Davis"}],
+                "credits": [{"name": "Wynton Kelly", "discogs_artist_id": "4", "role": "Piano"}],
+            }],
+        }
+        import_releases(db, iter([release]))
+        import_releases(db, iter([release]))
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM recording_credit").fetchone()[0], 1)
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM source_assertion").fetchone()[0], 1)
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM recording_credit_instrument").fetchone()[0], 1)
+        self.assertEqual(
+            db.execute("SELECT instrument_id FROM recording_credit_instrument").fetchone()[0],
+            "existing-piano",
+        )
+
+    def test_resolve_person_prefers_existing_discogs_identity_mapping(self):
+        db = sqlite3.connect(":memory:")
+        schema = Path(__file__).resolve().parents[1] / "data" / "schema.sql"
+        db.executescript(schema.read_text(encoding="utf-8"))
+        db.execute("INSERT INTO source(id,name,source_type) VALUES('discogs-data-dump','Discogs','database')")
+        db.execute("INSERT INTO person(id,canonical_name) VALUES('p1','Thelonious Monk')")
+        db.execute(
+            """INSERT INTO external_identifier
+            (id,entity_type,entity_id,namespace,external_id,source_id)
+            VALUES('x1','person','p1','discogs-artist','123','discogs-data-dump')"""
+        )
+        resolved = resolve_person(db, {"name": "Monk, Thelonious", "discogs_artist_id": "123"}, {})
+        self.assertEqual(resolved, "p1")
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM person").fetchone()[0], 1)
 
     def test_import_adds_only_track_level_performer_credits(self):
         db = sqlite3.connect(":memory:")
