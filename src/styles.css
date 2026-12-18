@@ -276,3 +276,11 @@ export default function App() {
 .detail-play:hover{background:#3a3025}
 @media(max-width:760px){.detail-facts{grid-template-columns:1fr 1fr}.detail-columns{grid-template-columns:1fr}.detail-panel li,.detail-work,.release-history article{flex-direction:column;gap:5px}.detail-panel li span,.detail-work span,.release-history article span,.release-history article small{text-align:left;max-width:none}}
 @media(max-width:420px){.detail-facts{grid-template-columns:1fr}}
+
+/* Paginated archive */
+.pagination{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 8px;border-top:1px solid var(--line);font:10px 'IBM Plex Mono',monospace;color:var(--muted)}
+.pagination>div{display:flex;align-items:center;gap:14px}
+.pagination button{border:1px solid var(--line);background:transparent;color:var(--text);padding:8px 11px;font:inherit;cursor:pointer}
+.pagination button:hover:not(:disabled){border-color:#8e704e;color:#d5b487}
+.pagination button:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:520px){.pagination{align-items:flex-start;flex-direction:column}.pagination>div{width:100%;justify-content:space-between}}
