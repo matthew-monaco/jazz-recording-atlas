@@ -365,10 +365,12 @@ def import_credit(
     db.execute(
         """INSERT OR IGNORE INTO source_assertion
         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
-         confidence,assertion_status,notes)
-        VALUES(?, 'recording', ?, 'performer_credit', ?, ?, ?, 'medium', 'candidate', ?)""",
+         source_locator,confidence,assertion_status,notes)
+        VALUES(?, 'recording', ?, 'performer_credit', ?, ?, ?, ?, 'medium', 'candidate', ?)""",
         (assertion_id, recording_id, json.dumps(assertion, ensure_ascii=False),
-         SOURCE_ID, release.get("source_url"), "Matched by exact normalized title, duration within 3 seconds, and artist credit."),
+         SOURCE_ID, release.get("source_url"),
+         f"Release {release.get('discogs_release_id')}; track {track.get('position') or 'unspecified'}",
+         "Matched by exact normalized title, duration within 3 seconds, and artist credit."),
     )
     return 1
 
