@@ -146,3 +146,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#29221b 0%,#11100f 47rem)}
 .pagination button:hover:not(:disabled){border-color:#8e704e;color:#d5b487}
 .pagination button:disabled{opacity:.35;cursor:not-allowed}
 @media(max-width:520px){.pagination{align-items:flex-start;flex-direction:column}.pagination>div{width:100%;justify-content:space-between}}
+
+.sort-control-wrap{display:flex;align-items:center;gap:12px;min-width:0}
+@media(max-width:760px){.sort-control-wrap{flex-wrap:wrap;gap:8px}}
