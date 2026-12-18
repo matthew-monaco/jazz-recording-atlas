@@ -26,7 +26,7 @@ The Discogs importer is deliberately conservative:
 - Track-level performer credits are preferred. Release-level credits are only applied when Discogs explicitly supplies track positions or a track range.
 - Non-performance roles (for example, producer or written-by) are not converted into performer/instrument credits.
 - Imported personnel and source assertions remain `candidate`; the importer never verifies a recording or merges recordings.
-- Existing Discogs artist identifiers take precedence over name matching. Ambiguous name-only person matches are skipped.
+- Existing Discogs artist identifiers take precedence over name matching. Different Discogs artist IDs are not merged solely because their names match; ambiguous name-only person matches are skipped.
 - Imports are designed to be repeatable. Raw dump files are streamed and should not be committed to the repository.
 
 Run against a local compressed dump:
