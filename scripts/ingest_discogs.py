@@ -351,6 +351,7 @@ def import_credit(
         )
     assertion = {
         "person": credited_as,
+        "person_id": person_id,
         "discogs_artist_id": artist_id or None,
         "instrument": instruments,
         "role": role,
