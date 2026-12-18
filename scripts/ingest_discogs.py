@@ -266,19 +266,28 @@ def resolve_person(
         ).fetchone()
     if mapped:
         person_id = mapped[0]
+    elif artist_id:
+        # Do not equate two Discogs artist IDs merely because their display
+        # names match. Preserve a possible duplicate for later review rather
+        # than silently conflating homonymous musicians.
+        person_id = stable_id("discogs-person", artist_id)
+        db.execute(
+            "INSERT OR IGNORE INTO person(id,canonical_name) VALUES(?,?)",
+            (person_id, name),
+        )
+        person_index[normalize_name(name)].add(person_id)
     else:
         existing = person_index.get(normalize_name(name), set())
         if len(existing) == 1:
             person_id = next(iter(existing))
         elif len(existing) > 1:
             return None
-        elif artist_id:
-            person_id = stable_id("discogs-person", artist_id)
-            db.execute("INSERT OR IGNORE INTO person(id,canonical_name) VALUES(?,?)", (person_id, name))
-            person_index[normalize_name(name)].add(person_id)
         else:
             person_id = stable_id("discogs-person-name", normalize_name(name))
-            db.execute("INSERT OR IGNORE INTO person(id,canonical_name) VALUES(?,?)", (person_id, name))
+            db.execute(
+                "INSERT OR IGNORE INTO person(id,canonical_name) VALUES(?,?)",
+                (person_id, name),
+            )
             person_index[normalize_name(name)].add(person_id)
     if artist_id:
         db.execute(
