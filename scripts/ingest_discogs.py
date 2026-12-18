@@ -258,12 +258,18 @@ def resolve_person(
     if not name:
         return None
     artist_id = str(credit.get("discogs_artist_id") or "").strip()
-    existing = person_index.get(normalize_name(name), set())
-    if len(existing) == 1:
-        person_id = next(iter(existing))
-    elif len(existing) > 1:
-        return None
+    mapped = None
+    if artist_id:
+        mapped = db.execute(
+            "SELECT entity_id FROM external_identifier WHERE entity_type='person' AND namespace='discogs-artist' AND external_id=?",
+            (artist_id,),
+        ).fetchone()
+    if mapped:
+        person_id = mapped[0]
     elif artist_id:
+        # Do not equate two Discogs artist IDs merely because their display
+        # names match. Preserve a possible duplicate for later review rather
+        # than silently conflating homonymous musicians.
         person_id = stable_id("discogs-person", artist_id)
         db.execute(
             "INSERT OR IGNORE INTO person(id,canonical_name) VALUES(?,?)",
@@ -271,28 +277,25 @@ def resolve_person(
         )
         person_index[normalize_name(name)].add(person_id)
     else:
-        person_id = stable_id("discogs-person-name", normalize_name(name))
-        db.execute(
-            "INSERT OR IGNORE INTO person(id,canonical_name) VALUES(?,?)",
-            (person_id, name),
-        )
-        person_index[normalize_name(name)].add(person_id)
+        existing = person_index.get(normalize_name(name), set())
+        if len(existing) == 1:
+            person_id = next(iter(existing))
+        elif len(existing) > 1:
+            return None
+        else:
+            person_id = stable_id("discogs-person-name", normalize_name(name))
+            db.execute(
+                "INSERT OR IGNORE INTO person(id,canonical_name) VALUES(?,?)",
+                (person_id, name),
+            )
+            person_index[normalize_name(name)].add(person_id)
     if artist_id:
         db.execute(
-            """INSERT OR IGNORE INTO external_identifier
-            (id,entity_type,entity_id,namespace,external_id,source_id)
-            VALUES(?,?,?,?,?,?)""",
-            (stable_id("discogs-artist-xid", artist_id), "person", person_id,
-             "discogs-artist", artist_id, SOURCE_ID),
+            "INSERT OR IGNORE INTO external_identifier (id,entity_type,entity_id,namespace,external_id,source_id) VALUES(?,?,?,?,?,?)",
+            (stable_id("discogs-artist-xid", artist_id), "person", person_id, "discogs-artist", artist_id, SOURCE_ID),
         )
-    if name:
-        db.execute(
-            "INSERT OR IGNORE INTO person_alias(person_id,alias,source_id) VALUES(?,?,?)",
-            (person_id, name, SOURCE_ID),
-        )
+    db.execute("INSERT OR IGNORE INTO person_alias(person_id,alias,source_id) VALUES(?,?,?)", (person_id, name, SOURCE_ID))
     return person_id
-
-
 def import_credit(
     db: sqlite3.Connection,
     recording_id: str,
@@ -334,9 +337,17 @@ def import_credit(
             "INSERT OR IGNORE INTO instrument(id,name,family) VALUES(?,?,?)",
             (instrument_id, instrument, "voice" if instrument == "Vocals" else None),
         )
+        # The schema's unique instrument name may predate this importer's UUID.
+        # Resolve the canonical row after INSERT OR IGNORE instead of assuming
+        # our deterministic ID won the uniqueness race.
+        instrument_row = db.execute(
+            "SELECT id FROM instrument WHERE name=?", (instrument,)
+        ).fetchone()
+        if not instrument_row:
+            continue
         db.execute(
             "INSERT OR IGNORE INTO recording_credit_instrument(credit_id,instrument_id) VALUES(?,?)",
-            (credit_id, instrument_id),
+            (credit_id, instrument_row[0]),
         )
     assertion = {
         "person": credited_as,
@@ -349,15 +360,17 @@ def import_credit(
     }
     assertion_id = stable_id(
         "discogs-performer-assertion",
-        f"{release.get('discogs_release_id')}:{track.get('position')}:{artist_id}:{normalize_name(role)}",
+        f"{recording_id}:{release.get('discogs_release_id')}:{track.get('position')}:{artist_id}:{normalize_name(role)}",
     )
     db.execute(
         """INSERT OR IGNORE INTO source_assertion
         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
-         confidence,assertion_status,notes)
-        VALUES(?, 'recording', ?, 'performer_credit', ?, ?, ?, 'medium', 'candidate', ?)""",
+         source_locator,confidence,assertion_status,notes)
+        VALUES(?, 'recording', ?, 'performer_credit', ?, ?, ?, ?, 'medium', 'candidate', ?)""",
         (assertion_id, recording_id, json.dumps(assertion, ensure_ascii=False),
-         SOURCE_ID, release.get("source_url"), "Matched by exact normalized title, duration within 3 seconds, and artist credit."),
+         SOURCE_ID, release.get("source_url"),
+         f"Release {release.get('discogs_release_id')}; track {track.get('position') or 'unspecified'}",
+         "Matched by exact normalized title, duration within 3 seconds, and artist credit."),
     )
     return 1
 
