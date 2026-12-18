@@ -1,6 +1,7 @@
 export type DatePrecision = "year" | "month" | "day" | "unknown";
 export type DateEvidence = { value: string | null; precision: DatePrecision; confidence: "high" | "medium" | "low" | "unknown"; note?: string };
 export type CreditRole = "performer" | "leader" | "composer" | "lyricist" | "arranger" | "conductor" | "producer" | "engineer" | "other";
+export type CreditEvidence = { source: string; url?: string | null; locator?: string | null; confidence: "high" | "medium" | "low" | "unknown"; status: "accepted" | "candidate" | "rejected" | "disputed"; notes?: string | null };
 export type Credit = {
   personId: string;
   name: string;
@@ -9,6 +10,7 @@ export type Credit = {
   instruments: string[];
   creditType: CreditRole;
   sourceStatus: "verified" | "candidate" | "disputed";
+  sourceEvidence?: CreditEvidence[];
 };
 export type WorkCredit = {
   personId: string;
