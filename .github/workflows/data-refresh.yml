@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       import_discogs:
-        description: "Run the full Discogs Jazz release-dump personnel enrichment (long-running)"
+        description: "Import candidate performer credits from Discogs release data (long-running)"
         required: false
         type: boolean
         default: false
