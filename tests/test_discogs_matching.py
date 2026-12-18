@@ -145,6 +145,8 @@ class DiscogsMatchingTests(unittest.TestCase):
         row = db.execute("SELECT credited_as,role_note FROM recording_credit").fetchone()
         self.assertEqual(row, ("Cannonball Adderley", "Alto Saxophone"))
         self.assertEqual(db.execute("SELECT COUNT(*) FROM source_assertion").fetchone()[0], 1)
+        locator = db.execute("SELECT source_locator FROM source_assertion").fetchone()[0]
+        self.assertEqual(locator, "Release 100; track A1")
 
 
 if __name__ == "__main__":
