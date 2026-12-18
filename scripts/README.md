@@ -17,7 +17,7 @@ Raw downloads are not committed by default. Keep credentials in environment vari
 - parse_discogs.py streams the official Discogs monthly release XML dump and retains Jazz release metadata and track-level credits.
 - ingest_discogs.py conservatively links Discogs track credits to existing MusicBrainz recordings and stores performer credits as candidates with source assertions.
 
-## Discogs personnel enrichment
+## Discogs release-credit enrichment
 
 The Discogs importer is deliberately conservative:
 
