@@ -105,6 +105,33 @@ class ExportSearchMetadataTests(unittest.TestCase):
         recording = export_catalog(self.db)[0]
         self.assertIn({"namespace": "isrc", "value": "USAAA1234567"}, recording["externalIdentifiers"])
 
+    def test_candidate_performer_credit_exports_matching_source_evidence(self):
+        from scripts.ingest_discogs import SOURCE_ID
+        self.db.execute(
+            "INSERT INTO source(id,name,source_type) VALUES(?,?,?)",
+            (SOURCE_ID, "Discogs Release Dump", "discography"),
+        )
+        self.db.execute(
+            """UPDATE recording_credit SET source_status='candidate',
+               credited_as='Miles Davis',role_note='Trumpet' WHERE id='rc-1'"""
+        )
+        self.db.execute(
+            """INSERT INTO source_assertion
+               (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                source_locator,confidence,assertion_status,notes)
+               VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+            ("assertion-1","recording","r-1","performer_credit",
+             '{"person":"Miles Davis","role":"Trumpet","release_id":"123","track_position":"2"}',
+             SOURCE_ID,"https://discogs.com/release/123","Release 123; track 2",
+             "medium","candidate","Matched by conservative title, duration, and artist criteria."),
+        )
+        recording = export_catalog(self.db)[0]
+        credit = recording["credits"][0]
+        self.assertEqual(credit["sourceStatus"], "candidate")
+        self.assertEqual(len(credit["sourceEvidence"]), 1)
+        self.assertEqual(credit["sourceEvidence"][0]["locator"], "Release 123; track 2")
+        self.assertEqual(credit["sourceEvidence"][0]["source"], "Discogs Release Dump")
+
     def test_export_keeps_performance_and_work_credits_separate(self):
         recording = export_catalog(self.db)[0]
         self.assertEqual([credit["name"] for credit in recording["credits"]], ["Miles Davis"])
