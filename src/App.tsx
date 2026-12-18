@@ -42,6 +42,11 @@ const matchesQuery = (recording: Recording, query: string, field: SearchField) =
 };
 const workRoleLabel = (role: WorkCredit["role"]) => role === "composer" ? "Music" : role === "lyricist" ? "Lyrics" : role;
 
+const instrumentOptions = Array.from(new Set(recordings.flatMap(recording => recording.credits
+  .filter(credit => credit.creditType === "performer")
+  .flatMap(credit => credit.instruments)
+  .filter(Boolean)))).sort((a, b) => a.localeCompare(b));
+
 const albumArtistsFor = (recording: Recording) => {
   const credits = recording.artistCredits ?? [];
   if (credits.length) return credits;
@@ -91,17 +96,18 @@ const laterReleaseAppearancesFor = (recording: Recording) => {
 export default function App() {
   const [query, setQuery] = useState("");
   const [searchField, setSearchField] = useState<SearchField>("all");
+  const [instrumentFilter, setInstrumentFilter] = useState("all");
   const [sort, setSort] = useState<SortMode>("title");
   const [player, setPlayer] = useState<Recording | null>(null);
   const [verified, setVerified] = useState(false);
 
   const visible = useMemo(() => {
-    const rows = recordings.filter(r => matchesQuery(r, query, searchField) && (!verified || r.reviewStatus === "verified"));
+    const rows = recordings.filter(r => matchesQuery(r, query, searchField) && (!verified || r.reviewStatus === "verified") && (instrumentFilter === "all" || r.credits.some(c => c.creditType === "performer" && c.instruments.includes(instrumentFilter))));
     if (sort === "shuffle") return [...rows].sort((a, b) => hash(a.id) - hash(b.id));
     return [...rows].sort((a, b) => sort === "title" ? titleSortKey(a.title).localeCompare(titleSortKey(b.title), undefined, {numeric:true}) :
       ((sort === "recording" ? a.recordingDate.value : a.earliestReleaseDate.value) ?? "9999").localeCompare(
         (sort === "recording" ? b.recordingDate.value : b.earliestReleaseDate.value) ?? "9999"));
-  }, [query, searchField, sort, verified]);
+  }, [query, searchField, instrumentFilter, sort, verified]);
 
   return <main className="app-shell">
     <header className="topbar"><a className="brand" href="#top"><span className="brand-mark"><AudioLines size={19}/></span><span>JAZZ RECORDING <b>ATLAS</b></span></a><div className="top-meta"><span className="live-dot"/><span>AN OPEN DISCOGRAPHY PROJECT</span><a href="https://github.com/matthew-monaco/jazz-recording-atlas" target="_blank" rel="noreferrer">GITHUB <ExternalLink size={12}/></a></div></header>
@@ -110,6 +116,7 @@ export default function App() {
       <div className="toolbar">
         <label className="search-box"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search performers, composers, lyricists, or song titles…" aria-label="Search the discography"/><kbd>↵</kbd></label>
         <label className="search-field"><span>IN</span><select value={searchField} onChange={e => setSearchField(e.target.value as SearchField)} aria-label="Search category"><option value="all">All fields</option><option value="performers">Performers</option><option value="composers">Composers</option><option value="lyricists">Lyricists</option><option value="titles">Song titles</option></select></label>
+        <label className="instrument-filter"><span>INSTRUMENT</span><select value={instrumentFilter} onChange={e => setInstrumentFilter(e.target.value)} aria-label="Filter by instrument"><option value="all">All instruments</option>{instrumentOptions.map(instrument => <option key={instrument} value={instrument}>{instrument}</option>)}</select></label>
         <div className="sort-control"><ArrowUpDown size={15}/><select value={sort} onChange={e => setSort(e.target.value as SortMode)} aria-label="Sort recordings"><option value="title">A–Z title</option><option value="recording">Recording date</option><option value="release">First release</option><option value="shuffle">Shuffle</option></select></div>
         <label className="verified-toggle"><input type="checkbox" checked={verified} onChange={e => setVerified(e.target.checked)}/><span>Reviewed only</span></label>
       </div>
