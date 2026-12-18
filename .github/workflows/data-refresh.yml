@@ -28,6 +28,7 @@ on:
       - "scripts/ingest_discogs.py"
       - "scripts/parse_discogs.py"
       - "scripts/spotify_match.py"
+      - "scripts/full-discogs-import.trigger"
       - "data/schema.sql"
 permissions:
   contents: write
@@ -37,6 +38,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.removed, 'scripts/full-discogs-import.trigger')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -58,11 +60,11 @@ jobs:
       - name: Import release tracklists and later release appearances
         run: python scripts/ingest_release_history.py --artist-limit 100 --release-limit 100
       - name: Import candidate performer credits from the Discogs monthly release dump
-        if: inputs.import_discogs == true
+        if: inputs.import_discogs == true || (github.event_name == 'push' && contains(github.event.head_commit.added, 'scripts/full-discogs-import.trigger'))
         env:
           DISCOGS_LIMIT: ${{ inputs.discogs_limit }}
         run: |
-          if [ "$DISCOGS_LIMIT" = "0" ]; then
+          if [ -f scripts/full-discogs-import.trigger ] || [ "$DISCOGS_LIMIT" = "0" ]; then
             python scripts/ingest_discogs.py --db data/atlas.sqlite3
           else
             python scripts/ingest_discogs.py --db data/atlas.sqlite3 --limit "$DISCOGS_LIMIT"
@@ -108,11 +110,15 @@ jobs:
               raise SystemExit("Refusing to publish an empty catalog.")
           print(f"Prepared {len(records)} recording candidates.")
           PY
+      - name: Consume one-time full Discogs import trigger
+        if: github.event_name == 'push' && contains(github.event.head_commit.added, 'scripts/full-discogs-import.trigger')
+        run: rm scripts/full-discogs-import.trigger
       - name: Commit refreshed catalog
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/recordings.json
+          git add -A scripts/full-discogs-import.trigger
           if [ -f data/spotify-matches.json ]; then git add data/spotify-matches.json; fi
           if git diff --cached --quiet; then
             echo "Catalog is unchanged."
