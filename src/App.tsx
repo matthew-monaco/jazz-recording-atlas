@@ -19,12 +19,15 @@ const titleSortKey = (value: string) => {
 type SearchSuggestion = { id: string; label: string; detail: string; count: number; matchKeys: string[] };
 const personSuggestions: SearchSuggestion[] = (() => {
   const map = new Map<string, SearchSuggestion>();
+  let seenInRecording = new Set<string>();
   const add = (id: string, label: string, detail: string, keys: string[]) => {
     const current = map.get(id);
-    if (current) { current.count += 1; current.matchKeys.push(...keys); if (!current.detail && detail) current.detail = detail; }
+    if (current) { if (!seenInRecording.has(id)) current.count += 1; current.matchKeys.push(...keys); if (!current.detail && detail) current.detail = detail; }
     else map.set(id, { id, label, detail, count: 1, matchKeys: keys });
+    seenInRecording.add(id);
   };
   for (const r of recordings) {
+    seenInRecording = new Set<string>();
     for (const artist of r.artistCredits ?? []) {
       if (artist.entityType === "group") add("group:" + (artist.groupId || normalize(artist.name)), artist.name, "Group", [artist.name]);
       else if (artist.entityType === "person") {
@@ -40,12 +43,15 @@ const personSuggestions: SearchSuggestion[] = (() => {
 })();
 const writerSuggestions: SearchSuggestion[] = (() => {
   const map = new Map<string, SearchSuggestion>();
+  let seenInRecording = new Set<string>();
   const add = (credit: {personId: string; name: string; aliases?: string[]; lifeDates?: string}) => {
     const id = credit.personId || normalize(credit.name), current = map.get(id);
-    if (current) current.count += 1;
+    if (current) { if (!seenInRecording.has(id)) current.count += 1; }
     else map.set(id, { id, label: credit.name, detail: credit.lifeDates ?? "", count: 1, matchKeys: [credit.name, ...(credit.aliases ?? [])] });
+    seenInRecording.add(id);
   };
   for (const r of recordings) {
+    seenInRecording = new Set<string>();
     for (const w of r.works ?? []) for (const x of w.credits) if (x.role === "composer" || x.role === "lyricist") add(x);
     for (const x of r.credits) if (x.creditType === "composer" || x.creditType === "lyricist") add(x);
   }
