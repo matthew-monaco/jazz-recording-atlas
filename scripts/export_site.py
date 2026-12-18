@@ -20,6 +20,37 @@ def life_dates(birth: str | None, death: str | None) -> str:
     return "(" + (birth or "????")[:4] + "–" + (death or "")[:4] + ")"
 
 
+def credit_evidence_for(db: sqlite3.Connection, recording_id: str, credited_as: str | None, role_note: str | None) -> list[dict]:
+    """Return source assertions that support this specific candidate performer credit."""
+    if not credited_as:
+        return []
+    evidence = []
+    rows = db.execute(
+        """SELECT s.name,sa.source_url,sa.source_locator,sa.confidence,
+                  sa.assertion_status,sa.notes,sa.asserted_value
+           FROM source_assertion sa JOIN source s ON s.id=sa.source_id
+           WHERE sa.entity_type='recording' AND sa.entity_id=?
+             AND sa.field_name='performer_credit'
+           ORDER BY s.name,sa.source_locator""",
+        (recording_id,),
+    )
+    for row in rows:
+        try:
+            asserted = json.loads(row["asserted_value"])
+        except (TypeError, json.JSONDecodeError):
+            continue
+        if asserted.get("person") != credited_as:
+            continue
+        if role_note and asserted.get("role") != role_note:
+            continue
+        evidence.append({
+            "source": row["name"], "url": row["source_url"],
+            "locator": row["source_locator"], "confidence": row["confidence"],
+            "status": row["assertion_status"], "notes": row["notes"],
+        })
+    return evidence
+
+
 def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> list[dict]:
     db.row_factory = sqlite3.Row
     statuses = ("verified", "needs_review", "candidate") if include_candidates else ("verified",)
@@ -49,6 +80,7 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                 "instruments": credit["instruments"].split("|") if credit["instruments"] else [],
                 "creditType": credit["credit_type"],
                 "sourceStatus": credit["source_status"],
+                "sourceEvidence": credit_evidence_for(db, row["id"], credit["credited_as"], credit["role_note"]),
             })
 
         # A performance can realize one or more musical works. Keep composition
