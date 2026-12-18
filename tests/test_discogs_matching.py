@@ -147,6 +147,10 @@ class DiscogsMatchingTests(unittest.TestCase):
         self.assertEqual(db.execute("SELECT COUNT(*) FROM source_assertion").fetchone()[0], 1)
         locator = db.execute("SELECT source_locator FROM source_assertion").fetchone()[0]
         self.assertEqual(locator, "Release 100; track A1")
+        assertion = __import__("json").loads(db.execute("SELECT asserted_value FROM source_assertion").fetchone()[0])
+        self.assertEqual(assertion["person_id"], db.execute(
+            "SELECT person_id FROM recording_credit WHERE credited_as='Cannonball Adderley'"
+        ).fetchone()[0])
 
 
 if __name__ == "__main__":
