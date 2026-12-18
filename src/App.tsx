@@ -4,7 +4,6 @@ import { recordings } from "./data";
 import type { Recording, WorkCredit } from "./types";
 
 type SortMode = "shuffle" | "title" | "recording" | "release";
-type SearchField = "all" | "performers" | "composers" | "lyricists" | "titles";
 
 const fmtDate = (v: string | null, p: string) => !v ? "Date unknown" : p === "year" ? v.slice(0, 4) : p === "month" ? v.slice(0, 7) : v;
 const fmtDuration = (s: number | null) => s == null ? "—" : Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
@@ -73,30 +72,6 @@ const rankedSuggestions = (items: SearchSuggestion[], query: string) => {
 };
 
 
-const valuesFor = (recording: Recording, field: SearchField): string[] => {
-  const works = recording.works ?? [];
-  const performers = recording.credits.filter(c => c.creditType === "performer");
-  const legacyComposers = recording.credits.filter(c => c.creditType === "composer");
-  const legacyLyricists = recording.credits.filter(c => c.creditType === "lyricist");
-  const workCredits = works.flatMap(work => work.credits);
-  const names = (credits: Array<{ name: string; aliases?: string[] }>) => credits.flatMap(c => [c.name, ...(c.aliases ?? [])]);
-  if (field === "titles") return [recording.title, ...works.map(work => work.title)];
-  if (field === "performers") return names(performers);
-  if (field === "composers") return names([...workCredits.filter(c => c.role === "composer"), ...legacyComposers]);
-  if (field === "lyricists") return names([...workCredits.filter(c => c.role === "lyricist"), ...legacyLyricists]);
-  return [
-    recording.title, recording.groupName ?? "", recording.label ?? "", ...(recording.artistCredits ?? []).map(c => c.name), ...recording.genres,
-    ...works.map(work => work.title), ...names(performers), ...names(workCredits),
-    ...names(legacyComposers), ...names(legacyLyricists), ...recording.credits.flatMap(c => c.instruments),
-  ];
-};
-
-const matchesQuery = (recording: Recording, query: string, field: SearchField) => {
-  const terms = normalize(query).split(/\s+/).filter(Boolean);
-  if (!terms.length) return true;
-  const searchable = normalize(valuesFor(recording, field).join(" "));
-  return terms.every(term => searchable.includes(term));
-};
 const workRoleLabel = (role: WorkCredit["role"]) => role === "composer" ? "Music" : role === "lyricist" ? "Lyrics" : role;
 
 const instrumentOptions = Array.from(new Set(recordings.flatMap(recording => recording.credits
