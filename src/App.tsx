@@ -140,6 +140,42 @@ export default function App() {
   const selectedPersonRecordings = useMemo(() => selectedPersonId ? recordings.filter(r => r.credits.some(c => c.creditType === "performer" && c.personId === selectedPersonId)) : [], [selectedPersonId]);
   const selectedPerson = selectedPersonRecordings.flatMap(r => r.credits).find(c => c.personId === selectedPersonId && c.creditType === "performer");
   const selectedPersonInstruments = [...new Set(selectedPersonRecordings.flatMap(r => r.credits.filter(c => c.personId === selectedPersonId && c.creditType === "performer").flatMap(c => c.instruments)))].sort((x, y) => x.localeCompare(y));
+  const selectedPersonCollaborators = useMemo(() => {
+    if (!selectedPersonId) return [];
+    const collaborators = new Map<string, { personId: string; name: string; lifeDates?: string; instruments: Set<string>; recordingIds: Set<string>; verifiedIds: Set<string> }>();
+    for (const recording of selectedPersonRecordings) {
+      const ownCredit = recording.credits.find(c => c.personId === selectedPersonId && c.creditType === "performer");
+      if (!ownCredit) continue;
+      for (const credit of recording.credits) {
+        if (credit.creditType !== "performer" || !credit.personId || credit.personId === selectedPersonId) continue;
+        const current = collaborators.get(credit.personId) ?? {
+          personId: credit.personId, name: credit.name, lifeDates: credit.lifeDates,
+          instruments: new Set<string>(), recordingIds: new Set<string>(), verifiedIds: new Set<string>(),
+        };
+        credit.instruments.forEach(instrument => current.instruments.add(instrument));
+        current.recordingIds.add(recording.id);
+        if (ownCredit.sourceStatus === "verified" && credit.sourceStatus === "verified") current.verifiedIds.add(recording.id);
+        collaborators.set(credit.personId, current);
+      }
+    }
+    return [...collaborators.values()].map(x => ({
+      ...x, instruments: [...x.instruments].sort(), count: x.recordingIds.size, verifiedCount: x.verifiedIds.size,
+    })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 15);
+  }, [selectedPersonId, selectedPersonRecordings]);
+  const selectedPersonGroups = useMemo(() => {
+    if (!selectedPersonId) return [];
+    const groups = new Map<string, { name: string; count: number }>();
+    for (const recording of selectedPersonRecordings) {
+      for (const artist of recording.artistCredits ?? []) {
+        if (artist.entityType !== "group") continue;
+        const key = artist.groupId || normalize(artist.name);
+        const current = groups.get(key) ?? { name: artist.name, count: 0 };
+        current.count += 1;
+        groups.set(key, current);
+      }
+    }
+    return [...groups.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 10);
+  }, [selectedPersonId, selectedPersonRecordings]);
   const personLink = (personId: string, name: string, suffix = "") => <button className="person-link" onClick={() => { setSelectedPersonId(personId); window.scrollTo({ top: 0, behavior: "smooth" }); }} title={"View " + name + " profile"}>{name}{suffix}</button>;
 
 
@@ -168,7 +204,7 @@ export default function App() {
   return <main className="app-shell">
     <header className="topbar"><a className="brand" href="#top"><span className="brand-mark"><AudioLines size={19}/></span><span>JAZZ RECORDING <b>ATLAS</b></span></a><div className="top-meta"><span className="live-dot"/><span>AN OPEN DISCOGRAPHY PROJECT</span><a href="https://github.com/matthew-monaco/jazz-recording-atlas" target="_blank" rel="noreferrer">GITHUB <ExternalLink size={12}/></a></div></header>
     <section className="hero" id="top"><div className="hero-stats"><div><strong>{recordings.length.toLocaleString()}</strong><span>RECORDINGS INDEXED</span></div><div><strong>{new Set(recordings.flatMap(r => r.credits.filter(c => c.creditType === "performer").map(c => c.personId))).size.toLocaleString()}</strong><span>MUSICIANS CREDITED</span></div><div><strong>{recordings.filter(r => r.reviewStatus === "verified").length.toLocaleString()}</strong><span>REVIEWED ENTRIES</span></div></div></section>
-    {selectedPersonId && selectedPerson ? <section className="person-profile"><button className="text-button profile-back" onClick={() => setSelectedPersonId(null)}>← Back to archive</button><div className="eyebrow">MUSICIAN PROFILE <span className="eyebrow-line"/></div><h2>{selectedPerson.name}<span className="accent">.</span></h2>{selectedPerson.lifeDates && <p className="profile-life-dates">{selectedPerson.lifeDates}</p>}<div className="profile-stats"><div><strong>{selectedPersonRecordings.length}</strong><span>RECORDINGS CREDITED</span></div><div><strong>{selectedPersonInstruments.length}</strong><span>INSTRUMENTS</span></div></div>{selectedPersonInstruments.length > 0 && <p className="profile-instruments"><span className="credit-label">INSTRUMENTS</span>{selectedPersonInstruments.join(" · ")}</p>}<h3>Recordings in the archive</h3><div className="profile-recordings">{selectedPersonRecordings.slice().sort((x,y) => (x.recordingDate.value ?? "9999").localeCompare(y.recordingDate.value ?? "9999")).map(r => { const credit = r.credits.find(c => c.personId === selectedPersonId && c.creditType === "performer"); return <article key={r.id}><b>{r.title}</b><span>{fmtDate(r.recordingDate.value, r.recordingDate.precision)} · {credit?.instruments.join(", ") || "Instrument not specified"} · {r.reviewStatus.replace("_", " ")}</span></article>; })}</div></section> : null}
+    {selectedPersonId && selectedPerson ? <section className="person-profile"><button className="text-button profile-back" onClick={() => setSelectedPersonId(null)}>← Back to archive</button><div className="eyebrow">MUSICIAN PROFILE <span className="eyebrow-line"/></div><h2>{selectedPerson.name}<span className="accent">.</span></h2>{selectedPerson.lifeDates && <p className="profile-life-dates">{selectedPerson.lifeDates}</p>}<div className="profile-stats"><div><strong>{selectedPersonRecordings.length}</strong><span>RECORDINGS CREDITED</span></div><div><strong>{selectedPersonInstruments.length}</strong><span>INSTRUMENTS</span></div></div>{selectedPersonInstruments.length > 0 && <p className="profile-instruments"><span className="credit-label">INSTRUMENTS</span>{selectedPersonInstruments.join(" · ")}</p>}<div className="collaboration-grid"><section className="collaboration-panel"><h3>Frequent collaborators</h3><p className="collaboration-note">Musicians credited on the same catalog recordings. Candidate credits are included but are not treated as verified session personnel.</p>{selectedPersonCollaborators.length ? <ol className="collaborator-list">{selectedPersonCollaborators.map(person => <li key={person.personId}><button className="collaborator-link" onClick={() => { setSelectedPersonId(person.personId); window.scrollTo({ top: 0, behavior: "smooth" }); }}><span><b>{person.name}</b><small>{person.lifeDates ?? ""}{person.instruments.length ? (person.lifeDates ? " · " : "") + person.instruments.join(", ") : ""}</small></span><em>{person.count} shared {person.count === 1 ? "recording" : "recordings"}{person.verifiedCount ? " · " + person.verifiedCount + " verified" : ""}</em></button></li>)}</ol> : <p className="collaboration-empty">No other performer credits share these catalog entries yet.</p>}</section><section className="collaboration-panel"><h3>Associated groups</h3><p className="collaboration-note">Groups appearing in this musician’s album-artist credits.</p>{selectedPersonGroups.length ? <ul className="group-list">{selectedPersonGroups.map(group => <li key={group.name}><b>{group.name}</b><span>{group.count} {group.count === 1 ? "recording" : "recordings"}</span></li>)}</ul> : <p className="collaboration-empty">No group credits currently listed.</p>}</section></div><h3>Recordings in the archive</h3><div className="profile-recordings">{selectedPersonRecordings.slice().sort((x,y) => (x.recordingDate.value ?? "9999").localeCompare(y.recordingDate.value ?? "9999")).map(r => { const credit = r.credits.find(c => c.personId === selectedPersonId && c.creditType === "performer"); return <article key={r.id}><b>{r.title}</b><span>{fmtDate(r.recordingDate.value, r.recordingDate.precision)} · {credit?.instruments.join(", ") || "Instrument not specified"} · {r.reviewStatus.replace("_", " ")}</span></article>; })}</div></section> : null}
     <section className="archive-section"><div className="section-heading"><div><div className="eyebrow">THE ARCHIVE <span className="eyebrow-line"/></div><h2>Find a recording<span className="accent">.</span></h2></div><div className="archive-count">{visible.length.toLocaleString()} RESULTS</div></div>
       <div className="search-grid">
         <div className="autocomplete-field"><label>ARTISTS</label><div className="search-box"><Search size={17}/><div className="selected-chips">{selectedArtists.map(x => <button key={x.id} className="search-chip" onClick={() => setSelectedArtists(old => old.filter(y => y.id !== x.id))}>{x.label} <span>×</span></button>)}<input value={artistInput} onChange={e => setArtistInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && artistOptions[0]) { setSelectedArtists(old => [...old, artistOptions[0]]); setArtistInput(""); } }} placeholder="Find performers or groups…" aria-label="Search artists"/></div></div>{artistOptions.length > 0 && <div className="suggestion-list">{artistOptions.map(x => <button key={x.id} onClick={() => { setSelectedArtists(old => [...old, x]); setArtistInput(""); }}><span><b>{x.label}</b>{x.detail && <small>{x.detail}</small>}</span><em>{x.count.toLocaleString()} recordings</em></button>)}</div>}</div>
