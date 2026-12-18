@@ -1,6 +1,17 @@
 name: Refresh Jazz Recording Catalog
 on:
   workflow_dispatch:
+    inputs:
+      import_discogs:
+        description: "Run the full Discogs Jazz release-dump personnel enrichment (long-running)"
+        required: false
+        type: boolean
+        default: false
+      discogs_limit:
+        description: "Maximum Jazz releases to scan (250 for a test; 0 for the full dump)"
+        required: false
+        type: string
+        default: "250"
   schedule:
     - cron: "0 7 * * 0"
   push:
@@ -12,6 +23,8 @@ on:
       - "scripts/audit_catalog.py"
       - "scripts/enrich_wikidata.py"
       - "scripts/ingest_jtd.py"
+      - "scripts/ingest_discogs.py"
+      - "scripts/parse_discogs.py"
       - "scripts/spotify_match.py"
       - "data/schema.sql"
 permissions:
@@ -42,6 +55,16 @@ jobs:
         run: python scripts/ingest_jtd.py
       - name: Import release tracklists and later release appearances
         run: python scripts/ingest_release_history.py --artist-limit 100 --release-limit 100
+      - name: Enrich session personnel from the Discogs monthly release dump
+        if: inputs.import_discogs == true
+        env:
+          DISCOGS_LIMIT: ${{ inputs.discogs_limit }}
+        run: |
+          if [ "$DISCOGS_LIMIT" = "0" ]; then
+            python scripts/ingest_discogs.py --db data/atlas.sqlite3
+          else
+            python scripts/ingest_discogs.py --db data/atlas.sqlite3 --limit "$DISCOGS_LIMIT"
+          fi
       - name: Enrich musician identities and life dates from Wikidata
         run: python scripts/enrich_wikidata.py --batch-size 80
       - name: Match recordings to Spotify
