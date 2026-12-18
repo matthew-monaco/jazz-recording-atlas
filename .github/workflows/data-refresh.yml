@@ -55,7 +55,7 @@ jobs:
         run: python scripts/ingest_jtd.py
       - name: Import release tracklists and later release appearances
         run: python scripts/ingest_release_history.py --artist-limit 100 --release-limit 100
-      - name: Enrich session personnel from the Discogs monthly release dump
+      - name: Import candidate performer credits from the Discogs monthly release dump
         if: inputs.import_discogs == true
         env:
           DISCOGS_LIMIT: ${{ inputs.discogs_limit }}
