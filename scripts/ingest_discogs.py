@@ -258,12 +258,26 @@ def resolve_person(
     if not name:
         return None
     artist_id = str(credit.get("discogs_artist_id") or "").strip()
-    existing = person_index.get(normalize_name(name), set())
-    if len(existing) == 1:
-        person_id = next(iter(existing))
-    elif len(existing) > 1:
-        return None
-    elif artist_id:
+    # Prefer an established Discogs identity mapping over name matching. Names
+    # alone are not globally unique, and a Discogs artist ID is the strongest
+    # identity key available in this source.
+    if artist_id:
+        mapped = db.execute(
+            """SELECT entity_id FROM external_identifier
+            WHERE entity_type='person' AND namespace='discogs-artist' AND external_id=?""",
+            (artist_id,),
+        ).fetchone()
+    else:
+        mapped = None
+    if mapped:
+        person_id = mapped[0]
+    else:
+        existing = person_index.get(normalize_name(name), set())
+        if len(existing) == 1:
+            person_id = next(iter(existing))
+        elif len(existing) > 1:
+            return None
+        elif artist_id:
         person_id = stable_id("discogs-person", artist_id)
         db.execute(
             "INSERT OR IGNORE INTO person(id,canonical_name) VALUES(?,?)",
@@ -334,9 +348,17 @@ def import_credit(
             "INSERT OR IGNORE INTO instrument(id,name,family) VALUES(?,?,?)",
             (instrument_id, instrument, "voice" if instrument == "Vocals" else None),
         )
+        # The schema's unique instrument name may predate this importer's UUID.
+        # Resolve the canonical row after INSERT OR IGNORE instead of assuming
+        # our deterministic ID won the uniqueness race.
+        instrument_row = db.execute(
+            "SELECT id FROM instrument WHERE name=?", (instrument,)
+        ).fetchone()
+        if not instrument_row:
+            continue
         db.execute(
             "INSERT OR IGNORE INTO recording_credit_instrument(credit_id,instrument_id) VALUES(?,?)",
-            (credit_id, instrument_id),
+            (credit_id, instrument_row[0]),
         )
     assertion = {
         "person": credited_as,
@@ -349,7 +371,7 @@ def import_credit(
     }
     assertion_id = stable_id(
         "discogs-performer-assertion",
-        f"{release.get('discogs_release_id')}:{track.get('position')}:{artist_id}:{normalize_name(role)}",
+        f"{recording_id}:{release.get('discogs_release_id')}:{track.get('position')}:{artist_id}:{normalize_name(role)}",
     )
     db.execute(
         """INSERT OR IGNORE INTO source_assertion
