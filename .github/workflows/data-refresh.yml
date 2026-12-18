@@ -28,6 +28,7 @@ on:
       - "scripts/ingest_discogs.py"
       - "scripts/parse_discogs.py"
       - "scripts/spotify_match.py"
+      - "scripts/full-discogs-import.trigger"
       - "data/schema.sql"
 permissions:
   contents: write
@@ -58,11 +59,11 @@ jobs:
       - name: Import release tracklists and later release appearances
         run: python scripts/ingest_release_history.py --artist-limit 100 --release-limit 100
       - name: Import candidate performer credits from the Discogs monthly release dump
-        if: inputs.import_discogs == true
+        if: inputs.import_discogs == true || (github.event_name == 'push' && contains(github.event.head_commit.added, 'scripts/full-discogs-import.trigger'))
         env:
           DISCOGS_LIMIT: ${{ inputs.discogs_limit }}
         run: |
-          if [ "$DISCOGS_LIMIT" = "0" ]; then
+          if [ -f scripts/full-discogs-import.trigger ] || [ "$DISCOGS_LIMIT" = "0" ]; then
             python scripts/ingest_discogs.py --db data/atlas.sqlite3
           else
             python scripts/ingest_discogs.py --db data/atlas.sqlite3 --limit "$DISCOGS_LIMIT"

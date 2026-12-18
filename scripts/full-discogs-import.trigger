@@ -1,0 +1,1 @@
+One-time request: scan the full current Discogs Jazz releases dump when this file is first added to main. The workflow checks the added-file event, so this marker does not trigger full scans on later commits.
