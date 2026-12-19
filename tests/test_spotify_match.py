@@ -134,5 +134,44 @@ class SpotifyMatchingTests(unittest.TestCase):
         self.assertEqual(get.call_args.args[3]["q"], 'track:"Blue Train" artist:"John Coltrane"')
         self.assertEqual(result["status"], "matched")
 
+
+    def test_old_title_only_misses_are_retried_when_musicbrainz_adds_isrc(self):
+        from scripts.spotify_match import recording_rows
+
+        db = sqlite3.connect(":memory:")
+        db.executescript("""
+            CREATE TABLE recording(
+                id TEXT PRIMARY KEY, canonical_title TEXT, duration_ms INTEGER,
+                review_status TEXT
+            );
+            CREATE TABLE recording_artist_credit(recording_id TEXT, credited_name TEXT);
+            CREATE TABLE recording_identifier_observation(
+                recording_id TEXT, namespace TEXT, external_id TEXT
+            );
+            CREATE TABLE spotify_match(
+                recording_id TEXT, match_status TEXT, query_used TEXT
+            );
+            INSERT INTO recording VALUES
+                ('retry', 'Blue Train', 640000, 'candidate'),
+                ('done-isrc', 'Giant Steps', 280000, 'candidate'),
+                ('done-match', 'Naima', 260000, 'candidate'),
+                ('no-isrc', 'Impressions', 260000, 'candidate');
+            INSERT INTO recording_artist_credit VALUES
+                ('retry', 'John Coltrane'),
+                ('done-isrc', 'John Coltrane'),
+                ('done-match', 'John Coltrane'),
+                ('no-isrc', 'John Coltrane');
+            INSERT INTO recording_identifier_observation VALUES
+                ('retry', 'isrc', 'USABC1234567'),
+                ('done-isrc', 'isrc', 'USDEF1234567');
+            INSERT INTO spotify_match VALUES
+                ('retry', 'not_found', 'track:"Blue Train" artist:"John Coltrane"'),
+                ('done-isrc', 'not_found', 'isrc:USDEF1234567'),
+                ('done-match', 'matched', 'isrc:USGHI1234567'),
+                ('no-isrc', 'not_found', 'track:"Impressions" artist:"John Coltrane"');
+        """)
+        self.assertEqual([row["id"] for row in recording_rows(db, None)], ["retry"])
+        db.close()
+
 if __name__ == "__main__":
     unittest.main()
