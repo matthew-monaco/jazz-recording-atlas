@@ -84,4 +84,34 @@ class DuplicateCandidateTests(unittest.TestCase):
         self.assertEqual({tuple(p["recordingIds"]) for p in pairs},
                          {("a","b"),("b","c")})
 
+
+    def test_review_members_include_source_and_release_evidence(self):
+        records = [
+            self.record(
+                "a", "Blue Bossa", 300, "1963",
+                credits=[{
+                    "personId": "p1", "name": "Kenny Dorham",
+                    "creditType": "performer", "instruments": ["trumpet"],
+                    "sourceStatus": "candidate",
+                    "sourceEvidence": [{"source": "Discogs", "status": "candidate"}],
+                }],
+                provenance=["MusicBrainz", "Discogs"],
+                releaseAppearances=[{
+                    "releaseId": "rel-1", "title": "Blue Bossa",
+                    "date": "1963", "label": "Blue Note", "catalogNumber": "BLP 4112",
+                    "format": "LP", "country": "US", "discNumber": 1,
+                    "trackNumber": 1, "trackTitle": "Blue Bossa",
+                }],
+            ),
+            self.record(
+                "b", "Blue Bossa", 301, "1964",
+                credits=[], provenance=["MusicBrainz"], releaseAppearances=[],
+            ),
+        ]
+        member = build_report(records)["pairs"][0]["members"][0]
+        self.assertEqual(member["provenance"], ["MusicBrainz", "Discogs"])
+        self.assertEqual(member["performerCredits"][0]["name"], "Kenny Dorham")
+        self.assertEqual(member["performerCredits"][0]["sourceEvidence"][0]["source"], "Discogs")
+        self.assertEqual(member["releaseAppearances"][0]["catalogNumber"], "BLP 4112")
+
 if __name__=="__main__": unittest.main()
