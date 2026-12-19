@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from scripts.spotify_match import (
-    apply_cache, load_cache, normalize, query_for, save_cache, score_track,
+    apply_cache, load_cache, normalize, query_for, query_for_isrc, match_one, save_cache, score_track,
     spotify_get, run_matching, SpotifyQuotaExceeded,
 )
 
@@ -85,6 +85,54 @@ class SpotifyMatchingTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "quota exceeded"):
             spotify_get(session, "https://api.spotify.com/v1/search", {}, {})
 
+
+
+    def test_isrc_query_is_normalized_and_validated(self):
+        self.assertEqual(query_for_isrc("US-S1Z-99-00001"), "isrc:USS1Z9900001")
+        with self.assertRaises(ValueError):
+            query_for_isrc("not-an-isrc")
+
+    def test_match_prefers_musicbrainz_isrc(self):
+        row = {
+            "id": "r1", "canonical_title": "So What", "duration_ms": 562000,
+            "artist_names": "Miles Davis", "isrcs": "USSM19901234",
+        }
+        candidate = {
+            "id": "spotify-1", "name": "So What", "duration_ms": 562000,
+            "artists": [{"name": "Miles Davis"}],
+            "external_ids": {"isrc": "USSM19901234"},
+            "uri": "spotify:track:spotify-1",
+            "external_urls": {"spotify": "https://open.spotify.com/track/spotify-1"},
+        }
+        response = Mock()
+        response.json.return_value = {"tracks": {"items": [candidate]}}
+        with patch("scripts.spotify_match.spotify_get", return_value=response) as get, \\
+             patch("scripts.spotify_match.time.sleep"):
+            result = match_one(Mock(), {}, row, pause=0)
+        self.assertEqual(get.call_args.args[3]["q"], "isrc:USSM19901234")
+        self.assertEqual(result["status"], "matched")
+        self.assertIn("Exact MusicBrainz ISRC", result["notes"])
+
+    def test_isrc_search_falls_back_to_title_artist(self):
+        row = {
+            "id": "r2", "canonical_title": "Blue Train", "duration_ms": 640000,
+            "artist_names": "John Coltrane", "isrcs": "USABC1234567",
+        }
+        empty = Mock()
+        empty.json.return_value = {"tracks": {"items": []}}
+        candidate = {
+            "id": "spotify-2", "name": "Blue Train", "duration_ms": 640000,
+            "artists": [{"name": "John Coltrane"}],
+            "external_ids": {"isrc": "OTHER1234567"},
+        }
+        found = Mock()
+        found.json.return_value = {"tracks": {"items": [candidate]}}
+        with patch("scripts.spotify_match.spotify_get", side_effect=[empty, found]) as get, \\
+             patch("scripts.spotify_match.time.sleep"):
+            result = match_one(Mock(), {}, row, pause=0)
+        self.assertEqual(get.call_count, 2)
+        self.assertEqual(get.call_args.args[3]["q"], 'track:"Blue Train" artist:"John Coltrane"')
+        self.assertEqual(result["status"], "matched")
 
 if __name__ == "__main__":
     unittest.main()
