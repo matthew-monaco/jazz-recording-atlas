@@ -158,7 +158,10 @@ def apply_cache(db: sqlite3.Connection, matches: dict[str, dict[str, Any]]) -> N
 def recording_rows(db: sqlite3.Connection, limit: int | None) -> list[sqlite3.Row]:
     db.row_factory = sqlite3.Row
     sql = """SELECT r.id,r.canonical_title,r.duration_ms,
-                    GROUP_CONCAT(DISTINCT rac.credited_name) AS artist_names
+                    GROUP_CONCAT(DISTINCT rac.credited_name) AS artist_names,
+                    COALESCE((SELECT GROUP_CONCAT(DISTINCT rio.external_id)
+                              FROM recording_identifier_observation rio
+                              WHERE rio.recording_id=r.id AND rio.namespace='isrc'), '') AS isrcs
              FROM recording r
              LEFT JOIN recording_artist_credit rac ON rac.recording_id=r.id
              WHERE r.review_status IN ('verified','needs_review','candidate')
@@ -180,17 +183,39 @@ def query_for(title: str, artists: list[str]) -> str:
     return f'track:"{title}"' + (f' artist:"{artist}"' if artist else "")
 
 
+def query_for_isrc(isrc: str) -> str:
+    """Use the recording ISRC already imported from MusicBrainz as the strongest lookup key."""
+    value = re.sub(r"[^A-Z0-9]", "", isrc.upper())
+    if not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{3}[0-9]{7}", value):
+        raise ValueError(f"Invalid ISRC: {isrc!r}")
+    return f"isrc:{value}"
+
+
 def match_one(
     session: requests.Session, headers: dict[str, str], row: sqlite3.Row,
     *, pause: float,
 ) -> dict[str, Any]:
     artists = [name.strip() for name in (row["artist_names"] or "").split(",") if name.strip()]
-    query = query_for(row["canonical_title"], artists)
+    isrcs = [value.strip().upper() for value in (row["isrcs"] or "").split(",") if value.strip()]
+    query = query_for_isrc(isrcs[0]) if isrcs else query_for(row["canonical_title"], artists)
     response = spotify_get(
         session, f"{API}/search", headers,
         {"q": query, "type": "track", "limit": 10},
     )
     items = response.json().get("tracks", {}).get("items", [])
+    time.sleep(pause)
+
+    # ISRC search is preferred when MusicBrainz already supplies one.
+    # Fall back to title/artist search only when the ISRC query has no results.
+    if not items and isrcs:
+        query = query_for(row["canonical_title"], artists)
+        response = spotify_get(
+            session, f"{API}/search", headers,
+            {"q": query, "type": "track", "limit": 10},
+        )
+        items = response.json().get("tracks", {}).get("items", [])
+        time.sleep(pause)
+
     scored = sorted(
         ((score_track(
             {"title": row["canonical_title"], "duration_ms": row["duration_ms"], "artists": artists},
@@ -199,18 +224,29 @@ def match_one(
         key=lambda pair: pair[0],
         reverse=True,
     )
-    time.sleep(pause)
     now = datetime.now(timezone.utc).isoformat()
     if not scored:
-        return {"status": "not_found", "matchedAt": now, "query": query}
+        return {
+            "status": "not_found", "matchedAt": now, "query": query,
+            "notes": "No Spotify tracks returned for the MusicBrainz ISRC or title/artist query.",
+        }
     best_score, best = scored[0]
     second_score = scored[1][0] if len(scored) > 1 else 0.0
-    if best_score >= 0.92 and best_score - second_score >= 0.035:
+    candidate_isrc = str((best.get("external_ids") or {}).get("isrc") or "").upper()
+    isrc_match = bool(isrcs and candidate_isrc and candidate_isrc == isrcs[0])
+    threshold = 0.88 if isrc_match else 0.92
+    margin = 0.02 if isrc_match else 0.035
+    if best_score >= threshold and best_score - second_score >= margin:
         status = "matched"
     elif best_score >= 0.55:
         status = "needs_review"
     else:
         status = "not_found"
+    rationale = (
+        "Exact MusicBrainz ISRC plus title/artist/duration score."
+        if isrc_match else
+        "Title/artist/duration score; automatic match requires >= 0.92 and a 0.035 lead."
+    )
     return {
         "status": status,
         "trackId": best.get("id"),
@@ -219,7 +255,7 @@ def match_one(
         "score": round(best_score, 4),
         "matchedAt": now,
         "query": query,
-        "notes": "Automatic match requires score >= 0.92 and a 0.035 lead over the runner-up.",
+        "notes": rationale,
     }
 
 
