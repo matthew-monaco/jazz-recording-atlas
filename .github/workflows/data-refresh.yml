@@ -21,6 +21,7 @@ on:
       - "scripts/ingest_release_history.py"
       - "scripts/export_site.py"
       - "scripts/audit_catalog.py"
+      - "scripts/audit_metadata_coverage.py"
       - "scripts/audit_duplicate_candidates.py"
       - "scripts/merge_confirmed_duplicates.py"
       - "scripts/enrich_wikidata.py"
@@ -89,6 +90,8 @@ jobs:
         run: python scripts/export_site.py --include-candidates
       - name: Audit catalog coverage and quality
         run: python scripts/audit_catalog.py --input src/recordings.json --output catalog-audit.json
+      - name: Audit field-level metadata coverage
+        run: python scripts/audit_metadata_coverage.py --input src/recordings.json --output metadata-coverage.json
       - name: Build take-aware duplicate review queue
         run: python scripts/audit_duplicate_candidates.py --input src/recordings.json --output duplicate-candidates.json
       - name: Publish catalog review reports
@@ -97,6 +100,7 @@ jobs:
           name: catalog-review-reports-${{ github.run_id }}
           path: |
             catalog-audit.json
+            metadata-coverage.json
             duplicate-candidates.json
           if-no-files-found: error
           retention-days: 30
