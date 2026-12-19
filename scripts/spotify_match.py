@@ -167,7 +167,20 @@ def recording_rows(db: sqlite3.Connection, limit: int | None) -> list[sqlite3.Ro
              WHERE r.review_status IN ('verified','needs_review','candidate')
              AND NOT EXISTS (
                SELECT 1 FROM spotify_match sm
-               WHERE sm.recording_id=r.id AND sm.match_status IN ('matched','not_found','needs_review')
+               WHERE sm.recording_id=r.id
+                 AND (
+                   sm.match_status='matched'
+                   OR (
+                     sm.match_status IN ('not_found','needs_review')
+                     AND (
+                       NOT EXISTS (
+                         SELECT 1 FROM recording_identifier_observation rio
+                         WHERE rio.recording_id=r.id AND rio.namespace='isrc'
+                       )
+                       OR sm.query_used LIKE 'isrc:%'
+                     )
+                   )
+                 )
              )
              GROUP BY r.id
              ORDER BY r.canonical_title COLLATE NOCASE,r.id"""
@@ -197,10 +210,12 @@ def match_one(
 ) -> dict[str, Any]:
     artists = [name.strip() for name in (row["artist_names"] or "").split(",") if name.strip()]
     isrcs = [value.strip().upper() for value in (row["isrcs"] or "").split(",") if value.strip()]
-    query = query_for_isrc(isrcs[0]) if isrcs else query_for(row["canonical_title"], artists)
+    isrc_query = query_for_isrc(isrcs[0]) if isrcs else None
+    title_query = query_for(row["canonical_title"], artists)
+    request_query = isrc_query or title_query
     response = spotify_get(
         session, f"{API}/search", headers,
-        {"q": query, "type": "track", "limit": 10},
+        {"q": request_query, "type": "track", "limit": 10},
     )
     items = response.json().get("tracks", {}).get("items", [])
     time.sleep(pause)
@@ -208,13 +223,14 @@ def match_one(
     # ISRC search is preferred when MusicBrainz already supplies one.
     # Fall back to title/artist search only when the ISRC query has no results.
     if not items and isrcs:
-        query = query_for(row["canonical_title"], artists)
+        request_query = title_query
         response = spotify_get(
             session, f"{API}/search", headers,
-            {"q": query, "type": "track", "limit": 10},
+            {"q": request_query, "type": "track", "limit": 10},
         )
         items = response.json().get("tracks", {}).get("items", [])
         time.sleep(pause)
+    query = f"{isrc_query} -> {title_query}" if isrc_query and request_query == title_query else request_query
 
     scored = sorted(
         ((score_track(
