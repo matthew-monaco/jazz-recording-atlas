@@ -150,8 +150,30 @@ def build_report(records: list[dict]) -> dict:
             "id": r["id"], "title": r["title"],
             "durationSeconds": r.get("durationSeconds"),
             "recordingDate": (r.get("recordingDate") or {}).get("value"),
+            "recordingDatePrecision": (r.get("recordingDate") or {}).get("precision", "unknown"),
             "earliestReleaseDate": release_date(r),
-            "artistCredits": [a.get("name") for a in r.get("artistCredits", [])],
+            "artistCredits": [{
+                "name": a.get("name"), "entityType": a.get("entityType"),
+                "sourceStatus": a.get("sourceStatus"),
+            } for a in r.get("artistCredits", [])],
+            "performerCredits": [{
+                "personId": c.get("personId"), "name": c.get("name"),
+                "instruments": c.get("instruments", []),
+                "sourceStatus": c.get("sourceStatus"),
+                "sourceEvidence": c.get("sourceEvidence", []),
+            } for c in r.get("credits", [])
+                if c.get("creditType") in {"performer", "leader"}],
+            "takeSignals": sorted(take_signals(r)),
+            "externalIdentifiers": r.get("externalIdentifiers", []),
+            "provenance": r.get("provenance", []),
+            "releaseAppearances": [{
+                "releaseId": a.get("releaseId"), "title": a.get("title"),
+                "date": a.get("date"), "datePrecision": a.get("datePrecision"),
+                "label": a.get("label"), "catalogNumber": a.get("catalogNumber"),
+                "format": a.get("format"), "country": a.get("country"),
+                "discNumber": a.get("discNumber"), "trackNumber": a.get("trackNumber"),
+                "trackTitle": a.get("trackTitle"),
+            } for a in r.get("releaseAppearances", [])],
             "disambiguation": r.get("disambiguation"),
         } for r in sorted(members, key=lambda r: (release_date(r) or "9999", r["id"]))]
         reviewed_pairs.append(pair)
