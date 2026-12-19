@@ -112,10 +112,11 @@ def credit_applies_to_position(track_credit: dict, position: str | None, positio
 
 def discogs_dump_url(dump_date: date) -> str:
     stamp = dump_date.strftime("%Y%m%d")
-    return (
-        "https://discogs-data-dumps.s3.us-west-2.amazonaws.com/"
-        f"data/{dump_date.year}/discogs_{stamp}_releases.xml.gz"
-    )
+    # Discogs' Cloudflare download endpoint is the supported public front door.
+    # Direct anonymous S3 object requests can return HTTP 403 even for published dumps.
+    from urllib.parse import quote
+    object_path = f"data/{dump_date.year}/discogs_{stamp}_releases.xml.gz"
+    return f"https://data.discogs.com/?download={quote(object_path, safe='')}"
 
 
 def dump_date_candidates(today: date | None = None) -> list[date]:
