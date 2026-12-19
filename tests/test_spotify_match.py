@@ -106,9 +106,9 @@ class SpotifyMatchingTests(unittest.TestCase):
         }
         response = Mock()
         response.json.return_value = {"tracks": {"items": [candidate]}}
-        with patch("scripts.spotify_match.spotify_get", return_value=response) as get, \\
-             patch("scripts.spotify_match.time.sleep"):
-            result = match_one(Mock(), {}, row, pause=0)
+        with patch("scripts.spotify_match.spotify_get", return_value=response) as get:
+            with patch("scripts.spotify_match.time.sleep"):
+                result = match_one(Mock(), {}, row, pause=0)
         self.assertEqual(get.call_args.args[3]["q"], "isrc:USSM19901234")
         self.assertEqual(result["status"], "matched")
         self.assertIn("Exact MusicBrainz ISRC", result["notes"])
@@ -127,9 +127,9 @@ class SpotifyMatchingTests(unittest.TestCase):
         }
         found = Mock()
         found.json.return_value = {"tracks": {"items": [candidate]}}
-        with patch("scripts.spotify_match.spotify_get", side_effect=[empty, found]) as get, \\
-             patch("scripts.spotify_match.time.sleep"):
-            result = match_one(Mock(), {}, row, pause=0)
+        with patch("scripts.spotify_match.spotify_get", side_effect=[empty, found]) as get:
+            with patch("scripts.spotify_match.time.sleep"):
+                result = match_one(Mock(), {}, row, pause=0)
         self.assertEqual(get.call_count, 2)
         self.assertEqual(get.call_args.args[3]["q"], 'track:"Blue Train" artist:"John Coltrane"')
         self.assertEqual(result["status"], "matched")
