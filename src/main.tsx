@@ -2,6 +2,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "./styles.css";
+import { loadRecordings } from "./data";
 
 const root = ReactDOM.createRoot(document.getElementById("root")!);
 root.render(
@@ -11,7 +12,8 @@ root.render(
   </main>,
 );
 
-void import("./App")
+void loadRecordings()
+  .then(() => import("./App"))
   .then(({ default: App }) => {
     root.render(<React.StrictMode><App /></React.StrictMode>);
   })
