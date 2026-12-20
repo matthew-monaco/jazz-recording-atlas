@@ -36,3 +36,16 @@ Because of this conflict, this project does **not** automatically ingest or redi
 ## Source hierarchy in practice
 
 For session date, location, venue, and personnel, prefer primary session documentation (AFM contracts, studio logs, original session sheets, label archives, original liner notes) and well-cited specialist discographies. Treat TJD and carefully sourced BRIAN reports as strong secondary evidence, but preserve each report's own uncertainty and bibliography. Treat old or poorly sourced compilations such as the Rust sixth edition as discovery leads unless corroborated. Release-edition dates must never be substituted for session dates.
+
+## Source families identified in the first BRIAN pages
+
+Reviewing the selected leader-page bibliographies reveals several research paths beyond MusicBrainz and Discogs:
+
+- **Label discographies and archives:** Michel Ruppli's Blue Note and Atlantic label discographies; Blue Note/Atlantic session documentation; ABC recording ledgers; Mosaic and reissue documentation.
+- **General specialist discographies:** Tom Lord, Michel Ruppli, Walter Bruyninckx, Jørgen Grunnet Jepsen, Erik Raben, and artist-specific works such as Chris Sheridan's *Brilliant Corners* and Jeff Sultanof's Thelonious Monk discography.
+- **Institutional and archival sources:** Library of Congress; Rutgers Institute of Jazz Studies; Montreux Jazz Festival / Montreux Sounds; AFM Local 802 contracts.
+- **Periodicals and contemporary documentation:** *Cadence*, *Coda*, *Down Beat*, *Jazz Journal International*, *The Michigan Chronicle*, and other newspaper/journal reports.
+- **Rights and collecting societies:** ASCAP, BMI, and GEMA for composition/rights clues (not proof of recording personnel).
+- **First-person and session-specific evidence:** artist interviews, musician datebooks, original liner notes, label release sheets, and contributor correspondence cited in individual session notes.
+
+These bibliographies are not uniform and the source list on a leader introduction page may support the discography as a whole rather than every session. Session notes that identify a particular AFM contract, datebook, liner note, or newspaper citation are stronger, more precisely scoped leads. The next extension should preserve intro-page compiler/source bibliography metadata and follow only citations that are relevant to the missing field. Do not assume a general bibliography proves each entry.
