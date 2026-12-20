@@ -1,3 +1,5 @@
+"""Guards against duplicate unittest test-method names that silently shadow earlier regression tests."""
+
 import ast
 import unittest
 from pathlib import Path
