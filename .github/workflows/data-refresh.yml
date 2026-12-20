@@ -18,7 +18,7 @@ on:
     branches: [main]
     paths:
       - "scripts/ingest_musicbrainz.py"
-      - "scripts/ingest_musicbrainz_jazz_tag.py"
+      - "scripts/ingest_musicbrainz_jazz_tag.py"\n      - "scripts/merge_catalog_exports.py"
       - "scripts/ingest_release_history.py"
       - "scripts/export_site.py"
       - "scripts/audit_catalog.py"
