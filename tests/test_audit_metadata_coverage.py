@@ -42,8 +42,8 @@ class MetadataCoverageTests(unittest.TestCase):
         self.assertEqual(fields["year"]["present"], 1)
         self.assertEqual(fields["track"]["present"], 2)
         self.assertEqual(fields["duration"]["present"], 1)
-        self.assertEqual(report["coreArtistAttribution"]["recordingArtist"], 1)
-        self.assertEqual(report["coreArtistAttribution"]["releaseArtistFallback"], 0)
+        self.assertEqual(report["coreArtistAttribution"].get("recordingArtist", 0), 1)
+        self.assertEqual(report["coreArtistAttribution"].get("releaseArtistFallback", 0), 0)
         self.assertEqual(report["coreArtistAttribution"]["missing"], 1)
         self.assertEqual(fields["recordingDate"]["present"], 1)
         self.assertEqual(fields["recordingDate"]["missing"], 1)
@@ -75,8 +75,8 @@ class MetadataCoverageTests(unittest.TestCase):
         }
         report = audit([record])
         self.assertEqual(report["fieldCoverage"]["artist"]["present"], 1)
-        self.assertEqual(report["coreArtistAttribution"]["recordingArtist"], 0)
-        self.assertEqual(report["coreArtistAttribution"]["releaseArtistFallback"], 1)
+        self.assertEqual(report["coreArtistAttribution"].get("recordingArtist", 0), 0)
+        self.assertEqual(report["coreArtistAttribution"].get("releaseArtistFallback", 0), 1)
         self.assertEqual(report["coreArtistAttribution"]["missing"], 0)
 
     def test_largest_gaps_are_sorted_by_missing_count(self):
