@@ -232,6 +232,42 @@ export default function App() {
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [newListName, setNewListName] = useState("");
   const [activeListId, setActiveListId] = useState("");
+  const [libraryTransferMessage, setLibraryTransferMessage] = useState("");
+  const exportPersonalLibrary = () => {
+    const payload = { version: 1, exportedAt: new Date().toISOString(), favorites: savedState.favorites, lists: savedState.lists };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "jazz-recording-atlas-library.json";
+    link.click();
+    URL.revokeObjectURL(url);
+    setLibraryTransferMessage("Personal library exported.");
+  };
+  const importPersonalLibrary = async (file: File) => {
+    try {
+      const parsed: unknown = JSON.parse(await file.text());
+      if (!parsed || typeof parsed !== "object" || (parsed as {version?:unknown}).version !== 1) throw new Error("Unsupported backup format.");
+      const candidate = parsed as {favorites?:unknown;lists?:unknown};
+      if (!Array.isArray(candidate.favorites) || !Array.isArray(candidate.lists)) throw new Error("Backup is missing favorites or lists.");
+      const knownIds = new Set(recordings.map(recording => recording.id));
+      const favorites = [...new Set(candidate.favorites.filter((id): id is string => typeof id === "string" && knownIds.has(id)))];
+      const lists = candidate.lists.flatMap((item, index) => {
+        if (!item || typeof item !== "object") return [];
+        const list = item as {id?:unknown;name?:unknown;recordingIds?:unknown};
+        if (typeof list.name !== "string" || !list.name.trim() || !Array.isArray(list.recordingIds)) return [];
+        const id = typeof list.id === "string" && list.id.trim() ? list.id : "imported-" + index;
+        return [{ id, name: list.name.trim(), recordingIds: [...new Set(list.recordingIds.filter((value): value is string => typeof value === "string" && knownIds.has(value)))] }];
+      });
+      if (!window.confirm("Replace the favorites and listening lists in this browser with the contents of this backup?")) return;
+      setSavedState({ favorites, lists });
+      setActiveListId("");
+      setShowFavoritesOnly(false);
+      setLibraryTransferMessage("Personal library restored. Unknown recording IDs were skipped.");
+    } catch (error) {
+      setLibraryTransferMessage(error instanceof Error ? "Import failed: " + error.message : "Import failed: invalid backup.");
+    }
+  };
   useEffect(() => { try { localStorage.setItem("jazz-atlas-personal-library-v1", JSON.stringify(savedState)); } catch { /* Private browsing or storage limits may disable persistence. */ } }, [savedState]);
   const isFavorite = (id:string) => savedState.favorites.includes(id);
   const toggleFavorite = (id:string) => setSavedState(old => ({...old, favorites: old.favorites.includes(id) ? old.favorites.filter(x=>x!==id) : [...old.favorites,id]}));
@@ -386,6 +422,11 @@ export default function App() {
         <div className="personal-library-heading"><div><div className="eyebrow">YOUR PRIVATE CRATE</div><h3>Save discoveries<span className="accent">.</span></h3><p>Favorites and listening lists are stored only in this browser.</p></div><button className={"library-filter" + (showFavoritesOnly ? " active" : "")} onClick={()=>setShowFavoritesOnly(v=>!v)}><Star size={14} fill={showFavoritesOnly ? "currentColor" : "none"}/> {showFavoritesOnly ? "Showing favorites" : "Show favorites"} <span>{savedState.favorites.length}</span></button></div>
         <div className="list-creator"><input value={newListName} onChange={e=>setNewListName(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")createListeningList();}} placeholder="Name a listening list…" aria-label="New listening list name"/><button onClick={createListeningList} disabled={!newListName.trim()}>Create list</button><select aria-label="Choose listening list" value={activeListId} onChange={e=>setActiveListId(e.target.value)}><option value="">Choose a list</option>{savedState.lists.map(list=><option key={list.id} value={list.id}>{list.name} ({list.recordingIds.length})</option>)}</select></div>
         {activeList && <div className="active-list-summary"><b>{activeList.name}</b><span>{activeList.recordingIds.length} saved recordings</span><button onClick={()=>setShowFavoritesOnly(false)}>Browse full catalog</button></div>}
+        <div className="library-transfer">
+          <button type="button" onClick={exportPersonalLibrary}>Export backup</button>
+          <label className="library-import">Import backup<input type="file" accept="application/json,.json" onChange={e=>{const file=e.target.files?.[0]; if(file) void importPersonalLibrary(file); e.currentTarget.value="";}} /></label>
+          {libraryTransferMessage && <span role="status" aria-live="polite">{libraryTransferMessage}</span>}
+        </div>
       </section>
       <div className="toolbar">
         <label className="instrument-filter"><span>INSTRUMENT</span><select value={instrumentFilter} onChange={e => setInstrumentFilter(e.target.value)} aria-label="Filter by instrument"><option value="all">All instruments</option>{instrumentOptions.map(instrument => <option key={instrument} value={instrument}>{instrument}</option>)}</select></label>

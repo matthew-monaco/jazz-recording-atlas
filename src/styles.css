@@ -245,6 +245,10 @@ body{background:radial-gradient(ellipse at 50% 0%,#29221b 0%,#11100f 47rem)}
 .active-list-summary{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:10px}
 .active-list-summary span{color:var(--muted)}
 .active-list-summary button{margin-left:auto}
+.library-transfer{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.library-transfer button,.library-import{display:inline-flex;align-items:center;border:1px solid var(--line);padding:8px 11px;background:transparent;color:#d9d0c1;font:9px 'IBM Plex Mono',monospace;cursor:pointer}
+.library-import input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+.library-transfer [role="status"]{color:var(--muted);font:9px 'IBM Plex Mono',monospace}
 .row-save-actions{display:flex;gap:3px;align-items:center}
 .save-recording{display:grid;place-items:center;width:28px;height:28px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer}
 .save-recording:hover{border-color:var(--line);color:#e0c39b}
