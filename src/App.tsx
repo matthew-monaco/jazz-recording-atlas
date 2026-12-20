@@ -207,6 +207,20 @@ const releaseArtistCreditsFor = (recording: Recording) => {
   });
 };
 
+const formatSessionRoster = (raw: string | null) => {
+  if (!raw) return "";
+  try {
+    const decoded = JSON.parse(raw);
+    const roster = Array.isArray(decoded) ? decoded : decoded.personnel ?? decoded.musicians ?? [];
+    if (Array.isArray(roster) && roster.length) {
+      return roster.map(item => typeof item === "string" ? item : [item.name, item.instrument].filter(Boolean).join(" — ")).filter(Boolean).join(" · ");
+    }
+  } catch {
+    // Some sources provide a prose roster rather than structured JSON.
+  }
+  return raw;
+};
+
 const recordingYearLabel = (recording: Recording) => {
   const value = recording.recordingDate.value;
   if (!value) return "recording year unknown";
@@ -357,6 +371,7 @@ export default function App() {
       </div>
       <div className="detail-columns">
         <section className="detail-panel"><h3>{firstReleaseAppearanceFor(selectedRecording) ? "First album artist" : "Album artists · known release credits"}</h3><ul>{releaseArtistCreditsFor(selectedRecording).length ? releaseArtistCreditsFor(selectedRecording).map((artist,i)=><li key={artist.name+":"+i}><b>{artist.name}</b><span>{artist.entityType} · {artist.sourceStatus}</span></li>) : <li>{selectedRecording.releaseAppearances?.length ? "Release appearances exist, but their artist credits are not documented." : "No release-level album artist credit is documented."}</li>}</ul></section>
+        {selectedRecording.artistCredits?.length ? <section className="detail-panel"><h3>Recording artist credits</h3><ul>{selectedRecording.artistCredits.map((artist,i)=><li key={artist.name+":"+i}><b>{artist.name}</b><span>{artist.entityType} · {artist.sourceStatus}</span></li>)}</ul></section> : null}
         <section className="detail-panel"><h3>Personnel</h3><ul>{personnelFor(selectedRecording).length ? personnelFor(selectedRecording).map((credit,i)=><li key={credit.personId+":"+i}><b>{credit.personId && !credit.personId.startsWith("album-artist:") ? personLink(credit.personId,credit.name) : credit.name}</b><span>{credit.instruments.join(", ") || "Instrument not specified"} · {credit.sourceStatus}</span>{credit.sourceEvidence?.length ? <div className="credit-evidence">{credit.sourceEvidence.map((evidence,j)=><small key={evidence.source+":"+j}>{evidence.url ? <a href={evidence.url} target="_blank" rel="noreferrer">{evidence.source}</a> : evidence.source} · {evidence.status} · {evidence.confidence}{evidence.locator ? " · "+evidence.locator : ""}{evidence.notes ? " · "+evidence.notes : ""}</small>)}</div> : null}</li>) : <li>Personnel not yet listed</li>}</ul></section>{arrangersFor(selectedRecording).length > 0 && <section className="detail-panel"><h3>Arranger</h3><ul>{arrangersFor(selectedRecording).map((credit,i)=><li key={credit.personId+":"+i}><b>{credit.name}</b><span>Arrangement credit</span></li>)}</ul></section>}
       </div>
       {(selectedRecording.works?.length || selectedRecording.credits.some(c=>c.creditType==="composer"||c.creditType==="lyricist")) ? <section className="detail-panel detail-wide"><h3>Musical works and authorship</h3>{(selectedRecording.works ?? []).map(work=><article className="detail-work" key={work.id}><b>{work.title}</b><span>{work.credits.map(c=>workRoleLabel(c.role)+": "+c.name+(c.lifeDates ? " "+c.lifeDates : "")+" · "+c.sourceStatus).join(" · ") || "No work credits listed"}</span></article>)}{selectedRecording.credits.filter(c=>c.creditType==="composer"||c.creditType==="lyricist").map((c,i)=><article className="detail-work" key={c.personId+":"+i}><b>{c.name}</b><span>{c.creditType} · {c.sourceStatus}</span></article>)}</section> : null}
@@ -466,7 +481,7 @@ export default function App() {
               {producers.length > 0 && <section><h4>Producer credits</h4><p>{[...new Set(producers)].join(" · ")}</p></section>}{engineers.length > 0 && <section><h4>Engineering credits</h4><p>{[...new Set(engineers)].join(" · ")}</p></section>}
               {extraMetadata.length > 0 && <section><h4>Release metadata</h4><p>{[...new Set(releaseMetadata)].join(" · ") || "No additional release fields."}</p></section>}
               {r.sessionEvidence?.length ? <section><h4>Recording session evidence</h4><ul>{r.sessionEvidence.map((session, index) => <li key={session.sessionId + ":" + index}>
-                <b>{session.leader || "Session leader not listed"}</b>{session.date ? " · " + fmtDate(session.date, session.datePrecision) : ""}{session.location ? " · " + session.location : ""}{session.venue ? " · " + session.venue : ""} · Track assignment: {session.trackTitle}{session.trackPosition ? " (#" + session.trackPosition + ")" : ""} · {session.source} · {session.matchStatus} · {session.confidence}{session.personnelRoster ? " · Session roster: " + session.personnelRoster : ""} · <a href={session.sourceUrl || "#"} target="_blank" rel="noreferrer">source</a>{session.sourceLocator ? " · " + session.sourceLocator : ""}{session.matchRationale ? " · " + session.matchRationale : ""}
+                <b>{session.leader || "Session leader not listed"}</b>{session.date ? " · " + fmtDate(session.date, session.datePrecision) : ""}{session.location ? " · " + session.location : ""}{session.venue ? " · " + session.venue : ""} · Track assignment: {session.trackTitle}{session.trackPosition ? " (#" + session.trackPosition + ")" : ""} · {session.source} · {session.matchStatus} · {session.confidence}{session.personnelRoster ? " · Session roster: " + formatSessionRoster(session.personnelRoster) : ""} · <a href={session.sourceUrl || "#"} target="_blank" rel="noreferrer">source</a>{session.sourceLocator ? " · " + session.sourceLocator : ""}{session.matchRationale ? " · " + session.matchRationale : ""}
               </li>)}</ul></section> : null}
               {r.wikipediaEvidence?.length ? <section><h4>Additional source notes</h4><ul>{r.wikipediaEvidence.map((e, index) => <li key={e.source.pageId + ":" + e.source.revisionId + ":" + index}>
                 {e.releaseContext.releaseTitle}: {[e.releaseContext.recordedPeriod ? "recorded " + e.releaseContext.recordedPeriod : "", e.releaseContext.studio ? "studio " + e.releaseContext.studio : "", e.releaseContext.venue ? "venue " + e.releaseContext.venue : ""].filter(Boolean).join(" · ") || "Album research available"} · <a href={e.source.url} target="_blank" rel="noreferrer">source</a>
