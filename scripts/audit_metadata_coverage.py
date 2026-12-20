@@ -141,6 +141,27 @@ def audit(records: list[dict]) -> dict:
 
 
 FIELD_SOURCE_HIERARCHY = {
+    "recordingLocation": [
+        "Original session documentation and label archives",
+        "Institutional catalogues and specialist discographies",
+        "Cited secondary album articles as discovery leads",
+    ],
+    "recordingVenueOrStudio": [
+        "Original session logs and liner notes",
+        "Label archives and institutional collections",
+        "Cited secondary discographies as discovery leads",
+    ],
+    "evidencedPerformerCredits": [
+        "Original session documentation and liner notes",
+        "Institutional archives and specialist discographies",
+        "JTD for its covered piano-trio subset",
+        "Track-scoped Discogs credits with supporting detail",
+    ],
+    "instrumentCredits": [
+        "Original session documentation and liner notes",
+        "JTD for its covered piano-trio subset",
+        "Track-scoped Discogs instrument credits",
+    ],
     "recordingDate": [
         "Original session logs and liner notes",
         "Institutional archives and specialist discographies",
@@ -245,6 +266,11 @@ FIELD_SOURCE_HIERARCHY = {
         "Authority files and institutional biographies",
     ],
 }
+
+
+def source_priority(field: str) -> list[str]:
+    """Return the documented field-specific source order for export reports."""
+    return list(FIELD_SOURCE_HIERARCHY.get(field, []))
 
 
 def audit_database(db: sqlite3.Connection) -> dict:
