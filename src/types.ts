@@ -67,6 +67,6 @@ export type Recording = {
   groupName?: string | null; artistCredits?: ArtistCredit[]; label?: string | null;
   releaseAppearances?: ReleaseAppearance[]; sessionEvidence?: SessionEvidence[]; wikipediaEvidence?: WikipediaEvidence[]; credits: Credit[];
   works?: MusicalWork[];
-  spotify: { status: "matched" | "not_found" | "pending"; trackId?: string | null; url?: string | null };
+  spotify: { status: "matched" | "not_found" | "pending" | "needs_review"; trackId?: string | null; url?: string | null };
   genres: string[]; provenance: string[]; reviewStatus: "verified" | "needs_review" | "candidate";
 };

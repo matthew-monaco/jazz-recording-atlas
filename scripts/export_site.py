@@ -354,6 +354,36 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
         spotify = db.execute(
             "SELECT * FROM spotify_match WHERE recording_id=?", (row["id"],)
         ).fetchone()
+        # Prefer a direct, source-backed MusicBrainz URL relationship over a
+        # heuristic Spotify Search result. Keep the original match row intact.
+        spotify_links = db.execute(
+            """SELECT DISTINCT external_id FROM recording_identifier_observation
+               WHERE recording_id=? AND namespace='spotify-track'
+               ORDER BY external_id""",
+            (row["id"],),
+        ).fetchall()
+        # Preserve an existing confirmed match. Use the curated MusicBrainz URL
+        # only as a fallback when the Spotify Search match is not confirmed.
+        spotify_link_id = (
+            spotify_links[0]["external_id"] if len(spotify_links) == 1 else None
+        )
+        existing_spotify_match = bool(
+            spotify and spotify["match_status"] == "matched" and spotify["spotify_track_id"]
+        )
+        spotify_track_id = (
+            spotify["spotify_track_id"] if existing_spotify_match
+            else (spotify_link_id if spotify_link_id
+                  else (spotify["spotify_track_id"] if spotify else None))
+        )
+        spotify_url = (
+            f"https://open.spotify.com/track/{spotify_track_id}"
+            if spotify_track_id else (spotify["spotify_url"] if spotify else None)
+        )
+        spotify_status = (
+            "matched" if existing_spotify_match or spotify_link_id
+            else ("needs_review" if len(spotify_links) > 1
+                  else (spotify["match_status"] if spotify else "pending"))
+        )
         genres = [g[0] for g in db.execute(
             """SELECT genre.name FROM recording_genre
                JOIN genre ON genre.id=recording_genre.genre_id
@@ -448,9 +478,9 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
             "wikipediaEvidence": wikipedia_evidence_for_recording(db, row["id"]),
             "reviewStatus": row["review_status"],
             "spotify": {
-                "status": spotify["match_status"] if spotify else "pending",
-                "trackId": spotify["spotify_track_id"] if spotify else None,
-                "url": spotify["spotify_url"] if spotify else None,
+                "status": spotify_status,
+                "trackId": spotify_track_id,
+                "url": spotify_url,
             },
         })
     return output

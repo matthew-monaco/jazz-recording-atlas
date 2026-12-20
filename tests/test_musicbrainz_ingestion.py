@@ -10,6 +10,7 @@ from scripts.ingest_musicbrainz import (
     MusicBrainzClient, SOURCE_ID, artist_credit_entries, normalize_artist_type, import_recording_artist_credits, choose_exact_artist,
     register_source, stable_id, work_relationship_entries, import_work_relationships,
     import_artist_work_relationships, import_recording_identifiers,
+    spotify_track_ids_from_recording, import_recording_spotify_links,
 )
 
 
@@ -196,6 +197,41 @@ class MusicBrainzIngestionTests(unittest.TestCase):
         import_recording_identifiers(db, "r2", "mbid-2", ["USAAA1234567"])
         rows = db.execute("SELECT recording_id,external_id FROM recording_identifier_observation ORDER BY recording_id").fetchall()
         self.assertEqual(rows, [("r1", "USAAA1234567"), ("r2", "USAAA1234567")])
+        db.close()
+
+    def test_extracts_only_explicit_spotify_track_relationships(self):
+        track_a = "4iV5W9uYEdYUVa79Axb7Rh"
+        track_b = "6rqhFgbbKAM0q08w2f6l5q"
+        recording = {
+            "relations": [
+                {"target-type": "url", "type": "free streaming", "url": {"resource": f"https://open.spotify.com/track/{track_a}?si=abc"}},
+                {"target-type": "url", "type": "streaming", "url": {"resource": f"https://open.spotify.com/intl-us/track/{track_b}"}},
+                {"target-type": "url", "type": "free streaming", "url": {"resource": f"spotify:track:{track_a}"}},
+                {"target-type": "url", "url": {"resource": "https://open.spotify.com/album/1234567890123456789012"}},
+                {"target-type": "url", "type": "official homepage", "url": {"resource": f"https://open.spotify.com/track/{track_a}"}},
+                {"target-type": "url", "type": "free streaming", "url": {"resource": "https://example.org/track/1234567890123456789012"}},
+                {"target-type": "recording", "url": {"resource": f"https://open.spotify.com/track/{track_a}"}},
+            ],
+        }
+        self.assertEqual(spotify_track_ids_from_recording(recording), [track_a, track_b])
+
+    def test_imports_musicbrainz_spotify_relationship_with_provenance(self):
+        db = sqlite3.connect(":memory:")
+        db.executescript(open("data/schema.sql", encoding="utf-8").read())
+        register_source(db)
+        db.execute("INSERT INTO recording(id,canonical_title) VALUES(?,?)", ("r-spotify", "So What"))
+        track_id = "4iV5W9uYEdYUVa79Axb7Rh"
+        count = import_recording_spotify_links(
+            db, "r-spotify", "recording-mbid",
+            {"relations": [{"target-type": "url", "type": "free streaming", "url": {"resource": f"https://open.spotify.com/track/{track_id}"}}]},
+        )
+        self.assertEqual(count, 1)
+        self.assertEqual(
+            db.execute(
+                "SELECT namespace,external_id,source_id,source_url FROM recording_identifier_observation"
+            ).fetchone(),
+            ("spotify-track", track_id, SOURCE_ID, "https://musicbrainz.org/recording/recording-mbid"),
+        )
         db.close()
 
     def test_registered_source_survives_later_transaction_rollback(self):
