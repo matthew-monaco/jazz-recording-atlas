@@ -268,9 +268,141 @@ FIELD_SOURCE_HIERARCHY = {
 }
 
 
-def source_priority(field: str) -> list[str]:
-    """Return the documented field-specific source order for export reports."""
-    return list(FIELD_SOURCE_HIERARCHY.get(field, []))
+FIELD_SOURCE_IDS = {
+    "recordingDate": [
+        ("jazz-trio-database", "Jazz Trio Database"),
+        ("sessionography", "Original session logs and liner notes"),
+        ("institutional-archive", "Institutional archives and specialist discographies"),
+    ],
+    "earliestReleaseDate": [
+        ("musicbrainz-core", "MusicBrainz"),
+        ("discogs-data-dump", "Discogs monthly data dump"),
+        ("label-catalog", "Label catalogs and archival discographies"),
+    ],
+    "duration": [
+        ("musicbrainz-core", "MusicBrainz"),
+        ("discogs-data-dump", "Discogs monthly data dump"),
+        ("spotify", "Spotify cross-check"),
+    ],
+    "performerCredits": [
+        ("jazz-trio-database", "Jazz Trio Database"),
+        ("discogs-data-dump", "Discogs track-scoped credits"),
+        ("sessionography", "Original session documentation and liner notes"),
+        ("institutional-archive", "Institutional archives and specialist discographies"),
+    ],
+    "evidencedPerformerCredits": [
+        ("jazz-trio-database", "Jazz Trio Database"),
+        ("discogs-data-dump", "Discogs track-scoped credits"),
+        ("sessionography", "Original session documentation and liner notes"),
+    ],
+    "instrumentCredits": [
+        ("jazz-trio-database", "Jazz Trio Database"),
+        ("discogs-data-dump", "Discogs track-scoped instrument credits"),
+        ("sessionography", "Original session documentation and liner notes"),
+    ],
+    "composerCredits": [
+        ("musicbrainz-core", "MusicBrainz work relationships and credits"),
+        ("discogs-data-dump", "Explicit Discogs writer credits"),
+        ("publisher-records", "Scores and publisher records"),
+    ],
+    "lyricistCredits": [
+        ("musicbrainz-core", "MusicBrainz work relationships and credits"),
+        ("discogs-data-dump", "Explicit Discogs writer credits"),
+        ("publisher-records", "Scores and publisher records"),
+    ],
+    "releaseDate": [
+        ("musicbrainz-core", "MusicBrainz exact-release metadata"),
+        ("discogs-data-dump", "Discogs release metadata"),
+        ("label-catalog", "Label catalogs and archival discographies"),
+    ],
+    "label": [
+        ("musicbrainz-core", "MusicBrainz exact-release metadata"),
+        ("discogs-data-dump", "Discogs release label data"),
+        ("label-catalog", "Label catalogs and scans"),
+    ],
+    "catalogNumber": [
+        ("musicbrainz-core", "MusicBrainz exact-release metadata"),
+        ("discogs-data-dump", "Discogs release catalog data"),
+        ("label-catalog", "Label catalogs and scans"),
+    ],
+    "format": [
+        ("musicbrainz-core", "MusicBrainz exact-release metadata"),
+        ("discogs-data-dump", "Discogs release format data"),
+        ("label-catalog", "Label catalogs"),
+    ],
+    "country": [
+        ("musicbrainz-core", "MusicBrainz exact-release metadata"),
+        ("discogs-data-dump", "Discogs release country data"),
+        ("label-catalog", "Label catalogs"),
+    ],
+    "genres": [
+        ("discogs-data-dump", "Discogs release genres and styles"),
+        ("musicbrainz-core", "MusicBrainz tags"),
+    ],
+    "releaseGenre": [
+        ("discogs-data-dump", "Discogs release genres and styles"),
+        ("musicbrainz-core", "MusicBrainz tags"),
+    ],
+    "releaseTracklist": [
+        ("musicbrainz-core", "MusicBrainz release media and tracks"),
+        ("discogs-data-dump", "Discogs release dump tracklist"),
+        ("wikipedia-cited", "Cited secondary album discographies"),
+    ],
+    "releaseTrackPositions": [
+        ("musicbrainz-core", "MusicBrainz release media positions"),
+        ("discogs-data-dump", "Discogs track positions"),
+    ],
+    "releaseTrackDurations": [
+        ("musicbrainz-core", "MusicBrainz release track duration"),
+        ("discogs-data-dump", "Discogs release track duration"),
+        ("wikipedia-cited", "Cited album tracklists"),
+    ],
+    "releaseLabels": [
+        ("musicbrainz-core", "MusicBrainz exact-release label information"),
+        ("discogs-data-dump", "Discogs release labels and catalog numbers"),
+        ("label-catalog", "Original label catalogs"),
+    ],
+    "releaseIdentifiers": [
+        ("musicbrainz-core", "MusicBrainz release identifiers"),
+        ("discogs-data-dump", "Discogs release identifiers"),
+    ],
+    "recordingIdentifiers": [
+        ("musicbrainz-core", "MusicBrainz recording IDs and ISRC observations"),
+        ("discogs-data-dump", "Discogs recording-scoped identifiers"),
+    ],
+    "artistCredits": [
+        ("musicbrainz-core", "MusicBrainz recording artist credits"),
+        ("discogs-data-dump", "Discogs release artist credits"),
+    ],
+    "personBirthDate": [
+        ("musicbrainz-core", "MusicBrainz artist data"),
+        ("wikidata", "Wikidata"),
+        ("authority-file", "Authority files and institutional biographies"),
+    ],
+    "personDeathDate": [
+        ("musicbrainz-core", "MusicBrainz artist data"),
+        ("wikidata", "Wikidata"),
+        ("authority-file", "Authority files and institutional biographies"),
+    ],
+    "recordingLocation": [
+        ("sessionography", "Original session documentation"),
+        ("institutional-archive", "Institutional catalogues"),
+        ("wikipedia-cited", "Cited secondary sources as discovery leads"),
+    ],
+    "recordingVenueOrStudio": [
+        ("sessionography", "Original session logs and liner notes"),
+        ("institutional-archive", "Label archives and institutional collections"),
+        ("wikipedia-cited", "Cited secondary discographies as discovery leads"),
+    ],
+}
+
+
+def source_priority(field: str) -> list[dict]:
+    """Return stable source identifiers and display names in priority order."""
+    return [
+        {"sourceId": source_id, "source": source_name, "priority": index + 1}
+        for index, (source_id, source_name) in enumerate(FIELD_SOURCE_IDS.get(field, []))
+    ]
 
 
 def audit_database(db: sqlite3.Connection) -> dict:
@@ -377,7 +509,7 @@ def audit_database(db: sqlite3.Connection) -> dict:
             "assertionCount": assertion_count,
             "assertionsBySource": dict(sorted(by_source.items())),
             "assertionsByStatus": dict(sorted(by_status.items())),
-            "preferredSources": FIELD_SOURCE_HIERARCHY.get(field, []),
+            "preferredSources": source_priority(field),
         }
     return report
 
