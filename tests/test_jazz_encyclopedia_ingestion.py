@@ -54,3 +54,15 @@ CD 2,,,Band C,,,,,
         self.assertEqual(self.db.execute("SELECT recording_date FROM recording WHERE canonical_title='Other Tune'").fetchone()[0], "1924-09")
         self.assertEqual(self.db.execute("SELECT recording_date_confidence FROM recording WHERE canonical_title='Other Tune'").fetchone()[0], "low")
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM source_assertion WHERE field_name='personnel_raw'").fetchone()[0], 4)
+
+
+    def test_import_requires_permission_reference(self):
+        with self.assertRaises(PermissionError):
+            import_csv_text(self.db, "Track,CD,Boxnumber,Title\n", "")
+
+    def test_cli_is_disabled_without_permission_and_makes_no_database(self):
+        with tempfile.TemporaryDirectory() as directory:
+            db_path = Path(directory) / "should-not-exist.sqlite3"
+            with patch.object(sys, "argv", ["ingest_jazz_encyclopedia.py", "--db", str(db_path)]):
+                main()
+            self.assertFalse(db_path.exists())
