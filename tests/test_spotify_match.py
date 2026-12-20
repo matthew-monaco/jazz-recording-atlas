@@ -157,22 +157,29 @@ class SpotifyMatchingTests(unittest.TestCase):
                 ('retry', 'Blue Train', 640000, 'candidate'),
                 ('done-isrc', 'Giant Steps', 280000, 'candidate'),
                 ('done-match', 'Naima', 260000, 'candidate'),
-                ('no-isrc', 'Impressions', 260000, 'candidate');
+                ('no-isrc', 'Impressions', 260000, 'candidate'),
+                ('linked', 'A Love Supreme', 720000, 'candidate'),
+                ('ambiguous', 'So What', 560000, 'candidate');
             INSERT INTO recording_artist_credit VALUES
                 ('retry', 'John Coltrane'),
                 ('done-isrc', 'John Coltrane'),
                 ('done-match', 'John Coltrane'),
-                ('no-isrc', 'John Coltrane');
+                ('no-isrc', 'John Coltrane'),
+                ('linked', 'John Coltrane'),
+                ('ambiguous', 'Miles Davis');
             INSERT INTO recording_identifier_observation VALUES
                 ('retry', 'isrc', 'USABC1234567'),
-                ('done-isrc', 'isrc', 'USDEF1234567');
+                ('done-isrc', 'isrc', 'USDEF1234567'),
+                ('linked', 'spotify-track', '4iV5W9uYEdYUVa79Axb7Rh'),
+                ('ambiguous', 'spotify-track', '4iV5W9uYEdYUVa79Axb7Rh'),
+                ('ambiguous', 'spotify-track', '6rqhFgbbKAM0q08w2f6l5q');
             INSERT INTO spotify_match VALUES
                 ('retry', 'not_found', 'track:"Blue Train" artist:"John Coltrane"'),
                 ('done-isrc', 'not_found', 'isrc:USDEF1234567'),
                 ('done-match', 'matched', 'isrc:USGHI1234567'),
                 ('no-isrc', 'not_found', 'track:"Impressions" artist:"John Coltrane"');
         """)
-        self.assertEqual([row["id"] for row in recording_rows(db, None)], ["retry"])
+        self.assertEqual([row["id"] for row in recording_rows(db, None)], ["retry", "ambiguous"])
         db.close()
 
 if __name__ == "__main__":
