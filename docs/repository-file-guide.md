@@ -19,6 +19,7 @@ This is the file-by-file map of the tracked repository. It is intended as the fi
 | `.gitignore` | Excludes local environments, build output, credentials, raw downloads, and temporary build data from version control while retaining placeholder files. |
 | `LICENSE` | License for this repository's project code; it does not grant rights to third-party metadata, artwork, audio, or other assets. |
 | `README.md` | Project overview, current pipeline behavior, setup commands, data caveats, source policy entry points, and operator notes. |
+| `data/README.md` | Explains curated seed inputs, schema, cache artifacts, and the generated public catalog boundary. |
 | `data/brian-discography-seeds.txt` | Curated seed references used by the specialist BRIAN discography discovery/import tooling. |
 | `data/schema.sql` | Canonical SQLite schema: people, groups, works, recordings, credits, releases, identifiers, source assertions, review decisions, and enrichment relationships. |
 | `data/spotify-matches.json` | Persistent cache of Spotify match outcomes keyed to catalog recordings; allows refreshes to resume without repeating completed searches. |
