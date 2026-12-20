@@ -115,3 +115,52 @@ The most frequent external hosts in the ten-page sample included web.archive.org
 - Jazzdisco.org's artist/session and label catalog indexes.
 
 These references are not all equally useful: album reviews and retrospective essays generally support reception/history, while trade-paper release notices, label catalogs, liner notes, and specialist session discographies are stronger leads for recording/release facts. The next batch should be chosen by missing field and source type, not simply by album popularity.
+
+
+## New candidate: Vinyl Standard open JSON data
+
+Research checked 2026-12-20:
+- Open-data documentation: https://vinylstandard.com/open-data.html
+- Machine-readable catalog index: https://vinylstandard.com/data/index.json
+- Bulk album JSON: https://vinylstandard.com/data/albums.json
+- Fact-checking/methodology: https://vinylstandard.com/how-we-review.html
+
+This is a promising structured source for session-level gap filling. The site documents reviewed albums with recording/session date, studio, release year, label, catalogue number, tracklist, and contributor roles/instruments; it also exposes musician and label indexes and Discogs master identifiers. The open-data landing page reports 1,480 albums, 2,350 musicians, 9,310 session credits, and 194 labels (updated 2026-12-15). The bulk JSON endpoint currently identifies 1,424 album records, so counts are not perfectly synchronized; ingest code must trust actual payload counts and record retrieval time rather than hard-code the headline.
+
+The coverage is a curated set of reviewed albums, not a comprehensive discography. It spans reviewed albums from 1949–2025. The site says the open JSON is generated from review pages, and its fact-checking page describes a documented source-checking process. It also discloses AI-assisted research/drafting with editorial review. This should be treated as a useful secondary research source, not a universal authority.
+
+**License status: unresolved.** The site describes the JSON as "free static JSON" with open CORS, but the pages reviewed do not state an explicit open-content license or grant of redistribution rights. "Free" and machine-readable do not automatically mean public-domain or open-license. Do not bulk copy the dataset into the public repository or catalog until the publisher confirms permitted use, attribution, and redistribution terms. A future adapter can be built behind a license/permission gate; until then use its pages as targeted research leads and cite source URLs.
+
+A notable example in the bulk JSON is *2 Guitars* (Kenny Burrell/Jimmy Raney): it records a 1957-03-05 session at Van Gelder Studio in Hackensack, a release catalogue number PRLP 7119, a tracklist, and contributor/instrument entries. That is the exact kind of album-page batch enrichment we want, but its session facts still need matching and independent evidence review before promotion.
+
+## Source terms and integration decision
+
+| Resource | What it contributes | Current integration decision |
+|---|---|---|
+| Wikipedia citations | Discovery of liner notes, specialist books, archives, label pages and trade press | Already automated as research-only JSONL; next stage resolves cited sources into field-specific candidates |
+| Jazz Discography Project (jazzdisco.org) | Artist/session and label catalogs; dates, venues, personnel/instruments, takes, matrix/release references | Strong candidate. Its pages display GFDL 1.3-or-later permission text, but also an "All rights reserved" footer. Clarify scope and attribution/share-alike requirements with maintainers before bulk replication |
+| Vinyl Standard | Machine-readable album/session/personnel JSON | Strong candidate. Explicit reuse/redistribution license not found; ask publisher before copying bulk data |
+| The Jazz Discography (Tom Lord) | Very large sessionography with dates, locations, personnel/instruments, tunes, matrix and issue numbers | Seek licensed export or project-specific permission directly from Lord Music Reference; no lawful public full dump found |
+| Clark Terry Tom Lord extract | A real artist-level TJD extract with sessions, personnel, instruments, matrices and releases | Useful example of authorized-looking artist extract; confirm reuse terms for any data integration |
+| WorldRadioHistory / historical trade press | Contemporary release notices, advertisements, label information and dated evidence | Use individual scans/pages as citations and evidence locators; observe source rights and avoid redistributing scans |
+| Library of Congress / Smithsonian | Institutional catalogues, archives, oral histories and collections | Prefer as corroborating sources for provenance and historical facts |
+
+### Direct outreach questions
+
+For Lord Music Reference:
+1. Is a machine-readable export (CSV, TSV, XML, JSON, SQLite, or per-leader text) available for research/noncommercial use?
+2. Is there a project license for a limited jazz subset, selected leaders, or missing-recording queries?
+3. May we store normalized facts with field-level attribution and links, without redistributing the original database?
+4. Are older CD-ROM versions 19/20 still obtainable, and what are their export/printing restrictions?
+
+For Jazz Discography Project:
+1. Does the GFDL notice apply to all artist and label discography pages, not only the homepage/document?
+2. Does the team permit automated, rate-limited retrieval and reuse of normalized facts in a public research catalog under GFDL attribution/share-alike terms?
+3. Are there preferred citation, contributor credit, or update notification conventions?
+
+For Vinyl Standard:
+1. What license governs the open JSON datasets and the underlying review-page facts?
+2. May the Atlas fetch the JSON, normalize session/release/personnel facts, and publish source-attributed assertions?
+3. Are attribution, update, or noncommercial-use conditions required?
+
+No bulk source import should proceed until these reuse questions are resolved. Source discovery and one-off factual verification can continue meanwhile.
