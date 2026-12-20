@@ -38,6 +38,37 @@ def release_date(record: dict) -> str | None:
     except ValueError:
         return None
 
+def recording_dates_compatible(left: dict, right: dict) -> bool:
+    """Compare partial dates by their represented calendar intervals.
+
+    A year-only date is compatible with any date in that year; a month-only
+    date is compatible with any day in that month. Missing/invalid dates do
+    not contradict one another and therefore remain inconclusive.
+    """
+    def interval(record: dict):
+        raw = str((record.get("recordingDate") or {}).get("value") or "").strip()
+        try:
+            if re.fullmatch(r"\\d{4}", raw):
+                year = int(raw)
+                return date(year, 1, 1), date(year, 12, 31)
+            if re.fullmatch(r"\\d{4}-\\d{2}", raw):
+                year, month = map(int, raw.split("-"))
+                start = date(year, month, 1)
+                if month == 12:
+                    end = date(year, 12, 31)
+                else:
+                    end = date(year, month + 1, 1).fromordinal(date(year, month + 1, 1).toordinal() - 1)
+                return start, end
+            if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", raw):
+                exact = date.fromisoformat(raw)
+                return exact, exact
+        except ValueError:
+            return None
+        return None
+
+    left_interval, right_interval = interval(left), interval(right)
+    return not left_interval or not right_interval or max(left_interval[0], right_interval[0]) <= min(left_interval[1], right_interval[1])
+
 def take_signals(record: dict) -> set[str]:
     """Extract only explicit performance/session distinctions, not inferred takes."""
     fields = [record.get("title", ""), record.get("disambiguation", ""), record.get("notes", "")]
@@ -109,12 +140,7 @@ def candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[di
                 })
                 item["evidence"].append("shared_" + namespace + "_identifier")
                 ld, rd = left.get("durationSeconds"), right.get("durationSeconds")
-                left_session_date = (left.get("recordingDate") or {}).get("value")
-                right_session_date = (right.get("recordingDate") or {}).get("value")
-                session_dates_agree = (
-                    not left_session_date or not right_session_date
-                    or left_session_date == right_session_date
-                )
+                session_dates_agree = recording_dates_compatible(left, right)
                 corroborated = (
                     namespace == "isrc"
                     and key(left.get("title", "")) == key(right.get("title", ""))
