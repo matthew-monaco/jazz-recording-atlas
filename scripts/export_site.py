@@ -356,14 +356,19 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
         ).fetchone()
         # Prefer a direct, source-backed MusicBrainz URL relationship over a
         # heuristic Spotify Search result. Keep the original match row intact.
-        spotify_link = db.execute(
-            """SELECT external_id FROM recording_identifier_observation
+        spotify_links = db.execute(
+            """SELECT DISTINCT external_id FROM recording_identifier_observation
                WHERE recording_id=? AND namespace='spotify-track'
-               ORDER BY external_id LIMIT 1""",
+               ORDER BY external_id""",
             (row["id"],),
-        ).fetchone()
+        ).fetchall()
+        # Only promote a MusicBrainz relationship automatically when it is
+        # unambiguous. Multiple distinct linked tracks need human review.
+        spotify_link_id = (
+            spotify_links[0]["external_id"] if len(spotify_links) == 1 else None
+        )
         spotify_track_id = (
-            spotify_link["external_id"] if spotify_link
+            spotify_link_id if spotify_link_id
             else (spotify["spotify_track_id"] if spotify else None)
         )
         spotify_url = (
@@ -371,8 +376,9 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
             if spotify_track_id else (spotify["spotify_url"] if spotify else None)
         )
         spotify_status = (
-            "matched" if spotify_link
-            else (spotify["match_status"] if spotify else "pending")
+            "matched" if spotify_link_id
+            else ("needs_review" if len(spotify_links) > 1 and not spotify
+                  else (spotify["match_status"] if spotify else "pending"))
         )
         genres = [g[0] for g in db.execute(
             """SELECT genre.name FROM recording_genre
