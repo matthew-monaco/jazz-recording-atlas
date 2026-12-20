@@ -53,7 +53,9 @@ def build_inventory(records: list[dict]) -> dict:
         page_external_domains = set()
 
         for citation in citations:
-            categories = citation.get("source_categories") or ["unclassified"]
+            categories = citation.get("source_categories") or (
+                ["unclassified"] if citation.get("urls") else ["no_external_url"]
+            )
             for category in categories:
                 category_counts[category] += 1
             citation_text = citation.get("display_text") or ""
