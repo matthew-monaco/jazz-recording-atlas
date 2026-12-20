@@ -41,6 +41,8 @@ class MetadataCoverageTests(unittest.TestCase):
         self.assertEqual(fields["recordingLocation"]["missing"], 2)
         self.assertEqual(fields["recordingVenueOrStudio"]["missing"], 2)
         self.assertEqual(fields["recordingDate"]["sourcePriority"][0]["sourceId"], "jazz-trio-database")
+        self.assertEqual(fields["recordingDate"]["sourcePriority"][0]["status"], "integrated")
+        self.assertEqual(fields["recordingDate"]["sourcePriority"][1]["status"], "planned")
         self.assertNotIn("discogs-data-dump", [s["sourceId"] for s in fields["recordingDate"]["sourcePriority"]])
         self.assertEqual(fields["label"]["sourcePriority"][0]["sourceId"], "musicbrainz-core")
         self.assertEqual(fields["label"]["present"], 1)
