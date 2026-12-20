@@ -43,26 +43,32 @@ def life_dates(birth: str | None, death: str | None) -> str:
     return "(" + (birth or "????")[:4] + "–" + (death or "")[:4] + ")"
 
 
-def release_labels_for(db: sqlite3.Connection, release_id: str) -> list[dict]:
-    return [
-        {"name": row[0], "catalogNumber": row[1], "discogsLabelId": row[2]}
-        for row in db.execute(
-            """SELECT name,catalog_number,discogs_label_id FROM release_label
-               WHERE release_id=? ORDER BY name COLLATE NOCASE,catalog_number""",
-            (release_id,),
-        )
-    ]
+def release_labels_for(db: sqlite3.Connection, release_id: str, cache: dict) -> list[dict]:
+    if release_id not in cache:
+        cache[release_id] = [
+            {"name": row[0], "catalogNumber": row[1], "discogsLabelId": row[2], "source": row[3]}
+            for row in db.execute(
+                """SELECT rl.name,rl.catalog_number,rl.discogs_label_id,s.name
+                   FROM release_label rl LEFT JOIN source s ON s.id=rl.source_id
+                   WHERE rl.release_id=? ORDER BY rl.name COLLATE NOCASE,rl.catalog_number""",
+                (release_id,),
+            )
+        ]
+    return cache[release_id]
 
 
-def release_identifiers_for(db: sqlite3.Connection, release_id: str) -> list[dict]:
-    return [
-        {"type": row[0], "value": row[1], "description": row[2]}
-        for row in db.execute(
-            """SELECT identifier_type,value,description FROM release_identifier
-               WHERE release_id=? ORDER BY identifier_type,value""",
-            (release_id,),
-        )
-    ]
+def release_identifiers_for(db: sqlite3.Connection, release_id: str, cache: dict) -> list[dict]:
+    if release_id not in cache:
+        cache[release_id] = [
+            {"type": row[0], "value": row[1], "description": row[2], "source": row[3]}
+            for row in db.execute(
+                """SELECT ri.identifier_type,ri.value,ri.description,s.name
+                   FROM release_identifier ri LEFT JOIN source s ON s.id=ri.source_id
+                   WHERE ri.release_id=? ORDER BY ri.identifier_type,ri.value""",
+                (release_id,),
+            )
+        ]
+    return cache[release_id]
 
 
 def credit_evidence_for(db: sqlite3.Connection, recording_id: str, person_id: str, credited_as: str | None, role_note: str | None) -> list[dict]:
@@ -125,6 +131,8 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
     statuses = ("verified", "needs_review", "candidate") if include_candidates else ("verified",)
     marks = ",".join("?" for _ in statuses)
     output = []
+    release_label_cache = {}
+    release_identifier_cache = {}
     recordings = db.execute(
         "SELECT r.*,g.name AS group_name FROM recording r "
         "LEFT JOIN musical_group g ON g.id=r.group_id "
@@ -227,8 +235,8 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                 "position": item["position"],
                 "genres": item["genres"].split("|") if item["genres"] else [],
                 "styles": item["styles"].split("|") if item["styles"] else [],
-                "labels": release_labels_for(db, item["release_id"]),
-                "identifiers": release_identifiers_for(db, item["release_id"]),
+                "labels": release_labels_for(db, item["release_id"], release_label_cache),
+                "identifiers": release_identifiers_for(db, item["release_id"], release_identifier_cache),
                 "date": item["release_date"], "datePrecision": item["release_date_precision"],
                 "label": item["release_label"], "catalogNumber": item["catalog_number"],
                 "format": item["release_format"], "country": item["country"],
