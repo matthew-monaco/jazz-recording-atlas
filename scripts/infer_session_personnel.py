@@ -67,10 +67,10 @@ def excluded_for_track(musician: str, notes: str | None) -> bool:
     if not notes:
         return False
     key = normalize(musician)
-    substitution = re.search(r"\s+(?:replaced by|substituted by)\\s+", notes, re.IGNORECASE)
+    substitution = re.search(r"\s+(?:replaced by|substituted by)\s+", notes, re.IGNORECASE)
     if substitution:
         return key in normalize(notes[:substitution.start()])
-    instead = re.search(r"\s+instead of\\s+", notes, re.IGNORECASE)
+    instead = re.search(r"\s+instead of\s+", notes, re.IGNORECASE)
     if instead:
         return key in normalize(notes[instead.end():])
     if not EXCEPTION_WORDS.search(notes):
