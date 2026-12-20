@@ -19,6 +19,10 @@ on:
     paths:
       - "scripts/ingest_musicbrainz.py"
       - "scripts/ingest_musicbrainz_jazz_tag.py"
+      - "scripts/collect_wikipedia_album_metadata.py"
+      - "scripts/ingest_wikipedia_album_metadata.py"
+      - "scripts/ingest_jazz_encyclopedia.py"
+      - "data/wikipedia-album-seeds.txt"
       - "scripts/ingest_release_history.py"
       - "scripts/export_site.py"
       - "scripts/audit_catalog.py"
@@ -73,6 +77,13 @@ jobs:
           else
             python scripts/ingest_discogs.py --db data/atlas.sqlite3 --limit "$DISCOGS_LIMIT"
           fi
+      - name: Collect and import Wikipedia album track evidence
+        run: |
+          mkdir -p artifacts
+          python scripts/collect_wikipedia_album_metadata.py --input data/wikipedia-album-seeds.txt --delay 1 --output artifacts/wikipedia-album-metadata.jsonl
+          python scripts/ingest_wikipedia_album_metadata.py --db data/atlas.sqlite3 --input artifacts/wikipedia-album-metadata.jsonl
+      - name: Import Jazz Encyclopedia performances, sessions, and personnel evidence
+        run: python scripts/ingest_jazz_encyclopedia.py --db data/atlas.sqlite3
       - name: Enrich musician identities and life dates from Wikidata
         run: python scripts/enrich_wikidata.py --batch-size 80
       - name: Match recordings to Spotify
