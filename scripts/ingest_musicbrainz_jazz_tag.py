@@ -53,7 +53,7 @@ def undated_query() -> str:
     return f"{genre_tag_query()} AND -firstreleasedate:*"
 
 
-def add_recording_items(db: sqlite3.Connection, items: list[dict[str, Any]]) -> dict[str, int]:
+def add_recording_items(db: sqlite3.Connection, items: list[dict[str, Any]], discovery_query: str | None = None) -> dict[str, int]:
     created = credits = identifiers = assertions = 0
     for item in items:
         mbid = str(item.get("id") or "").strip()
@@ -89,12 +89,22 @@ def add_recording_items(db: sqlite3.Connection, items: list[dict[str, Any]]) -> 
             (stable_id("recording-xid", mbid), "recording", recording_id,
              "musicbrainz-recording", mbid, SOURCE_ID),
         )
+        # Fill gaps on existing recordings without overwriting established values.
+        db.execute(
+            """UPDATE recording SET
+               canonical_title=CASE WHEN canonical_title IS NULL OR canonical_title='' THEN ? ELSE canonical_title END,
+               duration_ms=COALESCE(duration_ms, ?),
+               earliest_release_date=COALESCE(earliest_release_date, ?),
+               earliest_release_precision=COALESCE(earliest_release_precision, ?)
+               WHERE id=?""",
+            (title, duration_ms, first_release, precision, recording_id),
+        )
         credits += import_recording_artist_credits(
             db, recording_id, artist_credit_entries(item.get("artist-credit"), {})
         )
         identifiers += import_recording_identifiers(db, recording_id, mbid, item.get("isrcs") or [])
         source_url = f"https://musicbrainz.org/recording/{mbid}"
-        fields = [("title", title), ("musicbrainz_discovery_query", genre_tag_query())]
+        fields = [("title", title), ("musicbrainz_discovery_query", discovery_query or genre_tag_query())]
         if duration_ms is not None:
             fields.append(("duration_ms", str(duration_ms)))
         if first_release:
@@ -106,7 +116,7 @@ def add_recording_items(db: sqlite3.Connection, items: list[dict[str, Any]]) -> 
                 (id,entity_type,entity_id,field_name,asserted_value,source_id,
                  source_url,source_locator,confidence,assertion_status,notes)
                 VALUES(?,?,?,?,?,?,?,'recording-search:jazz-subgenre-tags','medium','candidate',?)""",
-                (stable_id(f"assertion:{field}", mbid), "recording", recording_id,
+                (stable_id(f"assertion:{field}", f"{mbid}:{value}"), "recording", recording_id,
                  field, value, SOURCE_ID, source_url,
                  "MusicBrainz recording search result for the configured jazz and related-subgenre community tags; tags are discovery evidence, not reviewed genre classifications."),
             )
@@ -233,7 +243,7 @@ class JazzTagImporter:
                 if not items:
                     break
 
-            result = add_recording_items(self.db, items)
+            result = add_recording_items(self.db, items, task["query"])
             self.db.commit()
             self.scanned += len(items)
             self.created += result["created"]
