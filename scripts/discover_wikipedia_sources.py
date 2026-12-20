@@ -25,7 +25,7 @@ USER_AGENT = "JazzRecordingAtlas/0.1 (Wikipedia reference discovery; https://git
 URL_RE = re.compile(r"https?://[^\s|<>\[\]{}]+", re.IGNORECASE)
 REF_RE = re.compile(r"<ref\b([^>]*)>(.*?)</ref\s*>", re.IGNORECASE | re.DOTALL)
 SELF_REF_RE = re.compile(r"<ref\b([^>]*)/\s*>", re.IGNORECASE | re.DOTALL)
-HEADING_RE = re.compile(r"^(={2,6})\s*(.*?)\s*\1\s*$", re.MULTILINE)
+HEADING_RE = re.compile(r"^[ \t]*(={2,6})[ \t]*(.*?)[ \t]*\1[ \t]*$", re.MULTILINE)
 FIELD_RE = re.compile(r"\|\s*(url|title|work|publisher|website|date|author|access-date)\s*=\s*([^|{}]+)", re.IGNORECASE)
 
 SOURCE_HOSTS = {
