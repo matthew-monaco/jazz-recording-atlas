@@ -1,3 +1,5 @@
+"""Tests streaming Discogs XML parsing and extraction of Jazz release and track-credit data."""
+
 import io
 import unittest
 
