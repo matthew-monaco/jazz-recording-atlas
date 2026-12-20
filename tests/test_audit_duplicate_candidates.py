@@ -43,6 +43,28 @@ class DuplicateCandidateTests(unittest.TestCase):
         ]
         self.assertEqual(candidate_pairs(records), [])
 
+
+    def test_fuzzy_candidates_reject_mono_stereo_mix_variants(self):
+        records = [
+            self.record("a", "Blue Bossa (Mono)", 300, "1963", artist="Kenny Dorham"),
+            self.record("b", "Blue Bossa (Stereo)", 301, "1963", artist="Kenny Dorham"),
+        ]
+        self.assertEqual(candidate_pairs(records), [])
+
+    def test_fuzzy_candidates_reject_vocal_instrumental_variants(self):
+        records = [
+            self.record("a", "Autumn Leaves (Vocal)", 240, "1958", artist="Cannonball Adderley"),
+            self.record("b", "Autumn Leaves (Instrumental)", 241, "1958", artist="Cannonball Adderley"),
+        ]
+        self.assertEqual(candidate_pairs(records), [])
+
+    def test_fuzzy_candidates_reject_original_and_remix_variants(self):
+        records = [
+            self.record("a", "Song", 180, "1980", artist="Artist"),
+            self.record("b", "Song (Radio Edit Remix)", 181, "1980", artist="Artist"),
+        ]
+        self.assertEqual(candidate_pairs(records), [])
+
     def test_partial_recording_dates_are_compatible_at_supplied_precision(self):
         left = {"recordingDate": {"value": "1958", "precision": "year"}}
         right = {"recordingDate": {"value": "1958-06-14", "precision": "day"}}
