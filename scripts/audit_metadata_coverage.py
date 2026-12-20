@@ -275,6 +275,14 @@ def audit_database(db: sqlite3.Connection) -> dict:
                     (entity_type, *assertion_fields),
                 )
             }
+            asserted_without_value = db.execute(
+                f"""SELECT COUNT(DISTINCT sa.entity_id) FROM source_assertion sa
+                    WHERE sa.entity_type=? AND sa.field_name IN ({marks})
+                      AND NOT EXISTS (
+                        SELECT 1 FROM {table} WHERE {table}.id=sa.entity_id AND ({predicate})
+                      )""",
+                (entity_type, *assertion_fields),
+            ).fetchone()[0]
             populated_with_assertion = db.execute(
                 f"""SELECT COUNT(*) FROM {table}
                     WHERE ({predicate}) AND EXISTS (
@@ -290,6 +298,7 @@ def audit_database(db: sqlite3.Connection) -> dict:
             assertion_count = 0
             asserted_entities = set()
             populated_with_assertion = 0
+            asserted_without_value = 0
             by_source = {}
             by_status = {}
         report[field] = {
@@ -300,6 +309,7 @@ def audit_database(db: sqlite3.Connection) -> dict:
             "coveragePercent": round(populated / total * 100, 1) if total else 0.0,
             "assertedEntities": len(asserted_entities),
             "populatedWithoutFieldAssertion": max(0, populated - populated_with_assertion),
+            "assertedButNotPopulated": asserted_without_value,
             "assertionCount": assertion_count,
             "assertionsBySource": dict(sorted(by_source.items())),
             "assertionsByStatus": dict(sorted(by_status.items())),
