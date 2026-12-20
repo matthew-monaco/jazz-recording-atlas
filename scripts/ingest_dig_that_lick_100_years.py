@@ -104,7 +104,8 @@ def parse_time_location(value):
     for pattern,fmt,precision in patterns:
         m=re.search(pattern,raw,re.I)
         if not m: continue
-        try: parsed=datetime.strptime(" ".join(m.groups()),fmt)
+        date_text=(f"{m.group(1)} {m.group(2)}, {m.group(3)}" if precision=="day" else f"{m.group(1)} {m.group(2)}" if precision=="month" else m.group(1))
+        try: parsed=datetime.strptime(date_text,fmt)
         except ValueError: continue
         normalized=parsed.strftime("%Y-%m-%d") if precision=="day" else parsed.strftime("%Y-%m") if precision=="month" else parsed.strftime("%Y")
         location=raw[:m.start()].strip(" ,;")
@@ -126,7 +127,7 @@ def register_source(db):
       (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
       VALUES(?,?,?,?,?,?,?,?)""",
       (SOURCE_ID,"Dig That Lick - structured 1960s-2010s performance metadata","database",
-       REPO_URL,"Unspecified in source repository",PAPER_URL,
+       REPO_URL,"Unspecified in source repository",REPO_URL,
        "Dig That Lick / The Jazz Ontology; Proutskova et al., Web Semantics 74 (2022), 100735.",
        "Pinned DTL1000 JSON files. Track, session, release, tune, musician and instrument IDs are source-scoped. Match cost 0/1/2 is retained. No cross-source identity merges are performed."))
 
@@ -215,8 +216,11 @@ def import_tracks(db,raw_tracks):
         first=items[0]; sid=stable_id("dtl-session",key); session_ids[key]=sid
         sdate,precision,location,venue=parse_time_location(first.get("time_location"))
         source_url=raw_file_url(first.get("_source_file") or DATA_FILES[0])
+        costs=[match_confidence(x.get("match_cost")) for x in items]
+        session_confidence="unknown" if not sdate else "low" if "low" in costs else "medium" if "medium" in costs else "high"
         metadata={"session_full_id":first.get("session_full_id"),"session_id":first.get("session_id"),
           "time_location":first.get("time_location"),"track_ids":[x.get("track_id") for x in items],
+          "match_costs":[x.get("match_cost") for x in items],
           "release_ids":sorted({str(x.get("release_id")) for x in items if x.get("release_id") is not None})}
         db.execute("""INSERT OR IGNORE INTO recording_session
           (id,source_id,source_url,source_locator,session_date,session_date_precision,location,venue,
@@ -224,8 +228,8 @@ def import_tracks(db,raw_tracks):
           VALUES(?,?,?,?,?,?,?,?,?,?,?,'candidate')""",
           (sid,SOURCE_ID,source_url,f"session_full_id={key}",sdate,precision,location,venue,
            str(first.get("time_location") or ""),json.dumps(metadata,ensure_ascii=False,sort_keys=True),
-           "medium" if sdate else "unknown"))
-        add_assertion(db,"session",sid,"time_location",first.get("time_location"),source_url,f"session_full_id={key}")
+           session_confidence)
+        add_assertion(db,"session",sid,"time_location",first.get("time_location"),source_url,f"session_full_id={key}",session_confidence)
         add_assertion(db,"session",sid,"session_full_id",key,source_url,f"session_full_id={key}")
 
     recordings=release_tracks=session_tracks=credits=work_links=0
@@ -273,7 +277,7 @@ def import_tracks(db,raw_tracks):
                   (id,release_id,recording_id,disc_number,track_number,position,track_title,duration_ms)
                   VALUES(?,?,?,1,?,?,?,?)""",
                   (stable_id("dtl-release-track",f"{release_key}:{tid}"),release_id,rid,
-                   track_number,str(track_number),title,duration_ms if full_segment else None))
+                   track_number,str(track_number),title,duration_ms if full_segment and confidence=="high" else None))
                 release_tracks+=1
             add_assertion(db,"recording",rid,"source_release_id",release_key,source_url,locator,confidence)
             add_assertion(db,"recording",rid,"source_album_title",t.get("album"),source_url,locator,confidence)
