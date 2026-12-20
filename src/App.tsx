@@ -83,7 +83,7 @@ const instrumentOptions = Array.from(new Set(recordings.flatMap(recording => rec
 // Discovery filters are populated only from catalog values that actually exist.
 const recordingDecadeOptions = Array.from(new Set(recordings.flatMap(recording => {
   const year = recording.recordingDate.value?.slice(0, 4);
-  return year && /^\\d{4}$/.test(year) ? [String(Math.floor(Number(year) / 10) * 10)] : [];
+  return year && /^\d{4}$/.test(year) ? [String(Math.floor(Number(year) / 10) * 10)] : [];
 }))).sort((a, b) => Number(b) - Number(a));
 const releaseFormatOptions = Array.from(new Set(recordings.flatMap(recording =>
   (recording.releaseAppearances ?? []).flatMap(release => release.format?.trim() ? [release.format.trim()] : [])
