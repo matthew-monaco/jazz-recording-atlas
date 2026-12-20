@@ -11,6 +11,8 @@ TAKE_PATTERNS = (
     re.compile(r"\b(?:take|tk)\s*[-#:]?\s*(\d+|[a-z])\b", re.I),
     re.compile(r"\b(alternate|alt\.?)\s+take\b", re.I),
     re.compile(r"\b(?:live|studio|broadcast|rehearsal)\b", re.I),
+    re.compile(r"\b(?:mono|stereo|vocal|instrumental)\b", re.I),
+    re.compile(r"\b(?:remix(?:ed)?|radio\s+edit|extended\s+(?:mix|version)|single\s+version|album\s+version)\b", re.I),
 )
 
 def key(value: str) -> str:
