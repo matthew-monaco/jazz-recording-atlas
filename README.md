@@ -4,7 +4,7 @@ A recording-first jazz discography: performances, musicians, instruments, compos
 
 ## Current data pipeline
 
-The GitHub Pages deployment initializes a temporary SQLite catalog, imports a starter set of recording candidates from the MusicBrainz web service, expands it through exhaustive paginated jazz-tag discovery, and exports those candidates to the site. The artist-seed pass has a per-artist request limit; the separate jazz-tag inventory pass has no default track-count ceiling and paces API requests to respect MusicBrainz service limits. Operators may set a positive `--max-recordings` value for a deliberate test run; `0` (the default) means continue through all available result pages.
+The GitHub Actions refresh restores a persistent SQLite catalog and MusicBrainz jazz-tag scan checkpoint, imports a starter set of recording candidates, then advances the paginated jazz-tag inventory by a bounded number of pages per run. Each page is committed to SQLite before the next-page cursor is saved; the database and cursor are cached together so the next scheduled run resumes rather than starting over. The artist-seed pass has a per-artist request limit; the separate jazz-tag inventory pass has no default track-count ceiling. It advances 500 pages per scheduled run by default, with no overall recording cap. Operators may set a positive `--max-recordings` value for a deliberate test run; `0` means unlimited.
 
 **Important:** MusicBrainz recording artist credits are not complete session personnel. Imported entries are visibly marked as candidates; do not interpret those credits as a verified sideman list. Instrumentation, composer/lyricist credits, recording dates, original release chronology, and conflicting evidence require additional sources and review.
 
@@ -13,11 +13,11 @@ The seed roster and per-artist cap are maintained in `scripts/ingest_musicbrainz
 ```bash
 python scripts/init_db.py
 python scripts/ingest_musicbrainz.py --per-artist-limit 30
-python scripts/ingest_musicbrainz_jazz_tag.py --db data/atlas.sqlite3 --max-recordings 0
+python scripts/ingest_musicbrainz_jazz_tag.py --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 500
 python scripts/export_site.py --include-candidates
 ```
 
-The public site is rebuilt from scratch on each deployment, so ingestion is repeatable and does not depend on a committed local database. MusicBrainz core data is offered under CC0; see [MusicBrainz data licensing](https://musicbrainz.org/doc/About/Data_License). The code license in this repository does not change the terms of third-party data or assets.
+The public site is rebuilt from the restored catalog state on each deployment. GitHub Actions cache stores the working SQLite database and scan checkpoint together; the checkpoint is advanced only after a page has been committed. Cache eviction can cause a rescan, but idempotent MusicBrainz identifiers prevent duplicate recording rows. The cache is a recovery mechanism, not the only copy of the published catalog. MusicBrainz core data is offered under CC0; see [MusicBrainz data licensing](https://musicbrainz.org/doc/About/Data_License). The code license in this repository does not change the terms of third-party data or assets.
 
 ## Development
 
