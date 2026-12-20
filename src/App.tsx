@@ -81,7 +81,13 @@ const metadataCoverage = [
   { label: "Composer / lyricist credits", count: recordings.filter(r => Boolean(r.works?.some(w => w.credits.length) || r.credits.some(c => c.creditType === "composer" || c.creditType === "lyricist"))).length },
   { label: "Recording session evidence", count: recordings.filter(r => Boolean(r.sessionEvidence?.length)).length },
   { label: "Wikipedia album research", count: recordings.filter(r => Boolean(r.wikipediaEvidence?.length)).length },
-  { label: "Working Spotify matches", count: recordings.filter(r => r.spotify?.status === "matched" && Boolean(r.spotify.trackId)).length },
+  { label: "Spotify matched tracks", count: recordings.filter(r => r.spotify?.status === "matched" && Boolean(r.spotify.trackId)).length },
+  { label: "Recording dates", count: recordings.filter(r => Boolean(r.recordingDate.value)).length },
+  { label: "Earliest release dates", count: recordings.filter(r => Boolean(r.earliestReleaseDate.value)).length },
+  { label: "Genre metadata", count: recordings.filter(r => Boolean(r.genres.length)).length },
+  { label: "Label / format metadata", count: recordings.filter(r => Boolean(r.label || r.releaseAppearances?.some(a => a.label || a.format))).length },
+  { label: "Producer / engineering credits", count: recordings.filter(r => r.credits.some(c => c.creditType === "producer" || c.creditType === "engineer")).length },
+  { label: "Source provenance", count: recordings.filter(r => Boolean(r.provenance.length)).length },
 ];
 
 
