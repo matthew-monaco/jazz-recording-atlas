@@ -103,6 +103,35 @@ class BrianDiscographyIngestionTests(unittest.TestCase):
         self.assertEqual(db.execute("SELECT count(*) FROM recording_credit WHERE recording_id='r1'").fetchone()[0], 1)
         self.assertEqual(db.execute("SELECT personnel_raw FROM recording_session").fetchone()[0], session["personnel_raw"])
 
+    def test_multi_track_roster_notes_stay_at_session_scope(self):
+        lines = [
+            "Date: June 5, 1961",
+            "Location: Medallion Studios, Newark, NJ",
+            "Label: Savoy",
+            "Bill Barron (ldr), Bill Barron (ts), Ted Curson (t)",
+            "a. | a-01 | Men At Work - 6:43 (Bill Barron)",
+            "b. | a-02 | Tone Colors - 7:40 (Bill Barron)",
+            "Ted Curson (t) on a-b.",
+        ]
+        session = parse_report_lines(lines, "https://jazzdiscography.com/Artists/Test/test-disc.php")[0]
+        self.assertIn("Ted Curson (t) on a-b.", session["notes"])
+        self.assertNotIn("performance_notes", session["tracks"][-1])
+
+    def test_repeated_title_candidates_are_not_silently_resolved(self):
+        db = sqlite3.connect(":memory:")
+        db.execute("PRAGMA foreign_keys=ON")
+        db.executescript(Path("data/schema.sql").read_text())
+        db.execute("INSERT INTO person(id,canonical_name) VALUES('p1','Bill Barron')")
+        for recording_id in ("r1", "r2"):
+            db.execute("INSERT INTO recording(id,canonical_title) VALUES(?,?)", (recording_id, "Blast Off"))
+            db.execute(
+                "INSERT INTO recording_credit(id,recording_id,person_id,credit_type) VALUES(?,?,?,'performer')",
+                (f"c-{recording_id}", recording_id, "p1"),
+            )
+        matches = candidate_recording_matches(db, "Blast Off", "1961", {"bill barron"})
+        self.assertEqual(len(matches), 2)
+        db.close()
+
 
 if __name__ == "__main__":
     unittest.main()
