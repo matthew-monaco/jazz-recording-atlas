@@ -224,3 +224,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#29221b 0%,#11100f 47rem)}
 .session-browse-note b{flex-shrink:0;color:#d7c6aa;font:9px 'IBM Plex Mono',monospace;text-transform:uppercase}
 @media(max-width:760px){.album-browser-grid{grid-template-columns:1fr}.album-browser{padding-left:5%;padding-right:5%}}
 @media(max-width:480px){.session-browse-note{flex-direction:column;gap:5px}.album-detail{padding:13px}}
+
+.session-browser{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.session-browser h3{margin:7px 0;font-size:18px;font-weight:500}
+.session-browser .album-detail>p{font-size:10px;line-height:1.7;color:var(--muted)}
+.session-browser .album-detail>p a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
