@@ -31,16 +31,25 @@ def split_records(records: list[dict[str, Any]], max_bytes: int = DEFAULT_MAX_BY
         raise ValueError("max_bytes must be at least 128")
     shards: list[list[dict[str, Any]]] = []
     current: list[dict[str, Any]] = []
+    # JSON array framing costs two brackets plus the trailing newline. Track
+    # encoded record sizes incrementally to avoid re-serializing the growing
+    # shard for every input record (quadratic work on the full catalogue).
+    current_size = 3
     for record in records:
-        single = [record]
-        if len(encode_records(single)) > max_bytes:
+        record_size = len(
+            json.dumps(record, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        )
+        single_size = record_size + 3
+        if single_size > max_bytes:
             raise ValueError(f"Recording {record.get('id', '<unknown>')} exceeds the shard size limit by itself")
-        candidate = current + [record]
-        if current and len(encode_records(candidate)) > max_bytes:
+        candidate_size = current_size + (1 if current else 0) + record_size
+        if current and candidate_size > max_bytes:
             shards.append(current)
-            current = single
+            current = [record]
+            current_size = single_size
         else:
-            current = candidate
+            current.append(record)
+            current_size = candidate_size
     if current:
         shards.append(current)
     return shards
