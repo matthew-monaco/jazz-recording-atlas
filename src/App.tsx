@@ -77,7 +77,7 @@ const metadataCoverage = [
   { label: "Track titles", count: recordings.filter(r => Boolean(r.title?.trim())).length },
   { label: "Artist names", count: recordings.filter(r => Boolean(r.artistCredits?.length || r.releaseAppearances?.some(a => a.artistCredits?.length))).length },
   { label: "Album titles", count: recordings.filter(r => r.releaseAppearances?.some(a => Boolean(a.title?.trim()))).length },
-  { label: "Album release years", count: recordings.filter(r => r.releaseAppearances?.some(a => Boolean(a.date && /^\\d{4}/.test(a.date)))).length },
+  { label: "Album release years", count: recordings.filter(r => r.releaseAppearances?.some(a => Boolean(a.date && /^\d{4}/.test(a.date)))).length },
   { label: "Track durations", count: recordings.filter(r => r.releaseAppearances?.some(a => Number.isFinite(a.durationSeconds) && (a.durationSeconds ?? 0) > 0)).length },
   { label: "Album / release appearances", count: recordings.filter(r => Boolean(r.releaseAppearances?.length)).length },
   { label: "Track personnel", count: recordings.filter(r => r.credits.some(c => c.creditType === "performer")).length },
