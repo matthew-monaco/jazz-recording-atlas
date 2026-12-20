@@ -18,8 +18,11 @@ on:
     branches: [main]
     paths:
       - "scripts/ingest_musicbrainz.py"
-      - "scripts/ingest_musicbrainz_jazz_tag.py"
       - "scripts/merge_catalog_exports.py"
+      - "scripts/ingest_musicbrainz_jazz_tag.py"
+      - "scripts/collect_wikipedia_album_metadata.py"
+      - "scripts/ingest_wikipedia_album_metadata.py"
+      - "data/wikipedia-album-seeds.txt"
       - "scripts/ingest_release_history.py"
       - "scripts/export_site.py"
       - "scripts/audit_catalog.py"
@@ -87,6 +90,11 @@ jobs:
           else
             python scripts/ingest_discogs.py --db data/atlas.sqlite3 --limit "$DISCOGS_LIMIT"
           fi
+      - name: Collect and match Wikipedia album track evidence
+        run: |
+          mkdir -p artifacts
+          python scripts/collect_wikipedia_album_metadata.py --input data/wikipedia-album-seeds.txt --delay 1 --output artifacts/wikipedia-album-metadata.jsonl
+          python scripts/ingest_wikipedia_album_metadata.py --db data/atlas.sqlite3 --input artifacts/wikipedia-album-metadata.jsonl --output artifacts/wikipedia-metadata-review.json
       - name: Enrich musician identities and life dates from Wikidata
         run: python scripts/enrich_wikidata.py --batch-size 80
       - name: Match recordings to Spotify
@@ -128,6 +136,8 @@ jobs:
             catalog-audit.json
             metadata-coverage.json
             duplicate-candidates.json
+            artifacts/wikipedia-album-metadata.jsonl
+            artifacts/wikipedia-metadata-review.json
           if-no-files-found: error
           retention-days: 30
       - name: Verify exported catalog
