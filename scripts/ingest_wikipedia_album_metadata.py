@@ -89,7 +89,7 @@ def add_assertion(db, entity_type: str, entity_id: str, field: str, value: Any,
 
 def import_records(db: sqlite3.Connection, records: list[dict[str, Any]]) -> dict[str, int]:
     register_source(db)
-    pages = releases = tracks = sessions = session_tracks = errors = 0
+    pages = releases = entries = errors = 0
     for record in records:
         if record.get("error"):
             errors += 1
@@ -105,10 +105,9 @@ def import_records(db: sqlite3.Connection, records: list[dict[str, Any]]) -> dic
         ))
         fields = record.get("album_fields") or {}
         title = str(fields.get("name") or page_title).strip()
-        artist = str(fields.get("artist") or "").strip() or None
         release_date, release_precision = parse_date(fields.get("released"))
         label = str(fields.get("label") or "").strip() or None
-        release_id = stable_id("wikipedia-release", identity)
+        release_id = stable_id("wikipedia-release-candidate", identity)
         db.execute(
             """INSERT INTO release
             (id,title,release_date,release_date_precision,label,notes)
@@ -120,17 +119,22 @@ def import_records(db: sqlite3.Connection, records: list[dict[str, Any]]) -> dic
               label=COALESCE(excluded.label,release.label),
               notes=excluded.notes""",
             (release_id, title, release_date, release_precision, label,
-             f"Wikipedia page {page_title}; page_id={page_id or 'unknown'}; revision_id={revision_id or 'unknown'}"),
+             f"Wikipedia article-level album candidate: {page_title}; page_id={page_id or 'unknown'}; revision_id={revision_id or 'unknown'}. Multiple tracklist templates may describe different editions; no edition linkage is assumed."),
         )
         releases += 1
-        add_assertion(db, "release", release_id, "album_artist", artist, page_url,
-                      "Infobox album artist", revision_id, "Article-level artist credit; not necessarily full personnel.")
-        add_assertion(db, "release", release_id, "release_date_text", fields.get("released"),
-                      page_url, "Infobox album released", revision_id,
-                      "Release date text; not a recording/session date.")
-        for field in ("genre", "producer", "label", "length", "chronology"):
-            add_assertion(db, "release", release_id, f"album_{field}", fields.get(field),
-                          page_url, f"Infobox album {field}", revision_id)
+
+        def assertion(field: str, value: Any, locator: str, notes: str = "") -> None:
+            add_assertion(
+                db, "release", release_id, field, value, page_url,
+                locator, revision_id, notes,
+            )
+
+        for field in ("artist", "released", "recorded", "studio", "venue",
+                      "genre", "label", "producer", "length", "recorded_by"):
+            assertion(
+                f"album_{field}", fields.get(field), f"Infobox album {field}",
+                "Article-level album claim; recording/session dates and studio are not assigned to individual tracks or sessions.",
+            )
         genres = fields.get("genre") or []
         genres = genres if isinstance(genres, list) else [genres]
         for genre in genres:
@@ -140,97 +144,58 @@ def import_records(db: sqlite3.Connection, records: list[dict[str, Any]]) -> dic
                     (release_id, str(genre), SOURCE_ID),
                 )
 
-        recorded_text = fields.get("recorded")
-        session_date, session_precision = parse_date(recorded_text)
-        studio = fields.get("studio")
-        venue = fields.get("venue")
-        session_id = stable_id("wikipedia-session", identity)
-        metadata = {
-            "page_title": page_title, "page_id": page_id, "revision_id": revision_id,
-            "recorded_text": recorded_text, "studio_text": studio, "venue_text": venue,
-            "recorded_by": fields.get("recorded_by"), "section_citations": record.get("section_citations") or {},
-            "templates": record.get("templates") or [],
-        }
-        db.execute(
-            """INSERT INTO recording_session
-            (id,source_id,source_url,source_locator,leader,session_date,
-             session_date_precision,location,venue,label,personnel_raw,notes_raw,
-             report_metadata,confidence,review_status)
-            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'medium','candidate')
-            ON CONFLICT(id) DO UPDATE SET
-              session_date=COALESCE(excluded.session_date,recording_session.session_date),
-              session_date_precision=CASE WHEN excluded.session_date IS NOT NULL THEN excluded.session_date_precision ELSE recording_session.session_date_precision END,
-              location=COALESCE(excluded.location,recording_session.location),
-              venue=COALESCE(excluded.venue,recording_session.venue),
-              label=COALESCE(excluded.label,recording_session.label),
-              notes_raw=excluded.notes_raw,report_metadata=excluded.report_metadata""",
-            (session_id, SOURCE_ID, page_url, identity, artist, session_date, session_precision,
-             studio, venue, label, None, json.dumps({"recorded_text": recorded_text}, ensure_ascii=False),
-             json.dumps(metadata, ensure_ascii=False, sort_keys=True)),
-        )
-        sessions += 1
-        for field, value in (("recorded_date_text", recorded_text), ("studio", studio),
-                             ("venue", venue), ("recorded_by", fields.get("recorded_by"))):
-            add_assertion(db, "session", session_id, field, value, page_url,
-                          f"Infobox album {field}", revision_id,
-                          "Session-scoped candidate evidence; exact dates only are normalized.")
-
         page_tracks = record.get("tracks") or []
         for track in page_tracks:
-            number = track.get("track_number")
             try:
-                number = int(number)
+                number = int(track.get("track_number"))
             except (TypeError, ValueError):
                 continue
             track_title = str(track.get("title") or "").strip()
             if not track_title:
                 continue
+            try:
+                tracklist_index = int(track.get("tracklist_index") or 1)
+            except (TypeError, ValueError):
+                tracklist_index = 1
+            template_index = track.get("template_index")
+            template_name = track.get("tracklist_template") or "unknown"
+            locator = (
+                f"tracklist[{tracklist_index}]/template[{template_index}]/track[{number}]"
+                if template_index else
+                f"tracklist[{tracklist_index}]/{template_name}/track[{number}]"
+            )
             duration_ms = parse_duration(track.get("length"))
-            release_track_id = stable_id("wikipedia-release-track", f"{identity}:{number}")
-            db.execute(
-                """INSERT INTO release_track
-                (id,release_id,disc_number,track_number,position,track_title,duration_ms)
-                VALUES(?,?,1,?,?,?,?)
-                ON CONFLICT(id) DO UPDATE SET
-                  track_title=excluded.track_title,
-                  duration_ms=COALESCE(excluded.duration_ms,release_track.duration_ms)""",
-                (release_track_id, release_id, number, str(number), track_title, duration_ms),
+            entry = {
+                "tracklist_index": tracklist_index,
+                "template_index": template_index,
+                "template": template_name,
+                "track_number": number,
+                "title": track_title,
+                "duration_ms": duration_ms,
+                "writer": track.get("writer"),
+                "lyrics": track.get("lyrics"),
+                "music": track.get("music"),
+                "arranger": track.get("arranger"),
+                "note": track.get("note"),
+                "extra": track.get("extra"),
+            }
+            assertion(
+                "tracklist_entry", entry, locator,
+                "Source tracklist observation only. It is not yet matched to a specific release edition or canonical recording.",
             )
-            locator = f"Track listing template, track {number}"
-            detail = {k: v for k, v in track.items() if k not in {"track_number", "title", "length"}}
-            db.execute(
-                """INSERT INTO recording_session_track
-                (id,session_id,source_track_title,track_position,source_locator,
-                 source_duration_ms,composer_text,performance_notes,match_status)
-                VALUES(?,?,?,?,?,?,?,?, 'unmatched')
-                ON CONFLICT(id) DO UPDATE SET
-                  source_track_title=excluded.source_track_title,
-                  source_duration_ms=COALESCE(excluded.source_duration_ms,recording_session_track.source_duration_ms),
-                  composer_text=COALESCE(excluded.composer_text,recording_session_track.composer_text),
-                  performance_notes=excluded.performance_notes""",
-                (stable_id("wikipedia-session-track", f"{identity}:{number}"),
-                 session_id, track_title, str(number), locator, duration_ms,
-                 track.get("writer") or track.get("music"),
-                 json.dumps(detail, ensure_ascii=False, sort_keys=True)),
-            )
-            tracks += 1
-            session_tracks += 1
-            add_assertion(db, "release", release_id, "tracklist_entry",
-                          {"position": number, "title": track_title}, page_url,
-                          locator, revision_id,
-                          "Release-specific track listing; no recording identity asserted.")
-            if duration_ms is not None:
-                add_assertion(db, "release", release_id, "track_duration_ms",
-                              duration_ms, page_url, locator, revision_id,
-                              "Track duration from this release's Wikipedia listing.")
             for field in ("writer", "lyrics", "music", "arranger", "note", "extra"):
-                add_assertion(db, "release", release_id, f"track_{field}",
-                              track.get(field), page_url, locator, revision_id,
-                              "Track-listing text retained as a claim; not promoted to canonical work or personnel credit.")
+                assertion(
+                    f"track_{field}", track.get(field), locator,
+                    "Tracklist text retained as a claim; not promoted to canonical work or personnel credit.",
+                )
+            entries += 1
         pages += 1
-    return {"pages": pages, "releases": releases, "release_tracks": tracks,
-            "sessions": sessions, "session_tracks": session_tracks, "error_pages": errors}
-
+    return {
+        "pages": pages,
+        "release_candidates": releases,
+        "tracklist_entries": entries,
+        "error_pages": errors,
+    }
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
