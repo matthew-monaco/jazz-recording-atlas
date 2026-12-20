@@ -46,6 +46,8 @@ SOURCE_HOSTS = {
     "periodical_archive": ("worldradiohistory.com",),
     "chart_and_trade": ("billboard.com", "officialcharts.com", "riaa.com", "bpi.co.uk", "ultratop.be", "fimi.it", "sverigetopplistan.se", "offiziellecharts.de"),
     "institutional_archive": ("loc.gov", "si.edu", "rutgers.edu"),
+    "periodical_index": ("ripm.org",),
+    "music_bibliography": ("rilm.org", "oxfordmusiconline.com", "oxfordreference.com"),
     "rights_registry": ("ascap.com", "bmi.com", "gema.de"),
 }
 
