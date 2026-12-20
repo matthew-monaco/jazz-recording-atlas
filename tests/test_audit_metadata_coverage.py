@@ -64,6 +64,21 @@ class MetadataCoverageTests(unittest.TestCase):
         self.assertEqual(fields["country"]["present"], 1)
         self.assertEqual(fields["spotifyMatch"]["present"], 1)
 
+    def test_artist_fallback_is_counted_separately_from_recording_artist(self):
+        record = {
+            "id": "fallback", "title": "Autumn Leaves",
+            "artistCredits": [],
+            "releaseAppearances": [{
+                "title": "Jazz Impressions", "date": "1963",
+                "artistCredits": [{"name": "Wes Montgomery"}],
+            }],
+        }
+        report = audit([record])
+        self.assertEqual(report["fieldCoverage"]["artist"]["present"], 1)
+        self.assertEqual(report["coreArtistAttribution"]["recordingArtist"], 0)
+        self.assertEqual(report["coreArtistAttribution"]["releaseArtistFallback"], 1)
+        self.assertEqual(report["coreArtistAttribution"]["missing"], 0)
+
     def test_largest_gaps_are_sorted_by_missing_count(self):
         report = audit(self.records)
         gaps = report["largestGaps"]
