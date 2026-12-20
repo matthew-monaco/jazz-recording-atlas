@@ -389,8 +389,13 @@ def fetch_report(url: str, session: requests.Session) -> list[dict]:
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS:
         raise ValueError(f"Only HTTPS report URLs on jazzdiscography.com are allowed: {url}")
-    response = session.get(url, timeout=(15, 90))
+    response = session.get(url, timeout=(15, 90), allow_redirects=False)
+    if 300 <= response.status_code < 400:
+        raise ValueError(f"Redirect not followed for source-policy safety: {response.status_code}")
     response.raise_for_status()
+    final_host = urlparse(response.url).hostname
+    if final_host not in ALLOWED_HOSTS:
+        raise ValueError(f"Response host is outside the approved source allowlist: {final_host}")
     return parse_report_lines(html_to_lines(response.text), url)
 
 
