@@ -31,6 +31,7 @@ on:
       - "scripts/enrich_wikidata.py"
       - "scripts/ingest_jtd.py"
       - "scripts/ingest_vinyl_standard.py"
+      - "scripts/ingest_jazz_encyclopedia.py"
       - "scripts/ingest_discogs.py"
       - "scripts/parse_discogs.py"
       - "scripts/spotify_match.py"
@@ -72,6 +73,8 @@ jobs:
           mkdir -p artifacts
           python scripts/collect_wikipedia_album_metadata.py --input data/wikipedia-album-seeds.txt --delay 1 --output artifacts/wikipedia-album-metadata.jsonl
           python scripts/ingest_wikipedia_album_metadata.py --db data/atlas.sqlite3 --input artifacts/wikipedia-album-metadata.jsonl
+      - name: Import Jazz Encyclopedia performances, sessions, and personnel evidence
+        run: python scripts/ingest_jazz_encyclopedia.py --db data/atlas.sqlite3
       - name: Import Vinyl Standard reviewed album, tracklist, and session evidence
         run: python scripts/ingest_vinyl_standard.py --db data/atlas.sqlite3
       - name: Import targeted BRIAN session discography evidence
