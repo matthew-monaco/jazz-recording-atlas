@@ -43,6 +43,28 @@ def life_dates(birth: str | None, death: str | None) -> str:
     return "(" + (birth or "????")[:4] + "–" + (death or "")[:4] + ")"
 
 
+def release_labels_for(db: sqlite3.Connection, release_id: str) -> list[dict]:
+    return [
+        {"name": row[0], "catalogNumber": row[1], "discogsLabelId": row[2]}
+        for row in db.execute(
+            """SELECT name,catalog_number,discogs_label_id FROM release_label
+               WHERE release_id=? ORDER BY name COLLATE NOCASE,catalog_number""",
+            (release_id,),
+        )
+    ]
+
+
+def release_identifiers_for(db: sqlite3.Connection, release_id: str) -> list[dict]:
+    return [
+        {"type": row[0], "value": row[1], "description": row[2]}
+        for row in db.execute(
+            """SELECT identifier_type,value,description FROM release_identifier
+               WHERE release_id=? ORDER BY identifier_type,value""",
+            (release_id,),
+        )
+    ]
+
+
 def credit_evidence_for(db: sqlite3.Connection, recording_id: str, person_id: str, credited_as: str | None, role_note: str | None) -> list[dict]:
     """Return source assertions that support this specific candidate performer credit."""
     if not credited_as:
@@ -205,6 +227,8 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                 "position": item["position"],
                 "genres": item["genres"].split("|") if item["genres"] else [],
                 "styles": item["styles"].split("|") if item["styles"] else [],
+                "labels": release_labels_for(db, item["release_id"]),
+                "identifiers": release_identifiers_for(db, item["release_id"]),
                 "date": item["release_date"], "datePrecision": item["release_date_precision"],
                 "label": item["release_label"], "catalogNumber": item["catalog_number"],
                 "format": item["release_format"], "country": item["country"],
