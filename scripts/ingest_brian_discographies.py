@@ -38,7 +38,7 @@ SPECULATIVE_TERMS = ("speculative", "probable", "possibly", "may be", "uncertain
 class VisibleText(HTMLParser):
     """Convert a report page to conservative text lines without retaining page markup."""
 
-    BLOCK_TAGS = {"p", "div", "br", "tr", "li", "h1", "h2", "h3", "h4", "hr"}
+    BLOCK_TAGS = {"p", "div", "br", "tr", "td", "th", "li", "h1", "h2", "h3", "h4", "hr"}
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -98,6 +98,8 @@ def date_iso(raw: str | None) -> str | None:
     if not raw:
         return None
     value = raw.strip()
+    if re.match(r"^(?:ca\.|circa|approx\.?)\s*", value, re.I):
+        return None
     for fmt in ("%B %d, %Y", "%B %d %Y", "%B %Y", "%b %d, %Y", "%b %Y", "%Y"):
         try:
             parsed = datetime.strptime(value.replace("ca.", "").strip(), fmt)
@@ -133,10 +135,9 @@ def parse_performance_line(line: str) -> dict | None:
     if after_duration:
         composer = after_duration.group(1).strip() or None
     else:
-        composer_match = re.search(r"\(([^()]*)\)\s*$", title_part)
-        if composer_match and ("," in composer_match.group(1) or len(composer_match.group(1).split()) >= 2):
-            composer = composer_match.group(1).strip()
-            title_part = title_part[:composer_match.start()].strip()
+        # Do not strip a lone parenthetical from a title: it may identify a
+        # distinct take, alternate title, or subtitle rather than a composer.
+        # Keep it in the source title so matching fails closed if uncertain.
     title = re.sub(r"\s+", " ", title_part).strip(" -–")
     return {
         "track_position": position.lower(),
@@ -253,11 +254,9 @@ def register_source(db: sqlite3.Connection) -> None:
 def candidate_recording_matches(
     db: sqlite3.Connection, title: str, session_year: str | None, personnel_names: set[str]
 ) -> list[tuple[str, int]]:
+    # Exact title matching only. Never discard parenthetical take/subtitle
+    # information to force a match to a different performance.
     title_keys = {normalize(title)}
-    # Some reports include a subtitle or take annotation in parentheses.
-    stripped = re.sub(r"\s*\([^()]*\)\s*$", "", title).strip()
-    if stripped:
-        title_keys.add(normalize(stripped))
     if not any(title_keys):
         return []
 
@@ -365,7 +364,7 @@ def import_sessions(db: sqlite3.Connection, sessions: list[dict]) -> dict:
             stats["tracks"] += 1
             if selected:
                 stats["candidate_links"] += 1
-                if session.get("date"):
+                if session.get("date") and session.get("date_precision") != "unknown":
                     add_assertion(
                         db, recording_id, "recording_date", session["date"],
                         session["source_url"], session["source_locator"],
