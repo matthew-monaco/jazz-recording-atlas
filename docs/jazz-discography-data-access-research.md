@@ -168,3 +168,11 @@ The official CD-ROM feature page says a search can print up to 50 recording sess
 - TJD session-number documentation: https://lordisco.com/tjd/help/introduction.html
 
 The official product page still says CD-ROM Versions 19.0 and 20.0 may be available while supplies last, while the About page says all CD-ROMs are sold out. The publisher's contact page provides a form, phone, and postal address but no public bulk-data or licensing email address. A focused inquiry should ask whether any older disc remains available, whether it contains a machine-readable export, whether a project-specific export/research licence is possible, and what attribution/retention/redistribution terms apply. https://www.lordisco.com/about-tjd/
+
+## Dig That Lick structured performance dataset
+
+The Dig That Lick repository publishes six pinned JSON files under DATA/DTL1000_1960-2020_json_v0/. Together they contain 3,364 rows and 3,359 distinct track IDs after deduplication, grouped into 687 session IDs, 549 releases, and 3,060 tune IDs. Records include per-track musician IDs and instrument codes, raw time/location strings, audio segment identifiers, release/catalog references, and a match_cost quality value (0, 1, or 2).
+
+The importer keeps track, session, release, tune, musician, and instrument IDs in source-specific namespaces. It creates candidate recording/work/person records and candidate performer credits, but does not merge them with MusicBrainz entities. Instrument abbreviations are normalized only where a clear mapping exists; uncommon codes remain in the source evidence. Audio-segment duration is not automatically treated as commercial release duration unless the segment begins at zero and the source match cost is zero.
+
+Source: Dig That Lick repository, pinned revision 982eaf61bf262a3e30f39b5ab161e87e8d8518a6; see also Proutskova et al., The Jazz Ontology, Web Semantics 74 (2022), 100735, publication PDF at https://www.eecs.qmul.ac.uk/~simond/pub/2022/ProutskovaEtAl-JWS2022-JazzOntology.pdf. The repository does not specify a dataset license; attribution and exact source URLs are retained.
