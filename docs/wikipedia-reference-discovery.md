@@ -1,0 +1,49 @@
+# Wikipedia reference discovery
+
+The source-discovery pass treats Wikipedia album pages as maps to underlying evidence, not as a bulk metadata authority.
+
+## What it captures
+
+`scripts/discover_wikipedia_sources.py` queries the English Wikipedia MediaWiki API (not page HTML) and emits one JSONL research record per page. It preserves:
+
+- page title, page ID, revision ID, retrieval timestamp, and canonical page URL;
+- section identifiers;
+- reference text and named-reference reuse;
+- URLs found inside citations, citation template fields when recognizable, and all external links;
+- lightweight source-family classification (Tom Lord TJD, Jazz Discography Project, Discogs, MusicBrainz, AllMusic, JazzDisco, Archive.org, WorldCat, Google Books, and likely label/artist sources).
+
+This is a discovery artifact only. It does not write to the catalog, create source assertions, or promote facts. Classification is heuristic and must be reviewed.
+
+## Run
+
+Provide page titles as arguments:
+
+```bash
+python scripts/discover_wikipedia_sources.py "Kind of Blue" "A Love Supreme" --output wikipedia-source-leads.jsonl
+```
+
+Or provide one title per line:
+
+```bash
+python scripts/discover_wikipedia_sources.py --input album-pages.txt --output wikipedia-source-leads.jsonl
+```
+
+The client identifies itself, uses the MediaWiki API, and waits one second between requests by default. Do not use this to crawl Wikipedia indiscriminately; target albums with meaningful metadata gaps and known MusicBrainz/Discogs release links.
+
+## Review and follow-through
+
+For each useful citation, a later enrichment stage should resolve the original source and capture the exact page, edition, page number, table/section, track, or session locator. It should then create a *candidate* field-level assertion only when the evidence actually supports that field and scope.
+
+Priority research targets include session date, studio/venue/location, track-specific personnel and instruments, composer/lyricist, tracklist, and duration. Keep release-edition dates separate from recording/session dates. Album-wide personnel are not track-specific evidence unless the source explicitly scopes them.
+
+## Source leads to prioritize
+
+- Tom Lord's *The Jazz Discography* and its bibliography;
+- Michael Fitzgerald's Jazz Discography Project;
+- artist- and label-specific discographies;
+- original liner notes, reissue booklets, label catalogues, and institutional archives;
+- specialist books and periodicals cited by album pages.
+
+## Licensing and access
+
+Citation extraction does not grant rights to copy the cited works. Respect the terms and copyright of each source. For proprietary resources, use authorized access and only retain the minimum factual assertions and provenance permitted by the applicable terms.
