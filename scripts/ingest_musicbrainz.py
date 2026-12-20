@@ -212,7 +212,8 @@ def import_work_relationships(
 
 
 def import_artist_work_relationships(
-    db: sqlite3.Connection, client: "MusicBrainzClient", artist_mbid: str
+    db: sqlite3.Connection, client: "MusicBrainzClient", artist_mbid: str,
+    max_works: int = 200,
 ) -> tuple[int, int]:
     """Browse an artist's works and link writer credits to already-known recordings.
 
@@ -222,10 +223,13 @@ def import_artist_work_relationships(
     artist relationships so one request can enrich multiple catalog recordings.
     """
     offset = work_count = linked_count = 0
-    while True:
+    if max_works <= 0:
+        return 0, 0
+    while offset < max_works:
+        page_limit = min(100, max_works - offset)
         result = client.get("work", {
             "artist": artist_mbid,
-            "limit": 100,
+            "limit": page_limit,
             "offset": offset,
             "inc": "artist-rels+recording-rels",
         })
@@ -264,7 +268,7 @@ def import_artist_work_relationships(
                 break
         except (TypeError, ValueError):
             pass
-        if len(works) < 100:
+        if offset >= max_works or len(works) < page_limit:
             break
     return work_count, linked_count
 
@@ -375,7 +379,7 @@ def register_source(db: sqlite3.Connection) -> None:
     db.commit()
 
 
-def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], per_artist_limit: int) -> tuple[int, int]:
+def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], per_artist_limit: int, work_limit: int = 200) -> tuple[int, int]:
     register_source(db)
     artist_count = recording_count = 0
     for requested in names:
@@ -482,7 +486,7 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
             # MusicBrainz stores writer credits on Work entities. Browse works
             # for this artist and link those credits back to every known recording.
             try:
-                works_seen, work_links = import_artist_work_relationships(db, client, mbid)
+                works_seen, work_links = import_artist_work_relationships(db, client, mbid, work_limit)
                 print(f"WORKS {requested}: {works_seen} works browsed, {work_links} recording links enriched")
             except requests.RequestException as exc:
                 print(f"WARN {requested}: work-credit browse unavailable: {exc}")
@@ -498,18 +502,22 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--db", default=str(ROOT / "data" / "atlas.sqlite3"))
     parser.add_argument("--per-artist-limit", type=int, default=100)
+    parser.add_argument("--work-limit", type=int, default=200,
+                        help="Maximum MusicBrainz works browsed per seed artist (0 disables work browsing).")
     parser.add_argument("--artists", nargs="*", default=SEED_ARTISTS)
     parser.add_argument("--pause", type=float, default=1.1)
     parser.add_argument("--max-retries", type=int, default=5)
     args = parser.parse_args()
     if not 1 <= args.per_artist_limit <= 100:
         raise SystemExit("--per-artist-limit must be between 1 and 100")
+    if args.work_limit < 0:
+        raise SystemExit("--work-limit must be zero or greater")
     path = Path(args.db)
     path.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(path) as db:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
-        artists, recordings = ingest(db, MusicBrainzClient(args.pause, args.max_retries), args.artists, args.per_artist_limit)
+        artists, recordings = ingest(db, MusicBrainzClient(args.pause, args.max_retries), args.artists, args.per_artist_limit, args.work_limit)
     print(f"Resolved {artists} seed artists; imported {recordings} recording candidates.")
 
 

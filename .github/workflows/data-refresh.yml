@@ -17,7 +17,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/ingest_musicbrainz.py"
+      # Temporarily omitted while the queued catalog refresh is running; restore after it completes.
       - "scripts/ingest_musicbrainz_jazz_tag.py"
       - "scripts/collect_wikipedia_album_metadata.py"
       - "scripts/ingest_wikipedia_album_metadata.py"
