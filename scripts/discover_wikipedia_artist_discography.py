@@ -15,7 +15,6 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote
 
 import mwparserfromhell
 import requests
@@ -26,7 +25,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.collect_wikipedia_album_metadata import API_URL, USER_AGENT, extract_page
 
-DISCography_SECTION = re.compile(r"discograph|album|recording|studio album|solo album", re.I)
+DISCOGRAPHY_SECTION = re.compile(r"discograph|album|recording|studio album|solo album", re.I)
 NON_ALBUM_LINKS = re.compile(r"^(?:discography|bibliography|filmography|list of|category:|file:|template:|special:)", re.I)
 
 
@@ -51,7 +50,7 @@ def search_discography_page(artist: str, session: requests.Session) -> str | Non
     return None
 
 
-def section_links(wikitext: str) -> list[str]:
+def section_links(wikitext: str, allow_unheaded_discography: bool = False) -> list[str]:
     """Extract unique main-namespace links from discography/albums sections only."""
     code = mwparserfromhell.parse(wikitext)
     sections = re.split(r"(?m)^(={2,6})\s*(.*?)\s*\1\s*$", wikitext)
@@ -60,11 +59,14 @@ def section_links(wikitext: str) -> list[str]:
         for index in range(1, len(sections), 3):
             heading = sections[index + 1] if index + 1 < len(sections) else ""
             body = sections[index + 2] if index + 2 < len(sections) else ""
-            if DISCography_SECTION.search(heading):
+            if DISCOGRAPHY_SECTION.search(heading):
                 selected_text.append(body)
-    if not selected_text:
-        # A page whose title itself is a discography page may use an unheaded table.
-        if "discograph" in getattr(code, "strip_code", lambda: "")().__str__().casefold():
+    if not selected_text and allow_unheaded_discography:
+        # Dedicated discography pages sometimes put all albums in one lead table.
+        selected_text = [wikitext]
+    elif not selected_text:
+        # Artist articles may mention discography in prose without a matching section.
+        if "discograph" in code.strip_code().casefold():
             selected_text = [wikitext]
     titles = []
     for text in selected_text:
@@ -92,7 +94,7 @@ def discover_artist(artist: str, session: requests.Session, max_albums: int, del
         source_page = next((hit["title"] for hit in hits if hit.get("title", "").casefold() == artist.casefold()), None)
     if not source_page:
         raise RuntimeError(f"No Wikipedia artist or discography page found for {artist!r}")
-    links = section_links(fetch_wikitext(source_page, session))[:max_albums]
+    links = section_links(fetch_wikitext(source_page, session), allow_unheaded_discography="discograph" in source_page.casefold())[:max_albums]
     records = []
     for index, title in enumerate(links):
         try:
