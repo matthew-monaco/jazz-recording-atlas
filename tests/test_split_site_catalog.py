@@ -35,7 +35,11 @@ class SiteCatalogShardingTests(unittest.TestCase):
             self.assertEqual(count, len(records))
             self.assertGreater(shard_count, 1)
             self.assertEqual(load_shards(output_dir), records)
-            self.assertIn("export const recordings: Recording[]", manifest.read_text(encoding="utf-8"))
+            manifest_text = manifest.read_text(encoding="utf-8")
+            self.assertIn("export const recordings: Recording[] = await loadRecordings()", manifest_text)
+            self.assertIn('new URL("./catalog-shards/recordings-000.json"', manifest_text)
+            self.assertNotIn("import shard0 from", manifest_text)
+            self.assertIn("const expectedRecordCount = " + str(len(records)) + ";", manifest_text)
             self.assertEqual(len(list(output_dir.glob("recordings-*.json"))), shard_count)
 
     def test_single_oversized_record_fails_instead_of_truncating(self):
