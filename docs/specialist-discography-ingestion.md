@@ -21,7 +21,7 @@ The BRIAN data-exchange JSON format is not used as a bulk source: its own docume
 
 ## Initial coverage
 
-The initial seed file contains Kenny Barron and Bill Barron report pages. Expand it from the catalog's actionable gap audit and Wikipedia citation leads; prefer a small number of relevant pages over a broad indiscriminate crawl. The scheduled catalog refresh runs this importer as a targeted evidence stage.
+The initial seed file contains report pages for Kenny Barron, Bill Barron, Joe Henderson, Abbey Lincoln, Duke Pearson, and all four Art Farmer periods. These are selected because their report pages expose session chronology, recording locations, rosters, and track details and because their discographies cite specialist literature, labels, archives, and original documentation. Expand the seed list from actionable catalog gaps and Wikipedia citation leads; prefer targeted pages over a broad indiscriminate crawl. The scheduled catalog refresh runs this importer as a targeted evidence stage.
 
 ## Tom Lord's *The Jazz Discography*
 
