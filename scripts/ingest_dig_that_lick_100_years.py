@@ -234,7 +234,7 @@ def import_tracks(db,raw_tracks):
           VALUES(?,?,?,?,?,?,?,?,?,?,?,'candidate')""",
           (sid,SOURCE_ID,source_url,f"session_full_id={key}",sdate,precision,location,venue,
            str(first.get("time_location") or ""),json.dumps(metadata,ensure_ascii=False,sort_keys=True),
-           session_confidence)
+           session_confidence))
         add_assertion(db,"session",sid,"time_location",first.get("time_location"),source_url,f"session_full_id={key}",session_confidence)
         if sdate: add_assertion(db,"session",sid,"session_date",sdate,source_url,f"session_full_id={key}",session_confidence,f"precision={precision}")
         add_assertion(db,"session",sid,"session_full_id",key,source_url,f"session_full_id={key}")
