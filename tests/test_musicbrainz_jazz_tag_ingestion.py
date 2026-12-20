@@ -1,4 +1,4 @@
-import sqlite3
+import json\nimport sqlite3\nimport tempfile
 import unittest
 from pathlib import Path
 
@@ -35,6 +35,48 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
         self.assertFalse(importer._at_limit())
         importer.scanned = 25
         self.assertTrue(importer._at_limit())
+
+
+    def test_checkpoint_saves_next_offset_after_committed_page_and_resumes(self):
+        class FakeClient:
+            def __init__(self):
+                self.calls = []
+
+            def get(self, entity, params):
+                self.calls.append(params["offset"])
+                if params["offset"] == 0:
+                    return {"count": 150, "recordings": [
+                        {"id": f"mb-{i}", "title": f"Track {i}"} for i in range(100)
+                    ]}
+                return {"count": 150, "recordings": [
+                    {"id": f"mb-{i}", "title": f"Track {i}"} for i in range(100, 150)
+                ]}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            checkpoint = Path(tmp) / "checkpoint.json"
+            importer = JazzTagImporter(self.db, FakeClient(), 0, checkpoint, 1)
+            first = importer.run(1950, 1950)
+            self.assertFalse(first["complete"])
+            self.assertEqual(json.loads(checkpoint.read_text())["pending"][0]["offset"], 100)
+            self.assertEqual(self.db.execute("SELECT COUNT(*) FROM recording").fetchone()[0], 100)
+
+            resumed_client = FakeClient()
+            resumed = JazzTagImporter(self.db, resumed_client, 0, checkpoint, 10).run(1950, 1950)
+            self.assertTrue(resumed["complete"])
+            self.assertTrue(resumed["resumed"])
+            self.assertEqual(resumed_client.calls, [100])
+            self.assertEqual(self.db.execute("SELECT COUNT(*) FROM recording").fetchone()[0], 150)
+
+    def test_checkpoint_rejects_a_different_year_range(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            checkpoint = Path(tmp) / "checkpoint.json"
+            checkpoint.write_text(json.dumps({
+                "version": 1, "start_year": 1950, "end_year": 1950, "pending": []
+            }))
+            importer = JazzTagImporter(self.db, client=None, max_recordings=0,
+                                       checkpoint_path=checkpoint, max_pages=10)
+            with self.assertRaisesRegex(ValueError, "year range"):
+                importer.run(1951, 1951)
 
     def test_import_is_idempotent_and_does_not_infer_session_personnel(self):
         item = {
