@@ -129,6 +129,8 @@ CREATE TABLE IF NOT EXISTS recording_session_track (
  recording_id TEXT REFERENCES recording(id),
  source_track_title TEXT NOT NULL,
  track_position TEXT,
+ matrix_text TEXT,
+ issue_text TEXT,
  source_locator TEXT,
  source_duration_ms INTEGER CHECK(source_duration_ms IS NULL OR source_duration_ms > 0),
  composer_text TEXT,
