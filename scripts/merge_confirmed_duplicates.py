@@ -58,6 +58,8 @@ def merge_recording(db: sqlite3.Connection, survivor_id: str, merged_id: str) ->
          stable_id("merge-cluster", survivor_id), survivor_id),
     )
     db.execute("UPDATE release_track SET recording_id=? WHERE recording_id=?", (survivor_id, merged_id))
+    # Preserve track-level session/personnel evidence when duplicate recording rows collapse.
+    db.execute("UPDATE recording_session_track SET recording_id=? WHERE recording_id=?", (survivor_id, merged_id))
 
     for row in db.execute("SELECT * FROM recording_artist_credit WHERE recording_id=?", (merged_id,)).fetchall():
         exists = db.execute(
