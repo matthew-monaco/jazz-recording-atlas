@@ -6,8 +6,6 @@ on:
     paths:
       - 'data/wikipedia-album-seeds.txt'
       - 'scripts/discover_wikipedia_sources.py'
-      - 'scripts/collect_wikipedia_album_metadata.py'
-      - 'tests/test_wikipedia_album_metadata.py'
       - 'requirements.txt'
       - '.github/workflows/wikipedia-source-discovery.yml'
   workflow_dispatch:
@@ -39,18 +37,11 @@ jobs:
             --input data/wikipedia-album-seeds.txt \
             --delay "${{ inputs.delay_seconds || '1' }}" \
             --output artifacts/wikipedia-source-leads.jsonl
-      - name: Extract structured album and track metadata
-        run: |
-          python scripts/collect_wikipedia_album_metadata.py \
-            --input data/wikipedia-album-seeds.txt \
-            --delay "${{ inputs.delay_seconds || '1' }}" \
-            --output artifacts/wikipedia-album-metadata.jsonl
       - name: Upload source-discovery artifact
         uses: actions/upload-artifact@v4
         with:
           name: wikipedia-album-research
           path: |
             artifacts/wikipedia-source-leads.jsonl
-            artifacts/wikipedia-album-metadata.jsonl
           if-no-files-found: error
           retention-days: 30
