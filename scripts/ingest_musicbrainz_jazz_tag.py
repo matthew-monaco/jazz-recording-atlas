@@ -105,10 +105,10 @@ def add_recording_items(db: sqlite3.Connection, items: list[dict[str, Any]]) -> 
                 """INSERT OR IGNORE INTO source_assertion
                 (id,entity_type,entity_id,field_name,asserted_value,source_id,
                  source_url,source_locator,confidence,assertion_status,notes)
-                VALUES(?,?,?,?,?,?,?,'recording-search:tag:jazz','medium','candidate',?)""",
+                VALUES(?,?,?,?,?,?,?,'recording-search:jazz-subgenre-tags','medium','candidate',?)""",
                 (stable_id(f"assertion:{field}", mbid), "recording", recording_id,
                  field, value, SOURCE_ID, source_url,
-                 "MusicBrainz recording search result for tag:jazz; community-applied tag is discovery evidence, not a reviewed genre classification."),
+                 "MusicBrainz recording search result for the configured jazz and related-subgenre community tags; tags are discovery evidence, not reviewed genre classifications."),
             )
             assertions += int(db.total_changes > before)
         created += int(exists is None)
