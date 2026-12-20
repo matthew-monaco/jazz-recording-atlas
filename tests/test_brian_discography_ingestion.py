@@ -46,6 +46,9 @@ class BrianDiscographyIngestionTests(unittest.TestCase):
     def test_date_precision_preserves_approximation_as_low_precision(self):
         self.assertEqual(date_precision("1963"), "year")
         self.assertEqual(date_iso("April 1961"), "1961-04")
+        self.assertEqual(date_iso("9/9/1958"), "1958-09-09")
+        self.assertEqual(date_iso("7/1963"), "1963-07")
+        self.assertEqual(date_precision("9/9/1958"), "day")
         self.assertEqual(date_precision("ca. 1963"), "unknown")
         self.assertIsNone(date_iso("ca. 1963"))
 
