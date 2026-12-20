@@ -376,5 +376,26 @@ class ExportSearchMetadataTests(unittest.TestCase):
         )
 
 
+    def test_export_prefers_musicbrainz_spotify_track_relationship(self):
+        self.db.execute(
+            "INSERT INTO source(id,name,source_type) VALUES(?,?,?)",
+            ("musicbrainz-core", "MusicBrainz Core", "database"),
+        )
+        track_id = "4iV5W9uYEdYUVa79Axb7Rh"
+        self.db.execute(
+            """INSERT INTO recording_identifier_observation
+               (id,recording_id,namespace,external_id,source_id,source_url)
+               VALUES(?,?,?,?,?,?)""",
+            ("spotify-link-1", "r-1", "spotify-track", track_id,
+             "musicbrainz-core", "https://musicbrainz.org/recording/example"),
+        )
+        recording = export_catalog(self.db)[0]
+        self.assertEqual(recording["spotify"]["status"], "matched")
+        self.assertEqual(recording["spotify"]["trackId"], track_id)
+        self.assertEqual(
+            recording["spotify"]["url"],
+            f"https://open.spotify.com/track/{track_id}",
+        )
+
 if __name__ == "__main__":
     unittest.main()
