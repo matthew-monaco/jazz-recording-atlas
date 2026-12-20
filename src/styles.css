@@ -229,3 +229,23 @@ body{background:radial-gradient(ellipse at 50% 0%,#29221b 0%,#11100f 47rem)}
 .session-browser h3{margin:7px 0;font-size:18px;font-weight:500}
 .session-browser .album-detail>p{font-size:10px;line-height:1.7;color:var(--muted)}
 .session-browser .album-detail>p a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+
+
+/* Private, browser-local favorites and listening crates. */
+.personal-library{margin:22px 0;padding:17px 18px;border:1px solid var(--line);background:#171411}
+.personal-library-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.personal-library-heading h3{margin:6px 0 3px;font-size:17px;font-weight:500}
+.personal-library-heading p{margin:0;color:var(--muted);font-size:10px}
+.library-filter,.list-creator button,.active-list-summary button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);padding:8px 11px;background:transparent;color:#d9d0c1;font:9px 'IBM Plex Mono',monospace;cursor:pointer}
+.library-filter.active,.save-recording.saved{color:#d8ad70;border-color:#806447}
+.library-filter span{color:var(--muted)}
+.list-creator{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.list-creator input,.list-creator select{min-width:0;flex:1;border:1px solid var(--line);padding:9px 10px;background:#100e0c;color:#e9e6dc;font:10px 'IBM Plex Mono',monospace}
+.list-creator button:disabled{opacity:.4;cursor:not-allowed}
+.active-list-summary{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:10px}
+.active-list-summary span{color:var(--muted)}
+.active-list-summary button{margin-left:auto}
+.row-save-actions{display:flex;gap:3px;align-items:center}
+.save-recording{display:grid;place-items:center;width:28px;height:28px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer}
+.save-recording:hover{border-color:var(--line);color:#e0c39b}
+@media(max-width:620px){.personal-library-heading{align-items:flex-start;flex-direction:column}.active-list-summary{align-items:flex-start;flex-wrap:wrap}.active-list-summary button{margin-left:0}.row-save-actions{flex-direction:column}}
