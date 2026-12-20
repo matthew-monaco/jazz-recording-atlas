@@ -219,9 +219,13 @@ def parse_report_lines(lines: list[str], source_url: str) -> list[dict]:
                     current["leader"] = leader_match.group(1).strip()
                 continue
 
-        # Roster annotations such as 'X (ts) on a-c' apply to multiple
-        # performances. Keep them at session scope until positions are parsed.
-        current["notes"].append(line)
+        # Preserve release/issue continuation lines with the preceding
+        # performance. Roster annotations and general source notes stay at
+        # session scope; they are never attached to one arbitrary track.
+        if last_track and re.search(r"\\b(?:LP|CD|EP|45|78|Cassette|Digital)\\b", line, re.I):
+            last_track.setdefault("issue_text", []).append(line)
+        else:
+            current["notes"].append(line)
     finish()
     return sessions
 
@@ -353,15 +357,16 @@ def import_sessions(db: sqlite3.Connection, sessions: list[dict]) -> dict:
                 """INSERT OR IGNORE INTO recording_session_track
                 (id,session_id,recording_id,source_track_title,track_position,
                  source_locator,source_duration_ms,composer_text,performance_notes,
-                 match_status,match_rationale)
-                VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                 match_status,match_rationale,matrix_text,issue_text)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (
                     track_id, session_id, recording_id, track["source_track_title"],
                     track.get("track_position"),
                     f"{session['source_locator']}:line-{track.get('line_number')}",
                     track.get("duration_ms"), track.get("composer_text"),
                     json.dumps(track.get("performance_notes", []), ensure_ascii=False),
-                    match_status, rationale,
+                    match_status, rationale, track.get("matrix_text"),
+                    json.dumps(track.get("issue_text", []), ensure_ascii=False),
                 ),
             )
             stats["tracks"] += 1
