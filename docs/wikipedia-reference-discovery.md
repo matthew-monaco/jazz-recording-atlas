@@ -60,3 +60,9 @@ The citation-discovery artifact is now complemented by a structured album/track 
 
 
 The first crawl's source-family and domain findings are documented in [Wikipedia citation source audit](wikipedia-citation-source-audit.md). The source-discovery workflow now generates an aggregated domain/category inventory artifact as well as the raw citation JSONL.
+
+## Multilingual source discovery
+
+The citation-discovery tool accepts either a page title (using `--lang`, default `en`) or a full Wikipedia article URL such as an Italian or German page. Its source-page seed list is `data/wikipedia-source-page-seeds.txt`; the structured album metadata collector continues to use the separate English-only `data/wikipedia-album-seeds.txt`.
+
+The multilingual seed list now includes direct references to Tom Lord's TJD, JazzDiscography.com leader entries, and JazzDisco.org discographies. See [the citation source audit](wikipedia-citation-source-audit.md) for the specific examples and their metadata relevance.
