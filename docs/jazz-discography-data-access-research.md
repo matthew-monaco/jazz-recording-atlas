@@ -77,6 +77,21 @@ A book scan, CD image, or database file being technically accessible does not es
 
 The first Wikipedia reference-discovery batch (run 50582331113, December 20, 2026) queried ten album pages and captured 409 citation references plus 361 external links. The 30-day JSONL artifact is available from the [GitHub Actions run](https://github.com/matthew-monaco/jazz-recording-atlas/actions/runs/50582331113). It is a research artifact, not a catalog import.
 
+
+
+| Album page | Citation references |
+|---|---:|
+| Kind of Blue | 126 |
+| A Love Supreme | 68 |
+| The Shape of Jazz to Come | 39 |
+| Time Out | 34 |
+| Giant Steps | 32 |
+| Mingus Ah Um | 29 |
+| Blue Train | 25 |
+| Saxophone Colossus | 24 |
+| Somethin' Else | 17 |
+| Moanin' | 15 |
+
 The batch did not find citations to Tom Lord/TJD or the BRIAN-generated JazzDiscography.com site. It did find two citations to the separate **Jazz Discography Project** at https://www.jazzdisco.org/:
 - *Blue Train* cites the John Coltrane album index.
 - *Moanin'* cites the Blue Note 4000-series catalog.
