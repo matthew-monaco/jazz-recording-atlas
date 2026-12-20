@@ -301,8 +301,12 @@ export default function App() {
           ...(a.styles ?? []),
           ...(a.identifiers ?? []).map(identifier => identifier.type + ": " + identifier.value),
         ]).filter((value): value is string => Boolean(value));
-        const producers = (r.wikipediaEvidence ?? []).map(e => e.releaseContext.producer).filter((value): value is string => Boolean(value));
-        const extraMetadata = [...new Set([...releaseMetadata, ...producers])];
+        const producers = [
+          ...(r.wikipediaEvidence ?? []).map(e => e.releaseContext.producer).filter((value): value is string => Boolean(value)),
+          ...r.credits.filter(credit => credit.creditType === "producer").map(credit => credit.name),
+        ];
+        const engineers = r.credits.filter(credit => credit.creditType === "engineer").map(credit => credit.name);
+        const extraMetadata = [...new Set([...releaseMetadata, ...producers, ...engineers])];
         const hasMoreInfo = laterAppearances.length > 0 || extraMetadata.length > 0 ||
           Boolean(r.provenance.length) || Boolean(r.wikipediaEvidence?.length);
         return <article className="record-row" key={r.id}>
@@ -320,7 +324,7 @@ export default function App() {
               {laterAppearances.length > 0 && <section><h4>{firstAppearance ? "Later album appearances" : "Album appearances · release chronology unknown"}</h4><ul>{laterAppearances.map(appearance => <li key={appearance.releaseId + ":" + appearance.discNumber + ":" + appearance.trackNumber}>
                 <b>{appearance.title}</b> ({releaseYearLabel(appearance.date)}){appearance.label ? " · " + appearance.label : ""}{appearance.catalogNumber ? " · " + appearance.catalogNumber : ""}{appearance.format ? " · " + appearance.format : ""}{appearance.country ? " · " + appearance.country : ""} · Disc {appearance.discNumber}, track {appearance.trackNumber}{appearance.trackTitle && appearance.trackTitle !== r.title ? " · listed as “" + appearance.trackTitle + "”" : ""}
               </li>)}</ul></section>}
-              {producers.length > 0 && <section><h4>Producer credits</h4><p>{[...new Set(producers)].join(" · ")}</p></section>}
+              {producers.length > 0 && <section><h4>Producer credits</h4><p>{[...new Set(producers)].join(" · ")}</p></section>}{engineers.length > 0 && <section><h4>Engineering credits</h4><p>{[...new Set(engineers)].join(" · ")}</p></section>}
               {extraMetadata.length > 0 && <section><h4>Release metadata</h4><p>{[...new Set(releaseMetadata)].join(" · ") || "No additional release fields."}</p></section>}
               {r.wikipediaEvidence?.length ? <section><h4>Additional source notes</h4><ul>{r.wikipediaEvidence.map((e, index) => <li key={e.source.pageId + ":" + e.source.revisionId + ":" + index}>
                 {e.releaseContext.releaseTitle}: {[e.releaseContext.recordedPeriod ? "recorded " + e.releaseContext.recordedPeriod : "", e.releaseContext.studio ? "studio " + e.releaseContext.studio : "", e.releaseContext.venue ? "venue " + e.releaseContext.venue : ""].filter(Boolean).join(" · ") || "Album research available"} · <a href={e.source.url} target="_blank" rel="noreferrer">source</a>
