@@ -1,4 +1,6 @@
 import sqlite3
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -17,6 +19,14 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
 
     def tearDown(self):
         self.db.close()
+
+    def test_refresh_module_invocation_resolves_shared_imports(self):
+        result = subprocess.run(
+            [sys.executable, "-m", "scripts.ingest_musicbrainz_jazz_tag", "--help"],
+            cwd=ROOT, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, msg=result.stderr)
+        self.assertIn("--max-pages", result.stdout)
 
     def test_year_partition_query_uses_tag_and_date_bounds(self):
         query = date_query("1950-01-01", "1950-12-31")
