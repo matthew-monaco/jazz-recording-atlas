@@ -19,8 +19,8 @@ from scripts.ingest_musicbrainz import stable_id
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCEPTION_WORDS = re.compile(
-    r"\\b(?:not on|does not play on|doesn't play on|absent from|not present on|"
-    r"replaced by|substituted by|instead of)\\b",
+    r"\b(?:not on|does not play on|doesn't play on|absent from|not present on|"
+    r"replaced by|substituted by|instead of)\b",
     re.IGNORECASE,
 )
 
@@ -45,18 +45,18 @@ def parse_roster(raw: str | None) -> list[dict[str, str]]:
         result = []
         for item in decoded:
             if isinstance(item, str):
-                match = re.match(r"^\\s*(.+?)\\s*(?:[-–—:]|\\()\\s*([^()]+?)\\)?\\s*$", item)
+                match = re.match(r"^\s*(.+?)\s*(?:[-–—:]|\()\s*([^()]+?)\)?\s*$", item)
                 if match:
                     result.append({"name": match.group(1).strip(), "instrument": match.group(2).strip()})
             elif isinstance(item, dict) and item.get("name"):
                 result.append({"name": str(item["name"]).strip(), "instrument": str(item.get("instrument") or "").strip()})
         return [item for item in result if item["name"]]
     result = []
-    for line in re.split(r"[\\n;]+", raw):
+    for line in re.split(r"[\n;]+", raw):
         line = line.strip(" ,")
         if not line:
             continue
-        match = re.match(r"^(.+?)\\s*(?:[-–—:]|\\()\\s*([^()]+?)\\)?$", line)
+        match = re.match(r"^(.+?)\s*(?:[-–—:]|\()\s*([^()]+?)\)?$", line)
         if match:
             result.append({"name": match.group(1).strip(), "instrument": match.group(2).strip()})
     return result
@@ -93,6 +93,13 @@ def resolve_person(db: sqlite3.Connection, name: str) -> str:
 def infer_session_personnel(db: sqlite3.Connection) -> dict[str, int]:
     """Create candidate performer credits for matched tracks within each source session."""
     db.row_factory = sqlite3.Row
+    db.execute(
+        """INSERT OR IGNORE INTO source
+           (id,name,source_type,url,notes) VALUES(?,?,?,?,?)""",
+        ("session-personnel-inference", "Session personnel inference", "other",
+         "https://github.com/matthew-monaco/jazz-recording-atlas",
+         "Derived candidate credits from source-backed session roster and explicit track-to-session assignments."),
+    )
     stats = {"sessions": 0, "assigned_tracks": 0, "credits_added": 0, "exceptions_skipped": 0, "unmatched_tracks": 0}
     sessions = db.execute(
         """SELECT s.* FROM recording_session s
