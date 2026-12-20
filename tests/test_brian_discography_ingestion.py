@@ -1,4 +1,5 @@
 import sqlite3
+import json
 import unittest
 
 from scripts.ingest_brian_discographies import (
@@ -10,6 +11,8 @@ from scripts.ingest_brian_discographies import (
     import_sessions,
     parse_performance_line,
     parse_report_lines,
+    parse_intro_metadata,
+    intro_url_from_html,
 )
 from scripts.ingest_musicbrainz import stable_id
 from pathlib import Path
@@ -91,6 +94,7 @@ class BrianDiscographyIngestionTests(unittest.TestCase):
             "label": "Savoy",
             "personnel_raw": "Bill Barron (ldr), Bill Barron (ts), Ted Curson (t)",
             "notes": [],
+            "report_metadata": {"compiler": "Michael Fitzgerald", "bibliography": ["Tom Lord"]},
             "confidence": "medium",
             "tracks": [{
                 "track_position": "a",
@@ -109,6 +113,7 @@ class BrianDiscographyIngestionTests(unittest.TestCase):
         self.assertEqual(db.execute("SELECT count(*) FROM source_assertion WHERE assertion_status='candidate'").fetchone()[0], 2)
         self.assertEqual(db.execute("SELECT count(*) FROM recording_credit WHERE recording_id='r1'").fetchone()[0], 1)
         self.assertEqual(db.execute("SELECT personnel_raw FROM recording_session").fetchone()[0], session["personnel_raw"])
+        self.assertEqual(json.loads(db.execute("SELECT report_metadata FROM recording_session").fetchone()[0])["compiler"], "Michael Fitzgerald")
         track_row = db.execute("SELECT matrix_text,issue_text FROM recording_session_track").fetchone()
         self.assertEqual(track_row[0], "a-01")
         self.assertEqual(track_row[1], '["Savoy LP 12: MG 12160"]')
