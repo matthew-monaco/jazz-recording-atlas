@@ -57,3 +57,6 @@ A GitHub Actions workflow, `Discover Wikipedia album sources`, runs the initial 
 ## Structured album metadata and conservative matching
 
 The citation-discovery artifact is now complemented by a structured album/track collector and a release-edition evidence matcher. See [Wikipedia album evidence ingestion](wikipedia-album-evidence-ingestion.md) for field scope, matching rules, attribution, and review policy. The catalog refresh collects the structured page data after release-history ingestion and publishes candidate-only review artifacts.
+
+
+The first crawl's source-family and domain findings are documented in [Wikipedia citation source audit](wikipedia-citation-source-audit.md). The source-discovery workflow now generates an aggregated domain/category inventory artifact as well as the raw citation JSONL.
