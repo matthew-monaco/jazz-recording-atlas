@@ -104,7 +104,7 @@ def audit(records: list[dict]) -> dict:
         "earliestReleaseDatePrecision": dict(release_precision),
         "notes": [
             "Coverage describes fields present in the export, not source reliability.",
-            "Source counts indicate record-level provenance only; they do not attribute individual fields to a source.",
+            "sourceRecordCoverage is record-level; fieldSourceCoverage (when included) reports field-level source assertions.",
             "Release metadata is counted when at least one release appearance supplies the field.",
             "No catalog records are modified by this audit.",
         ],
