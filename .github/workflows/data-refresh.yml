@@ -1,3 +1,6 @@
+# Purpose: run the scheduled/on-demand catalog refresh pipeline and its quality audits.
+# Optional inputs enable slower specialist imports; concurrency prevents overlapping production refreshes.
+# Outputs are validated catalog artifacts and audit reports; publishing is handled by the deploy workflow.
 name: Refresh Jazz Recording Catalog
 on:
   workflow_dispatch:
