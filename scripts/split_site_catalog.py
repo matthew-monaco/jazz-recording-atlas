@@ -158,8 +158,8 @@ def main() -> None:
         manifest_text = args.manifest.read_text(encoding="utf-8") if args.manifest.exists() else ""
         missing = [name for name in shard_urls if name not in manifest_text]
         if missing:
-            raise ValueError(f"{args.manifest} is missing shard imports: {missing}")
-        print(f"Validated {len(records)} recordings across {len(imports)} committed shards.")
+            raise ValueError(f"{args.manifest} is missing shard URLs: {missing}")
+        print(f"Validated {len(records)} recordings across {len(shard_urls)} committed shards.")
 
 
 if __name__ == "__main__":
