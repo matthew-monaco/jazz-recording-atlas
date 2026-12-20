@@ -1,3 +1,5 @@
+"""Tests BRIAN report parsing and safe linking of session-scoped personnel to candidate recordings."""
+
 import sqlite3
 import json
 import tempfile
