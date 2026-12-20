@@ -232,6 +232,7 @@ def ingest_record(db: sqlite3.Connection, record: dict) -> dict:
             ("label", "label_text"),
             ("producer", "producer_text"),
             ("recorded_by", "recorded_by_text"),
+            ("recorded_by", "recorded_by_text"),
             ("length", "album_length_text"),
         ):
             value = fields.get(field)
