@@ -109,7 +109,7 @@ def date_iso(raw: str | None) -> str | None:
     for fmt in ("%m/%d/%Y", "%m/%Y", "%B %d, %Y", "%B %d %Y", "%B %Y", "%b %d, %Y", "%b %Y", "%Y"):
         try:
             parsed = datetime.strptime(value.replace("ca.", "").strip(), fmt)
-            return parsed.strftime("%Y-%m-%d" if "%d" in fmt or "%m/%d" in fmt else "%Y-%m" if "%m" in fmt else "%Y")
+            return parsed.strftime("%Y-%m-%d" if "%d" in fmt or "%m/%d" in fmt else "%Y-%m" if "%m" in fmt or "%B" in fmt or "%b" in fmt else "%Y")
         except ValueError:
             continue
     return None
