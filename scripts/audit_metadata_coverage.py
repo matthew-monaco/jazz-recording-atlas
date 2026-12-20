@@ -104,6 +104,12 @@ def audit(records: list[dict]) -> dict:
             source = evidence.get("source")
             if field and source:
                 field_source_records.setdefault(field, {}).setdefault(source, set()).add(record["id"])
+        for appearance in record.get("releaseAppearances") or []:
+            for evidence in appearance.get("fieldEvidence") or []:
+                field = evidence.get("field")
+                source = evidence.get("source")
+                if field and source:
+                    field_source_records.setdefault(field, {}).setdefault(source, set()).add(record["id"])
     field_source_coverage = {
         field: {source: len(ids) for source, ids in sorted(sources.items())}
         for field, sources in sorted(field_source_records.items())
