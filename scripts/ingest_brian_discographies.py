@@ -331,9 +331,8 @@ def import_sessions(db: sqlite3.Connection, sessions: list[dict]) -> dict:
             matches = candidate_recording_matches(
                 db, track["source_track_title"], session_year, roster
             )
+            # Repeated song titles remain ambiguous even when one roster overlaps more.
             selected = matches[0] if len(matches) == 1 else None
-            if len(matches) > 1 and matches[0][1] > matches[1][1]:
-                selected = matches[0]
             recording_id = selected[0] if selected else None
             match_status = "candidate" if selected else "needs_review" if matches else "unmatched"
             rationale = (
