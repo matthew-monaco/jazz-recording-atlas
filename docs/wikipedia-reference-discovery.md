@@ -47,3 +47,8 @@ Priority research targets include session date, studio/venue/location, track-spe
 ## Licensing and access
 
 Citation extraction does not grant rights to copy the cited works. Respect the terms and copyright of each source. For proprietary resources, use authorized access and only retain the minimum factual assertions and provenance permitted by the applicable terms.
+
+
+## Automated batch run
+
+A manual GitHub Actions workflow, `Discover Wikipedia album sources`, runs the initial curated seed list in `data/wikipedia-album-seeds.txt` and uploads a 30-day JSONL artifact. It is intentionally `workflow_dispatch` only: it does not run during catalog refreshes and does not alter the site database. After this PR is merged, the workflow can be run independently to collect the first citation inventory. The seed list is a smoke-test starting point; subsequent targets should be selected from the field-level gap audit, not from popularity alone.
