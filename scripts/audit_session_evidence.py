@@ -48,7 +48,7 @@ def audit(db: sqlite3.Connection) -> dict:
     rows = db.execute(
         """SELECT rst.id AS session_track_id,rst.recording_id,r.canonical_title,
                   r.recording_date,rs.session_date,rs.session_date_precision,
-                  rs.location,rs.venue,rs.label,rs.leader,rs.personnel_raw,
+                  rs.location,rs.label,rs.leader,rs.personnel_raw,
                   rs.notes_raw,rs.confidence,rs.review_status AS session_status,
                   rs.source_url,rs.source_locator,src.name AS source_name,
                   rst.source_track_title,rst.track_position,rst.source_locator AS track_locator,
@@ -73,7 +73,6 @@ def audit(db: sqlite3.Connection) -> dict:
             "sessionDate": row["session_date"],
             "sessionDatePrecision": row["session_date_precision"],
             "location": row["location"],
-            "venue": row["venue"],
             "label": row["label"],
             "leader": row["leader"],
             "sessionPersonnelRoster": row["personnel_raw"],
