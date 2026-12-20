@@ -154,8 +154,15 @@ def fuzzy_candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> l
     for record in valid:
         tokens = {token for token in key(record["title"]).split()
                   if len(token) > 2 and token not in {"the", "and", "from", "with"}}
+        # Exact token blocks keep common-title comparisons cheap. Character
+        # trigrams also let one-edit spelling variants meet without an all-pairs
+        # scan (e.g. "trouble" and "troubble").
+        blocking_keys = set()
         for token in tokens:
-            token_index[token].append(record)
+            blocking_keys.add("w:" + token)
+            blocking_keys.update("g:" + token[i:i + 3] for i in range(len(token) - 2))
+        for block_key in blocking_keys:
+            token_index[block_key].append(record)
     pairs = {}
     for token, group in token_index.items():
         # Very common words create noisy, expensive blocks with little value.
