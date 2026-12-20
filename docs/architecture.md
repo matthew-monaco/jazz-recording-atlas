@@ -41,3 +41,7 @@ Spotify is enrichment, never the archive's source of truth. Match candidates in 
 ## Album and session browsing
 
 The public interface groups `releaseAppearances` by source release ID to browse album editions and track listings. Each release-track appearance links back to its unique recording; distinct editions remain distinct, and release artist credits are not displayed as session personnel. Session browsing groups only source-backed `recording_session` records already linked to catalog recordings, preserving each session ID, source, locator, date precision, location, roster, confidence, and match status. These links remain candidate/review evidence; session-wide rosters are not copied to recording personnel. Unmatched source tracks remain in the review queue. Recording-date similarity or shared album membership alone is not enough to infer a recording session.
+
+## Personal favorites and listening lists
+
+The frontend supports visitor-owned favorites and named listening lists using browser `localStorage` under the versioned key `jazz-atlas-personal-library-v1`. The stored payload contains recording IDs and list names only; it is not sent to the catalog backend and requires no account. If browser storage is unavailable or malformed, the interface remains usable for the current session. Clearing browser site data removes these collections. This feature does not imply cross-device sync or server backups.

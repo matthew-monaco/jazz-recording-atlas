@@ -1,7 +1,7 @@
 // Main archive interface: search, filter, sort, inspect recording/release credits, and control playback.
 // UI state and derived result sets live here; catalog records and their static types are in data.ts/types.ts.
 import { useEffect, useMemo, useState } from "react";
-import { Disc3, Search, ArrowUpDown, Play, ExternalLink, AudioLines } from "lucide-react";
+import { Disc3, Search, ArrowUpDown, Play, ExternalLink, AudioLines, Star, BookmarkPlus } from "lucide-react";
 import { recordings } from "./data";
 import type { Recording, ReleaseAppearance, SessionEvidence, WorkCredit } from "./types";
 
@@ -224,6 +224,20 @@ export default function App() {
   const [verified, setVerified] = useState(false);
   const [selectedPersonId, setSelectedPersonId] = useState<string | null>(null);
   const [selectedRecording, setSelectedRecording] = useState<Recording | null>(null);
+  // Visitor-owned collections stay in this browser; no account or server-side profile is required.
+  const [savedState, setSavedState] = useState<{favorites: string[]; lists: {id:string;name:string;recordingIds:string[]}[] }>(() => {
+    try { const raw = localStorage.getItem("jazz-atlas-personal-library-v1"); if (raw) { const parsed = JSON.parse(raw); return { favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [], lists: Array.isArray(parsed.lists) ? parsed.lists : [] }; } } catch { /* Ignore unavailable or malformed local storage. */ }
+    return { favorites: [], lists: [] };
+  });
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const [newListName, setNewListName] = useState("");
+  const [activeListId, setActiveListId] = useState("");
+  useEffect(() => { try { localStorage.setItem("jazz-atlas-personal-library-v1", JSON.stringify(savedState)); } catch { /* Private browsing or storage limits may disable persistence. */ } }, [savedState]);
+  const isFavorite = (id:string) => savedState.favorites.includes(id);
+  const toggleFavorite = (id:string) => setSavedState(old => ({...old, favorites: old.favorites.includes(id) ? old.favorites.filter(x=>x!==id) : [...old.favorites,id]}));
+  const createListeningList = () => { const name = newListName.trim(); if (!name) return; const id = "list-" + Date.now().toString(36); setSavedState(old=>({...old,lists:[...old.lists,{id,name,recordingIds:[]}]})); setActiveListId(id); setNewListName(""); };
+  const toggleListRecording = (listId:string, recordingId:string) => setSavedState(old=>({...old,lists:old.lists.map(list=>list.id!==listId?list:{...list,recordingIds:list.recordingIds.includes(recordingId)?list.recordingIds.filter(x=>x!==recordingId):[...list.recordingIds,recordingId]})}));
+  const activeList = savedState.lists.find(list=>list.id===activeListId) ?? null;
   const [albumQuery, setAlbumQuery] = useState("");
   const [selectedAlbumId, setSelectedAlbumId] = useState<string | null>(null);
   const [sessionQuery, setSessionQuery] = useState("");
@@ -289,7 +303,7 @@ export default function App() {
   const titleOptions = rankedSuggestions(titleSuggestions, titleQuery).filter(x => normalize(x.label) !== normalize(titleQuery)).slice(0, 5);
 
   const visible = useMemo(() => {
-    const rows = recordings.filter(r => selectedArtists.every(x => artistMatches(r, x)) && selectedWriters.every(x => writerMatches(r, x)) && (!titleQuery || normalize(r.title).includes(normalize(titleQuery))) && (!verified || r.reviewStatus === "verified") && (instrumentFilter === "all" || r.credits.some(c => c.creditType === "performer" && c.instruments.includes(instrumentFilter))) && (recordingDecade === "all" || (r.recordingDate.value != null && String(Math.floor(Number(r.recordingDate.value.slice(0, 4)) / 10) * 10) === recordingDecade)) && (!releaseLabelQuery || (r.releaseAppearances ?? []).some(release => release.label && normalize(release.label).includes(normalize(releaseLabelQuery)))) && (releaseFormat === "all" || (r.releaseAppearances ?? []).some(release => release.format?.trim() === releaseFormat)));
+    const rows = recordings.filter(r => (!showFavoritesOnly || isFavorite(r.id)) && selectedArtists.every(x => artistMatches(r, x)) && selectedWriters.every(x => writerMatches(r, x)) && (!titleQuery || normalize(r.title).includes(normalize(titleQuery))) && (!verified || r.reviewStatus === "verified") && (instrumentFilter === "all" || r.credits.some(c => c.creditType === "performer" && c.instruments.includes(instrumentFilter))) && (recordingDecade === "all" || (r.recordingDate.value != null && String(Math.floor(Number(r.recordingDate.value.slice(0, 4)) / 10) * 10) === recordingDecade)) && (!releaseLabelQuery || (r.releaseAppearances ?? []).some(release => release.label && normalize(release.label).includes(normalize(releaseLabelQuery)))) && (releaseFormat === "all" || (r.releaseAppearances ?? []).some(release => release.format?.trim() === releaseFormat)));
     if (sort === "shuffle") return [...rows].sort((a, b) => hash(shuffleSeed + ":" + a.id) - hash(shuffleSeed + ":" + b.id) || a.id.localeCompare(b.id));
     return [...rows].sort((a, b) => {
       if (sort === "title") {
@@ -302,12 +316,12 @@ export default function App() {
         titleSortKey(a.title).localeCompare(titleSortKey(b.title), undefined, {numeric:true}) ||
         a.id.localeCompare(b.id);
     });
-  }, [selectedArtists, selectedWriters, titleQuery, instrumentFilter, recordingDecade, releaseLabelQuery, releaseFormat, sort, verified, shuffleSeed]);
+  }, [selectedArtists, selectedWriters, titleQuery, instrumentFilter, recordingDecade, releaseLabelQuery, releaseFormat, sort, verified, shuffleSeed, showFavoritesOnly, savedState.favorites]);
 
   const pageSize = 100;
   const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
   const pageRecordings = visible.slice((page - 1) * pageSize, page * pageSize);
-  useEffect(() => { setPage(1); }, [selectedArtists, selectedWriters, titleQuery, instrumentFilter, recordingDecade, releaseLabelQuery, releaseFormat, sort, verified, shuffleSeed]);
+  useEffect(() => { setPage(1); }, [selectedArtists, selectedWriters, titleQuery, instrumentFilter, recordingDecade, releaseLabelQuery, releaseFormat, sort, verified, shuffleSeed, showFavoritesOnly, savedState.favorites]);
 
   return <main className="app-shell">
     <header className="topbar"><a className="brand" href="#top"><span className="brand-mark"><AudioLines size={19}/></span><span>JAZZ RECORDING <b>ATLAS</b></span></a><div className="top-meta"><span className="live-dot"/><span>AN OPEN DISCOGRAPHY PROJECT</span><a href="https://github.com/matthew-monaco/jazz-recording-atlas" target="_blank" rel="noreferrer">GITHUB <ExternalLink size={12}/></a></div></header>
@@ -368,6 +382,11 @@ export default function App() {
         <div className="autocomplete-field"><label>COMPOSERS / LYRICISTS</label><div className="search-box"><Search size={17}/><div className="selected-chips">{selectedWriters.map(x => <button key={x.id} className="search-chip" onClick={() => setSelectedWriters(old => old.filter(y => y.id !== x.id))}>{x.label} <span>×</span></button>)}<input value={writerInput} onChange={e => setWriterInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && writerOptions[0]) { setSelectedWriters(old => [...old, writerOptions[0]]); setWriterInput(""); } }} placeholder="Find composers or lyricists…" aria-label="Search composers and lyricists"/></div></div>{writerOptions.length > 0 && <div className="suggestion-list">{writerOptions.map(x => <button key={x.id} onClick={() => { setSelectedWriters(old => [...old, x]); setWriterInput(""); }}><span><b>{x.label}</b>{x.detail && <small>{x.detail}</small>}</span><em>{x.count.toLocaleString()} recordings</em></button>)}</div>}</div>
         <div className="autocomplete-field"><label>SONG NAME</label><div className="search-box"><Search size={17}/><input value={titleQuery} onChange={e => setTitleQuery(e.target.value)} placeholder="Find a song title…" aria-label="Search song titles"/>{titleQuery && <button className="clear-search" onClick={() => setTitleQuery("")}>×</button>}</div>{titleOptions.length > 0 && <div className="suggestion-list">{titleOptions.map(x => <button key={x.id} onClick={() => setTitleQuery(x.label)}><span><b>{x.label}</b></span><em>{x.count.toLocaleString()} appearances</em></button>)}</div>}</div>
       </div>
+      <section className="personal-library" aria-label="Personal listening library">
+        <div className="personal-library-heading"><div><div className="eyebrow">YOUR PRIVATE CRATE</div><h3>Save discoveries<span className="accent">.</span></h3><p>Favorites and listening lists are stored only in this browser.</p></div><button className={"library-filter" + (showFavoritesOnly ? " active" : "")} onClick={()=>setShowFavoritesOnly(v=>!v)}><Star size={14} fill={showFavoritesOnly ? "currentColor" : "none"}/> {showFavoritesOnly ? "Showing favorites" : "Show favorites"} <span>{savedState.favorites.length}</span></button></div>
+        <div className="list-creator"><input value={newListName} onChange={e=>setNewListName(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")createListeningList();}} placeholder="Name a listening list…" aria-label="New listening list name"/><button onClick={createListeningList} disabled={!newListName.trim()}>Create list</button><select aria-label="Choose listening list" value={activeListId} onChange={e=>setActiveListId(e.target.value)}><option value="">Choose a list</option>{savedState.lists.map(list=><option key={list.id} value={list.id}>{list.name} ({list.recordingIds.length})</option>)}</select></div>
+        {activeList && <div className="active-list-summary"><b>{activeList.name}</b><span>{activeList.recordingIds.length} saved recordings</span><button onClick={()=>setShowFavoritesOnly(false)}>Browse full catalog</button></div>}
+      </section>
       <div className="toolbar">
         <label className="instrument-filter"><span>INSTRUMENT</span><select value={instrumentFilter} onChange={e => setInstrumentFilter(e.target.value)} aria-label="Filter by instrument"><option value="all">All instruments</option>{instrumentOptions.map(instrument => <option key={instrument} value={instrument}>{instrument}</option>)}</select></label>
         <div className="sort-control-wrap"><div className="sort-control"><ArrowUpDown size={15}/><select value={sort} onChange={e => setSort(e.target.value as SortMode)} aria-label="Sort recordings"><option value="title">A–Z title</option><option value="recording">Recording date</option><option value="release">First release</option><option value="shuffle">Shuffle</option></select></div>{sort === "shuffle" && <button className="shuffle-again" onClick={() => setShuffleSeed(seed => seed + 1)}><span aria-hidden="true">↻</span> Shuffle again</button>}</div>
@@ -418,6 +437,7 @@ export default function App() {
           Boolean(r.provenance.length) || Boolean(r.wikipediaEvidence?.length);
         return <article className="record-row" key={r.id}>
           <span className="row-index">{String((page - 1) * pageSize + i + 1).padStart(3, "0")}</span>
+          <div className="row-save-actions"><button className={"save-recording" + (isFavorite(r.id) ? " saved" : "")} onClick={()=>toggleFavorite(r.id)} aria-label={(isFavorite(r.id)?"Remove ":"Add ") + r.title + (isFavorite(r.id)?" from favorites":" to favorites")} title={isFavorite(r.id)?"Remove favorite":"Add favorite"}><Star size={15} fill={isFavorite(r.id) ? "currentColor" : "none"}/></button>{activeList && <button className={"save-recording" + (activeList.recordingIds.includes(r.id) ? " saved" : "")} onClick={()=>toggleListRecording(activeList.id,r.id)} aria-label={(activeList.recordingIds.includes(r.id)?"Remove from ":"Add to ")+activeList.name} title={(activeList.recordingIds.includes(r.id)?"Remove from ":"Add to ")+activeList.name}><BookmarkPlus size={15}/></button>}</div>
           <button className="row-play" onClick={() => setPlayer(r)} aria-label={"Select " + r.title}><Play size={15} fill="currentColor"/></button>
           <div className="record-main">
             <h3><button className="record-title-link" onClick={() => { setSelectedRecording(r); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-label={"View recording details for " + r.title}>{r.title} <span className="recording-year">({recordingYearLabel(r)})</span><span aria-hidden="true"> ↗</span></button></h3>
