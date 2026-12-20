@@ -146,6 +146,8 @@ def fuzzy_candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> l
                 ids = tuple(sorted((left["id"], right["id"])))
                 if ids in pairs or contradiction(left, right):
                     continue
+                if not recording_dates_compatible(left, right):
+                    continue
                 title_score = title_similarity(left["title"], right["title"])
                 artist_score = artist_similarity(left, right)
                 ld, rd = left.get("durationSeconds"), right.get("durationSeconds")
@@ -186,7 +188,7 @@ def candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[di
         for i, left in enumerate(group):
             for right in group[i + 1:]:
                 conflict = contradiction(left, right)
-                if conflict:
+                if conflict or not recording_dates_compatible(left, right):
                     continue
                 shared_artists = artists(left) & artists(right)
                 ld, rd = left.get("durationSeconds"), right.get("durationSeconds")
