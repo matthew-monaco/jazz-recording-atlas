@@ -238,6 +238,7 @@ def main() -> int:
     parser.add_argument("--input", help="UTF-8 file containing one Wikipedia title per line")
     parser.add_argument("--output", default="-", help="JSONL output path (default: stdout)")
     parser.add_argument("--delay", type=float, default=1.0, help="Seconds between API requests (default: 1)")
+    parser.add_argument("--lang", default="en", help="Default Wikipedia language for bare page titles (default: en)")
     args = parser.parse_args()
 
     titles = list(dict.fromkeys(iter_titles(args)))
@@ -250,7 +251,7 @@ def main() -> int:
     try:
         for index, title in enumerate(titles):
             try:
-                record = fetch_page(title, session)
+                record = fetch_page(title, session, args.lang)
                 output.write(json.dumps(record, ensure_ascii=False) + "\n")
                 output.flush()
                 print(
@@ -261,6 +262,7 @@ def main() -> int:
             except (requests.RequestException, ValueError, RuntimeError, KeyError) as exc:
                 error = {
                     "page_title": title,
+                    "source_target": title,
                     "error": str(exc),
                     "retrieved_at": datetime.now(timezone.utc).isoformat(),
                 }
