@@ -1,5 +1,7 @@
 import sqlite3
 import json
+import tempfile
+from unittest.mock import patch
 import unittest
 
 from scripts.ingest_brian_discographies import (
@@ -13,6 +15,7 @@ from scripts.ingest_brian_discographies import (
     parse_report_lines,
     parse_intro_metadata,
     intro_url_from_html,
+    main,
 )
 from scripts.ingest_musicbrainz import stable_id
 from pathlib import Path
