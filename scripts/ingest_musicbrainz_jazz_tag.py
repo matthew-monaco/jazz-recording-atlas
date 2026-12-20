@@ -239,10 +239,13 @@ def main() -> None:
     parser.add_argument("--end-year", type=int, default=date.today().year + 1)
     parser.add_argument("--pause", type=float, default=1.1)
     parser.add_argument("--max-retries", type=int, default=5)
-    parser.add_argument("--checkpoint", default=str(ROOT / "data" / "musicbrainz-jazz-tag-checkpoint.json"))\n    parser.add_argument("--max-pages", type=int, default=500, help="Pages to process per run; 0 means no page budget")
+    parser.add_argument("--checkpoint", default=str(ROOT / "data" / "musicbrainz-jazz-tag-checkpoint.json"))
+    parser.add_argument("--max-pages", type=int, default=500, help="Pages to process per run; 0 means no page budget")
     args = parser.parse_args()
     if args.max_recordings < 0:
         raise SystemExit("--max-recordings must be zero (unlimited) or a positive integer")
+    if args.max_pages < 0:
+        raise SystemExit("--max-pages must be zero (unlimited) or a positive integer")
     if args.start_year > args.end_year:
         raise SystemExit("--start-year must not exceed --end-year")
     path = Path(args.db)
