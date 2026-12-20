@@ -222,7 +222,7 @@ def parse_report_lines(lines: list[str], source_url: str) -> list[dict]:
         # Preserve release/issue continuation lines with the preceding
         # performance. Roster annotations and general source notes stay at
         # session scope; they are never attached to one arbitrary track.
-        if last_track and re.search(r"\\b(?:LP|CD|EP|45|78|Cassette|Digital)\\b", line, re.I):
+        if last_track and re.search(r"\b(?:LP|CD|EP|45|78|Cassette|Digital)\b", line, re.I):
             last_track.setdefault("issue_text", []).append(line)
         else:
             current["notes"].append(line)
