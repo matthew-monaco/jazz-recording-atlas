@@ -91,6 +91,8 @@ def audit(records: list[dict]) -> dict:
             if (r.get("spotify") or {}).get("status") == "matched" else None,
     }
     fields = {name: coverage(records, name, getter) for name, getter in checks.items()}
+    for name, report in fields.items():
+        report["sourcePriority"] = source_priority(name)
 
     by_source = Counter()
     field_source_records: dict[str, dict[str, set[str]]] = {}
