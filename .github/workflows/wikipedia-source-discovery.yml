@@ -34,7 +34,7 @@ jobs:
           mkdir -p artifacts
           python scripts/discover_wikipedia_sources.py \
             --input data/wikipedia-album-seeds.txt \
-            --delay "${{ inputs.delay_seconds }}" \
+            --delay "${{ inputs.delay_seconds || '1' }}" \
             --output artifacts/wikipedia-source-leads.jsonl
       - name: Upload source-discovery artifact
         uses: actions/upload-artifact@v4
