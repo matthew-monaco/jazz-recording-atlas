@@ -165,6 +165,11 @@ def recording_rows(db: sqlite3.Connection, limit: int | None) -> list[sqlite3.Ro
              FROM recording r
              LEFT JOIN recording_artist_credit rac ON rac.recording_id=r.id
              WHERE r.review_status IN ('verified','needs_review','candidate')
+             AND (
+               SELECT COUNT(DISTINCT rio.external_id)
+               FROM recording_identifier_observation rio
+               WHERE rio.recording_id=r.id AND rio.namespace='spotify-track'
+             ) != 1
              AND NOT EXISTS (
                SELECT 1 FROM spotify_match sm
                WHERE sm.recording_id=r.id
