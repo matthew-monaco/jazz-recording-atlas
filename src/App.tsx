@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Disc3, Search, ArrowUpDown, Play, ExternalLink, AudioLines } from "lucide-react";
 import { recordings } from "./data";
-import type { Recording, WorkCredit } from "./types";
+import type { Recording, ReleaseAppearance, WorkCredit } from "./types";
 
 type SortMode = "shuffle" | "title" | "recording" | "release";
 
