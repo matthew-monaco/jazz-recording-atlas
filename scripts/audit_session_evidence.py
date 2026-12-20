@@ -52,7 +52,7 @@ def audit(db: sqlite3.Connection) -> dict:
                   rs.notes_raw,rs.confidence,rs.review_status AS session_status,
                   rs.source_url,rs.source_locator,src.name AS source_name,
                   rst.source_track_title,rst.track_position,rst.source_locator AS track_locator,
-                  rst.source_duration_ms,rst.composer_text,rst.performance_notes,
+                  rst.source_duration_ms,rst.composer_text,rst.performance_notes,rst.matrix_text,rst.issue_text,
                   rst.match_status,rst.match_rationale
            FROM recording_session_track rst
            JOIN recording_session rs ON rs.id=rst.session_id
@@ -78,6 +78,8 @@ def audit(db: sqlite3.Connection) -> dict:
             "sessionPersonnelRoster": row["personnel_raw"],
             "sessionNotes": json.loads(row["notes_raw"] or "[]"),
             "sourceDurationMs": row["source_duration_ms"],
+            "matrixText": row["matrix_text"],
+            "issueReferences": json.loads(row["issue_text"] or "[]"),
             "composerText": row["composer_text"],
             "performanceNotes": json.loads(row["performance_notes"] or "[]"),
             "source": row["source_name"],
