@@ -14,7 +14,7 @@ if str(ROOT) not in sys.path:
 
 API_URL = "https://en.wikipedia.org/w/api.php"
 USER_AGENT = "JazzRecordingAtlas/0.1 (album metadata research; https://github.com/matthew-monaco/jazz-recording-atlas)"
-TRACK_FIELDS = ("title", "length", "writer", "lyrics", "music", "extra", "note", "arranger")
+TRACK_FIELDS = ("title", "length", "writer", "writers", "composer", "lyricist", "lyrics", "music", "extra", "note", "arranger")
 ALBUM_FIELDS = ("name", "artist", "released", "recorded", "studio", "venue", "genre", "length", "label", "producer", "recorded_by", "chronology")
 TRACK_TEMPLATE_NAMES = {"track listing", "tracklist", "track listing start"}
 ALBUM_TEMPLATE_NAMES = {"infobox album", "infobox musical album"}
@@ -100,7 +100,7 @@ def extract_page(title: str, session: requests.Session) -> dict:
                 int(match.group(1))
                 for key in values
                 if (match := re.fullmatch(
-                    r"(?:title|length|writer|lyrics|music|extra|note|arranger)(\d+)",
+                    r"(?:title|length|writer|writers|composer|lyricist|lyrics|music|extra|note|arranger)(\d+)",
                     key,
                 ))
             })
@@ -128,6 +128,8 @@ def extract_page(title: str, session: requests.Session) -> dict:
         "revision_timestamp": revision.get("timestamp"),
         "retrieved_at": datetime.now(timezone.utc).isoformat(),
         "source_url": page_url,
+        "source_license": "CC BY-SA 4.0",
+        "source_attribution": f"Wikipedia contributors, {page.get('title', title)}, revision {revision.get('revid')}; CC BY-SA 4.0.",
         "album_fields": album,
         "tracks": tracks,
         "section_citations": citations_by_section(wikitext),

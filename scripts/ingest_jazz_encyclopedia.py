@@ -141,16 +141,21 @@ def fetch_csv(url: str = CSV_URL, session: requests.Session | None = None) -> st
     return response.text
 
 
-def register_source(db: sqlite3.Connection) -> None:
+def register_source(db: sqlite3.Connection, permission_reference: str) -> None:
+    if not permission_reference or not permission_reference.strip():
+        raise PermissionError('A written reuse-permission reference is required before importing the Jazz Encyclopedia dataset.')
     db.execute(
-        """INSERT OR IGNORE INTO source
+        """INSERT INTO source
         (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
-        VALUES(?,?,?,?,?,?,?,?)""",
+        VALUES(?,?,?,?,?,?,?,?)
+        ON CONFLICT(id) DO UPDATE SET license_name=excluded.license_name,
+          terms_url=excluded.terms_url,attribution_text=excluded.attribution_text,
+          notes=excluded.notes""",
         (
             SOURCE_ID, "Dig That Lick - Jazz Encyclopedia cleaned metadata", "database",
-            REPO_URL, "Unspecified in source repository", OSF_URL,
+            REPO_URL, "Reuse permission confirmed by explicit reference", OSF_URL,
             "Dig That Lick / The Jazz Ontology; Proutskova et al., Web Semantics 74 (2022), 100735.",
-            "Cleaned Jazz Encyclopedia CSV mirror pinned to repository revision. Dataset license is not specified in the repository; attribution, source URLs, and raw text are retained. Personnel alternatives and approximate dates remain uncertain candidate evidence.",
+            f"Cleaned Jazz Encyclopedia CSV mirror pinned to repository revision. Reuse permission reference: {permission_reference}. Attribution, source URLs, and raw text are retained. Personnel alternatives and approximate dates remain uncertain candidate evidence.",
         ),
     )
 
@@ -179,8 +184,8 @@ def valid_track_row(row: dict[str, str]) -> bool:
                 and (row.get("Title") or "").strip())
 
 
-def import_csv_text(db: sqlite3.Connection, csv_text: str) -> dict[str, int]:
-    register_source(db)
+def import_csv_text(db: sqlite3.Connection, csv_text: str, permission_reference: str) -> dict[str, int]:
+    register_source(db, permission_reference)
     reader = csv.DictReader(io.StringIO(csv_text))
     rows = [row for row in reader if valid_track_row(row)]
     box_numbers = sorted({row["Boxnumber"].strip() for row in rows})
@@ -348,24 +353,32 @@ def import_csv_text(db: sqlite3.Connection, csv_text: str) -> dict[str, int]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", default=str(ROOT / "data" / "atlas.sqlite3"))
-    parser.add_argument("--input", help="Optional local CSV file for reproducible tests/imports.")
+    parser.add_argument("--input", help="Optional local CSV file; use only with documented reuse permission.")
     parser.add_argument("--url", default=CSV_URL)
+    parser.add_argument("--allow-network", action="store_true", help="Explicitly authorize downloading the pinned CSV.")
+    parser.add_argument("--reuse-permission-confirmed", action="store_true", help="Confirm that written permission or an applicable license covers this dataset.")
+    parser.add_argument("--permission-reference", help="URL or internal reference to the applicable license/permission.")
     args = parser.parse_args()
+    if not args.reuse_permission_confirmed or not args.permission_reference:
+        print("Jazz Encyclopedia import disabled: no explicit reuse permission reference was supplied. No network request or catalog write was made.")
+        return
     if args.input:
         csv_text = Path(args.input).read_text(encoding="utf-8-sig")
-    else:
+    elif args.allow_network:
         session = requests.Session()
         session.headers.update({"User-Agent": "JazzRecordingAtlas/0.1 (+https://github.com/matthew-monaco/jazz-recording-atlas)"})
         csv_text = fetch_csv(args.url, session)
+    else:
+        print("Jazz Encyclopedia import disabled: supply --input or explicitly pass --allow-network.")
+        return
     db_path = Path(args.db)
     db_path.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(db_path) as db:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
-        result = import_csv_text(db, csv_text)
+        result = import_csv_text(db, csv_text, args.permission_reference)
         db.commit()
     print(json.dumps({"source": SOURCE_ID, "revision": REVISION, **result}, sort_keys=True))
-
 
 if __name__ == "__main__":
     main()

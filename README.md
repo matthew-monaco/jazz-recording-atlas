@@ -61,3 +61,10 @@ See [Wikipedia reference discovery](docs/wikipedia-reference-discovery.md) for t
 A targeted BRIAN importer is implemented for session-scoped candidate evidence, but GitHub-hosted runners currently receive HTTP 403 from the selected report hosts, so it is not enabled in the scheduled refresh. A manual source-availability workflow records access status separately from metadata gaps. Matched source leads are included in recording exports as `sessionEvidence`, and the review queue reports matched, ambiguous, and unmatched tracks separately. See [specialist discography ingestion](docs/specialist-discography-ingestion.md) for matching rules and [The Jazz Discography bulk-access research](docs/jazz-discography-data-access-research.md) for TJD, library, and Rust edition findings. The importer does not turn session rosters into track credits, overwrite canonical recording dates/durations, or merge performances. A separate manual source-availability workflow checks report access when explicitly authorized.
 
 Vinyl Standard is documented as a promising secondary research index, but its JSON has no explicit reuse license in the material reviewed; bulk ingestion is disabled pending permission.
+
+
+## Wikipedia album metadata
+
+The scheduled catalog refresh now collects structured album/track metadata from curated Wikipedia pages and links it conservatively to existing release editions as low-confidence candidate evidence. It preserves revision/citation provenance and keeps release dates, album recording periods, track durations, and work credits in their proper scopes. See [Wikipedia album evidence ingestion](docs/wikipedia-album-evidence-ingestion.md).
+
+The Dig That Lick Jazz Encyclopedia dataset is a valuable early-jazz research lead, but its underlying CSV license is not confirmed; bulk import is disabled unless an explicit permission reference is supplied.
