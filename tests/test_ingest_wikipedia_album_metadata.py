@@ -135,5 +135,18 @@ class WikipediaAlbumEvidenceTests(unittest.TestCase):
         self.assertIsNone(duration_to_ms("about nine minutes"))
 
 
+    def test_multiple_tracklists_require_manual_edition_mapping(self):
+        record = self.record()
+        alternate = dict(record["tracks"][0])
+        alternate["tracklist_index"] = 2
+        alternate["tracklist_template"] = "track listing"
+        alternate["template_index"] = 9
+        alternate["title"] = "So What (alternate mix)"
+        record["tracks"].append(alternate)
+        result = ingest_record(self.db, record)
+        self.assertEqual(result["matchStatus"], "candidate")
+        self.assertEqual(result["candidateTrackCount"], 0)
+        self.assertTrue(all(item["matchStatus"] == "needs_review" for item in result["tracks"]))
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM source_assertion WHERE entity_type='release_track'").fetchone()[0], 0)
 if __name__ == "__main__":
     unittest.main()
