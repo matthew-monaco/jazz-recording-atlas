@@ -51,4 +51,9 @@ Citation extraction does not grant rights to copy the cited works. Respect the t
 
 ## Automated batch run
 
-A GitHub Actions workflow, `Discover Wikipedia album sources`, runs the initial curated seed list in `data/wikipedia-album-seeds.txt` and uploads a 30-day JSONL artifact. It runs on a narrowly scoped push to `main` when the seed list, discovery script, or workflow changes, and can also be started with `workflow_dispatch`. It does not run during catalog refreshes and does not alter the site database. Merging this PR will start the first citation inventory. The seed list is a smoke-test starting point; subsequent targets should be selected from the field-level gap audit, not from popularity alone.
+A GitHub Actions workflow, `Discover Wikipedia album sources`, runs the initial curated seed list in `data/wikipedia-album-seeds.txt` and uploads a 30-day JSONL artifact. It runs on a narrowly scoped push to `main` when the seed list, discovery script, or workflow changes, and can also be started with `workflow_dispatch`. It is separate from the catalog database importer and only creates a citation-discovery artifact; it may run alongside a catalog refresh when the same source files change. The structured album/track collector and release matcher run inside the catalog refresh after release-history ingestion. The first citation inventory has already completed successfully. The seed list is a smoke-test starting point; subsequent targets should be selected from the field-level gap audit, not from popularity alone.
+
+
+## Structured album metadata and conservative matching
+
+The citation-discovery artifact is now complemented by a structured album/track collector and a release-edition evidence matcher. See [Wikipedia album evidence ingestion](wikipedia-album-evidence-ingestion.md) for field scope, matching rules, attribution, and review policy. The catalog refresh collects the structured page data after release-history ingestion and publishes candidate-only review artifacts.
