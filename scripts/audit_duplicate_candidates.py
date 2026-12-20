@@ -39,35 +39,29 @@ def release_date(record: dict) -> str | None:
         return None
 
 def recording_dates_compatible(left: dict, right: dict) -> bool:
-    """Compare partial dates by their represented calendar intervals.
-
-    A year-only date is compatible with any date in that year; a month-only
-    date is compatible with any day in that month. Missing/invalid dates do
-    not contradict one another and therefore remain inconclusive.
-    """
+    """Compare partial dates by the calendar interval each value represents."""
     def interval(record: dict):
         raw = str((record.get("recordingDate") or {}).get("value") or "").strip()
         try:
-            if re.fullmatch(r"\\d{4}", raw):
-                year = int(raw)
-                return date(year, 1, 1), date(year, 12, 31)
-            if re.fullmatch(r"\\d{4}-\\d{2}", raw):
-                year, month = map(int, raw.split("-"))
-                start = date(year, month, 1)
-                if month == 12:
-                    end = date(year, 12, 31)
-                else:
-                    end = date(year, month + 1, 1).fromordinal(date(year, month + 1, 1).toordinal() - 1)
-                return start, end
-            if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", raw):
-                exact = date.fromisoformat(raw)
+            parts = [int(part) for part in raw.split("-")]
+            if len(parts) == 1 and 1 <= parts[0] <= 9998:
+                return date(parts[0], 1, 1), date(parts[0], 12, 31)
+            if len(parts) == 2 and 1 <= parts[1] <= 12:
+                year, month = parts
+                return date(year, month, 1), date(year, month, __import__("calendar").monthrange(year, month)[1])
+            if len(parts) == 3:
+                exact = date(parts[0], parts[1], parts[2])
                 return exact, exact
-        except ValueError:
+        except (ValueError, TypeError):
             return None
         return None
 
     left_interval, right_interval = interval(left), interval(right)
-    return not left_interval or not right_interval or max(left_interval[0], right_interval[0]) <= min(left_interval[1], right_interval[1])
+    return (
+        not left_interval or not right_interval
+        or max(left_interval[0], right_interval[0]) <= min(left_interval[1], right_interval[1])
+    )
+
 
 def take_signals(record: dict) -> set[str]:
     """Extract only explicit performance/session distinctions, not inferred takes."""
