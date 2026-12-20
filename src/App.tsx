@@ -321,7 +321,7 @@ export default function App() {
   const pageSize = 100;
   const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
   const pageRecordings = visible.slice((page - 1) * pageSize, page * pageSize);
-  useEffect(() => { setPage(1); }, [selectedArtists, selectedWriters, titleQuery, instrumentFilter, recordingDecade, releaseLabelQuery, releaseFormat, sort, verified, shuffleSeed]);
+  useEffect(() => { setPage(1); }, [selectedArtists, selectedWriters, titleQuery, instrumentFilter, recordingDecade, releaseLabelQuery, releaseFormat, sort, verified, shuffleSeed, showFavoritesOnly, savedState.favorites]);
 
   return <main className="app-shell">
     <header className="topbar"><a className="brand" href="#top"><span className="brand-mark"><AudioLines size={19}/></span><span>JAZZ RECORDING <b>ATLAS</b></span></a><div className="top-meta"><span className="live-dot"/><span>AN OPEN DISCOGRAPHY PROJECT</span><a href="https://github.com/matthew-monaco/jazz-recording-atlas" target="_blank" rel="noreferrer">GITHUB <ExternalLink size={12}/></a></div></header>
