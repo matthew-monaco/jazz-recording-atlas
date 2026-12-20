@@ -158,7 +158,6 @@ def import_release_appearance(db: sqlite3.Connection, release: dict[str, Any]) -
     if not mbid or not title:
         return (0, 0)
     release_id = stable_id("release", str(mbid))
-    import_release_artist_credits(db, release_id, str(mbid), release.get("artist-credit") or [])
     release_date = release.get("date") or None
     label_info = release.get("label-info") or []
     first_label = next((item for item in label_info if (item.get("label") or {}).get("name")), {})
@@ -180,6 +179,7 @@ def import_release_appearance(db: sqlite3.Connection, release: dict[str, Any]) -
         (release_id, title, release_date, date_precision(release_date),
          release.get("country"), label, catalog_number, " / ".join(dict.fromkeys(formats)) or None, mbid),
     )
+    import_release_artist_credits(db, release_id, str(mbid), release.get("artist-credit") or [])
     db.execute(
         """INSERT OR IGNORE INTO external_identifier
            (id,entity_type,entity_id,namespace,external_id,source_id)
