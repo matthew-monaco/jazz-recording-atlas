@@ -25,6 +25,7 @@ USER_AGENT = "JazzRecordingAtlas/0.1 (Wikipedia reference discovery; https://git
 URL_RE = re.compile(r"https?://[^\s|<>\[\]{}]+", re.IGNORECASE)
 REF_RE = re.compile(r"<ref\b([^>]*)>(.*?)</ref\s*>", re.IGNORECASE | re.DOTALL)
 SELF_REF_RE = re.compile(r"<ref\b([^>]*)/\s*>", re.IGNORECASE | re.DOTALL)
+HEADING_RE = re.compile(r"^(={2,6})\s*(.*?)\s*\1\s*$", re.MULTILINE)
 FIELD_RE = re.compile(r"\|\s*(url|title|work|publisher|website|date|author|access-date)\s*=\s*([^|{}]+)", re.IGNORECASE)
 
 SOURCE_HOSTS = {
@@ -107,7 +108,7 @@ def extract_citations(wikitext: str) -> list[dict]:
         if kind == "body":
             citation = parse_reference(body, attrs, len(citations) + 1)
         else:
-            name_match = re.search(r'\\bname\\s*=\\s*["\\']?([^\\s"\\']+)', attrs, re.I)
+            name_match = re.search(r'\bname\s*=\s*["\']?([^\s"\']+)', attrs, re.I)
             citation = {
                 "citation_index": len(citations) + 1,
                 "ref_name": name_match.group(1) if name_match else None,
