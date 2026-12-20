@@ -28,7 +28,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.ingest_musicbrainz import stable_id
 
-SOURCE_ID = "jazz-discography-project"
+SOURCE_ID = "brian-session-discography"
 SOURCE_URL = "https://jazzdiscography.com/"
 USER_AGENT = "JazzRecordingAtlas/0.1 (targeted public discography research; https://github.com/matthew-monaco/jazz-recording-atlas)"
 ALLOWED_HOSTS = {"jazzdiscography.com", "www.jazzdiscography.com", "artfarmer.org", "www.artfarmer.org"}
@@ -251,13 +251,13 @@ def register_source(db: sqlite3.Connection) -> None:
         VALUES(?,?,?,?,?,?,?,?)""",
         (
             SOURCE_ID,
-            "Jazz Discography Project / BRIAN-published discographies",
+            "BRIAN-published session discographies",
             "discography",
             SOURCE_URL,
             "No blanket open data licence identified",
             SOURCE_URL,
             "Attribute the named discographer and the specific report URL.",
-            "Targeted public report pages only. Import factual leads as candidate evidence; no wholesale page mirroring. Session-wide personnel are not assumed to apply to every track.",
+            "Targeted public report pages from independent compilers using BRIAN. Attribute each report's named compiler and host URL. Import factual leads as candidate evidence; no wholesale page mirroring. Session-wide personnel are not assumed to apply to every track.",
         ),
     )
 
