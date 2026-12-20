@@ -467,10 +467,10 @@ def import_sessions(db: sqlite3.Connection, sessions: list[dict]) -> dict:
     return stats
 
 
-def fetch_report(url: str, session: requests.Session) -> list[dict]:
+def fetch_report(url: str, session: requests.Session, delay: float = 1.0) -> list[dict]:
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS:
-        raise ValueError(f"Only HTTPS report URLs on jazzdiscography.com are allowed: {url}")
+        raise ValueError(f"Only curated HTTPS report URLs on approved BRIAN hosts are allowed: {url}")
     response = session.get(url, timeout=(15, 90), allow_redirects=False)
     if 300 <= response.status_code < 400:
         raise ValueError(f"Redirect not followed for source-policy safety: {response.status_code}")
@@ -478,7 +478,21 @@ def fetch_report(url: str, session: requests.Session) -> list[dict]:
     final_host = urlparse(response.url).hostname
     if final_host not in ALLOWED_HOSTS:
         raise ValueError(f"Response host is outside the approved source allowlist: {final_host}")
-    return parse_report_lines(html_to_lines(response.text), url)
+    metadata = {}
+    intro_url = intro_url_from_html(response.text, url)
+    if intro_url:
+        time.sleep(max(0.0, delay))
+        try:
+            intro_response = session.get(intro_url, timeout=(15, 60), allow_redirects=False)
+            if 300 <= intro_response.status_code < 400:
+                raise ValueError(f"Intro redirect not followed: {intro_response.status_code}")
+            intro_response.raise_for_status()
+            if urlparse(intro_response.url).hostname not in ALLOWED_HOSTS:
+                raise ValueError("Intro page response host is outside the approved allowlist")
+            metadata = parse_intro_metadata(html_to_lines(intro_response.text), intro_url)
+        except (requests.RequestException, ValueError) as exc:
+            metadata = {"introUrl": intro_url, "introFetchError": str(exc)}
+    return parse_report_lines(html_to_lines(response.text), url, metadata)
 
 
 def iter_urls(path: str) -> list[str]:
@@ -503,7 +517,7 @@ def main() -> None:
     failures = []
     for index, url in enumerate(urls):
         try:
-            parsed = fetch_report(url, session)
+            parsed = fetch_report(url, session, args.delay)
             print(f"BRIAN: {url}: {len(parsed)} sessions parsed.")
             if not parsed:
                 print(f"BRIAN: {url}: no parseable sessions; treat as parser/source-format review, not a no-result.")
