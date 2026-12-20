@@ -151,7 +151,7 @@ def import_tracks(db,raw_tracks):
     register_source(db)
     tracks,duplicate_rows=deduplicate_tracks(raw_tracks)
     releases=defaultdict(list); sessions=defaultdict(list); works=defaultdict(list)
-    people=defaultdict(set); instrument_codes={}
+    people=defaultdict(set); person_sources={}; instrument_codes={}; instrument_sources={}
     for t in tracks:
         if t.get("release_id") is not None: releases[str(t["release_id"])].append(t)
         sk=str(t.get("session_full_id") or t.get("session_id") or f"track-{t['track_id']}")
@@ -159,9 +159,12 @@ def import_tracks(db,raw_tracks):
         if t.get("tune_id") is not None: works[str(t["tune_id"])].append(t)
         for m in t.get("musician_instrument") or []:
             mid=str(m.get("musician_id") or "0"); name=str(m.get("musician_name") or "").strip()
-            if mid!="0" and name: people[mid].add(name)
+            if mid!="0" and name:
+                people[mid].add(name); person_sources.setdefault(mid,t.get("_source_file") or DATA_FILES[0])
             code=str(m.get("instrument_name") or "").strip()
-            if code: instrument_codes[code]=int(m.get("instrument_id") or 0)
+            if code:
+                instrument_codes[code]=int(m.get("instrument_id") or 0)
+                instrument_sources.setdefault(code,t.get("_source_file") or DATA_FILES[0])
 
     for key,items in releases.items():
         first=items[0]; label,catalog=label_and_catalog(first.get("labelid"))
@@ -200,8 +203,9 @@ def import_tracks(db,raw_tracks):
           (stable_id("dtl-person-xid",mid),"person",pid,"dig-that-lick-musician",mid,SOURCE_ID))
         for alias in sorted(names-{canonical}):
             db.execute("INSERT OR IGNORE INTO person_alias(person_id,alias,source_id) VALUES(?,?,?)",(pid,alias,SOURCE_ID))
-        add_assertion(db,"person",pid,"source_musician_id",mid,raw_file_url(DATA_FILES[0]),f"musician_id={mid}")
-        add_assertion(db,"person",pid,"source_name",canonical,raw_file_url(DATA_FILES[0]),f"musician_id={mid}")
+        person_url=raw_file_url(person_sources[mid])
+        add_assertion(db,"person",pid,"source_musician_id",mid,person_url,f"musician_id={mid}")
+        add_assertion(db,"person",pid,"source_name",canonical,person_url,f"musician_id={mid}")
 
     instrument_ids={}
     for code,source_instrument_id in instrument_codes.items():
@@ -209,7 +213,7 @@ def import_tracks(db,raw_tracks):
         if not mapping: continue
         name,family=mapping; iid=stable_id("dtl-instrument",name.casefold()); instrument_ids[code]=iid
         db.execute("INSERT OR IGNORE INTO instrument(id,name,family) VALUES(?,?,?)",(iid,name,family))
-        add_assertion(db,"instrument",iid,"source_instrument_code",code,raw_file_url(DATA_FILES[0]),f"instrument_id={source_instrument_id}")
+        add_assertion(db,"instrument",iid,"source_instrument_code",code,raw_file_url(instrument_sources[code]),f"instrument_id={source_instrument_id}")
 
     session_ids={}
     for key,items in sessions.items():
@@ -257,7 +261,7 @@ def import_tracks(db,raw_tracks):
         recordings+=1
         roster=t.get("musician_instrument") or []
         notes={"source":"Dig That Lick DTL1000/Illinois metadata","track_id":tid,"audioid":t.get("audioid"),
-          "segmentid":t.get("segmentid"),"match_cost":cost,"musician_instrument":roster,
+          "segmentid":t.get("segmentid"),"match_cost":cost,"source_files":t.get("_source_files",[]),"musician_instrument":roster,
           "tune_id":t.get("tune_id"),"release_id":t.get("release_id"),"labelid":t.get("labelid"),
           "album":t.get("album"),"time_location":t.get("time_location")}
         db.execute("""INSERT OR IGNORE INTO recording_session_track
