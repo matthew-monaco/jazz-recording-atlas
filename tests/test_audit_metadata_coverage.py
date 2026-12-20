@@ -1,6 +1,8 @@
+import sqlite3
 import unittest
+from pathlib import Path
 
-from scripts.audit_metadata_coverage import audit
+from scripts.audit_metadata_coverage import audit, audit_database
 
 
 class MetadataCoverageTests(unittest.TestCase):
@@ -48,6 +50,34 @@ class MetadataCoverageTests(unittest.TestCase):
         report = audit(self.records)
         self.assertEqual(report["sourceRecordCoverage"]["MusicBrainz"], 2)
         self.assertEqual(report["sourceRecordCoverage"]["Discogs"], 1)
+
+
+
+    def test_database_audit_reports_field_values_and_source_assertions(self):
+        db = sqlite3.connect(":memory:")
+        schema = Path(__file__).resolve().parents[1] / "data" / "schema.sql"
+        db.executescript(schema.read_text(encoding="utf-8"))
+        db.execute("INSERT INTO source(id,name,source_type) VALUES('mb','MusicBrainz','database')")
+        db.execute("INSERT INTO source(id,name,source_type) VALUES('dg','Discogs','database')")
+        db.execute("INSERT INTO recording(id,canonical_title,recording_date,duration_ms) VALUES('r1','Blue Train','1957-09-15',640000)")
+        db.execute("INSERT INTO recording(id,canonical_title) VALUES('r2','Naima')")
+        db.execute(
+            """INSERT INTO source_assertion
+               (id,entity_type,entity_id,field_name,asserted_value,source_id)
+               VALUES('a1','recording','r1','duration_ms','640000','mb')"""
+        )
+        db.execute(
+            """INSERT INTO source_assertion
+               (id,entity_type,entity_id,field_name,asserted_value,source_id)
+               VALUES('a2','recording','r1','recording_date','1957-09-15','dg')"""
+        )
+        report = audit_database(db)
+        self.assertEqual(report["recordingDate"]["populatedEntities"], 1)
+        self.assertEqual(report["recordingDate"]["assertionsBySource"]["Discogs"], 1)
+        self.assertEqual(report["duration"]["populatedWithoutFieldAssertion"], 0)
+        self.assertEqual(report["performerCredits"]["missingEntities"], 2)
+        self.assertTrue(report["recordingDate"]["preferredSources"][0].startswith("Original session"))
+        db.close()
 
     def test_empty_or_malformed_catalog_is_rejected(self):
         with self.assertRaises(ValueError):
