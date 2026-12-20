@@ -201,6 +201,9 @@ def parse_report_lines(lines: list[str], source_url: str) -> list[dict]:
             continue
         if line.startswith("All titles on:"):
             current["notes"].append(line)
+            # This release list applies to the session as a whole, not just
+            # the most recently parsed performance.
+            last_track = None
             continue
 
         track = parse_performance_line(line)
