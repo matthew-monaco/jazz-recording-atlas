@@ -237,6 +237,7 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                 "styles": item["styles"].split("|") if item["styles"] else [],
                 "labels": release_labels_for(db, item["release_id"], release_label_cache),
                 "identifiers": release_identifiers_for(db, item["release_id"], release_identifier_cache),
+                "fieldEvidence": field_evidence_for(db, "release", item["release_id"]),
                 "date": item["release_date"], "datePrecision": item["release_date_precision"],
                 "label": item["release_label"], "catalogNumber": item["catalog_number"],
                 "format": item["release_format"], "country": item["country"],
