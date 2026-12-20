@@ -591,6 +591,17 @@ def link_release_track(
             (release_id,),
         ).fetchone()
         release_date = release_row[0]
+        db.execute(
+            """INSERT OR IGNORE INTO source_assertion
+               (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                source_locator,confidence,assertion_status,notes)
+               VALUES(?, 'recording', ?, 'release_appearance', ?, ?, ?, ?, 'medium', 'candidate', ?)""",
+            (stable_id("discogs-release-appearance", f"{recording_id}:{release_id}:{order}"),
+             recording_id, f"{release_id}:1:{order}", SOURCE_ID,
+             f"https://www.discogs.com/release/{release_row[2]}",
+             f"Track {track.get('position') or order}",
+             "Recording matched to a Discogs Jazz release track by exact title, duration and artist credit."),
+        )
         if release_date:
             # A Discogs edition date is not proof of the recording date or first release.
             # Keep it attached to the release appearance; do not promote it to the recording.
