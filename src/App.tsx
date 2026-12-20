@@ -442,21 +442,6 @@ export default function App() {
       {visible.length === 0 ? <div className="empty-state"><div className="empty-icon"><Disc3 size={34} strokeWidth={1.2}/></div><div className="eyebrow">THE FIRST GROOVE IS LOADING</div><h3>{(artistInput || writerInput || titleQuery || selectedArtists.length || selectedWriters.length) ? "No recordings match those filters." : "The archive is being assembled."}</h3><p>{(artistInput || writerInput || titleQuery || selectedArtists.length || selectedWriters.length) ? "Try adjusting or removing one of the selected filters." : "The site is live, and its data foundation is in place. The next stage is importing source discographies, reconciling duplicate recordings, and reviewing track-level personnel before entries appear here."}</p>{(titleQuery || selectedArtists.length || selectedWriters.length) && <button className="text-button" onClick={() => { setTitleQuery(""); setSelectedArtists([]); setSelectedWriters([]); }}>Clear search →</button>}<div className="pipeline"><div className="pipeline-step done"><span>01</span><div><b>Recording-first data model</b><small>Separate works, performances, and releases</small></div><i>READY</i></div><div className="pipeline-step active"><span>02</span><div><b>Source ingestion & reconciliation</b><small>Bulk discographies, credits, dates, provenance</small></div><i>IN PROGRESS</i></div><div className="pipeline-step"><span>03</span><div><b>Spotify matching & playback</b><small>Candidate matching, review, persistent player</small></div><i>PLANNED</i></div></div></div> : <div className="recording-list">{pageRecordings.map((r, i) => {
         const performers = personnelFor(r);
         const arrangers = arrangersFor(r);
-        const works = r.works ?? [];
-        const legacyWorks = r.credits.filter(c => c.creditType === "composer" || c.creditType === "lyricist");
-        const creditsForRole = (role: "composer" | "lyricist") => {
-          const fromWorks = works.flatMap(work => work.credits.filter(c => c.role === role));
-          const fromLegacy = legacyWorks.filter(c => c.creditType === role);
-          const seen = new Set<string>();
-          return [...fromWorks, ...fromLegacy].filter(c => {
-            const key = c.personId || normalize(c.name);
-            if (seen.has(key)) return false;
-            seen.add(key);
-            return true;
-          });
-        };
-        const composers = creditsForRole("composer");
-        const lyricists = creditsForRole("lyricist");
         const firstAppearance = firstReleaseAppearanceFor(r);
         const artistList = artistsFor(r);
         const recordingDates = [...new Set([
