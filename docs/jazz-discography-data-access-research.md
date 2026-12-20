@@ -219,3 +219,16 @@ Access and collection-use details:
 - [IJS contact and location](https://www.libraries.rutgers.edu/newark/visit-study/institute-jazz-studies/about-ijs/contact-ijs)
 
 This creates a practical research path: use TJD to identify session records, then use RIPM and the IJS periodical/archive holdings to locate contemporary corroboration or original references. It still does not provide a bulk TJD export.
+
+### Newly verified public TJD index and current scale
+
+The current TJD Online site reports more than 500,000 jazz recordings and daily updates. Its public musician index (December 2026 snapshot) lists 254,997 individual musicians, 1,588,985 musician entries, and 276,363 recording sessions. The public index exposes musician name, instruments, session count, and recording-year range, with search and pagination. It is useful for targeted identity/instrument cross-checks, but it is not a session-level dump: the individual session contents remain part of the subscription database.
+
+The CD-ROM Version 21 product page describes an older snapshot with 430,000 releases, 247,298 sessions, 1,423,691 musician entries, and 1,620,501 tune entries. Its help/review material says users can copy and paste session details and print up to 50 sessions at a time. That may support small, licensed research extracts if a CD-ROM copy is obtained, but it is not a documented full database export. The product page says Versions 19.0 and 20.0 may be available while supplies last, while the About page says CD-ROMs are sold out; availability must be confirmed with Lord Music Reference.
+
+- [TJD current overview and scope](https://www.lordisco.com/about-tjd/)
+- [Public TJD musician index](https://www.lordisco.com/musicians/)
+- [TJD CD-ROM product details](https://www.lordisco.com/product/the-jazz-discography-cd-rom/)
+- [TJD free CD-ROM demo](https://www.lordisco.com/product/the-jazz-discography-cd-rom-free-demo/)
+
+The free demo is limited to a random sample of 100 leaders. The public musician index and free selected-discography feature are useful discovery aids, but neither is a full data dump. Avoid bulk harvesting the public index; use targeted lookups under the site's terms or request a licensed export.
