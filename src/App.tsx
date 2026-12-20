@@ -79,12 +79,6 @@ const instrumentOptions = Array.from(new Set(recordings.flatMap(recording => rec
   .flatMap(credit => credit.instruments)
   .filter(Boolean)))).sort((a, b) => a.localeCompare(b));
 
-const albumArtistsFor = (recording: Recording) => {
-  const credits = recording.artistCredits ?? [];
-  if (credits.length) return credits;
-  return recording.groupName ? [{ name: recording.groupName, entityType: "group" as const, sourceStatus: "candidate" as const }] : [];
-};
-
 const personnelFor = (recording: Recording) =>
   recording.credits.filter(c => c.creditType === "performer");
 
