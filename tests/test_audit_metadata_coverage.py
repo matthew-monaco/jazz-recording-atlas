@@ -40,9 +40,10 @@ class MetadataCoverageTests(unittest.TestCase):
         self.assertEqual(fields["instrumentCredits"]["present"], 1)
         self.assertEqual(fields["recordingLocation"]["missing"], 2)
         self.assertEqual(fields["recordingVenueOrStudio"]["missing"], 2)
-        self.assertEqual(fields["recordingDate"]["sourcePriority"][0]["sourceId"], "jazz-trio-database")
-        self.assertEqual(fields["recordingDate"]["sourcePriority"][0]["status"], "integrated")
-        self.assertEqual(fields["recordingDate"]["sourcePriority"][1]["status"], "planned")
+        self.assertEqual(fields["recordingDate"]["sourcePriority"][0]["sourceId"], "sessionography")
+        self.assertEqual(fields["recordingDate"]["sourcePriority"][0]["status"], "planned")
+        self.assertEqual(fields["recordingDate"]["sourcePriority"][2]["sourceId"], "jazz-trio-database")
+        self.assertEqual(fields["recordingDate"]["sourcePriority"][2]["status"], "integrated")
         self.assertNotIn("discogs-data-dump", [s["sourceId"] for s in fields["recordingDate"]["sourcePriority"]])
         self.assertEqual(fields["label"]["sourcePriority"][0]["sourceId"], "musicbrainz-core")
         self.assertEqual(fields["label"]["present"], 1)
@@ -95,7 +96,7 @@ class MetadataCoverageTests(unittest.TestCase):
         )
         report = audit_database(db)
         self.assertEqual(report["performerCredits"]["assertedButNotPopulated"], 1)
-        self.assertEqual(report["recordingDate"]["preferredSources"][0]["sourceId"], "jazz-trio-database")
+        self.assertEqual(report["recordingDate"]["preferredSources"][0]["sourceId"], "sessionography")
         db.close()
 
     def test_empty_or_malformed_catalog_is_rejected(self):
