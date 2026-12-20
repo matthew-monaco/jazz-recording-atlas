@@ -65,6 +65,34 @@ class DuplicateCandidateTests(unittest.TestCase):
         ]
         self.assertEqual(candidate_pairs(records), [])
 
+
+    def test_fuzzy_candidates_reject_non_overlapping_recording_sessions(self):
+        records = [
+            self.record("a", "Zat You Santa Claus?", 169, "2003", artist="Louis Armstrong",
+                        recordingDate={"value": "1958-05-01", "precision": "day"}),
+            self.record("b", "Zat You Santa Clause", 170, "2003", artist="Louis Armstrng",
+                        recordingDate={"value": "1958-06-14", "precision": "day"}),
+        ]
+        self.assertEqual(candidate_pairs(records), [])
+
+    def test_fuzzy_candidates_allow_year_precision_within_same_year(self):
+        records = [
+            self.record("a", "Zat You Santa Claus?", 169, "2003", artist="Louis Armstrong",
+                        recordingDate={"value": "1958", "precision": "year"}),
+            self.record("b", "Zat You Santa Clause", 170, "2003", artist="Louis Armstrng",
+                        recordingDate={"value": "1958-06-14", "precision": "day"}),
+        ]
+        self.assertEqual(len(candidate_pairs(records)), 1)
+
+    def test_exact_title_candidates_reject_non_overlapping_sessions(self):
+        records = [
+            self.record("a", "Blue Bossa", 300, "1963", artist="Kenny Dorham",
+                        recordingDate={"value": "1963-01-01", "precision": "day"}),
+            self.record("b", "Blue Bossa", 301, "1963", artist="Kenny Dorham",
+                        recordingDate={"value": "1964-01-01", "precision": "day"}),
+        ]
+        self.assertEqual(candidate_pairs(records), [])
+
     def test_partial_recording_dates_are_compatible_at_supplied_precision(self):
         left = {"recordingDate": {"value": "1958", "precision": "year"}}
         right = {"recordingDate": {"value": "1958-06-14", "precision": "day"}}
