@@ -118,12 +118,22 @@ class ExportSearchMetadataTests(unittest.TestCase):
             "INSERT INTO release_tag(release_id,tag,tag_type,source_id) VALUES(?,?,?,?)",
             [(release_id, "Jazz", "genre", SOURCE_ID), (release_id, "Modal", "style", SOURCE_ID)],
         )
+        self.db.execute(
+            "INSERT INTO release_label(id,release_id,discogs_label_id,name,catalog_number,source_id) VALUES(?,?,?,?,?,?)",
+            ("label-1", release_id, "5", "Columbia", "CL 1355", SOURCE_ID),
+        )
+        self.db.execute(
+            "INSERT INTO release_identifier(id,release_id,identifier_type,value,description,source_id) VALUES(?,?,?,?,?,?)",
+            ("identifier-1", release_id, "Barcode", "0123456789", None, SOURCE_ID),
+        )
         recording = export_catalog(self.db)[0]
         appearance = recording["releaseAppearances"][0]
         self.assertEqual(appearance["title"], "Kind of Blue")
         self.assertEqual(appearance["position"], "A1")
         self.assertEqual(appearance["genres"], ["Jazz"])
         self.assertEqual(appearance["styles"], ["Modal"])
+        self.assertEqual(appearance["labels"], [{"name": "Columbia", "catalogNumber": "CL 1355", "discogsLabelId": "5"}])
+        self.assertEqual(appearance["identifiers"], [{"type": "Barcode", "value": "0123456789", "description": None}])
 
 
 
