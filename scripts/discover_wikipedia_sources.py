@@ -143,9 +143,35 @@ def extract_citations(wikitext: str) -> list[dict]:
 
 
 
-def fetch_page(title: str, session: requests.Session) -> dict:
+def parse_target(target: str, default_lang: str = "en") -> tuple[str, str]:
+    """Accept a page title or a full language-specific Wikipedia article URL."""
+    target = target.strip()
+    if target.startswith(("https://", "http://")):
+        parsed = urlparse(target)
+        host = (parsed.hostname or "").lower()
+        match = re.fullmatch(r"([a-z0-9-]+)\.wikipedia\.org", host)
+        if not match:
+            raise ValueError(f"Not a Wikipedia article URL: {target}")
+        lang = match.group(1)
+        if parsed.path.startswith("/wiki/"):
+            title = unquote(parsed.path[len("/wiki/"):])
+        elif parsed.path.endswith("/w/index.php"):
+            title = unquote((parsed.query.split("title=", 1)[-1]).split("&", 1)[0])
+        else:
+            raise ValueError(f"Could not extract a Wikipedia article title from: {target}")
+    else:
+        lang = default_lang
+        title = target
+    title = title.replace("_", " ").strip()
+    if not title:
+        raise ValueError(f"Empty Wikipedia page title: {target}")
+    return lang, title
+
+
+def fetch_page(target: str, session: requests.Session, default_lang: str = "en") -> dict:
+    lang, title = parse_target(target, default_lang)
     response = session.get(
-        API_URL,
+        API_URL_TEMPLATE.format(lang=lang),
         params={
             "action": "parse",
             "page": title,
@@ -158,7 +184,7 @@ def fetch_page(title: str, session: requests.Session) -> dict:
     response.raise_for_status()
     payload = response.json()
     if "error" in payload:
-        raise RuntimeError(f"{title}: {payload['error'].get('info', 'MediaWiki API error')}")
+        raise RuntimeError(f"{lang}:{title}: {payload['error'].get('info', 'MediaWiki API error')}")
     parsed = payload["parse"]
     wikitext = parsed.get("wikitext") or ""
     citations = extract_citations(wikitext)
@@ -168,12 +194,15 @@ def fetch_page(title: str, session: requests.Session) -> dict:
         {"url": url, "source_category": classify_url(url), "appears_in_ref": url in cited_urls}
         for url in all_urls
     ]
+    source_page = f"https://{lang}.wikipedia.org/?curid={parsed.get('pageid')}" if parsed.get("pageid") else None
     return {
         "page_title": parsed.get("title", title),
+        "language": lang,
         "page_id": parsed.get("pageid"),
         "revision_id": parsed.get("revid"),
         "retrieved_at": datetime.now(timezone.utc).isoformat(),
-        "source_page": f"https://en.wikipedia.org/?curid={parsed.get('pageid')}" if parsed.get("pageid") else None,
+        "source_page": source_page,
+        "source_url": source_page,
         "sections": [
             {"index": section.get("index"), "line": section.get("line"), "anchor": section.get("anchor")}
             for section in parsed.get("sections", [])
