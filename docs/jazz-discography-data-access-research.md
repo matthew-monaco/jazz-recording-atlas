@@ -72,3 +72,15 @@ BRIAN supports per-session JSON export/import, but its own documentation identif
 ## Licensing boundary
 
 A book scan, CD image, or database file being technically accessible does not establish permission to bulk copy, extract, redistribute, or republish its contents. The Atlas should prefer licensed exports, openly licensed datasets, public-domain materials, and individually sourced factual assertions with provenance. Never attempt to bypass paywalls, access controls, or subscription terms.
+## Updated search findings (December 2026)
+
+TJD's current home page reports 58,121 leaders, 276,363 recording sessions, 1,588,985 musician entries, 1,868,497 tune entries, and 457,420 record releases. The help page describes session dates/locations, personnel/instruments, tunes, matrix numbers, and release numbers. This confirms its unusually high value for the Atlas's missing session fields.
+
+- The official product page still advertises older CD-ROM Versions 19.0 (2018) and 20.0 (2019) as available while supplies last, but the official About page says CD-ROMs are completely sold out. Treat this as stale/inconsistent product copy; ask Lord Music Reference directly. https://www.lordisco.com/product/the-jazz-discography-cd-rom/ ; https://www.lordisco.com/about-tjd/
+- The free CD-ROM demo is explicitly limited to a random sample of 100 leaders; it is not a full dump. https://www.lordisco.com/product/the-jazz-discography-cd-rom-free-demo/
+- The Rutgers Institute of Jazz Studies confirms TJD Online access for Rutgers affiliates and public use at an on-campus workstation. Rutgers describes the database as restricted, updated daily, and searchable by leader, sideman, date, song, and label. This is a lawful targeted-research route, not bulk access. https://libguides.rutgers.edu/c.php?g=1272424&p=9334742 ; https://www.libraries.rutgers.edu/databases/jazz_discography
+- The official site advertises a free selected-discography feature after registration, but its detailed session data remain behind TJD Online subscription access. Treat it as a limited index, not a dump. https://lordisco.com/tjd/Login?free=
+- The Open Library record for the 1992/1996 print edition links to one Internet Archive volume (jazzdiscogvol1100lord), not a complete 26-volume dataset. It is catalog/controlled-borrow evidence, not a public bulk export. https://openlibrary.org/books/OL12145104M/The_Jazz_Discography
+- The Clark Terry name discography is a substantial published extract prepared by Tom Lord: 902 sessions, 2,584 unique musicians, and 3,403 unique tunes, with dates, locations, personnel/instruments, matrix numbers, and releases. It remains artist-specific. https://press.clarkterry.com/CT_Discography.pdf
+
+**Bottom line:** no complete, lawful, publicly downloadable TJD data dump or documented API/export was found. The best path is a licensed export/research agreement with Lord Music Reference, or targeted authorized use through a subscribing library. The public BRIAN report corpus is the most practical immediate session-level integration target; its per-report bibliography/source notes also help trace original evidence.
