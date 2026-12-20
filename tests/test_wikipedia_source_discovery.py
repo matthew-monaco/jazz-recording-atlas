@@ -26,7 +26,7 @@ class WikipediaSourceDiscoveryTests(unittest.TestCase):
         self.assertTrue(citations[0]["named_reference_reuse"])
 
     def test_classifies_known_discography_sources(self):
-        self.assertEqual(classify_url("https://jazzdiscography.com/Artists/foo"), "jazz_discography_project")
+        self.assertEqual(classify_url("https://jazzdiscography.com/Artists/foo"), "brian_discography_site")
         self.assertEqual(classify_url("https://www.discogs.com/release/123"), "discogs")
         self.assertEqual(classify_url("https://archive.org/details/example"), "archive")
 
