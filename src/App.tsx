@@ -80,6 +80,17 @@ const instrumentOptions = Array.from(new Set(recordings.flatMap(recording => rec
   .filter(credit => credit.creditType === "performer")
   .flatMap(credit => credit.instruments)
   .filter(Boolean)))).sort((a, b) => a.localeCompare(b));
+// Discovery filters are populated only from catalog values that actually exist.
+const recordingDecadeOptions = Array.from(new Set(recordings.flatMap(recording => {
+  const year = recording.recordingDate.value?.slice(0, 4);
+  return year && /^\\d{4}$/.test(year) ? [String(Math.floor(Number(year) / 10) * 10)] : [];
+}))).sort((a, b) => Number(b) - Number(a));
+const releaseLabelOptions = Array.from(new Set(recordings.flatMap(recording =>
+  (recording.releaseAppearances ?? []).flatMap(release => release.label?.trim() ? [release.label.trim()] : [])
+))).sort((a, b) => a.localeCompare(b));
+const releaseFormatOptions = Array.from(new Set(recordings.flatMap(recording =>
+  (recording.releaseAppearances ?? []).flatMap(release => release.format?.trim() ? [release.format.trim()] : [])
+))).sort((a, b) => a.localeCompare(b));
 
 const personnelFor = (recording: Recording) =>
   recording.credits.filter(c => c.creditType === "performer");
@@ -165,6 +176,9 @@ export default function App() {
   const [selectedWriters, setSelectedWriters] = useState<SearchSuggestion[]>([]);
   const [titleQuery, setTitleQuery] = useState("");
   const [instrumentFilter, setInstrumentFilter] = useState("all");
+  const [recordingDecade, setRecordingDecade] = useState("all");
+  const [releaseLabel, setReleaseLabel] = useState("all");
+  const [releaseFormat, setReleaseFormat] = useState("all");
   const [sort, setSort] = useState<SortMode>("title");
   const [shuffleSeed, setShuffleSeed] = useState(0);
   const [page, setPage] = useState(1);
@@ -229,7 +243,7 @@ export default function App() {
   const titleOptions = rankedSuggestions(titleSuggestions, titleQuery).filter(x => normalize(x.label) !== normalize(titleQuery)).slice(0, 5);
 
   const visible = useMemo(() => {
-    const rows = recordings.filter(r => selectedArtists.every(x => artistMatches(r, x)) && selectedWriters.every(x => writerMatches(r, x)) && (!titleQuery || normalize(r.title).includes(normalize(titleQuery))) && (!verified || r.reviewStatus === "verified") && (instrumentFilter === "all" || r.credits.some(c => c.creditType === "performer" && c.instruments.includes(instrumentFilter))));
+    const rows = recordings.filter(r => selectedArtists.every(x => artistMatches(r, x)) && selectedWriters.every(x => writerMatches(r, x)) && (!titleQuery || normalize(r.title).includes(normalize(titleQuery))) && (!verified || r.reviewStatus === "verified") && (instrumentFilter === "all" || r.credits.some(c => c.creditType === "performer" && c.instruments.includes(instrumentFilter))) && (recordingDecade === "all" || (r.recordingDate.value != null && String(Math.floor(Number(r.recordingDate.value.slice(0, 4)) / 10) * 10) === recordingDecade)) && (releaseLabel === "all" || (r.releaseAppearances ?? []).some(release => release.label?.trim() === releaseLabel)) && (releaseFormat === "all" || (r.releaseAppearances ?? []).some(release => release.format?.trim() === releaseFormat)));
     if (sort === "shuffle") return [...rows].sort((a, b) => hash(shuffleSeed + ":" + a.id) - hash(shuffleSeed + ":" + b.id) || a.id.localeCompare(b.id));
     return [...rows].sort((a, b) => {
       if (sort === "title") {
@@ -242,12 +256,12 @@ export default function App() {
         titleSortKey(a.title).localeCompare(titleSortKey(b.title), undefined, {numeric:true}) ||
         a.id.localeCompare(b.id);
     });
-  }, [selectedArtists, selectedWriters, titleQuery, instrumentFilter, sort, verified, shuffleSeed]);
+  }, [selectedArtists, selectedWriters, titleQuery, instrumentFilter, recordingDecade, releaseLabel, releaseFormat, sort, verified, shuffleSeed]);
 
   const pageSize = 100;
   const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
   const pageRecordings = visible.slice((page - 1) * pageSize, page * pageSize);
-  useEffect(() => { setPage(1); }, [selectedArtists, selectedWriters, titleQuery, instrumentFilter, sort, verified, shuffleSeed]);
+  useEffect(() => { setPage(1); }, [selectedArtists, selectedWriters, titleQuery, instrumentFilter, recordingDecade, releaseLabel, releaseFormat, sort, verified, shuffleSeed]);
 
   return <main className="app-shell">
     <header className="topbar"><a className="brand" href="#top"><span className="brand-mark"><AudioLines size={19}/></span><span>JAZZ RECORDING <b>ATLAS</b></span></a><div className="top-meta"><span className="live-dot"/><span>AN OPEN DISCOGRAPHY PROJECT</span><a href="https://github.com/matthew-monaco/jazz-recording-atlas" target="_blank" rel="noreferrer">GITHUB <ExternalLink size={12}/></a></div></header>
@@ -303,9 +317,12 @@ export default function App() {
       <div className="toolbar">
         <label className="instrument-filter"><span>INSTRUMENT</span><select value={instrumentFilter} onChange={e => setInstrumentFilter(e.target.value)} aria-label="Filter by instrument"><option value="all">All instruments</option>{instrumentOptions.map(instrument => <option key={instrument} value={instrument}>{instrument}</option>)}</select></label>
         <div className="sort-control-wrap"><div className="sort-control"><ArrowUpDown size={15}/><select value={sort} onChange={e => setSort(e.target.value as SortMode)} aria-label="Sort recordings"><option value="title">A–Z title</option><option value="recording">Recording date</option><option value="release">First release</option><option value="shuffle">Shuffle</option></select></div>{sort === "shuffle" && <button className="shuffle-again" onClick={() => setShuffleSeed(seed => seed + 1)}><span aria-hidden="true">↻</span> Shuffle again</button>}</div>
+        {recordingDecadeOptions.length > 0 && <label className="instrument-filter"><span>DECADE</span><select value={recordingDecade} onChange={e => setRecordingDecade(e.target.value)} aria-label="Filter by recording decade"><option value="all">All decades</option>{recordingDecadeOptions.map(decade => <option key={decade} value={decade}>{decade}s</option>)}</select></label>}
+        {releaseLabelOptions.length > 0 && <label className="instrument-filter"><span>LABEL</span><select value={releaseLabel} onChange={e => setReleaseLabel(e.target.value)} aria-label="Filter by release label"><option value="all">All labels</option>{releaseLabelOptions.map(label => <option key={label} value={label}>{label}</option>)}</select></label>}
+        {releaseFormatOptions.length > 0 && <label className="instrument-filter"><span>FORMAT</span><select value={releaseFormat} onChange={e => setReleaseFormat(e.target.value)} aria-label="Filter by release format"><option value="all">All formats</option>{releaseFormatOptions.map(format => <option key={format} value={format}>{format}</option>)}</select></label>}
         <label className="verified-toggle"><input type="checkbox" checked={verified} onChange={e => setVerified(e.target.checked)}/><span>Reviewed only</span></label>
       </div>
-      {(artistInput || writerInput || selectedArtists.length || selectedWriters.length || titleQuery || instrumentFilter !== "all" || verified) && <button className="text-button clear-all-filters" onClick={() => { setArtistInput(""); setWriterInput(""); setSelectedArtists([]); setSelectedWriters([]); setTitleQuery(""); setInstrumentFilter("all"); setVerified(false); }}>Clear all filters →</button>}
+      {(artistInput || writerInput || selectedArtists.length || selectedWriters.length || titleQuery || instrumentFilter !== "all" || recordingDecade !== "all" || releaseLabel !== "all" || releaseFormat !== "all" || verified) && <button className="text-button clear-all-filters" onClick={() => { setArtistInput(""); setWriterInput(""); setSelectedArtists([]); setSelectedWriters([]); setTitleQuery(""); setInstrumentFilter("all"); setRecordingDecade("all"); setReleaseLabel("all"); setReleaseFormat("all"); setVerified(false); }}>Clear all filters →</button>}
       {visible.length === 0 ? <div className="empty-state"><div className="empty-icon"><Disc3 size={34} strokeWidth={1.2}/></div><div className="eyebrow">THE FIRST GROOVE IS LOADING</div><h3>{(artistInput || writerInput || titleQuery || selectedArtists.length || selectedWriters.length) ? "No recordings match those filters." : "The archive is being assembled."}</h3><p>{(artistInput || writerInput || titleQuery || selectedArtists.length || selectedWriters.length) ? "Try adjusting or removing one of the selected filters." : "The site is live, and its data foundation is in place. The next stage is importing source discographies, reconciling duplicate recordings, and reviewing track-level personnel before entries appear here."}</p>{(titleQuery || selectedArtists.length || selectedWriters.length) && <button className="text-button" onClick={() => { setTitleQuery(""); setSelectedArtists([]); setSelectedWriters([]); }}>Clear search →</button>}<div className="pipeline"><div className="pipeline-step done"><span>01</span><div><b>Recording-first data model</b><small>Separate works, performances, and releases</small></div><i>READY</i></div><div className="pipeline-step active"><span>02</span><div><b>Source ingestion & reconciliation</b><small>Bulk discographies, credits, dates, provenance</small></div><i>IN PROGRESS</i></div><div className="pipeline-step"><span>03</span><div><b>Spotify matching & playback</b><small>Candidate matching, review, persistent player</small></div><i>PLANNED</i></div></div></div> : <div className="recording-list">{pageRecordings.map((r, i) => {
         const performers = personnelFor(r);
         const arrangers = arrangersFor(r);
