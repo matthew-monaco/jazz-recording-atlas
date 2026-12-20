@@ -40,7 +40,7 @@ def genre_tag_query() -> str:
     clauses = []
     for tag in GENRE_TAGS:
         escaped = tag.replace('"', '\\"')
-        clauses.append(f'tag:"{escaped}"')
+        clauses.append(f'tag:"{escaped}"' if " " in tag or "-" in tag else f"tag:{escaped}")
     return "(" + " OR ".join(clauses) + ")"
 
 
