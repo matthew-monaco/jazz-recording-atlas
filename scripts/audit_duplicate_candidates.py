@@ -92,13 +92,19 @@ def artist_names(record: dict) -> set[str]:
     return {str(a.get("name", "")).strip() for a in record.get("artistCredits", []) if str(a.get("name", "")).strip()}
 
 
+def _distinctive_artist_name(value: str) -> bool:
+    """Reject initials and very short one-token credits as fuzzy identity evidence."""
+    tokens = key(value).split()
+    return bool(tokens) and any(len(token) >= 4 for token in tokens)
+
+
 def artist_similarity(left: dict, right: dict) -> float:
     """Compare credited artist names conservatively, ignoring token order."""
     best = 0.0
     for a in artist_names(left):
         for b in artist_names(right):
             ka, kb = key(a), key(b)
-            if not ka or not kb:
+            if not ka or not kb or not _distinctive_artist_name(a) or not _distinctive_artist_name(b):
                 continue
             ta, tb = set(ka.split()), set(kb.split())
             token_score = len(ta & tb) / max(len(ta), len(tb))
