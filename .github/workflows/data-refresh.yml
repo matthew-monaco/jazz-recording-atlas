@@ -113,7 +113,7 @@ jobs:
             data/musicbrainz-jazz-tag-checkpoint.json
           key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Merge refreshed export with previously published recordings
-        run: python scripts/merge_catalog_exports.py --preserve artifacts/prior-recordings.json --current src/recordings.json --out src/recordings.json
+        run: python scripts/merge_catalog_exports.py --db data/atlas.sqlite3 --preserve artifacts/prior-recordings.json --current src/recordings.json --out src/recordings.json
       - name: Audit catalog coverage and quality
         run: python scripts/audit_catalog.py --input src/recordings.json --output catalog-audit.json
       - name: Audit field-level metadata coverage
