@@ -107,7 +107,7 @@ class DiscogsMatchingTests(unittest.TestCase):
                 {"type": "Barcode", "value": "0123456789"},
                 {"type": "Matrix / Runout", "value": "XSM-47884-1A"},
             ],
-            "formats": [{"name": "Vinyl", "descriptions": ["LP", "Album"]}],
+            "formats": [{"name": "Vinyl", "quantity": "2", "descriptions": ["LP", "Album"]}],
             "genres": ["Jazz"], "styles": ["Modal"],
             "artists": [{"name": "Miles Davis", "discogs_artist_id": "1"}],
             "tracks": [{
@@ -121,7 +121,7 @@ class DiscogsMatchingTests(unittest.TestCase):
         row = db.execute(
             "SELECT title,release_date,release_date_precision,country,label,catalog_number,format,discogs_release_id FROM release"
         ).fetchone()
-        self.assertEqual(row, ("Kind of Blue", "1959-08-17", "day", "US", "Columbia", "CL 1355", "Vinyl, LP, Album", "901"))
+        self.assertEqual(row, ("Kind of Blue", "1959-08-17", "day", "US", "Columbia", "CL 1355", "2 x Vinyl, LP, Album", "901"))
         track = db.execute(
             "SELECT recording_id,position,track_title,duration_ms FROM release_track"
         ).fetchone()
