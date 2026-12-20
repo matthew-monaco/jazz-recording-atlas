@@ -126,6 +126,12 @@ class ExportSearchMetadataTests(unittest.TestCase):
             "INSERT INTO release_identifier(id,release_id,identifier_type,value,description,source_id) VALUES(?,?,?,?,?,?)",
             ("identifier-1", release_id, "Barcode", "0123456789", None, SOURCE_ID),
         )
+        self.db.execute(
+            """INSERT INTO source_assertion
+               (id,entity_type,entity_id,field_name,asserted_value,source_id,assertion_status)
+               VALUES(?,?,?,?,?,?,?)""",
+            ("release-assertion-1", "release", release_id, "label", "Columbia", SOURCE_ID, "candidate"),
+        )
         recording = export_catalog(self.db)[0]
         appearance = recording["releaseAppearances"][0]
         self.assertEqual(appearance["title"], "Kind of Blue")
@@ -134,6 +140,8 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(appearance["styles"], ["Modal"])
         self.assertEqual(appearance["labels"], [{"name": "Columbia", "catalogNumber": "CL 1355", "discogsLabelId": "5", "source": "Discogs monthly data dump"}])
         self.assertEqual(appearance["identifiers"], [{"type": "Barcode", "value": "0123456789", "description": None, "source": "Discogs monthly data dump"}])
+        self.assertEqual(appearance["fieldEvidence"][0]["field"], "label")
+        self.assertEqual(appearance["fieldEvidence"][0]["source"], "Discogs monthly data dump")
 
 
 
