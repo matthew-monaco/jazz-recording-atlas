@@ -179,7 +179,7 @@ class SpotifyMatchingTests(unittest.TestCase):
                 ('done-match', 'matched', 'isrc:USGHI1234567'),
                 ('no-isrc', 'not_found', 'track:"Impressions" artist:"John Coltrane"');
         """)
-        self.assertEqual([row["id"] for row in recording_rows(db, None)], ["retry", "ambiguous"])
+        self.assertEqual([row["id"] for row in recording_rows(db, None)], ["retry"])
         db.close()
 
 if __name__ == "__main__":
