@@ -73,6 +73,7 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
             self.assertTrue(resumed["resumed"])
             self.assertEqual(resumed_client.calls, [100, 0])
             self.assertEqual(self.db.execute("SELECT COUNT(*) FROM recording").fetchone()[0], 150)
+            self.assertTrue(json.loads(checkpoint.read_text())["undated_complete"])
 
     def test_legacy_checkpoint_migrates_and_adds_undated_partition(self):
         with tempfile.TemporaryDirectory() as tmp:
