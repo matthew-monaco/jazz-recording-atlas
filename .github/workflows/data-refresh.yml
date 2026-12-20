@@ -20,6 +20,9 @@ on:
       - "scripts/ingest_musicbrainz.py"
       - "scripts/ingest_musicbrainz_jazz_tag.py"
       - "scripts/ingest_release_history.py"
+      - "scripts/collect_wikipedia_album_metadata.py"
+      - "scripts/ingest_wikipedia_album_metadata.py"
+      - "data/wikipedia-album-seeds.txt"
       - "scripts/export_site.py"
       - "scripts/audit_catalog.py"
       - "scripts/audit_metadata_coverage.py"
@@ -63,6 +66,10 @@ jobs:
         run: python scripts/ingest_jtd.py
       - name: Import release tracklists and later release appearances
         run: python scripts/ingest_release_history.py --artist-limit 100 --release-limit 100
+      - name: Collect structured Wikipedia album evidence
+        run: python scripts/collect_wikipedia_album_metadata.py --input data/wikipedia-album-seeds.txt --output wikipedia-album-metadata.jsonl --delay 1
+      - name: Match Wikipedia evidence to release editions (candidate only)
+        run: python scripts/ingest_wikipedia_album_metadata.py --input wikipedia-album-metadata.jsonl --db data/atlas.sqlite3 --output wikipedia-metadata-review.json
       - name: Import Discogs release metadata and candidate performer credits
         if: inputs.import_discogs == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-discogs-import]'))
         env:
@@ -105,6 +112,8 @@ jobs:
             catalog-audit.json
             metadata-coverage.json
             duplicate-candidates.json
+            wikipedia-album-metadata.jsonl
+            wikipedia-metadata-review.json
           if-no-files-found: error
           retention-days: 30
       - name: Verify exported catalog
