@@ -115,6 +115,7 @@ CREATE TABLE IF NOT EXISTS recording_session (
  label TEXT,
  personnel_raw TEXT,
  notes_raw TEXT,
+ report_metadata TEXT,
  confidence TEXT NOT NULL DEFAULT 'low'
    CHECK(confidence IN('high','medium','low','unknown')),
  review_status TEXT NOT NULL DEFAULT 'candidate'
