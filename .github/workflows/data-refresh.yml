@@ -20,6 +20,7 @@ on:
   push:
     branches: [main]
     paths:
+      - ".github/workflows/data-refresh.yml"
       - "scripts/ingest_musicbrainz.py"
       - "scripts/merge_catalog_exports.py"
       - "scripts/ingest_musicbrainz_jazz_tag.py"
