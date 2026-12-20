@@ -558,7 +558,7 @@ def main() -> None:
         "observedAt": datetime.now(timezone.utc).isoformat(),
     }
     if args.status_output:
-        Path(args.status_output).write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        Path(args.status_output).write_text(json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8")
     print("BRIAN import: " + json.dumps(stats, sort_keys=True))
 
 
