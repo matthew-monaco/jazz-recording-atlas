@@ -244,8 +244,17 @@ def ingest_record(db: sqlite3.Connection, record: dict) -> dict:
                 album_assertions += 1
 
     track_results = []
-    for track in record.get("tracks") or []:
-        track_id, track_status, track_rationale = match_release_track(db, release_id if match_status == "candidate" else None, track)
+    track_rows = record.get("tracks") or []
+    tracklist_indices = {int(track.get("tracklist_index") or 1) for track in track_rows}
+    multiple_tracklists = len(tracklist_indices) > 1
+    for track in track_rows:
+        if multiple_tracklists:
+            track_id, track_status, track_rationale = (
+                None, "needs_review",
+                "This Wikipedia page contains multiple tracklist templates; edition-to-tracklist mapping is not explicit.",
+            )
+        else:
+            track_id, track_status, track_rationale = match_release_track(db, release_id if match_status == "candidate" else None, track)
         track_number = int(track["track_number"]) if track.get("track_number") is not None else None
         tracklist_index = int(track.get("tracklist_index") or 1)
         track_title = track.get("title") or ""
