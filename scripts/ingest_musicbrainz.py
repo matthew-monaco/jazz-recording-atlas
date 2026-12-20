@@ -292,6 +292,47 @@ def import_recording_identifiers(db: sqlite3.Connection, recording_id: str, reco
     return imported
 
 
+
+def spotify_track_ids_from_recording(recording: dict[str, Any]) -> list[str]:
+    """Extract explicit Spotify track URLs linked to a MusicBrainz recording."""
+    pattern = re.compile(
+        r"(?:https?://open\.spotify\.com/(?:intl-[a-z]{2}/)?track/|spotify:track:)"
+        r"([A-Za-z0-9]{22})(?:[/?#]|$)",
+        re.IGNORECASE,
+    )
+    found: list[str] = []
+    for relation in recording.get("relations", []) or []:
+        if relation.get("target-type") != "url":
+            continue
+        url = relation.get("url") or {}
+        resource = str(url.get("resource") or "")
+        match = pattern.search(resource)
+        if match and match.group(1) not in found:
+            found.append(match.group(1))
+    return found
+
+
+def import_recording_spotify_links(
+    db: sqlite3.Connection, recording_id: str, recording_mbid: str,
+    recording_data: dict[str, Any],
+) -> int:
+    """Store MusicBrainz-curated Spotify track links without calling Spotify Search."""
+    imported = 0
+    for track_id in spotify_track_ids_from_recording(recording_data):
+        db.execute(
+            """INSERT OR IGNORE INTO recording_identifier_observation
+               (id,recording_id,namespace,external_id,source_id,source_url)
+               VALUES(?,?,?,?,?,?)""",
+            (
+                stable_id("recording-spotify-track", f"{recording_mbid}:{track_id}"),
+                recording_id, "spotify-track", track_id, SOURCE_ID,
+                f"https://musicbrainz.org/recording/{recording_mbid}",
+            ),
+        )
+        imported += 1
+    return imported
+
+
 def person_life_span(artist: dict[str, Any]) -> tuple[str | None, str | None]:
     """Return MusicBrainz birth/death dates when the search result supplies them."""
     span = artist.get("life-span") or {}
@@ -419,7 +460,7 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
                 related = client.get("recording", {
                     "artist": mbid,
                     "limit": per_artist_limit,
-                    "inc": "artist-credits+work-rels+artist-rels+isrcs",
+                    "inc": "artist-credits+work-rels+artist-rels+isrcs+url-rels",
                 })
                 recording_relations = {
                     str(recording.get("id")): recording
@@ -464,6 +505,9 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
                     VALUES(?,?,?,?,?,?)""",
                     (stable_id("recording-xid", recording_mbid), "recording", rid, "musicbrainz-recording", recording_mbid, SOURCE_ID))
                 import_recording_identifiers(db, rid, str(recording_mbid), item.get("isrcs", []))
+                related_recording = recording_relations.get(str(recording_mbid))
+                if related_recording:
+                    import_recording_spotify_links(db, rid, str(recording_mbid), related_recording)
                 assertions = [("title", title)]
                 if duration_ms is not None:
                     assertions.append(("duration_ms", str(duration_ms)))
