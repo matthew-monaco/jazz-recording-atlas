@@ -592,23 +592,18 @@ def link_release_track(
         ).fetchone()
         release_date = release_row[0]
         if release_date:
-            existing = db.execute("SELECT earliest_release_date FROM recording WHERE id=?", (recording_id,)).fetchone()[0]
-            if not existing:
-                db.execute(
-                    """UPDATE recording SET earliest_release_date=?,
-                       earliest_release_precision=? WHERE id=?""",
-                    (release_date, release_row[1], recording_id),
-                )
+            # A Discogs edition date is not proof of the recording date or first release.
+            # Keep it attached to the release appearance; do not promote it to the recording.
             db.execute(
                 """INSERT OR IGNORE INTO source_assertion
                    (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                     source_locator,confidence,assertion_status,notes)
-                   VALUES(?, 'recording', ?, 'earliest_release_date', ?, ?, ?, ?, 'medium', 'candidate', ?)""",
-                (stable_id("discogs-earliest-release", f"{recording_id}:{release_id}:{release_date}"),
+                   VALUES(?, 'recording', ?, 'release_appearance_date', ?, ?, ?, ?, 'medium', 'candidate', ?)""",
+                (stable_id("discogs-release-appearance", f"{recording_id}:{release_id}:{release_date}"),
                  recording_id, release_date, SOURCE_ID,
                  f"https://www.discogs.com/release/{release_row[2]}",
                  f"Track {track.get('position') or order}",
-                 "Candidate earliest release appearance; review against original issue history."),
+                 "Date belongs to this release edition; it is not asserted as the recording date or earliest release date."),
             )
 
 
