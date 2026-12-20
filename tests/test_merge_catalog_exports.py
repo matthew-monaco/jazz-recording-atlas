@@ -22,6 +22,12 @@ class MergeCatalogExportsTests(unittest.TestCase):
         self.assertEqual(refreshed["credits"], [{"name": "Old sideman"}])
         self.assertEqual(set(refreshed["provenance"]), {"Legacy source", "MusicBrainz"})
 
+    def test_does_not_reintroduce_recordings_removed_by_duplicate_merge(self):
+        old = [{"id": "survivor", "title": "Tune"}, {"id": "merged-away", "title": "Tune"}]
+        current = [{"id": "survivor", "title": "Tune refreshed"}]
+        result = merge_catalogs(old, current, {"merged-away"})
+        self.assertEqual([item["id"] for item in result], ["survivor"])
+
     def test_fresh_nonempty_values_win(self):
         result = merge_catalogs(
             [{"id": "a", "durationSeconds": 200}],
