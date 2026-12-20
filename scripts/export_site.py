@@ -132,6 +132,59 @@ def credit_evidence_for(db: sqlite3.Connection, recording_id: str, person_id: st
     return evidence
 
 
+def session_evidence_for(db: sqlite3.Connection, recording_id: str) -> list[dict]:
+    """Export session-level source leads without converting rosters into track credits."""
+    rows = db.execute(
+        """SELECT rs.id AS session_id,rs.session_date,rs.session_date_precision,
+                  rs.location,rs.venue,rs.label,rs.leader,rs.personnel_raw,rs.notes_raw,
+                  rs.confidence,rs.review_status,rs.source_url,rs.source_locator,
+                  src.name AS source_name,
+                  rst.source_track_title,rst.track_position,rst.source_locator AS track_locator,
+                  rst.source_duration_ms,rst.composer_text,rst.performance_notes,
+                  rst.match_status,rst.match_rationale
+           FROM recording_session_track rst
+           JOIN recording_session rs ON rs.id=rst.session_id
+           JOIN source src ON src.id=rs.source_id
+           WHERE rst.recording_id=?
+           ORDER BY rs.session_date,rs.leader,rst.track_position,rst.source_track_title""",
+        (recording_id,),
+    )
+    evidence = []
+    for item in rows:
+        try:
+            notes = json.loads(item["notes_raw"] or "[]")
+        except (TypeError, json.JSONDecodeError):
+            notes = []
+        try:
+            performance_notes = json.loads(item["performance_notes"] or "[]")
+        except (TypeError, json.JSONDecodeError):
+            performance_notes = []
+        evidence.append({
+            "sessionId": item["session_id"],
+            "date": item["session_date"],
+            "datePrecision": item["session_date_precision"],
+            "location": item["location"],
+            "venue": item["venue"],
+            "label": item["label"],
+            "leader": item["leader"],
+            "personnelRoster": item["personnel_raw"],
+            "sessionNotes": notes,
+            "source": item["source_name"],
+            "sourceUrl": item["source_url"],
+            "sourceLocator": item["source_locator"],
+            "trackTitle": item["source_track_title"],
+            "trackPosition": item["track_position"],
+            "trackLocator": item["track_locator"],
+            "sourceDurationSeconds": round(item["source_duration_ms"] / 1000) if item["source_duration_ms"] else None,
+            "composerText": item["composer_text"],
+            "performanceNotes": performance_notes,
+            "confidence": item["confidence"],
+            "reviewStatus": item["review_status"],
+            "matchStatus": item["match_status"],
+            "matchRationale": item["match_rationale"],
+        })
+    return evidence
+
 def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> list[dict]:
     db.row_factory = sqlite3.Row
     statuses = ("verified", "needs_review", "candidate") if include_candidates else ("verified",)
@@ -285,6 +338,7 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
             "groupName": " · ".join(dict.fromkeys(group_names)) or None,
             "artistCredits": artist_credits, "label": row["label"],
             "credits": credits, "works": works, "genres": genres, "provenance": provenance,
+            "sessionEvidence": session_evidence_for(db, row["id"]),
             "reviewStatus": row["review_status"],
             "spotify": {
                 "status": spotify["match_status"] if spotify else "pending",
