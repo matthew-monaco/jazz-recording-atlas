@@ -1,3 +1,5 @@
+"""Tests the database-to-frontend export contract, including release history, credits, and identifiers."""
+
 import sqlite3
 import unittest
 from pathlib import Path
