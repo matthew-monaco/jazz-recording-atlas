@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import BinaryIO, Iterator
@@ -131,10 +132,27 @@ def parse_release(element: ET.Element) -> dict:
     }
 
 
+RELATED_JAZZ_STYLES = {
+    "swing", "big band", "dixieland", "trad jazz", "bebop", "hard bop",
+    "post bop", "cool jazz", "modal jazz", "free jazz", "avant garde jazz",
+    "spiritual jazz", "vocal jazz", "latin jazz", "afro cuban jazz",
+    "gypsy jazz", "jazz manouche", "jazz funk", "jazz fusion", "acid jazz",
+    "nu jazz", "smooth jazz", "contemporary jazz", "chamber jazz",
+    "third stream", "ethio jazz", "stride", "ragtime", "bossa nova",
+}
+
+
+def normalize_style(value: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", value.casefold()))
+
+
 def is_jazz_release(record: dict) -> bool:
     if any(genre.casefold() == "jazz" for genre in record["genres"]):
         return True
-    return any("jazz" in style.casefold() for style in record["styles"])
+    return any(
+        "jazz" in style.casefold() or normalize_style(style) in RELATED_JAZZ_STYLES
+        for style in record["styles"]
+    )
 
 
 def iter_jazz_releases(stream: BinaryIO, limit: int | None = None) -> Iterator[dict]:
