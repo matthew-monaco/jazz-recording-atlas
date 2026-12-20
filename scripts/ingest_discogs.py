@@ -312,6 +312,7 @@ def import_credit(
     credit: dict,
     person_index: dict[str, set[str]],
 ) -> int:
+    source_url = release.get("source_url") or f"https://www.discogs.com/release/{release.get('discogs_release_id')}"
     role = (credit.get("role") or "").strip()
     instruments = instrument_names(role)
     if not instruments:
