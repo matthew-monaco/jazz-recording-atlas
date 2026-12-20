@@ -257,7 +257,7 @@ class ExportSearchMetadataTests(unittest.TestCase):
 
     def test_export_includes_session_scoped_discography_evidence(self):
         self.db.execute("INSERT INTO source(id,name,source_type) VALUES(?,?,?)",
-                        ("brian", "Jazz Discography Project / BRIAN", "discography"))
+                        ("brian", "BRIAN-published session discographies", "discography"))
         self.db.execute(
             """INSERT INTO recording_session
                (id,source_id,source_url,source_locator,leader,session_date,
