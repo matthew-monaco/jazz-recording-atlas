@@ -49,6 +49,22 @@ class DuplicateCandidateTests(unittest.TestCase):
         ]
         self.assertEqual(candidate_pairs(records), [])
 
+    def test_fuzzy_candidates_reject_initial_only_artist_credits(self):
+        records = [
+            self.record("a", "Blue Bossa", 300, "1963", artist="J"),
+            self.record("b", "Blue Bossa (Remastered)", 301, "1963", artist="J"),
+        ]
+        self.assertEqual(candidate_pairs(records), [])
+
+    def test_fuzzy_candidates_match_diacritic_and_punctuation_variants(self):
+        records = [
+            self.record("a", "José James - Trouble", 240, "2008", artist="José James"),
+            self.record("b", "Jose James: Trouble", 241, "2008", artist="Jose James"),
+        ]
+        pairs = candidate_pairs(records)
+        self.assertEqual(len(pairs), 1)
+        self.assertEqual(pairs[0]["classification"], "fuzzy_review_candidate")
+
     def test_fuzzy_candidates_require_close_duration(self):
         records = [
             self.record("a", "Zat You Santa Claus?", 169, "2003", artist="Louis Armstrong"),
