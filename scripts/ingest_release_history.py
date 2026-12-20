@@ -2,6 +2,7 @@
 """Import MusicBrainz release appearances for known recording candidates."""
 from __future__ import annotations
 import argparse
+import json
 import re
 import sqlite3
 from pathlib import Path
@@ -140,7 +141,7 @@ def import_release_artist_credits(
                 source_locator,confidence,assertion_status,notes)
                VALUES(?, 'release', ?, 'artist_credit', ?, ?, ?, ?, 'high', 'candidate', ?)""",
             (stable_id("musicbrainz-release-artist-assertion", f"{release_mbid}:{artist_mbid}:{display_order}"),
-             release_id, __import__("json").dumps({
+             release_id, json.dumps({
                  "artistMbid": str(artist_mbid), "creditedName": credited_name,
                  "artistType": artist.get("type"), "displayOrder": display_order,
              }, ensure_ascii=False), SOURCE_ID, f"https://musicbrainz.org/release/{release_mbid}",
