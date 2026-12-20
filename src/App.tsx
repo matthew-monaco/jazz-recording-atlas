@@ -236,13 +236,6 @@ const formatSessionRoster = (raw: string | null) => {
   return raw;
 };
 
-const recordingYearLabel = (recording: Recording) => {
-  const value = recording.recordingDate.value;
-  if (!value) return "recording year unknown";
-  const year = value.slice(0, 4);
-  return recording.recordingDate.confidence === "low" ? year + " est." : year;
-};
-
 const releaseYearLabel = (date: string | null) => date ? date.slice(0, 4) : "year unknown";
 
 
