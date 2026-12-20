@@ -98,10 +98,10 @@ def add_recording_items(db: sqlite3.Connection, items: list[dict[str, Any]], dis
                earliest_release_date=COALESCE(earliest_release_date, ?),
                earliest_release_precision=CASE
                    WHEN earliest_release_precision IS NOT NULL AND earliest_release_precision!='unknown' THEN earliest_release_precision
-                   WHEN earliest_release_date IS NULL OR earliest_release_date=? THEN ?
+                   WHEN ? IS NOT NULL AND (earliest_release_date IS NULL OR earliest_release_date=?) THEN ?
                    ELSE earliest_release_precision END
                WHERE id=?""",
-            (title, duration_ms, first_release, first_release, precision_value, recording_id),
+            (title, duration_ms, first_release, precision_value, first_release, precision_value, recording_id),
         )
         credits += import_recording_artist_credits(
             db, recording_id, artist_credit_entries(item.get("artist-credit"), {})
