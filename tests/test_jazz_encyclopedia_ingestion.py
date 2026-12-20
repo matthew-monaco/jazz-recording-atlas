@@ -43,7 +43,7 @@ CD 2,,,Band C,,,,,
         result = import_csv_text(self.db, csv_text, "https://example.org/permission-confirmation")
         self.db.commit()
         self.assertEqual(result["source_rows"], 4)
-        source_notes = self.db.execute("SELECT notes FROM source WHERE id='jazz-encyclopedia'").fetchone()[0]
+        source_notes = self.db.execute("SELECT notes FROM source WHERE id='dig-that-lick-jazz-encyclopedia'").fetchone()[0]
         self.assertIn("permission-confirmation", source_notes)
         self.assertEqual(result["recordings"], 4)
         self.assertEqual(result["sessions"], 3)
