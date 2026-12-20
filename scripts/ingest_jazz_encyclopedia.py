@@ -145,9 +145,12 @@ def register_source(db: sqlite3.Connection, permission_reference: str) -> None:
     if not permission_reference or not permission_reference.strip():
         raise PermissionError('A written reuse-permission reference is required before importing the Jazz Encyclopedia dataset.')
     db.execute(
-        """INSERT OR IGNORE INTO source
+        """INSERT INTO source
         (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
-        VALUES(?,?,?,?,?,?,?,?)""",
+        VALUES(?,?,?,?,?,?,?,?)
+        ON CONFLICT(id) DO UPDATE SET license_name=excluded.license_name,
+          terms_url=excluded.terms_url,attribution_text=excluded.attribution_text,
+          notes=excluded.notes""",
         (
             SOURCE_ID, "Dig That Lick - Jazz Encyclopedia cleaned metadata", "database",
             REPO_URL, "Reuse permission confirmed by explicit reference", OSF_URL,
