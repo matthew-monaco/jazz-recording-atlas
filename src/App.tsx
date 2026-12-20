@@ -217,9 +217,9 @@ const releaseArtistCreditsFor = (recording: Recording) => {
   });
 };
 
-const artistsFor = (recording: Recording) => {
+const artistsFor = (recording: Recording, firstAppearance?: ReleaseAppearance) => {
   const recordingArtists = recording.artistCredits ?? [];
-  return recordingArtists.length ? recordingArtists : releaseArtistCreditsFor(recording);
+  return recordingArtists.length ? recordingArtists : (firstAppearance?.artistCredits ?? releaseArtistCreditsFor(recording));
 };
 
 const formatSessionRoster = (raw: string | null) => {
@@ -443,7 +443,15 @@ export default function App() {
         const performers = personnelFor(r);
         const arrangers = arrangersFor(r);
         const firstAppearance = firstReleaseAppearanceFor(r);
-        const artistList = artistsFor(r);
+        const recordingArtistList = r.artistCredits ?? [];
+        const releaseArtistList = firstAppearance?.artistCredits ?? [];
+        const artistList = artistsFor(r, firstAppearance);
+        const differingReleaseArtists = recordingArtistList.length > 0
+          ? releaseArtistList.filter(releaseArtist => !recordingArtistList.some(recordingArtist =>
+              (releaseArtist.personId && recordingArtist.personId && releaseArtist.personId === recordingArtist.personId) ||
+              (releaseArtist.groupId && recordingArtist.groupId && releaseArtist.groupId === recordingArtist.groupId) ||
+              normalize(releaseArtist.name) === normalize(recordingArtist.name)))
+          : [];
         const recordingDates = [...new Set([
           r.recordingDate.value ? fmtDate(r.recordingDate.value, r.recordingDate.precision) : "",
           ...(r.sessionEvidence ?? []).map(session => session.date ? fmtDate(session.date, session.datePrecision) : ""),
@@ -466,7 +474,7 @@ export default function App() {
         const engineers = r.credits.filter(credit => credit.creditType === "engineer").map(credit => credit.name);
         const extraMetadata = [...new Set([...releaseMetadata, ...producers, ...engineers])];
         const hasMoreInfo = laterAppearances.length > 0 || extraMetadata.length > 0 ||
-          Boolean(r.provenance.length) || Boolean(r.wikipediaEvidence?.length) || Boolean(r.sessionEvidence?.length);
+          differingReleaseArtists.length > 0 || Boolean(r.provenance.length) || Boolean(r.wikipediaEvidence?.length) || Boolean(r.sessionEvidence?.length);
         return <article className="record-row" key={r.id}>
           <span className="row-index">{String((page - 1) * pageSize + i + 1).padStart(3, "0")}</span>
           <div className="row-save-actions"><button className={"save-recording" + (isFavorite(r.id) ? " saved" : "")} onClick={()=>toggleFavorite(r.id)} aria-label={(isFavorite(r.id)?"Remove ":"Add ") + r.title + (isFavorite(r.id)?" from favorites":" to favorites")} title={isFavorite(r.id)?"Remove favorite":"Add favorite"}><Star size={15} fill={isFavorite(r.id) ? "currentColor" : "none"}/></button>{activeList && <button className={"save-recording" + (activeList.recordingIds.includes(r.id) ? " saved" : "")} onClick={()=>toggleListRecording(activeList.id,r.id)} aria-label={(activeList.recordingIds.includes(r.id)?"Remove from ":"Add to ")+activeList.name} title={(activeList.recordingIds.includes(r.id)?"Remove from ":"Add to ")+activeList.name}><BookmarkPlus size={15}/></button>}</div>
@@ -480,6 +488,7 @@ export default function App() {
             {recordingDates.length > 0 && <p className="record-first-appearance"><span className="credit-label">RECORDING DATES</span>{recordingDates.join(" · ")}</p>}
             {hasMoreInfo && <details className="track-more-info">
               <summary>More information</summary>
+              {differingReleaseArtists.length > 0 && <section><h4>Album edition artist</h4><p>{differingReleaseArtists.map(credit => credit.name).join(" / ")}</p></section>}
               {laterAppearances.length > 0 && <section><h4>{firstAppearance ? "Later album appearances" : "Album appearances · chronology unclear"}</h4><ul>{laterAppearances.map(appearance => <li key={appearance.releaseId + ":" + appearance.discNumber + ":" + appearance.trackNumber}>
                 <b>{appearance.title}</b> ({releaseYearLabel(appearance.date)}){appearance.label ? " · " + appearance.label : ""}{appearance.catalogNumber ? " · " + appearance.catalogNumber : ""}{appearance.format ? " · " + appearance.format : ""}{appearance.country ? " · " + appearance.country : ""} · Disc {appearance.discNumber}, track {appearance.trackNumber}{appearance.trackTitle && appearance.trackTitle !== r.title ? " · listed as “" + appearance.trackTitle + "”" : ""}
               </li>)}</ul></section>}
