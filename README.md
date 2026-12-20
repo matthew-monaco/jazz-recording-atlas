@@ -4,7 +4,7 @@ A recording-first jazz discography: performances, musicians, instruments, compos
 
 ## Current data pipeline
 
-The GitHub Pages deployment initializes a temporary SQLite catalog, imports a bounded starter set of recording candidates from the MusicBrainz web service, and exports those candidates to the site. The starter set is intentionally capped per artist and API requests are paced to respect MusicBrainz service limits.
+The GitHub Pages deployment initializes a temporary SQLite catalog, imports a starter set of recording candidates from the MusicBrainz web service, expands it through exhaustive paginated jazz-tag discovery, and exports those candidates to the site. The artist-seed pass has a per-artist request limit; the separate jazz-tag inventory pass has no default track-count ceiling and paces API requests to respect MusicBrainz service limits. Operators may set a positive `--max-recordings` value for a deliberate test run; `0` (the default) means continue through all available result pages.
 
 **Important:** MusicBrainz recording artist credits are not complete session personnel. Imported entries are visibly marked as candidates; do not interpret those credits as a verified sideman list. Instrumentation, composer/lyricist credits, recording dates, original release chronology, and conflicting evidence require additional sources and review.
 
@@ -13,6 +13,7 @@ The seed roster and per-artist cap are maintained in `scripts/ingest_musicbrainz
 ```bash
 python scripts/init_db.py
 python scripts/ingest_musicbrainz.py --per-artist-limit 30
+python scripts/ingest_musicbrainz_jazz_tag.py --db data/atlas.sqlite3 --max-recordings 0
 python scripts/export_site.py --include-candidates
 ```
 

@@ -61,7 +61,7 @@ jobs:
       - name: Ingest MusicBrainz starter catalog
         run: python scripts/ingest_musicbrainz.py --per-artist-limit 100
       - name: Expand recording inventory from the MusicBrainz jazz-tag index
-        run: python scripts/ingest_musicbrainz_jazz_tag.py --db data/atlas.sqlite3 --max-recordings 100000
+        run: python scripts/ingest_musicbrainz_jazz_tag.py --db data/atlas.sqlite3 --max-recordings 0
       - name: Enrich piano-trio recordings and session personnel from JTD
         run: python scripts/ingest_jtd.py
       - name: Import release tracklists and later release appearances

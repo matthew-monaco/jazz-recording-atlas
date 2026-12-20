@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from scripts.ingest_musicbrainz import register_source
-from scripts.ingest_musicbrainz_jazz_tag import add_recording_items, date_query
+from scripts.ingest_musicbrainz_jazz_tag import JazzTagImporter, add_recording_items, date_query
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,6 +23,18 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
             date_query("1950-01-01", "1950-12-31"),
             "tag:jazz AND firstreleasedate:[1950-01-01 TO 1950-12-31]",
         )
+
+    def test_zero_limit_means_unbounded_pagination(self):
+        importer = JazzTagImporter(self.db, client=None, max_recordings=0)
+        self.assertIsNone(importer.max_recordings)
+        self.assertFalse(importer._at_limit())
+
+    def test_positive_limit_remains_an_explicit_safety_option(self):
+        importer = JazzTagImporter(self.db, client=None, max_recordings=25)
+        self.assertEqual(importer.max_recordings, 25)
+        self.assertFalse(importer._at_limit())
+        importer.scanned = 25
+        self.assertTrue(importer._at_limit())
 
     def test_import_is_idempotent_and_does_not_infer_session_personnel(self):
         item = {
