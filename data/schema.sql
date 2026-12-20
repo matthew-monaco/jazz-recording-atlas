@@ -97,3 +97,46 @@ CREATE TABLE IF NOT EXISTS recording_identifier_observation (
 );
 CREATE INDEX IF NOT EXISTS idx_recording_identifier_value
  ON recording_identifier_observation(namespace,external_id);
+
+
+-- Session-level evidence from specialist discographies. Personnel remains session-scoped
+-- unless a source explicitly documents performance-specific participation.
+CREATE TABLE IF NOT EXISTS recording_session (
+ id TEXT PRIMARY KEY,
+ source_id TEXT NOT NULL REFERENCES source(id),
+ source_url TEXT NOT NULL,
+ source_locator TEXT NOT NULL,
+ leader TEXT,
+ session_date TEXT,
+ session_date_precision TEXT NOT NULL DEFAULT 'unknown'
+   CHECK(session_date_precision IN('day','month','year','unknown')),
+ location TEXT,
+ venue TEXT,
+ label TEXT,
+ personnel_raw TEXT,
+ notes_raw TEXT,
+ confidence TEXT NOT NULL DEFAULT 'low'
+   CHECK(confidence IN('high','medium','low','unknown')),
+ review_status TEXT NOT NULL DEFAULT 'candidate'
+   CHECK(review_status IN('verified','candidate','disputed')),
+ observed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE(source_id,source_url,source_locator)
+);
+
+CREATE TABLE IF NOT EXISTS recording_session_track (
+ id TEXT PRIMARY KEY,
+ session_id TEXT NOT NULL REFERENCES recording_session(id) ON DELETE CASCADE,
+ recording_id TEXT REFERENCES recording(id),
+ source_track_title TEXT NOT NULL,
+ track_position TEXT,
+ source_locator TEXT,
+ source_duration_ms INTEGER CHECK(source_duration_ms IS NULL OR source_duration_ms > 0),
+ composer_text TEXT,
+ performance_notes TEXT,
+ match_status TEXT NOT NULL DEFAULT 'unmatched'
+   CHECK(match_status IN('unmatched','needs_review','candidate','verified')),
+ match_rationale TEXT,
+ UNIQUE(session_id,source_track_title,track_position)
+);
+CREATE INDEX IF NOT EXISTS idx_session_date ON recording_session(session_date);
+CREATE INDEX IF NOT EXISTS idx_session_track_recording ON recording_session_track(recording_id);
