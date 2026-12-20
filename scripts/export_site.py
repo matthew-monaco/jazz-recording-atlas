@@ -179,6 +179,9 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
         release_appearances = [
             {
                 "releaseId": item["release_id"], "title": item["release_title"],
+                "position": item["position"],
+                "genres": item["genres"].split("|") if item["genres"] else [],
+                "styles": item["styles"].split("|") if item["styles"] else [],
                 "date": item["release_date"], "datePrecision": item["release_date_precision"],
                 "label": item["release_label"], "catalogNumber": item["catalog_number"],
                 "format": item["release_format"], "country": item["country"],
@@ -190,7 +193,9 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                 """SELECT r.id AS release_id,r.title AS release_title,r.release_date,
                           r.release_date_precision,r.label AS release_label,r.catalog_number,
                           r.format AS release_format,r.country,rt.disc_number,rt.track_number,
-                          rt.track_title,rt.duration_ms
+                          rt.track_title,rt.duration_ms,rt.position,
+                          (SELECT GROUP_CONCAT(tag, '|') FROM release_tag WHERE release_id=r.id AND tag_type='genre') AS genres,
+                          (SELECT GROUP_CONCAT(tag, '|') FROM release_tag WHERE release_id=r.id AND tag_type='style') AS styles
                    FROM release_track rt JOIN release r ON r.id=rt.release_id
                    WHERE rt.recording_id=?
                    ORDER BY CASE WHEN r.release_date IS NULL THEN 1 ELSE 0 END,
