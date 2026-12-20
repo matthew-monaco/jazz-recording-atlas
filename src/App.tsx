@@ -113,10 +113,13 @@ const sortedReleaseAppearancesFor = (recording: Recording) =>
   );
 
 const firstReleaseAppearanceFor = (recording: Recording) =>
-  sortedReleaseAppearancesFor(recording)[0] ?? null;
+  sortedReleaseAppearancesFor(recording).find(appearance => Boolean(appearance.date)) ?? null;
 
-const laterReleaseAppearancesFor = (recording: Recording) =>
-  sortedReleaseAppearancesFor(recording).slice(1);
+const laterReleaseAppearancesFor = (recording: Recording) => {
+  const appearances = sortedReleaseAppearancesFor(recording);
+  const firstKnown = appearances.findIndex(appearance => Boolean(appearance.date));
+  return firstKnown < 0 ? appearances : appearances.filter((_, index) => index !== firstKnown);
+};
 
 const recordingYearLabel = (recording: Recording) => {
   const value = recording.recordingDate.value;
@@ -310,11 +313,11 @@ export default function App() {
             <p className="record-artist"><span className="credit-label">ALBUM ARTIST</span>{albumArtists.map(c => c.name).join(" / ") || "Artist not listed"}</p>
             <p className="record-first-appearance"><span className="credit-label">FIRST ALBUM APPEARANCE</span>{firstAppearance ? <>{firstAppearance.title} ({releaseYearLabel(firstAppearance.date)})</> : r.earliestReleaseDate.value ? <>Album title unavailable ({releaseYearLabel(r.earliestReleaseDate.value)})</> : "Not yet documented"}</p>
             {(composers.length > 0 || lyricists.length > 0) && <p className="record-composers"><span className="credit-label">COMPOSER{composers.length === 1 ? "" : "S"}</span>{composers.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(" · ") || "Not listed"}</p>}
-            {lyricists.length > 0 && <p className="record-lyricists"><span className="credit-label">LYRICIST{lyricists.length === 1 ? "" : "S"}</span>{lyricists.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(" · ")}</p>}
+            <p className="record-lyricists"><span className="credit-label">LYRICIST</span>{lyricists.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(" · ") || "Not listed"}</p>
             <p className="record-personnel"><span className="credit-label">PERSONNEL</span>{performers.length ? performers.map((credit, index) => <span key={credit.personId + ":" + index}>{index ? " · " : ""}{personLink(credit.personId, credit.name, (credit.lifeDates ? " " + credit.lifeDates : "") + (credit.instruments.length ? ", " + credit.instruments.join(", ") : "") + (credit.sourceStatus === "candidate" ? " · candidate" : ""))}</span>) : "Personnel pending"}{arrangers.length > 0 ? <span className="record-arrangers"> · Arranger: {arrangers.map(credit => credit.name).join(", ")}</span> : null}</p>
             {hasMoreInfo && <details className="track-more-info">
               <summary>More information</summary>
-              {laterAppearances.length > 0 && <section><h4>Later album appearances</h4><ul>{laterAppearances.map(appearance => <li key={appearance.releaseId + ":" + appearance.discNumber + ":" + appearance.trackNumber}>
+              {laterAppearances.length > 0 && <section><h4>{firstAppearance ? "Later album appearances" : "Album appearances · release chronology unknown"}</h4><ul>{laterAppearances.map(appearance => <li key={appearance.releaseId + ":" + appearance.discNumber + ":" + appearance.trackNumber}>
                 <b>{appearance.title}</b> ({releaseYearLabel(appearance.date)}){appearance.label ? " · " + appearance.label : ""}{appearance.catalogNumber ? " · " + appearance.catalogNumber : ""}{appearance.format ? " · " + appearance.format : ""}{appearance.country ? " · " + appearance.country : ""} · Disc {appearance.discNumber}, track {appearance.trackNumber}{appearance.trackTitle && appearance.trackTitle !== r.title ? " · listed as “" + appearance.trackTitle + "”" : ""}
               </li>)}</ul></section>}
               {producers.length > 0 && <section><h4>Producer credits</h4><p>{[...new Set(producers)].join(" · ")}</p></section>}
