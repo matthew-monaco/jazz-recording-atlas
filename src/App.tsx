@@ -229,9 +229,17 @@ export default function App() {
   const visible = useMemo(() => {
     const rows = recordings.filter(r => selectedArtists.every(x => artistMatches(r, x)) && selectedWriters.every(x => writerMatches(r, x)) && (!titleQuery || normalize(r.title).includes(normalize(titleQuery))) && (!verified || r.reviewStatus === "verified") && (instrumentFilter === "all" || r.credits.some(c => c.creditType === "performer" && c.instruments.includes(instrumentFilter))));
     if (sort === "shuffle") return [...rows].sort((a, b) => hash(shuffleSeed + ":" + a.id) - hash(shuffleSeed + ":" + b.id) || a.id.localeCompare(b.id));
-    return [...rows].sort((a, b) => sort === "title" ? titleSortKey(a.title).localeCompare(titleSortKey(b.title), undefined, {numeric:true}) :
-      ((sort === "recording" ? a.recordingDate.value : a.earliestReleaseDate.value) ?? "9999").localeCompare(
-        (sort === "recording" ? b.recordingDate.value : b.earliestReleaseDate.value) ?? "9999"));
+    return [...rows].sort((a, b) => {
+      if (sort === "title") {
+        return titleSortKey(a.title).localeCompare(titleSortKey(b.title), undefined, {numeric:true}) ||
+          a.id.localeCompare(b.id);
+      }
+      const aDate = (sort === "recording" ? a.recordingDate.value : a.earliestReleaseDate.value) ?? "9999";
+      const bDate = (sort === "recording" ? b.recordingDate.value : b.earliestReleaseDate.value) ?? "9999";
+      return aDate.localeCompare(bDate) ||
+        titleSortKey(a.title).localeCompare(titleSortKey(b.title), undefined, {numeric:true}) ||
+        a.id.localeCompare(b.id);
+    });
   }, [selectedArtists, selectedWriters, titleQuery, instrumentFilter, sort, verified, shuffleSeed]);
 
   const pageSize = 100;
