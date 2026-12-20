@@ -479,7 +479,11 @@ def fetch_report(url: str, session: requests.Session, delay: float = 1.0) -> lis
     final_host = urlparse(response.url).hostname
     if final_host not in ALLOWED_HOSTS:
         raise ValueError(f"Response host is outside the approved source allowlist: {final_host}")
+    report_lines = html_to_lines(response.text)
     metadata = {}
+    for line in report_lines[:30]:
+        if line.casefold().startswith("generated on"):
+            metadata["generatedOn"] = line.split(":", 1)[1].strip() if ":" in line else line[len("Generated on "):].strip()
     intro_url = intro_url_from_html(response.text, url)
     if intro_url:
         time.sleep(max(0.0, delay))
@@ -493,7 +497,7 @@ def fetch_report(url: str, session: requests.Session, delay: float = 1.0) -> lis
             metadata = parse_intro_metadata(html_to_lines(intro_response.text), intro_url)
         except (requests.RequestException, ValueError) as exc:
             metadata = {"introUrl": intro_url, "introFetchError": str(exc)}
-    return parse_report_lines(html_to_lines(response.text), url, metadata)
+    return parse_report_lines(report_lines, url, metadata)
 
 
 def iter_urls(path: str) -> list[str]:
