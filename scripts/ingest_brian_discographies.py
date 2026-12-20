@@ -84,7 +84,9 @@ def normalize(value: str | None) -> str:
 def date_precision(raw: str | None) -> str:
     if not raw:
         return "unknown"
-    value = raw.strip().lower().replace("ca.", "").strip()
+    value = raw.strip().lower()
+    if re.match(r"^(?:ca\\.?|circa|approx\\.?)\\s*", value):
+        return "unknown"
     if re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", value):
         return "day"
     if re.fullmatch(r"\d{1,2}/\d{4}", value):
