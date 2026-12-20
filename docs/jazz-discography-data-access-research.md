@@ -199,3 +199,23 @@ The Institute of Jazz Studies is located on the fourth floor of the John Cotton 
 - [Institute of Jazz Studies contact page](https://www.libraries.rutgers.edu/newark/visit-study/institute-jazz-studies/about-ijs/contact-ijs)
 
 This is a strong route for targeted TJD research and potentially for discovering related archival holdings. Before visiting, confirm whether non-Rutgers researchers can use TJD at an on-campus workstation, whether appointments are required, and what printing/export options the subscription permits. Do not assume that institutional access includes a bulk export.
+
+#### Confirmed on-site database access and additional Rutgers research tools
+
+Rutgers' Institute of Jazz Studies research guide states that subscription databases are available to non-Rutgers visitors on public computer terminals on campus; it specifically welcomes IJS visitors to use the computer lab on the first floor of Dana Library. The same guide lists **The Jazz Discography Online** among the resources limited to Rutgers users with a NetID or on-campus public terminal. This is the clearest legitimate route found so far for a non-affiliate to consult TJD without purchasing an individual subscription.
+
+The IJS reading room and archival collections require an appointment at least one week in advance. The current visit guide lists research appointments Monday, Tuesday, and Thursday, 10 a.m.–4 p.m. Contact `ask_ijs@libraries.rutgers.edu` before traveling; ask specifically whether TJD can be used at the public computer lab and whether session records may be printed or saved under the database's terms.
+
+Rutgers also lists several high-value research databases:
+
+- **RIPM Jazz Periodicals**: 105 full-text- and image-searchable jazz journals from 1914–2006, developed with periodicals contributed by IJS. This is a particularly strong lead for contemporary reviews, recording announcements, interviews, personnel notes, and citations to original discographies.
+- **Entertainment Industry Magazine Archive**: digitized trade and popular publications from the 19th through 21st centuries; potentially useful for label announcements, release dates, catalogue information, and contemporary industry reporting.
+- **Music Index and RILM**: bibliographic discovery tools for music scholarship, reviews, books, proceedings, and discographies. These are indexes and discovery aids rather than structured recording databases.
+- **Oxford Music Online / Grove**: biographical and historical context, useful as secondary references but not substitutes for session documentation.
+
+Access and collection-use details:
+- [IJS research guide: databases](https://libguides.rutgers.edu/c.php?g=1272424&p=9334740)
+- [IJS: visit and use the collections](https://www.libraries.rutgers.edu/newark/visit-study/institute-jazz-studies/visit-and-use-collections)
+- [IJS contact and location](https://www.libraries.rutgers.edu/newark/visit-study/institute-jazz-studies/about-ijs/contact-ijs)
+
+This creates a practical research path: use TJD to identify session records, then use RIPM and the IJS periodical/archive holdings to locate contemporary corroboration or original references. It still does not provide a bulk TJD export.
