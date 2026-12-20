@@ -58,16 +58,17 @@ def duration_to_ms(value: str | None) -> int | None:
 def ensure_wikipedia_source(db: sqlite3.Connection) -> None:
     db.execute(
         """INSERT INTO source
-           (id,name,source_type,license_name,terms_url,attribution_text,notes)
-           VALUES(?,?,?,?,?,?,?)
+           (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
+           VALUES(?,?,?,?,?,?,?,?)
            ON CONFLICT(id) DO UPDATE SET
-             name=excluded.name,license_name=excluded.license_name,
+             name=excluded.name,url=excluded.url,license_name=excluded.license_name,
              terms_url=excluded.terms_url,attribution_text=excluded.attribution_text,
              notes=excluded.notes""",
         (
             WIKIPEDIA_SOURCE_ID,
             "Wikipedia album articles",
             "publication",
+            "https://en.wikipedia.org/",
             WIKIPEDIA_LICENSE,
             WIKIPEDIA_LICENSE_URL,
             "Wikipedia contributors; article title and revision ID retained; CC BY-SA 4.0.",
