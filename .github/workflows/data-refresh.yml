@@ -15,6 +15,11 @@ on:
         required: false
         type: string
         default: "250"
+      wikipedia_artists:
+        description: "Optional newline-separated jazz artists whose discography pages should be mined for album pages"
+        required: false
+        type: string
+        default: ""
   schedule:
     - cron: "0 7 * * 0"
   push:
@@ -25,6 +30,7 @@ on:
       - "scripts/merge_catalog_exports.py"
       - "scripts/ingest_musicbrainz_jazz_tag.py"
       - "scripts/collect_wikipedia_album_metadata.py"
+      - "scripts/discover_wikipedia_artist_discography.py"
       - "scripts/ingest_wikipedia_album_metadata.py"
       - "data/wikipedia-album-seeds.txt"
       - "scripts/ingest_release_history.py"
@@ -83,7 +89,7 @@ jobs:
       - name: Enrich piano-trio recordings and session personnel from JTD
         run: python scripts/ingest_jtd.py
       - name: Import release tracklists and later release appearances
-        run: python scripts/ingest_release_history.py --artist-limit 30 --release-limit 25
+        run: python scripts/ingest_release_history.py --artist-limit 100 --release-limit 100
       - name: Import Discogs release metadata and candidate performer credits
         if: inputs.import_discogs == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-discogs-import]'))
         env:
@@ -98,6 +104,19 @@ jobs:
         run: |
           mkdir -p artifacts
           python scripts/collect_wikipedia_album_metadata.py --input data/wikipedia-album-seeds.txt --delay 1 --output artifacts/wikipedia-album-metadata.jsonl
+          : > artifacts/wikipedia-targeted-albums.jsonl
+          index=0
+          while IFS= read -r artist; do
+            artist="$(printf '%s' "$artist" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+            [ -z "$artist" ] && continue
+            case "$artist" in \#*) continue ;; esac
+            index=$((index + 1))
+            python scripts/discover_wikipedia_artist_discography.py --artist "$artist" --delay 1 --output "artifacts/wikipedia-targeted-$index.jsonl"
+            cat "artifacts/wikipedia-targeted-$index.jsonl" >> artifacts/wikipedia-targeted-albums.jsonl
+          done <<EOF
+          ${{ inputs.wikipedia_artists }}
+          EOF
+          cat artifacts/wikipedia-targeted-albums.jsonl >> artifacts/wikipedia-album-metadata.jsonl
           python -m scripts.ingest_wikipedia_album_metadata --db data/atlas.sqlite3 --input artifacts/wikipedia-album-metadata.jsonl --output artifacts/wikipedia-metadata-review.json
       - name: Enrich musician identities and life dates from Wikidata
         run: python scripts/enrich_wikidata.py --batch-size 80
