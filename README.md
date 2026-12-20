@@ -17,7 +17,7 @@ python scripts/ingest_musicbrainz_jazz_tag.py --db data/atlas.sqlite3 --max-reco
 python scripts/export_site.py --include-candidates
 ```
 
-The public site is rebuilt from the restored catalog state on each deployment. GitHub Actions cache stores the working SQLite database and scan checkpoint together; the checkpoint is advanced only after a page has been committed. Cache eviction can cause a rescan, but idempotent MusicBrainz identifiers prevent duplicate recording rows. The cache is a recovery mechanism, not the only copy of the published catalog. MusicBrainz core data is offered under CC0; see [MusicBrainz data licensing](https://musicbrainz.org/doc/About/Data_License). The code license in this repository does not change the terms of third-party data or assets.
+The public site is rebuilt from the restored catalog state on each deployment. GitHub Actions cache stores the working SQLite database and scan checkpoint together; the checkpoint is advanced only after a page has been committed. A continuity merge also retains previously published recording entries and non-empty evidence when a cache is unavailable or evicted, so a fresh working database cannot shrink the public catalog. Cache eviction may cause a rescan, but idempotent MusicBrainz identifiers prevent duplicate recording rows. MusicBrainz core data is offered under CC0; see [MusicBrainz data licensing](https://musicbrainz.org/doc/About/Data_License). The code license in this repository does not change the terms of third-party data or assets.
 
 ## Development
 
