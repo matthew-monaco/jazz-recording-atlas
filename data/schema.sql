@@ -52,6 +52,24 @@ CREATE TABLE IF NOT EXISTS release_artist_credit (
 );
 CREATE TABLE IF NOT EXISTS release_track (id TEXT PRIMARY KEY,release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,recording_id TEXT REFERENCES recording(id),disc_number INTEGER NOT NULL DEFAULT 1,track_number INTEGER NOT NULL,position TEXT,track_title TEXT NOT NULL,duration_ms INTEGER,UNIQUE(release_id,disc_number,track_number));
 CREATE TABLE IF NOT EXISTS release_tag (release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,tag TEXT NOT NULL,tag_type TEXT NOT NULL CHECK(tag_type IN ('genre','style')),source_id TEXT REFERENCES source(id),PRIMARY KEY(release_id,tag,tag_type));
+CREATE TABLE IF NOT EXISTS release_label (
+ id TEXT PRIMARY KEY,
+ release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,
+ discogs_label_id TEXT,
+ name TEXT NOT NULL,
+ catalog_number TEXT,
+ source_id TEXT REFERENCES source(id),
+ UNIQUE(release_id,discogs_label_id,name,catalog_number)
+);
+CREATE TABLE IF NOT EXISTS release_identifier (
+ id TEXT PRIMARY KEY,
+ release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,
+ identifier_type TEXT NOT NULL,
+ value TEXT NOT NULL,
+ description TEXT,
+ source_id TEXT REFERENCES source(id),
+ UNIQUE(release_id,identifier_type,value,description)
+);
 CREATE TABLE IF NOT EXISTS external_identifier (id TEXT PRIMARY KEY,entity_type TEXT NOT NULL CHECK(entity_type IN('person','work','recording','release','group')),entity_id TEXT NOT NULL,namespace TEXT NOT NULL,external_id TEXT NOT NULL,source_id TEXT REFERENCES source(id),UNIQUE(namespace,external_id));
 CREATE TABLE IF NOT EXISTS source_assertion (id TEXT PRIMARY KEY,entity_type TEXT NOT NULL,entity_id TEXT NOT NULL,field_name TEXT NOT NULL,asserted_value TEXT NOT NULL,source_id TEXT NOT NULL REFERENCES source(id),source_url TEXT,source_locator TEXT,confidence TEXT NOT NULL DEFAULT 'medium' CHECK(confidence IN('high','medium','low','unknown')),assertion_status TEXT NOT NULL DEFAULT 'candidate' CHECK(assertion_status IN('accepted','candidate','rejected','disputed')),observed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,notes TEXT);
 CREATE TABLE IF NOT EXISTS merge_decision (id TEXT PRIMARY KEY,entity_type TEXT NOT NULL,survivor_id TEXT NOT NULL,merged_id TEXT NOT NULL,decision TEXT NOT NULL CHECK(decision IN('merged','reversed')),rationale TEXT,decided_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(entity_type,survivor_id,merged_id,decision));
