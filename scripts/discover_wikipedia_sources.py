@@ -39,6 +39,11 @@ SOURCE_HOSTS = {
     "worldcat": ("worldcat.org",),
     "google_books": ("books.google.",),
     "label_or_artist": ("bluenote.com", "ververecords.com", "impulserecords.com"),
+    "curated_album_review_dataset": ("vinylstandard.com",),
+    "specialist_pressing_reference": ("londonjazzcollector.com",),
+    "periodical_archive": ("worldradiohistory.com",),
+    "institutional_archive": ("loc.gov", "si.edu", "rutgers.edu"),
+    "rights_registry": ("ascap.com", "bmi.com", "gema.de"),
 }
 
 

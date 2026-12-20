@@ -1,0 +1,50 @@
+name: Smoke test specialist BRIAN discographies
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/ingest_brian_discographies.py"
+      - "scripts/audit_session_evidence.py"
+      - "data/brian-discography-seeds.txt"
+      - "data/schema.sql"
+      - ".github/workflows/brian-discography-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Initialize empty evidence database
+        run: python scripts/init_db.py
+      - name: Fetch and parse curated BRIAN reports
+        run: python scripts/ingest_brian_discographies.py --input data/brian-discography-seeds.txt --db data/atlas.sqlite3 --delay 1
+      - name: Build session evidence report
+        run: python scripts/audit_session_evidence.py --db data/atlas.sqlite3 --output session-evidence-smoke.json
+      - name: Require at least one parsed session
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("session-evidence-smoke.json").read_text(encoding="utf-8"))
+          if report["sessions"] < 1 or report["sessionTracks"] < 1:
+              raise SystemExit("No BRIAN sessions/tracks parsed; inspect source availability or parser drift.")
+          print(f"Parsed {report['sessions']} sessions and {report['sessionTracks']} tracks.")
+          PY
+      - name: Upload BRIAN evidence smoke artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: brian-session-evidence-smoke
+          path: session-evidence-smoke.json
+          if-no-files-found: error
+          retention-days: 30
