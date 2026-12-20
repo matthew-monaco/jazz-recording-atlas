@@ -328,8 +328,6 @@ export default function App() {
               {r.provenance.length > 0 && <section><h4>Sources</h4><p>{r.provenance.join(" · ")}</p></section>}
             </details>}
           </div>
-          <div className="record-date"><CalendarDays size={13}/><span>{recordingYearLabel(r)}</span></div>
-          <div className="record-release"><span>FIRST ALBUM</span><b>{releaseYearLabel(firstAppearance?.date ?? r.earliestReleaseDate.value)}</b></div>
           <div className="record-duration">{fmtDuration(r.durationSeconds)}</div>
           <span className={"review-pill " + r.reviewStatus}>{r.reviewStatus === "verified" ? "REVIEWED" : r.reviewStatus === "candidate" ? "CANDIDATE" : "NEEDS REVIEW"}</span>
         </article>;
