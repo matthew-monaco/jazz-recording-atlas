@@ -53,7 +53,7 @@ def search_discography_page(artist: str, session: requests.Session) -> str | Non
 def section_links(wikitext: str, allow_unheaded_discography: bool = False) -> list[str]:
     """Extract unique main-namespace links from discography/albums sections only."""
     code = mwparserfromhell.parse(wikitext)
-    sections = re.split(r"(?m)^(={2,6})\s*(.*?)\s*\1\s*$", wikitext)
+    sections = re.split(r"(?m)^[ \t]*(={2,6})[ \t]*(.*?)\s*\1[ \t]*$", wikitext)
     selected_text = []
     if len(sections) >= 4:
         for index in range(1, len(sections), 3):
