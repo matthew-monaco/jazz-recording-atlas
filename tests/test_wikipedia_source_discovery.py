@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.discover_wikipedia_sources import classify_url, extract_citations, urls_in
+from scripts.discover_wikipedia_sources import classify_url, extract_citations, fetch_page, urls_in
 
 
 class WikipediaSourceDiscoveryTests(unittest.TestCase):
@@ -19,6 +19,35 @@ class WikipediaSourceDiscoveryTests(unittest.TestCase):
         self.assertIn("tom_lord_tjd", citations[1]["source_categories"])
         self.assertEqual(citations[0]["section_title"], "Background")
         self.assertEqual(citations[1]["section_title"], "Recording")
+
+
+    def test_fetch_page_preserves_revision_and_section_citation(self):
+        class FakeResponse:
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return {
+                    "parse": {
+                        "title": "Kind of Blue",
+                        "pageid": 123,
+                        "revid": 456,
+                        "wikitext": '== Recording ==\n<ref>{{cite web |title=Session notes |url=https://www.lordisco.com/tjd/help/introduction.html}}</ref>',
+                        "externallinks": ["https://www.lordisco.com/tjd/help/introduction.html"],
+                        "sections": [{"index": "1", "line": "Recording", "anchor": "Recording"}],
+                    }
+                }
+
+        class FakeSession:
+            def get(self, *args, **kwargs):
+                return FakeResponse()
+
+        record = fetch_page("Kind of Blue", FakeSession())
+        self.assertEqual(record["page_id"], 123)
+        self.assertEqual(record["revision_id"], 456)
+        self.assertEqual(record["citation_count"], 1)
+        self.assertEqual(record["citations"][0]["section_title"], "Recording")
+        self.assertTrue(record["external_links"][0]["appears_in_ref"])
 
     def test_named_reference_reuse_is_preserved(self):
         citations = extract_citations('<ref name="liner" />')
