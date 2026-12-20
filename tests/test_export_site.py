@@ -132,8 +132,8 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(appearance["position"], "A1")
         self.assertEqual(appearance["genres"], ["Jazz"])
         self.assertEqual(appearance["styles"], ["Modal"])
-        self.assertEqual(appearance["labels"], [{"name": "Columbia", "catalogNumber": "CL 1355", "discogsLabelId": "5"}])
-        self.assertEqual(appearance["identifiers"], [{"type": "Barcode", "value": "0123456789", "description": None}])
+        self.assertEqual(appearance["labels"], [{"name": "Columbia", "catalogNumber": "CL 1355", "discogsLabelId": "5", "source": "Discogs monthly data dump"}])
+        self.assertEqual(appearance["identifiers"], [{"type": "Barcode", "value": "0123456789", "description": None, "source": "Discogs monthly data dump"}])
 
 
 
