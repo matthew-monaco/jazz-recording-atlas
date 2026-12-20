@@ -99,6 +99,13 @@ def parse_release(element: ET.Element) -> dict:
         }
         for label in element.findall("labels/label")
     ]
+    formats = []
+    for item in element.findall("formats/format"):
+        formats.append({
+            "name": item.get("name"),
+            "quantity": item.get("qty"),
+            "descriptions": text_list(item, "descriptions/description"),
+        })
     identifiers = [
         {"type": item.get("type"), "value": item.get("value"), "description": item.get("description")}
         for item in element.findall("identifiers/identifier")
@@ -111,6 +118,7 @@ def parse_release(element: ET.Element) -> dict:
         "released": child_text(element, "released"),
         "year": child_text(element, "year"),
         "country": child_text(element, "country"),
+        "formats": formats,
         "genres": text_list(element, "genres/genre"),
         "styles": text_list(element, "styles/style"),
         "artists": parse_artist_credits(element, "artists"),
