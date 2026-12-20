@@ -286,6 +286,57 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(evidence["matrixText"], "tk 06")
         self.assertEqual(evidence["issueReferences"], ["Columbia LP CL 1093"])
         self.assertEqual(evidence["source"], "BRIAN-published session discographies")
+    def test_export_includes_release_scoped_wikipedia_evidence(self):
+        self.db.execute(
+            "INSERT INTO source(id,name,source_type) VALUES(?,?,?)",
+            ("wikipedia", "Wikipedia album articles", "publication"),
+        )
+        self.db.execute(
+            "INSERT INTO release(id,title,release_date) VALUES(?,?,?)",
+            ("rel-wiki", "Kind of Blue", "1959-08-17"),
+        )
+        self.db.execute(
+            """INSERT INTO release_track
+               (id,release_id,recording_id,disc_number,track_number,position,track_title)
+               VALUES(?,?,?,?,?,?,?)""",
+            ("rt-wiki", "rel-wiki", "r-1", 1, 1, "A1", "So What"),
+        )
+        self.db.execute(
+            """INSERT INTO wikipedia_album_evidence
+               (id,source_id,page_id,revision_id,revision_timestamp,retrieved_at,
+                source_url,page_title,album_title,artist_text,released_text,recorded_text,
+                studio_text,genre_text,label_text,producer_text,album_fields_json,
+                section_citations_json,release_id,match_status,match_rationale)
+               VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            ("wa-1", "wikipedia", 123, 456, "2026-12-18T12:00:00Z",
+             "2026-12-19T12:00:00Z", "https://en.wikipedia.org/wiki/Kind_of_Blue",
+             "Kind of Blue", "Kind of Blue", "Miles Davis", "August 17, 1959",
+             "March 2 and April 22, 1959", "Columbia 30th Street Studio", "Jazz",
+             "Columbia", "Irving Townsend",
+             '{"name":"Kind of Blue","artist":"Miles Davis"}',
+             '{"Lead":["https://example.org/liner"]}', "rel-wiki", "candidate",
+             "Exact title and artist match"),
+        )
+        self.db.execute(
+            """INSERT INTO wikipedia_track_evidence
+               (id,album_evidence_id,release_track_id,track_number,tracklist_index,
+                tracklist_template,template_index,track_title,length_text,duration_ms,
+                writer_text,music_text,section_citations_json,match_status,match_rationale)
+               VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            ("wt-1", "wa-1", "rt-wiki", 1, 1, "track listing", 5, "So What",
+             "9:22", 562000, "Miles Davis", "Miles Davis",
+             '["https://example.org/tracklist"]', "candidate",
+             "Exact title and track number match"),
+        )
+        recording = export_catalog(self.db)[0]
+        self.assertEqual(len(recording["wikipediaEvidence"]), 1)
+        evidence = recording["wikipediaEvidence"][0]
+        self.assertEqual(evidence["revisionId"], 456)
+        self.assertEqual(evidence["recorded"], "March 2 and April 22, 1959")
+        self.assertEqual(evidence["releaseTrackDurationMs"], 562000)
+        self.assertEqual(evidence["trackMatchStatus"], "candidate")
+        self.assertEqual(evidence["license"], "CC BY-SA 4.0")
+
     def test_export_keeps_performance_and_work_credits_separate(self):
         recording = export_catalog(self.db)[0]
         self.assertEqual([credit["name"] for credit in recording["credits"]], ["Miles Davis"])
