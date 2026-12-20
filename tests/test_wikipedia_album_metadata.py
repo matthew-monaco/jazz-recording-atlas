@@ -24,9 +24,12 @@ class WikipediaAlbumMetadataTests(unittest.TestCase):
         | title1 = First Tune
         | length1 = 5:12
         | writer1 = Composer One
+        | composer1 = Composer One
         | title2 = Second Tune
         | length2 = 7:03
         | music2 = Composer Two
+        | writers2 = Composer Two
+        | lyricist2 = Lyricist Two
         }}
         == Reissue bonus tracks ==
         {{Track listing
@@ -73,13 +76,18 @@ class WikipediaAlbumMetadataTests(unittest.TestCase):
         self.assertEqual(record["tracks"][0]["title"], "First Tune")
         self.assertEqual(record["tracks"][0]["length"], "5:12")
         self.assertEqual(record["tracks"][0]["writer"], "Composer One")
+        self.assertEqual(record["tracks"][0]["composer"], "Composer One")
         self.assertEqual(record["tracks"][1]["music"], "Composer Two")
+        self.assertEqual(record["tracks"][1]["writers"], "Composer Two")
+        self.assertEqual(record["tracks"][1]["lyricist"], "Lyricist Two")
         self.assertEqual(record["tracks"][2]["tracklist_index"], 2)
         self.assertEqual(record["tracks"][2]["track_number"], 1)
         self.assertEqual(record["tracks"][2]["note"], "alternate take")
         self.assertEqual(record["revision_id"], 20)
         self.assertEqual(record["revision_timestamp"], "2026-12-20T00:00:00Z")
         self.assertEqual(record["source_url"], "https://en.wikipedia.org/wiki/Example_Album")
+        self.assertEqual(record["source_license"], "CC BY-SA 4.0")
+        self.assertIn("revision 20", record["source_attribution"])
         self.assertIn("https://example.org/session", record["section_citations"]["Personnel"])
 
 
