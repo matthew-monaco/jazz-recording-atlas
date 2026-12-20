@@ -118,7 +118,7 @@ def best_artist_match(left: dict, right: dict) -> dict | None:
     for a in sorted(artist_names(left)):
         for b in sorted(artist_names(right)):
             ka, kb = key(a), key(b)
-            if not ka or not kb:
+            if not ka or not kb or not _distinctive_artist_name(a) or not _distinctive_artist_name(b):
                 continue
             token_score = len(set(ka.split()) & set(kb.split())) / max(len(set(ka.split())), len(set(kb.split())))
             score = max(token_score, SequenceMatcher(None, ka, kb).ratio())
