@@ -20,6 +20,19 @@ class DuplicateCandidateTests(unittest.TestCase):
         self.assertIn("artist_name_similarity", pairs[0]["evidence"])
         self.assertFalse(pairs[0]["mergeEligible"])
 
+    def test_fuzzy_candidates_include_explainable_title_and_artist_comparisons(self):
+        records = [
+            self.record("a", "Zat You Santa Claus?", 169, "2003", artist="Louis Armstrong"),
+            self.record("b", "Zat You Santa Clause", 170, "2003", artist="Louis Armstrng"),
+        ]
+        pair = candidate_pairs(records)[0]
+        self.assertEqual(pair["titleVariants"], {
+            "a": "Zat You Santa Claus?", "b": "Zat You Santa Clause"
+        })
+        self.assertEqual(pair["bestArtistNameMatch"]["left"], "Louis Armstrong")
+        self.assertEqual(pair["bestArtistNameMatch"]["right"], "Louis Armstrng")
+        self.assertGreaterEqual(pair["bestArtistNameMatch"]["similarity"], 0.88)
+
     def test_artist_credit_word_order_variant_is_recognized(self):
         records = [
             self.record("a", "Blue Bossa", 300, "1963", artist="Thelonious Monk"),
