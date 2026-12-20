@@ -160,7 +160,6 @@ FIELD_SOURCE_HIERARCHY = {
         "Institutional archives and specialist discographies",
         "Jazz Trio Database (covered piano-trio subset)",
         "Discogs track-specific or explicitly track-ranged credits",
-        "MusicBrainz recording artist credit (artist credit only, not full personnel)",
     ],
     "composerCredits": [
         "MusicBrainz work relationships and work credits",
