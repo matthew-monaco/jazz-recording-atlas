@@ -377,7 +377,7 @@ def import_credit(
          source_locator,confidence,assertion_status,notes)
         VALUES(?, 'recording', ?, 'performer_credit', ?, ?, ?, ?, 'medium', 'candidate', ?)""",
         (assertion_id, recording_id, json.dumps(assertion, ensure_ascii=False),
-         SOURCE_ID, release.get("source_url"),
+         SOURCE_ID, source_url,
          f"Release {release.get('discogs_release_id')}; track {track.get('position') or 'unspecified'}",
          "Matched by exact normalized title, duration within 3 seconds, and artist credit."),
     )
@@ -437,6 +437,7 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
         "SELECT entity_id FROM external_identifier WHERE entity_type='release' AND namespace='discogs-release' AND external_id=?",
         (discogs_id,),
     ).fetchone()
+    source_url = release.get("source_url") or f"https://www.discogs.com/release/{discogs_id}"
     release_id = existing_map[0] if existing_map else None
     if not release_id and catalog_number and label:
         possible = db.execute(
@@ -504,7 +505,7 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
                 confidence,assertion_status,notes)
                VALUES(?, 'release', ?, ?, ?, ?, ?, 'medium', 'candidate', ?)""",
             (stable_id(f"discogs-release-assertion:{field}", f"{discogs_id}:{value}"),
-             release_id, field, value, SOURCE_ID, release.get("source_url"),
+             release_id, field, value, SOURCE_ID, source_url,
              "Release-level metadata from the official Discogs monthly data dump."),
         )
     for tag_type, tags in (("genre", release.get("genres") or []), ("style", release.get("styles") or [])):
