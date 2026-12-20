@@ -168,3 +168,17 @@ The official CD-ROM feature page says a search can print up to 50 recording sess
 - TJD session-number documentation: https://lordisco.com/tjd/help/introduction.html
 
 The official product page still says CD-ROM Versions 19.0 and 20.0 may be available while supplies last, while the About page says all CD-ROMs are sold out. The publisher's contact page provides a form, phone, and postal address but no public bulk-data or licensing email address. A focused inquiry should ask whether any older disc remains available, whether it contains a machine-readable export, whether a project-specific export/research licence is possible, and what attribution/retention/redistribution terms apply. https://www.lordisco.com/about-tjd/
+## Dig That Lick / The Jazz Encyclopedia dataset
+
+This is a particularly promising *research corpus* for early jazz, but it is not currently an authorized bulk-ingestion source.
+
+The 2022 Jazz Ontology paper describes the underlying commercial *Encyclopedia of Jazz: The World's Greatest Jazz Collection* as a 500-CD collection covering jazz from 1917 to 1958. Its accompanying cleaned CSV contains 9,065 tracks, approximately 2,718 sessions, 6,255 distinct tunes, 898 bands, and detailed musician/instrument strings. The researchers say they cleaned fields and reconstructed truncated personnel/instrument strings with printed booklets. This could materially improve older-jazz session coverage, but the source strings also contain approximate dates, uncertain personnel/instrument alternatives, medleys, and other scope complications.
+
+- Research code and source description: https://github.com/ppquadrat/DigThatLick
+- Cleaned dataset location cited by the paper: https://osf.io/6jes7/
+- Jazz Ontology paper (CC BY 4.0 article): https://qmro.qmul.ac.uk/xmlui/bitstream/123456789/79687/2/Dixon%20The%20Jazz%20Ontology%202022%20Accepted.pdf
+- OSF terms and licensing rules: https://osf.io/terms-of-use/
+
+**Important rights distinction:** the paper is published under CC BY 4.0 and the Jazz Ontology is CC BY, but neither statement automatically licenses the underlying Jazz Encyclopedia CSV. OSF's terms say public content is reusable under the license applied by its administrator; if no license is applied, it should be treated as copyrighted by default. The GitHub repository itself does not specify a reuse license for the cleaned CSV. Therefore the Atlas importer is disabled by default and is not part of scheduled refreshes. It requires an explicit reuse-permission confirmation and a recorded permission reference before any local or network import.
+
+If permission is obtained, the importer retains original row/session locators, date precision and uncertainty, raw personnel/composer text, and candidate-only session/recording links. It must not auto-merge performances or promote uncertain personnel and date strings. The Jazz Ontology's CC BY license applies to the ontology/model, not to the source data.
