@@ -60,10 +60,6 @@ jobs:
         run: python scripts/ingest_jtd.py
       - name: Import release tracklists and later release appearances
         run: python scripts/ingest_release_history.py --artist-limit 100 --release-limit 100
-      - name: Import targeted BRIAN session discography evidence
-        run: python scripts/ingest_brian_discographies.py --input data/brian-discography-seeds.txt --db data/atlas.sqlite3 --delay 1
-      - name: Build specialist session evidence review queue
-        run: python scripts/audit_session_evidence.py --db data/atlas.sqlite3 --output session-evidence-review.json
       - name: Import Discogs release metadata and candidate performer credits
         if: inputs.import_discogs == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-discogs-import]'))
         env:
@@ -106,7 +102,6 @@ jobs:
             catalog-audit.json
             metadata-coverage.json
             duplicate-candidates.json
-            session-evidence-review.json
           if-no-files-found: error
           retention-days: 30
       - name: Verify exported catalog
