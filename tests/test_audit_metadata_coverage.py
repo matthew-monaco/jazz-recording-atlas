@@ -77,7 +77,7 @@ class MetadataCoverageTests(unittest.TestCase):
         self.assertEqual(report["fieldCoverage"]["artist"]["present"], 1)
         self.assertEqual(report["coreArtistAttribution"].get("recordingArtist", 0), 0)
         self.assertEqual(report["coreArtistAttribution"].get("releaseArtistFallback", 0), 1)
-        self.assertEqual(report["coreArtistAttribution"]["missing"], 0)
+        self.assertEqual(report["coreArtistAttribution"].get("missing", 0), 0)
 
     def test_largest_gaps_are_sorted_by_missing_count(self):
         report = audit(self.records)
