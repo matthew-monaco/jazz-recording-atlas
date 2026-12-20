@@ -76,5 +76,7 @@ class WikipediaSourceDiscoveryTests(unittest.TestCase):
         self.assertEqual(classify_url("https://www.billboard.com/charts/example"), "chart_and_trade")
         self.assertEqual(classify_url("https://www.allaboutjazz.com/example"), "specialist_press")
         self.assertEqual(classify_url("https://www.columbiajazz.com/example"), "label_or_artist")
+        self.assertEqual(classify_url("https://www.ripm.org/journal"), "periodical_index")
+        self.assertEqual(classify_url("https://www.rilm.org/"), "music_bibliography")
 if __name__ == "__main__":
     unittest.main()
