@@ -134,10 +134,9 @@ def parse_performance_line(line: str) -> dict | None:
     after_duration = re.search(r"\s[-–]\s*\d{1,2}:\d{2}[^()]*\(([^()]*)\)\s*$", body)
     if after_duration:
         composer = after_duration.group(1).strip() or None
-    else:
-        # Do not strip a lone parenthetical from a title: it may identify a
-        # distinct take, alternate title, or subtitle rather than a composer.
-        # Keep it in the source title so matching fails closed if uncertain.
+    # Do not strip a lone parenthetical from a title: it may identify a
+    # distinct take, alternate title, or subtitle rather than a composer.
+    # Keep it in the source title so matching fails closed if uncertain.
     title = re.sub(r"\s+", " ", title_part).strip(" -–")
     return {
         "track_position": position.lower(),
@@ -214,10 +213,9 @@ def parse_report_lines(lines: list[str], source_url: str) -> list[dict]:
                     current["leader"] = leader_match.group(1).strip()
                 continue
 
-        if last_track and re.search(r"\bon\s+[a-z](?:[-, ]|$)", line, re.I):
-            last_track.setdefault("performance_notes", []).append(line)
-        else:
-            current["notes"].append(line)
+        # Roster annotations such as 'X (ts) on a-c' apply to multiple
+        # performances. Keep them at session scope until positions are parsed.
+        current["notes"].append(line)
     finish()
     return sessions
 
@@ -260,7 +258,6 @@ def candidate_recording_matches(
     if not any(title_keys):
         return []
 
-    placeholders = ",".join("?" for _ in title_keys)
     rows = db.execute(
         f"SELECT id,canonical_title,recording_date FROM recording WHERE lower(canonical_title) IS NOT NULL"
     ).fetchall()
