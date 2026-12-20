@@ -23,6 +23,7 @@ class BrianDiscographyIngestionTests(unittest.TestCase):
         Label: Savoy</p>
         <p>Bill Barron (ldr), Bill Barron (ts), Ted Curson (t), Kenny Barron (p)</p>
         <p>a. | 01 | Blast Off - 9:36 (Bill Barron)</p>
+        <p>Savoy LP 12: MG 12160 - The Tenor Stylings Of Bill Barron</p>
         <p>b. | 02 | Fox Hunt - 7:06 (Bill Barron)</p>
         <p>Personnel is speculative.</p>
         </body></html>
@@ -35,6 +36,7 @@ class BrianDiscographyIngestionTests(unittest.TestCase):
         self.assertEqual(len(sessions[0]["tracks"]), 2)
         self.assertEqual(sessions[0]["tracks"][0]["source_track_title"], "Blast Off")
         self.assertEqual(sessions[0]["tracks"][0]["duration_ms"], 576000)
+        self.assertEqual(sessions[0]["tracks"][0]["issue_text"], ["Savoy LP 12: MG 12160 - The Tenor Stylings Of Bill Barron"])
         self.assertEqual(sessions[0]["confidence"], "low")
 
     def test_performance_line_composer_and_duration(self):
@@ -95,6 +97,8 @@ class BrianDiscographyIngestionTests(unittest.TestCase):
                 "source_track_title": "Blast Off",
                 "duration_ms": 576000,
                 "composer_text": "Bill Barron",
+                "matrix_text": "a-01",
+                "issue_text": ["Savoy LP 12: MG 12160"],
                 "line_number": 5,
             }],
         }
@@ -105,6 +109,9 @@ class BrianDiscographyIngestionTests(unittest.TestCase):
         self.assertEqual(db.execute("SELECT count(*) FROM source_assertion WHERE assertion_status='candidate'").fetchone()[0], 2)
         self.assertEqual(db.execute("SELECT count(*) FROM recording_credit WHERE recording_id='r1'").fetchone()[0], 1)
         self.assertEqual(db.execute("SELECT personnel_raw FROM recording_session").fetchone()[0], session["personnel_raw"])
+        track_row = db.execute("SELECT matrix_text,issue_text FROM recording_session_track").fetchone()
+        self.assertEqual(track_row[0], "a-01")
+        self.assertEqual(track_row[1], '["Savoy LP 12: MG 12160"]')
 
     def test_multi_track_roster_notes_stay_at_session_scope(self):
         lines = [
