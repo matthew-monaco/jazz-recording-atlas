@@ -1,3 +1,5 @@
+"""Tests import of MIT-licensed Jazz Trio Database metadata by MusicBrainz recording identifier."""
+
 import io
 import json
 import sqlite3
