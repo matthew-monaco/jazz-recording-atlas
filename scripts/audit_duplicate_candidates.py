@@ -49,7 +49,8 @@ def recording_dates_compatible(left: dict, right: dict) -> bool:
                 return date(parts[0], 1, 1), date(parts[0], 12, 31)
             if len(parts) == 2 and 1 <= parts[1] <= 12:
                 year, month = parts
-                return date(year, month, 1), date(year, month, __import__("calendar").monthrange(year, month)[1])
+                import calendar
+                return date(year, month, 1), date(year, month, calendar.monthrange(year, month)[1])
             if len(parts) == 3:
                 exact = date(parts[0], parts[1], parts[2])
                 return exact, exact
@@ -62,6 +63,7 @@ def recording_dates_compatible(left: dict, right: dict) -> bool:
         not left_interval or not right_interval
         or max(left_interval[0], right_interval[0]) <= min(left_interval[1], right_interval[1])
     )
+
 
 def take_signals(record: dict) -> set[str]:
     """Extract only explicit performance/session distinctions, not inferred takes."""
