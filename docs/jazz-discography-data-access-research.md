@@ -184,3 +184,18 @@ The 2022 Jazz Ontology paper describes the underlying commercial *Encyclopedia o
 If permission is obtained, the importer retains original row/session locators, date precision and uncertainty, raw personnel/composer text, and candidate-only session/recording links. It must not auto-merge performances or promote uncertain personnel and date strings. The Jazz Ontology's CC BY license applies to the ontology/model, not to the source data.
 
 If reuse rights are later confirmed, the importer requires both `--reuse-permission-confirmed` and `--permission-reference <license-or-written-permission-url>`. A local authorized CSV can be supplied with `--input`; downloading the pinned repository copy additionally requires `--allow-network`. The permission reference is stored in the source registry. The scheduled refresh does not pass these flags and therefore cannot import this dataset.
+
+### Institutional access lead: Rutgers University–Newark
+
+Rutgers University Libraries currently lists **The Jazz Discography** in its database catalogue and describes it as covering more than 200,000 jazz recording sessions from 1896 to the present. The database link routes through Rutgers' library proxy rather than a public direct URL, so I have not assumed that a non-affiliate can log in remotely or use it on-site without arranging access.
+
+The Institute of Jazz Studies is located on the fourth floor of the John Cotton Dana Library:
+
+- 185 University Avenue, Newark, NJ 07102
+- Reference: 973-353-5901
+- Circulation: 973-353-5161
+- Institute contact: ask_ijs@libraries.rutgers.edu
+- [Rutgers database listing](https://www.libraries.rutgers.edu/databases)
+- [Institute of Jazz Studies contact page](https://www.libraries.rutgers.edu/newark/visit-study/institute-jazz-studies/about-ijs/contact-ijs)
+
+This is a strong route for targeted TJD research and potentially for discovering related archival holdings. Before visiting, confirm whether non-Rutgers researchers can use TJD at an on-campus workstation, whether appointments are required, and what printing/export options the subscription permits. Do not assume that institutional access includes a bulk export.
