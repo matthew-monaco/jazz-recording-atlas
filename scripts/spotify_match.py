@@ -257,7 +257,10 @@ def match_one(
     isrc_match = bool(isrcs and candidate_isrc and candidate_isrc == isrcs[0])
     threshold = 0.88 if isrc_match else 0.92
     margin = 0.02 if isrc_match else 0.035
-    if best_score >= threshold and best_score - second_score >= margin:
+    # When MusicBrainz provides an ISRC, title/artist similarity alone cannot
+    # prove that Spotify returned the same recording/version. Keep non-exact
+    # ISRC candidates in review even when their textual score is very high.
+    if best_score >= threshold and best_score - second_score >= margin and (not isrcs or isrc_match):
         status = "matched"
     elif best_score >= 0.55:
         status = "needs_review"
@@ -283,7 +286,7 @@ def match_one(
 def run_matching(
     db: sqlite3.Connection, session: requests.Session, token: str,
     cache_path: Path, *, limit: int | None = None, pause: float = 0.25,
-) -> tuple[int, int]:
+) -> tuple[int, int, bool]:
     matches = load_cache(cache_path)
     apply_cache(db, matches)
     headers = {"Authorization": f"Bearer {token}"}
