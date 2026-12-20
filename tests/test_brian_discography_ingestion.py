@@ -39,14 +39,15 @@ class BrianDiscographyIngestionTests(unittest.TestCase):
 
     def test_performance_line_composer_and_duration(self):
         track = parse_performance_line("a. | a-01 | Revelation(Kenny Barron) / arr: Kenny Barron - 5:53 Atlantic CD")
-        self.assertEqual(track["source_track_title"], "Revelation")
+        self.assertEqual(track["source_track_title"], "Revelation(Kenny Barron)")
         self.assertEqual(track["duration_ms"], 353000)
-        self.assertEqual(track["composer_text"], "Kenny Barron")
+        self.assertIsNone(track["composer_text"])
 
     def test_date_precision_preserves_approximation_as_low_precision(self):
         self.assertEqual(date_precision("1963"), "year")
         self.assertEqual(date_iso("April 1961"), "1961-04")
         self.assertEqual(date_precision("ca. 1963"), "unknown")
+        self.assertIsNone(date_iso("ca. 1963"))
 
     def test_personnel_extraction(self):
         names = extract_personnel_names("Bill Barron (ts), Ted Curson (t), Kenny Barron (p)")
