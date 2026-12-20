@@ -141,16 +141,18 @@ def fetch_csv(url: str = CSV_URL, session: requests.Session | None = None) -> st
     return response.text
 
 
-def register_source(db: sqlite3.Connection) -> None:
+def register_source(db: sqlite3.Connection, permission_reference: str) -> None:
+    if not permission_reference or not permission_reference.strip():
+        raise PermissionError('A written reuse-permission reference is required before importing the Jazz Encyclopedia dataset.')
     db.execute(
         """INSERT OR IGNORE INTO source
         (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
         VALUES(?,?,?,?,?,?,?,?)""",
         (
             SOURCE_ID, "Dig That Lick - Jazz Encyclopedia cleaned metadata", "database",
-            REPO_URL, "Unspecified in source repository", OSF_URL,
+            REPO_URL, "Reuse permission confirmed by explicit reference", OSF_URL,
             "Dig That Lick / The Jazz Ontology; Proutskova et al., Web Semantics 74 (2022), 100735.",
-            "Cleaned Jazz Encyclopedia CSV mirror pinned to repository revision. Dataset license is not specified in the repository; attribution, source URLs, and raw text are retained. Personnel alternatives and approximate dates remain uncertain candidate evidence.",
+            f"Cleaned Jazz Encyclopedia CSV mirror pinned to repository revision. Reuse permission reference: {permission_reference}. Attribution, source URLs, and raw text are retained. Personnel alternatives and approximate dates remain uncertain candidate evidence.",
         ),
     )
 
@@ -179,8 +181,8 @@ def valid_track_row(row: dict[str, str]) -> bool:
                 and (row.get("Title") or "").strip())
 
 
-def import_csv_text(db: sqlite3.Connection, csv_text: str) -> dict[str, int]:
-    register_source(db)
+def import_csv_text(db: sqlite3.Connection, csv_text: str, permission_reference: str) -> dict[str, int]:
+    register_source(db, permission_reference)
     reader = csv.DictReader(io.StringIO(csv_text))
     rows = [row for row in reader if valid_track_row(row)]
     box_numbers = sorted({row["Boxnumber"].strip() for row in rows})
