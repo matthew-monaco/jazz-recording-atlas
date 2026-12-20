@@ -13,7 +13,7 @@ class MetadataCoverageTests(unittest.TestCase):
                 "recordingDate": {"value": "1957-09-15", "precision": "day"},
                 "earliestReleaseDate": {"value": "1958", "precision": "year"},
                 "durationSeconds": 640,
-                "credits": [{"creditType": "performer", "name": "John Coltrane"}],
+                "credits": [{"creditType": "performer", "name": "John Coltrane", "instruments": ["Tenor Saxophone"], "sourceEvidence": [{"source": "Jazz Discography Project"}]}],
                 "works": [{"credits": [{"role": "composer", "name": "John Coltrane"}]}],
                 "releaseAppearances": [{"label": "Blue Note", "catalogNumber": "BLP 1577", "format": "LP", "country": "US"}],
                 "genres": ["hard bop"], "provenance": ["MusicBrainz", "Discogs"],
@@ -35,6 +35,10 @@ class MetadataCoverageTests(unittest.TestCase):
         self.assertEqual(fields["recordingDate"]["present"], 1)
         self.assertEqual(fields["recordingDate"]["missing"], 1)
         self.assertEqual(fields["performerCredits"]["coveragePercent"], 50.0)
+        self.assertEqual(fields["evidencedPerformerCredits"]["present"], 1)
+        self.assertEqual(fields["instrumentCredits"]["present"], 1)
+        self.assertEqual(fields["recordingLocation"]["missing"], 2)
+        self.assertEqual(fields["recordingVenueOrStudio"]["missing"], 2)
         self.assertEqual(fields["label"]["present"], 1)
         self.assertEqual(fields["catalogNumber"]["present"], 1)
         self.assertEqual(fields["format"]["present"], 1)
