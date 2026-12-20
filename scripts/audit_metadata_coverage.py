@@ -93,9 +93,19 @@ def audit(records: list[dict]) -> dict:
     fields = {name: coverage(records, name, getter) for name, getter in checks.items()}
 
     by_source = Counter()
+    field_source_records: dict[str, dict[str, set[str]]] = {}
     for record in records:
         for source in set(record.get("provenance") or []):
             by_source[source] += 1
+        for evidence in record.get("fieldEvidence") or []:
+            field = evidence.get("field")
+            source = evidence.get("source")
+            if field and source:
+                field_source_records.setdefault(field, {}).setdefault(source, set()).add(record["id"])
+    field_source_coverage = {
+        field: {source: len(ids) for source, ids in sorted(sources.items())}
+        for field, sources in sorted(field_source_records.items())
+    }
 
     date_precision = Counter(
         (r.get("recordingDate") or {}).get("precision") or "unknown" for r in records
@@ -113,6 +123,7 @@ def audit(records: list[dict]) -> dict:
         "fieldCoverage": fields,
         "largestGaps": priorities,
         "sourceRecordCoverage": dict(sorted(by_source.items())),
+        "fieldSourceRecordCoverage": field_source_coverage,
         "recordingDatePrecision": dict(date_precision),
         "earliestReleaseDatePrecision": dict(release_precision),
         "notes": [
