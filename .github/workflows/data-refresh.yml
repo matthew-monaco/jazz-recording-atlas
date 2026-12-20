@@ -20,6 +20,7 @@ on:
       - "scripts/ingest_musicbrainz.py"
       - "scripts/merge_catalog_exports.py"
       - "scripts/ingest_musicbrainz_jazz_tag.py"
+      - "scripts/ingest_dig_that_lick_100_years.py"
       - "scripts/collect_wikipedia_album_metadata.py"
       - "scripts/ingest_wikipedia_album_metadata.py"
       - "data/wikipedia-album-seeds.txt"
@@ -76,6 +77,8 @@ jobs:
         run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200
       - name: Expand recording inventory from the MusicBrainz jazz-tag index
         run: python scripts/ingest_musicbrainz_jazz_tag.py --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 1000
+      - name: Ingest Dig That Lick 100 Years track-level session candidates
+        run: python scripts/ingest_dig_that_lick_100_years.py --db data/atlas.sqlite3
       - name: Enrich piano-trio recordings and session personnel from JTD
         run: python scripts/ingest_jtd.py
       - name: Import release tracklists and later release appearances
