@@ -37,6 +37,22 @@ class DuplicateCandidateTests(unittest.TestCase):
         self.assertEqual(pair["classification"],"high_confidence_duplicate")
         self.assertTrue(pair["mergeEligible"])
 
+    def test_partial_session_dates_are_compared_at_their_precision(self):
+        ids=[{"namespace":"isrc","value":"USAAA0000003"}]
+        records=[
+            self.record("a","Blue Bossa",300,"1963",ids=ids,recordingDate={"value":"1958","precision":"year"}),
+            self.record("b","Blue Bossa",301,"1964",ids=ids,recordingDate={"value":"1958-06-14","precision":"day"}),
+        ]
+        self.assertEqual(candidate_pairs(records)[0]["classification"],"high_confidence_duplicate")
+
+    def test_different_partial_session_dates_still_block_auto_merge(self):
+        ids=[{"namespace":"isrc","value":"USAAA0000004"}]
+        records=[
+            self.record("a","Blue Bossa",300,"1963",ids=ids,recordingDate={"value":"1958-05","precision":"month"}),
+            self.record("b","Blue Bossa",301,"1964",ids=ids,recordingDate={"value":"1958-06-14","precision":"day"}),
+        ]
+        self.assertEqual(candidate_pairs(records)[0]["classification"],"strong_identifier_candidate")
+
     def test_conflicting_recording_session_dates_prevent_auto_merge(self):
         ids=[{"namespace":"isrc","value":"USAAA0000002"}]
         records=[
