@@ -112,13 +112,38 @@ const sortedReleaseAppearancesFor = (recording: Recording) =>
     a.discNumber - b.discNumber || a.trackNumber - b.trackNumber
   );
 
-const firstReleaseAppearanceFor = (recording: Recording) =>
-  sortedReleaseAppearancesFor(recording).find(appearance => Boolean(appearance.date)) ?? null;
+const releaseDateInterval = (appearance: ReleaseAppearance): [string, string] | null => {
+  if (!appearance.date) return null;
+  const parts = appearance.date.split("-");
+  if (parts.length < 1 || parts.length > 3 || !/^\\d{4}$/.test(parts[0])) return null;
+  const year = parts[0];
+  if (parts.length === 1 || appearance.datePrecision === "year") return [year + "-01-01", year + "-12-31"];
+  if (!/^\\d{2}$/.test(parts[1]) || Number(parts[1]) < 1 || Number(parts[1]) > 12) return null;
+  const month = parts[1];
+  if (parts.length === 2 || appearance.datePrecision === "month") {
+    const lastDay = new Date(Date.UTC(Number(year), Number(month), 0)).getUTCDate();
+    return [year + "-" + month + "-01", year + "-" + month + "-" + String(lastDay).padStart(2, "0")];
+  }
+  if (!/^\\d{2}$/.test(parts[2])) return null;
+  const exact = year + "-" + month + "-" + parts[2];
+  return [exact, exact];
+};
+
+const firstReleaseAppearanceFor = (recording: Recording) => {
+  const dated = sortedReleaseAppearancesFor(recording)
+    .map(appearance => ({ appearance, interval: releaseDateInterval(appearance) }))
+    .filter((item): item is { appearance: ReleaseAppearance; interval: [string, string] } => item.interval !== null);
+  // A partial date can overlap another release's date. Only call an album
+  // "first" when its entire possible date range precedes every other one.
+  return dated.find(candidate =>
+    dated.every(other => other === candidate || candidate.interval[1] < other.interval[0])
+  )?.appearance ?? null;
+};
 
 const laterReleaseAppearancesFor = (recording: Recording) => {
   const appearances = sortedReleaseAppearancesFor(recording);
-  const firstKnown = appearances.findIndex(appearance => Boolean(appearance.date));
-  return firstKnown < 0 ? appearances : appearances.filter((_, index) => index !== firstKnown);
+  const first = firstReleaseAppearanceFor(recording);
+  return first ? appearances.filter(appearance => appearance !== first) : appearances;
 };
 
 const recordingYearLabel = (recording: Recording) => {
@@ -315,13 +340,13 @@ export default function App() {
           <div className="record-main">
             <h3><button className="record-title-link" onClick={() => { setSelectedRecording(r); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-label={"View recording details for " + r.title}>{r.title} <span className="recording-year">({recordingYearLabel(r)})</span><span aria-hidden="true"> ↗</span></button></h3>
             <p className="record-artist"><span className="credit-label">ALBUM ARTIST</span>{albumArtists.map(c => c.name).join(" / ") || "Artist not listed"}</p>
-            <p className="record-first-appearance"><span className="credit-label">FIRST ALBUM APPEARANCE</span>{firstAppearance ? <>{firstAppearance.title} ({releaseYearLabel(firstAppearance.date)})</> : r.earliestReleaseDate.value ? <>Album title unavailable ({releaseYearLabel(r.earliestReleaseDate.value)})</> : "Not yet documented"}</p>
+            <p className="record-first-appearance"><span className="credit-label">FIRST ALBUM APPEARANCE</span>{firstAppearance ? <>{firstAppearance.title} ({releaseYearLabel(firstAppearance.date)})</> : r.releaseAppearances?.length ? "Chronology unclear from overlapping or incomplete release dates" : r.earliestReleaseDate.value ? <>Album title unavailable ({releaseYearLabel(r.earliestReleaseDate.value)})</> : "Not yet documented"}</p>
             {(composers.length > 0 || lyricists.length > 0) && <p className="record-composers"><span className="credit-label">COMPOSER{composers.length === 1 ? "" : "S"}</span>{composers.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(" · ") || "Not listed"}</p>}
             <p className="record-lyricists"><span className="credit-label">LYRICIST</span>{lyricists.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(" · ") || "Not listed"}</p>
             <p className="record-personnel"><span className="credit-label">PERSONNEL</span>{performers.length ? performers.map((credit, index) => <span key={credit.personId + ":" + index}>{index ? " · " : ""}{personLink(credit.personId, credit.name, (credit.lifeDates ? " " + credit.lifeDates : "") + (credit.instruments.length ? ", " + credit.instruments.join(", ") : "") + (credit.sourceStatus === "candidate" ? " · candidate" : ""))}</span>) : "Personnel pending"}{arrangers.length > 0 ? <span className="record-arrangers"> · Arranger: {arrangers.map(credit => credit.name).join(", ")}</span> : null}</p>
             {hasMoreInfo && <details className="track-more-info">
               <summary>More information</summary>
-              {laterAppearances.length > 0 && <section><h4>{firstAppearance ? "Later album appearances" : "Album appearances · release chronology unknown"}</h4><ul>{laterAppearances.map(appearance => <li key={appearance.releaseId + ":" + appearance.discNumber + ":" + appearance.trackNumber}>
+              {laterAppearances.length > 0 && <section><h4>{firstAppearance ? "Later album appearances" : "Album appearances · chronology unclear"}</h4><ul>{laterAppearances.map(appearance => <li key={appearance.releaseId + ":" + appearance.discNumber + ":" + appearance.trackNumber}>
                 <b>{appearance.title}</b> ({releaseYearLabel(appearance.date)}){appearance.label ? " · " + appearance.label : ""}{appearance.catalogNumber ? " · " + appearance.catalogNumber : ""}{appearance.format ? " · " + appearance.format : ""}{appearance.country ? " · " + appearance.country : ""} · Disc {appearance.discNumber}, track {appearance.trackNumber}{appearance.trackTitle && appearance.trackTitle !== r.title ? " · listed as “" + appearance.trackTitle + "”" : ""}
               </li>)}</ul></section>}
               {producers.length > 0 && <section><h4>Producer credits</h4><p>{[...new Set(producers)].join(" · ")}</p></section>}{engineers.length > 0 && <section><h4>Engineering credits</h4><p>{[...new Set(engineers)].join(" · ")}</p></section>}
