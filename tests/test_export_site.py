@@ -95,7 +95,7 @@ class ExportSearchMetadataTests(unittest.TestCase):
 
 
 
-    def test_export_includes_discogs_release_metadata_and_tags(self):
+    def test_export_includes_discogs_release_metadata_tags_labels_identifiers_and_evidence(self):
         from scripts.ingest_discogs import SOURCE_ID, stable_id
         self.db.execute(
             "INSERT INTO source(id,name,source_type) VALUES(?,?,?)",
