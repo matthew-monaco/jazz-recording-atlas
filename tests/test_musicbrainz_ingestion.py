@@ -1,3 +1,5 @@
+"""Tests MusicBrainz starter-catalog search, parsing, provenance, and conservative candidate creation."""
+
 import sqlite3
 import unittest
 from unittest.mock import Mock, patch
