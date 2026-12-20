@@ -204,11 +204,12 @@ class MusicBrainzIngestionTests(unittest.TestCase):
         track_b = "6rqhFgbbKAM0q08w2f6l5q"
         recording = {
             "relations": [
-                {"target-type": "url", "url": {"resource": f"https://open.spotify.com/track/{track_a}?si=abc"}},
-                {"target-type": "url", "url": {"resource": f"https://open.spotify.com/intl-us/track/{track_b}"}},
-                {"target-type": "url", "url": {"resource": f"spotify:track:{track_a}"}},
+                {"target-type": "url", "type": "free streaming", "url": {"resource": f"https://open.spotify.com/track/{track_a}?si=abc"}},
+                {"target-type": "url", "type": "streaming", "url": {"resource": f"https://open.spotify.com/intl-us/track/{track_b}"}},
+                {"target-type": "url", "type": "free streaming", "url": {"resource": f"spotify:track:{track_a}"}},
                 {"target-type": "url", "url": {"resource": "https://open.spotify.com/album/1234567890123456789012"}},
-                {"target-type": "url", "url": {"resource": "https://example.org/track/1234567890123456789012"}},
+                {"target-type": "url", "type": "official homepage", "url": {"resource": f"https://open.spotify.com/track/{track_a}"}},
+                {"target-type": "url", "type": "free streaming", "url": {"resource": "https://example.org/track/1234567890123456789012"}},
                 {"target-type": "recording", "url": {"resource": f"https://open.spotify.com/track/{track_a}"}},
             ],
         }
@@ -222,7 +223,7 @@ class MusicBrainzIngestionTests(unittest.TestCase):
         track_id = "4iV5W9uYEdYUVa79Axb7Rh"
         count = import_recording_spotify_links(
             db, "r-spotify", "recording-mbid",
-            {"relations": [{"target-type": "url", "url": {"resource": f"https://open.spotify.com/track/{track_id}"}}]},
+            {"relations": [{"target-type": "url", "type": "free streaming", "url": {"resource": f"https://open.spotify.com/track/{track_id}"}}]},
         )
         self.assertEqual(count, 1)
         self.assertEqual(
