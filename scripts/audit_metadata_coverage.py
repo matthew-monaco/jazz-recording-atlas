@@ -47,9 +47,19 @@ def audit(records: list[dict]) -> dict:
         "recordingDate": lambda r: (r.get("recordingDate") or {}).get("value"),
         "earliestReleaseDate": lambda r: (r.get("earliestReleaseDate") or {}).get("value"),
         "duration": lambda r: r.get("durationSeconds"),
+        "recordingLocation": lambda r: (r.get("recordingSession") or {}).get("location"),
+        "recordingVenueOrStudio": lambda r: (r.get("recordingSession") or {}).get("venue") or (r.get("recordingSession") or {}).get("studio"),
         "performerCredits": lambda r: [
             c for c in (r.get("credits") or [])
             if c.get("creditType") in {"performer", "leader"}
+        ],
+        "evidencedPerformerCredits": lambda r: [
+            c for c in (r.get("credits") or [])
+            if c.get("creditType") in {"performer", "leader"} and c.get("sourceEvidence")
+        ],
+        "instrumentCredits": lambda r: [
+            c for c in (r.get("credits") or [])
+            if c.get("creditType") in {"performer", "leader"} and c.get("instruments")
         ],
         "composerCredits": lambda r: [
             c for w in (r.get("works") or []) for c in (w.get("credits") or [])
@@ -60,6 +70,9 @@ def audit(records: list[dict]) -> dict:
             if c.get("role") == "lyricist"
         ] or [c for c in (r.get("credits") or []) if c.get("creditType") == "lyricist"],
         "releaseAppearances": lambda r: r.get("releaseAppearances"),
+        "releaseTrackPositions": lambda r: [
+            a for a in (r.get("releaseAppearances") or []) if has_value(a.get("position"))
+        ],
         "label": lambda r: r.get("label") or any(
             has_value(a.get("label")) for a in (r.get("releaseAppearances") or [])
         ),
