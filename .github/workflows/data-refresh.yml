@@ -60,7 +60,7 @@ jobs:
         run: python scripts/ingest_jtd.py
       - name: Import release tracklists and later release appearances
         run: python scripts/ingest_release_history.py --artist-limit 100 --release-limit 100
-      - name: Import candidate performer credits from the Discogs monthly release dump
+      - name: Import Discogs release metadata and candidate performer credits
         if: inputs.import_discogs == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-discogs-import]'))
         env:
           DISCOGS_LIMIT: ${{ inputs.discogs_limit }}
@@ -91,7 +91,7 @@ jobs:
       - name: Audit catalog coverage and quality
         run: python scripts/audit_catalog.py --input src/recordings.json --output catalog-audit.json
       - name: Audit field-level metadata coverage
-        run: python scripts/audit_metadata_coverage.py --input src/recordings.json --output metadata-coverage.json
+        run: python scripts/audit_metadata_coverage.py --input src/recordings.json --db data/atlas.sqlite3 --output metadata-coverage.json
       - name: Build take-aware duplicate review queue
         run: python scripts/audit_duplicate_candidates.py --input src/recordings.json --output duplicate-candidates.json
       - name: Publish catalog review reports

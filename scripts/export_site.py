@@ -14,10 +14,67 @@ def aliases_for(db: sqlite3.Connection, person_id: str) -> list[str]:
     )]
 
 
+
+def field_evidence_for(db: sqlite3.Connection, entity_type: str, entity_id: str, cache: dict | None = None) -> list[dict]:
+    """Export field-specific source assertions without promoting candidate values."""
+    cache_key = (entity_type, entity_id)
+    if cache is not None and cache_key in cache:
+        return cache[cache_key]
+    rows = db.execute(
+        """SELECT sa.field_name,sa.asserted_value,sa.source_url,sa.source_locator,
+                  sa.confidence,sa.assertion_status,sa.observed_at,sa.notes,s.name AS source
+           FROM source_assertion sa JOIN source s ON s.id=sa.source_id
+           WHERE sa.entity_type=? AND sa.entity_id=?
+           ORDER BY sa.field_name,s.name,sa.observed_at""",
+        (entity_type, entity_id),
+    )
+    result = [
+        {
+            "field": row["field_name"], "value": row["asserted_value"],
+            "source": row["source"], "url": row["source_url"],
+            "locator": row["source_locator"], "confidence": row["confidence"],
+            "status": row["assertion_status"], "observedAt": row["observed_at"],
+            "notes": row["notes"],
+        }
+        for row in rows
+    ]
+    if cache is not None:
+        cache[cache_key] = result
+    return result
+
+
 def life_dates(birth: str | None, death: str | None) -> str:
     if not birth and not death:
         return ""
     return "(" + (birth or "????")[:4] + "–" + (death or "")[:4] + ")"
+
+
+def release_labels_for(db: sqlite3.Connection, release_id: str, cache: dict) -> list[dict]:
+    if release_id not in cache:
+        cache[release_id] = [
+            {"name": row[0], "catalogNumber": row[1], "discogsLabelId": row[2], "source": row[3]}
+            for row in db.execute(
+                """SELECT rl.name,rl.catalog_number,rl.discogs_label_id,s.name
+                   FROM release_label rl LEFT JOIN source s ON s.id=rl.source_id
+                   WHERE rl.release_id=? ORDER BY rl.name COLLATE NOCASE,rl.catalog_number""",
+                (release_id,),
+            )
+        ]
+    return cache[release_id]
+
+
+def release_identifiers_for(db: sqlite3.Connection, release_id: str, cache: dict) -> list[dict]:
+    if release_id not in cache:
+        cache[release_id] = [
+            {"type": row[0], "value": row[1], "description": row[2], "source": row[3]}
+            for row in db.execute(
+                """SELECT ri.identifier_type,ri.value,ri.description,s.name
+                   FROM release_identifier ri LEFT JOIN source s ON s.id=ri.source_id
+                   WHERE ri.release_id=? ORDER BY ri.identifier_type,ri.value""",
+                (release_id,),
+            )
+        ]
+    return cache[release_id]
 
 
 def credit_evidence_for(db: sqlite3.Connection, recording_id: str, person_id: str, credited_as: str | None, role_note: str | None) -> list[dict]:
@@ -80,6 +137,9 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
     statuses = ("verified", "needs_review", "candidate") if include_candidates else ("verified",)
     marks = ",".join("?" for _ in statuses)
     output = []
+    release_label_cache = {}
+    release_identifier_cache = {}
+    release_field_evidence_cache = {}
     recordings = db.execute(
         "SELECT r.*,g.name AS group_name FROM recording r "
         "LEFT JOIN musical_group g ON g.id=r.group_id "
@@ -179,6 +239,12 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
         release_appearances = [
             {
                 "releaseId": item["release_id"], "title": item["release_title"],
+                "position": item["position"],
+                "genres": item["genres"].split("|") if item["genres"] else [],
+                "styles": item["styles"].split("|") if item["styles"] else [],
+                "labels": release_labels_for(db, item["release_id"], release_label_cache),
+                "identifiers": release_identifiers_for(db, item["release_id"], release_identifier_cache),
+                "fieldEvidence": field_evidence_for(db, "release", item["release_id"], release_field_evidence_cache),
                 "date": item["release_date"], "datePrecision": item["release_date_precision"],
                 "label": item["release_label"], "catalogNumber": item["catalog_number"],
                 "format": item["release_format"], "country": item["country"],
@@ -190,7 +256,9 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                 """SELECT r.id AS release_id,r.title AS release_title,r.release_date,
                           r.release_date_precision,r.label AS release_label,r.catalog_number,
                           r.format AS release_format,r.country,rt.disc_number,rt.track_number,
-                          rt.track_title,rt.duration_ms
+                          rt.track_title,rt.duration_ms,rt.position,
+                          (SELECT GROUP_CONCAT(tag, '|') FROM release_tag WHERE release_id=r.id AND tag_type='genre') AS genres,
+                          (SELECT GROUP_CONCAT(tag, '|') FROM release_tag WHERE release_id=r.id AND tag_type='style') AS styles
                    FROM release_track rt JOIN release r ON r.id=rt.release_id
                    WHERE rt.recording_id=?
                    ORDER BY CASE WHEN r.release_date IS NULL THEN 1 ELSE 0 END,
@@ -201,6 +269,7 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
 
         output.append({
             "id": row["id"],
+            "fieldEvidence": field_evidence_for(db, "recording", row["id"]),
             "releaseAppearances": release_appearances,
             "externalIdentifiers": external_identifiers,
             "title": row["canonical_title"],

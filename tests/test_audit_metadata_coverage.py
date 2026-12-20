@@ -1,6 +1,8 @@
+import sqlite3
 import unittest
+from pathlib import Path
 
-from scripts.audit_metadata_coverage import audit
+from scripts.audit_metadata_coverage import audit, audit_database
 
 
 class MetadataCoverageTests(unittest.TestCase):
@@ -11,11 +13,12 @@ class MetadataCoverageTests(unittest.TestCase):
                 "recordingDate": {"value": "1957-09-15", "precision": "day"},
                 "earliestReleaseDate": {"value": "1958", "precision": "year"},
                 "durationSeconds": 640,
-                "credits": [{"creditType": "performer", "name": "John Coltrane"}],
+                "credits": [{"creditType": "performer", "name": "John Coltrane", "instruments": ["Tenor Saxophone"], "sourceEvidence": [{"source": "Jazz Discography Project"}]}],
                 "works": [{"credits": [{"role": "composer", "name": "John Coltrane"}]}],
-                "releaseAppearances": [{"label": "Blue Note", "catalogNumber": "BLP 1577", "format": "LP", "country": "US"}],
+                "releaseAppearances": [{"label": "Blue Note", "catalogNumber": "BLP 1577", "format": "LP", "country": "US", "fieldEvidence": [{"field": "label", "source": "Discogs"}]}],
                 "genres": ["hard bop"], "provenance": ["MusicBrainz", "Discogs"],
                 "spotify": {"status": "matched", "trackId": "abc"},
+                "fieldEvidence": [{"field": "performer_credit", "source": "Jazz Discography Project"}],
             },
             {
                 "id": "r2", "title": "Naima",
@@ -33,6 +36,16 @@ class MetadataCoverageTests(unittest.TestCase):
         self.assertEqual(fields["recordingDate"]["present"], 1)
         self.assertEqual(fields["recordingDate"]["missing"], 1)
         self.assertEqual(fields["performerCredits"]["coveragePercent"], 50.0)
+        self.assertEqual(fields["evidencedPerformerCredits"]["present"], 1)
+        self.assertEqual(fields["instrumentCredits"]["present"], 1)
+        self.assertEqual(fields["recordingLocation"]["missing"], 2)
+        self.assertEqual(fields["recordingVenueOrStudio"]["missing"], 2)
+        self.assertEqual(fields["recordingDate"]["sourcePriority"][0]["sourceId"], "sessionography")
+        self.assertEqual(fields["recordingDate"]["sourcePriority"][0]["status"], "planned")
+        self.assertEqual(fields["recordingDate"]["sourcePriority"][2]["sourceId"], "jazz-trio-database")
+        self.assertEqual(fields["recordingDate"]["sourcePriority"][2]["status"], "integrated")
+        self.assertNotIn("discogs-data-dump", [s["sourceId"] for s in fields["recordingDate"]["sourcePriority"]])
+        self.assertEqual(fields["label"]["sourcePriority"][0]["sourceId"], "musicbrainz-core")
         self.assertEqual(fields["label"]["present"], 1)
         self.assertEqual(fields["catalogNumber"]["present"], 1)
         self.assertEqual(fields["format"]["present"], 1)
@@ -48,6 +61,43 @@ class MetadataCoverageTests(unittest.TestCase):
         report = audit(self.records)
         self.assertEqual(report["sourceRecordCoverage"]["MusicBrainz"], 2)
         self.assertEqual(report["sourceRecordCoverage"]["Discogs"], 1)
+        self.assertEqual(report["fieldSourceRecordCoverage"]["performer_credit"]["Jazz Discography Project"], 1)
+        self.assertEqual(report["fieldSourceRecordCoverage"]["label"]["Discogs"], 1)
+
+
+
+    def test_database_audit_reports_field_values_and_source_assertions(self):
+        db = sqlite3.connect(":memory:")
+        schema = Path(__file__).resolve().parents[1] / "data" / "schema.sql"
+        db.executescript(schema.read_text(encoding="utf-8"))
+        db.execute("INSERT INTO source(id,name,source_type) VALUES('mb','MusicBrainz','database')")
+        db.execute("INSERT INTO source(id,name,source_type) VALUES('dg','Discogs','database')")
+        db.execute("INSERT INTO recording(id,canonical_title,recording_date,duration_ms) VALUES('r1','Blue Train','1957-09-15',640000)")
+        db.execute("INSERT INTO recording(id,canonical_title) VALUES('r2','Naima')")
+        db.execute(
+            """INSERT INTO source_assertion
+               (id,entity_type,entity_id,field_name,asserted_value,source_id)
+               VALUES('a1','recording','r1','duration_ms','640000','mb')"""
+        )
+        db.execute(
+            """INSERT INTO source_assertion
+               (id,entity_type,entity_id,field_name,asserted_value,source_id)
+               VALUES('a2','recording','r1','recording_date','1957-09-15','dg')"""
+        )
+        report = audit_database(db)
+        self.assertEqual(report["recordingDate"]["populatedEntities"], 1)
+        self.assertEqual(report["recordingDate"]["assertionsBySource"]["Discogs"], 1)
+        self.assertEqual(report["duration"]["populatedWithoutFieldAssertion"], 0)
+        self.assertEqual(report["performerCredits"]["missingEntities"], 2)
+        db.execute(
+            """INSERT INTO source_assertion
+               (id,entity_type,entity_id,field_name,asserted_value,source_id)
+               VALUES('a3','recording','r2','performer_credit','candidate credit','dg')"""
+        )
+        report = audit_database(db)
+        self.assertEqual(report["performerCredits"]["assertedButNotPopulated"], 1)
+        self.assertEqual(report["recordingDate"]["preferredSources"][0]["sourceId"], "sessionography")
+        db.close()
 
     def test_empty_or_malformed_catalog_is_rejected(self):
         with self.assertRaises(ValueError):

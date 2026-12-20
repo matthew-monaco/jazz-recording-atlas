@@ -312,6 +312,7 @@ def import_credit(
     credit: dict,
     person_index: dict[str, set[str]],
 ) -> int:
+    source_url = release.get("source_url") or f"https://www.discogs.com/release/{release.get('discogs_release_id')}"
     role = (credit.get("role") or "").strip()
     instruments = instrument_names(role)
     if not instruments:
@@ -377,11 +378,275 @@ def import_credit(
          source_locator,confidence,assertion_status,notes)
         VALUES(?, 'recording', ?, 'performer_credit', ?, ?, ?, ?, 'medium', 'candidate', ?)""",
         (assertion_id, recording_id, json.dumps(assertion, ensure_ascii=False),
-         SOURCE_ID, release.get("source_url"),
+         SOURCE_ID, source_url,
          f"Release {release.get('discogs_release_id')}; track {track.get('position') or 'unspecified'}",
          "Matched by exact normalized title, duration within 3 seconds, and artist credit."),
     )
     return 1
+
+
+
+
+def discogs_release_date(release: dict) -> tuple[str | None, str]:
+    """Return a conservative ISO release date and its actual precision."""
+    value = str(release.get("released") or "").strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        try:
+            datetime.strptime(value, "%Y-%m-%d")
+            return value, "day"
+        except ValueError:
+            pass
+    if re.fullmatch(r"\d{4}-\d{2}", value):
+        try:
+            datetime.strptime(value, "%Y-%m")
+            return value, "month"
+        except ValueError:
+            pass
+    year = str(release.get("year") or value[:4]).strip()
+    if re.fullmatch(r"\d{4}", year) and 1000 <= int(year) <= 2100:
+        return year, "year"
+    return None, "unknown"
+
+
+def discogs_format_text(release: dict) -> str | None:
+    parts = []
+    for item in release.get("formats") or []:
+        name = str(item.get("name") or "").strip()
+        descriptions = [str(value).strip() for value in item.get("descriptions") or [] if str(value).strip()]
+        combined = ", ".join([name, *descriptions]).strip(", ")
+        quantity = str(item.get("quantity") or "").strip()
+        if combined and quantity and quantity != "1":
+            combined = f"{quantity} x {combined}"
+        if combined and combined not in parts:
+            parts.append(combined)
+    return " / ".join(parts) or None
+
+
+def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None:
+    """Persist Discogs release facts separately from recording-level facts."""
+    discogs_id = str(release.get("discogs_release_id") or "").strip()
+    title = str(release.get("title") or "").strip()
+    if not discogs_id or not title:
+        return None
+    release_date, precision = discogs_release_date(release)
+    labels = release.get("labels") or []
+    label = next((str(item.get("name")).strip() for item in labels if item.get("name")), None)
+    catalog_number = next((str(item.get("catalog_number")).strip() for item in labels if item.get("catalog_number")), None)
+    format_text = discogs_format_text(release)
+    country = str(release.get("country") or "").strip() or None
+    existing_map = db.execute(
+        "SELECT entity_id FROM external_identifier WHERE entity_type='release' AND namespace='discogs-release' AND external_id=?",
+        (discogs_id,),
+    ).fetchone()
+    source_url = release.get("source_url") or f"https://www.discogs.com/release/{discogs_id}"
+    release_id = existing_map[0] if existing_map else None
+    if not release_id and catalog_number and label:
+        possible = db.execute(
+            """SELECT id,title,label,country FROM release
+               WHERE catalog_number=? AND discogs_release_id IS NULL""",
+            (catalog_number,),
+        ).fetchall()
+        matches = [
+            row for row in possible
+            if normalize_name(row[1]) == normalize_name(title)
+            and normalize_name(row[2]) == normalize_name(label)
+            and (not country or not row[3] or row[3].casefold() == country.casefold())
+        ]
+        # Only coalesce cross-source release identities on a unique title +
+        # catalog number + label match. Otherwise preserve a separate release.
+        if len(matches) == 1:
+            release_id = matches[0][0]
+    if not release_id:
+        release_id = stable_id("discogs-release", discogs_id)
+    is_musicbrainz_release = db.execute(
+        "SELECT musicbrainz_release_id FROM release WHERE id=?", (release_id,)
+    ).fetchone()
+    is_musicbrainz_release = bool(is_musicbrainz_release and is_musicbrainz_release[0])
+    db.execute(
+        """INSERT OR IGNORE INTO release
+           (id,title,release_date,release_date_precision,country,label,catalog_number,format,discogs_release_id)
+           VALUES(?,?,?,?,?,?,?,?,?)""",
+        (release_id, title, release_date, precision, country, label, catalog_number, format_text, discogs_id),
+    )
+    # Fill blanks only; the importer never overwrites a previously curated value.
+    db.execute(
+        """UPDATE release SET
+             release_date=COALESCE(release_date,?),
+             release_date_precision=CASE WHEN release_date IS NULL THEN ? ELSE release_date_precision END,
+             country=COALESCE(country,?), label=COALESCE(label,?),
+             catalog_number=COALESCE(catalog_number,?), format=COALESCE(format,?),
+             discogs_release_id=COALESCE(discogs_release_id,?)
+           WHERE id=?""",
+        (release_date, precision, country, label, catalog_number, format_text, discogs_id, release_id),
+    )
+    db.execute(
+        """INSERT OR IGNORE INTO external_identifier
+           (id,entity_type,entity_id,namespace,external_id,source_id)
+           VALUES(?, 'release', ?, 'discogs-release', ?, ?)""",
+        (stable_id("discogs-release-xid", discogs_id), release_id, discogs_id, SOURCE_ID),
+    )
+    master_id = str(release.get("discogs_master_id") or "").strip()
+    if master_id:
+        db.execute(
+            """INSERT OR IGNORE INTO external_identifier
+               (id,entity_type,entity_id,namespace,external_id,source_id)
+               VALUES(?, 'release', ?, 'discogs-master', ?, ?)""",
+            (stable_id("discogs-master-xid", master_id), release_id, master_id, SOURCE_ID),
+        )
+    assertions = {
+        "title": title, "release_date": release_date, "country": country,
+        "label": label, "catalog_number": catalog_number, "format": format_text,
+    }
+    for field, value in assertions.items():
+        if value is None:
+            continue
+        db.execute(
+            """INSERT OR IGNORE INTO source_assertion
+               (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                confidence,assertion_status,notes)
+               VALUES(?, 'release', ?, ?, ?, ?, ?, 'medium', 'candidate', ?)""",
+            (stable_id(f"discogs-release-assertion:{field}", f"{discogs_id}:{value}"),
+             release_id, field, value, SOURCE_ID, source_url,
+             "Release-level metadata from the official Discogs monthly data dump."),
+        )
+    for tag_type, tags in (("genre", release.get("genres") or []), ("style", release.get("styles") or [])):
+        for tag in tags:
+            db.execute("INSERT OR IGNORE INTO release_tag(release_id,tag,tag_type,source_id) VALUES(?,?,?,?)",
+                       (release_id, tag, tag_type, SOURCE_ID))
+            db.execute(
+                """INSERT OR IGNORE INTO source_assertion
+                   (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                    confidence,assertion_status,notes)
+                   VALUES(?, 'release', ?, ?, ?, ?, ?, 'medium', 'candidate', ?)""",
+                (stable_id(f"discogs-release-assertion:{tag_type}", f"{discogs_id}:{tag}"),
+                 release_id, tag_type, tag, SOURCE_ID, source_url,
+                 "Release-level genre/style classification from the Discogs monthly dump."),
+            )
+    for index, item in enumerate(labels, start=1):
+        name = str(item.get("name") or "").strip()
+        label_id = str(item.get("discogs_label_id") or "").strip() or None
+        item_catalog = str(item.get("catalog_number") or "").strip() or None
+        if not name:
+            continue
+        db.execute(
+            """INSERT OR IGNORE INTO release_label
+               (id,release_id,discogs_label_id,name,catalog_number,source_id)
+               VALUES(?,?,?,?,?,?)""",
+            (stable_id("discogs-release-label", f"{discogs_id}:{label_id or index}:{name}:{item_catalog or ''}"),
+             release_id, label_id, name, item_catalog, SOURCE_ID),
+        )
+    for item in release.get("identifiers") or []:
+        identifier_type = str(item.get("type") or "").strip()
+        value = str(item.get("value") or "").strip()
+        description = str(item.get("description") or "").strip() or None
+        if not identifier_type or not value:
+            continue
+        db.execute(
+            """INSERT OR IGNORE INTO release_identifier
+               (id,release_id,identifier_type,value,description,source_id)
+               VALUES(?,?,?,?,?,?)""",
+            (stable_id("discogs-release-identifier", f"{discogs_id}:{identifier_type}:{value}:{description or ''}"),
+             release_id, identifier_type, value, description, SOURCE_ID),
+        )
+    if not is_musicbrainz_release:
+        for track in release.get("tracks") or []:
+            order = int(track.get("order") or 0)
+            if order <= 0:
+                continue
+            position = str(track.get("position") or "").strip() or None
+            db.execute(
+                """INSERT OR IGNORE INTO release_track
+                   (id,release_id,disc_number,track_number,position,track_title,duration_ms)
+                   VALUES(?,?,1,?,?,?,?)""",
+                (stable_id("discogs-release-track", f"{discogs_id}:{order}"),
+                 release_id, order, position, str(track.get("title") or "Untitled"), track.get("duration_ms")),
+            )
+    return release_id
+
+
+def link_release_track(
+    db: sqlite3.Connection, release_id: str, track: dict, recording_id: str | None
+) -> None:
+    order = int(track.get("order") or 0)
+    if not order:
+        return
+    if recording_id:
+        release_row = db.execute(
+            "SELECT musicbrainz_release_id FROM release WHERE id=?", (release_id,)
+        ).fetchone()
+        if release_row and release_row[0]:
+            candidates = []
+            for row in db.execute(
+                "SELECT id,track_title,duration_ms FROM release_track WHERE release_id=?",
+                (release_id,),
+            ):
+                if normalize_name(row[1]) != normalize_name(str(track.get("title") or "")):
+                    continue
+                source_duration, target_duration = track.get("duration_ms"), row[2]
+                if source_duration and target_duration and abs(int(source_duration) - int(target_duration)) > DURATION_TOLERANCE_MS:
+                    continue
+                candidates.append(row)
+            target_track = candidates[0] if len(candidates) == 1 else None
+            if target_track:
+                db.execute(
+                    """UPDATE release_track SET recording_id=COALESCE(recording_id,?),
+                       position=COALESCE(position,?),duration_ms=COALESCE(duration_ms,?)
+                       WHERE id=?""",
+                    (recording_id, track.get("position"), track.get("duration_ms"), target_track[0]),
+                )
+        else:
+            db.execute(
+                """UPDATE release_track SET recording_id=COALESCE(recording_id,?)
+                   WHERE release_id=? AND disc_number=1 AND track_number=?""",
+                (recording_id, release_id, order),
+            )
+        duration = track.get("duration_ms")
+        if duration:
+            db.execute(
+                "UPDATE recording SET duration_ms=COALESCE(duration_ms,?) WHERE id=?",
+                (duration, recording_id),
+            )
+            db.execute(
+                """INSERT OR IGNORE INTO source_assertion
+                   (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                    source_locator,confidence,assertion_status,notes)
+                   VALUES(?, 'recording', ?, 'duration_ms', ?, ?, ?, ?, 'medium', 'candidate', ?)""",
+                (stable_id("discogs-duration", f"{recording_id}:{release_id}:{order}:{duration}"),
+                 recording_id, str(duration), SOURCE_ID,
+                 f"https://www.discogs.com/release/{db.execute('SELECT discogs_release_id FROM release WHERE id=?',(release_id,)).fetchone()[0]}",
+                 f"Track {track.get('position') or order}",
+                 "Discogs track duration; stored as a candidate source assertion."),
+            )
+        release_row = db.execute(
+            "SELECT release_date,release_date_precision,discogs_release_id FROM release WHERE id=?",
+            (release_id,),
+        ).fetchone()
+        release_date = release_row[0]
+        db.execute(
+            """INSERT OR IGNORE INTO source_assertion
+               (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                source_locator,confidence,assertion_status,notes)
+               VALUES(?, 'recording', ?, 'release_appearance', ?, ?, ?, ?, 'medium', 'candidate', ?)""",
+            (stable_id("discogs-release-appearance", f"{recording_id}:{release_id}:{order}"),
+             recording_id, f"{release_id}:1:{order}", SOURCE_ID,
+             f"https://www.discogs.com/release/{release_row[2]}",
+             f"Track {track.get('position') or order}",
+             "Recording matched to a Discogs Jazz release track by exact title, duration and artist credit."),
+        )
+        if release_date:
+            # A Discogs edition date is not proof of the recording date or first release.
+            # Keep it attached to the release appearance; do not promote it to the recording.
+            db.execute(
+                """INSERT OR IGNORE INTO source_assertion
+                   (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                    source_locator,confidence,assertion_status,notes)
+                   VALUES(?, 'recording', ?, 'release_appearance_date', ?, ?, ?, ?, 'medium', 'candidate', ?)""",
+                (stable_id("discogs-release-appearance", f"{recording_id}:{release_id}:{release_date}"),
+                 recording_id, release_date, SOURCE_ID,
+                 f"https://www.discogs.com/release/{release_row[2]}",
+                 f"Track {track.get('position') or order}",
+                 "Date belongs to this release edition; it is not asserted as the recording date or earliest release date."),
+            )
 
 
 def import_releases(db: sqlite3.Connection, releases: Iterator[dict]) -> tuple[int, int, int]:
@@ -391,10 +656,13 @@ def import_releases(db: sqlite3.Connection, releases: Iterator[dict]) -> tuple[i
     matched_tracks = credits_added = releases_seen = 0
     for release in releases:
         releases_seen += 1
+        release_id = import_release_metadata(db, release)
         positions = [str(track.get("position") or "").strip().upper() for track in release["tracks"]]
         release_credits = release.get("credits") or []
         for track in release["tracks"]:
             recording_id = match_recording(track, release.get("artists") or [], recording_index)
+            if release_id:
+                link_release_track(db, release_id, track, recording_id)
             if not recording_id:
                 continue
             matched_tracks += 1
