@@ -28,6 +28,11 @@ def date_query(start: str, end: str) -> str:
     return f"tag:jazz AND firstreleasedate:[{start} TO {end}]"
 
 
+def undated_query() -> str:
+    # MusicBrainz documents -field:* as the Lucene syntax for missing/null fields.
+    return "tag:jazz AND -firstreleasedate:*"
+
+
 def add_recording_items(db: sqlite3.Connection, items: list[dict[str, Any]]) -> dict[str, int]:
     created = credits = identifiers = assertions = 0
     for item in items:
@@ -93,7 +98,7 @@ def add_recording_items(db: sqlite3.Connection, items: list[dict[str, Any]]) -> 
 class JazzTagImporter:
     """Page-wise importer whose queue can be resumed from a JSON checkpoint."""
 
-    CHECKPOINT_VERSION = 1
+    CHECKPOINT_VERSION = 2
 
     def __init__(self, db: sqlite3.Connection, client: MusicBrainzClient, max_recordings: int,
                  checkpoint_path: Path | None = None, max_pages: int = 0):
@@ -104,6 +109,7 @@ class JazzTagImporter:
         self.max_pages = max_pages
         self.scanned = self.created = self.pages = self.partitions = 0
         self.pending: list[dict[str, Any]] = []
+        self.undated_complete = False
 
     def _at_limit(self) -> bool:
         return ((self.max_recordings is not None and self.scanned >= self.max_recordings)
@@ -112,7 +118,8 @@ class JazzTagImporter:
     def _save_checkpoint(self, start_year: int, end_year: int) -> None:
         self.checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
         payload = {"version": self.CHECKPOINT_VERSION, "start_year": start_year,
-                   "end_year": end_year, "pending": self.pending}
+                   "end_year": end_year, "pending": self.pending,
+                   "undated_complete": self.undated_complete}
         temporary = self.checkpoint_path.with_suffix(self.checkpoint_path.suffix + ".tmp")
         temporary.write_text(json.dumps(payload, sort_keys=True, indent=2) + "\n", encoding="utf-8")
         temporary.replace(self.checkpoint_path)
@@ -124,9 +131,11 @@ class JazzTagImporter:
                  "depth": "year", "offset": 0, "count": None}
                 for year in range(start_year, end_year + 1)
             ]
+            self.pending.append({"query": undated_query(), "depth": "undated",
+                                 "offset": 0, "count": None, "scope": "undated"})
             return False
         payload = json.loads(self.checkpoint_path.read_text(encoding="utf-8"))
-        if payload.get("version") != self.CHECKPOINT_VERSION:
+        if payload.get("version") not in {1, self.CHECKPOINT_VERSION}:
             raise ValueError("Unsupported MusicBrainz checkpoint version; move the checkpoint aside to start a fresh scan.")
         saved_start, saved_end = payload.get("start_year"), payload.get("end_year")
         if saved_start != start_year or not isinstance(saved_end, int) or saved_end > end_year:
@@ -134,6 +143,10 @@ class JazzTagImporter:
         if not isinstance(payload.get("pending"), list):
             raise ValueError("Checkpoint has no valid pending-task list.")
         self.pending = payload["pending"]
+        self.undated_complete = bool(payload.get("undated_complete", False))
+        if not self.undated_complete and not any(task.get("scope") == "undated" for task in self.pending):
+            self.pending.append({"query": undated_query(), "depth": "undated",
+                                 "offset": 0, "count": None, "scope": "undated"})
         # The default end year advances over time; append newly eligible years.
         self.pending.extend(
             {"query": date_query(f"{year:04d}-01-01", f"{year:04d}-12-31"),
@@ -190,7 +203,9 @@ class JazzTagImporter:
 
             items = page.get("recordings") or []
             if not items:
-                self.pending.pop(0)
+                completed_task = self.pending.pop(0)
+                if completed_task.get("scope") == "undated":
+                    self.undated_complete = True
                 self._save_checkpoint(start_year, end_year)
                 continue
             if self.max_recordings is not None:
@@ -215,7 +230,9 @@ class JazzTagImporter:
                 task["offset"] = next_offset
                 task["count"] = count
             else:
-                self.pending.pop(0)
+                completed_task = self.pending.pop(0)
+                if completed_task.get("scope") == "undated":
+                    self.undated_complete = True
             # Persist only after the matching SQLite page transaction commits.
             self._save_checkpoint(start_year, end_year)
             if recording_budget_reached:
