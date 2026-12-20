@@ -397,5 +397,25 @@ class ExportSearchMetadataTests(unittest.TestCase):
             f"https://open.spotify.com/track/{track_id}",
         )
 
+    def test_export_does_not_choose_between_multiple_musicbrainz_spotify_links(self):
+        self.db.execute(
+            "INSERT INTO source(id,name,source_type) VALUES(?,?,?)",
+            ("musicbrainz-core", "MusicBrainz Core", "database"),
+        )
+        for index, track_id in enumerate((
+            "4iV5W9uYEdYUVa79Axb7Rh",
+            "6rqhFgbbKAM0q08w2f6l5q",
+        )):
+            self.db.execute(
+                """INSERT INTO recording_identifier_observation
+                   (id,recording_id,namespace,external_id,source_id,source_url)
+                   VALUES(?,?,?,?,?,?)""",
+                (f"spotify-link-{index}", "r-1", "spotify-track", track_id,
+                 "musicbrainz-core", "https://musicbrainz.org/recording/example"),
+            )
+        recording = export_catalog(self.db)[0]
+        self.assertEqual(recording["spotify"]["status"], "needs_review")
+        self.assertIsNone(recording["spotify"]["trackId"])
+
 if __name__ == "__main__":
     unittest.main()
