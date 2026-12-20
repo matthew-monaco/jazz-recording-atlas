@@ -15,7 +15,7 @@ class MetadataCoverageTests(unittest.TestCase):
                 "durationSeconds": 640,
                 "credits": [{"creditType": "performer", "name": "John Coltrane", "instruments": ["Tenor Saxophone"], "sourceEvidence": [{"source": "Jazz Discography Project"}]}],
                 "works": [{"credits": [{"role": "composer", "name": "John Coltrane"}]}],
-                "releaseAppearances": [{"label": "Blue Note", "catalogNumber": "BLP 1577", "format": "LP", "country": "US"}],
+                "releaseAppearances": [{"label": "Blue Note", "catalogNumber": "BLP 1577", "format": "LP", "country": "US", "fieldEvidence": [{"field": "label", "source": "Discogs"}]}],
                 "genres": ["hard bop"], "provenance": ["MusicBrainz", "Discogs"],
                 "spotify": {"status": "matched", "trackId": "abc"},
                 "fieldEvidence": [{"field": "performer_credit", "source": "Jazz Discography Project"}],
@@ -59,6 +59,7 @@ class MetadataCoverageTests(unittest.TestCase):
         self.assertEqual(report["sourceRecordCoverage"]["MusicBrainz"], 2)
         self.assertEqual(report["sourceRecordCoverage"]["Discogs"], 1)
         self.assertEqual(report["fieldSourceRecordCoverage"]["performer_credit"]["Jazz Discography Project"], 1)
+        self.assertEqual(report["fieldSourceRecordCoverage"]["label"]["Discogs"], 1)
 
 
 
