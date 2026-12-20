@@ -75,12 +75,13 @@ def add_recording_items(db: sqlite3.Connection, items: list[dict[str, Any]], dis
         precision = ("day" if first_release and len(first_release) >= 10 else
                      "month" if first_release and len(first_release) >= 7 else
                      "year" if first_release and len(first_release) >= 4 else "unknown")
+        precision_value = precision if first_release else None
         db.execute(
             """INSERT OR IGNORE INTO recording
             (id,canonical_title,duration_ms,earliest_release_date,
              earliest_release_precision,review_status)
             VALUES(?,?,?,?,?,'candidate')""",
-            (recording_id, title, duration_ms, first_release, precision),
+            (recording_id, title, duration_ms, first_release, precision_value),
         )
         db.execute(
             """INSERT OR IGNORE INTO external_identifier
@@ -95,9 +96,12 @@ def add_recording_items(db: sqlite3.Connection, items: list[dict[str, Any]], dis
                canonical_title=CASE WHEN canonical_title IS NULL OR canonical_title='' THEN ? ELSE canonical_title END,
                duration_ms=COALESCE(duration_ms, ?),
                earliest_release_date=COALESCE(earliest_release_date, ?),
-               earliest_release_precision=COALESCE(earliest_release_precision, ?)
+               earliest_release_precision=CASE
+                   WHEN earliest_release_precision IS NOT NULL THEN earliest_release_precision
+                   WHEN earliest_release_date IS NULL OR earliest_release_date=? THEN ?
+                   ELSE NULL END
                WHERE id=?""",
-            (title, duration_ms, first_release, precision, recording_id),
+            (title, duration_ms, first_release, first_release, precision_value, recording_id),
         )
         credits += import_recording_artist_credits(
             db, recording_id, artist_credit_entries(item.get("artist-credit"), {})
