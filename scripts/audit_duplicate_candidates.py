@@ -49,10 +49,10 @@ def recording_dates_compatible(left: dict, right: dict) -> bool:
     def interval(record: dict):
         raw = str((record.get("recordingDate") or {}).get("value") or "").strip()
         try:
-            if re.fullmatch(r"\\d{4}", raw):
+            if re.fullmatch(r"\d{4}", raw):
                 year = int(raw)
                 return date(year, 1, 1), date(year, 12, 31)
-            if re.fullmatch(r"\\d{4}-\\d{2}", raw):
+            if re.fullmatch(r"\d{4}-\\d{2}", raw):
                 year, month = map(int, raw.split("-"))
                 start = date(year, month, 1)
                 if month == 12:
@@ -60,7 +60,7 @@ def recording_dates_compatible(left: dict, right: dict) -> bool:
                 else:
                     end = date(year, month + 1, 1).fromordinal(date(year, month + 1, 1).toordinal() - 1)
                 return start, end
-            if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", raw):
+            if re.fullmatch(r"\d{4}-\\d{2}-\\d{2}", raw):
                 exact = date.fromisoformat(raw)
                 return exact, exact
         except ValueError:
