@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Disc3, Search, ArrowUpDown, Play, ExternalLink, AudioLines } from "lucide-react";
 import { recordings } from "./data";
-import type { Recording, ReleaseAppearance, WorkCredit } from "./types";
+import type { Recording, ReleaseAppearance, SessionEvidence, WorkCredit } from "./types";
 
 type SortMode = "shuffle" | "title" | "recording" | "release";
 
@@ -88,6 +88,47 @@ const recordingDecadeOptions = Array.from(new Set(recordings.flatMap(recording =
 const releaseFormatOptions = Array.from(new Set(recordings.flatMap(recording =>
   (recording.releaseAppearances ?? []).flatMap(release => release.format?.trim() ? [release.format.trim()] : [])
 ))).sort((a, b) => a.localeCompare(b));
+
+// Album browsing groups catalog release appearances by their source release ID.
+// A release track points back to its unique recording; it does not create a new recording.
+type AlbumBrowseEntry = { releaseId: string; title: string; date: string | null; datePrecision: ReleaseAppearance["datePrecision"]; label?: string | null; catalogNumber?: string | null; format?: string | null; country?: string | null; artistCredits: NonNullable<ReleaseAppearance["artistCredits"]>; tracks: { recording: Recording; appearance: ReleaseAppearance }[] };
+const albumBrowseEntries: AlbumBrowseEntry[] = (() => {
+  const albums = new Map<string, AlbumBrowseEntry>();
+  for (const recording of recordings) for (const appearance of recording.releaseAppearances ?? []) {
+    if (!appearance.releaseId) continue;
+    const album = albums.get(appearance.releaseId) ?? {
+      releaseId: appearance.releaseId, title: appearance.title, date: appearance.date,
+      datePrecision: appearance.datePrecision, label: appearance.label, catalogNumber: appearance.catalogNumber,
+      format: appearance.format, country: appearance.country, artistCredits: appearance.artistCredits ?? [], tracks: [],
+    };
+    const trackKey = [recording.id, appearance.discNumber, appearance.trackNumber].join(":");
+    if (!album.tracks.some(track => [track.recording.id, track.appearance.discNumber, track.appearance.trackNumber].join(":") === trackKey)) {
+      album.tracks.push({ recording, appearance });
+    }
+    albums.set(appearance.releaseId, album);
+  }
+  return [...albums.values()].map(album => ({
+    ...album,
+    tracks: album.tracks.sort((a,b) => a.appearance.discNumber - b.appearance.discNumber || a.appearance.trackNumber - b.appearance.trackNumber || a.appearance.trackTitle.localeCompare(b.appearance.trackTitle)),
+  })).sort((a,b) => (a.date ?? "9999").localeCompare(b.date ?? "9999") || a.title.localeCompare(b.title));
+})();
+
+type SessionBrowseEntry = { sessionId: string; date: string | null; datePrecision: SessionEvidence["datePrecision"]; location: string | null; venue: string | null; leader: string | null; personnelRoster: string | null; source: string; sourceUrl: string | null; sourceLocator: string | null; confidence: SessionEvidence["confidence"]; reviewStatus: string; matchStatus: string; matchRationale: string; tracks: { recording: Recording; evidence: SessionEvidence }[] };
+const sessionBrowseEntries: SessionBrowseEntry[] = (() => {
+  const sessions = new Map<string, SessionBrowseEntry>();
+  for (const recording of recordings) for (const evidence of recording.sessionEvidence ?? []) {
+    const session = sessions.get(evidence.sessionId) ?? {
+      sessionId: evidence.sessionId, date: evidence.date, datePrecision: evidence.datePrecision,
+      location: evidence.location, venue: evidence.venue, leader: evidence.leader,
+      personnelRoster: evidence.personnelRoster, source: evidence.source, sourceUrl: evidence.sourceUrl,
+      sourceLocator: evidence.sourceLocator, confidence: evidence.confidence, reviewStatus: evidence.reviewStatus,
+      matchStatus: evidence.reviewStatus, matchRationale: evidence.matchRationale, tracks: [],
+    };
+    if (!session.tracks.some(track => track.recording.id === recording.id && track.evidence.trackTitle === evidence.trackTitle)) session.tracks.push({ recording, evidence });
+    sessions.set(evidence.sessionId, session);
+  }
+  return [...sessions.values()].map(session => ({...session, tracks: session.tracks.sort((a,b) => (a.evidence.trackPosition ?? "").localeCompare(b.evidence.trackPosition ?? "", undefined, {numeric:true}) || a.evidence.trackTitle.localeCompare(b.evidence.trackTitle))})).sort((a,b) => (a.date ?? "9999").localeCompare(b.date ?? "9999") || (a.leader ?? "").localeCompare(b.leader ?? ""));
+})();
 
 const personnelFor = (recording: Recording) =>
   recording.credits.filter(c => c.creditType === "performer");
@@ -183,6 +224,14 @@ export default function App() {
   const [verified, setVerified] = useState(false);
   const [selectedPersonId, setSelectedPersonId] = useState<string | null>(null);
   const [selectedRecording, setSelectedRecording] = useState<Recording | null>(null);
+  const [albumQuery, setAlbumQuery] = useState("");
+  const [selectedAlbumId, setSelectedAlbumId] = useState<string | null>(null);
+  const [sessionQuery, setSessionQuery] = useState("");
+  const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
+  const sessionMatches = sessionBrowseEntries.filter(session => !sessionQuery || normalize([session.date ?? "", session.leader ?? "", session.location ?? "", session.venue ?? "", session.source, ...session.tracks.map(track => track.evidence.trackTitle)].join(" ")).includes(normalize(sessionQuery))).slice(0, 12);
+  const selectedSession = sessionBrowseEntries.find(session => session.sessionId === selectedSessionId) ?? null;
+  const albumMatches = albumBrowseEntries.filter(album => !albumQuery || normalize([album.title, ...album.artistCredits.map(artist => artist.name), album.label ?? "", album.catalogNumber ?? ""].join(" ")).includes(normalize(albumQuery))).slice(0, 12);
+  const selectedAlbum = albumBrowseEntries.find(album => album.releaseId === selectedAlbumId) ?? null;
   const selectedPersonRecordings = useMemo(() => selectedPersonId ? recordings.filter(r => r.credits.some(c => c.creditType === "performer" && c.personId === selectedPersonId)) : [], [selectedPersonId]);
   const selectedPerson = selectedPersonRecordings.flatMap(r => r.credits).find(c => c.personId === selectedPersonId && c.creditType === "performer");
   const selectedPersonInstruments = [...new Set(selectedPersonRecordings.flatMap(r => r.credits.filter(c => c.personId === selectedPersonId && c.creditType === "performer").flatMap(c => c.instruments)))].sort((x, y) => x.localeCompare(y));
@@ -263,6 +312,14 @@ export default function App() {
   return <main className="app-shell">
     <header className="topbar"><a className="brand" href="#top"><span className="brand-mark"><AudioLines size={19}/></span><span>JAZZ RECORDING <b>ATLAS</b></span></a><div className="top-meta"><span className="live-dot"/><span>AN OPEN DISCOGRAPHY PROJECT</span><a href="https://github.com/matthew-monaco/jazz-recording-atlas" target="_blank" rel="noreferrer">GITHUB <ExternalLink size={12}/></a></div></header>
     <section className="hero" id="top"><div className="hero-stats"><div><strong>{recordings.length.toLocaleString()}</strong><span>RECORDINGS INDEXED</span></div><div><strong>{new Set(recordings.flatMap(r => r.credits.filter(c => c.creditType === "performer").map(c => c.personId))).size.toLocaleString()}</strong><span>MUSICIANS CREDITED</span></div><div><strong>{recordings.filter(r => r.reviewStatus === "verified").length.toLocaleString()}</strong><span>REVIEWED ENTRIES</span></div></div></section>
+    <section className="album-browser" aria-label="Browse albums and releases">
+      <div className="section-heading"><div><div className="eyebrow">RELEASE INDEX <span className="eyebrow-line"/></div><h2>Browse albums<span className="accent">.</span></h2></div><div className="archive-count">{albumBrowseEntries.length.toLocaleString()} RELEASES</div></div>
+      <p className="album-browser-note">Browse documented release editions and their track appearances. Each track links to its unique recording when the catalog has a match; reissues remain separate releases.</p>
+      <div className="album-search"><Search size={16}/><input value={albumQuery} onChange={e => setAlbumQuery(e.target.value)} placeholder="Search album, artist, label, or catalog number…" aria-label="Search albums"/></div>
+      <div className="album-browser-grid"><div className="album-results">{albumMatches.length ? albumMatches.map(album => <button key={album.releaseId} className={"album-result" + (selectedAlbumId === album.releaseId ? " selected" : "")} onClick={() => setSelectedAlbumId(album.releaseId)}><span><b>{album.title}</b><small>{album.artistCredits.map(artist => artist.name).join(" / ") || "Release artist not documented"} · {releaseYearLabel(album.date)}</small></span><em>{album.tracks.length} tracks</em></button>) : <p className="detail-empty">No releases match that search.</p>}</div>
+      <div className="album-detail">{selectedAlbum ? <><div className="eyebrow">RELEASE DETAILS</div><h3>{selectedAlbum.title}</h3><p>{selectedAlbum.artistCredits.map(artist => artist.name).join(" / ") || "Release artist not documented"}</p><div className="album-facts">{[fmtDate(selectedAlbum.date, selectedAlbum.datePrecision), selectedAlbum.label, selectedAlbum.catalogNumber, selectedAlbum.format, selectedAlbum.country].filter(Boolean).join(" · ") || "Release metadata incomplete"}</div><ol className="album-track-list">{selectedAlbum.tracks.map(({recording,appearance}) => <li key={recording.id + ":" + appearance.discNumber + ":" + appearance.trackNumber}><span className="album-track-number">{appearance.discNumber > 1 ? appearance.discNumber + "." : ""}{appearance.trackNumber}</span><button onClick={() => { setSelectedRecording(recording); window.scrollTo({top:0,behavior:"smooth"}); }}>{appearance.trackTitle || recording.title}</button><small>{appearance.trackTitle !== recording.title ? "Catalog recording: " + recording.title + " · " : ""}{fmtDuration(appearance.durationSeconds)}</small></li>)}</ol><p className="album-browser-note">Release artist credits describe this edition, not confirmed recording-session personnel.</p></> : <p className="detail-empty">Choose a release to inspect its track listing and available edition metadata.</p>}</div></div>
+      <div className="session-browser"><div className="eyebrow">SOURCE-BACKED SESSION INDEX</div><h3>Browse recording sessions</h3><p className="album-browser-note">These are specialist-discography session records linked to catalog recordings as candidates or review items. Session rosters remain session-scoped; they are not copied onto individual track personnel.</p><div className="album-search"><Search size={16}/><input value={sessionQuery} onChange={e => setSessionQuery(e.target.value)} placeholder="Search date, leader, location, source, or track…" aria-label="Search recording sessions"/></div><div className="album-browser-grid"><div className="album-results">{sessionMatches.length ? sessionMatches.map(session => <button key={session.sessionId} className={"album-result" + (selectedSessionId === session.sessionId ? " selected" : "")} onClick={() => setSelectedSessionId(session.sessionId)}><span><b>{session.leader || "Session leader unknown"} · {fmtDate(session.date,session.datePrecision)}</b><small>{[session.location,session.venue,session.source].filter(Boolean).join(" · ")}</small></span><em>{session.tracks.length} linked</em></button>) : <p className="detail-empty">No linked session records match that search.</p>}</div><div className="album-detail">{selectedSession ? <><div className="eyebrow">SESSION EVIDENCE · {selectedSession.matchStatus.replace("_"," ")}</div><h3>{selectedSession.leader || "Session leader unknown"}</h3><div className="album-facts">{[fmtDate(selectedSession.date,selectedSession.datePrecision),selectedSession.location,selectedSession.venue,selectedSession.source,"confidence: "+selectedSession.confidence].filter(Boolean).join(" · ")}</div>{selectedSession.personnelRoster && <p><b>Source roster:</b> {selectedSession.personnelRoster}</p>}<p>{selectedSession.matchRationale}</p><ol className="album-track-list">{selectedSession.tracks.map(({recording,evidence},i)=><li key={recording.id+":"+i}><span className="album-track-number">{evidence.trackPosition || i+1}</span><button onClick={() => {setSelectedRecording(recording);window.scrollTo({top:0,behavior:"smooth"});}}>{evidence.trackTitle || recording.title}</button><small>Matched catalog recording: {recording.title} · {evidence.matchStatus.replace("_"," ")} · {evidence.sourceLocator || evidence.trackLocator || "source locator not supplied"}</small></li>)}</ol>{selectedSession.sourceUrl && <p><a href={selectedSession.sourceUrl} target="_blank" rel="noreferrer">Open source session report ↗</a>{selectedSession.sourceLocator ? " · "+selectedSession.sourceLocator : ""}</p>}</> : <p className="detail-empty">Choose a source-backed session record to inspect its date, location, roster, track links, and provenance.</p>}</div></div><p className="album-browser-note">Candidate links and session dates are evidence leads, not accepted facts. Unmatched source tracks remain in the review queue and are not presented here as canonical recordings.</p></div>
+    </section>
     {selectedPersonId && selectedPerson ? <section className="person-profile"><button className="text-button profile-back" onClick={() => setSelectedPersonId(null)}>← Back to archive</button><div className="eyebrow">MUSICIAN PROFILE <span className="eyebrow-line"/></div><h2>{selectedPerson.name}<span className="accent">.</span></h2>{selectedPerson.lifeDates && <p className="profile-life-dates">{selectedPerson.lifeDates}</p>}<div className="profile-stats"><div><strong>{selectedPersonRecordings.length}</strong><span>RECORDINGS CREDITED</span></div><div><strong>{selectedPersonInstruments.length}</strong><span>INSTRUMENTS</span></div></div>{selectedPersonInstruments.length > 0 && <p className="profile-instruments"><span className="credit-label">INSTRUMENTS</span>{selectedPersonInstruments.join(" · ")}</p>}<div className="collaboration-grid"><section className="collaboration-panel"><h3>Frequent collaborators</h3><p className="collaboration-note">Musicians credited on the same catalog recordings. Candidate credits are included but are not treated as verified session personnel.</p>{selectedPersonCollaborators.length ? <ol className="collaborator-list">{selectedPersonCollaborators.map(person => <li key={person.personId}><button className="collaborator-link" onClick={() => { setSelectedPersonId(person.personId); window.scrollTo({ top: 0, behavior: "smooth" }); }}><span><b>{person.name}</b><small>{person.lifeDates ?? ""}{person.instruments.length ? (person.lifeDates ? " · " : "") + person.instruments.join(", ") : ""}</small></span><em>{person.count} shared {person.count === 1 ? "recording" : "recordings"}{person.verifiedCount ? " · " + person.verifiedCount + " verified" : ""}</em></button></li>)}</ol> : <p className="collaboration-empty">No other performer credits share these catalog entries yet.</p>}</section><section className="collaboration-panel"><h3>Associated groups</h3><p className="collaboration-note">Groups appearing in this musician’s album-artist credits.</p>{selectedPersonGroups.length ? <ul className="group-list">{selectedPersonGroups.map(group => <li key={group.name}><b>{group.name}</b><span>{group.count} {group.count === 1 ? "recording" : "recordings"}</span></li>)}</ul> : <p className="collaboration-empty">No group credits currently listed.</p>}</section></div><h3>Recordings in the archive</h3><div className="profile-recordings">{selectedPersonRecordings.slice().sort((x,y) => (x.recordingDate.value ?? "9999").localeCompare(y.recordingDate.value ?? "9999")).map(r => { const credit = r.credits.find(c => c.personId === selectedPersonId && c.creditType === "performer"); return <article key={r.id}><b>{r.title}</b><span>{fmtDate(r.recordingDate.value, r.recordingDate.precision)} · {credit?.instruments.join(", ") || "Instrument not specified"} · {r.reviewStatus.replace("_", " ")}</span></article>; })}</div></section> : null}
     {selectedRecording && <section className="recording-detail" aria-label="Recording details">
       <button className="text-button detail-back" onClick={() => setSelectedRecording(null)}>← Back to results</button>

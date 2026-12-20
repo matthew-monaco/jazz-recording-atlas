@@ -52,11 +52,20 @@ export type WikipediaEvidence = {
   scopeNotes: string[];
 };
 
+export type SessionEvidence = {
+  sessionId: string; date: string | null; datePrecision: DatePrecision; location: string | null; venue: string | null;
+  label: string | null; leader: string | null; personnelRoster: string | null; sessionNotes: string[];
+  reportMetadata: Record<string, unknown>; source: string; sourceUrl: string | null; sourceLocator: string | null;
+  trackTitle: string; trackPosition: string | null; trackLocator: string | null; matrixText: string | null;
+  issueReferences: string[]; sourceDurationSeconds: number | null; composerText: string | null; performanceNotes: string[];
+  confidence: "high" | "medium" | "low" | "unknown"; reviewStatus: string; matchStatus: string; matchRationale: string;
+};
+
 export type Recording = {
   id: string; title: string; durationSeconds: number | null;
   recordingDate: DateEvidence; earliestReleaseDate: DateEvidence;
   groupName?: string | null; artistCredits?: ArtistCredit[]; label?: string | null;
-  releaseAppearances?: ReleaseAppearance[]; wikipediaEvidence?: WikipediaEvidence[]; credits: Credit[];
+  releaseAppearances?: ReleaseAppearance[]; sessionEvidence?: SessionEvidence[]; wikipediaEvidence?: WikipediaEvidence[]; credits: Credit[];
   works?: MusicalWork[];
   spotify: { status: "matched" | "not_found" | "pending"; trackId?: string | null; url?: string | null };
   genres: string[]; provenance: string[]; reviewStatus: "verified" | "needs_review" | "candidate";
