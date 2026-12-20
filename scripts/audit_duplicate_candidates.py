@@ -217,7 +217,7 @@ def candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[di
         for i, left in enumerate(group):
             for right in group[i + 1:]:
                 conflict = contradiction(left, right)
-                if conflict:
+                if conflict or not recording_dates_compatible(left, right):
                     continue
                 shared_artists = artists(left) & artists(right)
                 ld, rd = left.get("durationSeconds"), right.get("durationSeconds")
