@@ -114,7 +114,7 @@ class JazzTagImporter:
         payload = {"version": self.CHECKPOINT_VERSION, "start_year": start_year,
                    "end_year": end_year, "pending": self.pending}
         temporary = self.checkpoint_path.with_suffix(self.checkpoint_path.suffix + ".tmp")
-        temporary.write_text(json.dumps(payload, sort_keys=True, indent=2) + "\\n", encoding="utf-8")
+        temporary.write_text(json.dumps(payload, sort_keys=True, indent=2) + "\n", encoding="utf-8")
         temporary.replace(self.checkpoint_path)
 
     def _load_checkpoint(self, start_year: int, end_year: int) -> bool:
@@ -226,7 +226,8 @@ def main() -> None:
     parser.add_argument("--start-year", type=int, default=1900)
     parser.add_argument("--end-year", type=int, default=date.today().year + 1)
     parser.add_argument("--pause", type=float, default=1.1)
-    parser.add_argument("--max-retries", type=int, default=5)\n    parser.add_argument("--checkpoint", default=str(ROOT / "data" / "musicbrainz-jazz-tag-checkpoint.json"))\n    parser.add_argument("--max-pages", type=int, default=500, help="Pages to process per run; 0 means no page budget")
+    parser.add_argument("--max-retries", type=int, default=5)
+    parser.add_argument("--checkpoint", default=str(ROOT / "data" / "musicbrainz-jazz-tag-checkpoint.json"))\n    parser.add_argument("--max-pages", type=int, default=500, help="Pages to process per run; 0 means no page budget")
     args = parser.parse_args()
     if args.max_recordings < 0:
         raise SystemExit("--max-recordings must be zero (unlimited) or a positive integer")
@@ -240,7 +241,8 @@ def main() -> None:
         register_source(db)
         importer = JazzTagImporter(db, MusicBrainzClient(args.pause, args.max_retries), args.max_recordings, Path(args.checkpoint), args.max_pages)
         result = importer.run(args.start_year, args.end_year)
-    print(json.dumps({"source": SOURCE_ID, **result}, sort_keys=True))\n    if not result["complete"]:\n        print("MusicBrainz jazz-tag scan is checkpointed and will resume on the next refresh.")
+    print(json.dumps({"source": SOURCE_ID, **result}, sort_keys=True))
+    if not result["complete"]:\n        print("MusicBrainz jazz-tag scan is checkpointed and will resume on the next refresh.")
 
 
 if __name__ == "__main__":
