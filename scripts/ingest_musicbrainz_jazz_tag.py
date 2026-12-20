@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Expand the jazz recording inventory from MusicBrainz paginated tag search.
+"""Expand the jazz recording inventory from MusicBrainz jazz and subgenre tags.
 
-Only recordings explicitly returned by the jazz-tag search are added. They
-remain candidate records; no session dates or personnel are inferred.
+Only recordings explicitly returned by the community-tag search are added.
+They remain candidate records; no session dates or personnel are inferred.
 """
 from __future__ import annotations
 import argparse
@@ -23,14 +23,34 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE_SIZE = 100
 SPLIT_THRESHOLD = 950
 
+# Broad but jazz-specific community tags. Keep the search query itself in
+# provenance; these tags are discovery signals, not reviewed genre assignments.
+GENRE_TAGS = (
+    "jazz", "swing", "big band", "dixieland", "trad jazz", "bebop",
+    "hard bop", "post-bop", "cool jazz", "modal jazz", "free jazz",
+    "avant-garde jazz", "spiritual jazz", "vocal jazz", "latin jazz",
+    "afro-cuban jazz", "gypsy jazz", "jazz manouche", "jazz fusion",
+    "jazz funk", "acid jazz", "nu jazz", "smooth jazz", "contemporary jazz",
+    "chamber jazz", "third stream", "ethio-jazz", "stride", "ragtime",
+    "bossa nova",
+)
+
+
+def genre_tag_query() -> str:
+    clauses = []
+    for tag in GENRE_TAGS:
+        escaped = tag.replace('"', '\\"')
+        clauses.append(f'tag:"{escaped}"')
+    return "(" + " OR ".join(clauses) + ")"
+
 
 def date_query(start: str, end: str) -> str:
-    return f"tag:jazz AND firstreleasedate:[{start} TO {end}]"
+    return f"{genre_tag_query()} AND firstreleasedate:[{start} TO {end}]"
 
 
 def undated_query() -> str:
     # MusicBrainz documents -field:* as the Lucene syntax for missing/null fields.
-    return "tag:jazz AND -firstreleasedate:*"
+    return f"{genre_tag_query()} AND -firstreleasedate:*"
 
 
 def add_recording_items(db: sqlite3.Connection, items: list[dict[str, Any]]) -> dict[str, int]:
@@ -74,7 +94,7 @@ def add_recording_items(db: sqlite3.Connection, items: list[dict[str, Any]]) -> 
         )
         identifiers += import_recording_identifiers(db, recording_id, mbid, item.get("isrcs") or [])
         source_url = f"https://musicbrainz.org/recording/{mbid}"
-        fields = [("title", title), ("musicbrainz_tag", "jazz")]
+        fields = [("title", title), ("musicbrainz_discovery_query", genre_tag_query())]
         if duration_ms is not None:
             fields.append(("duration_ms", str(duration_ms)))
         if first_release:
