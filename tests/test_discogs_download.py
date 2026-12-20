@@ -88,12 +88,14 @@ class DiscogsDumpDownloadTests(unittest.TestCase):
         good = FakeResponse(gzip.compress(b"<releases/>"))
         session = Mock()
         session.headers = {}
-        session.get.side_effect = [missing, good]
+        missing_s3 = FakeResponse(status=404)
+        session.get.side_effect = [missing, missing_s3, good]
         with patch("scripts.ingest_discogs.requests.Session", return_value=session):
             with open_discogs_dump() as stream:
                 self.assertEqual(stream.read(), b"<releases/>")
-        self.assertEqual(session.get.call_count, 2)
+        self.assertEqual(session.get.call_count, 3)
         self.assertTrue(missing.closed)
+        self.assertTrue(missing_s3.closed)
         self.assertTrue(good.closed)
 
 
