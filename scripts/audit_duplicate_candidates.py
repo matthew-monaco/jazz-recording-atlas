@@ -104,8 +104,14 @@ def artist_similarity(left: dict, right: dict) -> float:
 
 
 def title_similarity(left: str, right: str) -> float:
-    """Score title variants without stripping meaningful version qualifiers."""
-    a, b = key(left), key(right)
+    """Score track-title variants while ignoring benign mastering suffixes.
+
+    Performance qualifiers such as live, studio, rehearsal, and take numbers
+    remain intact and are independently protected by contradiction checks.
+    """
+    ignored_edition_terms = {"remaster", "remastered"}
+    a = " ".join(token for token in key(left).split() if token not in ignored_edition_terms)
+    b = " ".join(token for token in key(right).split() if token not in ignored_edition_terms)
     if not a or not b:
         return 0.0
     ta, tb = set(a.split()), set(b.split())
