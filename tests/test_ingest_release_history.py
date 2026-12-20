@@ -44,6 +44,49 @@ class ReleaseHistoryTests(unittest.TestCase):
         self.assertEqual(row,("Blue Train","1957-09","Columbia","CL 1093","recording-local",1,"Blue Train"))
         self.assertIsNone(self.db.execute("SELECT recording_id FROM release_track WHERE track_number=2").fetchone()[0])
 
+    def test_release_artist_credit_is_imported_from_album_metadata(self):
+        self.db.execute(
+            """INSERT INTO external_identifier
+               (id,entity_type,entity_id,namespace,external_id,source_id)
+               VALUES(?,?,?,?,?,?)""",
+            ("artist-xid", "person", "p-miles", "musicbrainz-artist", "artist-mbid", "musicbrainz-core"),
+        )
+        from scripts.ingest_musicbrainz import register_source
+        self.db.execute("INSERT INTO person(id,canonical_name) VALUES(?,?)", ("p-miles", "Miles Davis"))
+        release = self.release()
+        release["artist-credit"] = [{
+            "name": "Miles Davis",
+            "artist": {"id": "artist-mbid", "name": "Miles Davis", "type": "Person"},
+        }]
+        import_release_appearance(self.db, release)
+        credit = self.db.execute(
+            """SELECT credited_name,artist_type,person_id,source_status
+               FROM release_artist_credit"""
+        ).fetchone()
+        self.assertEqual(credit, ("Miles Davis", "person", "p-miles", "verified"))
+
+    def test_unmapped_release_artist_is_not_guessed_to_be_a_person_or_group(self):
+        release = self.release()
+        release["artist-credit"] = [{
+            "name": "Unknown Ensemble",
+            "artist": {"id": "unmapped-artist", "name": "Unknown Ensemble", "type": "Group"},
+        }]
+        import_release_appearance(self.db, release)
+        credit = self.db.execute(
+            "SELECT artist_type,person_id,group_id,source_status FROM release_artist_credit"
+        ).fetchone()
+        self.assertEqual(credit, ("unknown", None, None, "candidate"))
+
+    def test_release_artist_import_is_idempotent(self):
+        release = self.release()
+        release["artist-credit"] = [{
+            "name": "Unknown Artist",
+            "artist": {"id": "unmapped-artist", "name": "Unknown Artist", "type": "Person"},
+        }]
+        import_release_appearance(self.db, release)
+        import_release_appearance(self.db, release)
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM release_artist_credit").fetchone()[0], 1)
+
     def test_earlier_release_updates_recording_but_later_does_not(self):
         self.db.execute("UPDATE recording SET earliest_release_date='1960' WHERE id='recording-local'")
         import_release_appearance(self.db,self.release())
