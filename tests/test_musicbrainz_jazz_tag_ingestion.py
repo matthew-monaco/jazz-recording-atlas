@@ -49,6 +49,8 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
 
             def get(self, entity, params):
                 self.calls.append(params["offset"])
+                if "-firstreleasedate" in params["query"]:
+                    return {"count": 0, "recordings": []}
                 if params["offset"] == 0:
                     return {"count": 150, "recordings": [
                         {"id": f"mb-{i}", "title": f"Track {i}"} for i in range(100)
@@ -69,7 +71,7 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
             resumed = JazzTagImporter(self.db, resumed_client, 0, checkpoint, 10).run(1950, 1950)
             self.assertTrue(resumed["complete"])
             self.assertTrue(resumed["resumed"])
-            self.assertEqual(resumed_client.calls, [100])
+            self.assertEqual(resumed_client.calls, [100, 0])
             self.assertEqual(self.db.execute("SELECT COUNT(*) FROM recording").fetchone()[0], 150)
 
     def test_legacy_checkpoint_migrates_and_adds_undated_partition(self):
