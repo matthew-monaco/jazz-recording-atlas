@@ -30,7 +30,7 @@ FIELD_RE = re.compile(r"\|\s*(url|title|work|publisher|website|date|author|acces
 
 SOURCE_HOSTS = {
     "tom_lord_tjd": ("lordisco.com",),
-    "jazz_discography_project": ("jazzdiscography.com",),
+    "brian_discography_site": ("jazzdiscography.com",),
     "discogs": ("discogs.com",),
     "musicbrainz": ("musicbrainz.org",),
     "allmusic": ("allmusic.com",),
