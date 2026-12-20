@@ -97,3 +97,17 @@ Billboard, Official Charts, RIAA, BPI, Ultratop, and national chart sites are ap
 5. Keep access status distinct from absence: a blocked, archived, paywalled, or unavailable source is not a negative metadata result.
 
 The workflow `Discover Wikipedia album sources` now uploads both the raw citation leads and an aggregated `wikipedia-source-inventory.json` artifact. The summary is discovery assistance only; it does not import or promote metadata.
+
+## Additional targeted pages: direct session-discography citations
+
+A targeted web search beyond the first ten album pages found several stronger leads. These pages are now in the multilingual citation-discovery seed list:
+
+- **The Jazz Discography** (English Wikipedia): documents TJD's sessionography scope and cites the official TJD service, historical discography reviews, and its source base (earlier discographies, jazz periodicals, record-company catalogues, Cadence, collectors, musicologists, and historians).
+- **Don Lamond** (English Wikipedia): explicitly attributes a count of 549 recording sessions (1943–1982) to Tom Lord's *The Jazz Discography*. This is a direct TJD reference, although the article does not expose the underlying session records.
+- **Down Through the Years: Live at Condon's New York** (Italian Wikipedia): cites a JazzDiscography.com leader entry for recording date and location, musicians, track titles, durations, authors, and arrangers. It also identifies CD back-cover notes as the source for track-level details. This is unusually close to the Atlas's recording/session metadata scope.
+- **Zoot at Ronnie Scott's** (Italian Wikipedia): cites JazzDisco.org's Zoot Sims discography and Ronnie Scott catalogue, alongside AllMusic, Discogs, and a label discography.
+- **Tom Lord** (German Wikipedia): gives historical details about the print and CD-ROM editions and cites the official TJD product page.
+
+These findings change the source-priority picture: JazzDiscography.com and JazzDisco.org should be treated as high-priority specialist sessionography leads, not merely generic websites. Their records still need field-level review and source provenance; do not automatically accept a whole session's personnel as track-specific where the source does not distinguish which musicians played on each tune.
+
+The citation workflow now accepts full article URLs from different Wikipedia language editions. The structured album metadata collector remains English-language and uses the separate curated album seed file; the multilingual source-page seed file is for citation discovery only.
