@@ -31,7 +31,7 @@ from scripts.ingest_musicbrainz import stable_id
 SOURCE_ID = "jazz-discography-project"
 SOURCE_URL = "https://jazzdiscography.com/"
 USER_AGENT = "JazzRecordingAtlas/0.1 (targeted public discography research; https://github.com/matthew-monaco/jazz-recording-atlas)"
-ALLOWED_HOSTS = {"jazzdiscography.com", "www.jazzdiscography.com"}
+ALLOWED_HOSTS = {"jazzdiscography.com", "www.jazzdiscography.com", "artfarmer.org", "www.artfarmer.org"}
 SPECULATIVE_TERMS = ("speculative", "probable", "possibly", "may be", "uncertain", "approximate", "unknown", "ca.")
 
 
@@ -85,6 +85,10 @@ def date_precision(raw: str | None) -> str:
     if not raw:
         return "unknown"
     value = raw.strip().lower().replace("ca.", "").strip()
+    if re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", value):
+        return "day"
+    if re.fullmatch(r"\d{1,2}/\d{4}", value):
+        return "month"
     if re.fullmatch(r"\d{4}", value):
         return "year"
     if re.fullmatch(r"[a-z]+\s+\d{4}", value):
@@ -100,10 +104,10 @@ def date_iso(raw: str | None) -> str | None:
     value = raw.strip()
     if re.match(r"^(?:ca\.|circa|approx\.?)\s*", value, re.I):
         return None
-    for fmt in ("%B %d, %Y", "%B %d %Y", "%B %Y", "%b %d, %Y", "%b %Y", "%Y"):
+    for fmt in ("%m/%d/%Y", "%m/%Y", "%B %d, %Y", "%B %d %Y", "%B %Y", "%b %d, %Y", "%b %Y", "%Y"):
         try:
             parsed = datetime.strptime(value.replace("ca.", "").strip(), fmt)
-            return parsed.strftime("%Y-%m-%d" if "%d" in fmt else "%Y-%m" if "%m" in fmt else "%Y")
+            return parsed.strftime("%Y-%m-%d" if "%d" in fmt or "%m/%d" in fmt else "%Y-%m" if "%m" in fmt else "%Y")
         except ValueError:
             continue
     return None
