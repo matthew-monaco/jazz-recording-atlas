@@ -55,7 +55,6 @@ def audit(records: list[dict]) -> dict:
             a.get("date") for a in (r.get("releaseAppearances") or []) if has_value(a.get("date"))
         ],
         "track": lambda r: r.get("title"),
-        "duration": lambda r: r.get("durationSeconds"),
         "recordingDate": lambda r: (r.get("recordingDate") or {}).get("value"),
         "earliestReleaseDate": lambda r: (r.get("earliestReleaseDate") or {}).get("value"),
         "duration": lambda r: r.get("durationSeconds"),
@@ -282,6 +281,23 @@ FIELD_SOURCE_HIERARCHY = {
     "artistCredits": [
         "MusicBrainz recording artist credits",
         "Discogs release artist credits",
+    ],
+    "artist": [
+        "MusicBrainz recording artist credits",
+        "First documented album appearance artist as a fallback only",
+    ],
+    "album": [
+        "MusicBrainz release appearances",
+        "Discogs matched release appearances",
+        "Cited album tracklists",
+    ],
+    "year": [
+        "Earliest known release appearance",
+        "MusicBrainz and Discogs release dates",
+    ],
+    "track": [
+        "Canonical recording title",
+        "Matched release track title",
     ],
     "personBirthDate": [
         "MusicBrainz artist data",
