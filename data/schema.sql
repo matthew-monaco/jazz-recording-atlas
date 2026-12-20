@@ -143,3 +143,59 @@ CREATE TABLE IF NOT EXISTS recording_session_track (
 );
 CREATE INDEX IF NOT EXISTS idx_session_date ON recording_session(session_date);
 CREATE INDEX IF NOT EXISTS idx_session_track_recording ON recording_session_track(recording_id);
+
+
+-- Wikipedia album-page research is stored as candidate release/release-track evidence.
+-- Album-wide fields are never copied to individual recording/session rows.
+CREATE TABLE IF NOT EXISTS wikipedia_album_evidence (
+ id TEXT PRIMARY KEY,
+ source_id TEXT NOT NULL REFERENCES source(id),
+ page_id INTEGER NOT NULL,
+ revision_id INTEGER NOT NULL,
+ revision_timestamp TEXT,
+ retrieved_at TEXT NOT NULL,
+ source_url TEXT NOT NULL,
+ page_title TEXT NOT NULL,
+ album_title TEXT,
+ artist_text TEXT,
+ released_text TEXT,
+ recorded_text TEXT,
+ studio_text TEXT,
+ venue_text TEXT,
+ genre_text TEXT,
+ label_text TEXT,
+ producer_text TEXT,
+ album_fields_json TEXT NOT NULL,
+ section_citations_json TEXT NOT NULL,
+ release_id TEXT REFERENCES release(id),
+ match_status TEXT NOT NULL DEFAULT 'unmatched'
+   CHECK(match_status IN('unmatched','needs_review','candidate')),
+ match_rationale TEXT,
+ UNIQUE(page_id,revision_id)
+);
+CREATE INDEX IF NOT EXISTS idx_wikipedia_album_release ON wikipedia_album_evidence(release_id);
+
+CREATE TABLE IF NOT EXISTS wikipedia_track_evidence (
+ id TEXT PRIMARY KEY,
+ album_evidence_id TEXT NOT NULL REFERENCES wikipedia_album_evidence(id) ON DELETE CASCADE,
+ release_track_id TEXT REFERENCES release_track(id),
+ track_number INTEGER,
+ tracklist_index INTEGER NOT NULL DEFAULT 1,
+ tracklist_template TEXT,
+ template_index INTEGER,
+ track_title TEXT NOT NULL,
+ length_text TEXT,
+ duration_ms INTEGER CHECK(duration_ms IS NULL OR duration_ms > 0),
+ writer_text TEXT,
+ lyrics_text TEXT,
+ music_text TEXT,
+ arranger_text TEXT,
+ extra_text TEXT,
+ note_text TEXT,
+ section_citations_json TEXT NOT NULL,
+ match_status TEXT NOT NULL DEFAULT 'unmatched'
+   CHECK(match_status IN('unmatched','needs_review','candidate','ambiguous')),
+ match_rationale TEXT,
+ UNIQUE(album_evidence_id,tracklist_index,track_number,track_title)
+);
+CREATE INDEX IF NOT EXISTS idx_wikipedia_track_release_track ON wikipedia_track_evidence(release_track_id);
