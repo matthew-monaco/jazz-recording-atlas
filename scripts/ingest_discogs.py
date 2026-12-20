@@ -517,6 +517,32 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
                  release_id, tag_type, tag, SOURCE_ID, release.get("source_url"),
                  "Release-level genre/style classification from the Discogs monthly dump."),
             )
+    for index, item in enumerate(labels, start=1):
+        name = str(item.get("name") or "").strip()
+        label_id = str(item.get("discogs_label_id") or "").strip() or None
+        item_catalog = str(item.get("catalog_number") or "").strip() or None
+        if not name:
+            continue
+        db.execute(
+            """INSERT OR IGNORE INTO release_label
+               (id,release_id,discogs_label_id,name,catalog_number,source_id)
+               VALUES(?,?,?,?,?,?)""",
+            (stable_id("discogs-release-label", f"{discogs_id}:{label_id or index}:{name}:{item_catalog or ''}"),
+             release_id, label_id, name, item_catalog, SOURCE_ID),
+        )
+    for item in release.get("identifiers") or []:
+        identifier_type = str(item.get("type") or "").strip()
+        value = str(item.get("value") or "").strip()
+        description = str(item.get("description") or "").strip() or None
+        if not identifier_type or not value:
+            continue
+        db.execute(
+            """INSERT OR IGNORE INTO release_identifier
+               (id,release_id,identifier_type,value,description,source_id)
+               VALUES(?,?,?,?,?,?)""",
+            (stable_id("discogs-release-identifier", f"{discogs_id}:{identifier_type}:{value}:{description or ''}"),
+             release_id, identifier_type, value, description, SOURCE_ID),
+        )
     if not is_musicbrainz_release:
         for track in release.get("tracks") or []:
             order = int(track.get("order") or 0)
