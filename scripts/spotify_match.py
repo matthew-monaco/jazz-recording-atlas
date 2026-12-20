@@ -284,13 +284,15 @@ def run_matching(
     headers = {"Authorization": f"Bearer {token}"}
     rows = recording_rows(db, limit)
     matched = reviewed = 0
+    paused = False
     for index, row in enumerate(rows, 1):
         try:
             result = match_one(session, headers, row, pause=pause)
         except SpotifyQuotaExceeded as exc:
             # Spotify quota exhaustion must not block catalog export/deployment.
             # Completed matches are saved below before this function returns.
-            print(f"Spotify matching paused: {exc}")
+            print(f"Spotify matching paused before completing the queue: {exc}")
+            paused = True
             break
         except PermissionError:
             # Refresh once on token expiry; a second failure is surfaced.
@@ -311,7 +313,7 @@ def run_matching(
             save_cache(cache_path, matches)
             print(f"Spotify: processed {index}/{len(rows)}; matched {matched}; review {reviewed}")
     save_cache(cache_path, matches)
-    return matched, reviewed
+    return matched, reviewed, paused
 
 
 def main() -> None:
@@ -329,10 +331,13 @@ def main() -> None:
     bearer = get_token(session, client_id, client_secret)
     with sqlite3.connect(args.db) as db:
         db.execute("PRAGMA foreign_keys=ON")
-        matched, reviewed = run_matching(
+        matched, reviewed, paused = run_matching(
             db, session, bearer, Path(args.cache), limit=args.limit, pause=args.pause,
         )
-    print(f"Spotify matching complete: {matched} automatic matches, {reviewed} candidates needing review.")
+    if paused:
+        print(f"Spotify matching paused early: {matched} automatic matches, {reviewed} candidates needing review; unprocessed recordings remain pending.")
+    else:
+        print(f"Spotify matching completed: {matched} automatic matches, {reviewed} candidates needing review.")
 
 
 if __name__ == "__main__":
