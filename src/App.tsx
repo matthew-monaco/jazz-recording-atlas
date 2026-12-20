@@ -85,29 +85,25 @@ const albumArtistsFor = (recording: Recording) => {
   return recording.groupName ? [{ name: recording.groupName, entityType: "group" as const, sourceStatus: "candidate" as const }] : [];
 };
 
-const personnelFor = (recording: Recording) => {
-  const performers = recording.credits.filter(c => c.creditType === "performer");
-  const albumArtists = albumArtistsFor(recording).filter(c => c.entityType === "person");
-  const included = new Set<string>();
-  const albumArtistPeople = albumArtists.flatMap(artist => {
-    const match = performers.find(c =>
-      (artist.personId && c.personId === artist.personId) || normalize(c.name) === normalize(artist.name)
-    );
-    if (match) {
-      included.add(match.personId);
-      return [match];
-    }
-    return [{
-      personId: artist.personId ?? "album-artist:" + normalize(artist.name),
-      name: artist.name,
-      aliases: [],
-      instruments: [],
-      creditType: "performer" as const,
-      sourceStatus: artist.sourceStatus,
-    }];
+const personnelFor = (recording: Recording) =>
+  recording.credits.filter(c => c.creditType === "performer");
+
+const arrangersFor = (recording: Recording) => {
+  const credits = [
+    ...(recording.works ?? []).flatMap(work => work.credits.filter(credit => credit.role === "arranger")),
+    ...recording.credits.filter(credit => credit.creditType === "arranger").map(credit => ({
+      personId: credit.personId, name: credit.name, lifeDates: credit.lifeDates,
+    })),
+  ];
+  const seen = new Set<string>();
+  return credits.filter(credit => {
+    const key = credit.personId || normalize(credit.name);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
   });
-  return [...albumArtistPeople, ...performers.filter(c => !included.has(c.personId))];
 };
+
 
 const releaseDateSortKey = (value: string | null) => {
   if (!value) return "9999-99-99";
@@ -279,6 +275,7 @@ export default function App() {
       </div>
       {visible.length === 0 ? <div className="empty-state"><div className="empty-icon"><Disc3 size={34} strokeWidth={1.2}/></div><div className="eyebrow">THE FIRST GROOVE IS LOADING</div><h3>{(artistInput || writerInput || titleQuery || selectedArtists.length || selectedWriters.length) ? "No recordings match those filters." : "The archive is being assembled."}</h3><p>{(artistInput || writerInput || titleQuery || selectedArtists.length || selectedWriters.length) ? "Try adjusting or removing one of the selected filters." : "The site is live, and its data foundation is in place. The next stage is importing source discographies, reconciling duplicate recordings, and reviewing track-level personnel before entries appear here."}</p>{(titleQuery || selectedArtists.length || selectedWriters.length) && <button className="text-button" onClick={() => { setTitleQuery(""); setSelectedArtists([]); setSelectedWriters([]); }}>Clear search →</button>}<div className="pipeline"><div className="pipeline-step done"><span>01</span><div><b>Recording-first data model</b><small>Separate works, performances, and releases</small></div><i>READY</i></div><div className="pipeline-step active"><span>02</span><div><b>Source ingestion & reconciliation</b><small>Bulk discographies, credits, dates, provenance</small></div><i>IN PROGRESS</i></div><div className="pipeline-step"><span>03</span><div><b>Spotify matching & playback</b><small>Candidate matching, review, persistent player</small></div><i>PLANNED</i></div></div></div> : <div className="recording-list">{pageRecordings.map((r, i) => {
         const performers = personnelFor(r);
+        const arrangers = arrangersFor(r);
         const albumArtists = albumArtistsFor(r);
         const works = r.works ?? [];
         const legacyWorks = r.credits.filter(c => c.creditType === "composer" || c.creditType === "lyricist");
@@ -305,6 +302,7 @@ export default function App() {
           a.country,
           ...(a.genres ?? []),
           ...(a.styles ?? []),
+          ...(a.identifiers ?? []).map(identifier => identifier.type + ": " + identifier.value),
         ]).filter((value): value is string => Boolean(value));
         const producers = (r.wikipediaEvidence ?? []).map(e => e.releaseContext.producer).filter((value): value is string => Boolean(value));
         const extraMetadata = [...new Set([...releaseMetadata, ...producers])];
@@ -319,7 +317,7 @@ export default function App() {
             <p className="record-first-appearance"><span className="credit-label">FIRST ALBUM APPEARANCE</span>{firstAppearance ? <>{firstAppearance.title} ({releaseYearLabel(firstAppearance.date)})</> : r.earliestReleaseDate.value ? <>Album title unavailable ({releaseYearLabel(r.earliestReleaseDate.value)})</> : "Not yet documented"}</p>
             {(composers.length > 0 || lyricists.length > 0) && <p className="record-composers"><span className="credit-label">COMPOSER{composers.length === 1 ? "" : "S"}</span>{composers.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(" · ") || "Not listed"}</p>}
             {lyricists.length > 0 && <p className="record-lyricists"><span className="credit-label">LYRICIST{lyricists.length === 1 ? "" : "S"}</span>{lyricists.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(" · ")}</p>}
-            <p className="record-personnel"><span className="credit-label">PERSONNEL</span>{performers.map((credit, index) => <span key={credit.personId + ":" + index}>{index ? " · " : ""}{personLink(credit.personId, credit.name, (credit.lifeDates ? " " + credit.lifeDates : "") + (credit.instruments.length ? ", " + credit.instruments.join(", ") : "") + (credit.sourceStatus === "candidate" ? " · candidate" : ""))}</span>) || "Personnel pending"}</p>
+            <p className="record-personnel"><span className="credit-label">PERSONNEL</span>{performers.length ? performers.map((credit, index) => <span key={credit.personId + ":" + index}>{index ? " · " : ""}{personLink(credit.personId, credit.name, (credit.lifeDates ? " " + credit.lifeDates : "") + (credit.instruments.length ? ", " + credit.instruments.join(", ") : "") + (credit.sourceStatus === "candidate" ? " · candidate" : ""))}</span>) : "Personnel pending"}{arrangers.length > 0 ? <span className="record-arrangers"> · Arranger: {arrangers.map(credit => credit.name).join(", ")}</span> : null}</p>
             {hasMoreInfo && <details className="track-more-info">
               <summary>More information</summary>
               {laterAppearances.length > 0 && <section><h4>Later album appearances</h4><ul>{laterAppearances.map(appearance => <li key={appearance.releaseId + ":" + appearance.discNumber + ":" + appearance.trackNumber}>
