@@ -27,7 +27,7 @@ python -m unittest discover -s tests -v
 npm run build
 ```
 
-See [docs/architecture.md](docs/architecture.md), [docs/data-model.md](docs/data-model.md), and [docs/sources-and-licensing.md](docs/sources-and-licensing.md) for the model, evidence policy, and source strategy.
+See [docs/architecture.md](docs/architecture.md), [docs/data-model.md](docs/data-model.md), [docs/sources-and-licensing.md](docs/sources-and-licensing.md), and [docs/metadata-source-hierarchy.md](docs/metadata-source-hierarchy.md) for the model, evidence policy, field-specific source hierarchy, and current metadata gaps.
 
 
 ## Credits and entity types
