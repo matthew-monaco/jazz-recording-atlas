@@ -54,3 +54,8 @@ The matcher processes up to 1,000 previously unmatched recordings per catalog re
 ## Wikipedia source discovery and specialist discographies
 
 See [Wikipedia reference discovery](docs/wikipedia-reference-discovery.md) for the MediaWiki-based citation research queue, and [The Jazz Discography bulk-access research](docs/jazz-discography-data-access-research.md) for findings on TJD, historical editions, library access, and adjacent discography datasets.
+
+
+## Specialist session discographies
+
+The scheduled metadata refresh now imports targeted public BRIAN session reports as session-scoped candidate evidence. See [specialist discography ingestion](docs/specialist-discography-ingestion.md) for matching rules, evidence quality, and the TJD/Rust access review. The importer does not turn session rosters into track credits, overwrite canonical recording dates/durations, or merge performances. Its review queue is published with catalog audit artifacts; a separate live smoke workflow checks source-page availability and parser coverage.
