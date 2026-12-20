@@ -195,3 +195,32 @@ body{background:radial-gradient(ellipse at 50% 0%,#29221b 0%,#11100f 47rem)}
 .track-more-info p{margin:0;color:#b9aa96}
 .track-more-info a{color:var(--acid)}
 @media(max-width:560px){.record-main .record-first-appearance{font-size:9px}.track-more-info{font-size:9px}}
+
+
+/* Album/release browser: release editions stay distinct from unique recordings. */
+.album-browser{margin:0 auto 56px;max-width:1180px;padding:28px 5.5%;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.album-browser-note{max-width:760px;margin:0 0 16px;color:var(--muted);font-size:11px;line-height:1.7}
+.album-search{display:flex;align-items:center;gap:10px;max-width:620px;margin:18px 0;padding:12px 14px;border:1px solid var(--line);background:#171411;color:var(--muted)}
+.album-search input{width:100%;border:0;outline:0;background:transparent;color:#e9e6dc;font:11px 'IBM Plex Mono',monospace}
+.album-browser-grid{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(320px,1.1fr);gap:18px;align-items:start}
+.album-results,.album-detail{border:1px solid var(--line);background:#171411;min-width:0}
+.album-result{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:#e9e6dc;text-align:left;cursor:pointer}
+.album-result:hover,.album-result.selected{background:#282119}
+.album-result>span{display:flex;min-width:0;flex-direction:column;gap:4px}
+.album-result b{font-size:11px;font-weight:500}
+.album-result small,.album-result em{color:var(--muted);font:9px/1.5 'IBM Plex Mono',monospace}
+.album-result em{flex-shrink:0;font-style:normal}
+.album-detail{padding:18px}
+.album-detail h3{margin:8px 0;font-size:19px;font-weight:500}
+.album-detail>p{color:var(--muted);font-size:11px;line-height:1.6}
+.album-facts{padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:#c9b18f;font:9px/1.7 'IBM Plex Mono',monospace}
+.album-track-list{margin:10px 0;padding:0;list-style:none}
+.album-track-list li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 8px;padding:8px 0;border-bottom:1px solid #302923}
+.album-track-number{grid-row:span 2;color:var(--muted);font:9px 'IBM Plex Mono',monospace}
+.album-track-list button{border:0;padding:0;background:transparent;color:#e9e6dc;text-align:left;font-size:11px;cursor:pointer}
+.album-track-list button:hover{color:#d5b487}
+.album-track-list small{grid-column:2;color:var(--muted);font:9px/1.5 'IBM Plex Mono',monospace}
+.session-browse-note{display:flex;gap:14px;margin-top:18px;padding:13px 15px;border-left:2px solid #806447;background:#1b1714;color:var(--muted);font-size:10px;line-height:1.7}
+.session-browse-note b{flex-shrink:0;color:#d7c6aa;font:9px 'IBM Plex Mono',monospace;text-transform:uppercase}
+@media(max-width:760px){.album-browser-grid{grid-template-columns:1fr}.album-browser{padding-left:5%;padding-right:5%}}
+@media(max-width:480px){.session-browse-note{flex-direction:column;gap:5px}.album-detail{padding:13px}}
