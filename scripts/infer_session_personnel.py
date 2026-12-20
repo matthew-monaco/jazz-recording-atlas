@@ -63,10 +63,19 @@ def parse_roster(raw: str | None) -> list[dict[str, str]]:
 
 
 def excluded_for_track(musician: str, notes: str | None) -> bool:
-    """Only suppress a musician when the track note explicitly names an exception."""
-    if not notes or not EXCEPTION_WORDS.search(notes):
+    """Only suppress the explicitly absent/replaced musician, not their substitute."""
+    if not notes:
         return False
-    return normalize(musician) in normalize(notes)
+    key = normalize(musician)
+    substitution = re.search(r"\\s+(?:replaced by|substituted by)\\s+", notes, re.IGNORECASE)
+    if substitution:
+        return key in normalize(notes[:substitution.start()])
+    instead = re.search(r"\\s+instead of\\s+", notes, re.IGNORECASE)
+    if instead:
+        return key in normalize(notes[instead.end():])
+    if not EXCEPTION_WORDS.search(notes):
+        return False
+    return key in normalize(notes)
 
 
 def resolve_person(db: sqlite3.Connection, name: str) -> str:
