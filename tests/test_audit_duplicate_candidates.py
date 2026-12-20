@@ -8,6 +8,133 @@ class DuplicateCandidateTests(unittest.TestCase):
                 "artistCredits":[{"name":artist}],
                 "externalIdentifiers":ids or [], **extra}
 
+    def test_fuzzy_title_and_artist_spelling_variants_are_review_candidates(self):
+        records = [
+            self.record("a", "Zat You Santa Claus?", 169, "2003", artist="Louis Armstrong"),
+            self.record("b", "Zat You Santa Clause", 170, "2003", artist="Louis Armstrng"),
+        ]
+        pairs = candidate_pairs(records)
+        self.assertEqual(len(pairs), 1)
+        self.assertEqual(pairs[0]["classification"], "fuzzy_review_candidate")
+        self.assertIn("fuzzy_title_similarity", pairs[0]["evidence"])
+        self.assertIn("artist_name_similarity", pairs[0]["evidence"])
+        self.assertFalse(pairs[0]["mergeEligible"])
+
+    def test_fuzzy_candidates_include_explainable_title_and_artist_comparisons(self):
+        records = [
+            self.record("a", "Zat You Santa Claus?", 169, "2003", artist="Louis Armstrong"),
+            self.record("b", "Zat You Santa Clause", 170, "2003", artist="Louis Armstrng"),
+        ]
+        pair = candidate_pairs(records)[0]
+        self.assertEqual(pair["titleVariants"], {
+            "a": "Zat You Santa Claus?", "b": "Zat You Santa Clause"
+        })
+        self.assertEqual(pair["bestArtistNameMatch"]["left"], "Louis Armstrong")
+        self.assertEqual(pair["bestArtistNameMatch"]["right"], "Louis Armstrng")
+        self.assertGreaterEqual(pair["bestArtistNameMatch"]["similarity"], 0.88)
+
+    def test_artist_credit_word_order_variant_is_recognized(self):
+        records = [
+            self.record("a", "Blue Bossa", 300, "1963", artist="Thelonious Monk"),
+            self.record("b", "Blue Bossa (Remastered)", 301, "1963", artist="Monk, Thelonious"),
+        ]
+        pairs = candidate_pairs(records)
+        self.assertEqual(len(pairs), 1)
+        self.assertEqual(pairs[0]["classification"], "fuzzy_review_candidate")
+
+    def test_fuzzy_candidates_still_reject_explicit_alternate_takes(self):
+        records = [
+            self.record("a", "Blue Bossa", 300, "1963", artist="Kenny Dorham"),
+            self.record("b", "Blue Bossa (Take 2)", 301, "1963", artist="Kenny Dorham"),
+        ]
+        self.assertEqual(candidate_pairs(records), [])
+
+    def test_fuzzy_candidates_reject_initial_only_artist_credits(self):
+        records = [
+            self.record("a", "Blue Bossa", 300, "1963", artist="J"),
+            self.record("b", "Blue Bossa (Remastered)", 301, "1963", artist="J"),
+        ]
+        self.assertEqual(candidate_pairs(records), [])
+
+    def test_fuzzy_candidates_match_diacritic_and_punctuation_variants(self):
+        records = [
+            self.record("a", "Trouble", 240, "2008", artist="José James"),
+            self.record("b", "Troubble", 241, "2008", artist="Jose James"),
+        ]
+        pairs = candidate_pairs(records)
+        self.assertEqual(len(pairs), 1)
+        self.assertEqual(pairs[0]["classification"], "fuzzy_review_candidate")
+
+    def test_fuzzy_candidates_require_close_duration(self):
+        records = [
+            self.record("a", "Zat You Santa Claus?", 169, "2003", artist="Louis Armstrong"),
+            self.record("b", "Zat You Santa Clause", 190, "2003", artist="Louis Armstrng"),
+        ]
+        self.assertEqual(candidate_pairs(records), [])
+
+
+    def test_fuzzy_candidates_reject_mono_stereo_mix_variants(self):
+        records = [
+            self.record("a", "Blue Bossa (Mono)", 300, "1963", artist="Kenny Dorham"),
+            self.record("b", "Blue Bossa (Stereo)", 301, "1963", artist="Kenny Dorham"),
+        ]
+        self.assertEqual(candidate_pairs(records), [])
+
+    def test_fuzzy_candidates_reject_vocal_instrumental_variants(self):
+        records = [
+            self.record("a", "Autumn Leaves (Vocal)", 240, "1958", artist="Cannonball Adderley"),
+            self.record("b", "Autumn Leaves (Instrumental)", 241, "1958", artist="Cannonball Adderley"),
+        ]
+        self.assertEqual(candidate_pairs(records), [])
+
+    def test_fuzzy_candidates_reject_original_and_remix_variants(self):
+        records = [
+            self.record("a", "Song", 180, "1980", artist="Artist"),
+            self.record("b", "Song (Radio Edit Remix)", 181, "1980", artist="Artist"),
+        ]
+        self.assertEqual(candidate_pairs(records), [])
+
+
+    def test_fuzzy_candidates_reject_non_overlapping_recording_sessions(self):
+        records = [
+            self.record("a", "Zat You Santa Claus?", 169, "2003", artist="Louis Armstrong",
+                        recordingDate={"value": "1958-05-01", "precision": "day"}),
+            self.record("b", "Zat You Santa Clause", 170, "2003", artist="Louis Armstrng",
+                        recordingDate={"value": "1958-06-14", "precision": "day"}),
+        ]
+        self.assertEqual(candidate_pairs(records), [])
+
+    def test_fuzzy_candidates_allow_year_precision_within_same_year(self):
+        records = [
+            self.record("a", "Zat You Santa Claus?", 169, "2003", artist="Louis Armstrong",
+                        recordingDate={"value": "1958", "precision": "year"}),
+            self.record("b", "Zat You Santa Clause", 170, "2003", artist="Louis Armstrng",
+                        recordingDate={"value": "1958-06-14", "precision": "day"}),
+        ]
+        self.assertEqual(len(candidate_pairs(records)), 1)
+
+    def test_exact_title_candidates_reject_non_overlapping_sessions(self):
+        records = [
+            self.record("a", "Blue Bossa", 300, "1963", artist="Kenny Dorham",
+                        recordingDate={"value": "1963-01-01", "precision": "day"}),
+            self.record("b", "Blue Bossa", 301, "1963", artist="Kenny Dorham",
+                        recordingDate={"value": "1964-01-01", "precision": "day"}),
+        ]
+        self.assertEqual(candidate_pairs(records), [])
+
+    def test_partial_recording_dates_are_compatible_at_supplied_precision(self):
+        left = {"recordingDate": {"value": "1958", "precision": "year"}}
+        right = {"recordingDate": {"value": "1958-06-14", "precision": "day"}}
+        from scripts.audit_duplicate_candidates import recording_dates_compatible
+        self.assertTrue(recording_dates_compatible(left, right))
+
+    def test_conflicting_partial_recording_dates_are_incompatible(self):
+        left = {"recordingDate": {"value": "1958-05", "precision": "month"}}
+        right = {"recordingDate": {"value": "1958-06-14", "precision": "day"}}
+        from scripts.audit_duplicate_candidates import recording_dates_compatible
+        self.assertFalse(recording_dates_compatible(left, right))
+
+
     def test_candidates_require_artist_and_close_duration(self):
         records=[self.record("a","Zat You Santa Claus?",169,"2003"),
                  self.record("b","Zat You Santa Claus",170,"1999"),
