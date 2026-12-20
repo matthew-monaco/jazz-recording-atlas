@@ -285,7 +285,7 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(evidence["matchStatus"], "candidate")
         self.assertEqual(evidence["matrixText"], "tk 06")
         self.assertEqual(evidence["issueReferences"], ["Columbia LP CL 1093"])
-        self.assertEqual(evidence["source"], "Jazz Discography Project / BRIAN")
+        self.assertEqual(evidence["source"], "BRIAN-published session discographies")
     def test_export_keeps_performance_and_work_credits_separate(self):
         recording = export_catalog(self.db)[0]
         self.assertEqual([credit["name"] for credit in recording["credits"]], ["Miles Davis"])
