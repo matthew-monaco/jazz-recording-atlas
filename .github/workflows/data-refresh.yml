@@ -35,6 +35,7 @@ on:
       - "scripts/merge_confirmed_duplicates.py"
       - "scripts/enrich_wikidata.py"
       - "scripts/ingest_jtd.py"
+      - "scripts/infer_session_personnel.py"
       - "scripts/ingest_discogs.py"
       - "scripts/parse_discogs.py"
       - "scripts/spotify_match.py"
@@ -111,6 +112,8 @@ jobs:
           else
             echo "Spotify matching skipped: add SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET repository secrets."
           fi
+      - name: Apply session-scoped personnel to matched session tracks
+        run: python scripts/infer_session_personnel.py --db data/atlas.sqlite3
       - name: Export candidate recordings for duplicate review
         run: python scripts/export_site.py --include-candidates
       - name: Merge only high-confidence duplicate performances
