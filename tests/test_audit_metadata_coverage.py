@@ -18,6 +18,7 @@ class MetadataCoverageTests(unittest.TestCase):
                 "releaseAppearances": [{"label": "Blue Note", "catalogNumber": "BLP 1577", "format": "LP", "country": "US"}],
                 "genres": ["hard bop"], "provenance": ["MusicBrainz", "Discogs"],
                 "spotify": {"status": "matched", "trackId": "abc"},
+                "fieldEvidence": [{"field": "performer_credit", "source": "Jazz Discography Project"}],
             },
             {
                 "id": "r2", "title": "Naima",
@@ -54,6 +55,7 @@ class MetadataCoverageTests(unittest.TestCase):
         report = audit(self.records)
         self.assertEqual(report["sourceRecordCoverage"]["MusicBrainz"], 2)
         self.assertEqual(report["sourceRecordCoverage"]["Discogs"], 1)
+        self.assertEqual(report["fieldSourceRecordCoverage"]["performer_credit"]["Jazz Discography Project"], 1)
 
 
 
