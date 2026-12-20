@@ -18,6 +18,8 @@ The atlas is recording-first. Source priority is defined per field, not as one g
 | ISRC and external identifiers | MusicBrainz identifier observations and official identifiers | Spotify track metadata and release-level identifiers | Identifier matches are evidence for identity, not proof that two recordings are the same performance. |
 | Musician identity and life dates | MusicBrainz person entities | Wikidata with references; authoritative artist/estate/label biographies | Resolve identity before merging people; names alone are not sufficient. |
 
+The executable priority registry lives in `scripts/metadata_source_policy.py`. The audit includes each field's ordered sources and marks which are already integrated versus planned. This is a policy registry and reporting aid; the pipeline does not yet automatically query every fallback source or persist per-record no-result states.
+
 ## How gap filling should work
 
 1. Audit each desired field independently and retain the affected recording IDs.
@@ -37,6 +39,7 @@ A source outage or rate limit is not evidence that a field is absent. Record ret
 - MusicBrainz recording artist credits are not a complete personnel list. Track-level personnel and instrument coverage require session-specific sources.
 - Discogs is currently strongest as a source for release editions, tracklists, labels, catalogue numbers, formats, countries, genre/style tags, and candidate release credits. Its release date describes an edition, not necessarily the recording session or first issue.
 - Record-level provenance and field-level source assertions are now exported separately. Field-level source coverage is still incomplete wherever an importer has not yet written assertions for a populated canonical field; those values must not be attributed to every source listed on the record.
+- The audit now attaches a field-specific source priority list, with integrated and planned sources clearly distinguished. Automated fallback execution and durable per-record no-result/retry states remain future pipeline work.
 
 ## Acceptance and preservation rules
 
