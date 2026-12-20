@@ -22,8 +22,8 @@ class SessionEvidenceAuditTests(unittest.TestCase):
         db.execute(
             """INSERT INTO recording_session_track
             (id,session_id,recording_id,source_track_title,track_position,
-             source_duration_ms,match_status,match_rationale)
-            VALUES('st1','s1','r1','Blast Off','a',576000,'candidate','Exact title and performer overlap')"""
+             source_duration_ms,match_status,match_rationale,matrix_text,issue_text)
+            VALUES('st1','s1','r1','Blast Off','a',576000,'candidate','Exact title and performer overlap','tk 01','["Savoy LP MG 12160"]')"""
         )
         db.execute(
             """INSERT INTO recording_session_track
@@ -38,6 +38,8 @@ class SessionEvidenceAuditTests(unittest.TestCase):
         self.assertEqual(report["sessionEvidenceCounts"]["location"], 1)
         self.assertEqual(report["reviewQueue"][0]["recordingTitle"], "Blast Off")
         self.assertEqual(report["reviewQueue"][0]["sessionPersonnelRoster"], "Bill Barron (ts), Ted Curson (t)")
+        self.assertEqual(report["reviewQueue"][0]["matrixText"], "tk 01")
+        self.assertEqual(report["reviewQueue"][0]["issueReferences"], ["Savoy LP MG 12160"])
         self.assertIn("candidate source evidence", " ".join(report["policy"]))
         db.close()
 
