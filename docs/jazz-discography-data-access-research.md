@@ -164,3 +164,22 @@ For Vinyl Standard:
 3. Are attribution, update, or noncommercial-use conditions required?
 
 No bulk source import should proceed until these reuse questions are resolved. Source discovery and one-off factual verification can continue meanwhile.
+
+
+### Vinyl Standard's disclosed source hierarchy is unusually useful
+
+Its "How the Reviews Are Checked" page states that:
+- session dates, studios, personnel and matrix numbers are primarily checked against Jazz Discography Project (jazzdisco.org);
+- album release title, track order and critical context are checked against Wikipedia;
+- label credits, catalogue numbers, producers and engineers are checked against original-pressing Discogs entries;
+- pressing details are checked against LondonJazzCollector;
+- jacket/liner notes are used when physically consulted, but checked against session listings;
+- multi-session albums identify which musicians played on which tracks;
+- disagreements are stated rather than silently resolved, and unconfirmed names are omitted.
+
+This is a valuable field-specific research map, not merely an additional source. It gives us a concrete route for investigating missing session data and suggests a high-yield follow-up: compare Vinyl Standard's cited Jazzdisco/Discogs/Wikipedia evidence for albums that overlap our recording gaps. Its page also reports a 2026 audit and explicitly says it is one editor with AI-assisted research/drafting, so the Atlas should independently verify every imported assertion rather than inheriting the review's conclusions as unquestioned facts.
+
+The site's venues index currently lists 40 rooms and 781 reviewed records, including 106 records attributed to Van Gelder Studio (Hackensack) and 249 to Van Gelder Studio (Englewood Cliffs). This is a useful venue discovery index, but not a complete studio sessionography.
+
+Reference: https://vinylstandard.com/how-we-review.html
+Reference: https://vinylstandard.com/venues.html
