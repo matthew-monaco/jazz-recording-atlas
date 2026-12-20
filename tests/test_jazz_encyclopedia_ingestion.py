@@ -1,3 +1,5 @@
+"""Tests preservation of source-row identity, session grouping, and uncertainty in Jazz Encyclopedia imports."""
+
 import sqlite3
 import unittest
 import tempfile
