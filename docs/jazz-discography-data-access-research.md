@@ -127,3 +127,35 @@ Rutgers University Libraries lists TJD as restricted subscription access and sta
 The official site offers a free selected-discography feature after registration, but the detailed session data remain subscription-only. A published Clark Terry extract by Tom Lord is a strong example of a project-specific export: 902 sessions, 2,584 unique musicians, and 3,403 unique tunes, with personnel, instruments, locations, dates, matrix numbers, and releases. https://lordisco.com/tjd/Login?free= ; https://press.clarkterry.com/CT_Discography.pdf
 
 **Current conclusion:** no complete lawful public TJD dump or documented machine-readable export was found. Ask Lord Music Reference for a licensed export/research agreement; otherwise use Rutgers or another subscribing library for targeted gap-driven research. Public BRIAN reports are the immediate automation target, and their individual source lists should guide the next round of primary-source discovery.
+## Additional candidates and rights gates
+
+### Vinyl Standard open JSON
+
+Vinyl Standard publishes static JSON for curated reviewed albums, musicians, and labels. It includes session date/studio, label/catalogue number, tracklist, personnel/instruments, and Discogs master identifiers. Its own fact-checking page states that session details come primarily from Jazz Discography Project (jazzdisco.org), release titles/track order from Wikipedia, label credits/catalogue numbers/producers/engineers from original-pressing Discogs entries, and pressing details from LondonJazzCollector. It is therefore a useful research map and cross-check, but not independent corroboration when it repeats those underlying sources. No explicit open-content/reuse license was found; do not bulk import or republish until the publisher confirms permission.
+
+- Open-data docs: https://vinylstandard.com/open-data.html
+- Fact-checking/methodology: https://vinylstandard.com/how-we-review.html
+- Venue index: https://vinylstandard.com/venues.html
+
+### Jazz Discography Project (jazzdisco.org)
+
+Do not confuse jazzdisco.org with jazzdiscography.com (the BRIAN software site). Jazzdisco.org is a separate artist/label session-discography project. Its homepage displays GFDL 1.3-or-later permission language and also an 'All rights reserved' footer. The notice's scope across all individual pages, contributor material, and automated retrieval needs clarification. It is a high-value source for targeted session facts and for tracing its own source notes, but we are not treating it as an unrestricted bulk dump.
+
+- Project home and license notice: https://www.jazzdisco.org/
+- Example Blue Note discography: https://www.jazzdisco.org/blue-note-records/discography-1955/
+
+### Additional source families
+
+- WorldRadioHistory: digitized contemporary trade press such as Cash Box, Billboard, and Record Mirror; useful for release announcements, label/catalogue data, and contemporary chronology.
+- Library of Congress and Smithsonian: institutional catalogues, archival material, oral histories, and provenance.
+- Rutgers Institute of Jazz Studies: specialist discographies, periodicals, liner notes, and authorized TJD access.
+- LondonJazzCollector: pressing details, label addresses, and deadwax; useful for edition/pressing metadata, not a substitute for session sheets.
+- ASCAP, BMI, and GEMA: composition/rights clues; not evidence of session personnel.
+
+### Permission questions before bulk integration
+
+- Lord Music Reference: Is a machine-readable export, selected-leader extract, research API, or bounded research license available? May the Atlas retain normalized facts with attribution and source locators without redistributing the original database? Are CD-ROM versions 19/20 still available, and what are their export restrictions?
+- Jazz Discography Project: Does the GFDL notice apply to all artist/label discography pages? Is rate-limited automated retrieval and reuse of normalized facts permitted under GFDL attribution/share-alike requirements?
+- Vinyl Standard: What license governs its open JSON and underlying review-page facts? May the Atlas publish source-attributed normalized assertions, and are attribution/update/noncommercial conditions required?
+
+Until those answers are clear, automated BRIAN page ingestion remains the only active specialist-discography integration; TJD, Jazzdisco.org, and Vinyl Standard are targeted research sources with explicit access/reuse gates.
