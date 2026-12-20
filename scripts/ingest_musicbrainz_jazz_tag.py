@@ -128,11 +128,18 @@ class JazzTagImporter:
         payload = json.loads(self.checkpoint_path.read_text(encoding="utf-8"))
         if payload.get("version") != self.CHECKPOINT_VERSION:
             raise ValueError("Unsupported MusicBrainz checkpoint version; move the checkpoint aside to start a fresh scan.")
-        if payload.get("start_year") != start_year or payload.get("end_year") != end_year:
-            raise ValueError("Checkpoint year range differs from this run; use the original range or a new checkpoint file.")
+        saved_start, saved_end = payload.get("start_year"), payload.get("end_year")
+        if saved_start != start_year or not isinstance(saved_end, int) or saved_end > end_year:
+            raise ValueError("Checkpoint year range is incompatible; use the original range or a new checkpoint file.")
         if not isinstance(payload.get("pending"), list):
             raise ValueError("Checkpoint has no valid pending-task list.")
         self.pending = payload["pending"]
+        # The default end year advances over time; append newly eligible years.
+        self.pending.extend(
+            {"query": date_query(f"{year:04d}-01-01", f"{year:04d}-12-31"),
+             "depth": "year", "offset": 0, "count": None}
+            for year in range(saved_end + 1, end_year + 1)
+        )
         return True
 
     @staticmethod
