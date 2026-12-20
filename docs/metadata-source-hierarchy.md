@@ -36,7 +36,7 @@ A source outage or rate limit is not evidence that a field is absent. Record ret
 - Recording venue/studio and geographic session details are not yet represented as first-class recording fields in the schema/export. They need a dedicated model before systematic ingestion.
 - MusicBrainz recording artist credits are not a complete personnel list. Track-level personnel and instrument coverage require session-specific sources.
 - Discogs is currently strongest as a source for release editions, tracklists, labels, catalogue numbers, formats, countries, genre/style tags, and candidate release credits. Its release date describes an edition, not necessarily the recording session or first issue.
-- Source provenance currently includes record-level coverage in the export. The next audit improvement must measure field-level source evidence, not infer that every field on a record came from every listed source.
+- Record-level provenance and field-level source assertions are now exported separately. Field-level source coverage is still incomplete wherever an importer has not yet written assertions for a populated canonical field; those values must not be attributed to every source listed on the record.
 
 ## Acceptance and preservation rules
 
