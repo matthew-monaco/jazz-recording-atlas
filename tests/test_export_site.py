@@ -93,6 +93,38 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(appearance["catalogNumber"], "CL 1093")
         self.assertEqual((appearance["discNumber"], appearance["trackNumber"]), (1, 3))
 
+
+
+    def test_export_includes_discogs_release_metadata_and_tags(self):
+        from scripts.ingest_discogs import SOURCE_ID, stable_id
+        self.db.execute(
+            "INSERT INTO source(id,name,source_type) VALUES(?,?,?)",
+            (SOURCE_ID, "Discogs monthly data dump", "database"),
+        )
+        release_id = stable_id("discogs-release", "901")
+        self.db.execute(
+            """INSERT INTO release
+               (id,title,release_date,release_date_precision,country,label,catalog_number,format,discogs_release_id)
+               VALUES(?,?,?,?,?,?,?,?,?)""",
+            (release_id, "Kind of Blue", "1959-08-17", "day", "US", "Columbia", "CL 1355", "Vinyl, LP, Album", "901"),
+        )
+        self.db.execute(
+            """INSERT INTO release_track
+               (id,release_id,recording_id,disc_number,track_number,position,track_title,duration_ms)
+               VALUES(?,?,?,?,?,?,?,?)""",
+            ("discogs-track-1", release_id, "r-1", 1, 1, "A1", "So What", 562000),
+        )
+        self.db.executemany(
+            "INSERT INTO release_tag(release_id,tag,tag_type,source_id) VALUES(?,?,?,?)",
+            [(release_id, "Jazz", "genre", SOURCE_ID), (release_id, "Modal", "style", SOURCE_ID)],
+        )
+        recording = export_catalog(self.db)[0]
+        appearance = recording["releaseAppearances"][0]
+        self.assertEqual(appearance["title"], "Kind of Blue")
+        self.assertEqual(appearance["position"], "A1")
+        self.assertEqual(appearance["genres"], ["Jazz"])
+        self.assertEqual(appearance["styles"], ["Modal"])
+
     def test_export_includes_recording_isrc_observations(self):
         from scripts.ingest_musicbrainz import SOURCE_ID
         self.db.execute("INSERT INTO source(id,name,source_type) VALUES(?,?,?)",
