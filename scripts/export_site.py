@@ -99,10 +99,10 @@ def credit_evidence_for(db: sqlite3.Connection, recording_id: str, person_id: st
     evidence = []
     rows = db.execute(
         """SELECT s.name,sa.source_url,sa.source_locator,sa.confidence,
-                  sa.assertion_status,sa.notes,sa.asserted_value
+                  sa.assertion_status,sa.notes,sa.asserted_value,sa.field_name
            FROM source_assertion sa JOIN source s ON s.id=sa.source_id
            WHERE sa.entity_type='recording' AND sa.entity_id=?
-             AND sa.field_name='performer_credit'
+             AND sa.field_name IN ('performer_credit','session_inherited_performer')
            ORDER BY s.name,sa.source_locator""",
         (recording_id,),
     )
@@ -110,6 +110,19 @@ def credit_evidence_for(db: sqlite3.Connection, recording_id: str, person_id: st
         try:
             asserted = json.loads(row["asserted_value"])
         except (TypeError, json.JSONDecodeError):
+            continue
+        if row["field_name"] == "session_inherited_performer":
+            if asserted.get("name") != credited_as:
+                continue
+            instrument = asserted.get("instrument") or ""
+            expected_note = f"Session-inherited: {instrument}" if instrument else "Session-inherited"
+            if role_note and role_note != expected_note:
+                continue
+            evidence.append({
+                "source": row["name"], "url": row["source_url"],
+                "locator": row["source_locator"], "confidence": row["confidence"],
+                "status": row["assertion_status"], "notes": row["notes"],
+            })
             continue
         if asserted.get("person") != credited_as:
             continue
