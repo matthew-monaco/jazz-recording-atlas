@@ -77,7 +77,26 @@ def deduplicate_tracks(tracks):
             except (TypeError,ValueError): cost=9
             completeness=sum(bool(x.get(k)) for k in ("title","trackname","time_location","session_full_id","release_id","tune_id","musician_instrument","segmentid"))
             return cost,-completeness,x.get("_source_file","")
-        best=dict(sorted(items,key=quality)[0])
+        ranked=sorted(items,key=quality)
+        best=dict(ranked[0])
+        # Keep the best-quality row as the authority for conflicts, but fill
+        # blanks from duplicate copies so complementary source evidence survives.
+        for candidate in ranked[1:]:
+            for field,value in candidate.items():
+                if field.startswith("_") or field=="track_id" or value in (None,"",[],{}):
+                    continue
+                if best.get(field) in (None,"",[],{}):
+                    best[field]=value
+        roster=[]
+        seen_roster=set()
+        for candidate in ranked:
+            for credit in candidate.get("musician_instrument") or []:
+                key=(str(credit.get("musician_id","")),str(credit.get("instrument_id","")),
+                     str(credit.get("musician_name","")).strip(),str(credit.get("instrument_name","")).strip())
+                if key not in seen_roster:
+                    seen_roster.add(key); roster.append(credit)
+        if roster:
+            best["musician_instrument"]=roster
         best["_source_files"]=sorted({str(x.get("_source_file","")) for x in items})
         result.append(best)
     result.sort(key=lambda x:int(x.get("track_id",0)))
