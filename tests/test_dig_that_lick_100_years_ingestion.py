@@ -26,7 +26,11 @@ class DigThatLick100YearsIngestionTests(unittest.TestCase):
               {"track_id":2,"match_cost":1,"title":"Other","_source_file":"late.json"}]
         unique,duplicates=deduplicate_tracks(rows)
         self.assertEqual((len(unique),duplicates),(2,1))
-        self.assertEqual(next(x for x in unique if x["track_id"]==1)["match_cost"],0)
+        merged=next(x for x in unique if x["track_id"]==1)
+        self.assertEqual(merged["match_cost"],0)
+        self.assertEqual(merged["release_id"],"release-from-complementary-copy")
+        self.assertEqual(len(merged["musician_instrument"]),2)
+        self.assertEqual(merged["_source_files"],["early.json","late.json"])
 
     def test_import_creates_candidate_recordings_works_people_and_credits(self):
         track={"track_id":56632,"title":"South Street Exit","trackname":"South Street Exit",
