@@ -11,10 +11,10 @@ The atlas is recording-first, but release metadata belongs to a specific issue o
 | Leader / recording artist credit | MusicBrainz recording artist credit; original release and label documentation; Discogs release artist credit | Keep person, group and unresolved artist entities distinct from individual performers. |
 | Composition, composer and lyricist | MusicBrainz recording-to-work relationships and work credits; original scores, publisher records and liner notes; explicit Discogs writer credits | Writer credits attach to the work, not automatically to every performance. Do not infer composer from performer. |
 | Earliest known release date | MusicBrainz release tracklists and release dates; Discogs release appearances; label catalogs and archival discographies | Retain each release appearance. A reissue date is not the original release date. Candidate earlier dates require review; preserve precision. |
-| Release title, tracklist and track position | MusicBrainz release/track relationships; Discogs release dump; label catalogs | Keep release appearances distinct. Link a track to a recording only when identity matching is sufficiently strong; retain unmatched tracks without guessing. |
+| Release title, tracklist and track position | MusicBrainz release/track relationships; Discogs release dump; label catalogs; Wikipedia album articles with cited tracklists | Keep release appearances distinct. A page-level tracklist can be processed once and matched across all listed tracks, but verify against its citations and preserve edition scope. Retain unmatched tracks without guessing. |
 | Label and catalog number | Exact release's MusicBrainz release data; Discogs label/catalog data; label catalogs and scans | These are release-level fields. Multiple labels/catalog numbers must not be collapsed into an invented value. |
 | Release format, country and release date | Exact release's MusicBrainz release data; Discogs release data; label catalogs | Do not copy these fields onto the recording itself. Date precision is mandatory. |
-| Track duration | MusicBrainz recording/release track duration; Discogs track duration; Spotify track metadata as a last-resort cross-check | Store per-release track duration separately. Fill a missing recording duration cautiously; never replace a populated duration without review. |
+| Track duration | MusicBrainz recording/release track duration; Discogs track duration; official label/liner-note data; cited Wikipedia album tracklist; Spotify track metadata as a last-resort cross-check | Store per-release track duration separately. Fill a missing recording duration cautiously; never replace a populated duration without review. |
 | Genre and style | Discogs release genre/style; MusicBrainz tags; curated specialist classification | Release tags remain release-level evidence unless there is independent evidence they describe the recording. |
 | Person birth/death dates and identity | MusicBrainz artist identity and biographical relationships; Wikidata; authority files and institutional biographies | Keep aliases and external IDs. Preserve date precision and record conflicts rather than silently overwriting. |
 | Recording identifiers (MBID, ISRC) | MusicBrainz recording identifiers; Discogs identifiers where their scope is explicit; Spotify ISRC only for match validation | Do not treat release barcodes or matrix/runout identifiers as recording ISRCs. |
@@ -38,3 +38,18 @@ The atlas is recording-first, but release metadata belongs to a specific issue o
 - Spotify is a playback/matching enrichment, not a canonical discography source.
 
 The coverage report must distinguish (a) a field missing from the canonical entity, (b) a populated field with no field-level source assertion, and (c) an asserted field with conflicting or review-only evidence. Whole-record provenance is not sufficient.
+
+
+## Wikipedia and other encyclopedic pages
+
+Wikipedia is a useful batch-discovery and secondary-evidence source, especially for album articles that summarize six to twelve tracks together. One page may expose a tracklist, track durations, personnel, recording dates, studios, composers, and release details, but these facts do not all share the same entity scope or reliability.
+
+- Parse a page once per album/release, then fan its tracklist and track-scoped facts out to candidate release-track/recording matches. Do not copy an album-wide personnel list onto every track unless the page or its cited source explicitly says the personnel apply to every track.
+- Treat the article as a secondary source and retain its exact URL, revision ID/retrieval time, section/table locator, and the citation URL(s) attached to each extracted fact where available.
+- Prefer following citations to original liner notes, session logs, label catalogues, specialist discographies, and institutional archives. Store the original cited source as the evidence when it directly supports the fact; keep Wikipedia as discovery provenance.
+- Use sourced tracklists and durations as release-track candidates. Use session dates, studio/location, and track-specific musicians/instruments only where the cited evidence clearly establishes that scope.
+- Do not treat an album's publication/release date as a recording date, or a country of release as a recording location.
+- Unsourced or ambiguous statements remain low-confidence candidates and do not overwrite accepted values.
+- Wikipedia is not a substitute for source-specific no-result handling: an absent statement is a gap, not proof that the fact does not exist.
+
+A future Wikipedia/MediaWiki ingestion stage should use the MediaWiki API rather than scrape rendered HTML, record page/revision identifiers, parse citations, deduplicate album pages, and create reviewable source assertions. It should initially be an enrichment-discovery stage, not an automatic canonical-value writer.
