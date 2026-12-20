@@ -335,6 +335,8 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(evidence["recorded"], "March 2 and April 22, 1959")
         self.assertEqual(evidence["releaseTrackDurationMs"], 562000)
         self.assertEqual(evidence["trackMatchStatus"], "candidate")
+        self.assertEqual(evidence["tracklistTemplate"], "track listing")
+        self.assertEqual(evidence["templateIndex"], 5)
         self.assertEqual(evidence["license"], "CC BY-SA 4.0")
 
     def test_export_keeps_performance_and_work_credits_separate(self):
