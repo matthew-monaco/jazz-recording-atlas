@@ -70,7 +70,7 @@ WorldRadioHistory's scanned Billboard, Cash Box, and Record Mirror issues are va
 
 ### Institutional archives and books
 
-Library of Congress National Recording Registry materials, Smithsonian history pages, WorldCat records, Google Books, and Internet Archive book records can lead to authoritative histories, liner-note research, and printed discographies. Use page-level locators and library access conditions. An Internet Archive or Wayback copy is an access path, not necessarily the original source or a reuse license.
+Library of Congress National Recording Registry materials, Smithsonian history pages, WorldCat records, Google Books, and Internet Archive book records can lead to authoritative histories, liner-note research, and printed discographies. Rutgers' Institute of Jazz Studies also provides on-site access to **RIPM Jazz Periodicals**, a full-text and image-searchable collection of 105 jazz journals from 1914–2006; this is a particularly promising source for contemporaneous reviews, interviews, recording announcements, and personnel notes. Use page-level locators and library access conditions. An Internet Archive or Wayback copy is an access path, not necessarily the original source or a reuse license.
 
 ### Specialist press and label sources
 
