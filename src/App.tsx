@@ -197,6 +197,16 @@ const laterReleaseAppearancesFor = (recording: Recording) => {
   return first ? appearances.filter(appearance => appearance !== first) : appearances;
 };
 
+const releaseArtistCreditsFor = (recording: Recording) => {
+  const seen = new Set<string>();
+  return (recording.releaseAppearances ?? []).flatMap(appearance => appearance.artistCredits ?? []).filter(credit => {
+    const key = credit.personId || credit.groupId || normalize(credit.name);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+};
+
 const recordingYearLabel = (recording: Recording) => {
   const value = recording.recordingDate.value;
   if (!value) return "recording year unknown";
@@ -346,7 +356,7 @@ export default function App() {
         <div><span>GENRES</span><b>{selectedRecording.genres.length ? selectedRecording.genres.join(" · ") : "Not specified"}</b><small>{selectedRecording.label ? "Label: " + selectedRecording.label : "Label not listed"}</small></div>
       </div>
       <div className="detail-columns">
-        <section className="detail-panel"><h3>{firstReleaseAppearanceFor(selectedRecording) ? "First album artist" : "Album artist"}</h3><ul>{(firstReleaseAppearanceFor(selectedRecording)?.artistCredits ?? []).length ? (firstReleaseAppearanceFor(selectedRecording)?.artistCredits ?? []).map((artist,i)=><li key={artist.name+":"+i}><b>{artist.name}</b><span>{artist.entityType} · {artist.sourceStatus}</span></li>) : <li>{selectedRecording.releaseAppearances?.length ? "Cannot identify the earliest album artist because the available release dates overlap or are incomplete." : "No release-level album artist credit is documented."}</li>}</ul></section>
+        <section className="detail-panel"><h3>{firstReleaseAppearanceFor(selectedRecording) ? "First album artist" : "Album artists · known release credits"}</h3><ul>{releaseArtistCreditsFor(selectedRecording).length ? releaseArtistCreditsFor(selectedRecording).map((artist,i)=><li key={artist.name+":"+i}><b>{artist.name}</b><span>{artist.entityType} · {artist.sourceStatus}</span></li>) : <li>{selectedRecording.releaseAppearances?.length ? "Release appearances exist, but their artist credits are not documented." : "No release-level album artist credit is documented."}</li>}</ul></section>
         <section className="detail-panel"><h3>Personnel</h3><ul>{personnelFor(selectedRecording).length ? personnelFor(selectedRecording).map((credit,i)=><li key={credit.personId+":"+i}><b>{credit.personId && !credit.personId.startsWith("album-artist:") ? personLink(credit.personId,credit.name) : credit.name}</b><span>{credit.instruments.join(", ") || "Instrument not specified"} · {credit.sourceStatus}</span>{credit.sourceEvidence?.length ? <div className="credit-evidence">{credit.sourceEvidence.map((evidence,j)=><small key={evidence.source+":"+j}>{evidence.url ? <a href={evidence.url} target="_blank" rel="noreferrer">{evidence.source}</a> : evidence.source} · {evidence.status} · {evidence.confidence}{evidence.locator ? " · "+evidence.locator : ""}{evidence.notes ? " · "+evidence.notes : ""}</small>)}</div> : null}</li>) : <li>Personnel not yet listed</li>}</ul></section>{arrangersFor(selectedRecording).length > 0 && <section className="detail-panel"><h3>Arranger</h3><ul>{arrangersFor(selectedRecording).map((credit,i)=><li key={credit.personId+":"+i}><b>{credit.name}</b><span>Arrangement credit</span></li>)}</ul></section>}
       </div>
       {(selectedRecording.works?.length || selectedRecording.credits.some(c=>c.creditType==="composer"||c.creditType==="lyricist")) ? <section className="detail-panel detail-wide"><h3>Musical works and authorship</h3>{(selectedRecording.works ?? []).map(work=><article className="detail-work" key={work.id}><b>{work.title}</b><span>{work.credits.map(c=>workRoleLabel(c.role)+": "+c.name+(c.lifeDates ? " "+c.lifeDates : "")+" · "+c.sourceStatus).join(" · ") || "No work credits listed"}</span></article>)}{selectedRecording.credits.filter(c=>c.creditType==="composer"||c.creditType==="lyricist").map((c,i)=><article className="detail-work" key={c.personId+":"+i}><b>{c.name}</b><span>{c.creditType} · {c.sourceStatus}</span></article>)}</section> : null}
@@ -415,7 +425,7 @@ export default function App() {
         const composers = creditsForRole("composer");
         const lyricists = creditsForRole("lyricist");
         const firstAppearance = firstReleaseAppearanceFor(r);
-        const albumArtists = firstAppearance?.artistCredits ?? [];
+        const albumArtists = firstAppearance?.artistCredits ?? releaseArtistCreditsFor(r);
         const recordingArtists = r.artistCredits ?? [];
         const laterAppearances = laterReleaseAppearancesFor(r);
         const releaseMetadata = (r.releaseAppearances ?? []).flatMap(a => [
@@ -442,7 +452,7 @@ export default function App() {
           <button className="row-play" onClick={() => setPlayer(r)} aria-label={"Select " + r.title}><Play size={15} fill="currentColor"/></button>
           <div className="record-main">
             <h3><button className="record-title-link" onClick={() => { setSelectedRecording(r); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-label={"View recording details for " + r.title}>{r.title} <span className="recording-year">({recordingYearLabel(r)})</span><span aria-hidden="true"> ↗</span></button></h3>
-            <p className="record-artist"><span className="credit-label">ALBUM ARTIST</span>{albumArtists.map(c => c.name).join(" / ") || "Artist not listed"}</p>
+            <p className="record-artist"><span className="credit-label">{firstAppearance ? "ALBUM ARTIST" : "ALBUM ARTISTS · RELEASE CREDITS"}</span>{albumArtists.map(c => c.name).join(" / ") || "Artist not listed"}</p>
             {recordingArtists.length > 0 && <p className="record-artist"><span className="credit-label">RECORDING ARTIST / CREDIT</span>{recordingArtists.map(c => c.name).join(" / ")}</p>}
             <p className="record-first-appearance"><span className="credit-label">FIRST ALBUM APPEARANCE</span>{firstAppearance ? <>{firstAppearance.title} ({releaseYearLabel(firstAppearance.date)})</> : r.releaseAppearances?.length ? "Chronology unclear from overlapping or incomplete release dates" : r.earliestReleaseDate.value ? <>Album title unavailable ({releaseYearLabel(r.earliestReleaseDate.value)})</> : "Not yet documented"}</p>
             {(composers.length > 0 || lyricists.length > 0) && <p className="record-composers"><span className="credit-label">COMPOSER{composers.length === 1 ? "" : "S"}</span>{composers.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(" · ") || "Not listed"}</p>}
