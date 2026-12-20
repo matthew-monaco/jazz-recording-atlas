@@ -327,6 +327,7 @@ def ingest_record(db: sqlite3.Connection, record: dict) -> dict:
 
 
 def ingest_jsonl(db: sqlite3.Connection, input_path: str) -> dict:
+    db.row_factory = sqlite3.Row
     ensure_wikipedia_source(db)
     results = []
     for line_number, line in enumerate(Path(input_path).read_text(encoding="utf-8").splitlines(), start=1):
