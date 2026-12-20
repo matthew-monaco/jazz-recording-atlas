@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from scripts.ingest_musicbrainz import register_source
-from scripts.ingest_musicbrainz_jazz_tag import JazzTagImporter, add_recording_items, date_query, undated_query
+from scripts.ingest_musicbrainz_jazz_tag import JazzTagImporter, add_recording_items, date_query, genre_tag_query, undated_query
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,13 +20,18 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
     def tearDown(self):
         self.db.close()
 
+    def test_genre_query_includes_jazz_and_related_subgenres(self):
+        query = genre_tag_query()
+        for tag in ("jazz", "bebop", "hard bop", "free jazz", "latin jazz", "jazz fusion"):
+            self.assertIn(f'tag:"{tag}"', query)
+
     def test_undated_partition_targets_missing_first_release_dates(self):
-        self.assertEqual(undated_query(), "tag:jazz AND -firstreleasedate:*")
+        self.assertEqual(undated_query(), f"{genre_tag_query()} AND -firstreleasedate:*")
 
     def test_year_partition_query_uses_tag_and_date_bounds(self):
         self.assertEqual(
             date_query("1950-01-01", "1950-12-31"),
-            "tag:jazz AND firstreleasedate:[1950-01-01 TO 1950-12-31]",
+            f"{genre_tag_query()} AND firstreleasedate:[1950-01-01 TO 1950-12-31]",
         )
 
     def test_zero_limit_means_unbounded_pagination(self):
@@ -120,6 +125,6 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM recording_identifier_observation").fetchone()[0], 1)
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM recording_session").fetchone()[0], 0)
         self.assertEqual(
-            self.db.execute("SELECT asserted_value FROM source_assertion WHERE field_name='musicbrainz_tag'").fetchone()[0],
-            "jazz",
+            self.db.execute("SELECT asserted_value FROM source_assertion WHERE field_name='musicbrainz_discovery_query'").fetchone()[0],
+            genre_tag_query(),
         )
