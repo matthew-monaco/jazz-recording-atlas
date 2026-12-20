@@ -14,6 +14,29 @@ def aliases_for(db: sqlite3.Connection, person_id: str) -> list[str]:
     )]
 
 
+
+def field_evidence_for(db: sqlite3.Connection, entity_type: str, entity_id: str) -> list[dict]:
+    """Export field-specific source assertions without promoting candidate values."""
+    rows = db.execute(
+        """SELECT sa.field_name,sa.asserted_value,sa.source_url,sa.source_locator,
+                  sa.confidence,sa.assertion_status,sa.observed_at,sa.notes,s.name AS source
+           FROM source_assertion sa JOIN source s ON s.id=sa.source_id
+           WHERE sa.entity_type=? AND sa.entity_id=?
+           ORDER BY sa.field_name,s.name,sa.observed_at""",
+        (entity_type, entity_id),
+    )
+    return [
+        {
+            "field": row["field_name"], "value": row["asserted_value"],
+            "source": row["source"], "url": row["source_url"],
+            "locator": row["source_locator"], "confidence": row["confidence"],
+            "status": row["assertion_status"], "observedAt": row["observed_at"],
+            "notes": row["notes"],
+        }
+        for row in rows
+    ]
+
+
 def life_dates(birth: str | None, death: str | None) -> str:
     if not birth and not death:
         return ""
@@ -206,6 +229,7 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
 
         output.append({
             "id": row["id"],
+            "fieldEvidence": field_evidence_for(db, "recording", row["id"]),
             "releaseAppearances": release_appearances,
             "externalIdentifiers": external_identifiers,
             "title": row["canonical_title"],
