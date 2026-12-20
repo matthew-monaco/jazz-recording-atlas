@@ -44,6 +44,18 @@ def audit(records: list[dict]) -> dict:
         raise ValueError("Every catalog entry must have an id and title.")
 
     checks = {
+        # The five primary catalogue fields are reported explicitly. Album and
+        # Year are release-appearance values; they are not recording/session facts.
+        "artist": lambda r: (r.get("artistCredits") or next(
+            (a.get("artistCredits") for a in (r.get("releaseAppearances") or []) if a.get("artistCredits")),
+            []
+        )),
+        "album": lambda r: [a.get("title") for a in (r.get("releaseAppearances") or []) if has_value(a.get("title"))],
+        "year": lambda r: (r.get("earliestReleaseDate") or {}).get("value") or [
+            a.get("date") for a in (r.get("releaseAppearances") or []) if has_value(a.get("date"))
+        ],
+        "track": lambda r: r.get("title"),
+        "duration": lambda r: r.get("durationSeconds"),
         "recordingDate": lambda r: (r.get("recordingDate") or {}).get("value"),
         "earliestReleaseDate": lambda r: (r.get("earliestReleaseDate") or {}).get("value"),
         "duration": lambda r: r.get("durationSeconds"),
@@ -126,8 +138,18 @@ def audit(records: list[dict]) -> dict:
          for name, value in fields.items()),
         key=lambda item: (-item["missing"], item["field"]),
     )
+    artist_attribution = Counter()
+    for record in records:
+        if has_value(record.get("artistCredits")):
+            artist_attribution["recordingArtist"] += 1
+        elif any(has_value(a.get("artistCredits")) for a in (record.get("releaseAppearances") or [])):
+            artist_attribution["releaseArtistFallback"] += 1
+        else:
+            artist_attribution["missing"] += 1
+
     return {
         "recordings": len(records),
+        "coreArtistAttribution": dict(sorted(artist_attribution.items())),
         "fieldCoverage": fields,
         "largestGaps": priorities,
         "sourceRecordCoverage": dict(sorted(by_source.items())),
