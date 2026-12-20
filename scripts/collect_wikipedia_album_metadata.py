@@ -43,41 +43,103 @@ def citations_by_section(wikitext: str) -> dict[str, list[str]]:
     return {key: list(dict.fromkeys(value)) for key, value in grouped.items()}
 
 def extract_page(title: str, session: requests.Session) -> dict:
-    response = session.get(API_URL, params={"action":"parse","page":title,"prop":"wikitext|sections","format":"json","formatversion":"2"}, timeout=(15,60))
+    # One query response returns page identity, revision identity/timestamp, and
+    # the full wikitext needed for infobox, tracklist, and citation extraction.
+    response = session.get(
+        API_URL,
+        params={
+            "action": "query",
+            "titles": title,
+            "prop": "info|revisions",
+            "inprop": "url",
+            "rvprop": "ids|timestamp|content",
+            "rvslots": "main",
+            "format": "json",
+            "formatversion": "2",
+        },
+        timeout=(15, 60),
+    )
     response.raise_for_status()
     payload = response.json()
-    if "error" in payload: raise RuntimeError(f"{title}: {payload['error'].get('info','MediaWiki API error')}")
-    parsed = payload["parse"]
-    wikitext = parsed.get("wikitext") or ""
+    if "error" in payload:
+        raise RuntimeError(f"{title}: {payload['error'].get('info', 'MediaWiki API error')}")
+    pages = payload.get("query", {}).get("pages", [])
+    if not pages or pages[0].get("missing"):
+        raise RuntimeError(f"{title}: Wikipedia page not found")
+    page = pages[0]
+    revisions = page.get("revisions") or []
+    if not revisions:
+        raise RuntimeError(f"{title}: Wikipedia returned no readable revision")
+    revision = revisions[0]
+    slot = (revision.get("slots") or {}).get("main") or {}
+    wikitext = slot.get("content") or slot.get("*") or ""
     code = mwparserfromhell.parse(wikitext)
     album, tracks, templates = {}, [], []
-    for template in code.filter_templates(recursive=True):
+    tracklist_index = 0
+    for template_index, template in enumerate(code.filter_templates(recursive=True), start=1):
         name = re.sub(r"\s+", " ", str(template.name).strip().casefold())
         values = template_values(template)
         if name in ALBUM_TEMPLATE_NAMES:
             for field in ALBUM_FIELDS:
-                if values.get(field): album[field] = values[field]
-            templates.append({"template":name,"fields":sorted(values)})
+                if values.get(field):
+                    album[field] = values[field]
+            templates.append({
+                "template_index": template_index,
+                "template": name,
+                "fields": sorted(values),
+            })
         elif name in TRACK_TEMPLATE_NAMES:
-            templates.append({"template":name,"fields":sorted(values)})
-            numbers = sorted({int(m.group(1)) for key in values if (m := re.fullmatch(r"(?:title|length|writer|lyrics|music|extra|note|arranger)(\d+)",key))})
+            tracklist_index += 1
+            templates.append({
+                "template_index": template_index,
+                "tracklist_index": tracklist_index,
+                "template": name,
+                "fields": sorted(values),
+            })
+            numbers = sorted({
+                int(match.group(1))
+                for key in values
+                if (match := re.fullmatch(
+                    r"(?:title|length|writer|lyrics|music|extra|note|arranger)(\d+)",
+                    key,
+                ))
+            })
             for number in numbers:
-                track = {"track_number":number}
+                track = {
+                    "track_number": number,
+                    "tracklist_index": tracklist_index,
+                    "tracklist_template": name,
+                    "template_index": template_index,
+                }
                 for field in TRACK_FIELDS:
-                    if values.get(f"{field}{number}"): track[field] = values[f"{field}{number}"]
-                if track.get("title"): tracks.append(track)
+                    if values.get(f"{field}{number}"):
+                        track[field] = values[f"{field}{number}"]
+                if track.get("title"):
+                    tracks.append(track)
+    page_url = page.get("canonicalurl") or (
+        f"https://en.wikipedia.org/?curid={page.get('pageid')}"
+        if page.get("pageid")
+        else f"https://en.wikipedia.org/wiki/{page['title'].replace(' ', '_')}"
+    )
     return {
-        "page_title":parsed.get("title",title),"page_id":parsed.get("pageid"),"revision_id":parsed.get("revid"),
-        "retrieved_at":datetime.now(timezone.utc).isoformat(),
-        "source_url":f"https://en.wikipedia.org/?curid={parsed.get('pageid')}" if parsed.get("pageid") else f"https://en.wikipedia.org/wiki/{title.replace(' ','_')}",
-        "album_fields":album,"tracks":tracks,"section_citations":citations_by_section(wikitext),"templates":templates,
-        "extraction_notes":[
+        "page_title": page.get("title", title),
+        "page_id": page.get("pageid"),
+        "revision_id": revision.get("revid"),
+        "revision_timestamp": revision.get("timestamp"),
+        "retrieved_at": datetime.now(timezone.utc).isoformat(),
+        "source_url": page_url,
+        "album_fields": album,
+        "tracks": tracks,
+        "section_citations": citations_by_section(wikitext),
+        "templates": templates,
+        "extraction_notes": [
             "Wikipedia page facts are secondary-source candidate evidence.",
             "Track listing fields retain release/article scope and must be matched to a specific release.",
+            "Tracklist index and template locator distinguish multiple tracklists on one page.",
             "Album-wide personnel is not assumed to apply to every track.",
             "Recording date and release date are stored separately.",
-            "Track writer/lyricist values are not automatically promoted to canonical work credits."
-        ]
+            "Track writer/lyricist values are not automatically promoted to canonical work credits.",
+        ],
     }
 
 def main() -> None:
