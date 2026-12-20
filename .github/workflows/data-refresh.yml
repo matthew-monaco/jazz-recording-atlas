@@ -60,6 +60,8 @@ jobs:
         run: python scripts/ingest_jtd.py
       - name: Import release tracklists and later release appearances
         run: python scripts/ingest_release_history.py --artist-limit 100 --release-limit 100
+      - name: Import targeted BRIAN session discography evidence
+        run: python scripts/ingest_brian_discographies.py --input data/brian-discography-seeds.txt --db data/atlas.sqlite3 --delay 1
       - name: Import candidate performer credits from the Discogs monthly release dump
         if: inputs.import_discogs == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-discogs-import]'))
         env:
