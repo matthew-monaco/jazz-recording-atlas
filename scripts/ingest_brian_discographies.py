@@ -520,6 +520,7 @@ def main() -> None:
     parser.add_argument("--input", default=str(ROOT / "data" / "brian-discography-seeds.txt"))
     parser.add_argument("--db", default=str(ROOT / "data" / "atlas.sqlite3"))
     parser.add_argument("--delay", type=float, default=1.0)
+    parser.add_argument("--status-output", help="Optional JSON file recording source availability and import counts.")
     args = parser.parse_args()
     session = requests.Session()
     session.headers.update({"User-Agent": USER_AGENT})
@@ -543,6 +544,21 @@ def main() -> None:
         db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
         stats = import_sessions(db, all_sessions)
     stats["unavailable_sources"] = failures
+    status = {
+        "source": SOURCE_ID,
+        "pagesRequested": len(urls),
+        "pagesUnavailable": len(failures),
+        "pagesRetrieved": len(urls) - len(failures),
+        "sessionsParsed": stats["sessions"],
+        "tracksParsed": stats["tracks"],
+        "candidateLinks": stats["candidate_links"],
+        "unavailableSources": failures,
+        "status": "blocked" if urls and len(failures) == len(urls) else "partial" if failures else "retrieved",
+        "interpretation": "Unavailable pages are not evidence that metadata is absent; zero parsed sessions may indicate access restrictions or parser drift.",
+        "observedAt": datetime.now(timezone.utc).isoformat(),
+    }
+    if args.status_output:
+        Path(args.status_output).write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     print("BRIAN import: " + json.dumps(stats, sort_keys=True))
 
 
