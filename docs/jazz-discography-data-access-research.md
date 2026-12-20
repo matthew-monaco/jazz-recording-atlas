@@ -168,67 +168,11 @@ The official CD-ROM feature page says a search can print up to 50 recording sess
 - TJD session-number documentation: https://lordisco.com/tjd/help/introduction.html
 
 The official product page still says CD-ROM Versions 19.0 and 20.0 may be available while supplies last, while the About page says all CD-ROMs are sold out. The publisher's contact page provides a form, phone, and postal address but no public bulk-data or licensing email address. A focused inquiry should ask whether any older disc remains available, whether it contains a machine-readable export, whether a project-specific export/research licence is possible, and what attribution/retention/redistribution terms apply. https://www.lordisco.com/about-tjd/
-## Dig That Lick / The Jazz Encyclopedia dataset
 
-This is a particularly promising *research corpus* for early jazz, but it is not currently an authorized bulk-ingestion source.
+## Dig That Lick structured performance dataset
 
-The 2022 Jazz Ontology paper describes the underlying commercial *Encyclopedia of Jazz: The World's Greatest Jazz Collection* as a 500-CD collection covering jazz from 1917 to 1958. Its accompanying cleaned CSV contains 9,065 tracks, approximately 2,718 sessions, 6,255 distinct tunes, 898 bands, and detailed musician/instrument strings. The researchers say they cleaned fields and reconstructed truncated personnel/instrument strings with printed booklets. This could materially improve older-jazz session coverage, but the source strings also contain approximate dates, uncertain personnel/instrument alternatives, medleys, and other scope complications.
+The Dig That Lick repository publishes six pinned JSON files under DATA/DTL1000_1960-2020_json_v0/. Together they contain 3,364 rows and 3,359 distinct track IDs after deduplication, grouped into 687 session IDs, 549 releases, and 3,060 tune IDs. Records include per-track musician IDs and instrument codes, raw time/location strings, audio segment identifiers, release/catalog references, and a match_cost quality value (0, 1, or 2).
 
-- Research code and source description: https://github.com/ppquadrat/DigThatLick
-- Cleaned dataset location cited by the paper: https://osf.io/6jes7/
-- Jazz Ontology paper (CC BY 4.0 article): https://qmro.qmul.ac.uk/xmlui/bitstream/123456789/79687/2/Dixon%20The%20Jazz%20Ontology%202022%20Accepted.pdf
-- OSF terms and licensing rules: https://osf.io/terms-of-use/
+The importer keeps track, session, release, tune, musician, and instrument IDs in source-specific namespaces. It creates candidate recording/work/person records and candidate performer credits, but does not merge them with MusicBrainz entities. Instrument abbreviations are normalized only where a clear mapping exists; uncommon codes remain in the source evidence. Audio-segment duration is not automatically treated as commercial release duration unless the segment begins at zero and the source match cost is zero.
 
-**Important rights distinction:** the paper is published under CC BY 4.0 and the Jazz Ontology is CC BY, but neither statement automatically licenses the underlying Jazz Encyclopedia CSV. OSF's terms say public content is reusable under the license applied by its administrator; if no license is applied, it should be treated as copyrighted by default. The GitHub repository itself does not specify a reuse license for the cleaned CSV. Therefore the Atlas importer is disabled by default and is not part of scheduled refreshes. It requires an explicit reuse-permission confirmation and a recorded permission reference before any local or network import.
-
-If permission is obtained, the importer retains original row/session locators, date precision and uncertainty, raw personnel/composer text, and candidate-only session/recording links. It must not auto-merge performances or promote uncertain personnel and date strings. The Jazz Ontology's CC BY license applies to the ontology/model, not to the source data.
-
-If reuse rights are later confirmed, the importer requires both `--reuse-permission-confirmed` and `--permission-reference <license-or-written-permission-url>`. A local authorized CSV can be supplied with `--input`; downloading the pinned repository copy additionally requires `--allow-network`. The permission reference is stored in the source registry. The scheduled refresh does not pass these flags and therefore cannot import this dataset.
-
-### Institutional access lead: Rutgers University–Newark
-
-Rutgers University Libraries currently lists **The Jazz Discography** in its database catalogue and describes it as covering more than 200,000 jazz recording sessions from 1896 to the present. The database link routes through Rutgers' library proxy rather than a public direct URL, so I have not assumed that a non-affiliate can log in remotely or use it on-site without arranging access.
-
-The Institute of Jazz Studies is located on the fourth floor of the John Cotton Dana Library:
-
-- 185 University Avenue, Newark, NJ 07102
-- Reference: 973-353-5901
-- Circulation: 973-353-5161
-- Institute contact: ask_ijs@libraries.rutgers.edu
-- [Rutgers database listing](https://www.libraries.rutgers.edu/databases)
-- [Institute of Jazz Studies contact page](https://www.libraries.rutgers.edu/newark/visit-study/institute-jazz-studies/about-ijs/contact-ijs)
-
-This is a strong route for targeted TJD research and potentially for discovering related archival holdings. Before visiting, confirm whether non-Rutgers researchers can use TJD at an on-campus workstation, whether appointments are required, and what printing/export options the subscription permits. Do not assume that institutional access includes a bulk export.
-
-#### Confirmed on-site database access and additional Rutgers research tools
-
-Rutgers' Institute of Jazz Studies research guide states that subscription databases are available to non-Rutgers visitors on public computer terminals on campus; it specifically welcomes IJS visitors to use the computer lab on the first floor of Dana Library. The same guide lists **The Jazz Discography Online** among the resources limited to Rutgers users with a NetID or on-campus public terminal. This is the clearest legitimate route found so far for a non-affiliate to consult TJD without purchasing an individual subscription.
-
-The IJS reading room and archival collections require an appointment at least one week in advance. The current visit guide lists research appointments Monday, Tuesday, and Thursday, 10 a.m.–4 p.m. Contact `ask_ijs@libraries.rutgers.edu` before traveling; ask specifically whether TJD can be used at the public computer lab and whether session records may be printed or saved under the database's terms.
-
-Rutgers also lists several high-value research databases:
-
-- **RIPM Jazz Periodicals**: 105 full-text- and image-searchable jazz journals from 1914–2006, developed with periodicals contributed by IJS. This is a particularly strong lead for contemporary reviews, recording announcements, interviews, personnel notes, and citations to original discographies.
-- **Entertainment Industry Magazine Archive**: digitized trade and popular publications from the 19th through 21st centuries; potentially useful for label announcements, release dates, catalogue information, and contemporary industry reporting.
-- **Music Index and RILM**: bibliographic discovery tools for music scholarship, reviews, books, proceedings, and discographies. These are indexes and discovery aids rather than structured recording databases.
-- **Oxford Music Online / Grove**: biographical and historical context, useful as secondary references but not substitutes for session documentation.
-
-Access and collection-use details:
-- [IJS research guide: databases](https://libguides.rutgers.edu/c.php?g=1272424&p=9334740)
-- [IJS: visit and use the collections](https://www.libraries.rutgers.edu/newark/visit-study/institute-jazz-studies/visit-and-use-collections)
-- [IJS contact and location](https://www.libraries.rutgers.edu/newark/visit-study/institute-jazz-studies/about-ijs/contact-ijs)
-
-This creates a practical research path: use TJD to identify session records, then use RIPM and the IJS periodical/archive holdings to locate contemporary corroboration or original references. It still does not provide a bulk TJD export.
-
-### Newly verified public TJD index and current scale
-
-The current TJD Online site reports more than 500,000 jazz recordings and daily updates. Its public musician index (December 2026 snapshot) lists 254,997 individual musicians, 1,588,985 musician entries, and 276,363 recording sessions. The public index exposes musician name, instruments, session count, and recording-year range, with search and pagination. It is useful for targeted identity/instrument cross-checks, but it is not a session-level dump: the individual session contents remain part of the subscription database.
-
-The CD-ROM Version 21 product page describes an older snapshot with 430,000 releases, 247,298 sessions, 1,423,691 musician entries, and 1,620,501 tune entries. Its help/review material says users can copy and paste session details and print up to 50 sessions at a time. That may support small, licensed research extracts if a CD-ROM copy is obtained, but it is not a documented full database export. The product page says Versions 19.0 and 20.0 may be available while supplies last, while the About page says CD-ROMs are sold out; availability must be confirmed with Lord Music Reference.
-
-- [TJD current overview and scope](https://www.lordisco.com/about-tjd/)
-- [Public TJD musician index](https://www.lordisco.com/musicians/)
-- [TJD CD-ROM product details](https://www.lordisco.com/product/the-jazz-discography-cd-rom/)
-- [TJD free CD-ROM demo](https://www.lordisco.com/product/the-jazz-discography-cd-rom-free-demo/)
-
-The free demo is limited to a random sample of 100 leaders. The public musician index and free selected-discography feature are useful discovery aids, but neither is a full data dump. Avoid bulk harvesting the public index; use targeted lookups under the site's terms or request a licensed export.
+Source: Dig That Lick repository, pinned revision 982eaf61bf262a3e30f39b5ab161e87e8d8518a6; see also Proutskova et al., The Jazz Ontology, Web Semantics 74 (2022), 100735, publication PDF at https://www.eecs.qmul.ac.uk/~simond/pub/2022/ProutskovaEtAl-JWS2022-JazzOntology.pdf. The repository does not specify a dataset license; attribution and exact source URLs are retained.
