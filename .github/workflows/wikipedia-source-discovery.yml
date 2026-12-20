@@ -1,0 +1,45 @@
+name: Discover Wikipedia album sources
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/wikipedia-album-seeds.txt'
+      - 'scripts/discover_wikipedia_sources.py'
+      - '.github/workflows/wikipedia-source-discovery.yml'
+  workflow_dispatch:
+    inputs:
+      delay_seconds:
+        description: Seconds between MediaWiki API requests
+        required: false
+        default: "1"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Extract album-page citations
+        run: |
+          mkdir -p artifacts
+          python scripts/discover_wikipedia_sources.py \
+            --input data/wikipedia-album-seeds.txt \
+            --delay "${{ inputs.delay_seconds || '1' }}" \
+            --output artifacts/wikipedia-source-leads.jsonl
+      - name: Upload source-discovery artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wikipedia-source-leads
+          path: artifacts/wikipedia-source-leads.jsonl
+          if-no-files-found: error
+          retention-days: 30
