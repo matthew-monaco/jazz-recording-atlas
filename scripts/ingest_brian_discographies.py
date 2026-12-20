@@ -520,7 +520,15 @@ def main() -> None:
     parser.add_argument("--input", default=str(ROOT / "data" / "brian-discography-seeds.txt"))
     parser.add_argument("--db", default=str(ROOT / "data" / "atlas.sqlite3"))
     parser.add_argument("--delay", type=float, default=1.0)
+    parser.add_argument("--status-output", help="Optional JSON file recording source availability and import counts.")
+    parser.add_argument("--allow-network", action="store_true", help="Explicitly authorize requests to curated BRIAN report hosts.")
     args = parser.parse_args()
+    if not args.allow_network:
+        status = {"source": SOURCE_ID, "status": "disabled", "pagesRequested": 0, "pagesRetrieved": 0, "sessionsParsed": 0, "tracksParsed": 0, "interpretation": "Network access is disabled by default until source-owner permission is confirmed.", "observedAt": datetime.now(timezone.utc).isoformat()}
+        if args.status_output:
+            Path(args.status_output).write_text(json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("BRIAN import disabled: no network request made.")
+        return
     session = requests.Session()
     session.headers.update({"User-Agent": USER_AGENT})
     all_sessions = []
@@ -543,6 +551,21 @@ def main() -> None:
         db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
         stats = import_sessions(db, all_sessions)
     stats["unavailable_sources"] = failures
+    status = {
+        "source": SOURCE_ID,
+        "pagesRequested": len(urls),
+        "pagesUnavailable": len(failures),
+        "pagesRetrieved": len(urls) - len(failures),
+        "sessionsParsed": stats["sessions"],
+        "tracksParsed": stats["tracks"],
+        "candidateLinks": stats["candidate_links"],
+        "unavailableSources": failures,
+        "status": "blocked" if urls and len(failures) == len(urls) else "partial" if failures else "parser_review" if stats["sessions"] == 0 else "retrieved",
+        "interpretation": "Unavailable pages are not evidence that metadata is absent; zero parsed sessions may indicate access restrictions or parser drift.",
+        "observedAt": datetime.now(timezone.utc).isoformat(),
+    }
+    if args.status_output:
+        Path(args.status_output).write_text(json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8")
     print("BRIAN import: " + json.dumps(stats, sort_keys=True))
 
 
