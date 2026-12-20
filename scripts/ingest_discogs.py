@@ -413,6 +413,9 @@ def discogs_format_text(release: dict) -> str | None:
         name = str(item.get("name") or "").strip()
         descriptions = [str(value).strip() for value in item.get("descriptions") or [] if str(value).strip()]
         combined = ", ".join([name, *descriptions]).strip(", ")
+        quantity = str(item.get("quantity") or "").strip()
+        if combined and quantity and quantity != "1":
+            combined = f"{quantity} x {combined}"
         if combined and combined not in parts:
             parts.append(combined)
     return " / ".join(parts) or None
