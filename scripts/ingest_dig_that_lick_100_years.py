@@ -101,6 +101,8 @@ def parse_time_location(value):
       (r"([A-Za-z]+),?\s+(\d{4})$","%B %Y","month"),
       (r"([A-Za-z]+),?\s+(\d{4})$","%b %Y","month"),
       (r"(\d{4})$","%Y","year")]
+    if re.search(r"\b\d{4}\s*(?:&|and|/|[-–])\s*\d{2,4}$",raw,re.I):
+        return None,"unknown",raw,None
     for pattern,fmt,precision in patterns:
         m=re.search(pattern,raw,re.I)
         if not m: continue
