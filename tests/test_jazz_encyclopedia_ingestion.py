@@ -1,8 +1,11 @@
 import sqlite3
 import unittest
+import tempfile
+import sys
+from unittest.mock import patch
 from pathlib import Path
 
-from scripts.ingest_jazz_encyclopedia import import_csv_text, parse_personnel, parse_recording_date
+from scripts.ingest_jazz_encyclopedia import import_csv_text, parse_personnel, parse_recording_date, main
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,7 +40,7 @@ CD 1,,,Band A,,,,,
 CD 2,,,Band C,,,,,
 1,2,232093,Another Tune,(Composer D),Band C,Chicago,12/04/1925,"Person E (p), Person F (d)."
 """
-        result = import_csv_text(self.db, csv_text)
+        result = import_csv_text(self.db, csv_text, "https://example.org/permission-confirmation")
         self.db.commit()
         self.assertEqual(result["source_rows"], 4)
         self.assertEqual(result["recordings"], 4)
