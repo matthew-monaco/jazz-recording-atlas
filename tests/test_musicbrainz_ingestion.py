@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 import requests
 
 from scripts.ingest_musicbrainz import (
-    MusicBrainzClient, SOURCE_ID, artist_credit_entries, normalize_artist_type, import_recording_artist_credits, choose_exact_artist,
+    MusicBrainzClient, SOURCE_ID, RECORDING_BROWSE_INCLUDES, artist_credit_entries, normalize_artist_type, import_recording_artist_credits, choose_exact_artist,
     register_source, stable_id, work_relationship_entries, import_work_relationships,
     import_artist_work_relationships, import_recording_identifiers,
     spotify_track_ids_from_recording, import_recording_spotify_links,
@@ -15,6 +15,10 @@ from scripts.ingest_musicbrainz import (
 
 
 class MusicBrainzIngestionTests(unittest.TestCase):
+    def test_recording_browse_requests_work_level_relationships_in_one_pass(self):
+        includes = set(RECORDING_BROWSE_INCLUDES.split("+"))
+        self.assertTrue({"work-rels", "work-level-rels", "artist-rels", "url-rels", "isrcs", "artist-credits"}.issubset(includes))
+
     def test_artist_credit_extracts_artist_and_ignores_join_phrase(self):
         credit = [
             {"artist": {"id": "abc", "name": "Miles Davis"}, "name": "Miles Davis"},
