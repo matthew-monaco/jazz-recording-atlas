@@ -29,6 +29,7 @@ on:
       - "data/wikipedia-album-seeds.txt"
       - "scripts/ingest_release_history.py"
       - "scripts/export_site.py"
+      - "scripts/split_site_catalog.py"
       - "scripts/audit_catalog.py"
       - "scripts/audit_catalog_continuity.py"
       - "scripts/audit_metadata_coverage.py"
@@ -74,7 +75,11 @@ jobs:
       - name: Preserve the previously published catalog as a continuity baseline
         run: |
           mkdir -p artifacts
-          cp src/recordings.json artifacts/prior-recordings.json
+          if [ -f src/recordings.json ]; then
+            cp src/recordings.json artifacts/prior-recordings.json
+          else
+            python scripts/split_site_catalog.py --combine --output artifacts/prior-recordings.json
+          fi
       - name: Initialize catalog database
         run: python scripts/init_db.py
       - name: Ingest MusicBrainz starter catalog
@@ -147,6 +152,8 @@ jobs:
             artifacts/wikipedia-metadata-review.json
           if-no-files-found: error
           retention-days: 30
+      - name: Split the audited catalogue into GitHub-safe shards
+        run: python scripts/split_site_catalog.py --input src/recordings.json --output-dir src/catalog-shards --manifest src/data.ts --max-bytes 33554432
       - name: Verify exported catalog
         run: |
           python - <<'PY'
@@ -161,7 +168,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/recordings.json
+          git rm -f --ignore-unmatch src/recordings.json
+          git add -A src/catalog-shards src/data.ts
           if [ -f data/spotify-matches.json ]; then git add data/spotify-matches.json; fi
           if git diff --cached --quiet; then
             echo "Catalog is unchanged."

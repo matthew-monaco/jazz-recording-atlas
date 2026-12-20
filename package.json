@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "predev": "python scripts/split_site_catalog.py",
+    "prebuild": "python scripts/split_site_catalog.py",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "pretypecheck": "python scripts/split_site_catalog.py",
     "typecheck": "tsc -b --pretty"
   },
   "dependencies": {
