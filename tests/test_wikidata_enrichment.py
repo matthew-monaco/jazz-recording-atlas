@@ -1,3 +1,5 @@
+"""Tests Wikidata identity and life-date enrichment, source provenance, and API-client behavior."""
+
 import sqlite3
 import unittest
 from unittest.mock import Mock, patch
