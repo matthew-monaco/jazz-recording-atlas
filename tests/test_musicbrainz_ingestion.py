@@ -226,5 +226,26 @@ class MusicBrainzIngestionTests(unittest.TestCase):
         self.assertEqual(MusicBrainzClient._retry_after(response), 7.0)
 
 
+    def test_artist_work_browse_respects_configured_work_limit(self):
+        class FakeClient:
+            def __init__(self):
+                self.calls = []
+            def get(self, entity, params):
+                self.calls.append((entity, dict(params)))
+                count = params["limit"]
+                return {"works": [{} for _ in range(count)], "work-count": 1000}
+        db = sqlite3.connect(":memory:")
+        db.executescript(open("data/schema.sql", encoding="utf-8").read())
+        register_source(db)
+        client = FakeClient()
+        self.assertEqual(import_artist_work_relationships(db, client, "artist-mbid", 150), (150, 0))
+        self.assertEqual([call[1]["limit"] for call in client.calls], [100, 50])
+        self.assertEqual(len(client.calls), 2)
+        disabled = FakeClient()
+        self.assertEqual(import_artist_work_relationships(db, disabled, "artist-mbid", 0), (0, 0))
+        self.assertEqual(disabled.calls, [])
+        db.close()
+
+
 if __name__ == "__main__":
     unittest.main()
