@@ -1,0 +1,38 @@
+# Specialist session-discography ingestion
+
+## BRIAN-published reports
+
+`scripts/ingest_brian_discographies.py` fetches only explicitly curated HTTPS report URLs on `jazzdiscography.com`. It does not crawl the 400+ leader directory. Requests are identified with a project user-agent and delayed between pages.
+
+The importer preserves session-level date, location, label, leader, roster text, report URL, and source line locator. It stores track title, track position, source duration, composer text, and performance notes separately from canonical recording data.
+
+### Matching and evidence policy
+
+A report track is linked to a catalog recording only as a **candidate** when:
+- its normalized title exactly matches a catalog title (including a conservative title variant);
+- at least one musician in the report's session roster matches an existing performer credit on that recording; and
+- an existing recording-date year does not conflict with the session year.
+
+Ambiguous matches are queued as `needs_review`; no overlap or no exact title leaves the track unmatched. Candidate date/location assertions are written to `source_assertion` and remain unaccepted. Session-wide personnel are stored on `recording_session`, not copied to each track's performer credits. Performance-specific notes are retained separately. Durations are release/session evidence and do not overwrite recording duration.
+
+BRIAN reports are valuable because they are session-oriented and often document a report compiler, source list, source notes, session dates, studios, personnel, tracklists, composers, and timings. However, individual entries can still be speculative, approximate, incomplete, or contradictory. The importer lowers confidence when notes flag uncertainty. Always inspect the source note and cited underlying source before accepting an assertion.
+
+The BRIAN data-exchange JSON format is not used as a bulk source: its own documentation warns that session personnel are applied to every song during exchange and issue records are omitted.
+
+## Initial coverage
+
+The initial seed file contains Kenny Barron and Bill Barron report pages. Expand it from the catalog's actionable gap audit and Wikipedia citation leads; prefer a small number of relevant pages over a broad indiscriminate crawl. The scheduled catalog refresh runs this importer as a targeted evidence stage.
+
+## Tom Lord's *The Jazz Discography*
+
+TJD Online remains a proprietary, continuously updated subscription resource. Its October 2026 help page describes 57,923 leaders, 275,491 sessions, 1,584,460 musician entries, and 1,861,000 tune entries, including session dates, locations, musicians/instruments, tune titles, matrix numbers, and release identifiers. Its About page says CD-ROMs are sold out. No public full database dump or documented machine-readable export/API was identified. Ask Lord Music Reference about a licensed research export or project-specific access; do not scrape subscription-only pages or use unauthorized copies.
+
+## Brian Rust's *Jazz and Ragtime Records (1897–1942)*
+
+Mainspring Press makes a searchable PDF of the sixth edition available. Its pages are inconsistent about reuse terms: the current free-discographies landing page says personal/non-commercial use and prohibits AI extraction, while a separate 2025/2026 article states that the data are in the public domain and may be copied, revised, incorporated into other works, and AI-harvested, while reserving commercial publication rights in the complete work and the Brian Rust name. The PDF's own notice must also be checked.
+
+Because of this conflict, this project does **not** automatically ingest or redistribute the PDF. Obtain written clarification from Mainspring Press about the operative terms for AI extraction and reuse, then implement a parser only if permission is clear. The book is also explicitly described by its publisher as outdated and containing speculative or erroneous personnel listings; any future extracted facts must remain low-confidence candidates and be checked against stronger sources.
+
+## Source hierarchy in practice
+
+For session date, location, venue, and personnel, prefer primary session documentation (AFM contracts, studio logs, original session sheets, label archives, original liner notes) and well-cited specialist discographies. Treat TJD and carefully sourced BRIAN reports as strong secondary evidence, but preserve each report's own uncertainty and bibliography. Treat old or poorly sourced compilations such as the Rust sixth edition as discovery leads unless corroborated. Release-edition dates must never be substituted for session dates.
