@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'data/wikipedia-album-seeds.txt'
+      - 'data/wikipedia-source-page-seeds.txt'
       - 'scripts/discover_wikipedia_sources.py'
       - 'scripts/audit_wikipedia_source_leads.py'
       - 'tests/test_audit_wikipedia_source_leads.py'
@@ -36,7 +36,7 @@ jobs:
         run: |
           mkdir -p artifacts
           python scripts/discover_wikipedia_sources.py \
-            --input data/wikipedia-album-seeds.txt \
+            --input data/wikipedia-source-page-seeds.txt \
             --delay "${{ inputs.delay_seconds || '1' }}" \
             --output artifacts/wikipedia-source-leads.jsonl
       - name: Summarize cited source families and domains
