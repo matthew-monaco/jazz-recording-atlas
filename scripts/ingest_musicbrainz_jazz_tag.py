@@ -97,9 +97,9 @@ def add_recording_items(db: sqlite3.Connection, items: list[dict[str, Any]], dis
                duration_ms=COALESCE(duration_ms, ?),
                earliest_release_date=COALESCE(earliest_release_date, ?),
                earliest_release_precision=CASE
-                   WHEN earliest_release_precision IS NOT NULL THEN earliest_release_precision
+                   WHEN earliest_release_precision IS NOT NULL AND earliest_release_precision!='unknown' THEN earliest_release_precision
                    WHEN earliest_release_date IS NULL OR earliest_release_date=? THEN ?
-                   ELSE NULL END
+                   ELSE earliest_release_precision END
                WHERE id=?""",
             (title, duration_ms, first_release, first_release, precision_value, recording_id),
         )
