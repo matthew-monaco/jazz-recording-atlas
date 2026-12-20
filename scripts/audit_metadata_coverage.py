@@ -226,33 +226,47 @@ def audit_database(db: sqlite3.Connection) -> dict:
         populated = db.execute(f"SELECT COUNT(*) FROM {table} WHERE {predicate}").fetchone()[0]
         if assertion_fields:
             marks = ",".join("?" for _ in assertion_fields)
-            query = f"""SELECT s.name AS source, sa.assertion_status AS status,
-                               COUNT(*) AS assertions,
-                               COUNT(DISTINCT sa.entity_id) AS entities
-                        FROM source_assertion sa
-                        JOIN source s ON s.id=sa.source_id
-                        WHERE sa.entity_type=? AND sa.field_name IN ({marks})
-                        GROUP BY s.name,sa.assertion_status
-                        ORDER BY s.name,sa.assertion_status"""
-            rows = db.execute(query, (entity_type, *assertion_fields)).fetchall()
-        else:
-            rows = []
-        by_source = {}
-        by_status = {}
-        asserted_entities = set()
-        assertion_count = 0
-        for row in rows:
-            by_source[row["source"]] = by_source.get(row["source"], 0) + row["entities"]
-            by_status[row["status"]] = by_status.get(row["status"], 0) + row["assertions"]
-            assertion_count += row["assertions"]
-        if assertion_fields:
-            marks = ",".join("?" for _ in assertion_fields)
+            source_rows = db.execute(
+                f"""SELECT s.name,COUNT(DISTINCT sa.entity_id)
+                    FROM source_assertion sa JOIN source s ON s.id=sa.source_id
+                    WHERE sa.entity_type=? AND sa.field_name IN ({marks})
+                    GROUP BY s.name ORDER BY s.name""",
+                (entity_type, *assertion_fields),
+            ).fetchall()
+            status_rows = db.execute(
+                f"""SELECT assertion_status,COUNT(*)
+                    FROM source_assertion
+                    WHERE entity_type=? AND field_name IN ({marks})
+                    GROUP BY assertion_status ORDER BY assertion_status""",
+                (entity_type, *assertion_fields),
+            ).fetchall()
+            assertion_count = db.execute(
+                f"SELECT COUNT(*) FROM source_assertion WHERE entity_type=? AND field_name IN ({marks})",
+                (entity_type, *assertion_fields),
+            ).fetchone()[0]
             asserted_entities = {
                 row[0] for row in db.execute(
                     f"SELECT DISTINCT entity_id FROM source_assertion WHERE entity_type=? AND field_name IN ({marks})",
                     (entity_type, *assertion_fields),
                 )
             }
+            populated_with_assertion = db.execute(
+                f"""SELECT COUNT(*) FROM {table}
+                    WHERE ({predicate}) AND EXISTS (
+                      SELECT 1 FROM source_assertion sa
+                      WHERE sa.entity_type=? AND sa.entity_id={table}.id
+                        AND sa.field_name IN ({marks})
+                    )""",
+                (entity_type, *assertion_fields),
+            ).fetchone()[0]
+            by_source = {row[0]: row[1] for row in source_rows}
+            by_status = {row[0]: row[1] for row in status_rows}
+        else:
+            assertion_count = 0
+            asserted_entities = set()
+            populated_with_assertion = 0
+            by_source = {}
+            by_status = {}
         report[field] = {
             "entityType": entity_type,
             "totalEntities": total,
@@ -260,7 +274,7 @@ def audit_database(db: sqlite3.Connection) -> dict:
             "missingEntities": total - populated,
             "coveragePercent": round(populated / total * 100, 1) if total else 0.0,
             "assertedEntities": len(asserted_entities),
-            "populatedWithoutFieldAssertion": max(0, populated - len(asserted_entities)),
+            "populatedWithoutFieldAssertion": max(0, populated - populated_with_assertion),
             "assertionCount": assertion_count,
             "assertionsBySource": dict(sorted(by_source.items())),
             "assertionsByStatus": dict(sorted(by_status.items())),
