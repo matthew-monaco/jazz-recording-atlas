@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse, json, re, unicodedata
 from collections import Counter, defaultdict
+from difflib import SequenceMatcher
 from datetime import date
 from pathlib import Path
 
@@ -10,6 +11,8 @@ TAKE_PATTERNS = (
     re.compile(r"\b(?:take|tk)\s*[-#:]?\s*(\d+|[a-z])\b", re.I),
     re.compile(r"\b(alternate|alt\.?)\s+take\b", re.I),
     re.compile(r"\b(?:live|studio|broadcast|rehearsal)\b", re.I),
+    re.compile(r"\b(?:mono|stereo|vocal|instrumental)\b", re.I),
+    re.compile(r"\b(?:remix(?:ed)?|radio\s+edit|extended\s+(?:mix|version)|single\s+version|album\s+version)\b", re.I),
 )
 
 def key(value: str) -> str:
@@ -84,6 +87,123 @@ def contradiction(left: dict, right: dict) -> str | None:
         return "inconsistent_take_or_performance_metadata"
     return None
 
+def artist_names(record: dict) -> set[str]:
+    return {str(a.get("name", "")).strip() for a in record.get("artistCredits", []) if str(a.get("name", "")).strip()}
+
+
+def _distinctive_artist_name(value: str) -> bool:
+    """Reject initials and very short one-token credits as fuzzy identity evidence."""
+    tokens = key(value).split()
+    return bool(tokens) and any(len(token) >= 4 for token in tokens)
+
+
+def artist_similarity(left: dict, right: dict) -> float:
+    """Compare credited artist names conservatively, ignoring token order."""
+    best = 0.0
+    for a in artist_names(left):
+        for b in artist_names(right):
+            ka, kb = key(a), key(b)
+            if not ka or not kb or not _distinctive_artist_name(a) or not _distinctive_artist_name(b):
+                continue
+            ta, tb = set(ka.split()), set(kb.split())
+            token_score = len(ta & tb) / max(len(ta), len(tb))
+            sequence_score = SequenceMatcher(None, ka, kb).ratio()
+            best = max(best, token_score, sequence_score)
+    return best
+
+def best_artist_match(left: dict, right: dict) -> dict | None:
+    """Return the strongest explicit artist-name comparison for human review."""
+    best = None
+    for a in sorted(artist_names(left)):
+        for b in sorted(artist_names(right)):
+            ka, kb = key(a), key(b)
+            if not ka or not kb or not _distinctive_artist_name(a) or not _distinctive_artist_name(b):
+                continue
+            token_score = len(set(ka.split()) & set(kb.split())) / max(len(set(ka.split())), len(set(kb.split())))
+            score = max(token_score, SequenceMatcher(None, ka, kb).ratio())
+            if best is None or score > best["similarity"]:
+                best = {"left": a, "right": b, "similarity": round(score, 4)}
+    return best
+
+
+def title_similarity(left: str, right: str) -> float:
+    """Score track-title variants while ignoring benign mastering suffixes.
+
+    Performance qualifiers such as live, studio, rehearsal, and take numbers
+    remain intact and are independently protected by contradiction checks.
+    """
+    ignored_edition_terms = {"remaster", "remastered"}
+    a = " ".join(token for token in key(left).split() if token not in ignored_edition_terms)
+    b = " ".join(token for token in key(right).split() if token not in ignored_edition_terms)
+    if not a or not b:
+        return 0.0
+    ta, tb = set(a.split()), set(b.split())
+    token_score = len(ta & tb) / max(len(ta), len(tb))
+    return max(token_score, SequenceMatcher(None, a, b).ratio())
+
+
+def fuzzy_candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[dict]:
+    """Find review-only fuzzy matches using rare title-token blocking.
+
+    Fuzzy similarity can only add review candidates. It never makes a pair
+    merge-eligible, and explicit take/performance conflicts always win.
+    """
+    valid = [r for r in records if r.get("id") and r.get("title")]
+    token_index = defaultdict(list)
+    for record in valid:
+        tokens = {token for token in key(record["title"]).split()
+                  if len(token) > 2 and token not in {"the", "and", "from", "with"}}
+        # Exact token blocks keep common-title comparisons cheap. Character
+        # trigrams also let one-edit spelling variants meet without an all-pairs
+        # scan (e.g. "trouble" and "troubble").
+        blocking_keys = set()
+        for token in tokens:
+            blocking_keys.add("w:" + token)
+            blocking_keys.update("g:" + token[i:i + 3] for i in range(len(token) - 2))
+        for block_key in blocking_keys:
+            token_index[block_key].append(record)
+    pairs = {}
+    for token, group in token_index.items():
+        # Very common words create noisy, expensive blocks with little value.
+        if len(group) > 250:
+            continue
+        for i, left in enumerate(group):
+            for right in group[i + 1:]:
+                ids = tuple(sorted((left["id"], right["id"])))
+                if ids in pairs or contradiction(left, right):
+                    continue
+                if not recording_dates_compatible(left, right):
+                    continue
+                title_score = title_similarity(left["title"], right["title"])
+                artist_score = artist_similarity(left, right)
+                ld, rd = left.get("durationSeconds"), right.get("durationSeconds")
+                if not (isinstance(ld, (int, float)) and isinstance(rd, (int, float))):
+                    continue
+                duration_difference = abs(ld - rd)
+                if duration_difference > duration_tolerance:
+                    continue
+                # Require both signals: a close title alone is not identity.
+                if title_score < 0.86 or artist_score < 0.88:
+                    continue
+                # A stronger title can tolerate a modest artist-credit variation,
+                # but the thresholds remain deliberately conservative.
+                pairs[ids] = {
+                    "recordingIds": list(ids),
+                    "normalizedTitle": key(left["title"]),
+                    "titleVariants": {left["id"]: left["title"], right["id"]: right["title"]},
+                    "sharedArtists": sorted(artists(left) & artists(right)),
+                    "bestArtistNameMatch": best_artist_match(left, right),
+                    "titleSimilarity": round(title_score, 4),
+                    "artistSimilarity": round(artist_score, 4),
+                    "durationDifferenceSeconds": duration_difference,
+                    "evidence": ["fuzzy_title_similarity", "artist_name_similarity", "close_duration"],
+                    "classification": "fuzzy_review_candidate",
+                    "mergeEligible": False,
+                }
+    return sorted(pairs.values(), key=lambda item: (item["normalizedTitle"], item["recordingIds"]))
+
+
+
 def candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[dict]:
     """Return independent pairs. Never turn a connected component into an equivalence class."""
     valid = [r for r in records if r.get("id") and r.get("title")]
@@ -97,7 +217,7 @@ def candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[di
         for i, left in enumerate(group):
             for right in group[i + 1:]:
                 conflict = contradiction(left, right)
-                if conflict:
+                if conflict or not recording_dates_compatible(left, right):
                     continue
                 shared_artists = artists(left) & artists(right)
                 ld, rd = left.get("durationSeconds"), right.get("durationSeconds")
@@ -112,6 +232,12 @@ def candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[di
                         "classification": "likely_duplicate",
                         "mergeEligible": False,
                     }
+    # Fuzzy title/artist comparisons widen the review queue only. They never
+    # upgrade a pair to automatic-merge eligibility.
+    for item in fuzzy_candidate_pairs(valid, duration_tolerance):
+        ids = tuple(item["recordingIds"])
+        pairs.setdefault(ids, item)
+
     # Exact identifiers are additional evidence, not an unconditional command
     # to merge: bad source data and take conflicts remain possible.
     indexed = defaultdict(list)
