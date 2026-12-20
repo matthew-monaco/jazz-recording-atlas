@@ -17,7 +17,8 @@ on:
   push:
     branches: [main]
     paths:
-      # Temporarily omitted while the queued catalog refresh is running; restore after it completes.
+      - "scripts/ingest_musicbrainz.py"
+      - "scripts/merge_catalog_exports.py"
       - "scripts/ingest_musicbrainz_jazz_tag.py"
       - "scripts/collect_wikipedia_album_metadata.py"
       - "scripts/ingest_wikipedia_album_metadata.py"
@@ -56,16 +57,29 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Test data pipeline
         run: python -m unittest discover -s tests -v
+      - name: Restore persistent MusicBrainz jazz-tag scan state
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            jazz-atlas-musicbrainz-v1-
+      - name: Preserve the previously published catalog as a continuity baseline
+        run: |
+          mkdir -p artifacts
+          cp src/recordings.json artifacts/prior-recordings.json
       - name: Initialize catalog database
         run: python scripts/init_db.py
       - name: Ingest MusicBrainz starter catalog
-        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200
       - name: Expand recording inventory from the MusicBrainz jazz-tag index
-        run: python scripts/ingest_musicbrainz_jazz_tag.py --db data/atlas.sqlite3 --max-recordings 0
+        run: python scripts/ingest_musicbrainz_jazz_tag.py --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 1000
       - name: Enrich piano-trio recordings and session personnel from JTD
         run: python scripts/ingest_jtd.py
       - name: Import release tracklists and later release appearances
-        run: python scripts/ingest_release_history.py --artist-limit 100 --release-limit 100
+        run: python scripts/ingest_release_history.py --artist-limit 30 --release-limit 25
       - name: Import Discogs release metadata and candidate performer credits
         if: inputs.import_discogs == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-discogs-import]'))
         env:
@@ -99,6 +113,15 @@ jobs:
         run: python scripts/merge_confirmed_duplicates.py --db data/atlas.sqlite3 --input src/recordings.json
       - name: Re-export canonical recordings and release appearances
         run: python scripts/export_site.py --include-candidates
+      - name: Save persistent MusicBrainz jazz-tag scan state
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Merge refreshed export with previously published recordings
+        run: python scripts/merge_catalog_exports.py --db data/atlas.sqlite3 --preserve artifacts/prior-recordings.json --current src/recordings.json --out src/recordings.json
       - name: Audit catalog coverage and quality
         run: python scripts/audit_catalog.py --input src/recordings.json --output catalog-audit.json
       - name: Audit field-level metadata coverage

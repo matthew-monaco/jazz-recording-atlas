@@ -2,8 +2,8 @@ import sqlite3
 import unittest
 from pathlib import Path
 
-from scripts.ingest_musicbrainz import register_source
-from scripts.ingest_musicbrainz_jazz_tag import JazzTagImporter, add_recording_items, date_query
+from scripts.ingest_musicbrainz import SOURCE_ID, register_source, stable_id
+from scripts.ingest_musicbrainz_jazz_tag import JazzTagImporter, add_recording_items, date_query, genre_tag_query
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,10 +19,10 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
         self.db.close()
 
     def test_year_partition_query_uses_tag_and_date_bounds(self):
-        self.assertEqual(
-            date_query("1950-01-01", "1950-12-31"),
-            "tag:jazz AND firstreleasedate:[1950-01-01 TO 1950-12-31]",
-        )
+        query = date_query("1950-01-01", "1950-12-31")
+        self.assertIn("tag:jazz", query)
+        self.assertIn('tag:"big band"', query)
+        self.assertIn("firstreleasedate:[1950-01-01 TO 1950-12-31]", query)
 
     def test_zero_limit_means_unbounded_pagination(self):
         importer = JazzTagImporter(self.db, client=None, max_recordings=0)
@@ -35,6 +35,35 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
         self.assertFalse(importer._at_limit())
         importer.scanned = 25
         self.assertTrue(importer._at_limit())
+
+
+    def test_existing_recording_is_enriched_only_where_fields_are_missing(self):
+        mbid = "mb-recording-existing"
+        recording_id = stable_id("recording", mbid)
+        self.db.execute(
+            "INSERT INTO recording(id,canonical_title,review_status) VALUES(?,?, 'candidate')",
+            (recording_id, "Existing title"),
+        )
+        self.db.execute(
+            """INSERT INTO external_identifier(id,entity_type,entity_id,namespace,external_id,source_id)
+               VALUES(?,?,?,?,?,?)""",
+            (stable_id("recording-xid", mbid), "recording", recording_id,
+             "musicbrainz-recording", mbid, SOURCE_ID),
+        )
+        item = {"id": mbid, "title": "New source title", "length": 240000,
+                "first-release-date": "1961-02-03", "artist-credit": []}
+        result = add_recording_items(self.db, [item], "tag:jazz AND firstreleasedate:[1961-01-01 TO 1961-12-31]")
+        self.db.commit()
+        self.assertEqual(result["created"], 0)
+        row = self.db.execute(
+            "SELECT canonical_title,duration_ms,earliest_release_date,earliest_release_precision FROM recording WHERE id=?",
+            (recording_id,),
+        ).fetchone()
+        self.assertEqual(row, ("Existing title", 240000, "1961-02-03", "day"))
+        queries = [r[0] for r in self.db.execute(
+            "SELECT asserted_value FROM source_assertion WHERE field_name='musicbrainz_discovery_query'"
+        )]
+        self.assertIn("tag:jazz AND firstreleasedate:[1961-01-01 TO 1961-12-31]", queries)
 
     def test_import_is_idempotent_and_does_not_infer_session_personnel(self):
         item = {
@@ -57,6 +86,6 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM recording_identifier_observation").fetchone()[0], 1)
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM recording_session").fetchone()[0], 0)
         self.assertEqual(
-            self.db.execute("SELECT asserted_value FROM source_assertion WHERE field_name='musicbrainz_tag'").fetchone()[0],
-            "jazz",
+            self.db.execute("SELECT asserted_value FROM source_assertion WHERE field_name='musicbrainz_discovery_query'").fetchone()[0],
+            genre_tag_query(),
         )
