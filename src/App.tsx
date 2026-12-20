@@ -73,6 +73,17 @@ const rankedSuggestions = (items: SearchSuggestion[], query: string) => {
   return items.filter(x => [x.label, ...x.matchKeys].some(v => normalize(v).startsWith(q))).slice(0, 5);
 };
 
+const metadataCoverage = [
+  { label: "Recording artist credits", count: recordings.filter(r => Boolean(r.artistCredits?.length)).length },
+  { label: "Album / release appearances", count: recordings.filter(r => Boolean(r.releaseAppearances?.length)).length },
+  { label: "Release artist credits", count: recordings.filter(r => Boolean(r.releaseAppearances?.some(a => a.artistCredits?.length))).length },
+  { label: "Track personnel credits", count: recordings.filter(r => r.credits.some(c => c.creditType === "performer")).length },
+  { label: "Composer / lyricist credits", count: recordings.filter(r => Boolean(r.works?.some(w => w.credits.length) || r.credits.some(c => c.creditType === "composer" || c.creditType === "lyricist"))).length },
+  { label: "Recording session evidence", count: recordings.filter(r => Boolean(r.sessionEvidence?.length)).length },
+  { label: "Wikipedia album research", count: recordings.filter(r => Boolean(r.wikipediaEvidence?.length)).length },
+  { label: "Working Spotify matches", count: recordings.filter(r => r.spotify?.status === "matched" && Boolean(r.spotify.trackId)).length },
+];
+
 
 const workRoleLabel = (role: WorkCredit["role"]) => role === "composer" ? "Music" : role === "lyricist" ? "Lyrics" : role;
 
@@ -350,6 +361,10 @@ export default function App() {
   return <main className="app-shell">
     <header className="topbar"><a className="brand" href="#top"><span className="brand-mark"><AudioLines size={19}/></span><span>JAZZ RECORDING <b>ATLAS</b></span></a><div className="top-meta"><span className="live-dot"/><span>AN OPEN DISCOGRAPHY PROJECT</span><a href="https://github.com/matthew-monaco/jazz-recording-atlas" target="_blank" rel="noreferrer">GITHUB <ExternalLink size={12}/></a></div></header>
     <section className="hero" id="top"><div className="hero-stats"><div><strong>{recordings.length.toLocaleString()}</strong><span>RECORDINGS INDEXED</span></div><div><strong>{new Set(recordings.flatMap(r => r.credits.filter(c => c.creditType === "performer").map(c => c.personId))).size.toLocaleString()}</strong><span>MUSICIANS CREDITED</span></div><div><strong>{recordings.filter(r => r.reviewStatus === "verified").length.toLocaleString()}</strong><span>REVIEWED ENTRIES</span></div></div></section>
+    <section className="coverage-overview" aria-label="Metadata coverage inventory">
+      <div className="section-heading"><div><div className="eyebrow">METADATA INVENTORY <span className="eyebrow-line"/></div><h2>What the archive knows<span className="accent">.</span></h2></div><div className="archive-count">FIELD COVERAGE ACROSS {recordings.length.toLocaleString()} RECORDINGS</div></div>
+      <div className="coverage-grid">{metadataCoverage.map(item => <article className="coverage-card" key={item.label}><strong>{item.count.toLocaleString()}</strong><span>{item.label}</span><small>{recordings.length ? Math.round(item.count / recordings.length * 100) : 0}% of recordings</small></article>)}</div>
+    </section>
     <section className="album-browser" aria-label="Browse albums and releases">
       <div className="section-heading"><div><div className="eyebrow">RELEASE INDEX <span className="eyebrow-line"/></div><h2>Browse albums<span className="accent">.</span></h2></div><div className="archive-count">{albumBrowseEntries.length.toLocaleString()} RELEASES</div></div>
       <p className="album-browser-note">Browse documented release editions and their track appearances. Each track links to its unique recording when the catalog has a match; reissues remain separate releases.</p>
