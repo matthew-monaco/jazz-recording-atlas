@@ -113,6 +113,7 @@ class BrianDiscographyIngestionTests(unittest.TestCase):
         self.assertEqual(db.execute("SELECT count(*) FROM source_assertion WHERE assertion_status='candidate'").fetchone()[0], 2)
         self.assertEqual(db.execute("SELECT count(*) FROM recording_credit WHERE recording_id='r1'").fetchone()[0], 1)
         self.assertEqual(db.execute("SELECT personnel_raw FROM recording_session").fetchone()[0], session["personnel_raw"])
+        self.assertEqual(db.execute("SELECT recording_date,duration_ms FROM recording WHERE id=?", ("r1",)).fetchone(), (None, None))
         self.assertEqual(json.loads(db.execute("SELECT report_metadata FROM recording_session").fetchone()[0])["compiler"], "Michael Fitzgerald")
         track_row = db.execute("SELECT matrix_text,issue_text FROM recording_session_track").fetchone()
         self.assertEqual(track_row[0], "a-01")
