@@ -1,3 +1,5 @@
+"""Tests the Jazz-style classification rules used when filtering Discogs release records."""
+
 import unittest
 
 from scripts.parse_discogs import is_jazz_release
