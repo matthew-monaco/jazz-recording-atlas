@@ -4,7 +4,7 @@
 
 `scripts/ingest_brian_discographies.py` fetches only explicitly curated HTTPS report URLs on `jazzdiscography.com`. It does not crawl the 400+ leader directory. Requests are identified with a project user-agent and delayed between pages.
 
-The importer preserves session-level date, location, label, leader, roster text, report URL, and source line locator. It stores track title, track position, source duration, composer text, and performance notes separately from canonical recording data.
+The importer follows only the report's own allowlisted intro link, when present, to capture compiler, editor, publication date, primary/online source lists, and bibliography. It preserves session-level date, location, label, leader, roster text, report URL, and source line locator. It stores track title, track position, source duration, composer text, and performance notes separately from canonical recording data.
 
 ### Matching and evidence policy
 
