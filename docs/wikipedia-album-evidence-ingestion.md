@@ -47,13 +47,8 @@ The collector groups citations by section, not by individual infobox parameter o
 ## Running locally
 
 ```bash
-python scripts/collect_wikipedia_album_metadata.py \
-  --input data/wikipedia-album-seeds.txt \
-  --output wikipedia-album-metadata.jsonl
-python scripts/ingest_wikipedia_album_metadata.py \
-  --input wikipedia-album-metadata.jsonl \
-  --db data/atlas.sqlite3 \
-  --output wikipedia-metadata-review.json
+python scripts/collect_wikipedia_album_metadata.py --input data/wikipedia-album-seeds.txt --output wikipedia-album-metadata.jsonl
+python scripts/ingest_wikipedia_album_metadata.py --input wikipedia-album-metadata.jsonl --db data/atlas.sqlite3 --output wikipedia-metadata-review.json
 ```
 
 The scheduled catalog refresh runs these steps after release-history ingestion, when release editions and release tracks are available for matching. The source review artifact is published separately; no facts are promoted automatically.
