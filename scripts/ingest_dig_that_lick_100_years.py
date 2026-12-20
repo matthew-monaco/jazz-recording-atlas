@@ -234,6 +234,7 @@ def import_tracks(db,raw_tracks):
            str(first.get("time_location") or ""),json.dumps(metadata,ensure_ascii=False,sort_keys=True),
            session_confidence)
         add_assertion(db,"session",sid,"time_location",first.get("time_location"),source_url,f"session_full_id={key}",session_confidence)
+        if sdate: add_assertion(db,"session",sid,"session_date",sdate,source_url,f"session_full_id={key}",session_confidence,f"precision={precision}")
         add_assertion(db,"session",sid,"session_full_id",key,source_url,f"session_full_id={key}")
 
     recordings=release_tracks=session_tracks=credits=work_links=0
@@ -317,6 +318,8 @@ def import_tracks(db,raw_tracks):
                 db.execute("INSERT OR IGNORE INTO recording_credit_instrument(credit_id,instrument_id) VALUES(?,?)",(credit_id,iid))
             credits+=1
 
+        add_assertion(db,"recording",rid,"title",title,source_url,locator,confidence)
+        if rdate: add_assertion(db,"recording",rid,"recording_date",rdate,source_url,locator,confidence,f"precision={precision}")
         add_assertion(db,"recording",rid,"time_location",t.get("time_location"),source_url,locator,confidence)
         add_assertion(db,"recording",rid,"match_cost",cost,source_url,locator,confidence,
           "DTL source matching cost retained as quality evidence, not a cross-source identity score.")
