@@ -69,3 +69,8 @@ Vinyl Standard is documented as a promising secondary research index, but its JS
 The scheduled catalog refresh now collects structured album/track metadata from curated Wikipedia pages and links it conservatively to existing release editions as low-confidence candidate evidence. It preserves revision/citation provenance and keeps release dates, album recording periods, track durations, and work credits in their proper scopes. See [Wikipedia album evidence ingestion](docs/wikipedia-album-evidence-ingestion.md).
 
 The Dig That Lick Jazz Encyclopedia dataset is a valuable early-jazz research lead, but its underlying CSV license is not confirmed; bulk import is disabled unless an explicit permission reference is supplied.
+
+
+## Resumable MusicBrainz inventory scan
+
+The MusicBrainz jazz and related-subgenre scan is paginated and resumable. Each result page is committed to SQLite before its cursor advances; the database and checkpoint are cached together between catalog refreshes. The first expanded run processes up to 1,000 pages (up to 100 results per page), with no overall recording-count ceiling; remaining date partitions resume on later runs. The query terms are discovery signals only, not reviewed genre assignments. Imported recordings and credits remain candidates with field-level source evidence.
