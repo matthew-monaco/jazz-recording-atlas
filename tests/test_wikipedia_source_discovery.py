@@ -58,6 +58,9 @@ class WikipediaSourceDiscoveryTests(unittest.TestCase):
         self.assertEqual(classify_url("https://jazzdiscography.com/Artists/foo"), "brian_discography_site")
         self.assertEqual(classify_url("https://www.discogs.com/release/123"), "discogs")
         self.assertEqual(classify_url("https://archive.org/details/example"), "archive")
+        self.assertEqual(classify_url("https://vinylstandard.com/data/albums.json"), "curated_album_review_dataset")
+        self.assertEqual(classify_url("https://www.loc.gov/item/example"), "institutional_archive")
+        self.assertEqual(classify_url("https://worldradiohistory.com/Archive-All-Music"), "periodical_archive")
 
     def test_url_extraction_deduplicates_and_trims_punctuation(self):
         self.assertEqual(
