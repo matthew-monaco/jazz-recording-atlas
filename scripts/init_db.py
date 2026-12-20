@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+"""Initialize the Atlas SQLite database from the canonical SQL schema.
+
+Creates the target database (default: data/atlas.sqlite3) and applies
+ data/schema.sql. This is a setup utility; it does not import recording data.
+"""
 from pathlib import Path
 import argparse
 import sqlite3
