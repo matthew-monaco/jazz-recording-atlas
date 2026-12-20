@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from scripts.ingest_musicbrainz import register_source
-from scripts.ingest_musicbrainz_jazz_tag import JazzTagImporter, add_recording_items, date_query
+from scripts.ingest_musicbrainz_jazz_tag import JazzTagImporter, add_recording_items, date_query, undated_query
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,6 +19,9 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
 
     def tearDown(self):
         self.db.close()
+
+    def test_undated_partition_targets_missing_first_release_dates(self):
+        self.assertEqual(undated_query(), "tag:jazz AND -firstreleasedate:*")
 
     def test_year_partition_query_uses_tag_and_date_bounds(self):
         self.assertEqual(
@@ -68,6 +71,19 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
             self.assertTrue(resumed["resumed"])
             self.assertEqual(resumed_client.calls, [100])
             self.assertEqual(self.db.execute("SELECT COUNT(*) FROM recording").fetchone()[0], 150)
+
+    def test_legacy_checkpoint_migrates_and_adds_undated_partition(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            checkpoint = Path(tmp) / "checkpoint.json"
+            checkpoint.write_text(json.dumps({
+                "version": 1, "start_year": 1950, "end_year": 1950, "pending": []
+            }))
+            importer = JazzTagImporter(self.db, client=None, max_recordings=0,
+                                       checkpoint_path=checkpoint, max_pages=10)
+            self.assertTrue(importer._load_checkpoint(1950, 1950))
+            self.assertEqual(len(importer.pending), 1)
+            self.assertEqual(importer.pending[0]["query"], undated_query())
+            self.assertFalse(importer.undated_complete)
 
     def test_checkpoint_rejects_a_different_year_range(self):
         with tempfile.TemporaryDirectory() as tmp:
