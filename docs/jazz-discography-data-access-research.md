@@ -45,7 +45,7 @@ A concrete example is the Clark Terry name discography PDF, explicitly described
 
 Other artist-specific extracts may exist in biographies, estate/foundation sites, book supplements, or institutional collections. Search Wikipedia citations for such extracts and request permission/source context as appropriate.
 
-## Strong alternative: BRIAN-generated discographies
+\n### 5. TJD's free selected discography feature\n\nThe official site also advertises a free selected-discography feature after user registration/login. It returns leader/group release listings with record company, release code, title, and recording year. The same page explicitly says detailed musician names, recording location/date, and tunes recorded require a paid TJD Online subscription. This is a legitimate limited-access discovery source, but it is not a session-level dump and it does not solve our personnel/location gaps.\n\n- Official Free Selected Disco page: https://lordisco.com/tjd/Login?free=\n## Strong alternative: BRIAN-generated discographies
 
 JazzDiscography.com publishes more than 400 leader entries created with the BRIAN discography application. Many include session listings plus indexes of compositions, issues, and musicians. This is not TJD, and coverage is distributed across individual discographers, but the public HTML is structured and can be a valuable source for targeted session-gap research.
 
