@@ -24,7 +24,17 @@ class WikipediaArtistDiscographyTests(unittest.TestCase):
 
     def test_discography_page_with_unheaded_links(self):
         wikitext = "Earl Hines discography: [[Boogie Woogie on St. Louis Blues]]"
-        self.assertEqual(section_links(wikitext), ["Boogie Woogie on St. Louis Blues"])
+        self.assertEqual(section_links(wikitext, allow_unheaded_discography=True), ["Boogie Woogie on St. Louis Blues"])
+
+    def test_artist_article_prose_does_not_expand_to_every_link(self):
+        wikitext = """
+        Earl Hines was a jazz pianist. His discography is discussed in several sources.
+        == Biography ==
+        [[Unrelated book]]
+        == References ==
+        [[Unrelated article]]
+        """
+        self.assertEqual(section_links(wikitext), [])
 
 
 if __name__ == "__main__":
