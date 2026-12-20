@@ -52,7 +52,7 @@ def main() -> None:
     preserved = json.loads(Path(args.preserve).read_text(encoding="utf-8"))
     current = json.loads(Path(args.current).read_text(encoding="utf-8"))
     merged = merge_catalogs(preserved, current)
-    Path(args.out).write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    Path(args.out).write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Preserved {len(preserved)} prior entries; published {len(merged)} unique recordings.")
 
 
