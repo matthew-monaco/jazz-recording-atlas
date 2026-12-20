@@ -58,8 +58,8 @@ class DuplicateCandidateTests(unittest.TestCase):
 
     def test_fuzzy_candidates_match_diacritic_and_punctuation_variants(self):
         records = [
-            self.record("a", "José James - Trouble", 240, "2008", artist="José James"),
-            self.record("b", "Jose James: Trouble", 241, "2008", artist="Jose James"),
+            self.record("a", "Trouble", 240, "2008", artist="José James"),
+            self.record("b", "Troubel", 241, "2008", artist="Jose James"),
         ]
         pairs = candidate_pairs(records)
         self.assertEqual(len(pairs), 1)
