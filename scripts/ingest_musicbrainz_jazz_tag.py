@@ -94,13 +94,16 @@ class JazzTagImporter:
     def __init__(self, db: sqlite3.Connection, client: MusicBrainzClient, max_recordings: int):
         self.db = db
         self.client = client
-        self.max_recordings = max(1, max_recordings)
+        self.max_recordings = max_recordings if max_recordings > 0 else None
         self.scanned = self.created = self.pages = self.partitions = 0
 
+    def _at_limit(self) -> bool:
+        return self.max_recordings is not None and self.scanned >= self.max_recordings
+
     def _process_page(self, items: list[dict[str, Any]]) -> None:
-        if not items or self.scanned >= self.max_recordings:
+        if not items or self._at_limit():
             return
-        batch = items[: self.max_recordings - self.scanned]
+        batch = items if self.max_recordings is None else items[: self.max_recordings - self.scanned]
         result = add_recording_items(self.db, batch)
         self.db.commit()
         self.scanned += len(batch)
@@ -109,7 +112,7 @@ class JazzTagImporter:
         print(f"PAGE {self.pages}: {len(batch)} results, {result['created']} new; total {self.created} new / {self.scanned} scanned")
 
     def fetch_partition(self, query: str, depth: str = "year") -> None:
-        if self.scanned >= self.max_recordings:
+        if self._at_limit():
             return
         try:
             first = self.client.get("recording", {"query": query, "limit": PAGE_SIZE, "offset": 0})
@@ -140,7 +143,7 @@ class JazzTagImporter:
             return
 
         offset, page = 0, first
-        while self.scanned < self.max_recordings:
+        while not self._at_limit():
             items = page.get("recordings") or []
             if not items:
                 break
@@ -167,7 +170,7 @@ class JazzTagImporter:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", default=str(ROOT / "data" / "atlas.sqlite3"))
-    parser.add_argument("--max-recordings", type=int, default=100000)
+    parser.add_argument("--max-recordings", type=int, default=0, help="Optional positive safety limit; 0 (default) imports all paginated results")
     parser.add_argument("--start-year", type=int, default=1900)
     parser.add_argument("--end-year", type=int, default=date.today().year + 1)
     parser.add_argument("--pause", type=float, default=1.1)
