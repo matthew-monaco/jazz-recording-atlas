@@ -1,3 +1,5 @@
+# Purpose: regression-check group identity and artist-credit behavior.
+# Runs for the associated feature branch and pull requests targeting main; does not change catalog data.
 name: Validate group and artist-credit model
 on:
   push:
