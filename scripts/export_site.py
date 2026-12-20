@@ -140,7 +140,7 @@ def session_evidence_for(db: sqlite3.Connection, recording_id: str) -> list[dict
                   rs.confidence,rs.review_status,rs.source_url,rs.source_locator,
                   src.name AS source_name,
                   rst.source_track_title,rst.track_position,rst.source_locator AS track_locator,
-                  rst.source_duration_ms,rst.composer_text,rst.performance_notes,
+                  rst.source_duration_ms,rst.composer_text,rst.performance_notes,rst.matrix_text,rst.issue_text,
                   rst.match_status,rst.match_rationale
            FROM recording_session_track rst
            JOIN recording_session rs ON rs.id=rst.session_id
@@ -175,6 +175,8 @@ def session_evidence_for(db: sqlite3.Connection, recording_id: str) -> list[dict
             "trackTitle": item["source_track_title"],
             "trackPosition": item["track_position"],
             "trackLocator": item["track_locator"],
+            "matrixText": item["matrix_text"],
+            "issueReferences": json.loads(item["issue_text"] or "[]"),
             "sourceDurationSeconds": round(item["source_duration_ms"] / 1000) if item["source_duration_ms"] else None,
             "composerText": item["composer_text"],
             "performanceNotes": performance_notes,
