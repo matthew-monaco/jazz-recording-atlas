@@ -229,6 +229,12 @@ def parse_report_lines(lines: list[str], source_url: str, report_metadata: dict 
     def finish():
         nonlocal current
         if current and current.get("tracks"):
+            # Some BRIAN pages are gigographies and include unrecorded live
+            # engagements. The Atlas is recording-first: exclude sessions
+            # explicitly marked as having no known recording.
+            if "[no known recording]" in (current.get("label") or "").casefold():
+                current = None
+                return
             current["source_url"] = source_url
             current["report_metadata"] = report_metadata or {}
             current["source_locator"] = f"session-{len(sessions) + 1}"
