@@ -22,14 +22,14 @@ class MetadataExtensionContractTests(unittest.TestCase):
             "INSERT INTO source(id,name,source_type) VALUES('src','Test source','other')"
         )
         db.execute("INSERT INTO person(id,canonical_name) VALUES('p1','John Coltrane')")
-        db.execute("INSERT INTO musical_group(id,name) VALUES('g1','Miles Davis Quintet')")
+        db.execute("INSERT INTO person(id,canonical_name) VALUES('p2','Miles Davis')")
         db.execute(
             "INSERT INTO recording(id,canonical_title,duration_ms) VALUES('rec1','So What',545000)"
         )
         db.execute(
             """INSERT INTO recording_artist_credit
-               (id,recording_id,artist_mbid,credited_name,artist_type,group_id)
-               VALUES('artist1','rec1','mbid-group','Miles Davis','group','g1')"""
+               (id,recording_id,artist_mbid,credited_name,artist_type,person_id)
+               VALUES('artist1','rec1','mbid-person','Miles Davis','person','p2')"""
         )
         db.execute(
             """INSERT INTO release(id,title,release_date,release_date_precision)
