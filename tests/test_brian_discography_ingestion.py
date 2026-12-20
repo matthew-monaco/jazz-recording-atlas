@@ -1,0 +1,107 @@
+import sqlite3
+import unittest
+
+from scripts.ingest_brian_discographies import (
+    candidate_recording_matches,
+    date_iso,
+    date_precision,
+    extract_personnel_names,
+    html_to_lines,
+    import_sessions,
+    parse_performance_line,
+    parse_report_lines,
+)
+from scripts.ingest_musicbrainz import stable_id
+from pathlib import Path
+
+
+class BrianDiscographyIngestionTests(unittest.TestCase):
+    def test_html_lines_keep_session_fields_and_performances(self):
+        html = """
+        <html><body><h1>Test Discography</h1>
+        <p>Date: February 21, 1961<br>Location: Medallion Studio, Newark, NJ<br>
+        Label: Savoy</p>
+        <p>Bill Barron (ldr), Bill Barron (ts), Ted Curson (t), Kenny Barron (p)</p>
+        <p>a. | 01 | Blast Off - 9:36 (Bill Barron)</p>
+        <p>b. | 02 | Fox Hunt - 7:06 (Bill Barron)</p>
+        <p>Personnel is speculative.</p>
+        </body></html>
+        """
+        sessions = parse_report_lines(html_to_lines(html), "https://jazzdiscography.com/Artists/Test/test-disc.php")
+        self.assertEqual(len(sessions), 1)
+        self.assertEqual(sessions[0]["date"], "1961-02-21")
+        self.assertEqual(sessions[0]["date_precision"], "day")
+        self.assertEqual(sessions[0]["location"], "Medallion Studio, Newark, NJ")
+        self.assertEqual(len(sessions[0]["tracks"]), 2)
+        self.assertEqual(sessions[0]["tracks"][0]["source_track_title"], "Blast Off")
+        self.assertEqual(sessions[0]["tracks"][0]["duration_ms"], 576000)
+        self.assertEqual(sessions[0]["confidence"], "low")
+
+    def test_performance_line_composer_and_duration(self):
+        track = parse_performance_line("a. | a-01 | Revelation(Kenny Barron) / arr: Kenny Barron - 5:53 Atlantic CD")
+        self.assertEqual(track["source_track_title"], "Revelation")
+        self.assertEqual(track["duration_ms"], 353000)
+        self.assertEqual(track["composer_text"], "Kenny Barron")
+
+    def test_date_precision_preserves_approximation_as_low_precision(self):
+        self.assertEqual(date_precision("1963"), "year")
+        self.assertEqual(date_iso("April 1961"), "1961-04")
+        self.assertEqual(date_precision("ca. 1963"), "unknown")
+
+    def test_personnel_extraction(self):
+        names = extract_personnel_names("Bill Barron (ts), Ted Curson (t), Kenny Barron (p)")
+        self.assertIn("bill barron", names)
+        self.assertIn("kenny barron", names)
+
+    def test_candidate_match_requires_exact_title_and_personnel_overlap(self):
+        db = sqlite3.connect(":memory:")
+        db.executescript(Path("data/schema.sql").read_text())
+        db.execute("INSERT INTO person(id,canonical_name) VALUES('p1','Bill Barron')")
+        db.execute("INSERT INTO recording(id,canonical_title) VALUES('r1','Blast Off')")
+        db.execute(
+            "INSERT INTO recording_credit(id,recording_id,person_id,credit_type) VALUES('c1','r1','p1','performer')"
+        )
+        matches = candidate_recording_matches(db, "Blast Off", "1961", {"bill barron"})
+        self.assertEqual(matches, [("r1", 1)])
+        self.assertEqual(candidate_recording_matches(db, "Blast Off", "1961", {"ted curson"}), [])
+        self.assertEqual(candidate_recording_matches(db, "Blast Off", "1962", {"bill barron"}), [])
+
+    def test_import_persists_session_scope_and_candidate_assertions_only(self):
+        db = sqlite3.connect(":memory:")
+        db.execute("PRAGMA foreign_keys=ON")
+        db.executescript(Path("data/schema.sql").read_text())
+        db.execute("INSERT INTO person(id,canonical_name) VALUES('p1','Bill Barron')")
+        db.execute("INSERT INTO recording(id,canonical_title) VALUES('r1','Blast Off')")
+        db.execute(
+            "INSERT INTO recording_credit(id,recording_id,person_id,credit_type) VALUES('c1','r1','p1','performer')"
+        )
+        session = {
+            "source_url": "https://jazzdiscography.com/Artists/Test/test-disc.php",
+            "source_locator": "session-1",
+            "leader": "Bill Barron",
+            "date": "1961-02-21",
+            "date_precision": "day",
+            "location": "Medallion Studio, Newark, NJ",
+            "label": "Savoy",
+            "personnel_raw": "Bill Barron (ldr), Bill Barron (ts), Ted Curson (t)",
+            "notes": [],
+            "confidence": "medium",
+            "tracks": [{
+                "track_position": "a",
+                "source_track_title": "Blast Off",
+                "duration_ms": 576000,
+                "composer_text": "Bill Barron",
+                "line_number": 5,
+            }],
+        }
+        stats = import_sessions(db, [session])
+        self.assertEqual(stats["candidate_links"], 1)
+        self.assertEqual(db.execute("SELECT count(*) FROM recording_session").fetchone()[0], 1)
+        self.assertEqual(db.execute("SELECT count(*) FROM recording_session_track WHERE match_status='candidate'").fetchone()[0], 1)
+        self.assertEqual(db.execute("SELECT count(*) FROM source_assertion WHERE assertion_status='candidate'").fetchone()[0], 2)
+        self.assertEqual(db.execute("SELECT count(*) FROM recording_credit WHERE recording_id='r1'").fetchone()[0], 1)
+        self.assertEqual(db.execute("SELECT personnel_raw FROM recording_session").fetchone()[0], session["personnel_raw"])
+
+
+if __name__ == "__main__":
+    unittest.main()
