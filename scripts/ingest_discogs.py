@@ -112,11 +112,20 @@ def credit_applies_to_position(track_credit: dict, position: str | None, positio
 
 def discogs_dump_url(dump_date: date) -> str:
     stamp = dump_date.strftime("%Y%m%d")
-    # Discogs' Cloudflare download endpoint is the supported public front door.
-    # Direct anonymous S3 object requests can return HTTP 403 even for published dumps.
     from urllib.parse import quote
     object_path = f"data/{dump_date.year}/discogs_{stamp}_releases.xml.gz"
     return f"https://data.discogs.com/?download={quote(object_path, safe='')}"
+
+
+def discogs_dump_url_candidates(dump_date: date) -> list[str]:
+    """Try Discogs' public front door, then its documented public S3 bucket."""
+    stamp = dump_date.strftime("%Y%m%d")
+    object_path = f"data/{dump_date.year}/discogs_{stamp}_releases.xml.gz"
+    from urllib.parse import quote
+    return [
+        discogs_dump_url(dump_date),
+        f"https://discogs-data-dumps.s3.us-west-2.amazonaws.com/{quote(object_path, safe='/')}",
+    ]
 
 
 def dump_date_candidates(today: date | None = None) -> list[date]:
@@ -151,32 +160,30 @@ def open_discogs_dump(input_path: str | None = None, dump_date: str | None = Non
     })
     last_error = None
     for candidate in candidates:
-        url = discogs_dump_url(candidate)
-        response = None
-        try:
-            response = session.get(url, stream=True, timeout=(20, 300))
-            if response.status_code in {403, 404}:
-                last_error = f"HTTP {response.status_code} for {url}"
-                response.close()
+        for url in discogs_dump_url_candidates(candidate):
+            response = None
+            try:
+                response = session.get(url, stream=True, timeout=(20, 300))
+                if response.status_code in {403, 404}:
+                    last_error = f"HTTP {response.status_code} for {url}"
+                    response.close()
+                    continue
+                response.raise_for_status()
+            except requests.RequestException as exc:
+                last_error = str(exc)
+                if response is not None:
+                    response.close()
                 continue
-            response.raise_for_status()
-        except requests.RequestException as exc:
-            last_error = str(exc)
-            if response is not None:
-                response.close()
-            if dump_date:
-                raise
-            continue
 
-        try:
-            response.raw.decode_content = False
-            size = response.headers.get("Content-Length", "unknown")
-            print(f"Streaming Discogs release dump {candidate.isoformat()} ({size} compressed bytes)")
-            with gzip.GzipFile(fileobj=response.raw, mode="rb") as stream:
-                yield stream
-            return
-        finally:
-            response.close()
+            try:
+                response.raw.decode_content = False
+                size = response.headers.get("Content-Length", "unknown")
+                print(f"Streaming Discogs release dump {candidate.isoformat()} ({size} compressed bytes) from {url}")
+                with gzip.GzipFile(fileobj=response.raw, mode="rb") as stream:
+                    yield stream
+                return
+            finally:
+                response.close()
     raise RuntimeError(f"Could not open a Discogs monthly releases dump: {last_error}")
 
 
