@@ -136,7 +136,7 @@ def session_evidence_for(db: sqlite3.Connection, recording_id: str) -> list[dict
     """Export session-level source leads without converting rosters into track credits."""
     rows = db.execute(
         """SELECT rs.id AS session_id,rs.session_date,rs.session_date_precision,
-                  rs.location,rs.venue,rs.label,rs.leader,rs.personnel_raw,rs.notes_raw,
+                  rs.location,rs.venue,rs.label,rs.leader,rs.personnel_raw,rs.notes_raw,rs.report_metadata,
                   rs.confidence,rs.review_status,rs.source_url,rs.source_locator,
                   src.name AS source_name,
                   rst.source_track_title,rst.track_position,rst.source_locator AS track_locator,
@@ -169,6 +169,7 @@ def session_evidence_for(db: sqlite3.Connection, recording_id: str) -> list[dict
             "leader": item["leader"],
             "personnelRoster": item["personnel_raw"],
             "sessionNotes": notes,
+            "reportMetadata": json.loads(item["report_metadata"] or "{}"),
             "source": item["source_name"],
             "sourceUrl": item["source_url"],
             "sourceLocator": item["source_locator"],
