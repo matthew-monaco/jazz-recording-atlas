@@ -85,6 +85,10 @@ def urls_in(text: str) -> list[str]:
 def parse_reference(raw: str, attrs: str, index: int) -> dict:
     urls = urls_in(raw)
     fields = {key.lower(): clean_wikitext(value) for key, value in FIELD_RE.findall(raw)}
+    page_locators = [clean_wikitext(value) for value in RP_RE.findall(raw)]
+    for key in ("page", "pages", "p", "pp"):
+        if fields.get(key) and fields[key] not in page_locators:
+            page_locators.append(fields[key])
     return {
         "citation_index": index,
         "ref_name": (re.search(r'\bname\s*=\s*["\']?([^\s"\']+)', attrs, re.I) or [None, None])[1],
@@ -93,6 +97,7 @@ def parse_reference(raw: str, attrs: str, index: int) -> dict:
         "urls": urls,
         "source_categories": sorted({classify_url(url) for url in urls}),
         "citation_fields": fields,
+        "page_locators": page_locators,
     }
 
 
