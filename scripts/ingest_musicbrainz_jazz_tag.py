@@ -242,7 +242,8 @@ def main() -> None:
         importer = JazzTagImporter(db, MusicBrainzClient(args.pause, args.max_retries), args.max_recordings, Path(args.checkpoint), args.max_pages)
         result = importer.run(args.start_year, args.end_year)
     print(json.dumps({"source": SOURCE_ID, **result}, sort_keys=True))
-    if not result["complete"]:\n        print("MusicBrainz jazz-tag scan is checkpointed and will resume on the next refresh.")
+    if not result["complete"]:
+        print("MusicBrainz jazz-tag scan is checkpointed and will resume on the next refresh.")
 
 
 if __name__ == "__main__":
