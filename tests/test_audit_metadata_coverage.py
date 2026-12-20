@@ -12,18 +12,20 @@ class MetadataCoverageTests(unittest.TestCase):
         self.records = [
             {
                 "id": "r1", "title": "Blue Train",
+                "artistCredits": [{"name": "John Coltrane", "entityType": "person"}],
                 "recordingDate": {"value": "1957-09-15", "precision": "day"},
                 "earliestReleaseDate": {"value": "1958", "precision": "year"},
                 "durationSeconds": 640,
                 "credits": [{"creditType": "performer", "name": "John Coltrane", "instruments": ["Tenor Saxophone"], "sourceEvidence": [{"source": "Jazz Discography Project"}]}],
                 "works": [{"credits": [{"role": "composer", "name": "John Coltrane"}]}],
-                "releaseAppearances": [{"label": "Blue Note", "catalogNumber": "BLP 1577", "format": "LP", "country": "US", "fieldEvidence": [{"field": "label", "source": "Discogs"}]}],
+                "releaseAppearances": [{"title": "Blue Train", "date": "1958", "artistCredits": [{"name": "John Coltrane"}], "label": "Blue Note", "catalogNumber": "BLP 1577", "format": "LP", "country": "US", "fieldEvidence": [{"field": "label", "source": "Discogs"}]}],
                 "genres": ["hard bop"], "provenance": ["MusicBrainz", "Discogs"],
                 "spotify": {"status": "matched", "trackId": "abc"},
                 "fieldEvidence": [{"field": "performer_credit", "source": "Jazz Discography Project"}],
             },
             {
                 "id": "r2", "title": "Naima",
+                "artistCredits": [],
                 "recordingDate": {"value": None, "precision": "unknown"},
                 "earliestReleaseDate": {"value": None, "precision": "unknown"},
                 "durationSeconds": None, "credits": [], "works": [],
@@ -35,6 +37,14 @@ class MetadataCoverageTests(unittest.TestCase):
     def test_field_coverage_and_release_metadata(self):
         report = audit(self.records)
         fields = report["fieldCoverage"]
+        self.assertEqual(fields["artist"]["present"], 1)
+        self.assertEqual(fields["album"]["present"], 1)
+        self.assertEqual(fields["year"]["present"], 1)
+        self.assertEqual(fields["track"]["present"], 2)
+        self.assertEqual(fields["duration"]["present"], 1)
+        self.assertEqual(report["coreArtistAttribution"]["recordingArtist"], 1)
+        self.assertEqual(report["coreArtistAttribution"]["releaseArtistFallback"], 0)
+        self.assertEqual(report["coreArtistAttribution"]["missing"], 1)
         self.assertEqual(fields["recordingDate"]["present"], 1)
         self.assertEqual(fields["recordingDate"]["missing"], 1)
         self.assertEqual(fields["performerCredits"]["coveragePercent"], 50.0)
