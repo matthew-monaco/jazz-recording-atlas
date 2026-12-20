@@ -26,6 +26,7 @@ on:
       - "scripts/merge_confirmed_duplicates.py"
       - "scripts/enrich_wikidata.py"
       - "scripts/ingest_jtd.py"
+      - "scripts/ingest_vinyl_standard.py"
       - "scripts/ingest_discogs.py"
       - "scripts/parse_discogs.py"
       - "scripts/spotify_match.py"
@@ -60,6 +61,8 @@ jobs:
         run: python scripts/ingest_jtd.py
       - name: Import release tracklists and later release appearances
         run: python scripts/ingest_release_history.py --artist-limit 100 --release-limit 100
+      - name: Import Vinyl Standard reviewed album, tracklist, and session evidence
+        run: python scripts/ingest_vinyl_standard.py --db data/atlas.sqlite3
       - name: Import targeted BRIAN session discography evidence
         run: python scripts/ingest_brian_discographies.py --input data/brian-discography-seeds.txt --db data/atlas.sqlite3 --delay 1
       - name: Build specialist session evidence review queue
