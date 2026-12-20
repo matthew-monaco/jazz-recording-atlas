@@ -276,9 +276,9 @@ FIELD_SOURCE_HIERARCHY = {
 
 FIELD_SOURCE_IDS = {
     "recordingDate": [
-        ("jazz-trio-database", "Jazz Trio Database"),
         ("sessionography", "Original session logs and liner notes"),
         ("institutional-archive", "Institutional archives and specialist discographies"),
+        ("jazz-trio-database", "Jazz Trio Database"),
     ],
     "earliestReleaseDate": [
         ("musicbrainz-core", "MusicBrainz"),
@@ -291,20 +291,22 @@ FIELD_SOURCE_IDS = {
         ("spotify", "Spotify cross-check"),
     ],
     "performerCredits": [
-        ("jazz-trio-database", "Jazz Trio Database"),
-        ("discogs-data-dump", "Discogs track-scoped credits"),
         ("sessionography", "Original session documentation and liner notes"),
         ("institutional-archive", "Institutional archives and specialist discographies"),
-    ],
-    "evidencedPerformerCredits": [
         ("jazz-trio-database", "Jazz Trio Database"),
         ("discogs-data-dump", "Discogs track-scoped credits"),
+    ],
+    "evidencedPerformerCredits": [
         ("sessionography", "Original session documentation and liner notes"),
+        ("institutional-archive", "Institutional archives and specialist discographies"),
+        ("jazz-trio-database", "Jazz Trio Database"),
+        ("discogs-data-dump", "Discogs track-scoped credits"),
     ],
     "instrumentCredits": [
+        ("sessionography", "Original session documentation and liner notes"),
+        ("institutional-archive", "Institutional archives and specialist discographies"),
         ("jazz-trio-database", "Jazz Trio Database"),
         ("discogs-data-dump", "Discogs track-scoped instrument credits"),
-        ("sessionography", "Original session documentation and liner notes"),
     ],
     "composerCredits": [
         ("musicbrainz-core", "MusicBrainz work relationships and credits"),
