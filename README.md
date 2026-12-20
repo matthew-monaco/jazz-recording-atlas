@@ -28,7 +28,7 @@ python -m unittest discover -s tests -v
 npm run build
 ```
 
-See [docs/architecture.md](docs/architecture.md), [docs/data-model.md](docs/data-model.md), [docs/sources-and-licensing.md](docs/sources-and-licensing.md), and [docs/metadata-source-hierarchy.md](docs/metadata-source-hierarchy.md) for the model, evidence policy, field-specific source hierarchy, and current metadata gaps. The [repository file guide](docs/repository-file-guide.md) explains the purpose of every tracked file and how to trace changes through the project.
+See [docs/architecture.md](docs/architecture.md), [docs/data-model.md](docs/data-model.md), [docs/metadata-extension-contract.md](docs/metadata-extension-contract.md), [docs/sources-and-licensing.md](docs/sources-and-licensing.md), and [docs/metadata-source-hierarchy.md](docs/metadata-source-hierarchy.md) for the model, evidence policy, field-specific source hierarchy, and current metadata gaps. The [repository file guide](docs/repository-file-guide.md) explains the purpose of every tracked file and how to trace changes through the project.
 
 
 ## Credits and entity types
