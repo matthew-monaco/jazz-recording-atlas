@@ -2,6 +2,7 @@
 """Import MusicBrainz release appearances for known recording candidates."""
 from __future__ import annotations
 import argparse
+import json
 import re
 import sqlite3
 from pathlib import Path
@@ -82,6 +83,75 @@ def release_track_entries(release: dict[str, Any]) -> list[dict[str, Any]]:
             })
     return entries
 
+def import_release_artist_credits(
+    db: sqlite3.Connection, release_id: str, release_mbid: str,
+    artist_credits: list[dict[str, Any]],
+) -> int:
+    """Persist the artist credit attached to this exact album release."""
+    inserted = 0
+    for display_order, item in enumerate(artist_credits or [], start=1):
+        if not isinstance(item, dict):
+            continue
+        artist = item.get("artist") or {}
+        artist_mbid = artist.get("id")
+        if not artist_mbid:
+            continue
+        credited_name = (item.get("name") or artist.get("name") or "").strip()
+        if not credited_name:
+            continue
+        artist_type = str(artist.get("type") or "").casefold()
+        entity_type = "person" if artist_type == "person" else "group" if artist_type == "group" else "unknown"
+        person_id = group_id = None
+        if entity_type == "person":
+            row = db.execute(
+                """SELECT entity_id FROM external_identifier
+                   WHERE entity_type='person' AND namespace='musicbrainz-artist' AND external_id=?""",
+                (str(artist_mbid),),
+            ).fetchone()
+            person_id = row[0] if row else None
+            if not person_id:
+                entity_type = "unknown"
+        elif entity_type == "group":
+            row = db.execute(
+                """SELECT entity_id FROM external_identifier
+                   WHERE entity_type='group' AND namespace='musicbrainz-artist' AND external_id=?""",
+                (str(artist_mbid),),
+            ).fetchone()
+            group_id = row[0] if row else None
+            if not group_id:
+                entity_type = "unknown"
+        status = "verified" if person_id or group_id else "candidate"
+        credit_id = stable_id(
+            "release-artist-credit", f"{release_mbid}:{artist_mbid}:{display_order}"
+        )
+        db.execute(
+            """INSERT INTO release_artist_credit
+               (id,release_id,artist_mbid,credited_name,artist_type,person_id,group_id,source_status,display_order)
+               VALUES(?,?,?,?,?,?,?,?,?)
+               ON CONFLICT(id) DO UPDATE SET
+                 credited_name=excluded.credited_name,artist_type=excluded.artist_type,
+                 person_id=excluded.person_id,group_id=excluded.group_id,
+                 source_status=excluded.source_status,display_order=excluded.display_order""",
+            (credit_id, release_id, str(artist_mbid), credited_name, entity_type,
+             person_id, group_id, status, display_order),
+        )
+        db.execute(
+            """INSERT OR IGNORE INTO source_assertion
+               (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                source_locator,confidence,assertion_status,notes)
+               VALUES(?, 'release', ?, 'artist_credit', ?, ?, ?, ?, 'high', 'candidate', ?)""",
+            (stable_id("musicbrainz-release-artist-assertion", f"{release_mbid}:{artist_mbid}:{display_order}"),
+             release_id, json.dumps({
+                 "artistMbid": str(artist_mbid), "creditedName": credited_name,
+                 "artistType": artist.get("type"), "displayOrder": display_order,
+             }, ensure_ascii=False), SOURCE_ID, f"https://musicbrainz.org/release/{release_mbid}",
+             f"Release artist credit {display_order}",
+             "Release-specific artist credit from the MusicBrainz release record."),
+        )
+        inserted += 1
+    return inserted
+
+
 def import_release_appearance(db: sqlite3.Connection, release: dict[str, Any]) -> tuple[int, int]:
     mbid = release.get("id")
     title = (release.get("title") or "").strip()
@@ -109,6 +179,7 @@ def import_release_appearance(db: sqlite3.Connection, release: dict[str, Any]) -
         (release_id, title, release_date, date_precision(release_date),
          release.get("country"), label, catalog_number, " / ".join(dict.fromkeys(formats)) or None, mbid),
     )
+    import_release_artist_credits(db, release_id, str(mbid), release.get("artist-credit") or [])
     db.execute(
         """INSERT OR IGNORE INTO external_identifier
            (id,entity_type,entity_id,namespace,external_id,source_id)

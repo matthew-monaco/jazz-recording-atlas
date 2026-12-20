@@ -339,6 +339,30 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(evidence["trackContext"]["templateIndex"], 5)
         self.assertEqual(evidence["source"]["license"], "CC BY-SA 4.0")
 
+    def test_release_appearance_exports_release_level_album_artist(self):
+        self.db.execute(
+            "INSERT INTO release(id,title,release_date,release_date_precision) VALUES(?,?,?,?)",
+            ("rel-first", "First Album", "1959", "year"),
+        )
+        self.db.execute(
+            """INSERT INTO release_artist_credit
+               (id,release_id,artist_mbid,credited_name,artist_type,person_id,source_status,display_order)
+               VALUES(?,?,?,?,?,?,?,?)""",
+            ("rac-release", "rel-first", "artist-mbid", "Miles Davis", "person",
+             "p-performer", "verified", 1),
+        )
+        self.db.execute(
+            """INSERT INTO release_track
+               (id,release_id,recording_id,disc_number,track_number,position,track_title)
+               VALUES(?,?,?,?,?,?,?)""",
+            ("rt-first", "rel-first", "r-1", 1, 1, "A1", "'Round Midnight"),
+        )
+        appearance = export_catalog(self.db)[0]["releaseAppearances"][0]
+        self.assertEqual(appearance["title"], "First Album")
+        self.assertEqual(appearance["artistCredits"][0]["name"], "Miles Davis")
+        self.assertEqual(appearance["artistCredits"][0]["entityType"], "person")
+        self.assertEqual(appearance["artistCredits"][0]["sourceStatus"], "verified")
+
     def test_export_keeps_performance_and_work_credits_separate(self):
         recording = export_catalog(self.db)[0]
         self.assertEqual([credit["name"] for credit in recording["credits"]], ["Miles Davis"])

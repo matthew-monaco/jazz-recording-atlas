@@ -77,6 +77,21 @@ def release_identifiers_for(db: sqlite3.Connection, release_id: str, cache: dict
     return cache[release_id]
 
 
+def release_artist_credits_for(db: sqlite3.Connection, release_id: str) -> list[dict]:
+    return [
+        {
+            "name": row["credited_name"], "entityType": row["artist_type"],
+            "personId": row["person_id"], "groupId": row["group_id"],
+            "sourceStatus": row["source_status"],
+        }
+        for row in db.execute(
+            """SELECT credited_name,artist_type,person_id,group_id,source_status
+               FROM release_artist_credit WHERE release_id=? ORDER BY display_order,credited_name""",
+            (release_id,),
+        )
+    ]
+
+
 def credit_evidence_for(db: sqlite3.Connection, recording_id: str, person_id: str, credited_as: str | None, role_note: str | None) -> list[dict]:
     """Return source assertions that support this specific candidate performer credit."""
     if not credited_as:
@@ -369,6 +384,7 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
         release_appearances = [
             {
                 "releaseId": item["release_id"], "title": item["release_title"],
+                "artistCredits": release_artist_credits_for(db, item["release_id"]),
                 "position": item["position"],
                 "genres": item["genres"].split("|") if item["genres"] else [],
                 "styles": item["styles"].split("|") if item["styles"] else [],
