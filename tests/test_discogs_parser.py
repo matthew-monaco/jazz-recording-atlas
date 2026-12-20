@@ -11,6 +11,7 @@ FIXTURE = b"""<?xml version="1.0" encoding="UTF-8"?>
   <release id="100" master_id="10" status="Accepted">
     <title>Kind of Blue</title>
     <country>US</country>
+    <formats><format name="Vinyl" qty="2"><descriptions><description>LP</description><description>Album</description></descriptions></format></formats>
     <released>1959-08-17</released>
     <genres><genre>Jazz</genre></genres>
     <styles><style>Modal</style></styles>
@@ -60,6 +61,8 @@ class DiscogsParserTests(unittest.TestCase):
         record = parse_release(release)
         self.assertEqual(record["discogs_release_id"], "100")
         self.assertEqual(record["released"], "1959-08-17")
+        self.assertEqual(record["formats"][0]["name"], "Vinyl")
+        self.assertEqual(record["formats"][0]["descriptions"], ["LP", "Album"])
         self.assertEqual(record["labels"][0]["catalog_number"], "CL 1355")
         self.assertEqual(record["credits"][0]["role"], "Tenor Saxophone")
         self.assertEqual(record["credits"][0]["tracks"], "A1 to A5")
