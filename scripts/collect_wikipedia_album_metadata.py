@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Collect structured jazz-album metadata from Wikipedia pages in one page fetch."""
 from __future__ import annotations
-import argparse, json, re, time
+import argparse, json, re, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 import mwparserfromhell
 import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 API_URL = "https://en.wikipedia.org/w/api.php"
 USER_AGENT = "JazzRecordingAtlas/0.1 (album metadata research; https://github.com/matthew-monaco/jazz-recording-atlas)"
