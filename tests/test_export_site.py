@@ -417,5 +417,30 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(recording["spotify"]["status"], "needs_review")
         self.assertIsNone(recording["spotify"]["trackId"])
 
+    def test_export_preserves_existing_confirmed_spotify_match(self):
+        self.db.execute(
+            "INSERT INTO source(id,name,source_type) VALUES(?,?,?)",
+            ("musicbrainz-core", "MusicBrainz Core", "database"),
+        )
+        linked_track_id = "4iV5W9uYEdYUVa79Axb7Rh"
+        confirmed_track_id = "6rqhFgbbKAM0q08w2f6l5q"
+        self.db.execute(
+            """INSERT INTO recording_identifier_observation
+               (id,recording_id,namespace,external_id,source_id,source_url)
+               VALUES(?,?,?,?,?,?)""",
+            ("spotify-link-existing", "r-1", "spotify-track", linked_track_id,
+             "musicbrainz-core", "https://musicbrainz.org/recording/example"),
+        )
+        self.db.execute(
+            """INSERT INTO spotify_match
+               (recording_id,spotify_track_id,spotify_url,match_status,match_score)
+               VALUES(?,?,?,?,?)""",
+            ("r-1", confirmed_track_id,
+             f"https://open.spotify.com/track/{confirmed_track_id}", "matched", 1.0),
+        )
+        recording = export_catalog(self.db)[0]
+        self.assertEqual(recording["spotify"]["status"], "matched")
+        self.assertEqual(recording["spotify"]["trackId"], confirmed_track_id)
+
 if __name__ == "__main__":
     unittest.main()
