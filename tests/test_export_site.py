@@ -255,6 +255,34 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(evidence["p-performer"][0]["locator"], "Release 1; track A1")
         self.assertEqual(evidence["p-homonym"][0]["locator"], "Release 2; track A1")
 
+    def test_export_includes_session_scoped_discography_evidence(self):
+        self.db.execute("INSERT INTO source(id,name,source_type) VALUES(?,?,?)",
+                        ("brian", "Jazz Discography Project / BRIAN", "discography"))
+        self.db.execute(
+            """INSERT INTO recording_session
+               (id,source_id,source_url,source_locator,leader,session_date,
+                session_date_precision,location,personnel_raw,notes_raw,confidence)
+               VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+            ("session-1", "brian", "https://jazzdiscography.com/report", "session-1",
+             "Miles Davis", "1958-05-26", "day", "Columbia 30th Street Studio",
+             "Miles Davis (t), John Coltrane (ts)", '["Source: original session sheet"]', "medium"),
+        )
+        self.db.execute(
+            """INSERT INTO recording_session_track
+               (id,session_id,recording_id,source_track_title,track_position,
+                source_duration_ms,match_status,match_rationale)
+               VALUES(?,?,?,?,?,?,?,?)""",
+            ("session-track-1", "session-1", "r-1", "'Round Midnight", "a",
+             340000, "candidate", "Exact title and credited-musician overlap"),
+        )
+        recording = export_catalog(self.db)[0]
+        self.assertEqual(len(recording["sessionEvidence"]), 1)
+        evidence = recording["sessionEvidence"][0]
+        self.assertEqual(evidence["date"], "1958-05-26")
+        self.assertEqual(evidence["location"], "Columbia 30th Street Studio")
+        self.assertIn("John Coltrane", evidence["personnelRoster"])
+        self.assertEqual(evidence["matchStatus"], "candidate")
+        self.assertEqual(evidence["source"], "Jazz Discography Project / BRIAN")
     def test_export_keeps_performance_and_work_credits_separate(self):
         recording = export_catalog(self.db)[0]
         self.assertEqual([credit["name"] for credit in recording["credits"]], ["Miles Davis"])
