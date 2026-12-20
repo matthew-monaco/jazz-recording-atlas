@@ -416,6 +416,7 @@ export default function App() {
         const lyricists = creditsForRole("lyricist");
         const firstAppearance = firstReleaseAppearanceFor(r);
         const albumArtists = firstAppearance?.artistCredits ?? [];
+        const recordingArtists = r.artistCredits ?? [];
         const laterAppearances = laterReleaseAppearancesFor(r);
         const releaseMetadata = (r.releaseAppearances ?? []).flatMap(a => [
           ...(a.labels ?? []).map(label => label.name),
@@ -434,7 +435,7 @@ export default function App() {
         const engineers = r.credits.filter(credit => credit.creditType === "engineer").map(credit => credit.name);
         const extraMetadata = [...new Set([...releaseMetadata, ...producers, ...engineers])];
         const hasMoreInfo = laterAppearances.length > 0 || extraMetadata.length > 0 ||
-          Boolean(r.provenance.length) || Boolean(r.wikipediaEvidence?.length);
+          Boolean(r.provenance.length) || Boolean(r.wikipediaEvidence?.length) || Boolean(r.sessionEvidence?.length);
         return <article className="record-row" key={r.id}>
           <span className="row-index">{String((page - 1) * pageSize + i + 1).padStart(3, "0")}</span>
           <div className="row-save-actions"><button className={"save-recording" + (isFavorite(r.id) ? " saved" : "")} onClick={()=>toggleFavorite(r.id)} aria-label={(isFavorite(r.id)?"Remove ":"Add ") + r.title + (isFavorite(r.id)?" from favorites":" to favorites")} title={isFavorite(r.id)?"Remove favorite":"Add favorite"}><Star size={15} fill={isFavorite(r.id) ? "currentColor" : "none"}/></button>{activeList && <button className={"save-recording" + (activeList.recordingIds.includes(r.id) ? " saved" : "")} onClick={()=>toggleListRecording(activeList.id,r.id)} aria-label={(activeList.recordingIds.includes(r.id)?"Remove from ":"Add to ")+activeList.name} title={(activeList.recordingIds.includes(r.id)?"Remove from ":"Add to ")+activeList.name}><BookmarkPlus size={15}/></button>}</div>
@@ -442,6 +443,7 @@ export default function App() {
           <div className="record-main">
             <h3><button className="record-title-link" onClick={() => { setSelectedRecording(r); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-label={"View recording details for " + r.title}>{r.title} <span className="recording-year">({recordingYearLabel(r)})</span><span aria-hidden="true"> ↗</span></button></h3>
             <p className="record-artist"><span className="credit-label">ALBUM ARTIST</span>{albumArtists.map(c => c.name).join(" / ") || "Artist not listed"}</p>
+            {recordingArtists.length > 0 && <p className="record-artist"><span className="credit-label">RECORDING ARTIST / CREDIT</span>{recordingArtists.map(c => c.name).join(" / ")}</p>}
             <p className="record-first-appearance"><span className="credit-label">FIRST ALBUM APPEARANCE</span>{firstAppearance ? <>{firstAppearance.title} ({releaseYearLabel(firstAppearance.date)})</> : r.releaseAppearances?.length ? "Chronology unclear from overlapping or incomplete release dates" : r.earliestReleaseDate.value ? <>Album title unavailable ({releaseYearLabel(r.earliestReleaseDate.value)})</> : "Not yet documented"}</p>
             {(composers.length > 0 || lyricists.length > 0) && <p className="record-composers"><span className="credit-label">COMPOSER{composers.length === 1 ? "" : "S"}</span>{composers.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(" · ") || "Not listed"}</p>}
             <p className="record-lyricists"><span className="credit-label">LYRICIST</span>{lyricists.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(" · ") || "Not listed"}</p>
@@ -453,6 +455,9 @@ export default function App() {
               </li>)}</ul></section>}
               {producers.length > 0 && <section><h4>Producer credits</h4><p>{[...new Set(producers)].join(" · ")}</p></section>}{engineers.length > 0 && <section><h4>Engineering credits</h4><p>{[...new Set(engineers)].join(" · ")}</p></section>}
               {extraMetadata.length > 0 && <section><h4>Release metadata</h4><p>{[...new Set(releaseMetadata)].join(" · ") || "No additional release fields."}</p></section>}
+              {r.sessionEvidence?.length ? <section><h4>Recording session evidence</h4><ul>{r.sessionEvidence.map((session, index) => <li key={session.sessionId + ":" + index}>
+                <b>{session.leader || "Session leader not listed"}</b>{session.date ? " · " + fmtDate(session.date, session.datePrecision) : ""}{session.location ? " · " + session.location : ""}{session.venue ? " · " + session.venue : ""} · Track assignment: {session.trackTitle}{session.trackPosition ? " (#" + session.trackPosition + ")" : ""} · {session.source} · {session.matchStatus} · {session.confidence}{session.personnelRoster ? " · Session roster: " + session.personnelRoster : ""} · <a href={session.sourceUrl || "#"} target="_blank" rel="noreferrer">source</a>{session.sourceLocator ? " · " + session.sourceLocator : ""}{session.matchRationale ? " · " + session.matchRationale : ""}
+              </li>)}</ul></section> : null}
               {r.wikipediaEvidence?.length ? <section><h4>Additional source notes</h4><ul>{r.wikipediaEvidence.map((e, index) => <li key={e.source.pageId + ":" + e.source.revisionId + ":" + index}>
                 {e.releaseContext.releaseTitle}: {[e.releaseContext.recordedPeriod ? "recorded " + e.releaseContext.recordedPeriod : "", e.releaseContext.studio ? "studio " + e.releaseContext.studio : "", e.releaseContext.venue ? "venue " + e.releaseContext.venue : ""].filter(Boolean).join(" · ") || "Album research available"} · <a href={e.source.url} target="_blank" rel="noreferrer">source</a>
               </li>)}</ul></section> : null}
