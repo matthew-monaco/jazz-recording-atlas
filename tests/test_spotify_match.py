@@ -74,7 +74,7 @@ class SpotifyMatchingTests(unittest.TestCase):
             db = sqlite3.connect(":memory:")
             with patch("scripts.spotify_match.recording_rows", return_value=[{"id": "r1"}]), \
                  patch("scripts.spotify_match.match_one", side_effect=SpotifyQuotaExceeded("quota exceeded")):
-                self.assertEqual(run_matching(db, Mock(), "token", path, limit=1), (0, 0))
+                self.assertEqual(run_matching(db, Mock(), "token", path, limit=1), (0, 0, True))
             self.assertEqual(load_cache(path), {})
             self.assertTrue(path.exists())
             db.close()
