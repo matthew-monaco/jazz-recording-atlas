@@ -79,7 +79,7 @@ jobs:
       - name: Enrich piano-trio recordings and session personnel from JTD
         run: python scripts/ingest_jtd.py
       - name: Import release tracklists and later release appearances
-        run: python scripts/ingest_release_history.py --artist-limit 100 --release-limit 100
+        run: python scripts/ingest_release_history.py --artist-limit 30 --release-limit 25
       - name: Import Discogs release metadata and candidate performer credits
         if: inputs.import_discogs == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-discogs-import]'))
         env:
