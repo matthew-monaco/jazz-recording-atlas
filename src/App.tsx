@@ -115,16 +115,16 @@ const sortedReleaseAppearancesFor = (recording: Recording) =>
 const releaseDateInterval = (appearance: ReleaseAppearance): [string, string] | null => {
   if (!appearance.date) return null;
   const parts = appearance.date.split("-");
-  if (parts.length < 1 || parts.length > 3 || !/^\\d{4}$/.test(parts[0])) return null;
+  if (parts.length < 1 || parts.length > 3 || !/^\d{4}$/.test(parts[0])) return null;
   const year = parts[0];
   if (parts.length === 1 || appearance.datePrecision === "year") return [year + "-01-01", year + "-12-31"];
-  if (!/^\\d{2}$/.test(parts[1]) || Number(parts[1]) < 1 || Number(parts[1]) > 12) return null;
+  if (!/^\d{2}$/.test(parts[1]) || Number(parts[1]) < 1 || Number(parts[1]) > 12) return null;
   const month = parts[1];
   if (parts.length === 2 || appearance.datePrecision === "month") {
     const lastDay = new Date(Date.UTC(Number(year), Number(month), 0)).getUTCDate();
     return [year + "-" + month + "-01", year + "-" + month + "-" + String(lastDay).padStart(2, "0")];
   }
-  if (!/^\\d{2}$/.test(parts[2])) return null;
+  if (!/^\d{2}$/.test(parts[2])) return null;
   const exact = year + "-" + month + "-" + parts[2];
   return [exact, exact];
 };
