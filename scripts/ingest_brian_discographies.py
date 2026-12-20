@@ -521,7 +521,14 @@ def main() -> None:
     parser.add_argument("--db", default=str(ROOT / "data" / "atlas.sqlite3"))
     parser.add_argument("--delay", type=float, default=1.0)
     parser.add_argument("--status-output", help="Optional JSON file recording source availability and import counts.")
+    parser.add_argument("--allow-network", action="store_true", help="Explicitly authorize requests to curated BRIAN report hosts.")
     args = parser.parse_args()
+    if not args.allow_network:
+        status = {"source": SOURCE_ID, "status": "disabled", "pagesRequested": 0, "pagesRetrieved": 0, "sessionsParsed": 0, "tracksParsed": 0, "interpretation": "Network access is disabled by default until source-owner permission is confirmed.", "observedAt": datetime.now(timezone.utc).isoformat()}
+        if args.status_output:
+            Path(args.status_output).write_text(json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("BRIAN import disabled: no network request made.")
+        return
     session = requests.Session()
     session.headers.update({"User-Agent": USER_AGENT})
     all_sessions = []
