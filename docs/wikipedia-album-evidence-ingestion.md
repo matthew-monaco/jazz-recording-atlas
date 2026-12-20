@@ -22,7 +22,7 @@ The output JSONL includes CC BY-SA 4.0 attribution and is uploaded with the revi
 2. The Wikipedia artist string must exactly match an existing release artist credit.
 3. If Wikipedia supplies a release year and known release dates conflict, the album is left for review.
 4. Multiple editions with the same title/artist remain ambiguous unless the year uniquely identifies one.
-5. A track must match both normalized title and track number on the selected release to be linked. Unique-title/position mismatches and repeated titles remain for review.
+5. A track must match both normalized title and track number on the selected release to be linked. Unique-title/position mismatches and repeated titles remain for review. Pages with multiple tracklist templates are not linked at track level until the edition-to-tracklist relationship is explicit.
 6. No release or recording is created from Wikipedia alone.
 
 ## Scope and evidence rules
