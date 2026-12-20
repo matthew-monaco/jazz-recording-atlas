@@ -159,3 +159,12 @@ Do not confuse jazzdisco.org with jazzdiscography.com (the BRIAN software site).
 - Vinyl Standard: What license governs its open JSON and underlying review-page facts? May the Atlas publish source-attributed normalized assertions, and are attribution/update/noncommercial conditions required?
 
 Until those answers are clear, automated BRIAN page ingestion remains the only active specialist-discography integration; TJD, Jazzdisco.org, and Vinyl Standard are targeted research sources with explicit access/reuse gates.
+### Official TJD contact and targeted-print option
+
+The official CD-ROM feature page says a search can print up to 50 recording sessions at a time, including indexes. The online help also documents stable alphanumeric session numbers that are identical between TJD Online and CD-ROM versions. These identifiers could be excellent reconciliation keys if a licensed extract is ever made available, but printing 50 sessions per search is a targeted research facility, not a bulk export.
+
+- Official contact form and publisher details: https://www.lordisco.com/contact/
+- CD-ROM feature description: https://www.lordisco.com/product/the-jazz-discography-cd-rom/
+- TJD session-number documentation: https://lordisco.com/tjd/help/introduction.html
+
+The official product page still says CD-ROM Versions 19.0 and 20.0 may be available while supplies last, while the About page says all CD-ROMs are sold out. The publisher's contact page provides a form, phone, and postal address but no public bulk-data or licensing email address. A focused inquiry should ask whether any older disc remains available, whether it contains a machine-readable export, whether a project-specific export/research licence is possible, and what attribution/retention/redistribution terms apply. https://www.lordisco.com/about-tjd/
