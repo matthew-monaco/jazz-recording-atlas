@@ -1,4 +1,6 @@
-import json\nimport sqlite3\nimport tempfile
+import json
+import sqlite3
+import tempfile
 import unittest
 from pathlib import Path
 
