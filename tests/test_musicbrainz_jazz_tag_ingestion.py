@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from scripts.ingest_musicbrainz import register_source
-from scripts.ingest_musicbrainz_jazz_tag import JazzTagImporter, add_recording_items, date_query
+from scripts.ingest_musicbrainz_jazz_tag import JazzTagImporter, add_recording_items, date_query, genre_tag_query
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,10 +19,10 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
         self.db.close()
 
     def test_year_partition_query_uses_tag_and_date_bounds(self):
-        self.assertEqual(
-            date_query("1950-01-01", "1950-12-31"),
-            "tag:jazz AND firstreleasedate:[1950-01-01 TO 1950-12-31]",
-        )
+        query = date_query("1950-01-01", "1950-12-31")
+        self.assertIn("tag:jazz", query)
+        self.assertIn('tag:"big band"', query)
+        self.assertIn("firstreleasedate:[1950-01-01 TO 1950-12-31]", query)
 
     def test_zero_limit_means_unbounded_pagination(self):
         importer = JazzTagImporter(self.db, client=None, max_recordings=0)
@@ -57,6 +57,6 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM recording_identifier_observation").fetchone()[0], 1)
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM recording_session").fetchone()[0], 0)
         self.assertEqual(
-            self.db.execute("SELECT asserted_value FROM source_assertion WHERE field_name='musicbrainz_tag'").fetchone()[0],
-            "jazz",
+            self.db.execute("SELECT asserted_value FROM source_assertion WHERE field_name='musicbrainz_discovery_query'").fetchone()[0],
+            genre_tag_query(),
         )
