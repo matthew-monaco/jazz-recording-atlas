@@ -350,24 +350,32 @@ def import_csv_text(db: sqlite3.Connection, csv_text: str, permission_reference:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", default=str(ROOT / "data" / "atlas.sqlite3"))
-    parser.add_argument("--input", help="Optional local CSV file for reproducible tests/imports.")
+    parser.add_argument("--input", help="Optional local CSV file; use only with documented reuse permission.")
     parser.add_argument("--url", default=CSV_URL)
+    parser.add_argument("--allow-network", action="store_true", help="Explicitly authorize downloading the pinned CSV.")
+    parser.add_argument("--reuse-permission-confirmed", action="store_true", help="Confirm that written permission or an applicable license covers this dataset.")
+    parser.add_argument("--permission-reference", help="URL or internal reference to the applicable license/permission.")
     args = parser.parse_args()
+    if not args.reuse_permission_confirmed or not args.permission_reference:
+        print("Jazz Encyclopedia import disabled: no explicit reuse permission reference was supplied. No network request or catalog write was made.")
+        return
     if args.input:
         csv_text = Path(args.input).read_text(encoding="utf-8-sig")
-    else:
+    elif args.allow_network:
         session = requests.Session()
         session.headers.update({"User-Agent": "JazzRecordingAtlas/0.1 (+https://github.com/matthew-monaco/jazz-recording-atlas)"})
         csv_text = fetch_csv(args.url, session)
+    else:
+        print("Jazz Encyclopedia import disabled: supply --input or explicitly pass --allow-network.")
+        return
     db_path = Path(args.db)
     db_path.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(db_path) as db:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
-        result = import_csv_text(db, csv_text)
+        result = import_csv_text(db, csv_text, args.permission_reference)
         db.commit()
     print(json.dumps({"source": SOURCE_ID, "revision": REVISION, **result}, sort_keys=True))
-
 
 if __name__ == "__main__":
     main()
