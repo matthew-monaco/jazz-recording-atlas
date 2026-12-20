@@ -20,6 +20,7 @@ on:
   push:
     branches: [main]
     paths:
+      - ".github/workflows/data-refresh.yml"
       - "scripts/ingest_musicbrainz.py"
       - "scripts/merge_catalog_exports.py"
       - "scripts/ingest_musicbrainz_jazz_tag.py"
@@ -97,7 +98,7 @@ jobs:
         run: |
           mkdir -p artifacts
           python scripts/collect_wikipedia_album_metadata.py --input data/wikipedia-album-seeds.txt --delay 1 --output artifacts/wikipedia-album-metadata.jsonl
-          python scripts/ingest_wikipedia_album_metadata.py --db data/atlas.sqlite3 --input artifacts/wikipedia-album-metadata.jsonl --output artifacts/wikipedia-metadata-review.json
+          python -m scripts.ingest_wikipedia_album_metadata --db data/atlas.sqlite3 --input artifacts/wikipedia-album-metadata.jsonl --output artifacts/wikipedia-metadata-review.json
       - name: Enrich musician identities and life dates from Wikidata
         run: python scripts/enrich_wikidata.py --batch-size 80
       - name: Match recordings to Spotify
