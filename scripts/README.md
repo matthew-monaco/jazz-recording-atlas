@@ -26,6 +26,8 @@ The Discogs importer is deliberately conservative:
 - Track-level performer credits are preferred. Release-level credits are only applied when Discogs explicitly supplies track positions or a track range.
 - Non-performance roles (for example, producer or written-by) are not converted into performer/instrument credits.
 - Imported personnel and source assertions remain `candidate`; the importer never verifies a recording or merges recordings.
+- Discogs release metadata is stored on a distinct release entity: release date with precision, country, label, catalog number, format, genre/style tags, identifiers, track positions, and release-track durations. Tracks link to canonical recordings only when the conservative title/duration/artist match is unique; unmatched tracks remain available as unlinked release tracks.
+- Release-level fields never overwrite an unrelated recording-level field. A matched Discogs track can supply a candidate duration or earlier-release-date assertion, but existing populated values are preserved and earlier chronology remains reviewable.
 - Existing Discogs artist identifiers take precedence over name matching. Different Discogs artist IDs are not merged solely because their names match; ambiguous name-only person matches are skipped.
 - Imports are designed to be repeatable. Raw dump files are streamed and should not be committed to the repository.
 
