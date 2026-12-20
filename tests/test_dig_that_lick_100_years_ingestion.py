@@ -21,8 +21,12 @@ class DigThatLick100YearsIngestionTests(unittest.TestCase):
           (None,"unknown","Brooklyn, NY, 1999 & 2000",None))
 
     def test_duplicate_track_ids_keep_best_match_cost(self):
-        rows=[{"track_id":1,"match_cost":2,"title":"Tune","_source_file":"late.json"},
-              {"track_id":1,"match_cost":0,"title":"Tune","_source_file":"early.json"},
+        rows=[{"track_id":1,"match_cost":2,"title":"Tune","release_id":"release-from-complementary-copy",
+                "musician_instrument":[{"musician_id":2,"instrument_id":3,"musician_name":"A","instrument_name":"p"}],
+                "_source_file":"late.json"},
+              {"track_id":1,"match_cost":0,"title":"Tune",
+                "musician_instrument":[{"musician_id":1,"instrument_id":2,"musician_name":"B","instrument_name":"ts"}],
+                "_source_file":"early.json"},
               {"track_id":2,"match_cost":1,"title":"Other","_source_file":"late.json"}]
         unique,duplicates=deduplicate_tracks(rows)
         self.assertEqual((len(unique),duplicates),(2,1))
