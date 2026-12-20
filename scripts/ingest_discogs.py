@@ -518,7 +518,7 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
                     confidence,assertion_status,notes)
                    VALUES(?, 'release', ?, ?, ?, ?, ?, 'medium', 'candidate', ?)""",
                 (stable_id(f"discogs-release-assertion:{tag_type}", f"{discogs_id}:{tag}"),
-                 release_id, tag_type, tag, SOURCE_ID, release.get("source_url"),
+                 release_id, tag_type, tag, SOURCE_ID, source_url,
                  "Release-level genre/style classification from the Discogs monthly dump."),
             )
     for index, item in enumerate(labels, start=1):
