@@ -18,7 +18,8 @@ on:
     branches: [main]
     paths:
       - "scripts/ingest_musicbrainz.py"
-      - "scripts/ingest_musicbrainz_jazz_tag.py"\n      - "scripts/merge_catalog_exports.py"
+      - "scripts/ingest_musicbrainz_jazz_tag.py"
+      - "scripts/merge_catalog_exports.py"
       - "scripts/ingest_release_history.py"
       - "scripts/export_site.py"
       - "scripts/audit_catalog.py"
@@ -62,7 +63,11 @@ jobs:
           key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             jazz-atlas-musicbrainz-v1-
-      - name: Preserve the previously published catalog as a continuity baseline\n        run: |\n          mkdir -p artifacts\n          cp src/recordings.json artifacts/prior-recordings.json\n      - name: Initialize catalog database
+      - name: Preserve the previously published catalog as a continuity baseline
+        run: |
+          mkdir -p artifacts
+          cp src/recordings.json artifacts/prior-recordings.json
+      - name: Initialize catalog database
         run: python scripts/init_db.py
       - name: Ingest MusicBrainz starter catalog
         run: python scripts/ingest_musicbrainz.py --per-artist-limit 100
@@ -106,7 +111,9 @@ jobs:
             data/atlas.sqlite3
             data/musicbrainz-jazz-tag-checkpoint.json
           key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Merge refreshed export with previously published recordings\n        run: python scripts/merge_catalog_exports.py --preserve artifacts/prior-recordings.json --current src/recordings.json --out src/recordings.json\n      - name: Audit catalog coverage and quality
+      - name: Merge refreshed export with previously published recordings
+        run: python scripts/merge_catalog_exports.py --preserve artifacts/prior-recordings.json --current src/recordings.json --out src/recordings.json
+      - name: Audit catalog coverage and quality
         run: python scripts/audit_catalog.py --input src/recordings.json --output catalog-audit.json
       - name: Audit field-level metadata coverage
         run: python scripts/audit_metadata_coverage.py --input src/recordings.json --db data/atlas.sqlite3 --output metadata-coverage.json
