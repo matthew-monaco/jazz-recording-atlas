@@ -1,3 +1,5 @@
+"""Tests the resumable MusicBrainz jazz-tag and subgenre discovery workflow, including CLI invocation."""
+
 import sqlite3
 import subprocess
 import sys
