@@ -38,7 +38,7 @@ The output JSONL includes CC BY-SA 4.0 attribution and is uploaded with the revi
 
 All assertions are low-confidence and have candidate status. The importer does not update canonical release dates, release-track durations, recording dates, recording durations, performer credits, composers, lyricists, or arrangers. Album-wide personnel are never copied to every track.
 
-The recording export exposes matched evidence as `wikipediaEvidence`, including source page, revision, license, release context, track context, and citations. Unmatched and ambiguous pages/tracks remain visible in `wikipedia-metadata-review.json`.
+The recording export exposes matched evidence as `wikipediaEvidence`, including source page, revision, license, release context, track context, and citations; the recording detail view presents these as a separate Wikipedia research panel. Unmatched and ambiguous pages/tracks remain visible in `wikipedia-metadata-review.json`.
 
 ## Citation limitations
 
