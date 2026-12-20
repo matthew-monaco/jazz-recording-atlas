@@ -51,4 +51,4 @@ python scripts/collect_wikipedia_album_metadata.py --input data/wikipedia-album-
 python scripts/ingest_wikipedia_album_metadata.py --input wikipedia-album-metadata.jsonl --db data/atlas.sqlite3 --output wikipedia-metadata-review.json
 ```
 
-The scheduled catalog refresh runs these steps after release-history ingestion, when release editions and release tracks are available for matching. The source review artifact is published separately; no facts are promoted automatically.
+The scheduled catalog refresh runs these steps after MusicBrainz release-history ingestion and any enabled Discogs release import, when release editions and release tracks are available for matching. The source review artifact is published separately; no facts are promoted automatically.
