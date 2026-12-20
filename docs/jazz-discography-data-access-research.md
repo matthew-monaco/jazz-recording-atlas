@@ -115,3 +115,15 @@ The most frequent external hosts in the ten-page sample included web.archive.org
 - Jazzdisco.org's artist/session and label catalog indexes.
 
 These references are not all equally useful: album reviews and retrospective essays generally support reception/history, while trade-paper release notices, label catalogs, liner notes, and specialist session discographies are stronger leads for recording/release facts. The next batch should be chosen by missing field and source type, not simply by album popularity.
+
+## December 2026 access re-check
+
+The official TJD help page now reports (October 2026) 57,923 leaders, 275,491 sessions, 1,584,460 musician entries, and 1,861,000 tune entries; the home page reports (December 2026) 58,121 leaders, 276,363 sessions, 1,588,985 musician entries, 1,868,497 tune entries, and 457,420 record releases. TJD's documented fields remain unusually well aligned with our session gaps: date, location, personnel/instruments, tunes, matrix numbers, and release numbers. https://lordisco.com/tjd/help/introduction.html ; https://www.lordisco.com/
+
+The current CD-ROM product page says versions 19.0 (2018) and 20.0 (2019) may still be available while supplies last, but the About page says the CD-ROMs are completely sold out. The downloadable demo is only a random sample of 100 leaders. No public database export/API or full dump was found. https://www.lordisco.com/product/the-jazz-discography-cd-rom/ ; https://www.lordisco.com/about-tjd/ ; https://www.lordisco.com/product/the-jazz-discography-cd-rom-free-demo/
+
+Rutgers University Libraries lists TJD as restricted subscription access and states that Rutgers community members and public visitors at an on-campus workstation can use it. This is the strongest nearby institutional route for authorized targeted research in New Jersey; it is not a bulk-data licence. https://www.libraries.rutgers.edu/databases/jazz_discography ; https://libguides.rutgers.edu/c.php?g=1272424&p=9334742
+
+The official site offers a free selected-discography feature after registration, but the detailed session data remain subscription-only. A published Clark Terry extract by Tom Lord is a strong example of a project-specific export: 902 sessions, 2,584 unique musicians, and 3,403 unique tunes, with personnel, instruments, locations, dates, matrix numbers, and releases. https://lordisco.com/tjd/Login?free= ; https://press.clarkterry.com/CT_Discography.pdf
+
+**Current conclusion:** no complete lawful public TJD dump or documented machine-readable export was found. Ask Lord Music Reference for a licensed export/research agreement; otherwise use Rutgers or another subscribing library for targeted gap-driven research. Public BRIAN reports are the immediate automation target, and their individual source lists should guide the next round of primary-source discovery.
