@@ -129,7 +129,7 @@ class JazzTagImporter:
                     last = calendar.monthrange(year, month)[1]
                     lo, hi = f"{year:04d}-{month:02d}-01", f"{year:04d}-{month:02d}-{last:02d}"
                     self.fetch_partition(date_query(lo, hi), "month")
-                    if self.scanned >= self.max_recordings:
+                    if self._at_limit():
                         return
             else:
                 start = query.rsplit("[", 1)[-1].split(" TO ", 1)[0]
@@ -138,7 +138,7 @@ class JazzTagImporter:
                 for day in range(1, last + 1):
                     value = f"{year:04d}-{month:02d}-{day:02d}"
                     self.fetch_partition(date_query(value, value), "day")
-                    if self.scanned >= self.max_recordings:
+                    if self._at_limit():
                         return
             return
 
@@ -161,7 +161,7 @@ class JazzTagImporter:
         for year in range(start_year, end_year + 1):
             lo, hi = f"{year:04d}-01-01", f"{year:04d}-12-31"
             self.fetch_partition(date_query(lo, hi), "year")
-            if self.scanned >= self.max_recordings:
+            if self._at_limit():
                 break
         return {"scanned_search_results": self.scanned, "new_recordings": self.created,
                 "pages": self.pages, "partitions": self.partitions}
@@ -176,6 +176,8 @@ def main() -> None:
     parser.add_argument("--pause", type=float, default=1.1)
     parser.add_argument("--max-retries", type=int, default=5)
     args = parser.parse_args()
+    if args.max_recordings < 0:
+        raise SystemExit("--max-recordings must be zero (unlimited) or a positive integer")
     if args.start_year > args.end_year:
         raise SystemExit("--start-year must not exceed --end-year")
     path = Path(args.db)
