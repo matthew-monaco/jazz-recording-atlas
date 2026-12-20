@@ -38,14 +38,16 @@ SOURCE_HOSTS = {
     "archive": ("archive.org",),
     "worldcat": ("worldcat.org",),
     "google_books": ("books.google.",),
-    "label_or_artist": ("bluenote.com", "ververecords.com", "impulserecords.com"),
+    "label_or_artist": ("bluenote.com", "ververecords.com", "impulserecords.com", "columbiajazz.com", "georgerussell.com"),
     "curated_album_review_dataset": ("vinylstandard.com",),
     "specialist_pressing_reference": ("londonjazzcollector.com",),
+    "specialist_press": ("allaboutjazz.com", "jazzwise.com", "jazz.com", "tomhull.com"),
+    "major_press": ("nytimes.com", "rollingstone.com", "npr.org", "washingtonpost.com", "ew.com"),
     "periodical_archive": ("worldradiohistory.com",),
+    "chart_and_trade": ("billboard.com", "officialcharts.com", "riaa.com", "bpi.co.uk", "ultratop.be", "fimi.it", "sverigetopplistan.se", "offiziellecharts.de"),
     "institutional_archive": ("loc.gov", "si.edu", "rutgers.edu"),
     "rights_registry": ("ascap.com", "bmi.com", "gema.de"),
 }
-
 
 def clean_wikitext(value: str) -> str:
     value = re.sub(r"<!--.*?-->", " ", value, flags=re.DOTALL)
@@ -58,6 +60,8 @@ def clean_wikitext(value: str) -> str:
 
 def classify_url(url: str) -> str:
     host = (urlparse(url).hostname or "").lower()
+    if host == "web.archive.org":
+        return "web_archive_mirror"
     for category, hosts in SOURCE_HOSTS.items():
         if any(host == item or host.endswith("." + item) or item in host for item in hosts):
             return category
