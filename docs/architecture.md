@@ -37,3 +37,7 @@ Spotify is enrichment, never the archive's source of truth. Match candidates in 
 - npm run typecheck — TypeScript validation
 - npm run build — production build
 - Python tooling is documented in scripts/README.md.
+
+## Album and session browsing
+
+The public interface groups `releaseAppearances` by source release ID to browse album editions and track listings. Each release-track appearance links back to its unique recording; distinct editions remain distinct, and release artist credits are not displayed as session personnel. Session browsing is intentionally withheld until source-backed session identifiers and/or place evidence are consistently available. Recording-date similarity or shared album membership alone is not enough to infer a recording session.
