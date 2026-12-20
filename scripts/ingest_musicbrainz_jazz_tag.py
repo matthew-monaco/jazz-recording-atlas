@@ -193,6 +193,10 @@ class JazzTagImporter:
                 self.pending.pop(0)
                 self._save_checkpoint(start_year, end_year)
                 continue
+            if self.max_recordings is not None:
+                items = items[:max(0, self.max_recordings - self.scanned)]
+                if not items:
+                    break
 
             result = add_recording_items(self.db, items)
             self.db.commit()
@@ -201,13 +205,21 @@ class JazzTagImporter:
             self.pages += 1
             next_offset = offset + len(items)
             print(f"PAGE {self.pages}: {len(items)} results, {result['created']} new; total {self.created} new / {self.scanned} scanned")
-            if next_offset < int(count) and len(items) == PAGE_SIZE:
+            recording_budget_reached = (self.max_recordings is not None
+                                         and self.scanned >= self.max_recordings)
+            if recording_budget_reached:
+                # Keep this page's original cursor; a later unbounded run can safely
+                # replay it because recording identifiers are imported idempotently.
+                pass
+            elif next_offset < int(count) and len(items) == PAGE_SIZE:
                 task["offset"] = next_offset
                 task["count"] = count
             else:
                 self.pending.pop(0)
             # Persist only after the matching SQLite page transaction commits.
             self._save_checkpoint(start_year, end_year)
+            if recording_budget_reached:
+                break
 
         complete = not self.pending
         if self._at_limit() and self.pending:
