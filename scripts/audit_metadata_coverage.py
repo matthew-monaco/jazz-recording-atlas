@@ -203,6 +203,37 @@ FIELD_SOURCE_HIERARCHY = {
         "MusicBrainz tags",
         "Curated specialist classification",
     ],
+    "releaseTracklist": [
+        "MusicBrainz release media and tracks",
+        "Discogs release dump tracklist",
+        "Cited label catalogs and secondary album discographies",
+    ],
+    "releaseTrackPositions": [
+        "MusicBrainz release media positions",
+        "Discogs track positions",
+    ],
+    "releaseTrackDurations": [
+        "MusicBrainz release track duration",
+        "Discogs release track duration",
+        "Official liner notes and cited album tracklists",
+    ],
+    "releaseLabels": [
+        "MusicBrainz exact-release label information",
+        "Discogs release labels and catalog numbers",
+        "Original label catalogs",
+    ],
+    "releaseIdentifiers": [
+        "MusicBrainz release identifiers",
+        "Discogs release identifiers (barcodes, matrices and other release-scoped IDs)",
+    ],
+    "recordingIdentifiers": [
+        "MusicBrainz recording IDs and ISRC observations",
+        "Discogs identifiers only when recording scope is explicit",
+    ],
+    "artistCredits": [
+        "MusicBrainz recording artist credits",
+        "Discogs release artist credits",
+    ],
     "personBirthDate": [
         "MusicBrainz artist data",
         "Wikidata",
@@ -242,6 +273,13 @@ def audit_database(db: sqlite3.Connection) -> dict:
         ("releaseGenre", "release", "release",
          "EXISTS (SELECT 1 FROM release_tag rtg WHERE rtg.release_id=release.id AND rtg.tag_type IN ('genre','style'))",
          ["genre", "style"]),
+        ("releaseTracklist", "release", "release", "EXISTS (SELECT 1 FROM release_track rt WHERE rt.release_id=release.id)", []),
+        ("releaseTrackPositions", "release_track", "release_track", "position IS NOT NULL AND TRIM(position)<>''", []),
+        ("releaseTrackDurations", "release_track", "release_track", "duration_ms IS NOT NULL", []),
+        ("releaseLabels", "release", "release", "EXISTS (SELECT 1 FROM release_label rl WHERE rl.release_id=release.id)", []),
+        ("releaseIdentifiers", "release", "release", "EXISTS (SELECT 1 FROM release_identifier ri WHERE ri.release_id=release.id)", []),
+        ("recordingIdentifiers", "recording", "recording", "EXISTS (SELECT 1 FROM recording_identifier_observation rio WHERE rio.recording_id=recording.id) OR EXISTS (SELECT 1 FROM external_identifier xi WHERE xi.entity_type='recording' AND xi.entity_id=recording.id)", []),
+        ("artistCredits", "recording", "recording", "EXISTS (SELECT 1 FROM recording_artist_credit rac WHERE rac.recording_id=recording.id)", []),
         ("personBirthDate", "person", "person", "birth_date IS NOT NULL", ["birth_date"]),
         ("personDeathDate", "person", "person", "death_date IS NOT NULL", ["death_date"]),
     ]
