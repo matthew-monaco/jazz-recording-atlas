@@ -18,7 +18,7 @@ import time
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import requests
 
@@ -64,6 +64,73 @@ class VisibleText(HTMLParser):
                 result.append(line)
         return result
 
+
+
+class AnchorLinks(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.links: list[tuple[str, str]] = []
+        self._href: str | None = None
+        self._text: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        if tag == 'a':
+            self._href = dict(attrs).get('href')
+            self._text = []
+
+    def handle_data(self, data: str) -> None:
+        if self._href is not None:
+            self._text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == 'a' and self._href is not None:
+            self.links.append((' '.join(''.join(self._text).split()), self._href))
+            self._href = None
+            self._text = []
+
+
+def intro_url_from_html(document: str, report_url: str) -> str | None:
+    parser = AnchorLinks()
+    parser.feed(document)
+    for text, href in parser.links:
+        label = text.casefold()
+        if 'intro' not in label or not any(word in label for word in ('back', 'return', 'introduction')):
+            continue
+        candidate = urljoin(report_url, href)
+        parsed = urlparse(candidate)
+        if parsed.scheme == 'https' and parsed.hostname in ALLOWED_HOSTS and candidate != report_url:
+            return candidate
+    return None
+
+
+def parse_intro_metadata(lines: list[str], intro_url: str | None = None) -> dict:
+    metadata = {'introUrl': intro_url, 'bibliography': []}
+    in_sources = False
+    for line in lines:
+        lower = line.casefold()
+        if lower.startswith('compiled by:') or lower.startswith('compiled by '):
+            metadata['compiler'] = line.split(':', 1)[1].strip() if ':' in line else line[len('Compiled by '):].strip()
+        elif lower.startswith('compiled and maintained by'):
+            metadata['compiler'] = line.split('by', 1)[1].strip()
+        elif lower.startswith('edited by:') or lower.startswith('edited by '):
+            metadata['editor'] = line.split(':', 1)[1].strip() if ':' in line else line[len('Edited by '):].strip()
+        elif lower.startswith('first published'):
+            metadata['firstPublished'] = line.split('-', 1)[1].strip() if '-' in line else line
+        elif lower.startswith('primary sources:'):
+            metadata['primarySources'] = line.split(':', 1)[1].strip()
+        elif lower.startswith('online sources:'):
+            metadata['onlineSources'] = line.split(':', 1)[1].strip()
+        elif lower.startswith('sources:'):
+            in_sources = True
+            remainder = line.split(':', 1)[1].strip()
+            if remainder:
+                metadata['bibliography'].append(remainder)
+        elif in_sources and any(token in lower for token in ('discography links', 'category links', 'thanks to contributors')):
+            in_sources = False
+        elif in_sources:
+            metadata['bibliography'].append(line)
+    metadata['bibliography'] = metadata['bibliography'][:20]
+    return {key: value for key, value in metadata.items() if value not in (None, [], '')}
 
 def html_to_lines(document: str) -> list[str]:
     parser = VisibleText()
@@ -154,7 +221,7 @@ def parse_performance_line(line: str) -> dict | None:
     }
 
 
-def parse_report_lines(lines: list[str], source_url: str) -> list[dict]:
+def parse_report_lines(lines: list[str], source_url: str, report_metadata: dict | None = None) -> list[dict]:
     sessions: list[dict] = []
     current = None
     last_track = None
@@ -163,6 +230,7 @@ def parse_report_lines(lines: list[str], source_url: str) -> list[dict]:
         nonlocal current
         if current and current.get("tracks"):
             current["source_url"] = source_url
+            current["report_metadata"] = report_metadata or {}
             current["source_locator"] = f"session-{len(sessions) + 1}"
             current["confidence"] = "low" if any(
                 term in " ".join(current.get("notes", [])).casefold()
