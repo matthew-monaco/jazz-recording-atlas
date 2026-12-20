@@ -553,7 +553,7 @@ def main() -> None:
         "tracksParsed": stats["tracks"],
         "candidateLinks": stats["candidate_links"],
         "unavailableSources": failures,
-        "status": "blocked" if urls and len(failures) == len(urls) else "partial" if failures else "retrieved",
+        "status": "blocked" if urls and len(failures) == len(urls) else "partial" if failures else "parser_review" if stats["sessions"] == 0 else "retrieved",
         "interpretation": "Unavailable pages are not evidence that metadata is absent; zero parsed sessions may indicate access restrictions or parser drift.",
         "observedAt": datetime.now(timezone.utc).isoformat(),
     }
