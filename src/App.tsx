@@ -217,7 +217,7 @@ const releaseArtistCreditsFor = (recording: Recording) => {
   });
 };
 
-const artistsFor = (recording: Recording, firstAppearance?: ReleaseAppearance) => {
+const artistsFor = (recording: Recording, firstAppearance = firstReleaseAppearanceFor(recording)) => {
   const recordingArtists = recording.artistCredits ?? [];
   return recordingArtists.length ? recordingArtists : (firstAppearance?.artistCredits ?? releaseArtistCreditsFor(recording));
 };
