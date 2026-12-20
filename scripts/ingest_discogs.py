@@ -477,12 +477,19 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
              release_id, field, value, SOURCE_ID, release.get("source_url"),
              "Release-level metadata from the official Discogs monthly data dump."),
         )
-    for tag in release.get("genres") or []:
-        db.execute("INSERT OR IGNORE INTO release_tag(release_id,tag,tag_type,source_id) VALUES(?,?,'genre',?)",
-                   (release_id, tag, SOURCE_ID))
-    for tag in release.get("styles") or []:
-        db.execute("INSERT OR IGNORE INTO release_tag(release_id,tag,tag_type,source_id) VALUES(?,?,'style',?)",
-                   (release_id, tag, SOURCE_ID))
+    for tag_type, tags in (("genre", release.get("genres") or []), ("style", release.get("styles") or [])):
+        for tag in tags:
+            db.execute("INSERT OR IGNORE INTO release_tag(release_id,tag,tag_type,source_id) VALUES(?,?,?,?)",
+                       (release_id, tag, tag_type, SOURCE_ID))
+            db.execute(
+                """INSERT OR IGNORE INTO source_assertion
+                   (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                    confidence,assertion_status,notes)
+                   VALUES(?, 'release', ?, ?, ?, ?, ?, 'medium', 'candidate', ?)""",
+                (stable_id(f"discogs-release-assertion:{tag_type}", f"{discogs_id}:{tag}"),
+                 release_id, tag_type, tag, SOURCE_ID, release.get("source_url"),
+                 "Release-level genre/style classification from the Discogs monthly dump."),
+            )
     for track in release.get("tracks") or []:
         order = int(track.get("order") or 0)
         if order <= 0:
@@ -534,7 +541,7 @@ def link_release_track(
         release_date = release_row[0]
         if release_date:
             existing = db.execute("SELECT earliest_release_date FROM recording WHERE id=?", (recording_id,)).fetchone()[0]
-            if not existing or release_date < existing:
+            if not existing:
                 db.execute(
                     """UPDATE recording SET earliest_release_date=?,
                        earliest_release_precision=? WHERE id=?""",
