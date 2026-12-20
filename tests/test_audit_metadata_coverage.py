@@ -93,7 +93,7 @@ class MetadataCoverageTests(unittest.TestCase):
         )
         report = audit_database(db)
         self.assertEqual(report["performerCredits"]["assertedButNotPopulated"], 1)
-        self.assertTrue(report["recordingDate"]["preferredSources"][0].startswith("Original session"))
+        self.assertEqual(report["recordingDate"]["preferredSources"][0]["sourceId"], "jazz-trio-database")
         db.close()
 
     def test_empty_or_malformed_catalog_is_rejected(self):
