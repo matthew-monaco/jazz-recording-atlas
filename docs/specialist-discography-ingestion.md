@@ -49,3 +49,34 @@ Reviewing the selected leader-page bibliographies reveals several research paths
 - **First-person and session-specific evidence:** artist interviews, musician datebooks, original liner notes, label release sheets, and contributor correspondence cited in individual session notes.
 
 These bibliographies are not uniform and the source list on a leader introduction page may support the discography as a whole rather than every session. Session notes that identify a particular AFM contract, datebook, liner note, or newspaper citation are stronger, more precisely scoped leads. The next extension should preserve intro-page compiler/source bibliography metadata and follow only citations that are relevant to the missing field. Do not assume a general bibliography proves each entry.
+## Additional candidate: Vinyl Standard open JSON
+
+Vinyl Standard publishes static JSON for reviewed albums, musicians, and labels. Its schema includes album/session date and studio, label/catalogue number, tracklist, personnel and instruments, Discogs master identifiers, and musician/label indexes. Its fact-checking methodology explicitly identifies its source hierarchy:
+
+- Session date, studio, personnel, and matrix data: Jazz Discography Project (jazzdisco.org).
+- Album title, release track order, and critical context: Wikipedia.
+- Label credits, catalogue numbers, producers, and engineers: Discogs original-pressing entry.
+- Pressing details: LondonJazzCollector.
+- Liner notes are used when physically consulted and checked against session listings.
+
+Vinyl Standard is a curated secondary review set, not a comprehensive discography. It says its factual data are sourced primarily from Jazzdisco, Wikipedia, Discogs, and LondonJazzCollector; therefore it is useful as a field-specific discovery map and cross-check, but **not independent corroboration** of facts copied from those same sources. Its public JSON has no explicit reuse/redistribution license identified in the pages reviewed. Do not bulk import or republish it until the publisher confirms terms. Use individual pages as research leads and retain the original underlying source citation.
+
+Reference: https://vinylstandard.com/open-data.html
+Reference: https://vinylstandard.com/how-we-review.html
+Reference: https://vinylstandard.com/venues.html
+
+## Jazz Discography Project (jazzdisco.org)
+
+Do not confuse jazzdisco.org with jazzdiscography.com. The former is the Jazz Discography Project and publishes artist/label session discographies with dates, locations, personnel/instruments, matrix numbers, issue data, and source notes. Its homepage includes an explicit GNU Free Documentation License 1.3-or-later permission notice, but also displays an 'All rights reserved' footer. The scope of the GFDL notice across all content, contributor rights, and automated retrieval/reuse should be confirmed with the maintainers before bulk ingestion. Until then, use it as a high-value source for targeted verification and citation discovery, not as an unrestricted bulk feed.
+
+References: https://www.jazzdisco.org/ ; https://www.jazzdisco.org/blue-note-records/discography-1955/
+
+## Other field-specific sources found in the first sample
+
+- WorldRadioHistory scans of contemporary trade press (Cash Box, Billboard, Record Mirror): release announcements, catalogue details, label changes, and dates.
+- Library of Congress and Smithsonian: institutional collections, oral histories, archival catalogues, and provenance.
+- Rutgers Institute of Jazz Studies: specialist discography bibliography, periodicals, liner notes, and primary research access.
+- LondonJazzCollector: pressing, label-address, and deadwax evidence; useful for release/pressing metadata, not session personnel by itself.
+- ASCAP/BMI/GEMA: composition and rights clues; not evidence that a composer performed on a recording.
+
+These sources must be ranked by the field they can actually support. A release advertisement can corroborate a release date, not a recording-session date; a rights registry can help identify a composition, not the lineup; a label pressing guide can help distinguish editions, not prove track-specific personnel.
