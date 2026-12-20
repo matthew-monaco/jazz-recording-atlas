@@ -30,6 +30,7 @@ on:
       - "scripts/ingest_release_history.py"
       - "scripts/export_site.py"
       - "scripts/audit_catalog.py"
+      - "scripts/audit_catalog_continuity.py"
       - "scripts/audit_metadata_coverage.py"
       - "scripts/audit_duplicate_candidates.py"
       - "scripts/merge_confirmed_duplicates.py"
@@ -126,6 +127,8 @@ jobs:
           key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Merge refreshed export with previously published recordings
         run: python scripts/merge_catalog_exports.py --db data/atlas.sqlite3 --preserve artifacts/prior-recordings.json --current src/recordings.json --out src/recordings.json
+      - name: Verify no previously published metadata was lost
+        run: python scripts/audit_catalog_continuity.py --prior artifacts/prior-recordings.json --current src/recordings.json --db data/atlas.sqlite3
       - name: Audit catalog coverage and quality
         run: python scripts/audit_catalog.py --input src/recordings.json --output catalog-audit.json
       - name: Audit field-level metadata coverage

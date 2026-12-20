@@ -73,6 +73,17 @@ const rankedSuggestions = (items: SearchSuggestion[], query: string) => {
   return items.filter(x => [x.label, ...x.matchKeys].some(v => normalize(v).startsWith(q))).slice(0, 5);
 };
 
+const metadataCoverage = [
+  { label: "Recording artist credits", count: recordings.filter(r => Boolean(r.artistCredits?.length)).length },
+  { label: "Album / release appearances", count: recordings.filter(r => Boolean(r.releaseAppearances?.length)).length },
+  { label: "Release artist credits", count: recordings.filter(r => Boolean(r.releaseAppearances?.some(a => a.artistCredits?.length))).length },
+  { label: "Track personnel credits", count: recordings.filter(r => r.credits.some(c => c.creditType === "performer")).length },
+  { label: "Composer / lyricist credits", count: recordings.filter(r => Boolean(r.works?.some(w => w.credits.length) || r.credits.some(c => c.creditType === "composer" || c.creditType === "lyricist"))).length },
+  { label: "Recording session evidence", count: recordings.filter(r => Boolean(r.sessionEvidence?.length)).length },
+  { label: "Wikipedia album research", count: recordings.filter(r => Boolean(r.wikipediaEvidence?.length)).length },
+  { label: "Working Spotify matches", count: recordings.filter(r => r.spotify?.status === "matched" && Boolean(r.spotify.trackId)).length },
+];
+
 
 const workRoleLabel = (role: WorkCredit["role"]) => role === "composer" ? "Music" : role === "lyricist" ? "Lyrics" : role;
 
@@ -195,6 +206,30 @@ const laterReleaseAppearancesFor = (recording: Recording) => {
   const appearances = sortedReleaseAppearancesFor(recording);
   const first = firstReleaseAppearanceFor(recording);
   return first ? appearances.filter(appearance => appearance !== first) : appearances;
+};
+
+const releaseArtistCreditsFor = (recording: Recording) => {
+  const seen = new Set<string>();
+  return (recording.releaseAppearances ?? []).flatMap(appearance => appearance.artistCredits ?? []).filter(credit => {
+    const key = credit.personId || credit.groupId || normalize(credit.name);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+};
+
+const formatSessionRoster = (raw: string | null) => {
+  if (!raw) return "";
+  try {
+    const decoded = JSON.parse(raw);
+    const roster = Array.isArray(decoded) ? decoded : decoded.personnel ?? decoded.musicians ?? [];
+    if (Array.isArray(roster) && roster.length) {
+      return roster.map(item => typeof item === "string" ? item : [item.name, item.instrument].filter(Boolean).join(" — ")).filter(Boolean).join(" · ");
+    }
+  } catch {
+    // Some sources provide a prose roster rather than structured JSON.
+  }
+  return raw;
 };
 
 const recordingYearLabel = (recording: Recording) => {
@@ -326,6 +361,10 @@ export default function App() {
   return <main className="app-shell">
     <header className="topbar"><a className="brand" href="#top"><span className="brand-mark"><AudioLines size={19}/></span><span>JAZZ RECORDING <b>ATLAS</b></span></a><div className="top-meta"><span className="live-dot"/><span>AN OPEN DISCOGRAPHY PROJECT</span><a href="https://github.com/matthew-monaco/jazz-recording-atlas" target="_blank" rel="noreferrer">GITHUB <ExternalLink size={12}/></a></div></header>
     <section className="hero" id="top"><div className="hero-stats"><div><strong>{recordings.length.toLocaleString()}</strong><span>RECORDINGS INDEXED</span></div><div><strong>{new Set(recordings.flatMap(r => r.credits.filter(c => c.creditType === "performer").map(c => c.personId))).size.toLocaleString()}</strong><span>MUSICIANS CREDITED</span></div><div><strong>{recordings.filter(r => r.reviewStatus === "verified").length.toLocaleString()}</strong><span>REVIEWED ENTRIES</span></div></div></section>
+    <section className="coverage-overview" aria-label="Metadata coverage inventory">
+      <div className="section-heading"><div><div className="eyebrow">METADATA INVENTORY <span className="eyebrow-line"/></div><h2>What the archive knows<span className="accent">.</span></h2></div><div className="archive-count">FIELD COVERAGE ACROSS {recordings.length.toLocaleString()} RECORDINGS</div></div>
+      <div className="coverage-grid">{metadataCoverage.map(item => <article className="coverage-card" key={item.label}><strong>{item.count.toLocaleString()}</strong><span>{item.label}</span><small>{recordings.length ? Math.round(item.count / recordings.length * 100) : 0}% of recordings</small></article>)}</div>
+    </section>
     <section className="album-browser" aria-label="Browse albums and releases">
       <div className="section-heading"><div><div className="eyebrow">RELEASE INDEX <span className="eyebrow-line"/></div><h2>Browse albums<span className="accent">.</span></h2></div><div className="archive-count">{albumBrowseEntries.length.toLocaleString()} RELEASES</div></div>
       <p className="album-browser-note">Browse documented release editions and their track appearances. Each track links to its unique recording when the catalog has a match; reissues remain separate releases.</p>
@@ -346,7 +385,8 @@ export default function App() {
         <div><span>GENRES</span><b>{selectedRecording.genres.length ? selectedRecording.genres.join(" · ") : "Not specified"}</b><small>{selectedRecording.label ? "Label: " + selectedRecording.label : "Label not listed"}</small></div>
       </div>
       <div className="detail-columns">
-        <section className="detail-panel"><h3>{firstReleaseAppearanceFor(selectedRecording) ? "First album artist" : "Album artist"}</h3><ul>{(firstReleaseAppearanceFor(selectedRecording)?.artistCredits ?? []).length ? (firstReleaseAppearanceFor(selectedRecording)?.artistCredits ?? []).map((artist,i)=><li key={artist.name+":"+i}><b>{artist.name}</b><span>{artist.entityType} · {artist.sourceStatus}</span></li>) : <li>{selectedRecording.releaseAppearances?.length ? "Cannot identify the earliest album artist because the available release dates overlap or are incomplete." : "No release-level album artist credit is documented."}</li>}</ul></section>
+        <section className="detail-panel"><h3>{firstReleaseAppearanceFor(selectedRecording) ? "First album artist" : "Album artists · known release credits"}</h3><ul>{releaseArtistCreditsFor(selectedRecording).length ? releaseArtistCreditsFor(selectedRecording).map((artist,i)=><li key={artist.name+":"+i}><b>{artist.name}</b><span>{artist.entityType} · {artist.sourceStatus}</span></li>) : <li>{selectedRecording.releaseAppearances?.length ? "Release appearances exist, but their artist credits are not documented." : "No release-level album artist credit is documented."}</li>}</ul></section>
+        {selectedRecording.artistCredits?.length ? <section className="detail-panel"><h3>Recording artist credits</h3><ul>{selectedRecording.artistCredits.map((artist,i)=><li key={artist.name+":"+i}><b>{artist.name}</b><span>{artist.entityType} · {artist.sourceStatus}</span></li>)}</ul></section> : null}
         <section className="detail-panel"><h3>Personnel</h3><ul>{personnelFor(selectedRecording).length ? personnelFor(selectedRecording).map((credit,i)=><li key={credit.personId+":"+i}><b>{credit.personId && !credit.personId.startsWith("album-artist:") ? personLink(credit.personId,credit.name) : credit.name}</b><span>{credit.instruments.join(", ") || "Instrument not specified"} · {credit.sourceStatus}</span>{credit.sourceEvidence?.length ? <div className="credit-evidence">{credit.sourceEvidence.map((evidence,j)=><small key={evidence.source+":"+j}>{evidence.url ? <a href={evidence.url} target="_blank" rel="noreferrer">{evidence.source}</a> : evidence.source} · {evidence.status} · {evidence.confidence}{evidence.locator ? " · "+evidence.locator : ""}{evidence.notes ? " · "+evidence.notes : ""}</small>)}</div> : null}</li>) : <li>Personnel not yet listed</li>}</ul></section>{arrangersFor(selectedRecording).length > 0 && <section className="detail-panel"><h3>Arranger</h3><ul>{arrangersFor(selectedRecording).map((credit,i)=><li key={credit.personId+":"+i}><b>{credit.name}</b><span>Arrangement credit</span></li>)}</ul></section>}
       </div>
       {(selectedRecording.works?.length || selectedRecording.credits.some(c=>c.creditType==="composer"||c.creditType==="lyricist")) ? <section className="detail-panel detail-wide"><h3>Musical works and authorship</h3>{(selectedRecording.works ?? []).map(work=><article className="detail-work" key={work.id}><b>{work.title}</b><span>{work.credits.map(c=>workRoleLabel(c.role)+": "+c.name+(c.lifeDates ? " "+c.lifeDates : "")+" · "+c.sourceStatus).join(" · ") || "No work credits listed"}</span></article>)}{selectedRecording.credits.filter(c=>c.creditType==="composer"||c.creditType==="lyricist").map((c,i)=><article className="detail-work" key={c.personId+":"+i}><b>{c.name}</b><span>{c.creditType} · {c.sourceStatus}</span></article>)}</section> : null}
@@ -415,7 +455,8 @@ export default function App() {
         const composers = creditsForRole("composer");
         const lyricists = creditsForRole("lyricist");
         const firstAppearance = firstReleaseAppearanceFor(r);
-        const albumArtists = firstAppearance?.artistCredits ?? [];
+        const albumArtists = firstAppearance?.artistCredits ?? releaseArtistCreditsFor(r);
+        const recordingArtists = r.artistCredits ?? [];
         const laterAppearances = laterReleaseAppearancesFor(r);
         const releaseMetadata = (r.releaseAppearances ?? []).flatMap(a => [
           ...(a.labels ?? []).map(label => label.name),
@@ -434,14 +475,15 @@ export default function App() {
         const engineers = r.credits.filter(credit => credit.creditType === "engineer").map(credit => credit.name);
         const extraMetadata = [...new Set([...releaseMetadata, ...producers, ...engineers])];
         const hasMoreInfo = laterAppearances.length > 0 || extraMetadata.length > 0 ||
-          Boolean(r.provenance.length) || Boolean(r.wikipediaEvidence?.length);
+          Boolean(r.provenance.length) || Boolean(r.wikipediaEvidence?.length) || Boolean(r.sessionEvidence?.length);
         return <article className="record-row" key={r.id}>
           <span className="row-index">{String((page - 1) * pageSize + i + 1).padStart(3, "0")}</span>
           <div className="row-save-actions"><button className={"save-recording" + (isFavorite(r.id) ? " saved" : "")} onClick={()=>toggleFavorite(r.id)} aria-label={(isFavorite(r.id)?"Remove ":"Add ") + r.title + (isFavorite(r.id)?" from favorites":" to favorites")} title={isFavorite(r.id)?"Remove favorite":"Add favorite"}><Star size={15} fill={isFavorite(r.id) ? "currentColor" : "none"}/></button>{activeList && <button className={"save-recording" + (activeList.recordingIds.includes(r.id) ? " saved" : "")} onClick={()=>toggleListRecording(activeList.id,r.id)} aria-label={(activeList.recordingIds.includes(r.id)?"Remove from ":"Add to ")+activeList.name} title={(activeList.recordingIds.includes(r.id)?"Remove from ":"Add to ")+activeList.name}><BookmarkPlus size={15}/></button>}</div>
           <button className="row-play" onClick={() => setPlayer(r)} aria-label={"Select " + r.title}><Play size={15} fill="currentColor"/></button>
           <div className="record-main">
             <h3><button className="record-title-link" onClick={() => { setSelectedRecording(r); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-label={"View recording details for " + r.title}>{r.title} <span className="recording-year">({recordingYearLabel(r)})</span><span aria-hidden="true"> ↗</span></button></h3>
-            <p className="record-artist"><span className="credit-label">ALBUM ARTIST</span>{albumArtists.map(c => c.name).join(" / ") || "Artist not listed"}</p>
+            <p className="record-artist"><span className="credit-label">{firstAppearance ? "ALBUM ARTIST" : "ALBUM ARTISTS · RELEASE CREDITS"}</span>{albumArtists.map(c => c.name).join(" / ") || "Artist not listed"}</p>
+            {recordingArtists.length > 0 && <p className="record-artist"><span className="credit-label">RECORDING ARTIST / CREDIT</span>{recordingArtists.map(c => c.name).join(" / ")}</p>}
             <p className="record-first-appearance"><span className="credit-label">FIRST ALBUM APPEARANCE</span>{firstAppearance ? <>{firstAppearance.title} ({releaseYearLabel(firstAppearance.date)})</> : r.releaseAppearances?.length ? "Chronology unclear from overlapping or incomplete release dates" : r.earliestReleaseDate.value ? <>Album title unavailable ({releaseYearLabel(r.earliestReleaseDate.value)})</> : "Not yet documented"}</p>
             {(composers.length > 0 || lyricists.length > 0) && <p className="record-composers"><span className="credit-label">COMPOSER{composers.length === 1 ? "" : "S"}</span>{composers.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(" · ") || "Not listed"}</p>}
             <p className="record-lyricists"><span className="credit-label">LYRICIST</span>{lyricists.map(c => c.name + (c.lifeDates ? " " + c.lifeDates : "")).join(" · ") || "Not listed"}</p>
@@ -453,6 +495,9 @@ export default function App() {
               </li>)}</ul></section>}
               {producers.length > 0 && <section><h4>Producer credits</h4><p>{[...new Set(producers)].join(" · ")}</p></section>}{engineers.length > 0 && <section><h4>Engineering credits</h4><p>{[...new Set(engineers)].join(" · ")}</p></section>}
               {extraMetadata.length > 0 && <section><h4>Release metadata</h4><p>{[...new Set(releaseMetadata)].join(" · ") || "No additional release fields."}</p></section>}
+              {r.sessionEvidence?.length ? <section><h4>Recording session evidence</h4><ul>{r.sessionEvidence.map((session, index) => <li key={session.sessionId + ":" + index}>
+                <b>{session.leader || "Session leader not listed"}</b>{session.date ? " · " + fmtDate(session.date, session.datePrecision) : ""}{session.location ? " · " + session.location : ""}{session.venue ? " · " + session.venue : ""} · Track assignment: {session.trackTitle}{session.trackPosition ? " (#" + session.trackPosition + ")" : ""} · {session.source} · {session.matchStatus} · {session.confidence}{session.personnelRoster ? " · Session roster: " + formatSessionRoster(session.personnelRoster) : ""} · <a href={session.sourceUrl || "#"} target="_blank" rel="noreferrer">source</a>{session.sourceLocator ? " · " + session.sourceLocator : ""}{session.matchRationale ? " · " + session.matchRationale : ""}
+              </li>)}</ul></section> : null}
               {r.wikipediaEvidence?.length ? <section><h4>Additional source notes</h4><ul>{r.wikipediaEvidence.map((e, index) => <li key={e.source.pageId + ":" + e.source.revisionId + ":" + index}>
                 {e.releaseContext.releaseTitle}: {[e.releaseContext.recordedPeriod ? "recorded " + e.releaseContext.recordedPeriod : "", e.releaseContext.studio ? "studio " + e.releaseContext.studio : "", e.releaseContext.venue ? "venue " + e.releaseContext.venue : ""].filter(Boolean).join(" · ") || "Album research available"} · <a href={e.source.url} target="_blank" rel="noreferrer">source</a>
               </li>)}</ul></section> : null}
