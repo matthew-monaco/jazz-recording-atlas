@@ -6,8 +6,10 @@ from scripts.discover_wikipedia_sources import classify_url, extract_citations, 
 class WikipediaSourceDiscoveryTests(unittest.TestCase):
     def test_extracts_multiple_refs_and_preserves_locator_text(self):
         text = """
+        == Background ==
         <ref>{{cite book |title=Blue Note sessions |publisher=Example Press
         |url=https://example.org/book}}</ref>
+        == Recording ==
         <ref>{{cite web |title=Tom Lord |url=https://www.lordisco.com/tjd/help/introduction.html}}</ref>
         """
         citations = extract_citations(text)
@@ -15,6 +17,8 @@ class WikipediaSourceDiscoveryTests(unittest.TestCase):
         self.assertIn("Blue Note sessions", citations[0]["display_text"])
         self.assertEqual(citations[0]["urls"], ["https://example.org/book"])
         self.assertIn("tom_lord_tjd", citations[1]["source_categories"])
+        self.assertEqual(citations[0]["section_title"], "Background")
+        self.assertEqual(citations[1]["section_title"], "Recording")
 
     def test_named_reference_reuse_is_preserved(self):
         citations = extract_citations('<ref name="liner" />')
