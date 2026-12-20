@@ -23,7 +23,7 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
     def test_genre_query_includes_jazz_and_related_subgenres(self):
         query = genre_tag_query()
         for tag in ("jazz", "bebop", "hard bop", "free jazz", "latin jazz", "jazz fusion"):
-            self.assertIn(f'tag:"{tag}"', query)
+            self.assertIn((f'tag:"{tag}"' if " " in tag or "-" in tag else f"tag:{tag}"), query)
 
     def test_undated_partition_targets_missing_first_release_dates(self):
         self.assertEqual(undated_query(), f"{genre_tag_query()} AND -firstreleasedate:*")
