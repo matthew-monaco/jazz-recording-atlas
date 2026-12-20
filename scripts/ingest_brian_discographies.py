@@ -413,16 +413,24 @@ def main() -> None:
     session.headers.update({"User-Agent": USER_AGENT})
     all_sessions = []
     urls = iter_urls(args.input)
+    failures = []
     for index, url in enumerate(urls):
-        parsed = fetch_report(url, session)
-        print(f"BRIAN: {url}: {len(parsed)} sessions parsed.")
-        all_sessions.extend(parsed)
+        try:
+            parsed = fetch_report(url, session)
+            print(f"BRIAN: {url}: {len(parsed)} sessions parsed.")
+            if not parsed:
+                print(f"BRIAN: {url}: no parseable sessions; treat as parser/source-format review, not a no-result.")
+            all_sessions.extend(parsed)
+        except (requests.RequestException, ValueError) as exc:
+            failures.append({"url": url, "error": str(exc)})
+            print(f"BRIAN: source unavailable or invalid ({url}): {exc}", file=sys.stderr)
         if index + 1 < len(urls):
             time.sleep(max(0.0, args.delay))
     with sqlite3.connect(args.db) as db:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
         stats = import_sessions(db, all_sessions)
+    stats["unavailable_sources"] = failures
     print("BRIAN import: " + json.dumps(stats, sort_keys=True))
 
 
