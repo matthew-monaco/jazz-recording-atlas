@@ -208,7 +208,7 @@ def audit_database(db: sqlite3.Connection) -> dict:
          "EXISTS (SELECT 1 FROM work_credit wc WHERE wc.work_id=musical_work.id AND wc.role='lyricist')",
          ["lyricist"]),
         ("releaseAppearances", "recording", "recording",
-         "EXISTS (SELECT 1 FROM release_track rt WHERE rt.recording_id=recording.id)", []),
+         "EXISTS (SELECT 1 FROM release_track rt WHERE rt.recording_id=recording.id)", ["release_appearance"]),
         ("releaseDate", "release", "release", "release_date IS NOT NULL", ["release_date"]),
         ("label", "release", "release", "label IS NOT NULL AND TRIM(label)<>''", ["label"]),
         ("catalogNumber", "release", "release", "catalog_number IS NOT NULL AND TRIM(catalog_number)<>''", ["catalog_number"]),
