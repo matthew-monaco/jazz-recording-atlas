@@ -403,10 +403,18 @@ FIELD_SOURCE_IDS = {
 }
 
 
+INTEGRATED_SOURCE_IDS = {"musicbrainz-core", "jazz-trio-database", "discogs-data-dump", "wikidata", "spotify"}
+
+
 def source_priority(field: str) -> list[dict]:
-    """Return stable source identifiers and display names in priority order."""
+    """Return stable source identifiers and whether each source is integrated."""
     return [
-        {"sourceId": source_id, "source": source_name, "priority": index + 1}
+        {
+            "sourceId": source_id,
+            "source": source_name,
+            "priority": index + 1,
+            "status": "integrated" if source_id in INTEGRATED_SOURCE_IDS else "planned",
+        }
         for index, (source_id, source_name) in enumerate(FIELD_SOURCE_IDS.get(field, []))
     ]
 
