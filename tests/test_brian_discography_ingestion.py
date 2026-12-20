@@ -63,7 +63,7 @@ class BrianDiscographyIngestionTests(unittest.TestCase):
         db = sqlite3.connect(":memory:")
         db.executescript(Path("data/schema.sql").read_text())
         db.execute("INSERT INTO person(id,canonical_name) VALUES('p1','Bill Barron')")
-        db.execute("INSERT INTO recording(id,canonical_title) VALUES('r1','Blast Off')")
+        db.execute("INSERT INTO recording(id,canonical_title,recording_date) VALUES('r1','Blast Off','1961-02-21')")
         db.execute(
             "INSERT INTO recording_credit(id,recording_id,person_id,credit_type) VALUES('c1','r1','p1','performer')"
         )
