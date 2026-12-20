@@ -1,3 +1,5 @@
+"""Tests conservative duplicate-candidate generation, including take-aware matching and review-only behavior."""
+
 import unittest
 from scripts.audit_duplicate_candidates import build_report, candidate_pairs
 
