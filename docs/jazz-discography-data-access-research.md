@@ -10,7 +10,7 @@ No lawful, public, complete machine-readable dump of Tom Lord's *The Jazz Discog
 
 ### 1. TJD Online: complete current resource, subscription access
 
-The official site offers individual online subscriptions (currently listed at US $9.99/month or $150/year) and institutional subscriptions. Its current pricing page describes access to hundreds of thousands of releases. The database's help page describes session-level leaders/groups, albums, personnel and instruments, session dates/locations, tunes, matrix numbers, and release/catalogue numbers.
+The official site offers individual online subscriptions (currently listed at US $9.99/month or $150/year) and institutional subscriptions. Its current pricing page describes access to hundreds of thousands of releases. The database's help page reports 275,491 recording sessions, 1,584,460 musician entries, and 1,861,000 tune entries as of October 2026. It describes session-level leaders/groups, albums, personnel and instruments, session dates/locations, tunes, matrix numbers, and release/catalogue numbers.
 
 - Official subscription/pricing: https://www.lordisco.com/pricing-ordering/single-user/
 - Official database scope and fields: https://lordisco.com/tjd/help/introduction.html
@@ -29,9 +29,10 @@ The demo is explicitly limited to a random sample of 100 leaders; it is not a fu
 
 ### 3. Printed 26-volume series and library holdings
 
-TJD's own About page says it was first published in 26 sequential volumes from 1992 to 2001, while a Rutgers Institute of Jazz Studies guide describes the former print edition as 34 volumes. The exact count therefore varies across institutional descriptions and should be verified against the edition/catalogue in question. Open Library identifies a 1996 608-page volume and links to an Internet Archive record (jazzdiscogvol1100lord) with preview/borrow controls. That is evidence of at least one catalogued digitized edition, not evidence that the entire A–Z series is openly downloadable. The series is copyrighted; library lending/controlled digital access is different from a public data dump.
+TJD's own About page says it was first published in 26 sequential volumes from 1992 to 2001, while a Rutgers Institute of Jazz Studies guide describes the former print edition as 34 volumes. The exact count therefore varies across institutional descriptions and should be verified against the edition/catalogue in question. Open Library identifies a 1996 608-page volume and links to an Internet Archive record (jazzdiscogvol1100lord) with preview/borrow controls. That is evidence of at least one catalogued digitized edition, not evidence that the entire A–Z series is openly downloadable. Google Books also has at least Volume 21 indexed, but the record says “No eBook available” and exposes only limited book metadata/snippets rather than a downloadable text. The series is copyrighted; library lending/controlled digital access is different from a public data dump.
 
 - Open Library record: https://openlibrary.org/books/OL12145104M/The_Jazz_Discography
+- Google Books Volume 21 record: https://books.google.com/books/about/The_Jazz_Discography.html?id=NLwzAQAAIAAJ
 - Rutgers Institute of Jazz Studies guide: https://libguides.rutgers.edu/c.php?g=1272424&p=9334747
 - Rutgers database access description: https://www.libraries.rutgers.edu/databases/jazz_discography
 
