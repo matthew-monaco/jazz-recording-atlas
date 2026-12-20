@@ -41,6 +41,10 @@ class SessionPersonnelInferenceTests(unittest.TestCase):
         self.assertTrue(excluded_for_track("Scott LaFaro", "Scott LaFaro absent from this track"))
         self.assertFalse(excluded_for_track("Bill Evans", "Scott LaFaro absent from this track"))
         self.assertFalse(excluded_for_track("Bill Evans", "Personnel listed for the session"))
+        self.assertTrue(excluded_for_track("Scott LaFaro", "Scott LaFaro replaced by Chuck Israels"))
+        self.assertFalse(excluded_for_track("Chuck Israels", "Scott LaFaro replaced by Chuck Israels"))
+        self.assertTrue(excluded_for_track("Scott LaFaro", "Chuck Israels plays instead of Scott LaFaro"))
+        self.assertFalse(excluded_for_track("Chuck Israels", "Chuck Israels plays instead of Scott LaFaro"))
 
     def test_roster_applies_only_to_assigned_tracks_and_respects_exceptions(self):
         db = sqlite3.connect(":memory:")
