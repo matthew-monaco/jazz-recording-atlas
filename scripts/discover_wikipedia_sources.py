@@ -16,17 +16,18 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 import requests
 
-API_URL = "https://en.wikipedia.org/w/api.php"
+API_URL_TEMPLATE = "https://{lang}.wikipedia.org/w/api.php"
 USER_AGENT = "JazzRecordingAtlas/0.1 (Wikipedia reference discovery; https://github.com/matthew-monaco/jazz-recording-atlas)"
 URL_RE = re.compile(r"https?://[^\s|<>\[\]{}]+", re.IGNORECASE)
 REF_RE = re.compile(r"<ref\b([^>]*)>(.*?)</ref\s*>", re.IGNORECASE | re.DOTALL)
 SELF_REF_RE = re.compile(r"<ref\b([^>]*)/\s*>", re.IGNORECASE | re.DOTALL)
 HEADING_RE = re.compile(r"^[ \t]*(={2,6})[ \t]*(.*?)[ \t]*\1[ \t]*$", re.MULTILINE)
-FIELD_RE = re.compile(r"\|\s*(url|title|work|publisher|website|date|author|access-date)\s*=\s*([^|{}]+)", re.IGNORECASE)
+FIELD_RE = re.compile(r"\|\s*(url|title|work|publisher|website|date|author|access-date|page|pages|p|pp|volume|issue|chapter|edition|isbn|issn|doi)\s*=\s*([^|{}]+)", re.IGNORECASE)
+RP_RE = re.compile(r"\{\{\s*rp\s*\|\s*([^|}]+)(?:\|[^}]*)?\}\}", re.IGNORECASE)
 
 SOURCE_HOSTS = {
     "tom_lord_tjd": ("lordisco.com",),
