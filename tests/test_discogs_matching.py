@@ -99,7 +99,14 @@ class DiscogsMatchingTests(unittest.TestCase):
             "discogs_release_id": "901", "discogs_master_id": "77",
             "title": "Kind of Blue", "released": "1959-08-17", "year": "1959",
             "country": "US", "source_url": "https://www.discogs.com/release/901",
-            "labels": [{"name": "Columbia", "catalog_number": "CL 1355"}],
+            "labels": [
+                {"discogs_label_id": "5", "name": "Columbia", "catalog_number": "CL 1355"},
+                {"discogs_label_id": "6", "name": "Columbia", "catalog_number": "CS 8163"},
+            ],
+            "identifiers": [
+                {"type": "Barcode", "value": "0123456789"},
+                {"type": "Matrix / Runout", "value": "XSM-47884-1A"},
+            ],
             "formats": [{"name": "Vinyl", "descriptions": ["LP", "Album"]}],
             "genres": ["Jazz"], "styles": ["Modal"],
             "artists": [{"name": "Miles Davis", "discogs_artist_id": "1"}],
@@ -123,6 +130,8 @@ class DiscogsMatchingTests(unittest.TestCase):
             db.execute("SELECT tag,tag_type FROM release_tag ORDER BY tag_type").fetchall(),
             [("Jazz", "genre"), ("Modal", "style")],
         )
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM release_label").fetchone()[0], 2)
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM release_identifier").fetchone()[0], 2)
         self.assertGreaterEqual(
             db.execute("SELECT COUNT(*) FROM source_assertion WHERE entity_type='release'").fetchone()[0],
             6,
