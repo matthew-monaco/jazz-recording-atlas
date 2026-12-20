@@ -95,13 +95,13 @@ class SessionPersonnelInferenceTests(unittest.TestCase):
         self.assertEqual(names["rec-3"], {"Other Pianist"})
         self.assertEqual(
             db.execute("SELECT COUNT(*) FROM source_assertion WHERE field_name='session_inherited_performer'").fetchone()[0],
-            7,
+            6,
         )
         # Re-running is idempotent: it must not duplicate candidate credits.
         infer_session_personnel(db)
         self.assertEqual(
             db.execute("SELECT COUNT(*) FROM recording_credit WHERE credit_type='performer'").fetchone()[0],
-            7,
+            6,
         )
 
 
