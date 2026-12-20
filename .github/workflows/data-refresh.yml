@@ -168,7 +168,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm -f src/recordings.json
+          git rm -f --ignore-unmatch src/recordings.json
           git add -A src/catalog-shards src/data.ts
           if [ -f data/spotify-matches.json ]; then git add data/spotify-matches.json; fi
           if git diff --cached --quiet; then
