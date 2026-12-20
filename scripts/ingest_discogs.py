@@ -424,13 +424,39 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
     title = str(release.get("title") or "").strip()
     if not discogs_id or not title:
         return None
-    release_id = stable_id("discogs-release", discogs_id)
     release_date, precision = discogs_release_date(release)
     labels = release.get("labels") or []
     label = next((str(item.get("name")).strip() for item in labels if item.get("name")), None)
     catalog_number = next((str(item.get("catalog_number")).strip() for item in labels if item.get("catalog_number")), None)
     format_text = discogs_format_text(release)
     country = str(release.get("country") or "").strip() or None
+    existing_map = db.execute(
+        "SELECT entity_id FROM external_identifier WHERE entity_type='release' AND namespace='discogs-release' AND external_id=?",
+        (discogs_id,),
+    ).fetchone()
+    release_id = existing_map[0] if existing_map else None
+    if not release_id and catalog_number and label:
+        possible = db.execute(
+            """SELECT id,title,label,country FROM release
+               WHERE catalog_number=? AND discogs_release_id IS NULL""",
+            (catalog_number,),
+        ).fetchall()
+        matches = [
+            row for row in possible
+            if normalize_name(row[1]) == normalize_name(title)
+            and normalize_name(row[2]) == normalize_name(label)
+            and (not country or not row[3] or row[3].casefold() == country.casefold())
+        ]
+        # Only coalesce cross-source release identities on a unique title +
+        # catalog number + label match. Otherwise preserve a separate release.
+        if len(matches) == 1:
+            release_id = matches[0][0]
+    if not release_id:
+        release_id = stable_id("discogs-release", discogs_id)
+    is_musicbrainz_release = db.execute(
+        "SELECT musicbrainz_release_id FROM release WHERE id=?", (release_id,)
+    ).fetchone()
+    is_musicbrainz_release = bool(is_musicbrainz_release and is_musicbrainz_release[0])
     db.execute(
         """INSERT OR IGNORE INTO release
            (id,title,release_date,release_date_precision,country,label,catalog_number,format,discogs_release_id)
@@ -443,9 +469,10 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
              release_date=COALESCE(release_date,?),
              release_date_precision=CASE WHEN release_date IS NULL THEN ? ELSE release_date_precision END,
              country=COALESCE(country,?), label=COALESCE(label,?),
-             catalog_number=COALESCE(catalog_number,?), format=COALESCE(format,?)
+             catalog_number=COALESCE(catalog_number,?), format=COALESCE(format,?),
+             discogs_release_id=COALESCE(discogs_release_id,?)
            WHERE id=?""",
-        (release_date, precision, country, label, catalog_number, format_text, release_id),
+        (release_date, precision, country, label, catalog_number, format_text, discogs_id, release_id),
     )
     db.execute(
         """INSERT OR IGNORE INTO external_identifier
@@ -490,18 +517,19 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
                  release_id, tag_type, tag, SOURCE_ID, release.get("source_url"),
                  "Release-level genre/style classification from the Discogs monthly dump."),
             )
-    for track in release.get("tracks") or []:
-        order = int(track.get("order") or 0)
-        if order <= 0:
-            continue
-        position = str(track.get("position") or "").strip() or None
-        db.execute(
-            """INSERT OR IGNORE INTO release_track
-               (id,release_id,disc_number,track_number,position,track_title,duration_ms)
-               VALUES(?,?,1,?,?,?,?)""",
-            (stable_id("discogs-release-track", f"{discogs_id}:{order}"),
-             release_id, order, position, str(track.get("title") or "Untitled"), track.get("duration_ms")),
-        )
+    if not is_musicbrainz_release:
+        for track in release.get("tracks") or []:
+            order = int(track.get("order") or 0)
+            if order <= 0:
+                continue
+            position = str(track.get("position") or "").strip() or None
+            db.execute(
+                """INSERT OR IGNORE INTO release_track
+                   (id,release_id,disc_number,track_number,position,track_title,duration_ms)
+                   VALUES(?,?,1,?,?,?,?)""",
+                (stable_id("discogs-release-track", f"{discogs_id}:{order}"),
+                 release_id, order, position, str(track.get("title") or "Untitled"), track.get("duration_ms")),
+            )
     return release_id
 
 
@@ -512,11 +540,35 @@ def link_release_track(
     if not order:
         return
     if recording_id:
-        db.execute(
-            """UPDATE release_track SET recording_id=COALESCE(recording_id,?)
-               WHERE release_id=? AND disc_number=1 AND track_number=?""",
-            (recording_id, release_id, order),
-        )
+        release_row = db.execute(
+            "SELECT musicbrainz_release_id FROM release WHERE id=?", (release_id,)
+        ).fetchone()
+        if release_row and release_row[0]:
+            candidates = []
+            for row in db.execute(
+                "SELECT id,track_title,duration_ms FROM release_track WHERE release_id=?",
+                (release_id,),
+            ):
+                if normalize_name(row[1]) != normalize_name(str(track.get("title") or "")):
+                    continue
+                source_duration, target_duration = track.get("duration_ms"), row[2]
+                if source_duration and target_duration and abs(int(source_duration) - int(target_duration)) > DURATION_TOLERANCE_MS:
+                    continue
+                candidates.append(row)
+            target_track = candidates[0] if len(candidates) == 1 else None
+            if target_track:
+                db.execute(
+                    """UPDATE release_track SET recording_id=COALESCE(recording_id,?),
+                       position=COALESCE(position,?),duration_ms=COALESCE(duration_ms,?)
+                       WHERE id=?""",
+                    (recording_id, track.get("position"), track.get("duration_ms"), target_track[0]),
+                )
+        else:
+            db.execute(
+                """UPDATE release_track SET recording_id=COALESCE(recording_id,?)
+                   WHERE release_id=? AND disc_number=1 AND track_number=?""",
+                (recording_id, release_id, order),
+            )
         duration = track.get("duration_ms")
         if duration:
             db.execute(
