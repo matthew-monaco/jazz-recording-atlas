@@ -195,6 +195,7 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(len(credit["sourceEvidence"]), 1)
         self.assertEqual(credit["sourceEvidence"][0]["locator"], "Release 123; track 2")
         self.assertEqual(credit["sourceEvidence"][0]["source"], "Discogs Release Dump")
+        self.assertTrue(any(e["field"] == "performer_credit" and e["source"] == "Discogs Release Dump" for e in recording["fieldEvidence"]))
 
     def test_candidate_evidence_does_not_cross_attach_between_homonyms(self):
         from scripts.ingest_discogs import SOURCE_ID
