@@ -391,13 +391,14 @@ def import_sessions(db: sqlite3.Connection, sessions: list[dict]) -> dict:
         db.execute(
             """INSERT OR IGNORE INTO recording_session
             (id,source_id,source_url,source_locator,leader,session_date,
-             session_date_precision,location,label,personnel_raw,notes_raw,confidence)
-            VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
+             session_date_precision,location,label,personnel_raw,notes_raw,report_metadata,confidence)
+            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (
                 session_id, SOURCE_ID, session["source_url"], session["source_locator"],
                 session.get("leader"), session.get("date"), session.get("date_precision", "unknown"),
                 session.get("location"), session.get("label"), session.get("personnel_raw"),
                 json.dumps(session.get("notes", []), ensure_ascii=False),
+                json.dumps(session.get("report_metadata", {}), ensure_ascii=False),
                 session.get("confidence", "low"),
             ),
         )
