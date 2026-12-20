@@ -6,6 +6,8 @@ on:
     paths:
       - 'data/wikipedia-album-seeds.txt'
       - 'scripts/discover_wikipedia_sources.py'
+      - 'scripts/audit_wikipedia_source_leads.py'
+      - 'tests/test_audit_wikipedia_source_leads.py'
       - 'requirements.txt'
       - '.github/workflows/wikipedia-source-discovery.yml'
   workflow_dispatch:
@@ -37,11 +39,14 @@ jobs:
             --input data/wikipedia-album-seeds.txt \
             --delay "${{ inputs.delay_seconds || '1' }}" \
             --output artifacts/wikipedia-source-leads.jsonl
+      - name: Summarize cited source families and domains
+        run: python scripts/audit_wikipedia_source_leads.py --input artifacts/wikipedia-source-leads.jsonl --output artifacts/wikipedia-source-inventory.json
       - name: Upload source-discovery artifact
         uses: actions/upload-artifact@v4
         with:
           name: wikipedia-album-research
           path: |
             artifacts/wikipedia-source-leads.jsonl
+            artifacts/wikipedia-source-inventory.json
           if-no-files-found: error
           retention-days: 30

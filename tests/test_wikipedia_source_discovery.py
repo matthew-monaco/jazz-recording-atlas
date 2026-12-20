@@ -69,5 +69,14 @@ class WikipediaSourceDiscoveryTests(unittest.TestCase):
         )
 
 
+    def test_classifies_more_citation_source_families(self):
+        self.assertEqual(classify_url("https://web.archive.org/web/2020/example"), "web_archive_mirror")
+        self.assertEqual(classify_url("https://worldradiohistory.com/archive.pdf"), "periodical_archive")
+        self.assertEqual(classify_url("https://www.loc.gov/item/example"), "institutional_archive")
+        self.assertEqual(classify_url("https://www.billboard.com/charts/example"), "chart_and_trade")
+        self.assertEqual(classify_url("https://www.allaboutjazz.com/example"), "specialist_press")
+        self.assertEqual(classify_url("https://www.columbiajazz.com/example"), "label_or_artist")
+        self.assertEqual(classify_url("https://www.ripm.org/journal"), "periodical_index")
+        self.assertEqual(classify_url("https://www.rilm.org/"), "music_bibliography")
 if __name__ == "__main__":
     unittest.main()

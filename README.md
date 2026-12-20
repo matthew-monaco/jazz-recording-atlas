@@ -69,3 +69,6 @@ Vinyl Standard is documented as a promising secondary research index, but its JS
 The scheduled catalog refresh now collects structured album/track metadata from curated Wikipedia pages and links it conservatively to existing release editions as low-confidence candidate evidence. It preserves revision/citation provenance and keeps release dates, album recording periods, track durations, and work credits in their proper scopes. See [Wikipedia album evidence ingestion](docs/wikipedia-album-evidence-ingestion.md).
 
 The Dig That Lick Jazz Encyclopedia dataset is a valuable early-jazz research lead, but its underlying CSV license is not confirmed; bulk import is disabled unless an explicit permission reference is supplied.
+
+
+The first citation crawl surfaced 122 domains across 10 album pages; see [Wikipedia citation source audit](docs/wikipedia-citation-source-audit.md) for source-family counts and priorities.
