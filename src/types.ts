@@ -27,11 +27,30 @@ export type ReleaseAppearance = {
   label?: string | null; catalogNumber?: string | null; format?: string | null; country?: string | null;
   discNumber: number; trackNumber: number; trackTitle: string; durationSeconds: number | null;
 };
+
+export type WikipediaEvidence = {
+  source: { pageTitle: string; pageId: number; revisionId: number; revisionTimestamp?: string | null; retrievedAt?: string; url: string; license: string };
+  releaseContext: {
+    releaseTitle: string; albumTitle: string; artist?: string | null; released?: string | null;
+    recordedPeriod?: string | null; studio?: string | null; venue?: string | null;
+    genre?: string | null; label?: string | null; producer?: string | null;
+    fields: Record<string, string>; citations: Record<string, string[]>; matchStatus: "candidate" | "needs_review" | "unmatched";
+  };
+  trackContext: {
+    trackNumber?: number | null; tracklistIndex: number; tracklistTemplate?: string | null; templateIndex?: number | null;
+    title: string; releaseTrackLength?: string | null; releaseTrackDurationMs?: number | null;
+    writerText?: string | null; lyricistText?: string | null; composerText?: string | null; arrangerText?: string | null;
+    extra?: string | null; note?: string | null; citations: string[];
+    matchStatus: "candidate" | "needs_review" | "unmatched" | "ambiguous"; matchRationale: string;
+  };
+  scopeNotes: string[];
+};
+
 export type Recording = {
   id: string; title: string; durationSeconds: number | null;
   recordingDate: DateEvidence; earliestReleaseDate: DateEvidence;
   groupName?: string | null; artistCredits?: ArtistCredit[]; label?: string | null;
-  releaseAppearances?: ReleaseAppearance[]; credits: Credit[];
+  releaseAppearances?: ReleaseAppearance[]; wikipediaEvidence?: WikipediaEvidence[]; credits: Credit[];
   works?: MusicalWork[];
   spotify: { status: "matched" | "not_found" | "pending"; trackId?: string | null; url?: string | null };
   genres: string[]; provenance: string[]; reviewStatus: "verified" | "needs_review" | "candidate";
