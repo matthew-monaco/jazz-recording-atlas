@@ -185,6 +185,56 @@ class DiscogsMatchingTests(unittest.TestCase):
             1,
         )
 
+
+
+    def test_import_persists_release_metadata_and_links_matched_tracks(self):
+        db = sqlite3.connect(":memory:")
+        schema = Path(__file__).resolve().parents[1] / "data" / "schema.sql"
+        db.executescript(schema.read_text(encoding="utf-8"))
+        db.execute("INSERT INTO recording(id,canonical_title,duration_ms) VALUES('r1','So What',562000)")
+        db.execute("INSERT INTO person(id,canonical_name,musicbrainz_id) VALUES('p1','Miles Davis','mbid-miles')")
+        db.execute(
+            """INSERT INTO recording_artist_credit
+            (id,recording_id,artist_mbid,credited_name,artist_type,person_id)
+            VALUES('rac1','r1','mbid-miles','Miles Davis','person','p1')"""
+        )
+        release = {
+            "discogs_release_id": "901", "discogs_master_id": "77",
+            "title": "Kind of Blue", "released": "1959-08-17", "year": "1959",
+            "country": "US", "source_url": "https://www.discogs.com/release/901",
+            "labels": [{"name": "Columbia", "catalog_number": "CL 1355"}],
+            "formats": [{"name": "Vinyl", "descriptions": ["LP", "Album"]}],
+            "genres": ["Jazz"], "styles": ["Modal"],
+            "artists": [{"name": "Miles Davis", "discogs_artist_id": "1"}],
+            "tracks": [{
+                "order": 1, "position": "A1", "title": "So What", "duration_ms": 562000,
+                "artists": [{"name": "Miles Davis"}],
+                "credits": [{"name": "Cannonball Adderley", "discogs_artist_id": "3", "role": "Alto Saxophone"}],
+            }],
+        }
+        scanned, matched, added = import_releases(db, iter([release]))
+        self.assertEqual((scanned, matched, added), (1, 1, 1))
+        row = db.execute(
+            "SELECT title,release_date,release_date_precision,country,label,catalog_number,format,discogs_release_id FROM release"
+        ).fetchone()
+        self.assertEqual(row, ("Kind of Blue", "1959-08-17", "day", "US", "Columbia", "CL 1355", "Vinyl, LP, Album", "901"))
+        track = db.execute(
+            "SELECT recording_id,position,track_title,duration_ms FROM release_track"
+        ).fetchone()
+        self.assertEqual(track, ("r1", "A1", "So What", 562000))
+        self.assertEqual(
+            db.execute("SELECT tag,tag_type FROM release_tag ORDER BY tag_type").fetchall(),
+            [("Jazz", "genre"), ("Modal", "style")],
+        )
+        self.assertEqual(db.execute("SELECT earliest_release_date FROM recording WHERE id='r1'").fetchone()[0], None)
+        self.assertEqual(
+            db.execute("SELECT field_name FROM source_assertion WHERE field_name='release_appearance_date'").fetchone()[0],
+            "release_appearance_date",
+        )
+        import_releases(db, iter([release]))
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM release").fetchone()[0], 1)
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM release_track").fetchone()[0], 1)
+
     def test_resolve_person_prefers_existing_discogs_identity_mapping(self):
         db = sqlite3.connect(":memory:")
         schema = Path(__file__).resolve().parents[1] / "data" / "schema.sql"
