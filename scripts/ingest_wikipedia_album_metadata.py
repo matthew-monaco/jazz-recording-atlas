@@ -231,6 +231,7 @@ def ingest_record(db: sqlite3.Connection, record: dict) -> dict:
             ("genre", "genre_text"),
             ("label", "label_text"),
             ("producer", "producer_text"),
+            ("recorded_by", "recorded_by_text"),
             ("length", "album_length_text"),
         ):
             value = fields.get(field)
@@ -284,7 +285,10 @@ def ingest_record(db: sqlite3.Connection, record: dict) -> dict:
                 track_assertions += 1
             for field, assertion_field in (
                 ("writer", "writer_text"),
+                ("writers", "writer_text"),
+                ("composer", "composer_text"),
                 ("music", "composer_text"),
+                ("lyricist", "lyricist_text"),
                 ("lyrics", "lyricist_text"),
                 ("arranger", "arranger_text"),
             ):
