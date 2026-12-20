@@ -1,3 +1,5 @@
+"""Ensures the Vinyl Standard bulk importer remains disabled until reuse rights are confirmed."""
+
 import contextlib
 import io
 import unittest
