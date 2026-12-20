@@ -228,6 +228,28 @@ export default function App() {
       </div>
       {(selectedRecording.works?.length || selectedRecording.credits.some(c=>c.creditType==="composer"||c.creditType==="lyricist")) ? <section className="detail-panel detail-wide"><h3>Musical works and authorship</h3>{(selectedRecording.works ?? []).map(work=><article className="detail-work" key={work.id}><b>{work.title}</b><span>{work.credits.map(c=>workRoleLabel(c.role)+": "+c.name+(c.lifeDates ? " "+c.lifeDates : "")+" · "+c.sourceStatus).join(" · ") || "No work credits listed"}</span></article>)}{selectedRecording.credits.filter(c=>c.creditType==="composer"||c.creditType==="lyricist").map((c,i)=><article className="detail-work" key={c.personId+":"+i}><b>{c.name}</b><span>{c.creditType} · {c.sourceStatus}</span></article>)}</section> : null}
       <section className="detail-panel detail-wide"><h3>Release history</h3>{selectedRecording.releaseAppearances?.length ? <div className="release-history">{selectedRecording.releaseAppearances.slice().sort((a,b)=>(a.date ?? "9999").localeCompare(b.date ?? "9999")).map(release=><article key={release.releaseId+":"+release.discNumber+":"+release.trackNumber}><div><b>{release.title}</b><span>{fmtDate(release.date,release.datePrecision)} · {release.format || "Format unknown"}{release.country ? " · "+release.country : ""}</span></div><small>{release.label || "Label unknown"}{release.catalogNumber ? " · "+release.catalogNumber : ""} · Disc {release.discNumber}, track {release.trackNumber}{release.trackTitle && release.trackTitle !== selectedRecording.title ? " · "+release.trackTitle : ""}</small></article>)}</div> : <p className="detail-empty">No release appearances are recorded yet.</p>}</section>
+      {selectedRecording.wikipediaEvidence?.length ? <section className="detail-panel detail-wide"><h3>Wikipedia album-page research</h3><div className="release-history">{selectedRecording.wikipediaEvidence.map((evidence,i) => {
+        const citations = [...new Set([...Object.values(evidence.releaseContext.citations ?? {}).flat(), ...(evidence.trackContext.citations ?? [])])].filter(value => value.startsWith("http"));
+        return <article key={evidence.source.pageId + ":" + evidence.source.revisionId + ":" + evidence.trackContext.tracklistIndex + ":" + i}>
+          <div><b>{evidence.releaseContext.releaseTitle} · {evidence.trackContext.title}</b><span>Tracklist {evidence.trackContext.tracklistIndex} · {evidence.trackContext.matchStatus} · Wikipedia revision {evidence.source.revisionId}</span></div>
+          <small>Album-level context: {[
+            evidence.releaseContext.released ? "released " + evidence.releaseContext.released : "",
+            evidence.releaseContext.recordedPeriod ? "album recorded period " + evidence.releaseContext.recordedPeriod : "",
+            evidence.releaseContext.studio ? "studio " + evidence.releaseContext.studio : "",
+            evidence.releaseContext.label ? "label " + evidence.releaseContext.label : "",
+            evidence.releaseContext.producer ? "producer " + evidence.releaseContext.producer : "",
+          ].filter(Boolean).join(" · ") || "No album-level fields supplied."}</small>
+          <small>Release-track context: {[
+            evidence.trackContext.releaseTrackLength ? "duration " + evidence.trackContext.releaseTrackLength : "",
+            evidence.trackContext.writerText ? "writer " + evidence.trackContext.writerText : "",
+            evidence.trackContext.composerText ? "music " + evidence.trackContext.composerText : "",
+            evidence.trackContext.lyricistText ? "lyrics " + evidence.trackContext.lyricistText : "",
+            evidence.trackContext.arrangerText ? "arranger " + evidence.trackContext.arrangerText : "",
+          ].filter(Boolean).join(" · ") || "No track-level fields supplied."}</small>
+          <div className="wiki-evidence-links"><a href={evidence.source.url} target="_blank" rel="noreferrer">Wikipedia revision source</a>{citations.length ? <span> · Cited sources: {citations.map((url,j) => <a key={url} href={url} target="_blank" rel="noreferrer">{j + 1}{j < citations.length - 1 ? ", " : ""}</a>)}</span> : null}</div>
+          <small>{evidence.scopeNotes.join(" ")}</small>
+        </article>;
+      })}</div></section> : null}
       <section className="detail-panel detail-wide"><h3>Sources and provenance</h3><p>{selectedRecording.provenance.length ? selectedRecording.provenance.join(" · ") : "No provenance notes listed."}</p><div className="detail-source-status">Catalog review: <b>{selectedRecording.reviewStatus.replace("_"," ")}</b></div></section>
       <button className="detail-play" onClick={() => setPlayer(selectedRecording)}><Play size={14} fill="currentColor"/> Select in player</button>
     </section>}
