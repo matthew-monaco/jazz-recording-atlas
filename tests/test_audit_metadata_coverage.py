@@ -1,3 +1,5 @@
+"""Tests field-level metadata coverage reports and database-backed coverage calculations."""
+
 import sqlite3
 import unittest
 from pathlib import Path
