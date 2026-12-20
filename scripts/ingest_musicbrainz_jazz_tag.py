@@ -91,81 +91,126 @@ def add_recording_items(db: sqlite3.Connection, items: list[dict[str, Any]]) -> 
 
 
 class JazzTagImporter:
-    def __init__(self, db: sqlite3.Connection, client: MusicBrainzClient, max_recordings: int):
+    """Page-wise importer whose queue can be resumed from a JSON checkpoint."""
+
+    CHECKPOINT_VERSION = 1
+
+    def __init__(self, db: sqlite3.Connection, client: MusicBrainzClient, max_recordings: int,
+                 checkpoint_path: Path, max_pages: int):
         self.db = db
         self.client = client
         self.max_recordings = max_recordings if max_recordings > 0 else None
+        self.checkpoint_path = checkpoint_path
+        self.max_pages = max_pages
         self.scanned = self.created = self.pages = self.partitions = 0
+        self.pending: list[dict[str, Any]] = []
 
     def _at_limit(self) -> bool:
-        return self.max_recordings is not None and self.scanned >= self.max_recordings
+        return ((self.max_recordings is not None and self.scanned >= self.max_recordings)
+                or (self.max_pages > 0 and self.pages >= self.max_pages))
 
-    def _process_page(self, items: list[dict[str, Any]]) -> None:
-        if not items or self._at_limit():
-            return
-        batch = items if self.max_recordings is None else items[: self.max_recordings - self.scanned]
-        result = add_recording_items(self.db, batch)
-        self.db.commit()
-        self.scanned += len(batch)
-        self.created += result["created"]
-        self.pages += 1
-        print(f"PAGE {self.pages}: {len(batch)} results, {result['created']} new; total {self.created} new / {self.scanned} scanned")
+    def _save_checkpoint(self, start_year: int, end_year: int) -> None:
+        self.checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {"version": self.CHECKPOINT_VERSION, "start_year": start_year,
+                   "end_year": end_year, "pending": self.pending}
+        temporary = self.checkpoint_path.with_suffix(self.checkpoint_path.suffix + ".tmp")
+        temporary.write_text(json.dumps(payload, sort_keys=True, indent=2) + "\\n", encoding="utf-8")
+        temporary.replace(self.checkpoint_path)
 
-    def fetch_partition(self, query: str, depth: str = "year") -> None:
-        if self._at_limit():
-            return
-        try:
-            first = self.client.get("recording", {"query": query, "limit": PAGE_SIZE, "offset": 0})
-        except Exception as exc:
-            print(f"WARN unavailable MusicBrainz partition ({query}): {exc}")
-            return
-        self.partitions += 1
-        count = int(first.get("count") or len(first.get("recordings") or []))
-        if count > SPLIT_THRESHOLD and depth in {"year", "month"}:
-            if depth == "year":
-                start = query.rsplit("[", 1)[-1].split(" TO ", 1)[0]
-                year = int(start[:4])
-                for month in range(1, 13):
-                    last = calendar.monthrange(year, month)[1]
-                    lo, hi = f"{year:04d}-{month:02d}-01", f"{year:04d}-{month:02d}-{last:02d}"
-                    self.fetch_partition(date_query(lo, hi), "month")
-                    if self._at_limit():
-                        return
-            else:
-                start = query.rsplit("[", 1)[-1].split(" TO ", 1)[0]
-                year, month = int(start[:4]), int(start[5:7])
-                last = calendar.monthrange(year, month)[1]
-                for day in range(1, last + 1):
-                    value = f"{year:04d}-{month:02d}-{day:02d}"
-                    self.fetch_partition(date_query(value, value), "day")
-                    if self._at_limit():
-                        return
-            return
+    def _load_checkpoint(self, start_year: int, end_year: int) -> bool:
+        if not self.checkpoint_path.exists():
+            self.pending = [
+                {"query": date_query(f"{year:04d}-01-01", f"{year:04d}-12-31"),
+                 "depth": "year", "offset": 0, "count": None}
+                for year in range(start_year, end_year + 1)
+            ]
+            return False
+        payload = json.loads(self.checkpoint_path.read_text(encoding="utf-8"))
+        if payload.get("version") != self.CHECKPOINT_VERSION:
+            raise ValueError("Unsupported MusicBrainz checkpoint version; move the checkpoint aside to start a fresh scan.")
+        if payload.get("start_year") != start_year or payload.get("end_year") != end_year:
+            raise ValueError("Checkpoint year range differs from this run; use the original range or a new checkpoint file.")
+        if not isinstance(payload.get("pending"), list):
+            raise ValueError("Checkpoint has no valid pending-task list.")
+        self.pending = payload["pending"]
+        return True
 
-        offset, page = 0, first
-        while not self._at_limit():
-            items = page.get("recordings") or []
-            if not items:
-                break
-            self._process_page(items)
-            offset += len(items)
-            if offset >= count or len(items) < PAGE_SIZE:
-                break
+    @staticmethod
+    def _split_tasks(query: str, depth: str) -> list[dict[str, Any]]:
+        if depth == "year":
+            start = query.rsplit("[", 1)[-1].split(" TO ", 1)[0]
+            year = int(start[:4])
+            return [
+                {"query": date_query(f"{year:04d}-{month:02d}-01",
+                                     f"{year:04d}-{month:02d}-{calendar.monthrange(year, month)[1]:02d}"),
+                 "depth": "month", "offset": 0, "count": None}
+                for month in range(1, 13)
+            ]
+        start = query.rsplit("[", 1)[-1].split(" TO ", 1)[0]
+        year, month = int(start[:4]), int(start[5:7])
+        return [
+            {"query": date_query(f"{year:04d}-{month:02d}-{day:02d}",
+                                 f"{year:04d}-{month:02d}-{day:02d}"),
+             "depth": "day", "offset": 0, "count": None}
+            for day in range(1, calendar.monthrange(year, month)[1] + 1)
+        ]
+
+    def run(self, start_year: int, end_year: int) -> dict[str, Any]:
+        resumed = self._load_checkpoint(start_year, end_year)
+        print(f"Resuming MusicBrainz scan with {len(self.pending)} queued partitions." if resumed
+              else f"Starting MusicBrainz scan for {start_year}-{end_year}.")
+        paused_reason = None
+
+        while self.pending and not self._at_limit():
+            task = self.pending[0]
+            query, depth = task["query"], task["depth"]
+            offset, count = int(task.get("offset") or 0), task.get("count")
             try:
                 page = self.client.get("recording", {"query": query, "limit": PAGE_SIZE, "offset": offset})
             except Exception as exc:
-                print(f"WARN page unavailable ({query}, offset={offset}): {exc}")
+                paused_reason = f"MusicBrainz request failed; task retained for retry: {exc}"
+                print(f"WARN {paused_reason} ({query}, offset={offset})")
                 break
 
-    def run(self, start_year: int, end_year: int) -> dict[str, int]:
-        for year in range(start_year, end_year + 1):
-            lo, hi = f"{year:04d}-01-01", f"{year:04d}-12-31"
-            self.fetch_partition(date_query(lo, hi), "year")
-            if self._at_limit():
-                break
+            self.partitions += int(offset == 0)
+            if count is None:
+                count = int(page.get("count") or len(page.get("recordings") or []))
+                task["count"] = count
+                if count > SPLIT_THRESHOLD and depth in {"year", "month"}:
+                    self.pending[:1] = self._split_tasks(query, depth)
+                    self._save_checkpoint(start_year, end_year)
+                    continue
+
+            items = page.get("recordings") or []
+            if not items:
+                self.pending.pop(0)
+                self._save_checkpoint(start_year, end_year)
+                continue
+
+            result = add_recording_items(self.db, items)
+            self.db.commit()
+            self.scanned += len(items)
+            self.created += result["created"]
+            self.pages += 1
+            next_offset = offset + len(items)
+            print(f"PAGE {self.pages}: {len(items)} results, {result['created']} new; total {self.created} new / {self.scanned} scanned")
+            if next_offset < int(count) and len(items) == PAGE_SIZE:
+                task["offset"] = next_offset
+                task["count"] = count
+            else:
+                self.pending.pop(0)
+            # Persist only after the matching SQLite page transaction commits.
+            self._save_checkpoint(start_year, end_year)
+
+        complete = not self.pending
+        if self._at_limit() and self.pending:
+            paused_reason = "Run page/recording budget reached; remaining work checkpointed."
+        if complete:
+            paused_reason = None
         return {"scanned_search_results": self.scanned, "new_recordings": self.created,
-                "pages": self.pages, "partitions": self.partitions}
-
+                "pages": self.pages, "partitions": self.partitions,
+                "remaining_partitions": len(self.pending), "complete": complete,
+                "paused_reason": paused_reason, "resumed": resumed}
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -174,7 +219,7 @@ def main() -> None:
     parser.add_argument("--start-year", type=int, default=1900)
     parser.add_argument("--end-year", type=int, default=date.today().year + 1)
     parser.add_argument("--pause", type=float, default=1.1)
-    parser.add_argument("--max-retries", type=int, default=5)
+    parser.add_argument("--max-retries", type=int, default=5)\n    parser.add_argument("--checkpoint", default=str(ROOT / "data" / "musicbrainz-jazz-tag-checkpoint.json"))\n    parser.add_argument("--max-pages", type=int, default=500, help="Pages to process per run; 0 means no page budget")
     args = parser.parse_args()
     if args.max_recordings < 0:
         raise SystemExit("--max-recordings must be zero (unlimited) or a positive integer")
@@ -186,9 +231,9 @@ def main() -> None:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
         register_source(db)
-        importer = JazzTagImporter(db, MusicBrainzClient(args.pause, args.max_retries), args.max_recordings)
+        importer = JazzTagImporter(db, MusicBrainzClient(args.pause, args.max_retries), args.max_recordings, Path(args.checkpoint), args.max_pages)
         result = importer.run(args.start_year, args.end_year)
-    print(json.dumps({"source": SOURCE_ID, **result}, sort_keys=True))
+    print(json.dumps({"source": SOURCE_ID, **result}, sort_keys=True))\n    if not result["complete"]:\n        print("MusicBrainz jazz-tag scan is checkpointed and will resume on the next refresh.")
 
 
 if __name__ == "__main__":
