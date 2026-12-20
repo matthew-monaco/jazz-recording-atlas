@@ -1,3 +1,5 @@
+"""Smoke tests the core SQLite schema and conservative recording-identity normalization pipeline."""
+
 import sqlite3, unittest
 from pathlib import Path
 from scripts.normalize import normalize_text, duration_compatible, candidate_score
