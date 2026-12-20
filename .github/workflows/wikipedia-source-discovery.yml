@@ -1,6 +1,12 @@
 name: Discover Wikipedia album sources
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/wikipedia-album-seeds.txt'
+      - 'scripts/discover_wikipedia_sources.py'
+      - '.github/workflows/wikipedia-source-discovery.yml'
   workflow_dispatch:
     inputs:
       delay_seconds:
