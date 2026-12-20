@@ -96,11 +96,11 @@ class JazzTagImporter:
     CHECKPOINT_VERSION = 1
 
     def __init__(self, db: sqlite3.Connection, client: MusicBrainzClient, max_recordings: int,
-                 checkpoint_path: Path, max_pages: int):
+                 checkpoint_path: Path | None = None, max_pages: int = 0):
         self.db = db
         self.client = client
         self.max_recordings = max_recordings if max_recordings > 0 else None
-        self.checkpoint_path = checkpoint_path
+        self.checkpoint_path = checkpoint_path or (ROOT / "data" / "musicbrainz-jazz-tag-checkpoint.json")
         self.max_pages = max_pages
         self.scanned = self.created = self.pages = self.partitions = 0
         self.pending: list[dict[str, Any]] = []
