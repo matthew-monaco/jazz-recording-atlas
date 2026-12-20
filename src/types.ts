@@ -25,6 +25,7 @@ export type ArtistCredit = { name: string; entityType: "person" | "group" | "unk
 export type ReleaseAppearance = {
   releaseId: string; title: string; date: string | null; datePrecision: DatePrecision;
   label?: string | null; catalogNumber?: string | null; format?: string | null; country?: string | null;
+  artistCredits?: ArtistCredit[];
   labels?: { name: string; catalogNumber?: string | null; discogsLabelId?: string | null; source?: string | null }[];
   identifiers?: { type: string; value: string; description?: string | null; source?: string | null }[];
   genres?: string[]; styles?: string[];
