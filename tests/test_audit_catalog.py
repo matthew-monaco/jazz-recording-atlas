@@ -1,3 +1,5 @@
+"""Regression tests for catalog-level quality checks, required fields, and export invariants."""
+
 import unittest
 from scripts.audit_catalog import audit
 

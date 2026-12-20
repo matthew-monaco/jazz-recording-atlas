@@ -1,3 +1,5 @@
+# Purpose: validate the catalog data model and exported data invariants.
+# Runs for the associated feature branch and pull requests targeting main; read-only validation only.
 name: Validate Jazz Recording Atlas
 on:
   push:

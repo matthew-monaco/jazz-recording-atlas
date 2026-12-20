@@ -1,3 +1,5 @@
+"""Tests MusicBrainz release-history ingestion and precision-aware chronology handling."""
+
 import sqlite3
 import unittest
 from unittest.mock import Mock

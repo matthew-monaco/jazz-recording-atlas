@@ -1,3 +1,5 @@
+"""Tests cached Spotify matching, candidate confidence, and safe handling of external track metadata."""
+
 import json
 import sqlite3
 import tempfile

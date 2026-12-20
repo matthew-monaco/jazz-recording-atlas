@@ -1,3 +1,5 @@
+"""Tests explicit, corroborated duplicate merges and preservation of linked release-history data."""
+
 import sqlite3
 import unittest
 from scripts.merge_confirmed_duplicates import merge_recording, choose_survivor

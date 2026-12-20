@@ -1,3 +1,5 @@
+"""Tests conservative matching of Discogs track credits to existing MusicBrainz recording identities."""
+
 import sqlite3
 import unittest
 from pathlib import Path

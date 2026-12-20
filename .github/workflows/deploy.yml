@@ -1,3 +1,5 @@
+# Purpose: build the static frontend and publish the resulting artifact to GitHub Pages.
+# Runs after pushes to main or manual dispatch; it does not ingest or modify source catalog data.
 name: Deploy Jazz Recording Atlas
 on:
   push:

@@ -1,3 +1,5 @@
+"""Tests attaching Wikipedia album research to existing release records as reviewable evidence."""
+
 import sqlite3
 import unittest
 from pathlib import Path

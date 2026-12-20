@@ -1,3 +1,5 @@
+"""Tests Discogs dump download helpers, streaming behavior, and retry/error handling."""
+
 import gzip
 import io
 import unittest

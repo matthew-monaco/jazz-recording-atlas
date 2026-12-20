@@ -1,3 +1,5 @@
+"""Tests citation extraction and source classification for the Wikipedia research-queue generator."""
+
 import unittest
 
 from scripts.discover_wikipedia_sources import classify_url, extract_citations, fetch_page, urls_in

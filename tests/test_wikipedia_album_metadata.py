@@ -1,3 +1,5 @@
+"""Tests extraction and normalization of structured album and track metadata from Wikipedia pages."""
+
 import unittest
 
 from scripts.collect_wikipedia_album_metadata import extract_page, clean

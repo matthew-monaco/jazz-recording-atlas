@@ -1,3 +1,5 @@
+// Main archive interface: search, filter, sort, inspect recording/release credits, and control playback.
+// UI state and derived result sets live here; catalog records and their static types are in data.ts/types.ts.
 import { useEffect, useMemo, useState } from "react";
 import { Disc3, Search, ArrowUpDown, Play, ExternalLink, AudioLines } from "lucide-react";
 import { recordings } from "./data";

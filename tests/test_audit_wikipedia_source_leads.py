@@ -1,3 +1,5 @@
+"""Tests source-domain inventory and classification for Wikipedia citation research."""
+
 import unittest
 
 from scripts.audit_wikipedia_source_leads import build_inventory

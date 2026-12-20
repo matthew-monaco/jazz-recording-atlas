@@ -1,3 +1,5 @@
+"""Tests continuity-preserving merges between refreshed catalog exports and previously published entries."""
+
 import unittest
 
 from scripts.merge_catalog_exports import merge_catalogs

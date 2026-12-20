@@ -1,3 +1,5 @@
+// Shared frontend contract for recording dates, source evidence, credits, release appearances, and works.
+// Keep these types aligned with the objects emitted by scripts/export_site.py.
 export type DatePrecision = "year" | "month" | "day" | "unknown";
 export type DateEvidence = { value: string | null; precision: DatePrecision; confidence: "high" | "medium" | "low" | "unknown"; note?: string };
 export type CreditRole = "performer" | "leader" | "composer" | "lyricist" | "arranger" | "conductor" | "producer" | "engineer" | "other";
