@@ -331,13 +331,13 @@ class ExportSearchMetadataTests(unittest.TestCase):
         recording = export_catalog(self.db)[0]
         self.assertEqual(len(recording["wikipediaEvidence"]), 1)
         evidence = recording["wikipediaEvidence"][0]
-        self.assertEqual(evidence["revisionId"], 456)
-        self.assertEqual(evidence["recorded"], "March 2 and April 22, 1959")
-        self.assertEqual(evidence["releaseTrackDurationMs"], 562000)
-        self.assertEqual(evidence["trackMatchStatus"], "candidate")
-        self.assertEqual(evidence["tracklistTemplate"], "track listing")
-        self.assertEqual(evidence["templateIndex"], 5)
-        self.assertEqual(evidence["license"], "CC BY-SA 4.0")
+        self.assertEqual(evidence["source"]["revisionId"], 456)
+        self.assertEqual(evidence["releaseContext"]["recordedPeriod"], "March 2 and April 22, 1959")
+        self.assertEqual(evidence["trackContext"]["releaseTrackDurationMs"], 562000)
+        self.assertEqual(evidence["trackContext"]["matchStatus"], "candidate")
+        self.assertEqual(evidence["trackContext"]["tracklistTemplate"], "track listing")
+        self.assertEqual(evidence["trackContext"]["templateIndex"], 5)
+        self.assertEqual(evidence["source"]["license"], "CC BY-SA 4.0")
 
     def test_export_keeps_performance_and_work_credits_separate(self):
         recording = export_catalog(self.db)[0]
