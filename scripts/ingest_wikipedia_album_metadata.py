@@ -91,7 +91,7 @@ def match_release(db: sqlite3.Connection, title: str, artist: str | None, releas
     artist_matches = []
     for row in title_matches:
         credits = db.execute(
-            "SELECT credited_name FROM release_artist_credit WHERE release_id=?",
+            "SELECT credited_name FROM release_artist_credit WHERE release_id=? AND source_status IN ('verified','candidate')",
             (row["id"],),
         ).fetchall()
         if any(normalize(credit["credited_name"]) == artist_key for credit in credits):
