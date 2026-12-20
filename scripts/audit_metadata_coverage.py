@@ -6,6 +6,7 @@ import argparse
 import json
 from collections import Counter
 from pathlib import Path
+import sqlite3
 from typing import Any
 
 
@@ -110,13 +111,175 @@ def audit(records: list[dict]) -> dict:
     }
 
 
+
+
+
+FIELD_SOURCE_HIERARCHY = {
+    "recordingDate": [
+        "Original session logs and liner notes",
+        "Institutional archives and specialist discographies",
+        "Jazz Trio Database (covered piano-trio subset)",
+        "MusicBrainz recording relationships as a research lead",
+    ],
+    "earliestReleaseDate": [
+        "MusicBrainz release tracklists",
+        "Discogs release appearances",
+        "Label catalogs and archival discographies",
+    ],
+    "duration": [
+        "MusicBrainz recording and release-track duration",
+        "Discogs matched release-track duration",
+        "Spotify track metadata as a cross-check",
+    ],
+    "performerCredits": [
+        "Original session documentation and liner notes",
+        "Institutional archives and specialist discographies",
+        "Jazz Trio Database (covered piano-trio subset)",
+        "Discogs track-specific or explicitly track-ranged credits",
+        "MusicBrainz recording artist credit (artist credit only, not full personnel)",
+    ],
+    "composerCredits": [
+        "MusicBrainz work relationships and work credits",
+        "Original scores, publisher records and liner notes",
+        "Explicit Discogs writer credits",
+    ],
+    "lyricistCredits": [
+        "MusicBrainz work relationships and work credits",
+        "Original scores, publisher records and liner notes",
+        "Explicit Discogs writer credits",
+    ],
+    "releaseDate": [
+        "MusicBrainz release metadata",
+        "Discogs release metadata",
+        "Label catalogs and archival discographies",
+    ],
+    "label": [
+        "MusicBrainz exact-release metadata",
+        "Discogs release label data",
+        "Label catalogs and scans",
+    ],
+    "catalogNumber": [
+        "MusicBrainz exact-release metadata",
+        "Discogs release catalog data",
+        "Label catalogs and scans",
+    ],
+    "format": [
+        "MusicBrainz exact-release metadata",
+        "Discogs release format data",
+        "Label catalogs",
+    ],
+    "country": [
+        "MusicBrainz exact-release metadata",
+        "Discogs release country data",
+        "Label catalogs",
+    ],
+    "releaseGenre": [
+        "Discogs release genres and styles",
+        "MusicBrainz tags",
+        "Curated specialist classification",
+    ],
+    "personBirthDate": [
+        "MusicBrainz artist data",
+        "Wikidata",
+        "Authority files and institutional biographies",
+    ],
+    "personDeathDate": [
+        "MusicBrainz artist data",
+        "Wikidata",
+        "Authority files and institutional biographies",
+    ],
+}
+
+
+def audit_database(db: sqlite3.Connection) -> dict:
+    """Audit canonical field values against field-level source assertions."""
+    db.row_factory = sqlite3.Row
+    specs = [
+        ("recordingDate", "recording", "recording", "recording_date IS NOT NULL", ["recording_date"]),
+        ("earliestReleaseDate", "recording", "recording", "earliest_release_date IS NOT NULL", ["earliest_release_date"]),
+        ("duration", "recording", "recording", "duration_ms IS NOT NULL", ["duration_ms"]),
+        ("performerCredits", "recording", "recording",
+         "EXISTS (SELECT 1 FROM recording_credit rc WHERE rc.recording_id=recording.id AND rc.credit_type IN ('performer','leader'))",
+         ["performer_credit", "leader_credit"]),
+        ("composerCredits", "work", "musical_work",
+         "EXISTS (SELECT 1 FROM work_credit wc WHERE wc.work_id=musical_work.id AND wc.role='composer')",
+         ["composer"]),
+        ("lyricistCredits", "work", "musical_work",
+         "EXISTS (SELECT 1 FROM work_credit wc WHERE wc.work_id=musical_work.id AND wc.role='lyricist')",
+         ["lyricist"]),
+        ("releaseAppearances", "recording", "recording",
+         "EXISTS (SELECT 1 FROM release_track rt WHERE rt.recording_id=recording.id)", []),
+        ("releaseDate", "release", "release", "release_date IS NOT NULL", ["release_date"]),
+        ("label", "release", "release", "label IS NOT NULL AND TRIM(label)<>''", ["label"]),
+        ("catalogNumber", "release", "release", "catalog_number IS NOT NULL AND TRIM(catalog_number)<>''", ["catalog_number"]),
+        ("format", "release", "release", "format IS NOT NULL AND TRIM(format)<>''", ["format"]),
+        ("country", "release", "release", "country IS NOT NULL AND TRIM(country)<>''", ["country"]),
+        ("releaseGenre", "release", "release",
+         "EXISTS (SELECT 1 FROM release_tag rtg WHERE rtg.release_id=release.id AND rtg.tag_type IN ('genre','style'))",
+         ["genre", "style"]),
+        ("personBirthDate", "person", "person", "birth_date IS NOT NULL", ["birth_date"]),
+        ("personDeathDate", "person", "person", "death_date IS NOT NULL", ["death_date"]),
+    ]
+    report = {}
+    for field, entity_type, table, predicate, assertion_fields in specs:
+        total = db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+        populated = db.execute(f"SELECT COUNT(*) FROM {table} WHERE {predicate}").fetchone()[0]
+        if assertion_fields:
+            marks = ",".join("?" for _ in assertion_fields)
+            query = f"""SELECT s.name AS source, sa.assertion_status AS status,
+                               COUNT(*) AS assertions,
+                               COUNT(DISTINCT sa.entity_id) AS entities
+                        FROM source_assertion sa
+                        JOIN source s ON s.id=sa.source_id
+                        WHERE sa.entity_type=? AND sa.field_name IN ({marks})
+                        GROUP BY s.name,sa.assertion_status
+                        ORDER BY s.name,sa.assertion_status"""
+            rows = db.execute(query, (entity_type, *assertion_fields)).fetchall()
+        else:
+            rows = []
+        by_source = {}
+        by_status = {}
+        asserted_entities = set()
+        assertion_count = 0
+        for row in rows:
+            by_source[row["source"]] = by_source.get(row["source"], 0) + row["entities"]
+            by_status[row["status"]] = by_status.get(row["status"], 0) + row["assertions"]
+            assertion_count += row["assertions"]
+        if assertion_fields:
+            marks = ",".join("?" for _ in assertion_fields)
+            asserted_entities = {
+                row[0] for row in db.execute(
+                    f"SELECT DISTINCT entity_id FROM source_assertion WHERE entity_type=? AND field_name IN ({marks})",
+                    (entity_type, *assertion_fields),
+                )
+            }
+        report[field] = {
+            "entityType": entity_type,
+            "totalEntities": total,
+            "populatedEntities": populated,
+            "missingEntities": total - populated,
+            "coveragePercent": round(populated / total * 100, 1) if total else 0.0,
+            "assertedEntities": len(asserted_entities),
+            "populatedWithoutFieldAssertion": max(0, populated - len(asserted_entities)),
+            "assertionCount": assertion_count,
+            "assertionsBySource": dict(sorted(by_source.items())),
+            "assertionsByStatus": dict(sorted(by_status.items())),
+            "preferredSources": FIELD_SOURCE_HIERARCHY.get(field, []),
+        }
+    return report
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", default="src/recordings.json")
     parser.add_argument("--output", default="metadata-coverage.json")
+    parser.add_argument("--db", default=None, help="Optional SQLite catalog for field-level source assertion coverage")
     args = parser.parse_args()
     records = json.loads(Path(args.input).read_text(encoding="utf-8"))
     report = audit(records)
+    if args.db:
+        with sqlite3.connect(args.db) as db:
+            report["fieldSourceCoverage"] = audit_database(db)
     rendered = json.dumps(report, ensure_ascii=False, indent=2)
     Path(args.output).write_text(rendered + "\n", encoding="utf-8")
     print(f"Audited {report['recordings']} recordings; largest gaps:")
