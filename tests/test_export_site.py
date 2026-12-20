@@ -270,10 +270,11 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.db.execute(
             """INSERT INTO recording_session_track
                (id,session_id,recording_id,source_track_title,track_position,
-                source_duration_ms,match_status,match_rationale)
-               VALUES(?,?,?,?,?,?,?,?)""",
+                source_duration_ms,match_status,match_rationale,matrix_text,issue_text)
+               VALUES(?,?,?,?,?,?,?,?,?,?)""",
             ("session-track-1", "session-1", "r-1", "'Round Midnight", "a",
-             340000, "candidate", "Exact title and credited-musician overlap"),
+             340000, "candidate", "Exact title and credited-musician overlap",
+             "tk 06", '["Columbia LP CL 1093"]'),
         )
         recording = export_catalog(self.db)[0]
         self.assertEqual(len(recording["sessionEvidence"]), 1)
@@ -282,6 +283,8 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(evidence["location"], "Columbia 30th Street Studio")
         self.assertIn("John Coltrane", evidence["personnelRoster"])
         self.assertEqual(evidence["matchStatus"], "candidate")
+        self.assertEqual(evidence["matrixText"], "tk 06")
+        self.assertEqual(evidence["issueReferences"], ["Columbia LP CL 1093"])
         self.assertEqual(evidence["source"], "Jazz Discography Project / BRIAN")
     def test_export_keeps_performance_and_work_credits_separate(self):
         recording = export_catalog(self.db)[0]
