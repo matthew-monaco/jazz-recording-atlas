@@ -45,7 +45,9 @@ def search_discography_page(artist: str, session: requests.Session) -> str | Non
         hits = payload.get("query", {}).get("search", [])
         for hit in hits:
             title = hit.get("title", "")
-            if "discograph" in title.casefold():
+            normalized_title = title.casefold()
+            normalized_artist = artist.casefold()
+            if "discograph" in normalized_title and normalized_artist in normalized_title:
                 return title
     return None
 
@@ -64,10 +66,6 @@ def section_links(wikitext: str, allow_unheaded_discography: bool = False) -> li
     if not selected_text and allow_unheaded_discography:
         # Dedicated discography pages sometimes put all albums in one lead table.
         selected_text = [wikitext]
-    elif not selected_text:
-        # Artist articles may mention discography in prose without a matching section.
-        if "discograph" in code.strip_code().casefold():
-            selected_text = [wikitext]
     titles = []
     for text in selected_text:
         for link in mwparserfromhell.parse(text).filter_wikilinks(recursive=True):
