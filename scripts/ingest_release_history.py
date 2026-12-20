@@ -156,6 +156,18 @@ def import_release_appearance(db: sqlite3.Connection, release: dict[str, Any]) -
              entry["trackTitle"], entry["durationMs"]),
         )
         inserted += 1
+        if recording_id:
+            db.execute(
+                """INSERT OR IGNORE INTO source_assertion
+                   (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                    source_locator,confidence,assertion_status,notes)
+                   VALUES(?, 'recording', ?, 'release_appearance', ?, ?, ?, ?, 'medium', 'candidate', ?)""",
+                (stable_id("musicbrainz-release-appearance", f"{mbid}:{entry['discNumber']}:{entry['trackNumber']}"),
+                 recording_id, f"{release_id}:{entry['discNumber']}:{entry['trackNumber']}",
+                 SOURCE_ID, f"https://musicbrainz.org/release/{mbid}",
+                 f"Disc {entry['discNumber']}; track {entry['trackNumber']}",
+                 "Recording linked to a MusicBrainz release track."),
+            )
         if recording_id and release_date:
             current = db.execute(
                 "SELECT earliest_release_date FROM recording WHERE id=?",
