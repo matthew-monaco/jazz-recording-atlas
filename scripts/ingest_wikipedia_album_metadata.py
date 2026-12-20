@@ -343,6 +343,7 @@ def ingest_jsonl(db: sqlite3.Connection, input_path: str) -> dict:
             continue
         results.append(ingest_record(db, record))
     db.commit()
+    track_results = [track for item in results for track in item.get("tracks", [])]
     return {
         "source": "Wikipedia",
         "license": WIKIPEDIA_LICENSE,
@@ -351,6 +352,12 @@ def ingest_jsonl(db: sqlite3.Connection, input_path: str) -> dict:
         "albumsNeedingReview": sum(1 for item in results if item.get("matchStatus") == "needs_review"),
         "unmatchedAlbums": sum(1 for item in results if item.get("matchStatus") == "unmatched"),
         "sourceErrors": sum(1 for item in results if item.get("status") in {"error", "source_unavailable"}),
+        "tracksProcessed": len(track_results),
+        "matchedTracks": sum(1 for item in track_results if item.get("matchStatus") == "candidate"),
+        "tracksNeedingReview": sum(1 for item in track_results if item.get("matchStatus") == "needs_review"),
+        "ambiguousTracks": sum(1 for item in track_results if item.get("matchStatus") == "ambiguous"),
+        "unmatchedTracks": sum(1 for item in track_results if item.get("matchStatus") == "unmatched"),
+        "candidateAssertions": sum(item.get("candidateAlbumAssertions", 0) for item in results) + sum(item.get("candidateAssertions", 0) for item in track_results),
         "results": results,
         "policy": [
             "Wikipedia facts are low-confidence candidate assertions, never automatically accepted.",
