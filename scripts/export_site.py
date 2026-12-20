@@ -188,6 +188,80 @@ def session_evidence_for(db: sqlite3.Connection, recording_id: str) -> list[dict
         })
     return evidence
 
+def wikipedia_evidence_for_recording(db: sqlite3.Connection, recording_id: str) -> list[dict]:
+    """Export release-scoped Wikipedia candidates only when a release track maps to this recording."""
+    rows = db.execute(
+        """SELECT wa.page_title,wa.page_id,wa.revision_id,wa.revision_timestamp,
+                  wa.retrieved_at,wa.source_url,wa.album_title,wa.artist_text,
+                  wa.released_text,wa.recorded_text,wa.studio_text,wa.venue_text,
+                  wa.genre_text,wa.label_text,wa.producer_text,wa.album_fields_json,
+                  wa.section_citations_json,wa.match_status AS album_match_status,
+                  r.title AS release_title,wt.track_number,wt.tracklist_index,wt.tracklist_template,wt.template_index,
+                  wt.track_title,wt.length_text,wt.duration_ms,wt.writer_text,
+                  wt.lyrics_text,wt.music_text,wt.arranger_text,wt.extra_text,
+                  wt.note_text,wt.section_citations_json AS track_citations,
+                  wt.match_status AS track_match_status,wt.match_rationale
+           FROM wikipedia_track_evidence wt
+           JOIN wikipedia_album_evidence wa ON wa.id=wt.album_evidence_id
+           JOIN release_track rt ON rt.id=wt.release_track_id
+           JOIN release r ON r.id=wa.release_id
+           WHERE rt.recording_id=?
+           ORDER BY wa.page_title,wt.tracklist_index,wt.track_number""",
+        (recording_id,),
+    )
+    evidence = []
+    for item in rows:
+        evidence.append({
+            "source": {
+                "pageTitle": item["page_title"],
+                "pageId": item["page_id"],
+                "revisionId": item["revision_id"],
+                "revisionTimestamp": item["revision_timestamp"],
+                "retrievedAt": item["retrieved_at"],
+                "url": item["source_url"],
+                "license": "CC BY-SA 4.0",
+            },
+            "releaseContext": {
+                "releaseTitle": item["release_title"],
+                "albumTitle": item["album_title"],
+                "artist": item["artist_text"],
+                "released": item["released_text"],
+                "recordedPeriod": item["recorded_text"],
+                "studio": item["studio_text"],
+                "venue": item["venue_text"],
+                "genre": item["genre_text"],
+                "label": item["label_text"],
+                "producer": item["producer_text"],
+                "fields": json.loads(item["album_fields_json"] or "{}"),
+                "citations": json.loads(item["section_citations_json"] or "{}"),
+                "matchStatus": item["album_match_status"],
+            },
+            "trackContext": {
+                "trackNumber": item["track_number"],
+                "tracklistIndex": item["tracklist_index"],
+                "tracklistTemplate": item["tracklist_template"],
+                "templateIndex": item["template_index"],
+                "title": item["track_title"],
+                "releaseTrackLength": item["length_text"],
+                "releaseTrackDurationMs": item["duration_ms"],
+                "writerText": item["writer_text"],
+                "lyricistText": item["lyrics_text"],
+                "composerText": item["music_text"],
+                "arrangerText": item["arranger_text"],
+                "extra": item["extra_text"],
+                "note": item["note_text"],
+                "citations": json.loads(item["track_citations"] or "[]"),
+                "matchStatus": item["track_match_status"],
+                "matchRationale": item["match_rationale"],
+            },
+            "scopeNotes": [
+                "Release-context fields describe the album/edition, not this recording session.",
+                "Track duration is specific to this release track and does not replace canonical recording duration.",
+                "Writer, composer, lyricist, and arranger strings are candidate track evidence, not accepted work/person credits.",
+            ],
+        })
+    return evidence
+
 def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> list[dict]:
     db.row_factory = sqlite3.Row
     statuses = ("verified", "needs_review", "candidate") if include_candidates else ("verified",)
@@ -342,6 +416,7 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
             "artistCredits": artist_credits, "label": row["label"],
             "credits": credits, "works": works, "genres": genres, "provenance": provenance,
             "sessionEvidence": session_evidence_for(db, row["id"]),
+            "wikipediaEvidence": wikipedia_evidence_for_recording(db, row["id"]),
             "reviewStatus": row["review_status"],
             "spotify": {
                 "status": spotify["match_status"] if spotify else "pending",
