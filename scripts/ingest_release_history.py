@@ -116,6 +116,27 @@ def import_release_appearance(db: sqlite3.Connection, release: dict[str, Any]) -
         (stable_id("release-xid", str(mbid)), "release", release_id,
          "musicbrainz-release", str(mbid), SOURCE_ID),
     )
+    release_fields = {
+        "title": title,
+        "release_date": release_date,
+        "country": release.get("country"),
+        "label": label,
+        "catalog_number": catalog_number,
+        "format": " / ".join(dict.fromkeys(formats)) or None,
+    }
+    for field, value in release_fields.items():
+        if value is None or not str(value).strip():
+            continue
+        db.execute(
+            """INSERT OR IGNORE INTO source_assertion
+               (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                confidence,assertion_status,notes)
+               VALUES(?, 'release', ?, ?, ?, ?, ?, 'medium', 'candidate', ?)""",
+            (stable_id(f"musicbrainz-release-assertion:{field}", f"{mbid}:{value}"),
+             release_id, field, str(value), SOURCE_ID,
+             f"https://musicbrainz.org/release/{mbid}",
+             "Exact release metadata from MusicBrainz."),
+        )
     inserted = 0
     for entry in release_track_entries(release):
         recording_id = recording_id_for_mbid(db, entry["recordingMbid"])
