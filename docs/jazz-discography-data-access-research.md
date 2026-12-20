@@ -72,3 +72,30 @@ BRIAN supports per-session JSON export/import, but its own documentation identif
 ## Licensing boundary
 
 A book scan, CD image, or database file being technically accessible does not establish permission to bulk copy, extract, redistribute, or republish its contents. The Atlas should prefer licensed exports, openly licensed datasets, public-domain materials, and individually sourced factual assertions with provenance. Never attempt to bypass paywalls, access controls, or subscription terms.
+
+## Additional high-value open-web alternative: Jazz Discography Project
+
+The first Wikipedia reference-discovery batch (run 50582331113, December 20, 2026) queried ten album pages and captured 409 citation references plus 361 external links. The 30-day JSONL artifact is available from the [GitHub Actions run](https://github.com/matthew-monaco/jazz-recording-atlas/actions/runs/50582331113). It is a research artifact, not a catalog import.
+
+The batch did not find citations to Tom Lord/TJD or the BRIAN-generated JazzDiscography.com site. It did find two citations to the separate **Jazz Discography Project** at https://www.jazzdisco.org/:
+- *Blue Train* cites the John Coltrane album index.
+- *Moanin'* cites the Blue Note 4000-series catalog.
+
+This is a particularly promising source family. The site's John Coltrane session index and Blue Note catalog pages expose session dates and locations, personnel with instruments, tune titles, take/matrix numbers, release/catalogue identifiers, and alternate-take/reissue relationships. For example, its Blue Note BLP 4003 entry for *Moanin'* identifies the Van Gelder Studio session, personnel, take numbers, tunes, and subsequent issue numbers. See https://www.jazzdisco.org/blue-note-records/catalog-4000-series/ and https://www.jazzdisco.org/john-coltrane/discography/.
+
+The home page lists dozens of artist discographies plus label catalogs (including Blue Note, Prestige, Riverside, Verve, and others). Jazz Studies Online also distinguishes this Jazz Discography Project from the separate BRIAN-based site at jazzdiscography.com. Do not conflate the two source families.
+
+### Licensing caveat
+
+The Jazz Discography Project home page explicitly grants permission to copy, distribute, and modify the document under GNU Free Documentation License 1.3 or later, but its footer also says “All rights reserved.” Before bulk harvesting or incorporating its content into the Atlas, clarify with the maintainers whether the GFDL notice applies to all artist/label pages and what attribution, share-alike, and database-rights conditions they expect. The site identifies its maintainers and provides a contribution email on its home page. Until clarified, use it for targeted research and retain source URLs/locators; do not assume the license automatically covers every page or every embedded asset.
+
+### First-batch source mix
+
+The most frequent external hosts in the ten-page sample included web.archive.org, archive.org, books.google.com, WorldRadioHistory, Rolling Stone, Billboard, AllMusic, NPR, All About Jazz, Jazzwise, the Library of Congress, and Jazzdisco.org. Particularly useful leads were:
+- historical trade press scans (Cash Box, Billboard, Record Mirror) preserved by WorldRadioHistory;
+- institutional material from the Library of Congress and Smithsonian;
+- specialist books such as *The John Coltrane Reference* and Lewis Porter's *John Coltrane: His Life and Music*;
+- label/reissue sources and liner-note material;
+- Jazzdisco.org's artist/session and label catalog indexes.
+
+These references are not all equally useful: album reviews and retrospective essays generally support reception/history, while trade-paper release notices, label catalogs, liner notes, and specialist session discographies are stronger leads for recording/release facts. The next batch should be chosen by missing field and source type, not simply by album popularity.
