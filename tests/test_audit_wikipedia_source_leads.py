@@ -35,14 +35,16 @@ class WikipediaSourceInventoryTests(unittest.TestCase):
                         "display_text": "Another liner note",
                         "urls": ["https://example.org/liner"],
                         "source_categories": ["specialist_or_industry_source"],
-                    }
+                    },
+                    {"display_text": "Book citation without a URL", "urls": [], "source_categories": []}
                 ],
                 "external_links": [],
             },
         ]
         report = build_inventory(records)
         self.assertEqual(report["pagesRetrieved"], 2)
-        self.assertEqual(report["totalCitations"], 3)
+        self.assertEqual(report["totalCitations"], 4)
+        self.assertEqual(report["citationSourceCategoryCounts"]["no_external_url"], 1)
         self.assertEqual(report["uniqueDomains"], 2)
         example = next(item for item in report["domains"] if item["domain"] == "example.org")
         self.assertEqual(example["pageCount"], 2)
