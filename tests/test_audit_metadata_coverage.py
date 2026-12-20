@@ -85,6 +85,13 @@ class MetadataCoverageTests(unittest.TestCase):
         self.assertEqual(report["recordingDate"]["assertionsBySource"]["Discogs"], 1)
         self.assertEqual(report["duration"]["populatedWithoutFieldAssertion"], 0)
         self.assertEqual(report["performerCredits"]["missingEntities"], 2)
+        db.execute(
+            """INSERT INTO source_assertion
+               (id,entity_type,entity_id,field_name,asserted_value,source_id)
+               VALUES('a3','recording','r2','performer_credit','candidate credit','dg')"""
+        )
+        report = audit_database(db)
+        self.assertEqual(report["performerCredits"]["assertedButNotPopulated"], 1)
         self.assertTrue(report["recordingDate"]["preferredSources"][0].startswith("Original session"))
         db.close()
 
