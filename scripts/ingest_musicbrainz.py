@@ -305,6 +305,8 @@ def spotify_track_ids_from_recording(recording: dict[str, Any]) -> list[str]:
     for relation in recording.get("relations", []) or []:
         if relation.get("target-type") != "url":
             continue
+        if relation.get("type") not in {"free streaming", "streaming"}:
+            continue
         url = relation.get("url") or {}
         resource = str(url.get("resource") or "")
         match = pattern.search(resource)
