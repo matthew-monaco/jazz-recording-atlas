@@ -84,7 +84,7 @@ class DiscogsMatchingTests(unittest.TestCase):
 
 
 
-    def test_import_persists_release_metadata_and_links_matched_tracks(self):
+    def test_import_persists_release_metadata_labels_identifiers_and_track_credits(self):
         db = sqlite3.connect(":memory:")
         schema = Path(__file__).resolve().parents[1] / "data" / "schema.sql"
         db.executescript(schema.read_text(encoding="utf-8"))
