@@ -169,7 +169,7 @@ def recording_rows(db: sqlite3.Connection, limit: int | None) -> list[sqlite3.Ro
                SELECT COUNT(DISTINCT rio.external_id)
                FROM recording_identifier_observation rio
                WHERE rio.recording_id=r.id AND rio.namespace='spotify-track'
-             ) != 1
+             ) = 0
              AND NOT EXISTS (
                SELECT 1 FROM spotify_match sm
                WHERE sm.recording_id=r.id
