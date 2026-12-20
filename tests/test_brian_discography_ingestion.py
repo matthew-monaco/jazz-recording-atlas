@@ -148,5 +148,27 @@ class BrianDiscographyIngestionTests(unittest.TestCase):
         db.close()
 
 
+    def test_intro_metadata_captures_compiler_and_sources(self):
+        metadata = parse_intro_metadata([
+            "Compiled by Jeffrey Lovell",
+            "Edited by Michael Fitzgerald",
+            "First published - January 2006",
+            "Primary Sources: Tom Lord Discography, Blue Note Discography",
+            "Online Sources: Montreux Sounds website",
+            "Sources:",
+            "General discographies: Bruyninckx, Jepsen, Lord, Raben",
+            "Discography Links",
+        ], "https://jazzdiscography.com/Artists/Henderson/index.php")
+        self.assertEqual(metadata["compiler"], "Jeffrey Lovell")
+        self.assertEqual(metadata["editor"], "Michael Fitzgerald")
+        self.assertIn("Lord", metadata["primarySources"])
+        self.assertEqual(len(metadata["bibliography"]), 1)
+
+    def test_report_page_intro_link_is_resolved_only_within_allowlist(self):
+        document = "<a href=index.php>Return to the Joe Henderson intro page</a>"
+        self.assertEqual(intro_url_from_html(document, "https://jazzdiscography.com/Artists/Henderson/JoeHenderson.php"),
+                         "https://jazzdiscography.com/Artists/Henderson/index.php")
+        external = "<a href=https://example.org/intro>Return to intro page</a>"
+        self.assertIsNone(intro_url_from_html(external, "https://jazzdiscography.com/report.php"))
 if __name__ == "__main__":
     unittest.main()
