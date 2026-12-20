@@ -41,9 +41,9 @@ jobs:
             --output artifacts/wikipedia-source-leads.jsonl
       - name: Extract structured album and track metadata
         run: |
-          python scripts/collect_wikipedia_album_metadata.py \\
-            --input data/wikipedia-album-seeds.txt \\
-            --delay "${{ inputs.delay_seconds || '1' }}" \\
+          python scripts/collect_wikipedia_album_metadata.py \
+            --input data/wikipedia-album-seeds.txt \
+            --delay "${{ inputs.delay_seconds || '1' }}" \
             --output artifacts/wikipedia-album-metadata.jsonl
       - name: Upload source-discovery artifact
         uses: actions/upload-artifact@v4
