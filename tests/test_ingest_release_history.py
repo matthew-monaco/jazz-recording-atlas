@@ -45,14 +45,13 @@ class ReleaseHistoryTests(unittest.TestCase):
         self.assertIsNone(self.db.execute("SELECT recording_id FROM release_track WHERE track_number=2").fetchone()[0])
 
     def test_release_artist_credit_is_imported_from_album_metadata(self):
+        self.db.execute("INSERT INTO person(id,canonical_name) VALUES(?,?)", ("p-miles", "Miles Davis"))
         self.db.execute(
             """INSERT INTO external_identifier
                (id,entity_type,entity_id,namespace,external_id,source_id)
                VALUES(?,?,?,?,?,?)""",
             ("artist-xid", "person", "p-miles", "musicbrainz-artist", "artist-mbid", "musicbrainz-core"),
         )
-        from scripts.ingest_musicbrainz import register_source
-        self.db.execute("INSERT INTO person(id,canonical_name) VALUES(?,?)", ("p-miles", "Miles Davis"))
         release = self.release()
         release["artist-credit"] = [{
             "name": "Miles Davis",
