@@ -84,119 +84,42 @@ def parse_reference(raw: str, attrs: str, index: int) -> dict:
 
 
 def extract_citations(wikitext: str) -> list[dict]:
+    """Extract references in document order and attach their nearest section heading."""
+    events = []
+    for match in REF_RE.finditer(wikitext):
+        events.append((match.start(), "body", match.group(1), match.group(2)))
+    for match in SELF_REF_RE.finditer(wikitext):
+        events.append((match.start(), "reuse", match.group(1), ""))
+    events.sort(key=lambda item: item[0])
+
+    headings = list(HEADING_RE.finditer(wikitext))
+    heading_index = 0
+    current_heading = None
+    current_level = None
     citations = []
-    for attrs, body in REF_RE.findall(wikitext):
-        citations.append(parse_reference(body, attrs, len(citations) + 1))
-    for attrs in SELF_REF_RE.findall(wikitext):
-        name_match = re.search(r'\bname\s*=\s*["\']?([^\s"\']+)', attrs, re.I)
-        if name_match:
-            citations.append({
+    for offset, kind, attrs, body in events:
+        while heading_index < len(headings) and headings[heading_index].start() < offset:
+            heading = headings[heading_index]
+            current_level = len(heading.group(1))
+            current_heading = clean_wikitext(heading.group(2))
+            heading_index += 1
+
+        if kind == "body":
+            citation = parse_reference(body, attrs, len(citations) + 1)
+        else:
+            name_match = re.search(r'\\bname\\s*=\\s*["\\']?([^\\s"\\']+)', attrs, re.I)
+            citation = {
                 "citation_index": len(citations) + 1,
-                "ref_name": name_match.group(1),
+                "ref_name": name_match.group(1) if name_match else None,
                 "raw_wikitext": "",
                 "display_text": "",
                 "urls": [],
                 "source_categories": [],
                 "citation_fields": {},
-                "named_reference_reuse": True,
-            })
+                "named_reference_reuse": bool(name_match),
+            }
+        citation["section_title"] = current_heading
+        citation["section_level"] = current_level
+        citations.append(citation)
     return citations
 
-
-def fetch_page(title: str, session: requests.Session) -> dict:
-    response = session.get(
-        API_URL,
-        params={
-            "action": "parse",
-            "page": title,
-            "prop": "wikitext|externallinks|sections",
-            "format": "json",
-            "formatversion": "2",
-        },
-        timeout=(15, 60),
-    )
-    response.raise_for_status()
-    payload = response.json()
-    if "error" in payload:
-        raise RuntimeError(f"{title}: {payload['error'].get('info', 'MediaWiki API error')}")
-    parsed = payload["parse"]
-    wikitext = parsed.get("wikitext") or ""
-    citations = extract_citations(wikitext)
-    all_urls = parsed.get("externallinks") or []
-    cited_urls = {url for citation in citations for url in citation["urls"]}
-    external_links = [
-        {"url": url, "source_category": classify_url(url), "appears_in_ref": url in cited_urls}
-        for url in all_urls
-    ]
-    return {
-        "page_title": parsed.get("title", title),
-        "page_id": parsed.get("pageid"),
-        "revision_id": parsed.get("revid"),
-        "retrieved_at": datetime.now(timezone.utc).isoformat(),
-        "source_page": f"https://en.wikipedia.org/?curid={parsed.get('pageid')}" if parsed.get("pageid") else None,
-        "sections": [
-            {"index": section.get("index"), "line": section.get("line"), "anchor": section.get("anchor")}
-            for section in parsed.get("sections", [])
-        ],
-        "citation_count": len(citations),
-        "citations": citations,
-        "external_links": external_links,
-        "research_notes": [
-            "Wikipedia is a discovery source here, not an automatically trusted authority.",
-            "Follow cited URLs to original sources and record the field, track/session scope, and exact locator.",
-            "Album-wide personnel must not be copied to individual tracks without track/session-specific evidence.",
-        ],
-    }
-
-
-def iter_titles(args: argparse.Namespace) -> Iterable[str]:
-    for title in args.titles:
-        if title.strip():
-            yield title.strip()
-    if args.input:
-        for line in Path(args.input).read_text(encoding="utf-8").splitlines():
-            if line.strip() and not line.lstrip().startswith("#"):
-                yield line.strip()
-    if not args.titles and not args.input:
-        for line in sys.stdin:
-            if line.strip() and not line.lstrip().startswith("#"):
-                yield line.strip()
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("titles", nargs="*", help="Wikipedia page titles (spaces are fine when quoted)")
-    parser.add_argument("--input", help="UTF-8 file containing one Wikipedia title per line")
-    parser.add_argument("--output", default="-", help="JSONL output path (default: stdout)")
-    parser.add_argument("--delay", type=float, default=1.0, help="Seconds between API requests (default: 1)")
-    args = parser.parse_args()
-
-    titles = list(dict.fromkeys(iter_titles(args)))
-    if not titles:
-        parser.error("provide page titles, --input, or titles on stdin")
-
-    session = requests.Session()
-    session.headers.update({"User-Agent": USER_AGENT})
-    output = open(args.output, "w", encoding="utf-8") if args.output != "-" else sys.stdout
-    try:
-        for index, title in enumerate(titles):
-            try:
-                record = fetch_page(title, session)
-                output.write(json.dumps(record, ensure_ascii=False) + "\n")
-                output.flush()
-                print(f"{title}: {record['citation_count']} citations, {len(record['external_links'])} external links", file=sys.stderr)
-            except (requests.RequestException, ValueError, RuntimeError, KeyError) as exc:
-                error = {"page_title": title, "error": str(exc), "retrieved_at": datetime.now(timezone.utc).isoformat()}
-                output.write(json.dumps(error, ensure_ascii=False) + "\n")
-                output.flush()
-                print(f"{title}: ERROR: {exc}", file=sys.stderr)
-            if index + 1 < len(titles):
-                time.sleep(max(0.0, args.delay))
-    finally:
-        if output is not sys.stdout:
-            output.close()
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
