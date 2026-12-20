@@ -134,7 +134,8 @@ class SpotifyMatchingTests(unittest.TestCase):
                 result = match_one(Mock(), {}, row, pause=0)
         self.assertEqual(get.call_count, 2)
         self.assertEqual(get.call_args.args[3]["q"], 'track:"Blue Train" artist:"John Coltrane"')
-        self.assertEqual(result["status"], "matched")
+        self.assertEqual(result["status"], "needs_review")
+        self.assertIn("Title/artist/duration score", result["notes"])
 
 
     def test_old_title_only_misses_are_retried_when_musicbrainz_adds_isrc(self):
