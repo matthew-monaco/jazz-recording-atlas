@@ -48,6 +48,7 @@ class WikipediaAlbumEvidenceTests(unittest.TestCase):
                 "studio": "Columbia 30th Street Studio",
                 "label": "Columbia",
                 "producer": "Irving Townsend",
+                "recorded_by": "Fred Plaut",
                 "genre": "Jazz",
             },
             "section_citations": {
@@ -82,6 +83,7 @@ class WikipediaAlbumEvidenceTests(unittest.TestCase):
         self.assertEqual(fields["release_date_text"], "August 17, 1959")
         self.assertEqual(fields["album_recorded_period_text"], "March 2 and April 22, 1959")
         self.assertEqual(fields["album_studio_text"], "Columbia 30th Street Studio")
+        self.assertEqual(fields["recorded_by_text"], "Fred Plaut")
         self.assertEqual(fields["duration_ms"], "562000")
         self.assertEqual(fields["composer_text"], "Miles Davis")
         self.assertEqual(fields["lyricist_text"] if "lyricist_text" in fields else None, None)
@@ -91,6 +93,9 @@ class WikipediaAlbumEvidenceTests(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT release_date FROM release WHERE id='rel-1'").fetchone()[0], "1959-08-17")
         self.assertIsNone(self.db.execute("SELECT duration_ms FROM release_track WHERE id='rt-1'").fetchone()[0])
         self.assertTrue(all(row[0] == "candidate" for row in self.db.execute("SELECT assertion_status FROM source_assertion")))
+        notes = json.loads(self.db.execute("SELECT notes FROM source_assertion LIMIT 1").fetchone()[0])
+        self.assertEqual(notes["license"], "CC BY-SA 4.0")
+        self.assertTrue(notes["citationsInSection"])
 
     def test_ambiguous_release_editions_are_not_linked(self):
         self.db.execute(
