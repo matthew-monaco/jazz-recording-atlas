@@ -126,22 +126,36 @@ def import_recording_artist_credits(db: sqlite3.Connection, recording_id: str, c
 
 
 def recording_personnel_relationship_entries(recording: dict[str, Any]) -> list[dict[str, Any]]:
-    """Extract only explicit recording-level artist relationships; never use album artist credits as personnel."""
+    """Extract explicit performer and instrument relationships from MusicBrainz recording entities."""
     entries=[]
-    accepted={"performer","vocal","instrument","instrumental","guest performer"}
+    generic_roles={"performer","vocal","instrument","instrumental","guest performer","vocals","singing"}
+    instrument_tokens=(
+        "saxophone","trumpet","trombone","cornet","flugelhorn","tuba","horn","french horn",
+        "piano","organ","keyboard","synthesizer","guitar","bass","contrabass","double bass",
+        "drum","percussion","vibraphone","marimba","xylophone","celesta","clarinet","flute",
+        "piccolo","oboe","bassoon","recorder","violin","viola","cello","string","harp",
+        "harmonica","accordion","banjo","mandolin","oud","sitar","koto","shamisen","voice",
+        "vocal","singing","steel guitar","slide guitar","ukulele","timpani","conga","bongo",
+        "tambourine","triangle","melodica","lute","fiddle","bagpipe","accordion",
+    )
     for relation in recording.get("relations",[]) or []:
         if relation.get("target-type")!="artist":
             continue
         artist=relation.get("artist") or {}
         if not artist.get("id") or not artist.get("name"):
             continue
-        role=str(relation.get("type") or "").casefold()
-        if role not in accepted:
+        role=str(relation.get("type") or "").casefold().strip()
+        is_instrument_role=any(token in role for token in instrument_tokens)
+        if role not in generic_roles and not is_instrument_role:
             continue
         attributes=relation.get("attributes") or []
         if isinstance(attributes,dict):
             attributes=list(attributes.values())
         instruments=[]
+        if is_instrument_role:
+            instruments.append(role)
+        if role in {"vocal","vocals","singing"}:
+            instruments.append("voice")
         for attribute in attributes:
             if isinstance(attribute,str):
                 instruments.append(attribute)
