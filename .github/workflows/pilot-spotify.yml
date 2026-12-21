@@ -187,7 +187,26 @@ jobs:
           print(f"MusicBrainz batch: {len(release_reports)} release lookups; {len(seeded)} recording-level Spotify links.")
           db.close()
           PY
-      - name: Match remaining pilot tracks through Spotify search
+      - name: Match remaining tracks through Spotify public web search and verify track identity
+        run: python scripts/spotify_public_match.py --db data/pilot-spotify.sqlite3 --cache data/spotify-matches.json --pause 1.1
+      - name: Match any still-unmatched tracks through Spotify Web API
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          cache = json.loads(Path("data/spotify-matches.json").read_text(encoding="utf-8"))
+          matches = cache.get("matches", {})
+          matched = sum(1 for x in matches.values() if x.get("status") == "matched" and x.get("trackId"))
+          print(f"Spotify public search accepted {matched} track IDs so far.")
+          PY
+          if [ -n "$SPOTIFY_CLIENT_ID" ] && [ -n "$SPOTIFY_CLIENT_SECRET" ]; then
+            python scripts/spotify_match.py --db data/pilot-spotify.sqlite3 --cache data/spotify-matches.json --limit 25 --pause 0.25 || echo "Spotify Web API fallback unavailable; retain verified public-search matches."
+          else
+            echo "Spotify API credentials absent; public-search results remain usable."
+          fi
         env:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
