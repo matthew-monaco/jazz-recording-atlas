@@ -189,6 +189,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p data/album-pipeline/failures
+          echo "OUTCOME_TESTS=${{ steps.tests.outcome }}" >> "$GITHUB_ENV"
+          echo "OUTCOME_METADATA=${{ steps.metadata.outcome }}" >> "$GITHUB_ENV"
+          echo "OUTCOME_METADATA_VALIDATE=${{ steps.metadata_validate.outcome }}" >> "$GITHUB_ENV"
+          echo "OUTCOME_SPOTIFY=${{ steps.spotify.outcome }}" >> "$GITHUB_ENV"
+          echo "OUTCOME_VERIFY=${{ steps.verify.outcome }}" >> "$GITHUB_ENV"
+          echo "OUTCOME_PUBLISH=${{ steps.publish.outcome }}" >> "$GITHUB_ENV"
           python - <<'PY'
           import json,os
           from pathlib import Path
@@ -212,12 +218,6 @@ jobs:
           state["next_batch_index"]=max(int(state.get("next_batch_index",0)),index+1)
           state_path.write_text(json.dumps(state,indent=2)+"\\n")
           PY
-          echo "OUTCOME_TESTS=${{ steps.tests.outcome }}" >> "$GITHUB_ENV"
-          echo "OUTCOME_METADATA=${{ steps.metadata.outcome }}" >> "$GITHUB_ENV"
-          echo "OUTCOME_METADATA_VALIDATE=${{ steps.metadata_validate.outcome }}" >> "$GITHUB_ENV"
-          echo "OUTCOME_SPOTIFY=${{ steps.spotify.outcome }}" >> "$GITHUB_ENV"
-          echo "OUTCOME_VERIFY=${{ steps.verify.outcome }}" >> "$GITHUB_ENV"
-          echo "OUTCOME_PUBLISH=${{ steps.publish.outcome }}" >> "$GITHUB_ENV"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/album-pipeline/state.json data/album-pipeline/failures
