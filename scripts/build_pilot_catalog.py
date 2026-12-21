@@ -441,6 +441,19 @@ def main() -> None:
                         (stable_id("original-release-track",f"{original_release_id}:1:{expected_index}"),
                          original_release_id,rid,expected_index,expected_title,
                          (recording or {}).get("length") or ((row or {}).get("track") or {}).get("length")))
+                    original_year=str(original["release_year"])
+                    db.execute("""UPDATE recording SET
+                        earliest_release_date=CASE WHEN earliest_release_date IS NULL OR earliest_release_date>? THEN ? ELSE earliest_release_date END,
+                        earliest_release_precision=CASE WHEN earliest_release_date IS NULL OR earliest_release_date>? THEN 'year' ELSE earliest_release_precision END
+                        WHERE id=?""",(original_year,original_year,original_year,rid))
+                    db.execute("""INSERT OR IGNORE INTO source_assertion
+                        (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                         source_locator,confidence,assertion_status,notes)
+                        VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
+                        (stable_id("original-earliest-release",f"{rid}:{original_year}"),
+                         "recording",rid,"earliest_release_date",original_year,album["source_page"],
+                         "Original LP issue metadata",
+                         original.get("notes") or "Candidate earliest issue year from original-release metadata; verify against primary issue documentation."))
                     db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                          source_locator,confidence,assertion_status,notes)
