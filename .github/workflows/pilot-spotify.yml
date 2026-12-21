@@ -110,10 +110,10 @@ jobs:
           cache.setdefault("matches", {}).update(seeded)
           cache["schemaVersion"] = 1
           cache["updatedAt"] = datetime.now(timezone.utc).isoformat()
-          cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           Path("artifacts").mkdir(exist_ok=True)
           Path("artifacts/musicbrainz-spotify-relationships.json").write_text(
-              json.dumps({"releaseLookups": len(release_reports), "recordingLinksFound": len(seeded), "releases": release_reports}, ensure_ascii=False, indent=2) + "\\n",
+              json.dumps({"releaseLookups": len(release_reports), "recordingLinksFound": len(seeded), "releases": release_reports}, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8")
           print(f"MusicBrainz batch: {len(release_reports)} release lookups; {len(seeded)} recording-level Spotify links.")
           db.close()
@@ -144,7 +144,7 @@ jobs:
           report = {"tracks": len(records), "spotifyStatusCounts": counts,
                     "matchedTrackIds": [{"title": r["title"], "trackId": r["spotify"].get("trackId"), "url": r["spotify"].get("url")}
                                         for r in records if (r.get("spotify") or {}).get("status") == "matched"]}
-          Path("artifacts/spotify-pilot-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          Path("artifacts/spotify-pilot-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print(json.dumps(report, ensure_ascii=False, indent=2))
           if len(records) != 25:
               raise SystemExit(f"Expected exactly 25 pilot recordings, found {len(records)}.")
