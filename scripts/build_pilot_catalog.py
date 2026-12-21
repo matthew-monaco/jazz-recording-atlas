@@ -263,7 +263,7 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
             if not releases:
                 break
             for hit in releases:
-                if norm(hit.get("title")) != norm(title):
+                if not release_title_matches(hit, album):
                     continue
                 if not artist_credit_matches(hit.get("artist-credit") or [], artist):
                     continue
@@ -284,7 +284,7 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
         })
         candidates = []
         for hit in result.get("releases", []) or []:
-            if norm(hit.get("title")) != norm(title):
+            if not release_title_matches(hit, album):
                 continue
             if not artist_credit_matches(hit.get("artist-credit") or [], artist):
                 continue
