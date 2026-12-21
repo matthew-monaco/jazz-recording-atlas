@@ -502,8 +502,16 @@ def main():
                     rec_groups=recording_section_groups(wikitext)
                     if rec_groups:
                         for g in rec_groups:
-                            g["personnel"]=roster
-                            g["date_source_id"]="wikipedia"; g["date_source_url"]=page.get("canonicalurl") or album["source_page"]
+                            matching_personnel=next((pg for pg in p_groups if pg.get("date")==g.get("date") and pg.get("personnel")),None)
+                            g["personnel"]=matching_personnel["personnel"] if matching_personnel else roster
+                            if matching_personnel:
+                                g["locator"]=(g.get("locator","Recording section")+"; "+matching_personnel.get("locator","Personnel section"))
+                            g["source_id"]="wikipedia"; g["source_url"]=page.get("canonicalurl") or album["source_page"]
+                            g["personnel_status"]="candidate"; g["confidence"]="medium"
+                            g["match_status"]="candidate"; g["date_source_id"]="wikipedia"
+                            g["date_source_url"]=page.get("canonicalurl") or album["source_page"]
+                            g["date_source_status"]="candidate"; g["date_source_confidence"]="medium"
+                            g["match_rationale"]="Recording section explicitly associates track titles with a date; personnel section supplies session roster."
                             groups.append(g)
                     else:
                         explicit=[g for g in p_groups if g.get("track_numbers")]
