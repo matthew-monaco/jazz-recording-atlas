@@ -6,6 +6,10 @@ Planned sources are explicit targets, not claims of existing integration.
 
 SOURCE_STATUS = {
     "musicbrainz-core": {"name": "MusicBrainz", "status": "integrated"},
+    "wikipedia-article-sections": {"name": "Wikipedia article sections and cited references", "status": "integrated"},
+    "jazzdisco-sessionography": {"name": "Jazzdisco sessionographies", "status": "planned"},
+    "rudy-van-gelder-discography": {"name": "Rudy Van Gelder Discography", "status": "planned"},
+    "original-liner-notes": {"name": "Original album liner notes and archival booklets", "status": "planned"},
     "jazz-trio-database": {"name": "Jazz Trio Database", "status": "integrated"},
     "discogs-data-dump": {"name": "Discogs", "status": "integrated"},
     "wikidata-structured-data": {"name": "Wikidata", "status": "integrated"},
@@ -22,16 +26,19 @@ SOURCE_STATUS = {
 # field; in particular Discogs release dates are not recording-session dates.
 FIELD_SOURCE_PRIORITY = {
     "recordingDate": [
-        "jazz-trio-database", "musicbrainz-core", "sessionography", "liner-notes",
+        "jazz-trio-database", "musicbrainz-core", "wikipedia-article-sections",
+        "jazzdisco-sessionography", "rudy-van-gelder-discography", "original-liner-notes",
     ],
     "recordingLocation": [
-        "jazz-trio-database", "sessionography", "liner-notes", "label-catalogue",
+        "jazz-trio-database", "wikipedia-article-sections", "jazzdisco-sessionography",
+        "rudy-van-gelder-discography", "original-liner-notes", "label-catalogue",
     ],
     "recordingVenueOrStudio": [
         "jazz-trio-database", "sessionography", "liner-notes", "label-catalogue",
     ],
     "performerCredits": [
-        "jazz-trio-database", "sessionography", "liner-notes", "discogs-data-dump",
+        "jazz-trio-database", "wikipedia-article-sections", "jazzdisco-sessionography",
+        "rudy-van-gelder-discography", "original-liner-notes", "discogs-data-dump",
     ],
     "instrumentCredits": [
         "jazz-trio-database", "sessionography", "liner-notes", "discogs-data-dump",
