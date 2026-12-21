@@ -2,7 +2,7 @@ import json
 import sqlite3
 import unittest
 
-from scripts.enrich_pilot_hierarchical import personnel_lines
+from scripts.enrich_pilot_hierarchical import personnel_lines, parse_recorded_period
 from scripts.build_pilot_catalog import ensure_provisional_recording
 
 
@@ -28,6 +28,12 @@ class HierarchicalPilotEnrichmentTests(unittest.TestCase):
 """
         rows, _ = personnel_lines(text)
         self.assertEqual([row["name"] for row in rows], ["Art Blakey", "Bobby Timmons"])
+
+    def test_multi_session_periods_are_reduced_to_year_precision(self):
+        self.assertEqual(parse_recorded_period("March 2 and April 22, 1959"), ("1959", "year"))
+        self.assertEqual(parse_recorded_period("June 25, July 1, and August 18, 1959"), ("1959", "year"))
+        self.assertEqual(parse_recorded_period("May 4–5, 1959 December 2, 1959"), ("1959", "year"))
+        self.assertEqual(parse_recorded_period("October 30, 1958"), ("1958-10-30", "day"))
 
     def test_provisional_performance_has_no_fabricated_musicbrainz_id(self):
         db = sqlite3.connect(":memory:")
