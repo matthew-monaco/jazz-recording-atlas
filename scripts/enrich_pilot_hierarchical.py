@@ -641,6 +641,7 @@ def main():
                     composer_source_id=composer_source.get("source_id","wikipedia")
                     composer_source_url=composer_source.get("url") or page.get("canonicalurl") or album["source_page"]
                     composer_status=composer_source.get("status","candidate")
+                    composer_assertion_status="accepted" if composer_status=="verified" else composer_status
                     composer_confidence=composer_source.get("confidence","medium")
                     for track_title,composer_names in album["track_composers"].items():
                         target_tracks=[t for t in tracks if norm(t["track_title"])==norm(track_title) and t["recording_id"]]
@@ -678,7 +679,7 @@ def main():
                                     (stable_id("composer-source",f"{work_id}:{composer_name}:{composer_source_id}"),
                                      "work",work_id,composer_name,composer_source_id,composer_source_url,
                                      composer_source.get("locator","Track-by-track composition credits"),
-                                     composer_confidence,composer_status,
+                                     composer_confidence,composer_assertion_status,
                                      "Composer attribution stated in the record label's official album feature."))
                 if roster:
                     roster_source_id=specialist_session.get("source_id") if specialist_session else (
@@ -687,7 +688,9 @@ def main():
                     roster_source_url=specialist_session.get("source_url") if specialist_session else (
                         album.get("track_session_source",{}).get("personnel_source_url") or
                         album.get("track_session_source",{}).get("url") or page.get("canonicalurl") or album["source_page"])
-                    roster_locator=specialist_session.get("locator") if specialist_session else (album.get("track_session_source",{}).get("locator") or "Personnel section")
+                    roster_locator=specialist_session.get("locator") if specialist_session else (album.get("track_session_source",{}).get("personnel_locator") or "Personnel section")
+                    roster_source_status=specialist_session.get("personnel_status","verified") if specialist_session else album.get("track_session_source",{}).get("personnel_status","candidate")
+                    roster_assertion_status="accepted" if roster_source_status=="verified" else roster_source_status
                     db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                          source_locator,confidence,assertion_status,notes)
@@ -696,7 +699,7 @@ def main():
                          "release",release_id,"personnel_roster",json.dumps(roster,ensure_ascii=False),
                          roster_source_id,roster_source_url,roster_locator,
                          specialist_session.get("confidence","high") if specialist_session else "medium",
-                         specialist_session.get("personnel_status","verified") if specialist_session else "candidate",
+                         roster_assertion_status,
                          json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"]},ensure_ascii=False)))
                 if label: db.execute("UPDATE release SET label=COALESCE(label,?) WHERE id=?",(label,release_id))
                 for field_name,value in (("recorded_period",recorded),("studio",studio),("producer",producer),("label",label)):
