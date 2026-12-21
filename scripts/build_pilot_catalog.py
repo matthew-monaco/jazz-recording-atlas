@@ -323,33 +323,46 @@ def main() -> None:
                 key = norm(row["title"])
                 if key in expected_by_title:
                     matched.setdefault(key, row)
-            release_year = str(release.get("date") or album["release_year"])[:4]
-            if release_year != str(album["release_year"]):
-                raise RuntimeError(f"{album['album']}: selected release year {release_year} conflicts with approved original year.")
+            release_is_original = album.get("musicbrainz_release_is_original", True)
+            actual_release_date = str(release.get("date") or "").strip() or None
+            if release_is_original and actual_release_date:
+                release_year = actual_release_date[:4]
+                if release_year != str(album["release_year"]):
+                    raise RuntimeError(f"{album['album']}: selected original release year {release_year} conflicts with approved original year.")
             import_release_appearance(db, release)
             release_id = stable_id("release", str(release["id"]))
-            db.execute(
-                """UPDATE release SET
-                     release_date=COALESCE(release_date,?),
-                     release_date_precision=CASE WHEN release_date IS NULL THEN 'year' ELSE release_date_precision END
-                   WHERE id=?""",
-                (str(album["release_year"]), release_id),
-            )
-            db.execute(
-                """INSERT OR IGNORE INTO source_assertion
-                   (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
-                    source_locator,confidence,assertion_status,notes)
-                   VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
-                (stable_id("pilot-original-release-year", str(release["id"])),
-                 "release", release_id, "original_release_year", str(album["release_year"]),
-                 album["source_page"], "Original album publication year",
-                 "Original-release year from the approved pilot manifest; only fills a missing year-precision release date."),
-            )
+            if actual_release_date:
+                db.execute(
+                    """UPDATE release SET
+                         release_date=COALESCE(release_date,?),
+                         release_date_precision=CASE WHEN release_date IS NULL THEN ? ELSE release_date_precision END
+                       WHERE id=?""",
+                    (actual_release_date, "day" if len(actual_release_date)==10 else "month" if len(actual_release_date)==7 else "year", release_id),
+                )
+            if release_is_original:
+                db.execute(
+                    """INSERT OR IGNORE INTO source_assertion
+                       (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                        source_locator,confidence,assertion_status,notes)
+                       VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
+                    (stable_id("pilot-original-release-year", str(release["id"])),
+                     "release", release_id, "original_release_year", str(album["release_year"]),
+                     album["source_page"], "Original album publication year",
+                     "Original-release year from the approved pilot manifest; not copied to a later reissue."),
+                )
             for expected_index, expected_title in enumerate(album["tracks"], start=1):
                 row = matched.get(norm(expected_title))
                 synthetic_track = row is None
                 recording = row["recording"] if row else None
                 match_note = None
+                if album["album"] == "Moanin'" and norm(expected_title) == norm("Moanin'") and recording and recording.get("id"):
+                    identity_detail = lookup_entity(client, "recording", str(recording["id"]), "releases")
+                    release_titles = [norm(x.get("title")) for x in identity_detail.get("releases", []) or []]
+                    if any("jazz on a summer s day" in title for title in release_titles):
+                        match_note = ("MusicBrainz recording identity also appears on the live film/soundtrack "
+                                      "Jazz on a Summer's Day; refusing to conflate that live performance "
+                                      "with the original studio-album track.")
+                        recording = None
                 if recording is None:
                     if not tracks:
                         match_note = ("Selected original MusicBrainz release has no tracklist; "
@@ -412,6 +425,12 @@ def main() -> None:
                      ("Provisional local performance identity; " + (match_note or "external recording identity not established."))
                      if provisional else "Canonical title normalized to the approved original-album track name; recording identity remains the MusicBrainz recording ID."),
                 )
+                if row is not None:
+                    # Preserve the reissue track appearance, but point it at the pilot's
+                    # local performance identity when MusicBrainz cannot safely identify it.
+                    source_track_id = stable_id("release-track", f"{release['id']}:{row['disc']}:{row['number']}")
+                    db.execute("UPDATE release_track SET recording_id=? WHERE id=?",
+                               (rid, source_track_id))
                 if synthetic_track:
                     release_id = stable_id("release", str(release["id"]))
                     used = {x[0] for x in db.execute(
