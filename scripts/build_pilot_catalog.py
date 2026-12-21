@@ -95,8 +95,8 @@ def lookup_entity(client: MusicBrainzClient, entity: str, mbid: str, includes: s
     recording identity and let the next source tier supply performer/session data.
     Release lookups remain required and fail closed.
     """
-    attempts = min(client.max_retries + 1, 3) if optional else client.max_retries + 1
-    timeout = 15 if optional else 45
+    attempts = min(client.max_retries + 1, 2) if optional else client.max_retries + 1
+    timeout = 10 if optional else 45
     for attempt in range(attempts):
         wait = client.pause - (time.monotonic() - client.last_request)
         if wait > 0:
@@ -116,7 +116,7 @@ def lookup_entity(client: MusicBrainzClient, entity: str, mbid: str, includes: s
                         return {"id": mbid}
                     response.raise_for_status()
                 retry_after = client._retry_after(response)
-                delay = retry_after if retry_after is not None else min(30.0, 2.0 ** attempt)
+                delay = retry_after if retry_after is not None else min(5.0, 2.0 ** attempt)
                 time.sleep(max(client.pause, delay) + random.uniform(0, 0.25))
                 continue
             response.raise_for_status()
