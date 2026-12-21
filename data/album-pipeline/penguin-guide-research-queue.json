@@ -2521,14 +2521,240 @@
       "artist": "Eddie Condon",
       "album": "Eddie Condon 1927-1938",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "note": "Eddie Condon 1927-1938 is a multi-year historical compilation spanning many sessions and personnel lineups, not a single original album. A reliable manifest requires establishing the exact compilation edition and disc-by-disc scope, then resolving each performance/session and track-specific personnel/composers. Do not assign a blanket band lineup or treat this as one original-era release.",
+        "evidence": [
+          "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+        ],
+        "blockers": [
+          "Exact intended compilation edition, catalogue number, disc count and complete track scope not yet identified.",
+          "Multi-session recording identities and track-specific personnel/composer credits require dedicated batch research.",
+          "Spotify compilation and unique track mappings not verified."
+        ],
+        "next_action": "Revisit with a compilation-specific research workflow after the single-album backlog; no runnable manifest."
+      }
     },
     {
       "queue_position": 31,
       "artist": "Chris Connor",
       "album": "Chris Connor",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Chris Connor",
+          "artist": "Chris Connor",
+          "country": "United States",
+          "year": 1956,
+          "label": "Atlantic",
+          "catalog_number": "LP 1228",
+          "format": "12-inch mono LP",
+          "evidence": [
+            "https://www.jazzdisco.org/atlantic-records/discography-1956/",
+            "https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/50s/1956/CB-1956-05-05.pdf#page=19",
+            "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/56/Down-Beat-1956-05-16-23-10.pdf#page=22"
+          ],
+          "note": "Original mono Atlantic LP 1228, released 1956. Stereo SD 1228 followed in 1958 and has distinct vocal versions for some tracks; don't conflate the stereo programme with the original mono LP."
+        },
+        "original_programme": {
+          "count": 12,
+          "source": "https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/50s/1956/CB-1956-05-05.pdf#page=19",
+          "corroborating_sources": [
+            "https://www.jazzdiscography.com/Artists/Connor/ConnorRecordings.php",
+            "https://www.lpdiscography.com/?interpret=962&page=discography"
+          ],
+          "tracks": [
+            {
+              "title": "I Get a Kick Out of You",
+              "duration": "1:50",
+              "composer": "Cole Porter",
+              "session_date": "1956-01-23"
+            },
+            {
+              "title": "Something to Live for",
+              "duration": "3:13",
+              "composer": "Duke Ellington; Billy Strayhorn",
+              "session_date": "1956-01-19"
+            },
+            {
+              "title": "Get Out of Town",
+              "duration": "3:04",
+              "composer": "Cole Porter",
+              "session_date": "1956-02-08"
+            },
+            {
+              "title": "Where Are You?",
+              "duration": "3:32",
+              "composer": "Harold Adamson; Jimmy McHugh",
+              "session_date": "1956-01-23"
+            },
+            {
+              "title": "Anything Goes",
+              "duration": "2:11",
+              "composer": "Cole Porter",
+              "session_date": "1956-02-08"
+            },
+            {
+              "title": "When the Wind Was Green",
+              "duration": "3:24",
+              "composer": "Don Hunt; Henry Stinson",
+              "session_date": "1956-01-19"
+            },
+            {
+              "title": "He Was Too Good to Me",
+              "duration": "3:41",
+              "composer": "Richard Rodgers; Lorenz Hart",
+              "session_date": "1956-01-19"
+            },
+            {
+              "title": "You Make Me Feel So Young",
+              "duration": "2:46",
+              "composer": "Joseph Myrow; Mack Gordon",
+              "session_date": "1956-02-08"
+            },
+            {
+              "title": "Ev'rytime",
+              "duration": "3:47",
+              "composer": "Ralph Blane; Hugh Martin",
+              "session_date": "1956-01-23"
+            },
+            {
+              "title": "Way Out There",
+              "duration": "2:27",
+              "composer": "George Wallington; Buddy Goodman",
+              "session_date": "1956-02-08"
+            },
+            {
+              "title": "My April Heart",
+              "duration": "2:41",
+              "composer": "Buddy Goodman; George Wallington",
+              "session_date": "1956-01-19"
+            },
+            {
+              "title": "Almost Like Being in Love",
+              "duration": "2:09",
+              "composer": "Frederick Loewe; Alan Jay Lerner",
+              "session_date": "1956-01-23"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/atlantic-records/discography-1956/",
+          "sessions": [
+            {
+              "date": "1956-01-19",
+              "tracks": [
+                "Something to Live for",
+                "When the Wind Was Green",
+                "He Was Too Good to Me",
+                "My April Heart"
+              ],
+              "personnel": "Chris Connor vocals; 19-piece orchestra conducted by Ralph Burns; full personnel roster still needs primary-source confirmation."
+            },
+            {
+              "date": "1956-01-23",
+              "tracks": [
+                "I Get a Kick Out of You",
+                "Where Are You?",
+                "Ev'rytime",
+                "Almost Like Being in Love"
+              ],
+              "members": [
+                {
+                  "name": "Chris Connor",
+                  "instrument": "vocals"
+                },
+                {
+                  "name": "John Lewis",
+                  "instrument": "piano"
+                },
+                {
+                  "name": "Barry Galbraith",
+                  "instrument": "guitar"
+                },
+                {
+                  "name": "Oscar Pettiford",
+                  "instrument": "bass"
+                },
+                {
+                  "name": "Connie Kay",
+                  "instrument": "drums"
+                }
+              ]
+            },
+            {
+              "date": "1956-02-08",
+              "tracks": [
+                "Get Out of Town",
+                "Anything Goes",
+                "You Make Me Feel So Young",
+                "Way Out There"
+              ],
+              "members": [
+                {
+                  "name": "Chris Connor",
+                  "instrument": "vocals"
+                },
+                {
+                  "name": "Nick Travis",
+                  "instrument": "trumpet"
+                },
+                {
+                  "name": "Ray Beckenstein",
+                  "instrument": "alto saxophone"
+                },
+                {
+                  "name": "Sam Markowitz",
+                  "instrument": "alto saxophone"
+                },
+                {
+                  "name": "Zoot Sims",
+                  "instrument": "tenor saxophone"
+                },
+                {
+                  "name": "Al Young",
+                  "instrument": "tenor saxophone"
+                },
+                {
+                  "name": "Danny Bank",
+                  "instrument": "baritone saxophone"
+                },
+                {
+                  "name": "Moe Wechsler",
+                  "instrument": "piano"
+                },
+                {
+                  "name": "Barry Galbraith",
+                  "instrument": "guitar"
+                },
+                {
+                  "name": "Milt Hinton",
+                  "instrument": "bass"
+                },
+                {
+                  "name": "Osie Johnson",
+                  "instrument": "drums"
+                }
+              ]
+            }
+          ]
+        },
+        "spotify": {
+          "status": "exact album URI and twelve unique track IDs not verified",
+          "evidence": [
+            "https://open.spotify.com/search/Chris%20Connor%20Atlantic%201228"
+          ],
+          "note": "Apple Music exposes a 12-song 2005 Atlantic digital issue but its accessible page does not establish whether its programme is the exact original mono LP master. Verify Spotify's track versions against the mono LP; beware distinct stereo vocal versions and later digital bonus material."
+        },
+        "blockers": [
+          "Verify exact Spotify album/track IDs and confirm the Spotify recordings correspond to the original mono LP versions.",
+          "Fully identify the 19-piece Ralph Burns orchestra for the four January 19 tracks from reliable personnel evidence."
+        ],
+        "next_action": "Resolve mono LP Spotify mappings and source the January 19 orchestra roster before manifest creation."
+      }
     },
     {
       "queue_position": 32,
