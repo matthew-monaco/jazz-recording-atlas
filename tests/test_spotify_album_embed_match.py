@@ -12,6 +12,9 @@ class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
         self.assertEqual(normalized_track_title("Waltz for Debby (take 2)"), "waltz for debby")
         self.assertEqual(normalized_track_title("Detour Ahead (take 2)"), "detour ahead")
         self.assertEqual(normalized_track_title("My Romance (take 1)"), "my romance")
+        self.assertEqual(normalized_track_title("Blue Seven"), "blue 7")
+        self.assertEqual(normalized_track_title("Better Get Hit In Your Soul - Instrumental"), "better git it in your soul")
+        self.assertEqual(normalized_track_title("Self-Portrait In Three Colours"), "self portrait in three colors")
 
     def test_extracts_track_id_title_artist_and_duration_from_embed_state(self):
         payload = {
