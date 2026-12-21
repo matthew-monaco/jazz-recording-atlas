@@ -244,3 +244,4 @@ CREATE TABLE IF NOT EXISTS release_family_member (
 );
 CREATE INDEX IF NOT EXISTS idx_release_family_original ON release_family(original_release_id);
 CREATE INDEX IF NOT EXISTS idx_release_family_member_release ON release_family_member(release_id,review_status);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_release_family_member_unique_release ON release_family_member(release_id);
