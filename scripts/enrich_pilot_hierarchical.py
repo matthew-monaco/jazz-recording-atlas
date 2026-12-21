@@ -349,13 +349,25 @@ def main():
                   "linkedTracks":0,"trackLevelCredits":0,"unlinkedTracks":[],"status":"ok"}
             try:
                 title=unquote(album["source_page"].split("/wiki/")[-1]).replace("_"," ")
-                page,rev,wikitext=fetch_page(wiki,title)
-                roster,locators=personnel_lines(wikitext)
-                p_groups=personnel_section_groups(wikitext)
+                specialist_session=None
+                try:
+                    page,rev,wikitext=fetch_page(wiki,title)
+                    report["summary"]["pagesProcessed"]+=1
+                except Exception:
+                    if album.get("session_source",{}).get("source_id")!="rudyvangelder": raise
+                    page={"title":album["album"],"pageid":0,"canonicalurl":album["session_source"]["url"]}
+                    rev={"revid":0,"timestamp":None}; wikitext=""
+                if album.get("session_source",{}).get("source_id")=="rudyvangelder":
+                    specialist_session=fetch_rvg_session(wiki,album["session_source"]["url"],album)
+                    roster=specialist_session["personnel"]
+                    locators=[specialist_session["locator"]]
+                    p_groups=[]
+                else:
+                    roster,locators=personnel_lines(wikitext)
+                    p_groups=personnel_section_groups(wikitext)
                 item.update({"pageTitle":page.get("title"),"pageId":page.get("pageid"),"revisionId":rev.get("revid"),
                              "revisionTimestamp":rev.get("timestamp"),"personnelSectionLocators":locators,
                              "personnel":roster})
-                report["summary"]["pagesProcessed"]+=1
                 report["summary"]["personnelEntries"]+=len(roster)
 
                 if album.get("original_release"):
@@ -367,6 +379,9 @@ def main():
                     candidates=db.execute("SELECT id FROM release WHERE musicbrainz_release_id=?",(pinned_mbid,)).fetchall() if pinned_mbid else []
                     release_id=candidates[0]["id"] if len(candidates)==1 else None
                 recorded=None; studio=None; label=None; producer=None
+                if specialist_session:
+                    recorded=specialist_session["date"]; studio=specialist_session["location"]
+                    label=specialist_session["label"]; producer=specialist_session["producer"]
                 for template in mwparserfromhell.parse(wikitext).filter_templates(recursive=True):
                     if norm(str(template.name)) in ("infobox album","infobox musical album"):
                         for param in template.params:
@@ -403,24 +418,18 @@ def main():
                                 "locator":source_info.get("locator","Track/date mapping from cited source"),
                                 "date_source_id":source_info.get("source_id","time-out-booklet"),
                                 "date_source_url":source_info.get("url"),
-                                "source_id":"wikipedia",
-                                "source_url":page.get("canonicalurl") or album["source_page"],
+                                "source_id":source_info.get("personnel_source_id","wikipedia"),
+                                "source_url":source_info.get("personnel_source_url") or page.get("canonicalurl") or album["source_page"],
                                 "date_source_confidence":source_info.get("confidence","medium"),
                                 "date_source_status":source_info.get("match_status","candidate"),
                                 "match_status":source_info.get("match_status","candidate"),
                                 "match_rationale":"Cited booklet or official source explicitly maps original-program track titles to session dates.",
                                 "confidence":source_info.get("confidence","medium"),
                                 "personnel_status":source_info.get("match_status","candidate")})
-                elif album.get("session_source",{}).get("source_id")=="rudyvangelder":
-                    try:
-                        specialist=fetch_rvg_session(wiki,album["session_source"]["url"],album)
-                        groups.append(specialist)
-                        item["specialistSource"]={"sourceId":specialist["source_id"],"url":specialist["source_url"],
-                                                  "locator":specialist["locator"],"date":specialist["date"]}
-                    except Exception as exc:
-                        item.setdefault("specialistSourceErrors",[]).append(
-                            f"{album['session_source']['url']}: {type(exc).__name__}: {exc}")
-                        groups=[]
+                elif specialist_session:
+                    groups.append(specialist_session)
+                    item["specialistSource"]={"sourceId":specialist_session["source_id"],"url":specialist_session["source_url"],
+                                              "locator":specialist_session["locator"],"date":specialist_session["date"]}
                 else:
                     rec_groups=recording_section_groups(wikitext)
                     if rec_groups:
@@ -556,13 +565,18 @@ def main():
                         "matchStatus":group.get("match_status","candidate")})
                     report["summary"]["sessionGroups"]+=1
                 if roster:
+                    roster_source_id=specialist_session.get("source_id") if specialist_session else (album.get("track_session_source",{}).get("personnel_source_id") or "wikipedia")
+                    roster_source_url=specialist_session.get("source_url") if specialist_session else (album.get("track_session_source",{}).get("personnel_source_url") or page.get("canonicalurl") or album["source_page"])
+                    roster_locator=specialist_session.get("locator") if specialist_session else (album.get("track_session_source",{}).get("locator") or "Personnel section")
                     db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                          source_locator,confidence,assertion_status,notes)
-                        VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
-                        (stable_id("wiki-personnel-roster",f"{page['pageid']}:{rev['revid']}"),
+                        VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                        (stable_id("personnel-roster",f"{roster_source_id}:{release_id}:{page['pageid']}:{rev['revid']}"),
                          "release",release_id,"personnel_roster",json.dumps(roster,ensure_ascii=False),
-                         source_url,"Personnel section",
+                         roster_source_id,roster_source_url,roster_locator,
+                         specialist_session.get("confidence","high") if specialist_session else "medium",
+                         specialist_session.get("personnel_status","verified") if specialist_session else "candidate",
                          json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"]},ensure_ascii=False)))
                 if label: db.execute("UPDATE release SET label=COALESCE(label,?) WHERE id=?",(label,release_id))
                 for field_name,value in (("recorded_period",recorded),("studio",studio),("producer",producer),("label",label)):
