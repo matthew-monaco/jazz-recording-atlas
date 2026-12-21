@@ -407,17 +407,50 @@ def non_original_reference_has_documented_original(album: dict[str, Any]) -> boo
     )
 
 
+def musicbrainz_unlisted_track_overrides_are_valid(
+    album: dict[str, Any], missing_track_titles: list[str],
+) -> bool:
+    """Require independent title, slot, duration, composer, and personnel evidence for every MB gap."""
+    overrides = album.get("musicbrainz_unlisted_track_overrides") or {}
+    if set(overrides) != set(missing_track_titles) or not missing_track_titles:
+        return False
+    duration_overrides = album.get("duration_overrides") or {}
+    composer_overrides = album.get("composer_overrides") or {}
+    personnel_overrides = album.get("session_personnel_by_track") or {}
+    for title in missing_track_titles:
+        override = overrides.get(title) or {}
+        try:
+            expected_position = album.get("tracks", []).index(title) + 1
+            track_number = int(override.get("track_number") or 0)
+            duration_ms = int(override.get("duration_ms") or 0)
+        except (ValueError, TypeError):
+            return False
+        if (
+            not override.get("source_id") or not override.get("source_url")
+            or not override.get("source_locator")
+            or track_number != expected_position or duration_ms <= 0
+            or title not in duration_overrides
+            or title not in composer_overrides
+            or title not in personnel_overrides
+        ):
+            return False
+    return True
+
+
 def pinned_reference_release_is_usable(
     detail: dict[str, Any], album: dict[str, Any], pinned_id: str,
     title_ok: bool, artist_ok: bool, coverage: int,
+    missing_track_titles: list[str],
 ) -> bool:
-    """A pinned reissue may supply track IDs, never the canonical original-edition identity."""
+    """A pinned reissue supplies track IDs; source-backed MB gaps remain provisional."""
+    complete_coverage = coverage == len(album.get("tracks") or [])
+    explicit_gap_coverage = musicbrainz_unlisted_track_overrides_are_valid(album, missing_track_titles)
     return bool(
         detail.get("id") == pinned_id
         and not album.get("musicbrainz_release_is_original", True)
         and non_original_reference_has_documented_original(album)
         and title_ok and artist_ok
-        and coverage == len(album.get("tracks") or [])
+        and (complete_coverage or explicit_gap_coverage)
     )
 
 
@@ -440,12 +473,14 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
         coverage = len(expected & pinned_titles)
         missing_track_titles = [title for title in album["tracks"] if norm(title) not in pinned_titles]
         if pinned_reference_release_is_usable(
-            detail, album, str(pinned_id), pinned_title_ok, pinned_artist_ok, coverage
+            detail, album, str(pinned_id), pinned_title_ok, pinned_artist_ok,
+            coverage, missing_track_titles
         ):
             print(
                 f"Validated pinned MusicBrainz release {pinned_id} for {title} as a tracklist reference only: "
                 f"{coverage}/{len(expected)} original-program tracks; canonical original LP is represented "
-                "separately from source-backed manifest metadata."
+                "separately from source-backed manifest metadata; "
+                f"{len(missing_track_titles)} missing MusicBrainz track(s) will remain explicitly provisional."
             )
             return detail
         original = album.get("original_release") if album.get("musicbrainz_release_is_original") else None
