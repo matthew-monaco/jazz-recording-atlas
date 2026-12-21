@@ -43,6 +43,16 @@ def field_evidence_for(db: sqlite3.Connection, entity_type: str, entity_id: str,
     return result
 
 
+def evidence_confidence(evidence: list[dict], field: str, value: str | None) -> str:
+    if not value:
+        return "unknown"
+    matching=[item for item in evidence if item.get("field")==field and item.get("value")==value]
+    accepted=[item for item in matching if item.get("status")=="accepted"]
+    pool=accepted or matching
+    rank={"unknown":0,"low":1,"medium":2,"high":3}
+    return max((item.get("confidence","unknown") for item in pool),key=lambda x:rank.get(x,0),default="unknown")
+
+
 def life_dates(birth: str | None, death: str | None) -> str:
     if not birth and not death:
         return ""
@@ -512,9 +522,10 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
             )
         ]
 
+        recording_field_evidence=field_evidence_for(db, "recording", row["id"])
         output.append({
             "id": row["id"],
-            "fieldEvidence": field_evidence_for(db, "recording", row["id"]),
+            "fieldEvidence": recording_field_evidence,
             "releaseAppearances": release_appearances,
             "externalIdentifiers": external_identifiers,
             "title": row["canonical_title"],
@@ -525,7 +536,7 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
             },
             "earliestReleaseDate": {
                 "value": row["earliest_release_date"], "precision": row["earliest_release_precision"],
-                "confidence": "unknown",
+                "confidence": evidence_confidence(recording_field_evidence,"earliest_release_date",row["earliest_release_date"]),
             },
             "groupName": " · ".join(dict.fromkeys(group_names)) or None,
             "artistCredits": artist_credits, "label": row["label"],
