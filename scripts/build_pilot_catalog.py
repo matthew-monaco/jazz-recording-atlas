@@ -575,28 +575,39 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
         str(x.get("id") or ""),
     ))
     expected = {norm(track) for track in album["tracks"]}
+    expected_by_title = {norm(track): track for track in album["tracks"]}
+    for canonical_title, variants in (album.get("track_title_aliases") or {}).items():
+        if canonical_title in album["tracks"]:
+            for variant in variants:
+                expected_by_title[norm(variant)] = canonical_title
     evaluated = []
     for hit in candidates[:40]:
         detail = lookup_entity(client, "release", str(hit["id"]), "recordings+media+labels+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels")
         if detail.get("id") != hit.get("id"):
             continue
         rows = release_tracks(detail)
-        mapping = {norm(row["title"]): str((row["recording"] or {}).get("id") or "")
-                   for row in rows if norm(row["title"]) in expected}
+        mapping = {}
+        for row in rows:
+            canonical_title = expected_by_title.get(norm(row["title"]))
+            if canonical_title:
+                mapping[norm(canonical_title)] = str((row["recording"] or {}).get("id") or "")
         coverage = len(set(mapping) & expected)
+        missing_titles = [track for track in album["tracks"] if norm(track) not in mapping]
         metadata_score,metadata_matches=original_release_metadata_score(
             detail,album.get("original_release") if album.get("musicbrainz_release_is_original") else {})
         evaluated.append((coverage,metadata_score,metadata_matches,mapping,hit,detail))
         print(f"MusicBrainz release candidate {hit.get('id')} {hit.get('date')} {hit.get('country')} "
               f"catalogs={[x.get('catalog-number') for x in detail.get('label-info',[]) or []]} "
               f"formats={[x.get('format') for x in detail.get('media',[]) or []]} "
-              f"coverage={coverage}/{len(expected)} original-metadata={metadata_matches}")
+              f"coverage={coverage}/{len(expected)} missing-original-program-titles={missing_titles} "
+              f"original-metadata={metadata_matches}")
     if not evaluated:
         raise RuntimeError(f"No readable MusicBrainz release tracklist for {title}.")
     best_coverage = max(item[0] for item in evaluated)
     best = [item for item in evaluated if item[0] == best_coverage]
     if best_coverage < len(expected):
-        raise RuntimeError(f"No MusicBrainz release candidate contains the complete expected original-program tracklist for {title}: best coverage {best_coverage}/{len(expected)}. Refusing a partial or potentially wrong release.")
+        best_missing = [track for track in album["tracks"] if norm(track) not in best[0][3]]
+        raise RuntimeError(f"No MusicBrainz release candidate contains the complete expected original-program tracklist for {title}: best coverage {best_coverage}/{len(expected)}, missing titles={best_missing}. Refusing a partial or potentially wrong release.")
     if album.get("musicbrainz_release_is_original") and album.get("original_release"):
         best_metadata_score=max(item[1] for item in best)
         best=[item for item in best if item[1]==best_metadata_score]
