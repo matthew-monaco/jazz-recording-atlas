@@ -63,6 +63,13 @@ def manifest_title_aliases(album_spec: dict[str, Any], canonical_title: str) -> 
     return aliases
 
 
+def manifest_artist_names(recording_artist_names: str | None, album_spec: dict[str, Any]) -> list[str]:
+    """Add only explicitly supplied artist-name aliases for this album."""
+    names = [norm(x.strip()) for x in (recording_artist_names or "").split(",") if x.strip()]
+    names.extend(norm(str(x)) for x in album_spec.get("spotify_artist_aliases", []) if str(x).strip())
+    return list(dict.fromkeys(names))
+
+
 class ScriptParser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -206,7 +213,7 @@ def main():
             title_aliases = manifest_title_aliases(album_spec, row["canonical_title"])
             accepted_titles = title_match_set(row["canonical_title"], title_aliases)
             title_matches = [x for x in candidates if normalized_track_title(x["name"]) in accepted_titles]
-            artist_names = [norm(x.strip()) for x in (row["artist_names"] or "").split(",") if x.strip()]
+            artist_names = manifest_artist_names(row["artist_names"], album_spec)
             compatible = []
             for item in title_matches:
                 candidate_artists = item.get("artists") or []
