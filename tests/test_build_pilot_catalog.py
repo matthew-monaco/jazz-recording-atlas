@@ -82,7 +82,7 @@ class PilotCatalogTests(unittest.TestCase):
         import_manifest_composer_override(db, "recording-1", album, "Gerkin for Perkin", override)
         credit = db.execute("SELECT role,source_status FROM work_credit").fetchone()
         assertion = db.execute("SELECT source_id,assertion_status,source_locator FROM source_assertion").fetchone()
-        composer_source = db.execute("SELECT source_id,source_type FROM source WHERE id='boxset-booklet'").fetchone()
+        composer_source = db.execute("SELECT id,source_type FROM source WHERE id='boxset-booklet'").fetchone()
         external_id_source = db.execute("SELECT source_id FROM external_identifier").fetchone()
         self.assertEqual(tuple(credit), ("composer", "verified"))
         self.assertEqual(tuple(assertion), ("boxset-booklet", "accepted", "Disc 9, track 1"))
