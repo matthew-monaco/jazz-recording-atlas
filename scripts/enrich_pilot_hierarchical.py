@@ -237,9 +237,9 @@ def recording_section_groups(wikitext):
         headings=section.filter_headings()
         if not headings or clean(headings[0].title).casefold()!="recording": continue
         value=clean(str(section))
-        default_year_match=re.search(r"\\b(18|19|20)\\d{2}\\b",value)
+        default_year_match=re.search(r"\b(18|19|20)\d{2}\b",value)
         default_year=default_year_match.group(0) if default_year_match else None
-        date_pattern=re.compile(r"\\b(?:On|and on)\\s+([A-Z][a-z]+)\\s+(\\d{1,2})(?:,\\s*(\\d{4}))?",re.I)
+        date_pattern=re.compile(r"\b(?:On|and on)\s+([A-Z][a-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?",re.I)
         matches=list(date_pattern.finditer(value))
         for index,match in enumerate(matches):
             year=match.group(3) or default_year
@@ -250,8 +250,8 @@ def recording_section_groups(wikitext):
             if "track" not in segment.casefold() or "recorded" not in segment.casefold(): continue
             titles=re.findall(r'["“]([^"”]+)["”]',segment)
             if titles:
-                out.append({"date":date,"track_titles":titles,"track_numbers":[],"personnel":[],
-                            "locator":"Recording section; "+date})
+                out.append({"date":date,"track_titles":titles,"track_numbers":[],
+                            "personnel":[],"locator":"Recording section; "+date})
     return out
 
 def applies_to_track(entry, track_title):
