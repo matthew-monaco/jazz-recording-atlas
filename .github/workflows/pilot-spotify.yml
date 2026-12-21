@@ -1,11 +1,19 @@
 name: Match Spotify IDs for Four-Album Pilot
 on:
+  push:
+    branches: [feat/spotify-playback-four-album-pilot]
+    paths:
+      - ".github/workflows/pilot-spotify.yml"
+      - "scripts/spotify_public_match.py"
+      - "scripts/spotify_match.py"
+      - "src/catalog-shards/recordings-000.json"
   pull_request:
     branches: [main]
     paths:
       - ".github/workflows/pilot-spotify.yml"
       - "data/pilot-albums.json"
-      - "scripts/spotify_match.py"\n      - "scripts/spotify_public_match.py"
+      - "scripts/spotify_match.py"
+      - "scripts/spotify_public_match.py"
       - "scripts/build_pilot_catalog.py"
       - "scripts/export_site.py"
 permissions:
@@ -17,7 +25,7 @@ jobs:
   match:
     if: (github.event_name == 'push' && github.ref == 'refs/heads/feat/spotify-playback-four-album-pilot') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,7 +37,7 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Run pipeline tests
         run: python -m unittest discover -s tests -v
-      - name: Load the published 25-track pilot into an isolated Spotify matcher database
+      - name: Load the published 25-track pilot into an isolated matcher database
         run: |
           python - <<'PY'
           import json, sqlite3
@@ -62,188 +70,84 @@ jobs:
           db.close()
           print("Prepared isolated matcher database for exactly 25 published pilot tracks.")
           PY
-      - name: Batch-read Spotify URL relationships from the four MusicBrainz releases
+      - name: Batch-read Spotify URL relationships from MusicBrainz
         run: |
           python - <<'PY'
           import json, re, sqlite3, time
           from pathlib import Path
           from datetime import datetime, timezone
           import requests
-
           manifest = json.loads(Path("data/pilot-albums.json").read_text(encoding="utf-8"))
           headers = {"User-Agent": "JazzRecordingAtlas/0.3 (https://github.com/matthew-monaco/jazz-recording-atlas)", "Accept": "application/json"}
           session = requests.Session()
-          found, release_reports = {}, []
+          found, reports = {}, []
           for album in manifest["albums"]:
               mbid = album["musicbrainz_release_id"]
-              url = f"https://musicbrainz.org/ws/2/release/{mbid}"
-              for attempt in range(6):
-                  try:
-                      response = session.get(url, params={"inc": "recordings+recording-level-rels+url-rels", "fmt": "json"}, headers=headers, timeout=45)
-                      if response.status_code in (429, 500, 502, 503, 504) and attempt < 5:
-                          retry_after = response.headers.get("Retry-After", "")
-                          try:
-                              delay = max(1.1, float(retry_after)) if retry_after else min(60, 5 * (2 ** attempt))
-                          except ValueError:
-                              delay = min(60, 5 * (2 ** attempt))
-                          print(f"MusicBrainz {response.status_code} for {album['album']}; retrying in {delay:.1f}s")
-                          time.sleep(delay)
-                          continue
-                      response.raise_for_status()
-                      payload = response.json()
-                      break
-                  except requests.RequestException:
-                      if attempt >= 5:
-                          raise
-                      delay = min(60, 5 * (2 ** attempt))
-                      print(f"MusicBrainz request failed for {album['album']}; retrying in {delay:.1f}s")
-                      time.sleep(delay)
-              album_links = []
-              def walk(node, recording_mbid=None):
-                  if isinstance(node, dict):
-                      rid = node.get("id") if node.get("relations") and node.get("title") else recording_mbid
-                      for key, value in node.items():
-                          if key in ("target", "resource") and isinstance(value, str) and "open.spotify.com/track/" in value:
-                              match = re.search(r"open\.spotify\.com/track/([A-Za-z0-9]{22})", value)
-                              if match and rid:
-                                  found[rid] = {"trackId": match.group(1), "url": f"https://open.spotify.com/track/{match.group(1)}"}
-                                  album_links.append({"recordingMbid": rid, "url": value})
-                          walk(value, rid)
-                  elif isinstance(node, list):
-                      for item in node:
-                          walk(item, recording_mbid)
+              response = session.get(f"https://musicbrainz.org/ws/2/release/{mbid}", params={"inc":"recordings+recording-level-rels+url-rels","fmt":"json"}, headers=headers, timeout=45)
+              response.raise_for_status()
+              payload = response.json()
+              links = []
               for medium in payload.get("media", []):
                   for track in medium.get("tracks", []):
                       recording = track.get("recording") or {}
-                      walk(recording, recording.get("id"))
-              release_reports.append({"album": album["album"], "releaseMbid": mbid, "spotifyRecordingLinks": album_links})
+                      rid = recording.get("id")
+                      for rel in recording.get("relations", []):
+                          resource = rel.get("url", {}).get("resource") or rel.get("target") or ""
+                          match = re.search(r"open\.spotify\.com/track/([A-Za-z0-9]{22})", resource)
+                          if rid and match:
+                              found[rid] = match.group(1)
+                              links.append({"recordingMbid":rid,"trackId":match.group(1)})
+              reports.append({"album":album["album"],"releaseMbid":mbid,"spotifyLinks":links})
               time.sleep(1.1)
           db = sqlite3.connect("data/pilot-spotify.sqlite3")
-          recording_mbids = [row[0] for row in db.execute("SELECT external_id FROM external_identifier WHERE entity_type='recording' AND namespace='musicbrainz-recording'").fetchall()]
-          batch_url_links = []
-          if recording_mbids:
-              query = "targetid:(" + " OR ".join(recording_mbids) + ") AND url:open.spotify.com/track"
-              for attempt in range(6):
-                  try:
-                      response = session.get("https://musicbrainz.org/ws/2/url", params={"query": query, "fmt": "json", "limit": 100, "inc": "recording-rels"}, headers=headers, timeout=45)
-                      if response.status_code in (429, 500, 502, 503, 504) and attempt < 5:
-                          retry_after = response.headers.get("Retry-After", "")
-                          try:
-                              delay = max(1.1, float(retry_after)) if retry_after else min(60, 5 * (2 ** attempt))
-                          except ValueError:
-                              delay = min(60, 5 * (2 ** attempt))
-                          print(f"MusicBrainz URL batch search returned {response.status_code}; retrying in {delay:.1f}s")
-                          time.sleep(delay)
-                          continue
-                      response.raise_for_status()
-                      url_payload = response.json()
-                      break
-                  except requests.RequestException:
-                      if attempt >= 5:
-                          raise
-                      delay = min(60, 5 * (2 ** attempt))
-                      print(f"MusicBrainz URL batch search failed; retrying in {delay:.1f}s")
-                      time.sleep(delay)
-              for url_entity in url_payload.get("urls", []):
-                  resource = url_entity.get("resource", "")
-                  match = re.search(r"open\.spotify\.com/track/([A-Za-z0-9]{22})", resource)
-                  if not match:
-                      continue
-                  for relation in url_entity.get("relations", []):
-                      recording = relation.get("recording") or {}
-                      rid = recording.get("id")
-                      if not rid and relation.get("target-type") == "recording":
-                          target = relation.get("target", "")
-                          if re.fullmatch(r"[0-9a-fA-F-]{36}", target):
-                              rid = target
-                      if rid in recording_mbids:
-                          found[rid] = {"trackId": match.group(1), "url": f"https://open.spotify.com/track/{match.group(1)}"}
-                          batch_url_links.append({"recordingMbid": rid, "url": resource})
-          seeded = {}
-          for mbid, link in found.items():
-              row = db.execute(
-                  "SELECT entity_id FROM external_identifier WHERE entity_type='recording' AND namespace='musicbrainz-recording' AND external_id=?",
-                  (mbid,),
-              ).fetchone()
-              if not row:
-                  continue
-              recording_id = row[0]
-              seeded[recording_id] = {
-                  "status": "matched", "trackId": link["trackId"], "uri": "spotify:track:" + link["trackId"],
-                  "url": link["url"], "score": 1.0, "matchedAt": datetime.now(timezone.utc).isoformat(),
-                  "query": "MusicBrainz recording-level Spotify URL relationship",
-                  "notes": "Exact Spotify track URL linked to this MusicBrainz recording via the selected release's recording-level URL relationships."
-              }
-          cache_path = Path("data/spotify-matches.json")
-          cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {"schemaVersion": 1, "matches": {}}
-          cache.setdefault("matches", {}).update(seeded)
-          cache["schemaVersion"] = 1
-          cache["updatedAt"] = datetime.now(timezone.utc).isoformat()
-          cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          for mbid, track_id in found.items():
+              row = db.execute("SELECT entity_id FROM external_identifier WHERE entity_type='recording' AND namespace='musicbrainz-recording' AND external_id=?", (mbid,)).fetchone()
+              if row:
+                  rid = row[0]
+                  cache_path = Path("data/spotify-matches.json")
+                  cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {"schemaVersion":1,"matches":{}}
+                  cache.setdefault("matches",{})[rid] = {"status":"matched","trackId":track_id,"uri":"spotify:track:"+track_id,"url":"https://open.spotify.com/track/"+track_id,"score":1.0,"matchedAt":datetime.now(timezone.utc).isoformat(),"query":"MusicBrainz recording-level Spotify URL relationship","notes":"Exact Spotify track URL linked to this MusicBrainz recording."}
+                  cache_path.write_text(json.dumps(cache,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           Path("artifacts").mkdir(exist_ok=True)
-          Path("artifacts/musicbrainz-spotify-relationships.json").write_text(
-              json.dumps({"releaseLookups": len(release_reports), "recordingLinksFound": len(seeded), "batchUrlSearchLinks": batch_url_links, "releases": release_reports}, ensure_ascii=False, indent=2) + "\n",
-              encoding="utf-8")
-          print(f"MusicBrainz batch: {len(release_reports)} release lookups; {len(seeded)} recording-level Spotify links.")
+          Path("artifacts/musicbrainz-spotify-relationships.json").write_text(json.dumps({"releaseLookups":len(reports),"linksFound":len(found),"releases":reports},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"MusicBrainz supplied {len(found)} recording-level Spotify links.")
           db.close()
           PY
-      - name: Match remaining tracks through Spotify public web search and verify track identity
+      - name: Match remaining tracks through Spotify public search
         run: python scripts/spotify_public_match.py --db data/pilot-spotify.sqlite3 --cache data/spotify-matches.json --pause 1.1
-      - name: Match any still-unmatched tracks through Spotify Web API
+      - name: Match any remaining tracks through Spotify Web API
         env:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
         run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          cache = json.loads(Path("data/spotify-matches.json").read_text(encoding="utf-8"))
-          matches = cache.get("matches", {})
-          matched = sum(1 for x in matches.values() if x.get("status") == "matched" and x.get("trackId"))
-          print(f"Spotify public search accepted {matched} track IDs so far.")
-          PY
           if [ -n "$SPOTIFY_CLIENT_ID" ] && [ -n "$SPOTIFY_CLIENT_SECRET" ]; then
-            python scripts/spotify_match.py --db data/pilot-spotify.sqlite3 --cache data/spotify-matches.json --limit 25 --pause 0.25 || echo "Spotify Web API fallback unavailable; retain verified public-search matches."
+            python scripts/spotify_match.py --db data/pilot-spotify.sqlite3 --cache data/spotify-matches.json --limit 25 --pause 0.25 || echo "Spotify API unavailable; keep completed public-search decisions."
           else
-            echo "Spotify API credentials absent; public-search results remain usable."
+            echo "Spotify API credentials absent; public-search matching remains in effect."
           fi
-        env:
-          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
-          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
-        run: |
-          if [ -z "$SPOTIFY_CLIENT_ID" ] || [ -z "$SPOTIFY_CLIENT_SECRET" ]; then
-            echo "::error::Spotify credentials are not configured; refusing to mark any tracks as unavailable."
-            exit 1
-          fi
-          python scripts/spotify_match.py --db data/pilot-spotify.sqlite3 --cache data/spotify-matches.json --limit 25 --pause 0.25
-      - name: Apply Spotify match results to the pilot site shard
+      - name: Apply match decisions to the pilot site shard
         run: |
           mkdir -p artifacts
           python - <<'PY'
           import json
           from pathlib import Path
-          records = json.loads(Path("src/catalog-shards/recordings-000.json").read_text(encoding="utf-8"))
+          rows = json.loads(Path("src/catalog-shards/recordings-000.json").read_text(encoding="utf-8"))
           cache = json.loads(Path("data/spotify-matches.json").read_text(encoding="utf-8"))
           matches = cache.get("matches", {})
           counts = {}
-          for row in records:
-              match = matches.get(row["id"])
-              if match:
-                  row["spotify"] = {"status": match.get("status", "pending"), "trackId": match.get("trackId"), "url": match.get("url")}
-              else:
-                  row["spotify"] = {"status": "pending", "trackId": None, "url": None}
-              status = row["spotify"]["status"]
-              counts[status] = counts.get(status, 0) + 1
-          Path("artifacts/pilot-recordings.json").write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          report = {"tracks": len(records), "spotifyStatusCounts": counts,
-                    "matchedTrackIds": [{"title": r["title"], "trackId": r["spotify"].get("trackId"), "url": r["spotify"].get("url")} for r in records if r["spotify"]["status"] == "matched"]}
-          Path("artifacts/spotify-pilot-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          print(json.dumps(report, ensure_ascii=False, indent=2))
-          if len(records) != 25:
-              raise SystemExit(f"Expected exactly 25 pilot recordings, found {len(records)}.")
+          for row in rows:
+              match = matches.get(row["id"], {})
+              row["spotify"] = {"status": match.get("status","not_found"),"trackId":match.get("trackId"),"url":match.get("url")}
+              counts[row["spotify"]["status"]] = counts.get(row["spotify"]["status"],0)+1
+          Path("artifacts/pilot-recordings.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          report = {"tracks":len(rows),"spotifyStatusCounts":counts,"matchedTrackIds":[{"title":r["title"],"trackId":r["spotify"].get("trackId"),"url":r["spotify"].get("url")} for r in rows if r["spotify"]["status"]=="matched"]}
+          Path("artifacts/spotify-pilot-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          if len(rows) != 25:
+              raise SystemExit(f"Expected exactly 25 tracks; found {len(rows)}.")
           PY
           python scripts/split_site_catalog.py --input artifacts/pilot-recordings.json --output-dir src/catalog-shards --manifest src/data.ts --max-bytes 33554432
-      - name: Upload pilot matching evidence
+      - name: Upload matching evidence
         if: always() && hashFiles('artifacts/spotify-pilot-report.json') != ''
         uses: actions/upload-artifact@v4
         with:
@@ -255,28 +159,26 @@ jobs:
             data/spotify-matches.json
           if-no-files-found: error
           retention-days: 30
-      - name: Commit playback-ready pilot only when all 25 tracks are matched
+      - name: Commit only when all 25 tracks have a verified Spotify ID
         if: success()
         run: |
           if python - <<'PY'
           import json
           from pathlib import Path
           rows = json.loads(Path("artifacts/pilot-recordings.json").read_text(encoding="utf-8"))
-          unmatched = [r["title"] for r in rows if (r.get("spotify") or {}).get("status") != "matched" or not (r.get("spotify") or {}).get("trackId")]
-          if unmatched:
-              print("Not committing incomplete playback data. Tracks still requiring a reliable match:", ", ".join(unmatched))
+          missing = [r["title"] for r in rows if r["spotify"]["status"] != "matched" or not r["spotify"].get("trackId")]
+          if missing:
+              print("Not publishing; no verified Spotify ID for:", ", ".join(missing))
               raise SystemExit(1)
           PY
           then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add src/catalog-shards src/data.ts data/spotify-matches.json
-            if git diff --cached --quiet; then
-              echo "Playback data is unchanged."
-            else
-              git commit -m "Add Spotify playback IDs to four-album pilot"
-              git push origin HEAD:${{ github.event.pull_request.head.ref }}
+            if ! git diff --cached --quiet; then
+              git commit -m "Add verified Spotify playback IDs to four-album pilot"
+              git push origin HEAD:${{ github.head_ref || github.ref_name }}
             fi
           else
-            echo "Incomplete matching report uploaded; published shard left unchanged."
+            echo "Not all tracks matched; the published site remains unchanged."
           fi
