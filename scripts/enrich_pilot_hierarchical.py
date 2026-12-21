@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hierarchical Wikipedia section enrichment for the four-album jazz pilot."""
 from __future__ import annotations
-import argparse, json, re, sqlite3, time, unicodedata
+import argparse, json, re, sqlite3, time, unicodedata, sys
 from pathlib import Path
 from urllib.parse import unquote
 import mwparserfromhell
@@ -9,6 +9,8 @@ import requests
 from scripts.ingest_musicbrainz import stable_id, SOURCE_ID
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 API = "https://en.wikipedia.org/w/api.php"
 MB = "https://musicbrainz.org/ws/2"
 
