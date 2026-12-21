@@ -11,15 +11,15 @@ on:
       - "src/catalog-shards/recordings-000.json"
   pull_request:
     branches: [main]
+    # This matcher is tied to the archived 25-track pilot, not the expanded public
+    # catalogue. Site-export changes are covered by the general test/build workflow.
     paths:
-      - ".github/workflows/pilot-spotify.yml"
       - "data/pilot-albums.json"
       - "scripts/spotify_match.py"
       - "scripts/spotify_public_match.py"
       - "scripts/spotify_album_embed_match.py"
       - "tests/test_spotify_album_embed_match.py"
       - "scripts/build_pilot_catalog.py"
-      - "scripts/export_site.py"
 permissions:
   contents: write
 concurrency:
