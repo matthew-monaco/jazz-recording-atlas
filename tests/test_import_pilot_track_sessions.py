@@ -1,7 +1,7 @@
 import sqlite3
 import unittest
 
-from scripts.import_pilot_track_sessions import person_applies_to_track, resolve_person
+from scripts.import_pilot_track_sessions import person_applies_to_track, resolve_person, split_instruments
 
 
 class TestPilotTrackSessionHelpers(unittest.TestCase):
@@ -38,6 +38,16 @@ class TestPilotTrackSessionHelpers(unittest.TestCase):
         self.db.execute("INSERT INTO person(id,canonical_name) VALUES('p2','Harry Edison')")
         self.db.execute("INSERT INTO person_alias(person_id,alias) VALUES('p2','Sweets Edison')")
         self.assertEqual(resolve_person(self.db, "Sweets Edison"), "p2")
+
+    def test_split_instruments_creates_individual_instrument_names(self):
+        self.assertEqual(
+            split_instruments("vibraphone, organ, marimba"),
+            ["vibraphone", "organ", "marimba"],
+        )
+        self.assertEqual(
+            split_instruments("tenor saxophone and flute"),
+            ["tenor saxophone", "flute"],
+        )
 
     def test_track_scoped_personnel_only_applies_to_named_tracks(self):
         person = {"name": "Bucky Pizzarelli", "applies_to_tracks": ["It's a Lovely Day Today", "Russian Lullaby"]}
