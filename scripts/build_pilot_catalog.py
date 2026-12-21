@@ -112,7 +112,7 @@ def artist_credit_matches(credits: list[dict[str, Any]], expected_artist: str) -
     return False
 
 
-def find_recording(client: MusicBrainzClient, album: dict[str, Any], title: str) -> dict[str, Any]:
+def find_recording(client: MusicBrainzClient, album: dict[str, Any], title: str, expected_release_id: str) -> dict[str, Any]:
     result = client.get("recording", {
         "query": f'recording:"{title}"',
         "limit": 50,
@@ -131,6 +131,15 @@ def find_recording(client: MusicBrainzClient, album: dict[str, Any], title: str)
         candidates.append((0 if release_match else 1, item))
     if not candidates:
         raise RuntimeError(f"No exact MusicBrainz recording candidate for {title} by {album['artist']}.")
+    release_verified = []
+    for rank, item in candidates:
+        detail = lookup_entity(client, "recording", str(item["id"]), "releases")
+        releases = detail.get("releases") or detail.get("release-list") or []
+        if any(str(release.get("id") or "") == expected_release_id for release in releases):
+            release_verified.append((rank, item))
+    candidates = release_verified
+    if not candidates:
+        raise RuntimeError(f"No MusicBrainz recording candidate for {title} is linked to selected original release {expected_release_id}; refusing title-only match.")
     candidates.sort(key=lambda pair: pair[0])
     best_rank = candidates[0][0]
     best = [item for rank, item in candidates if rank == best_rank]
@@ -165,17 +174,46 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
         candidates.append(hit)
     if not candidates:
         raise RuntimeError(f"No exact MusicBrainz release match for {title} by {artist} ({album['release_year']}).")
-    # Prefer an original-year issue and a release with a complete media tracklist.
+    # Evaluate actual release media before selecting an edition. A title/year
+    # search can return an incomplete or trackless release; the best match is
+    # the release whose own tracklist contains the approved original program.
     candidates.sort(key=lambda x: (
         0 if str(x.get("date") or "").startswith(str(album["release_year"])) else 1,
-        0 if x.get("track-count") else 1,
+        0 if str(x.get("country") or "").upper() == "US" else 1,
+        -(int(x.get("track-count") or 0)),
         str(x.get("id") or ""),
     ))
-    selected = candidates[0]
-    detail = lookup_entity(client, "release", str(selected["id"]), "recordings+media+labels+artist-credits")
-    if detail.get("id") != selected.get("id"):
-        raise RuntimeError(f"MusicBrainz release lookup did not return expected ID for {title}.")
-    return detail
+    expected = {norm(track) for track in album["tracks"]}
+    evaluated = []
+    for hit in candidates[:20]:
+        detail = lookup_entity(client, "release", str(hit["id"]), "recordings+media+labels+artist-credits")
+        if detail.get("id") != hit.get("id"):
+            continue
+        rows = release_tracks(detail)
+        mapping = {norm(row["title"]): str((row["recording"] or {}).get("id") or "")
+                   for row in rows if norm(row["title"]) in expected}
+        coverage = len(set(mapping) & expected)
+        evaluated.append((coverage, mapping, hit, detail))
+    if not evaluated:
+        raise RuntimeError(f"No readable MusicBrainz release tracklist for {title}.")
+    best_coverage = max(item[0] for item in evaluated)
+    best = [item for item in evaluated if item[0] == best_coverage]
+    if best_coverage == 0:
+        raise RuntimeError(f"No MusicBrainz release candidate contains any expected original-program tracks for {title}.")
+    # Multiple editions are safe only when their matched title->recording-ID
+    # map is identical. Otherwise the release identity is genuinely ambiguous.
+    maps = {tuple(sorted(item[1].items())) for item in best}
+    if len(maps) > 1:
+        raise RuntimeError(f"Ambiguous original-release tracklists for {title}; top candidates map titles to different recording IDs.")
+    best.sort(key=lambda item: (
+        0 if str(item[2].get("date") or "").startswith(str(album["release_year"])) else 1,
+        0 if str(item[2].get("country") or "").upper() == "US" else 1,
+        str(item[2].get("date") or "9999"),
+        str(item[2].get("id") or ""),
+    ))
+    selected_detail = best[0][3]
+    print(f"Selected MusicBrainz release {selected_detail['id']} for {title}: {best_coverage}/{len(expected)} expected tracks present.")
+    return selected_detail
 
 
 def release_tracks(release: dict[str, Any]) -> list[dict[str, Any]]:
@@ -260,7 +298,7 @@ def main() -> None:
             for expected_index, expected_title in enumerate(album["tracks"], start=1):
                 row = matched.get(norm(expected_title))
                 synthetic_track = row is None
-                recording = row["recording"] if row else find_recording(client, album, expected_title)
+                recording = row["recording"] if row else find_recording(client, album, expected_title, str(release["id"]))
                 if not recording.get("id"):
                     raise RuntimeError(f"{album['album']} / {expected_title}: MusicBrainz recording has no ID.")
                 rid = ensure_recording(db, recording)
