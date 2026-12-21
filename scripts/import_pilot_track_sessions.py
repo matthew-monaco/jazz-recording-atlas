@@ -35,6 +35,9 @@ def person_applies_to_track(person: dict, title: str) -> bool:
     applies = person.get("applies_to_tracks")
     return not applies or norm(title) in {norm(item) for item in applies}
 
+def split_instruments(value: str) -> list[str]:
+    return [part.strip() for part in re.split(r"\\s*(?:,|;|/|\\band\\b)\\s*", str(value or ""), flags=re.I) if part.strip()]
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--manifest",default=str(ROOT/"data/pilot-albums.json"))
@@ -210,13 +213,13 @@ def main():
                             db.execute("""UPDATE recording_credit SET source_status='verified'
                                 WHERE recording_id=? AND person_id=? AND credit_type='performer' AND source_status='candidate'""",
                                 (recording_id,pid))
-                        instrument=person["instrument"]
-                        instrument_row=db.execute("SELECT id FROM instrument WHERE lower(name)=lower(?)",(instrument,)).fetchone()
-                        instrument_id=instrument_row["id"] if instrument_row else stable_id("instrument",norm(instrument))
-                        if not instrument_row:
-                            db.execute("INSERT OR IGNORE INTO instrument(id,name) VALUES(?,?)",(instrument_id,instrument))
-                        db.execute("INSERT OR IGNORE INTO recording_credit_instrument(credit_id,instrument_id) VALUES(?,?)",
-                                   (credit_id,instrument_id))
+                        for instrument in split_instruments(person["instrument"]):
+                            instrument_row=db.execute("SELECT id FROM instrument WHERE lower(name)=lower(?)",(instrument,)).fetchone()
+                            instrument_id=instrument_row["id"] if instrument_row else stable_id("instrument",norm(instrument))
+                            if not instrument_row:
+                                db.execute("INSERT OR IGNORE INTO instrument(id,name) VALUES(?,?)",(instrument_id,instrument))
+                            db.execute("INSERT OR IGNORE INTO recording_credit_instrument(credit_id,instrument_id) VALUES(?,?)",
+                                       (credit_id,instrument_id))
                         performer_assertion_id=stable_id("session-inherited-performer",f"{recording_id}:{pid}:{instrument}:{session_id}")
                         db.execute("""INSERT OR IGNORE INTO source_assertion
                             (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
