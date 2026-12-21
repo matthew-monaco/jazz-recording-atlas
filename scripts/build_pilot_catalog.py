@@ -90,6 +90,17 @@ def import_manifest_composer_override(
         "INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",
         (person_id, composer, composer_mbid),
     )
+    # external_identifier.source_id is a real FK. A composer override can be
+    # the first MusicBrainz-derived entity in an otherwise isolated batch DB,
+    # so ensure the canonical MusicBrainz source row exists before referencing it.
+    db.execute(
+        """INSERT OR IGNORE INTO source
+           (id,name,source_type,url,attribution_text,notes)
+           VALUES(?,?,?,?,?,?)""",
+        (SOURCE_ID, "MusicBrainz", "database", "https://musicbrainz.org/",
+         "MusicBrainz data; see https://musicbrainz.org/doc/About for attribution.",
+         "Canonical source record for MusicBrainz external identifiers."),
+    )
     db.execute(
         """INSERT OR IGNORE INTO external_identifier
            (id,entity_type,entity_id,namespace,external_id,source_id)
