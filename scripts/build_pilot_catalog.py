@@ -39,11 +39,14 @@ def import_manifest_composer_override(
     if not all((composer, composer_mbid, source_id, source_name, source_url, source_locator)):
         raise ValueError(f"{album['album']} / {track_title}: incomplete composer override provenance")
 
+    source_type = str(override.get("source_type") or "publication")
+    if source_type not in {"database", "discography", "publication", "label_catalog", "official_site", "other"}:
+        source_type = "publication"
     db.execute(
         """INSERT OR IGNORE INTO source
            (id,name,source_type,url,attribution_text,notes)
            VALUES(?,?,?,?,?,?)""",
-        (source_id, source_name, str(override.get("source_type") or "publication"),
+        (source_id, source_name, source_type,
          source_url, str(override.get("attribution_text") or source_name),
          str(override.get("source_notes") or "Track-specific composer evidence supplied in the approved album manifest.")),
     )
