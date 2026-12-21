@@ -11352,21 +11352,101 @@
       "artist": "Charlie Parker",
       "album": "The Complete Savoy and Dial Studio Recordings",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "The Complete Savoy and Dial Studio Recordings 1944-1948",
+          "artist": "Charlie Parker",
+          "country": "United States",
+          "year": 2002,
+          "label": "Savoy Jazz",
+          "catalog_number": "17079",
+          "format": "8×CD",
+          "musicbrainz_release_id": "760c7f11-9a71-4291-aaab-7d844bb074ef",
+          "musicbrainz_release_url": "https://musicbrainz.org/release/760c7f11-9a71-4291-aaab-7d844bb074ef",
+          "evidence": [
+            "https://www.allmusic.com/album/release/the-complete-savoy-and-dial-studio-recordings-1944-1948-mr0001162424",
+            "https://musicbrainz.org/release/760c7f11-9a71-4291-aaab-7d844bb074ef",
+            "https://www.worldradiohistory.com/Archive-All-Music/CMJ/2001/CMJ-719-2001-02-05.pdf#page=30"
+          ],
+          "note": "Exact Savoy Jazz eight-CD box 17079 (2002), with the same complete 1944–1948 studio programme as the earlier Atlantic 92911-2 issue. The box includes Savoy and Dial masters plus Guild, Musicraft, Bel-Tone and related sides, outtakes and false starts."
+        },
+        "scope": {
+          "track_count": 217,
+          "disc_count": 8,
+          "recording_period": "1944-11 to 1948-09",
+          "source": "https://www.rodny.cz/?id=r7580939&lng=1",
+          "note": "Eight discs, 217 tracks, 8h58m. Twenty recording sessions, multiple labels and many changing bands; track-level matrices, alternate takes, false starts and session personnel must be validated individually."
+        },
+        "blockers": [
+          "Audit all 217 tracks against matrix/session documentation and exact disc order.",
+          "Verify session-specific personnel and composers, including sideman appearances and incomplete takes.",
+          "Find exact Spotify box and 217 unique track IDs."
+        ],
+        "next_action": "Dedicated 217-track discography project; no partial manifest."
+      }
     },
     {
       "queue_position": 114,
       "artist": "Charlie Parker",
       "album": "Charlie Parker on Dial: The Complete Sessions",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Charlie Parker on Dial: The Complete Sessions",
+          "artist": "Charlie Parker",
+          "country": "United Kingdom",
+          "year": 1993,
+          "label": "Spotlite Jazz",
+          "catalog_number": "SPJ-CD4-101",
+          "format": "4×CD",
+          "barcode": "736598410128",
+          "evidence": [
+            "https://www.jyu.fi/record/jamk.991866014806251",
+            "https://www.musicmagpie.co.uk/store/products/charlie-parker-on-dial-the-complete-se/",
+            "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php"
+          ],
+          "note": "Exact 1993 Spotlite Jazz four-CD box SPJ-CD4-101, 89 tracks, 256 minutes, covering the complete Dial studio sessions from 1946–1947. This is a chronological session archive, not one original album."
+        },
+        "scope": {
+          "track_count": 89,
+          "disc_count": 4,
+          "recording_period": "1946-02-05 to 1947-12-17",
+          "source": "https://www.allformusic.fr/albums/4d267178-cadc-31e5-9cb0-d591626c60f9",
+          "note": "Four CDs include multiple Dial sessions, complete takes, alternate takes and incomplete takes, plus additional sessions associated with Sarah Vaughan, Dizzy Gillespie and other artists. Track-level session/ensemble audit required."
+        },
+        "blockers": [
+          "Verify exact 89-track Spotlite sequence and map each take to original Dial matrix/session.",
+          "Audit changing personnel across the 1946–1947 sessions.",
+          "Find exact Spotify album and 89 unique track IDs."
+        ],
+        "next_action": "Dedicated 89-track Dial session project; no partial manifest."
+      }
     },
     {
       "queue_position": 115,
       "artist": "Charlie Parker",
       "album": "Charlie Parker",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "note": "The Penguin index entry is only 'Charlie Parker [1947–1953, Verve]' with no album title or catalogue number. It could refer to the 1956 three-LP The Charlie Parker Story, the 1995 two-CD Confirmation: Best of the Verve Years, or a later Verve master-take collection. These have different programmes and scopes; do not choose one by inference.",
+        "evidence": [
+          "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
+          "https://www.plosin.com/milesahead/Disco.aspx?id=ParkerVerve",
+          "https://www.parisjazzcorner.com/en/dis_fiche.php?ArtNum=63636&LANGUE=uk",
+          "https://www.jazzdisco.org/verve-records/catalog-8000-series/"
+        ],
+        "blockers": [
+          "Resolve the exact Penguin-rated Verve issue and catalogue number from the guide's discography/review entry.",
+          "Reconcile 1956 The Charlie Parker Story (3LP), 1995 Confirmation (2CD) and 2003 Complete Verve Master Takes (3CD) before deciding scope."
+        ],
+        "next_action": "Return with exact Penguin-edition identity; no runnable manifest."
+      }
     },
     {
       "queue_position": 116,
@@ -11962,16 +12042,16 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 90,
+    "research_required": 87,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 5,
     "researched_blocked_release_scope_validation": 2,
     "researched_spotify_album_lookup": 60,
-    "deferred_bulk_research_strategy": 25,
+    "deferred_bulk_research_strategy": 28,
     "researched_blocked_duration_validation": 3,
     "researched_blocked_spotify_track_identity": 2
   },
-  "nextCandidatePosition": 113,
+  "nextCandidatePosition": 116,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
