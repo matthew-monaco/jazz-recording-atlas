@@ -632,13 +632,16 @@ def import_manifest_session_personnel(db: sqlite3.Connection, recording_id: str,
     source_url = str(track_source.get("source_url") or album.get("session_personnel_source_url") or "")
     source_name = track_source.get("source_name") or album.get("session_personnel_source_name") or source_id
     source_attribution = track_source.get("attribution") or album.get("session_personnel_attribution") or "Source attribution retained in recording-level assertions."
+    source_type = str(track_source.get("source_type") or album.get("session_personnel_source_type") or "official_site")
+    if source_type not in {"database", "discography", "publication", "label_catalog", "official_site", "other"}:
+        source_type = "other"
     session_description = track_source.get("session_description") or album.get("session_description")
     if not source_id or not source_url:
         raise RuntimeError(f"{album['album']} / {expected_title}: session personnel require a named source and URL.")
     db.execute("""INSERT OR IGNORE INTO source
         (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
         VALUES(?,?,?,?,NULL,NULL,?,?)""",
-        (source_id, source_name, "official_site", source_url, source_attribution,
+        (source_id, source_name, source_type, source_url, source_attribution,
          "Track/session-specific personnel source for the approved album pilot."))
     imported = 0
     for order, entry in enumerate(roster, start=1):
