@@ -4234,21 +4234,303 @@
       "artist": "Duke Ellington",
       "album": "Never No Lament",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Never No Lament: The Blanton-Webster Band",
+          "artist": "Duke Ellington",
+          "country": "United States",
+          "year": 2003,
+          "label": "Bluebird / RCA",
+          "catalog_number": "82876-50857-2",
+          "format": "3×CD",
+          "barcode": "0828765085724",
+          "musicbrainz_release_id": "c059861d-381c-4f7c-ad30-360b1d62555d",
+          "musicbrainz_release_url": "https://musicbrainz.org/release/c059861d-381c-4f7c-ad30-360b1d62555d",
+          "evidence": [
+            "https://musicbrainz.org/release/c059861d-381c-4f7c-ad30-360b1d62555d",
+            "https://www.allmusic.com/album/release/never-no-lament-the-blanton-webster-band-mr0000866650",
+            "https://catalog.freelibrary.org/Record/1575469/Details"
+          ],
+          "note": "Exact 2003 US 3-CD edition, not the earlier 1986 66-track set. MusicBrainz pins 75 tracks over three discs, including the expanded master/alternate-take programme. Spotify album candidate 2gVe4gvBXKlCLDeS3BaUfL presents the same title and a 75-track programme."
+        },
+        "scope": {
+          "track_count": 75,
+          "disc_count": 3,
+          "recording_period": "1940-03-06 to 1942-07-28",
+          "source": "https://musicbrainz.org/release/c059861d-381c-4f7c-ad30-360b1d62555d",
+          "note": "Track-level recording dates, credits and personnel are present in MusicBrainz, but the box spans many sessions and lineup changes. Each of 75 recordings must be verified individually."
+        },
+        "spotify": {
+          "album_id": "2gVe4gvBXKlCLDeS3BaUfL",
+          "album_url": "https://open.spotify.com/album/2gVe4gvBXKlCLDeS3BaUfL",
+          "evidence": "https://open.spotify.com/embed/album/2gVe4gvBXKlCLDeS3BaUfL",
+          "status": "matching 75-track Spotify album found; all 75 individual track IDs still need validation"
+        },
+        "blockers": [
+          "Bulk-verify 75 Spotify track IDs against the 75-track MusicBrainz release, including alternate takes and correct disc sequence.",
+          "Audit track-specific personnel across all recording sessions before any runnable manifest."
+        ],
+        "next_action": "Handle as a dedicated multi-disc mapping project; do not generate a partial manifest or substitute the 1986 edition."
+      }
     },
     {
       "queue_position": 41,
       "artist": "Duke Ellington",
       "album": "Ellington at Newport 1956 (Complete)",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Ellington at Newport 1956 (Complete)",
+          "artist": "Duke Ellington and His Orchestra",
+          "country": "United States",
+          "year": 1999,
+          "label": "Columbia / Legacy",
+          "catalog_number": "C2K 64932",
+          "format": "2×CD",
+          "barcode": "074646493229",
+          "musicbrainz_release_id": "b63bf645-3615-4639-9ea2-3e715d47f4b3",
+          "musicbrainz_release_url": "https://musicbrainz.org/release/b63bf645-3615-4639-9ea2-3e715d47f4b3",
+          "evidence": [
+            "https://musicbrainz.org/release-group/1ea27f5f-c222-38af-b21a-2daa71157c96",
+            "https://library.vtjazz.org/bib/1157",
+            "https://www.worldradiohistory.com/Archive-All-Music/Billboard/90s/1999/BB-1999-05-29.pdf#page=21"
+          ],
+          "note": "Exact 1999 US complete 2-CD edition C2K 64932, 40 tracks (21 + 19). It includes the actual 1956 Newport live material, announcements, and studio re-recordings from July 9, 1956; this is not the original 1956 LP's composite programme."
+        },
+        "original_programme": {
+          "count": 40,
+          "disc_counts": [
+            21,
+            19
+          ],
+          "source": "https://musicbrainz.org/release/b63bf645-3615-4639-9ea2-3e715d47f4b3",
+          "corroborating_sources": [
+            "https://www.prestomusic.com/jazz/products/8269904--ellington-at-newport-1956-complete",
+            "https://www.cernejpudink.cz/2017/06/27/duke-ellington-ellington-at-newport-1956-complete-1999-columbia/"
+          ],
+          "note": "Full sequence includes live performances, announcements, pause tracks and studio-production versions; do not filter these as duplicates without confirming the original CD programme."
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/duke-ellington/catalog/",
+          "recording_dates": [
+            "1956-07-07",
+            "1956-07-08",
+            "1956-07-09"
+          ],
+          "recording_locations": [
+            "Newport Jazz Festival, Newport, Rhode Island, United States",
+            "Columbia recording studio, New York, United States"
+          ],
+          "note": "The 40-track set mixes the July 7–8 festival recordings with July 9 studio recordings and spoken announcements. MusicBrainz has track-specific credits; requires per-track session audit."
+        },
+        "spotify": {
+          "album_id": "4uoeNMssn5fq4boWhuwK7p",
+          "album_url": "https://open.spotify.com/album/4uoeNMssn5fq4boWhuwK7p",
+          "evidence": "https://open.spotify.com/album/4uoeNMssn5fq4boWhuwK7p",
+          "status": "matching 40-track Spotify album found; all 40 track IDs still need validation"
+        },
+        "blockers": [
+          "Verify all 40 unique Spotify track IDs and exact recording identity against the complete 1999 Columbia/Legacy programme.",
+          "Audit track-level distinction between live festival performances, studio productions, announcements and pause tracks."
+        ],
+        "next_action": "Bulk-map all 40 Spotify tracks and verify live/studio source distinctions before manifest."
+      }
     },
     {
       "queue_position": 42,
       "artist": "Duke Ellington",
       "album": "New Orleans Suite",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "New Orleans Suite",
+          "artist": "Duke Ellington and His Orchestra",
+          "country": "United States",
+          "year": 1971,
+          "label": "Atlantic",
+          "catalog_number": "SD 1580",
+          "format": "12-inch stereo LP",
+          "musicbrainz_release_id": "2c75d418-07fd-4611-898f-2b935dbeffb3",
+          "musicbrainz_release_url": "https://musicbrainz.org/release/2c75d418-07fd-4611-898f-2b935dbeffb3",
+          "evidence": [
+            "https://musicbrainz.org/release/2c75d418-07fd-4611-898f-2b935dbeffb3",
+            "https://www.jazzdisco.org/atlantic-records/catalog-1500-series/",
+            "https://docs.gato.txst.edu/199767/Down%20beat.-%20Record%20Review-%20Duke%20Ellington-%20New%20Orleans%20Suite.pdf#page=1"
+          ],
+          "note": "Original US Atlantic stereo LP SD 1580, 1971; MusicBrainz pins the original nine-track vinyl release. All nine compositions are by Duke Ellington."
+        },
+        "original_programme": {
+          "count": 9,
+          "source": "https://musicbrainz.org/release/2c75d418-07fd-4611-898f-2b935dbeffb3",
+          "corroborating_sources": [
+            "https://www.allmusic.com/album/new-orleans-suite-mw0000649492",
+            "https://highfidelityla.com/release/9068040/duke-ellington-new-orleans-suite"
+          ],
+          "tracks": [
+            {
+              "title": "Blues for New Orleans",
+              "duration": "7:40",
+              "composer": "Duke Ellington"
+            },
+            {
+              "title": "Bourbon Street Jingling Jollies",
+              "duration": "4:00",
+              "composer": "Duke Ellington"
+            },
+            {
+              "title": "Portrait of Louis Armstrong",
+              "duration": "3:02",
+              "composer": "Duke Ellington"
+            },
+            {
+              "title": "Thanks for the Beautiful Land on the Delta",
+              "duration": "3:38",
+              "composer": "Duke Ellington"
+            },
+            {
+              "title": "Portrait of Wellman Braud",
+              "duration": "4:05",
+              "composer": "Duke Ellington"
+            },
+            {
+              "title": "Second Line",
+              "duration": "6:00",
+              "composer": "Duke Ellington"
+            },
+            {
+              "title": "Portrait of Sidney Bechet",
+              "duration": "3:55",
+              "composer": "Duke Ellington"
+            },
+            {
+              "title": "Aristocracy a la Jean Lafitte",
+              "duration": "3:57",
+              "composer": "Duke Ellington"
+            },
+            {
+              "title": "Portrait of Mahalia Jackson",
+              "duration": "4:53",
+              "composer": "Duke Ellington"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/atlantic-records/catalog-1500-series/",
+          "sessions": [
+            {
+              "date": "1970-04-27",
+              "tracks": [
+                1,
+                2,
+                4,
+                6,
+                8
+              ],
+              "members": [
+                {
+                  "name": "Duke Ellington",
+                  "instrument": "piano"
+                },
+                {
+                  "name": "Johnny Hodges",
+                  "instrument": "alto saxophone"
+                },
+                {
+                  "name": "Russell Procope",
+                  "instrument": "alto saxophone, clarinet"
+                },
+                {
+                  "name": "Norris Turney",
+                  "instrument": "alto and tenor saxophone, clarinet, flute"
+                },
+                {
+                  "name": "Harold Ashby",
+                  "instrument": "tenor saxophone, clarinet"
+                },
+                {
+                  "name": "Paul Gonsalves",
+                  "instrument": "tenor saxophone"
+                },
+                {
+                  "name": "Harry Carney",
+                  "instrument": "baritone saxophone, clarinet, bass clarinet"
+                },
+                {
+                  "name": "Cootie Williams",
+                  "instrument": "trumpet"
+                },
+                {
+                  "name": "Money Johnson",
+                  "instrument": "trumpet, flugelhorn"
+                },
+                {
+                  "name": "Mercer Ellington",
+                  "instrument": "trumpet, flugelhorn"
+                },
+                {
+                  "name": "Al Rubin",
+                  "instrument": "trumpet, flugelhorn"
+                },
+                {
+                  "name": "Fred Stone",
+                  "instrument": "trumpet, flugelhorn"
+                },
+                {
+                  "name": "Julian Priester",
+                  "instrument": "trombone"
+                },
+                {
+                  "name": "Booty Wood",
+                  "instrument": "trombone"
+                },
+                {
+                  "name": "Dave Taylor",
+                  "instrument": "bass trombone"
+                },
+                {
+                  "name": "Wild Bill Davis",
+                  "instrument": "organ"
+                },
+                {
+                  "name": "Joe Benjamin",
+                  "instrument": "bass"
+                },
+                {
+                  "name": "Rufus Jones",
+                  "instrument": "drums"
+                }
+              ]
+            },
+            {
+              "date": "1970-05-13",
+              "tracks": [
+                3,
+                5,
+                7,
+                9
+              ],
+              "note": "Johnny Hodges died May 11, 1970 and is absent from the portrait session; Cat Anderson replaces Money Johnson and Chuck Connors replaces Dave Taylor. MusicBrainz and contemporary Down Beat review provide track/session-specific credits."
+            }
+          ]
+        },
+        "spotify": {
+          "status": "exact Spotify album URI and nine unique track IDs not verified",
+          "evidence": [
+            "https://open.spotify.com/search/Duke%20Ellington%20New%20Orleans%20Suite%20Atlantic"
+          ],
+          "note": "Search surfaced individual tribute tracks on unrelated live releases but not the exact nine-track Atlantic SD 1580 album. Do not use unrelated live performances or a guessed album URI."
+        },
+        "blockers": [
+          "Find exact Spotify album URI and validate nine unique track IDs against the original nine-track Atlantic LP."
+        ],
+        "next_action": "Locate the exact Spotify Atlantic SD 1580 release and pin its nine original track IDs."
+      }
     },
     {
       "queue_position": 43,
