@@ -53,9 +53,9 @@ def parse_recorded_period(recorded):
     """Return only the precision justified by the full album recording-period text."""
     from datetime import datetime
     text = str(recorded or "").strip()
-    if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}",text):
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}",text):
         return text,"day"
-    if re.fullmatch(r"\\d{4}-\\d{2}",text):
+    if re.fullmatch(r"\d{4}-\d{2}",text):
         return text,"month"
     year_match = re.search(r"\b(18|19|20)\d{2}\b", text)
     date_tokens = re.findall(r"\b[A-Z][a-z]+\s+\d{1,2}\b", text)
