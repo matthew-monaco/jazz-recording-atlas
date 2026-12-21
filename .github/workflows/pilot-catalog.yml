@@ -18,10 +18,11 @@ permissions:
   contents: write
 concurrency:
   group: four-album-pilot-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -102,7 +103,7 @@ jobs:
       - name: Import track-specific session dates and personnel
         run: python scripts/import_pilot_track_sessions.py --manifest data/pilot-albums.json --research data/pilot-track-sessions.json --db data/pilot.sqlite3
       - name: Add other release appearances for pilot recording IDs
-        run: python scripts/ingest_release_history.py --db data/pilot.sqlite3 --artist-limit 30 --release-limit 100
+        run: python scripts/ingest_release_history.py --db data/pilot.sqlite3 --recording-limit 100 --release-limit 100
       - name: Enrich linked musician identities and life dates
         run: python scripts/enrich_wikidata.py --db data/pilot.sqlite3 --batch-size 80
       - name: Export only the isolated pilot database
