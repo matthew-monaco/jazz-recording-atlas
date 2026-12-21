@@ -373,6 +373,12 @@ def main():
             'Section-level personnel, session and track mapping evidence; article revision and locator retained.')""")
         db.execute("""INSERT OR IGNORE INTO source
             (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
+            VALUES('time-out-booklet','Time Out 50th Anniversary Piano Solos','publication',?,NULL,NULL,
+            'Alfred Music Publishing Co., Inc.; Time Out 50th Anniversary Piano Solos (ISBN 0-7390-6233-6).',
+            'Publisher-issued track listing with original-program track-by-track recording dates.')""",
+            ("https://www.elargonauta.com/media/pdf/Muestra_86274_1.pdf",))
+        db.execute("""INSERT OR IGNORE INTO source
+            (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
             VALUES('jazzdisco','Jazzdisco sessionographies','discography',?,NULL,NULL,
             'Jazzdisco; sessionography reference.',
             'Specialist sessionographies for track-by-track recording dates, personnel, takes and original issue references.')""",
