@@ -250,6 +250,12 @@ jobs:
           if-no-files-found: ignore
           retention-days: 90
 
+      - name: Mark a bookmarked batch as failed after dispatching its successor
+        if: always() && steps.select.outputs.has_batch == 'true' && steps.bookmark.outcome == 'success' && steps.publish.outcome != 'success'
+        run: |
+          echo "This batch was bookmarked and skipped. The next batch has already been dispatched."
+          exit 1
+
       - name: Immediately dispatch the next queued batch
         if: always() && steps.select.outputs.has_batch == 'true' && (steps.publish.outcome == 'success' || steps.bookmark.outcome == 'success')
         env:
