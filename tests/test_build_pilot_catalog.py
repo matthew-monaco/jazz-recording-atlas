@@ -8,6 +8,7 @@ from scripts.build_pilot_catalog import (
     norm,
     original_release_metadata_score,
     release_tracks,
+    release_title_matches,
 )
 
 
@@ -67,6 +68,16 @@ class PilotCatalogTests(unittest.TestCase):
         wrong = {**correct, "label-info": [{"catalog-number": "CT 8163", "label": {"name": "Columbia"}}]}
         _, wrong_matches = original_release_metadata_score(wrong, original)
         self.assertNotIn("catalog number", wrong_matches)
+
+
+    def test_moanin_musicbrainz_original_title_alias_is_accepted(self):
+        album = {
+            "album": "Moanin'",
+            "musicbrainz_title_aliases": ["Art Blakey and The Jazz Messengers"],
+        }
+        release = {"title": "Art Blakey and The Jazz Messengers"}
+        self.assertTrue(release_title_matches(release, album))
+        self.assertFalse(release_title_matches({"title": "Jazz on a Summer's Day"}, album))
 
     def test_kind_of_blue_uses_five_track_original_stereo_lp_release(self):
         import json
