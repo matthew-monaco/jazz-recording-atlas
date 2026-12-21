@@ -38,6 +38,14 @@ The catalog keeps individual people, musical groups, recording artist credits, a
 Title alphabetization ignores leading punctuation, apostrophes, parentheses, and brackets. Numeric-leading titles sort before A–Z; punctuation does not push a title ahead of A.
 
 
+## Incremental catalog growth
+
+The **Incremental MusicBrainz Catalog Growth** GitHub Actions workflow runs daily and can also be started manually from the Actions tab. Each run processes a bounded number of MusicBrainz search results (50 by default), commits each completed API page to SQLite, saves a resumable scan cursor, rebuilds the public catalog, verifies continuity, and publishes the updated JSON shards. The SQLite database and checkpoint are restored together from GitHub Actions cache on the next run.
+
+The batch size limits search results scanned, not the number of newly created recordings: existing MusicBrainz IDs are enriched idempotently and do not create duplicate recording rows. If a run stops after the database commit but before the checkpoint is saved, the page can safely be replayed. A partial 50-result slice advances the cursor by exactly 50 so later runs do not get stuck repeating the same first half of a 100-result MusicBrainz page.
+
+To start a batch manually, open **Actions → Incremental MusicBrainz Catalog Growth → Run workflow**. Leave the default batch size at 50 for gradual growth. The workflow only publishes after export and continuity checks pass; the resulting push triggers the existing GitHub Pages deployment.
+
 ## Spotify matching and playback
 
 Spotify matching runs only in the server-side GitHub Actions catalog refresh. It uses the Spotify Web API Client Credentials flow to search public track metadata; no Spotify user login or listening-history permission is requested. The Client Secret is never shipped to the browser. Confirmed track IDs are rendered with Spotify's official embedded player in the persistent bottom dock.
