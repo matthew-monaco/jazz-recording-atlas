@@ -223,14 +223,16 @@ def applies_to_track(entry, track_title):
         return norm(track_title) in titles
     return True
 
-def insert_track_credit(db, recording_id, person_id, person_name, instrument, source_url, locator, session_id):
+def insert_track_credit(db, recording_id, person_id, person_name, instrument, source_url, locator, session_id,
+                       source_id="wikipedia", source_status="candidate", confidence="medium",
+                       assertion_status="candidate"):
     if not person_id: return False
     credit_id=stable_id("recording-credit",f"{recording_id}:{person_id}:performer:{person_name}")
     role_note=f"Session-inherited: {instrument}"
     db.execute("""INSERT OR IGNORE INTO recording_credit
         (id,recording_id,person_id,credit_type,credited_as,role_note,source_status,display_order)
-        VALUES(?,?,?,'performer',?,?,'candidate',100)""",
-        (credit_id,recording_id,person_id,person_name,role_note))
+        VALUES(?,?,?,'performer',?,?,?,100)""",
+        (credit_id,recording_id,person_id,person_name,role_note,source_status))
     instrument_id=stable_id("instrument",norm(instrument))
     db.execute("INSERT OR IGNORE INTO instrument(id,name) VALUES(?,?)",(instrument_id,instrument))
     db.execute("INSERT OR IGNORE INTO recording_credit_instrument(credit_id,instrument_id) VALUES(?,?)",
@@ -238,11 +240,11 @@ def insert_track_credit(db, recording_id, person_id, person_name, instrument, so
     db.execute("""INSERT OR IGNORE INTO source_assertion
         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,source_locator,
          confidence,assertion_status,notes)
-        VALUES(?,?,?,'session_inherited_performer',?,'wikipedia',?,?, 'medium','candidate',?)""",
+        VALUES(?,?,?,'session_inherited_performer',?,?,?,?,?,?,?)""",
         (stable_id("session-inherited-performer",f"{recording_id}:{person_id}:{instrument}:{session_id}"),
          "recording",recording_id,json.dumps({"name":person_name,"instrument":instrument},ensure_ascii=False),
-         source_url,locator,
-         "Track-level performer assignment derived from the cited session roster and explicit track/date association; candidate until independently corroborated."))
+         source_id,source_url,locator,confidence,assertion_status,
+         "Track-level performer assignment derived from the cited session roster and explicit session-to-track association."))
     return True
 
 def main():
