@@ -348,8 +348,8 @@
             "https://musicbrainz.org/release/5aec3188-105a-4b74-8cc6-7b3192a71ada",
             "https://musicbrainz.org/label/cab048d4-d45c-41e6-9296-6ef135200b82"
           ],
-          "musicbrainz_release_id": "5aec3188-105a-4b74-8cc6-7b3192a71ada",
-          "note": "Arbors Records' label discography confirms ARCD 19137 / UPC 780941113723, US 1995, 15 tracks. The previously attached UPC 780941113921 belongs to Bob Wilber's Bean (ARCD 19139), not this album. Apple Music's ℗ 1996 is a later digital catalogue attribution."
+          "note": "Arbors label discography confirms original ARCD 19137 / UPC 780941113723, US 1995, 15 tracks. MusicBrainz release 5aec... matches all 15 tracks but its own catalogue field says ARCD 19139; use it only as a tracklist/recording reference, not the original release identity.",
+          "musicbrainz_tracklist_reference_id": "5aec3188-105a-4b74-8cc6-7b3192a71ada"
         },
         "original_programme": {
           "count": 15,
@@ -1806,10 +1806,10 @@
     {
       "album": "Calling Berlin: Volume 1",
       "artist": "Ruby Braff",
-      "finding": "Arbors Records' MusicBrainz label discography identifies the original 15-track CD as Calling Berlin, Vol. 1, Ruby Braff and Ellis Larkins, ARCD 19137, UPC 780941113723, issued in the US in 1995. The linked MusicBrainz release is now pinned. The prior retailer URL/UPC 780941113921 was an incorrect product association: Arbors' own label page assigns that UPC to Bob Wilber's Bean (ARCD 19139). Apple Music displays the same 15-song album under ℗ 1996, which is a later digital catalogue attribution, not the CD's original issue date. Track-specific personnel source assigns Bucky Pizzarelli to tracks 1 and 9 only.",
+      "finding": "Arbors Records' MusicBrainz label discography identifies the original 15-track CD as Calling Berlin, Vol. 1, Ruby Braff and Ellis Larkins, ARCD 19137, UPC 780941113723, issued in the US in 1995. The linked MusicBrainz release entity 5aec3188-105a-4b74-8cc6-7b3192a71ada matches the album title, artist and all 15 tracks, but its own release page says ARCD 19139, a catalog number assigned by Arbors to Bob Wilber's Bean. Therefore this MusicBrainz entry is retained only as a tracklist/recording reference, not as the original release identity. The original edition is represented separately from Arbors label metadata. Apple Music's ℗ 1996 is a later digital catalogue attribution. Track-specific personnel source assigns Bucky Pizzarelli to tracks 1 and 9 only.",
       "source": "https://www.ccmusic.com/ruby-braff-calling-berlin-1/780941113921",
-      "status": "original_release_identity_15_track_programme_verified_spotify_unresolved",
-      "remaining": "Resolve all 15 Spotify track IDs; verify track-specific personnel against liner notes; compare any later reissues for additions.",
+      "status": "original_ARCD19137_identity_verified_MB_tracklist_reference_catalogue_conflict",
+      "remaining": "Resolve the MusicBrainz catalogue-number misassociation or find the exact ARCD 19137 release MBID; verify all 15 track durations against the original CD booklet/label source; compare later reissues for additions.",
       "sources": [
         "https://music.apple.com/us/album/calling-berlin-vol-1/1167529805",
         "https://koramusic.app/release/ruby-braff-and-ellis-larkins/calling-berlin-vol-1",
@@ -1820,9 +1820,9 @@
         "https://musicbrainz.org/release/5aec3188-105a-4b74-8cc6-7b3192a71ada"
       ],
       "musicbrainz_release_group_id": "714d697f-05c8-41cc-a398-032298bebacd",
-      "musicbrainz_original_release_id": "5aec3188-105a-4b74-8cc6-7b3192a71ada",
       "original_programme_track_count": 15,
-      "original_release_year": 1995
+      "original_release_year": 1995,
+      "musicbrainz_tracklist_reference_id": "5aec3188-105a-4b74-8cc6-7b3192a71ada"
     },
     {
       "album": "Ellington Is Forever Vol. 1",
