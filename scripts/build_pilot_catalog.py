@@ -324,6 +324,10 @@ def main() -> None:
                     "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/",
                     "Wikipedia contributors; article and revision identifiers retained; CC BY-SA 4.0.",
                     "Original album tracklist evidence for the four-album pilot."))
+        db.execute("INSERT OR IGNORE INTO source(id,name,source_type,url,license_name,terms_url,attribution_text,notes) VALUES(?,?,?,?,?,?,?,?)",
+                   ("milesdavis_official", "Miles Davis Official Site", "official_site", "https://milesdavis.com/",
+                    None, None, "Miles Davis official website; label/estate editorial content.",
+                    "Original issue details, original-program tracklist, and session/date key."))
         for album in manifest["albums"]:
             release = choose_release(client, album)
             tracks = release_tracks(release)
