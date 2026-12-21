@@ -502,14 +502,14 @@
       "album": "At the Pershing",
       "status": "manifest_queued",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "batch_id": "batch-0085",
+      "batch_id": "batch-0086",
       "research_sources": [
         "https://musicbrainz.org/release/0008f765-032b-46cd-ab69-2220edab1837",
         "https://www.mosaicrecords.com/the-great-jazz-artists/ahmad-jamal/",
         "https://open.spotify.com/embed/album/3nUwuIFxJid3GQo8c4F6HY",
         "https://www.audiophileusa.com/product/ahmad-jamal-at-the-pershing-p193965.html"
       ],
-      "research_note": "Original US 1958 Argo LP-628/LPS-628 release pinned to MusicBrainz release 0008f765-032b-46cd-ab69-2220edab1837. Eight original tracks, track-specific credits for Ahmad Jamal, Israel Crosby and Vernell Fournier, and live recording date/location verified. Spotify album 3nUwuIFxJid3GQo8c4F6HY contains the same eight original performances; display-title variants explicitly mapped and durations agree within matcher tolerance."
+      "research_note": "Original US 1958 Argo LP-628 release pinned to MusicBrainz. First manifest batch-0085 failed because it combined LP-628/LPS-628 into one catalog string; fresh retry batch-0086 pins LP-628, with stereo LPS-628 noted separately. Eight original tracks, trio credits and Spotify programme verified."
     },
     {
       "artist": "Keith Jarrett",
