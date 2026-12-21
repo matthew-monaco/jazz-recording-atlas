@@ -121,6 +121,32 @@ def track_objects(value: Any):
             yield from track_objects(child)
 
 
+def duration_match_allowed(
+    expected_ms: int | None,
+    candidate_ms: int | None,
+    album_spec: dict[str, Any],
+    title: str,
+    expected_position: int,
+    candidate_position: int,
+) -> tuple[bool, str | None]:
+    if expected_ms is None or candidate_ms is None:
+        return False, None
+    difference = abs(int(expected_ms) - int(candidate_ms))
+    if difference <= 7000:
+        return True, None
+    policy = (album_spec.get("spotify_duration_tolerance_by_track") or {}).get(title) or {}
+    tolerance = int(policy.get("tolerance_ms") or 7000)
+    reason = str(policy.get("reason") or "").strip()
+    # Wider tolerances are exceptional, bounded, and only valid for the exact
+    # track position in the pinned album embed. No global fuzzy relaxation.
+    if 7000 < tolerance <= 60000 and difference <= tolerance and candidate_position == expected_position and reason:
+        return True, (
+            f"Explicit manifest duration exception ({difference} ms difference; "
+            f"{tolerance} ms maximum) at the exact original album track position: {reason}"
+        )
+    return False, None
+
+
 def parse_album(html: str) -> list[dict[str, Any]]:
     parser = ScriptParser()
     parser.feed(html)
@@ -215,7 +241,13 @@ def main():
             title_matches = [x for x in candidates if normalized_track_title(x["name"]) in accepted_titles]
             artist_names = manifest_artist_names(row["artist_names"], album_spec)
             compatible = []
+            duration_override_notes = {}
             for item in title_matches:
+                candidate_position = next(
+                    (index for index, candidate in enumerate(candidates, start=1)
+                     if candidate.get("id") == item.get("id")),
+                    0,
+                )
                 candidate_artists = item.get("artists") or []
                 if isinstance(candidate_artists, str):
                     candidate_artists = [{"name":candidate_artists}]
@@ -230,9 +262,14 @@ def main():
                 )
                 duration = row["duration_ms"]
                 candidate_duration = item.get("duration_ms")
-                duration_ok = duration is not None and candidate_duration is not None and abs(int(duration)-int(candidate_duration)) <= 7000
+                duration_ok, duration_note = duration_match_allowed(
+                    duration, candidate_duration, album_spec, row["canonical_title"],
+                    position, candidate_position,
+                )
                 if artist_ok and duration_ok:
                     compatible.append(item)
+                    if duration_note:
+                        duration_override_notes[item["id"]] = duration_note
             # When a release contains alternate takes with the same title,
             # use the original album's track number to select the corresponding
             # position in the Spotify album program (e.g. Waltz for Debby).
@@ -251,7 +288,7 @@ def main():
                     "url":f"https://open.spotify.com/track/{track_id}","score":1.0,
                     "matchedAt":datetime.now(timezone.utc).isoformat(),
                     "query":f"Spotify album embed {album_id}, track {position}",
-                    "notes":"Unique exact-title track in the corresponding Spotify album embed; artist credit and duration independently agree."
+                    "notes":duration_override_notes.get(track_id) or "Unique exact-title track in the corresponding Spotify album embed; artist credit and duration independently agree."
                 }
                 report["accepted"] += 1
                 album_report["tracks"].append({"title":row["canonical_title"],"trackId":track_id,"position":position})
