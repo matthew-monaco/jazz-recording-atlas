@@ -134,6 +134,36 @@ Wednesday, December 2, 1959 (Track 6)
         self.assertEqual(len(result["track_titles"]), 6)
         self.assertEqual(result["match_status"], "verified")
 
+    def test_moanin_primary_rvg_source_survives_unavailable_jazzdisco_corroboration(self):
+        html = """
+        <p>Date: | Thursday, October 30, 1958</p>
+        <p>Label/Number: | Blue Note 4003</p>
+        <p>Personnel: | Art Blakey (d) Lee Morgan (tp) Benny Golson (ts) Bobby Timmons (p) Jymie Merritt (b)</p>
+        <p>Tracks: | Are You Real / Moanin’ / The Drum Miniature Suite: (Drum Thunder / Cry A Blue Tear / Harlem’s Disciples) / Along Came Betty / Blues March / Come Rain Or Come Shine</p>
+        <p>Location: | Hackensack</p>
+        <p>Producer: | Alfred Lion</p>
+        <p>Liner Notes: | Leonard Feather</p>
+        """
+        class Response:
+            text = html
+            def raise_for_status(self): pass
+        class Session:
+            calls = 0
+            def get(self, url, timeout=45):
+                self.calls += 1
+                if self.calls > 1:
+                    raise RuntimeError("Jazzdisco temporarily unavailable")
+                return Response()
+        album = {
+            "tracks": ["Moanin'", "Are You Real", "Along Came Betty", "The Drum Thunder Suite", "Blues March", "Come Rain or Come Shine"],
+            "track_title_aliases": {"The Drum Thunder Suite": ["The Drum Miniature Suite"]},
+            "corroborating_sources": [{"source_id": "jazzdisco", "url": "https://example.test/jazzdisco"}],
+        }
+        result = fetch_rvg_session(Session(), "https://example.test/rvg", album)
+        self.assertEqual(result["date"], "1958-10-30")
+        self.assertIsNone(result["corroboration"])
+        self.assertIn("temporarily unavailable", result["corroboration_error"])
+
     def test_kind_of_blue_personnel_exceptions_apply_per_track(self):
         evans = {"applicability": 'except on "Freddie Freeloader" and live version of "So What"'}
         kelly = {"applicability": 'on "Freddie Freeloader" and live version of "So What"'}
