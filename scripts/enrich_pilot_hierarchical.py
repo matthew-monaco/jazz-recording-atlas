@@ -334,7 +334,7 @@ def main():
             ("https://www.jazzdisco.org/van-gelder-studio/discography-1958/",))
         db.execute("""INSERT OR IGNORE INTO source
             (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
-            VALUES('milesdavis_official','Miles Davis Official Site','artist_official',?,NULL,NULL,
+            VALUES('milesdavis_official','Miles Davis Official Site','official_site',?,NULL,NULL,
             'Miles Davis official site; Legacy Edition liner-note material.',
             'Official session keys, original-program track mapping, personnel and session dates.')""",
             ("https://milesdavis.com/albums/kind-of-blue-legacy-edition/",))
