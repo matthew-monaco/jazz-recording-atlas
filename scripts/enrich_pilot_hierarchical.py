@@ -332,6 +332,18 @@ def main():
             'Jazzdisco; sessionography reference.',
             'Van Gelder Studio session date, personnel, takes and original issue references.')""",
             ("https://www.jazzdisco.org/van-gelder-studio/discography-1958/",))
+        db.execute("""INSERT OR IGNORE INTO source
+            (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
+            VALUES('milesdavis_official','Miles Davis Official Site','artist_official',?,NULL,NULL,
+            'Miles Davis official site; Legacy Edition liner-note material.',
+            'Official session keys, original-program track mapping, personnel and session dates.')""",
+            ("https://milesdavis.com/albums/kind-of-blue-legacy-edition/",))
+        db.execute("""INSERT OR IGNORE INTO source
+            (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
+            VALUES('rudyvangelder','Rudy Van Gelder Discography','specialist_discography',?,NULL,NULL,
+            'Rudy Van Gelder Discography, session RVG0541.',
+            'Session date, personnel, tracklist, label/catalog number, location and producer.')""",
+            ("https://rudyvangelder.info/session/art-blakey-the-jazz-messengers-moanin-rudy-van-gelder-recording-session-rvg0541/",))
         for album in manifest["albums"]:
             item={"album":album["album"],"page":album["source_page"],"personnel":[],"sessions":[],
                   "linkedTracks":0,"trackLevelCredits":0,"unlinkedTracks":[],"status":"ok"}
@@ -372,11 +384,41 @@ def main():
                 groups=[]
                 if album.get("track_session_map"):
                     source_info=album.get("track_session_source") or {}
-                    for mapped in album["track_session_map"]:
-                        groups.append({"date":mapped["date"],"track_titles":mapped["tracks"],"track_numbers":[],
-                            "personnel":roster,"locator":source_info.get("locator","Track/date mapping from cited booklet"),
-                            "date_source_id":source_info.get("source_id","time-out-booklet"),
-                            "date_source_url":source_info.get("url")})
+                    use_track_map=True
+                    if source_info.get("source_id")=="milesdavis_official":
+                        try:
+                            response=wiki.get(source_info["url"],timeout=45); response.raise_for_status()
+                            official_text=html.unescape(re.sub(r"<[^>]+>"," ",response.text))
+                            official_flat=re.sub(r"\\s+"," ",official_text).casefold()
+                            if "key to recordings" not in official_flat or any(norm(t) not in norm(official_flat) for t in album["tracks"]):
+                                raise RuntimeError("Official Miles Davis page did not validate all original-program track/session references.")
+                        except Exception as exc:
+                            item.setdefault("specialistSourceErrors",[]).append(f"{source_info['url']}: {exc}")
+                            use_track_map=False
+                    if use_track_map:
+                        for mapped in album["track_session_map"]:
+                            groups.append({"date":mapped["date"],"date_precision":"day",
+                                "track_titles":mapped["tracks"],"track_numbers":[],
+                                "personnel":mapped.get("personnel") or roster,
+                                "locator":source_info.get("locator","Track/date mapping from cited source"),
+                                "date_source_id":source_info.get("source_id","time-out-booklet"),
+                                "date_source_url":source_info.get("url"),
+                                "source_id":source_info.get("source_id","wikipedia"),
+                                "source_url":source_info.get("url") or page.get("canonicalurl"),
+                                "match_status":source_info.get("match_status","candidate"),
+                                "match_rationale":"Cited booklet or official source explicitly maps original-program track titles to session dates.",
+                                "confidence":source_info.get("confidence","medium"),
+                                "personnel_status":source_info.get("match_status","candidate")})
+                elif album.get("session_source",{}).get("source_id")=="rudyvangelder":
+                    try:
+                        specialist=fetch_rvg_session(wiki,album["session_source"]["url"],album)
+                        groups.append(specialist)
+                        item["specialistSource"]={"sourceId":specialist["source_id"],"url":specialist["source_url"],
+                                                  "locator":specialist["locator"],"date":specialist["date"]}
+                    except Exception as exc:
+                        item.setdefault("specialistSourceErrors",[]).append(
+                            f"{album['session_source']['url']}: {type(exc).__name__}: {exc}")
+                        groups=[]
                 else:
                     rec_groups=recording_section_groups(wikitext)
                     if rec_groups:
