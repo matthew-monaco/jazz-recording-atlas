@@ -87,13 +87,13 @@ def parse_candidates(html: str) -> list[dict[str, Any]]:
     # Some public-page builds serialize track objects without a top-level type.
     # Only retain objects that still expose the complete title/artist identity.
     if not found:
-        for match in re.finditer(r'"uri"\\s*:\\s*"spotify:track:([A-Za-z0-9]{22})"', html):
+        for match in re.finditer(r'"uri"\s*:\s*"spotify:track:([A-Za-z0-9]{22})"', html):
             track_id = match.group(1)
             start, end = max(0, match.start() - 2500), min(len(html), match.end() + 2500)
             window = html[start:end]
-            title = re.search(r'"name"\\s*:\\s*"([^"]+)"', window)
-            artist = re.search(r'"artists"\\s*:\\s*\\[.*?"name"\\s*:\\s*"([^"]+)"', window)
-            duration = re.search(r'"duration_ms"\\s*:\\s*(\\d+)', window)
+            title = re.search(r'"name"\s*:\s*"([^"]+)"', window)
+            artist = re.search(r'"artists"\s*:\s*\[.*?"name"\s*:\s*"([^"]+)"', window)
+            duration = re.search(r'"duration_ms"\s*:\s*(\d+)', window)
             if title and artist:
                 found[track_id] = {
                     "id": track_id, "name": title.group(1),
