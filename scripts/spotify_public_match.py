@@ -196,7 +196,7 @@ def main() -> None:
             print(f"Search request failed for {row['canonical_title']}: {exc}")
         payload["updatedAt"] = datetime.now(timezone.utc).isoformat()
         cache_path.parent.mkdir(parents=True, exist_ok=True)
-        cache_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        cache_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         time.sleep(args.pause)
 
     print(json.dumps({
