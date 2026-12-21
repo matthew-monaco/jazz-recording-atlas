@@ -112,7 +112,7 @@ def artist_credit_matches(credits: list[dict[str, Any]], expected_artist: str) -
     return False
 
 
-def find_recording(client: MusicBrainzClient, album: dict[str, Any], title: str, expected_release_id: str) -> dict[str, Any]:
+def find_recording(client: MusicBrainzClient, album: dict[str, Any], title: str, expected_release_id: str | None = None) -> dict[str, Any]:
     result = client.get("recording", {
         "query": f'recording:"{title}"',
         "limit": 50,
@@ -131,15 +131,16 @@ def find_recording(client: MusicBrainzClient, album: dict[str, Any], title: str,
         candidates.append((0 if release_match else 1, item))
     if not candidates:
         raise RuntimeError(f"No exact MusicBrainz recording candidate for {title} by {album['artist']}.")
-    release_verified = []
-    for rank, item in candidates:
-        detail = lookup_entity(client, "recording", str(item["id"]), "releases")
-        releases = detail.get("releases") or detail.get("release-list") or []
-        if any(str(release.get("id") or "") == expected_release_id for release in releases):
-            release_verified.append((rank, item))
-    candidates = release_verified
-    if not candidates:
-        raise RuntimeError(f"No MusicBrainz recording candidate for {title} is linked to selected original release {expected_release_id}; refusing title-only match.")
+    if expected_release_id:
+        release_verified = []
+        for rank, item in candidates:
+            detail = lookup_entity(client, "recording", str(item["id"]), "releases")
+            releases = detail.get("releases") or detail.get("release-list") or []
+            if any(str(release.get("id") or "") == expected_release_id for release in releases):
+                release_verified.append((rank, item))
+        candidates = release_verified
+        if not candidates:
+            raise RuntimeError(f"No MusicBrainz recording candidate for {title} is linked to selected original release {expected_release_id}; refusing title-only match.")
     candidates.sort(key=lambda pair: pair[0])
     best_rank = candidates[0][0]
     best = [item for rank, item in candidates if rank == best_rank]
