@@ -455,7 +455,7 @@ def main():
                         try:
                             response=wiki.get(source_info["url"],timeout=45); response.raise_for_status()
                             official_text=html.unescape(re.sub(r"<[^>]+>"," ",response.text))
-                            official_flat=re.sub(r"\\s+"," ",official_text).casefold()
+                            official_flat=re.sub(r"\s+"," ",official_text).casefold()
                             if "key to recordings" not in official_flat or any(norm(t) not in norm(official_flat) for t in album["tracks"]):
                                 raise RuntimeError("Official Miles Davis page did not validate all original-program track/session references.")
                         except Exception as exc:
