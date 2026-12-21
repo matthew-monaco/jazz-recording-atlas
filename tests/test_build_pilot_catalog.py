@@ -3,6 +3,7 @@ import unittest
 from scripts.build_pilot_catalog import (
     artist_credit_matches,
     import_manifest_composer_override,
+    import_manifest_session_personnel,
     find_recording,
     live_release_title,
     lookup_entity,
@@ -88,6 +89,54 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertEqual(tuple(assertion), ("boxset-booklet", "accepted", "Disc 9, track 1"))
         self.assertEqual(tuple(composer_source), ("boxset-booklet", "publication"))
         self.assertEqual(tuple(external_id_source), ("musicbrainz-core",))
+
+
+    def test_track_specific_session_personnel_imports_verified_credits_and_source(self):
+        import sqlite3
+        db = sqlite3.connect(":memory:")
+        db.execute("PRAGMA foreign_keys = ON")
+        db.executescript("""
+            CREATE TABLE source(id TEXT PRIMARY KEY,name TEXT,source_type TEXT,url TEXT,
+                license_name TEXT,terms_url TEXT,attribution_text TEXT,notes TEXT);
+            CREATE TABLE person(id TEXT PRIMARY KEY,canonical_name TEXT);
+            CREATE TABLE recording_credit(id TEXT PRIMARY KEY,recording_id TEXT,person_id TEXT,
+                credit_type TEXT,credited_as TEXT,role_note TEXT,source_status TEXT,display_order INTEGER);
+            CREATE TABLE instrument(id TEXT PRIMARY KEY,name TEXT,family TEXT);
+            CREATE TABLE recording_credit_instrument(credit_id TEXT,instrument_id TEXT,
+                PRIMARY KEY(credit_id,instrument_id));
+            CREATE TABLE source_assertion(id TEXT PRIMARY KEY,entity_type TEXT,entity_id TEXT,
+                field_name TEXT,asserted_value TEXT,source_id TEXT REFERENCES source(id),source_url TEXT,
+                source_locator TEXT,confidence TEXT,assertion_status TEXT,notes TEXT);
+        """)
+        album = {
+            "album": "Sketches of Spain",
+            "session_personnel_by_track": {
+                "Concierto de Aranjuez: Adagio": {
+                    "source_id": "miles-davis-official-track",
+                    "source_name": "Miles Davis official track page",
+                    "source_url": "https://milesdavis.com/track/concierto-de-aranjuez-adagio-mono-version/",
+                    "attribution": "Official track-level session credits.",
+                    "session_description": "Columbia 30th Street Studio, New York City, November 20, 1959",
+                    "personnel": [
+                        {"name": "Miles Davis", "instrument": "trumpet"},
+                        {"name": "Jimmy Cobb", "instrument": "drums"},
+                    ],
+                }
+            },
+        }
+        imported = import_manifest_session_personnel(
+            db, "recording-1", album, "Concierto de Aranjuez: Adagio"
+        )
+        self.assertEqual(imported, 2)
+        self.assertEqual(db.execute(
+            "SELECT count(*) FROM recording_credit WHERE source_status='verified'"
+        ).fetchone()[0], 2)
+        self.assertEqual(db.execute(
+            "SELECT source_type FROM source WHERE id='miles-davis-official-track'"
+        ).fetchone()[0], "official_site")
+        self.assertEqual(db.execute(
+            "SELECT count(*) FROM source_assertion WHERE assertion_status='accepted' AND confidence='high'"
+        ).fetchone()[0], 2)
 
     def test_title_normalization_handles_accents_and_punctuation(self):
         self.assertEqual(norm("Blue Rondo à la Turk"), "blue rondo a la turk")
