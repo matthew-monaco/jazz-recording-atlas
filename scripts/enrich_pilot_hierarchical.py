@@ -397,6 +397,7 @@ def applies_to_track(entry, track_title):
     if not titles:
         remainder=re.sub(r"^(?:except on|on)\s+","",applicability,flags=re.I)
         remainder=re.sub(r"live version of\s+","",remainder,flags=re.I)
+        remainder=re.sub(r"\bonly\b","",remainder,flags=re.I).strip()
         titles=[norm(x.strip(' "\'.,')) for x in re.split(r"\s+and\s+",remainder) if x.strip()]
     if applicability.casefold().startswith("except on"):
         return norm(track_title) not in titles
