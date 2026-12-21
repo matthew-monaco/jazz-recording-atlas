@@ -70,6 +70,76 @@ def lookup_release(client: MusicBrainzClient, mbid: str) -> dict[str, Any]:
             time.sleep(max(client.pause, min(60.0, 2.0 ** attempt)) + random.uniform(0, 0.25))
     raise RuntimeError("MusicBrainz release lookup retry loop exited unexpectedly")
 
+def lookup_entity(client: MusicBrainzClient, entity: str, mbid: str, includes: str) -> dict[str, Any]:
+    """Look up one MusicBrainz entity with retry/backoff and API rate limiting."""
+    for attempt in range(client.max_retries + 1):
+        wait = client.pause - (time.monotonic() - client.last_request)
+        if wait > 0:
+            time.sleep(wait)
+        response = None
+        try:
+            response = client.session.get(
+                "https://musicbrainz.org/ws/2/" + entity + "/" + mbid,
+                params={"inc": includes, "fmt": "json"},
+                timeout=45,
+            )
+            client.last_request = time.monotonic()
+            if response.status_code == 429 or response.status_code >= 500:
+                if attempt >= client.max_retries:
+                    response.raise_for_status()
+                retry_after = client._retry_after(response)
+                delay = retry_after if retry_after is not None else min(60.0, 2.0 ** attempt)
+                time.sleep(max(client.pause, delay) + random.uniform(0, 0.25))
+                continue
+            response.raise_for_status()
+            return response.json()
+        except (requests.ConnectionError, requests.Timeout):
+            client.last_request = time.monotonic()
+            if attempt >= client.max_retries:
+                raise
+            time.sleep(max(client.pause, min(60.0, 2.0 ** attempt)) + random.uniform(0, 0.25))
+    raise RuntimeError("MusicBrainz entity lookup retry loop exited unexpectedly")
+
+
+def artist_credit_matches(credits: list[dict[str, Any]], expected_artist: str) -> bool:
+    expected = set(norm(expected_artist).split()) - {"and", "the"}
+    for item in credits or []:
+        artist = item.get("artist") or {}
+        name = str(item.get("name") or artist.get("name") or "")
+        observed = set(norm(name).split()) - {"and", "the"}
+        if expected and expected <= observed:
+            return True
+    return False
+
+
+def find_recording(client: MusicBrainzClient, album: dict[str, Any], title: str) -> dict[str, Any]:
+    result = client.get("recording", {
+        "query": f'recording:"{title}"',
+        "limit": 50,
+    })
+    candidates = []
+    for item in result.get("recordings", []) or []:
+        if norm(item.get("title")) != norm(title):
+            continue
+        if not artist_credit_matches(item.get("artist-credit") or [], album["artist"]):
+            continue
+        first_date = str(item.get("first-release-date") or "")
+        if first_date and not first_date.startswith(str(album["release_year"])):
+            continue
+        releases = item.get("releases") or item.get("release-list") or []
+        release_match = any(norm(r.get("title")) == norm(album["album"]) for r in releases)
+        candidates.append((0 if release_match else 1, item))
+    if not candidates:
+        raise RuntimeError(f"No exact MusicBrainz recording candidate for {title} by {album['artist']}.")
+    candidates.sort(key=lambda pair: pair[0])
+    best_rank = candidates[0][0]
+    best = [item for rank, item in candidates if rank == best_rank]
+    if len(best) != 1:
+        ids = [item.get("id") for item in best]
+        raise RuntimeError(f"Ambiguous MusicBrainz recording match for {title}: {ids}")
+    return best[0]
+
+
 def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str, Any]:
     title, artist = album["album"], album["artist"]
     result = client.get("release", {
@@ -102,7 +172,7 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
         str(x.get("id") or ""),
     ))
     selected = candidates[0]
-    detail = lookup_release(client, str(selected["id"]))
+    detail = lookup_entity(client, "release", str(selected["id"]), "recordings+media+labels+artist-credits")
     if detail.get("id") != selected.get("id"):
         raise RuntimeError(f"MusicBrainz release lookup did not return expected ID for {title}.")
     return detail
@@ -169,6 +239,11 @@ def main() -> None:
                    (SOURCE_ID, "MusicBrainz Core", "database", "https://musicbrainz.org/", "CC0 1.0",
                     "https://musicbrainz.org/doc/About/Data_License", "MusicBrainz Core data; CC0 1.0.",
                     "Targeted album-release lookup for the four-album pilot."))
+        db.execute("INSERT OR IGNORE INTO source(id,name,source_type,url,license_name,terms_url,attribution_text,notes) VALUES(?,?,?,?,?,?,?,?)",
+                   ("wikipedia", "Wikipedia album articles", "publication", "https://en.wikipedia.org/",
+                    "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/",
+                    "Wikipedia contributors; article and revision identifiers retained; CC BY-SA 4.0.",
+                    "Original album tracklist evidence for the four-album pilot."))
         for album in manifest["albums"]:
             release = choose_release(client, album)
             tracks = release_tracks(release)
@@ -178,18 +253,18 @@ def main() -> None:
                 key = norm(row["title"])
                 if key in expected_by_title:
                     matched.setdefault(key, row)
-            missing = [title for title in album["tracks"] if norm(title) not in matched]
-            if missing:
-                raise RuntimeError(f"{album['album']}: MusicBrainz original-year release is missing expected tracks: {missing}")
             release_year = str(release.get("date") or album["release_year"])[:4]
             if release_year != str(album["release_year"]):
                 raise RuntimeError(f"{album['album']}: selected release year {release_year} conflicts with approved original year.")
-            for expected_title in album["tracks"]:
-                row = matched[norm(expected_title)]
-                recording = row["recording"]
+            import_release_appearance(db, release)
+            for expected_index, expected_title in enumerate(album["tracks"], start=1):
+                row = matched.get(norm(expected_title))
+                synthetic_track = row is None
+                recording = row["recording"] if row else find_recording(client, album, expected_title)
                 if not recording.get("id"):
-                    raise RuntimeError(f"{album['album']} / {expected_title}: MusicBrainz release track has no recording ID.")
+                    raise RuntimeError(f"{album['album']} / {expected_title}: MusicBrainz recording has no ID.")
                 rid = ensure_recording(db, recording)
+                db.execute("UPDATE recording SET canonical_title=? WHERE id=?", (expected_title, rid))
                 artist_credits = recording.get("artist-credit") or []
                 if artist_credits:
                     import_recording_artist_credits(db, rid, [
@@ -203,10 +278,10 @@ def main() -> None:
                     ])
                 # Track-level recording lookup supplies work relationships and any
                 # explicit recording artist credits; it is not inferred from the album roster.
-                full_recording = client.get("recording", {
-                    "id": recording["id"],
-                    "inc": "artist-credits+work-rels+work-level-rels+artist-rels+isrcs+url-rels",
-                })
+                full_recording = lookup_entity(
+                    client, "recording", str(recording["id"]),
+                    "artist-credits+work-rels+work-level-rels+artist-rels+isrcs+url-rels",
+                )
                 if full_recording.get("relations"):
                     import_work_relationships(db, rid, full_recording)
                 if full_recording.get("artist-credit"):
@@ -227,11 +302,42 @@ def main() -> None:
                     (stable_id("pilot-track-title", f"{recording['id']}:{expected_title}"),
                      "recording", rid, "pilot_album_track_title", expected_title, SOURCE_ID,
                      f"https://musicbrainz.org/recording/{recording['id']}",
-                     f"{album['album']} track {row['number']}", "medium", "candidate",
-                     "Exact normalized match to an original-album track in the approved pilot manifest."),
+                     f"{album['album']} track {row['number'] if row else expected_index}", "medium", "candidate",
+                     "Canonical title normalized to the approved original-album track name; recording identity remains the MusicBrainz recording ID."),
                 )
+                if synthetic_track:
+                    release_id = stable_id("release", str(release["id"]))
+                    used = {x[0] for x in db.execute(
+                        "SELECT track_number FROM release_track WHERE release_id=? AND disc_number=1",
+                        (release_id,),
+                    )}
+                    position = expected_index
+                    while position in used:
+                        position += 1
+                    duration = recording.get("length")
+                    try:
+                        duration = int(duration) if duration and int(duration) > 0 else None
+                    except (TypeError, ValueError):
+                        duration = None
+                    db.execute(
+                        """INSERT OR IGNORE INTO release_track
+                           (id,release_id,recording_id,disc_number,track_number,track_title,duration_ms)
+                           VALUES(?,?,?,1,?,?,?)""",
+                        (stable_id("release-track", f"{release['id']}:1:{position}"),
+                         release_id, rid, position, expected_title, duration),
+                    )
+                    db.execute(
+                        """INSERT OR IGNORE INTO source_assertion
+                           (id,entity_type,entity_id,field_name,asserted_value,source_id,
+                            source_url,source_locator,confidence,assertion_status,notes)
+                           VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                        (stable_id("pilot-wikipedia-track", f"{release['id']}:{position}:{expected_title}"),
+                         "release", release_id, "tracklist_entry",
+                         json.dumps({"title": expected_title, "position": position, "recordingId": recording["id"]}),
+                         "wikipedia", album["source_page"], f"Original album tracklist, position {expected_index}",
+                         "medium", "candidate", "Tracklist position/title sourced from the approved Wikipedia album article; recording candidate separately matched in MusicBrainz."),
+                    )
                 total += 1
-            import_release_appearance(db, release)
             print(f"Imported {album['album']}: {len(album['tracks'])} original-program tracks; MusicBrainz release {release['id']}.")
             db.commit()
     if total != expected:
