@@ -1612,7 +1612,167 @@
       "artist": "Kenny Burrell",
       "album": "Ellington Is Forever Vol. 1",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Ellington Is Forever",
+          "artist": "Kenny Burrell",
+          "country": "United States",
+          "year": 1975,
+          "label": "Fantasy",
+          "catalog_number": "F-79005",
+          "format": "2×12-inch LP",
+          "evidence": [
+            "https://www.jazzdisco.org/kenny-burrell/catalog/",
+            "https://www.jazzdisco.org/fantasy-records/discography-1975-1976/",
+            "https://www.onamrecords.com/artists/kenny-burrell/discography/canada/fantasy-records/f-79005/ellington-is-forever",
+            "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/70s/76/DB-1976-04-22.pdf#page=22"
+          ],
+          "note": "The original 1975 double LP is titled Ellington Is Forever, catalog F-79005. 'Ellington Is Forever, Vol. 1' is the later 1993 CD title/catalog FCD-79005-2; preserve original LP identity."
+        },
+        "original_programme": {
+          "count": 12,
+          "source": "https://www.jazzdisco.org/kenny-burrell/catalog/",
+          "tracks": [
+            {
+              "title": "Jump For Joy",
+              "duration": "1:45",
+              "composer": "Duke Ellington; Sid Kuller; Paul Francis Webster"
+            },
+            {
+              "title": "Caravan",
+              "duration": "8:40",
+              "composer": "Duke Ellington; Irving Mills; Juan Tizol"
+            },
+            {
+              "title": "Chelsea Bridge",
+              "duration": "4:37",
+              "composer": "Billy Strayhorn"
+            },
+            {
+              "title": "Mood Indigo",
+              "duration": "4:31",
+              "composer": "Barney Bigard; Duke Ellington; Irving Mills"
+            },
+            {
+              "title": "Don't Get Around Much Anymore",
+              "duration": "3:13",
+              "composer": "Duke Ellington; Bob Russell"
+            },
+            {
+              "title": "C-Jam Blues",
+              "duration": "15:34",
+              "composer": "Barney Bigard; Duke Ellington"
+            },
+            {
+              "title": "It Don't Mean a Thing (If It Ain't Got That Swing)",
+              "duration": "9:33",
+              "composer": "Duke Ellington; Irving Mills"
+            },
+            {
+              "title": "I Didn't Know About You",
+              "duration": "5:10",
+              "composer": "Duke Ellington; Bob Russell"
+            },
+            {
+              "title": "My Little Brown Book",
+              "duration": "3:27",
+              "composer": "Billy Strayhorn"
+            },
+            {
+              "title": "Blues Medley: Carnegie Blues / Rocks In My Bed / Jeep's Blues / The Creole Love Call",
+              "duration": "10:26",
+              "composer": "Duke Ellington; Johnny Hodges; Bubber Miley; Milt Jackson"
+            },
+            {
+              "title": "Do Nothin' Till You Hear From Me",
+              "duration": "2:51",
+              "composer": "Duke Ellington; Bob Russell"
+            },
+            {
+              "title": "Take The 'A' Train",
+              "duration": "2:58",
+              "composer": "Billy Strayhorn"
+            }
+          ],
+          "corroborating_sources": [
+            "https://www.onamrecords.com/artists/kenny-burrell/discography/canada/fantasy-records/f-79005/ellington-is-forever",
+            "https://www.allmusic.com/album/ellington-is-forever-vol-1-mw0000618233"
+          ],
+          "note": "The Blues Medley is one original LP track, not four separate tracks."
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/kenny-burrell/catalog/",
+          "recording_date": "1975-02-04/1975-02-05",
+          "recording_location": "Fantasy Studios, Berkeley, California, United States",
+          "members": [
+            {
+              "name": "Kenny Burrell",
+              "instrument": "guitar"
+            },
+            {
+              "name": "Thad Jones",
+              "instrument": "cornet, flugelhorn"
+            },
+            {
+              "name": "Snooky Young",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Jon Faddis",
+              "instrument": "trumpet, piccolo trumpet"
+            },
+            {
+              "name": "Joe Henderson",
+              "instrument": "tenor saxophone"
+            },
+            {
+              "name": "Jerome Richardson",
+              "instrument": "tenor and soprano saxophones"
+            },
+            {
+              "name": "Jimmy Jones",
+              "instrument": "piano"
+            },
+            {
+              "name": "Jimmy Smith",
+              "instrument": "organ"
+            },
+            {
+              "name": "Stanley Gilbert",
+              "instrument": "bass"
+            },
+            {
+              "name": "Jimmie Smith",
+              "instrument": "drums"
+            },
+            {
+              "name": "Richie Goldberg",
+              "instrument": "percussion (track 2)"
+            },
+            {
+              "name": "Mel Lewis",
+              "instrument": "percussion (track 2)"
+            },
+            {
+              "name": "Ernie Andrews",
+              "instrument": "vocals (tracks 5 and 9)"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "exact album and track IDs not yet verified",
+          "evidence": [
+            "https://open.spotify.com/search/Kenny%20Burrell%20Ellington%20Is%20Forever"
+          ],
+          "note": "No exact Spotify album URI or individual track IDs verified in this pass. Do not guess IDs or import mappings from unrelated editions."
+        },
+        "blockers": [
+          "Find exact Spotify album URI and verify 12 unique track IDs against the original F-79005 programme."
+        ],
+        "next_action": "Search Spotify catalog for the original 12-track programme; pin all individual track IDs before creating a runnable manifest."
+      }
     },
     {
       "queue_position": 24,
