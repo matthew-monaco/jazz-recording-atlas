@@ -10,10 +10,14 @@ from __future__ import annotations
 import argparse
 import json
 import time
+import sys
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 DEFAULT_FIELD_BUDGET_SECONDS = 15.0
 DEFAULT_TRACK_BUDGET_SECONDS = 45.0
 
