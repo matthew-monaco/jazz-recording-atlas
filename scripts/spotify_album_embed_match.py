@@ -121,7 +121,7 @@ def main():
     db.row_factory = sqlite3.Row
     records = db.execute("""
         SELECT r.id,r.canonical_title,r.duration_ms,
-               GROUP_CONCAT(DISTINCT rac.credited_name) AS artist_names,
+               GROUP_CONCAT(DISTINCT rac.credited_name) AS artist_names
         FROM recording r LEFT JOIN recording_artist_credit rac ON rac.recording_id=r.id
         GROUP BY r.id
     """).fetchall()
