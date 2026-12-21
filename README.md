@@ -2,6 +2,10 @@
 
 A recording-first jazz discography: performances, musicians, instruments, compositions, release history, provenance, and Spotify playback.
 
+## Current public pilot
+
+The active site catalogue contains 50 recordings across eight original-album programs: *Kind of Blue* (5), *Giant Steps* (7), *Time Out* (7), *Moanin'* (6), *Blue Train* (5), *Saxophone Colossus* (5), *Waltz for Debby* (6), and *Mingus Ah Um* (9). Each of the 50 recordings has a verified Spotify track ID. The original 37,170-record pre-pilot catalogue is preserved under `archive/catalog-pre-pilot/`; it is not overwritten by the pilot. Catalogue refreshes are manual only.
+
 ## Current data pipeline
 
 The GitHub Pages deployment initializes a temporary SQLite catalog, imports a starter set of recording candidates from the MusicBrainz web service, expands it through exhaustive paginated jazz-tag discovery, and exports those candidates to the site. The artist-seed pass has a per-artist request limit; the separate jazz-tag inventory pass has no default track-count ceiling and paces API requests to respect MusicBrainz service limits. Operators may set a positive `--max-recordings` value for a deliberate test run; `0` (the default) means continue through all available result pages.
