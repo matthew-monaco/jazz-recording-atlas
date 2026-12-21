@@ -373,8 +373,6 @@ def main():
             'Section-level personnel, session and track mapping evidence; article revision and locator retained.')""")
         db.execute("""INSERT OR IGNORE INTO source
             (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
-        db.execute("""INSERT OR IGNORE INTO source
-            (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
             VALUES('jazzdisco','Jazzdisco sessionographies','discography',?,NULL,NULL,
             'Jazzdisco; sessionography reference.',
             'Specialist sessionographies for track-by-track recording dates, personnel, takes and original issue references.')""",
@@ -393,13 +391,13 @@ def main():
             ("https://rudyvangelder.info/session/art-blakey-the-jazz-messengers-moanin-rudy-van-gelder-recording-session-rvg0541/",))
         db.execute("""INSERT OR IGNORE INTO source
             (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
-            VALUES('blue_note_official','Blue Note Records official site','publication',?,NULL,NULL,
+            VALUES('blue_note_official','Blue Note Records official site','official_site',?,NULL,NULL,
             'Blue Note Records; official label editorial feature.',
             'Track-by-track composition attribution for Art Blakey and the Jazz Messengers Moanin album.')""",
             ("https://www.bluenote.com/spotlight/art-blakey-the-jazz-messengers-moanin/",))
         db.execute("""INSERT OR IGNORE INTO source
             (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
-            VALUES('sony_music_official','Sony Music official site','label_official',?,NULL,NULL,
+            VALUES('sony_music_official','Sony Music official site','official_site',?,NULL,NULL,
             'Sony Music Entertainment; official Legacy Edition product listing.',
             'Original-program track durations for Kind of Blue Legacy Edition.')""",
             ("https://www.sonymusic.es/disco/kind-of-blue-legacy-edition/",))
