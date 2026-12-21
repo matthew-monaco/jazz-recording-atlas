@@ -838,6 +838,10 @@ def main():
                                         VALUES(?,?,?,?,?)""",
                                         (stable_id("work-credit",f"{work_id}:{credit_person_id}:{credit_role}"),
                                          work_id,credit_person_id,credit_role,composer_status))
+                                if composer_status=="verified":
+                                    db.execute("""UPDATE work_credit SET source_status='verified'
+                                        WHERE work_id=? AND person_id=? AND role=? AND source_status='candidate'""",
+                                        (work_id,credit_person_id,credit_role))
                                 db.execute("""INSERT OR IGNORE INTO source_assertion
                                     (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                                      source_locator,confidence,assertion_status,notes)
