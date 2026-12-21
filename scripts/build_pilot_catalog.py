@@ -471,7 +471,7 @@ def main() -> None:
                     f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}",
                 ))
                 original_date=str(original.get("release_date") or original["release_year"])
-                original_precision="day" if len(original_date)==10 else "year"
+                original_precision="day" if len(original_date)==10 else "month" if len(original_date)==7 else "year"
                 original_source_id=original.get("source_id","wikipedia")
                 original_source_url=original.get("source_url") or album["source_page"]
                 original_source_locator=original.get("source_locator","Original LP issue metadata")
