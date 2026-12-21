@@ -27,10 +27,14 @@ from scripts.ingest_release_history import import_release_appearance
 
 def live_release_title(title):
     value=norm(title)
+    # This is a specifically known live soundtrack title, not a generic
+    # substring heuristic: the 1992 Jazz on a Summer's Day issue contains
+    # performances from the 1958 Newport Jazz Festival.
+    known_live_release_titles={"jazz on a summer s day"}
     markers=("at newport","newport jazz festival",
              "at the village vanguard","village vanguard","at carnegie hall",
              "at the lighthouse","at the half note")
-    return bool(re.search(r"\blive\b",value)) or any(marker in value for marker in markers)
+    return value in known_live_release_titles or bool(re.search(r"\blive\b",value)) or any(marker in value for marker in markers)
 
 
 def norm(value: str | None) -> str:
