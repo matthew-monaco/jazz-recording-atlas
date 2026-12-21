@@ -2,7 +2,7 @@ import json
 import sqlite3
 import unittest
 
-from scripts.enrich_pilot_hierarchical import personnel_lines, parse_recorded_period, fetch_rvg_session
+from scripts.enrich_pilot_hierarchical import personnel_lines, parse_recorded_period, fetch_rvg_session, mb_person
 from scripts.build_pilot_catalog import ensure_provisional_recording
 
 
@@ -60,6 +60,31 @@ class HierarchicalPilotEnrichmentTests(unittest.TestCase):
         self.assertEqual(len(result["personnel"]), 5)
         self.assertEqual(len(result["track_titles"]), 6)
         self.assertEqual(result["match_status"], "verified")
+
+    def test_musicbrainz_person_alias_reuses_existing_person_id(self):
+        db = sqlite3.connect(":memory:")
+        db.row_factory = sqlite3.Row
+        from pathlib import Path
+        db.executescript((Path(__file__).resolve().parents[1] / "data" / "schema.sql").read_text())
+        db.execute("INSERT INTO source(id,name,source_type) VALUES('musicbrainz-core','MusicBrainz','database')")
+        db.execute(
+            "INSERT INTO person(id,canonical_name,musicbrainz_id) VALUES('person-existing','Cannonball Adderley','artist-1')"
+        )
+        class Response:
+            def raise_for_status(self): pass
+            def json(self):
+                return {"artists":[{"id":"artist-1","name":'Julian "Cannonball" Adderley'}]}
+        class Session:
+            def get(self, *args, **kwargs): return Response()
+        pid, mbid = mb_person(db, Session(), 'Julian "Cannonball" Adderley', 0)
+        self.assertEqual(pid, "person-existing")
+        self.assertEqual(mbid, "artist-1")
+        self.assertEqual(
+            db.execute("SELECT person_id FROM person_alias WHERE alias=?", ('Julian "Cannonball" Adderley',)).fetchone()[0],
+            "person-existing",
+        )
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM person").fetchone()[0], 1)
+        db.close()
 
     def test_provisional_performance_has_no_fabricated_musicbrainz_id(self):
         db = sqlite3.connect(":memory:")
