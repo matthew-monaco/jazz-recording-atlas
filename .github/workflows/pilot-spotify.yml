@@ -47,13 +47,28 @@ jobs:
           found, release_reports = {}, []
           for album in manifest["albums"]:
               mbid = album["musicbrainz_release_id"]
-              response = session.get(
-                  f"https://musicbrainz.org/ws/2/release/{mbid}",
-                  params={"inc": "recordings+recording-level-rels+url-rels", "fmt": "json"},
-                  headers=headers, timeout=45,
-              )
-              response.raise_for_status()
-              payload = response.json()
+              url = f"https://musicbrainz.org/ws/2/release/{mbid}"
+              for attempt in range(6):
+                  try:
+                      response = session.get(url, params={"inc": "recordings+recording-level-rels+url-rels", "fmt": "json"}, headers=headers, timeout=45)
+                      if response.status_code in (429, 500, 502, 503, 504) and attempt < 5:
+                          retry_after = response.headers.get("Retry-After", "")
+                          try:
+                              delay = max(1.1, float(retry_after)) if retry_after else min(60, 5 * (2 ** attempt))
+                          except ValueError:
+                              delay = min(60, 5 * (2 ** attempt))
+                          print(f"MusicBrainz {response.status_code} for {album['album']}; retrying in {delay:.1f}s")
+                          time.sleep(delay)
+                          continue
+                      response.raise_for_status()
+                      payload = response.json()
+                      break
+                  except requests.RequestException:
+                      if attempt >= 5:
+                          raise
+                      delay = min(60, 5 * (2 ** attempt))
+                      print(f"MusicBrainz request failed for {album['album']}; retrying in {delay:.1f}s")
+                      time.sleep(delay)
               album_links = []
               def walk(node, recording_mbid=None):
                   if isinstance(node, dict):
