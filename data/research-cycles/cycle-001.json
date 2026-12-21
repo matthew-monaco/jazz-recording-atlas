@@ -31,7 +31,7 @@
   },
   "albums": [
     {
-      "cycle_status": "queued",
+      "cycle_status": "research_in_progress",
       "source_queue_position": 14,
       "artist": "Paul Bley",
       "album": "Time Will Tell",
@@ -451,7 +451,7 @@
       "initial_cycle_notes": "Apple Music listing confirms 15-track album and 1996 availability; Spotify mapping and reissue comparison remain open."
     },
     {
-      "cycle_status": "queued",
+      "cycle_status": "research_in_progress",
       "source_queue_position": 19,
       "artist": "Anthony Braxton",
       "album": "Eugene (1989)",
@@ -616,7 +616,7 @@
       "prior_next_action": null
     },
     {
-      "cycle_status": "queued",
+      "cycle_status": "research_in_progress",
       "source_queue_position": 20,
       "artist": "Bob Brookmeyer",
       "album": "New Works/Celebration",
@@ -963,7 +963,7 @@
       "initial_cycle_notes": "Original 1975 double-LP identity and 12-track programme must be kept distinct from later Vol. 1 CD edition; Spotify remains unverified."
     },
     {
-      "cycle_status": "queued",
+      "cycle_status": "research_in_progress",
       "source_queue_position": 24,
       "artist": "Gary Burton",
       "album": "Hotel Hello",
@@ -1075,7 +1075,7 @@
       "initial_cycle_notes": "ECM confirms original 1975 release and later CD release 1992; Spotify album track listing matches 9-track original programme; no additions confirmed."
     },
     {
-      "cycle_status": "queued",
+      "cycle_status": "research_in_progress",
       "source_queue_position": 25,
       "artist": "Nat Cole",
       "album": "After Midnight",
@@ -1596,6 +1596,49 @@
       "artist": "Kenny Burrell",
       "source": "https://www.onamrecords.com/artists/kenny-burrell/discography/canada/fantasy-records/f-79005/ellington-is-forever",
       "finding": "Original 12-track double LP programme."
+    }
+  ],
+  "research_session_started_at": "2026-12-21",
+  "research_log": [
+    {
+      "album": "Time Will Tell",
+      "artist": "Paul Bley",
+      "finding": "Spotify track page for Burlesque exposes the complete 11-track album sequence and durations, matching the ECM original programme. The page confirms the 1995 ECM recording/album identity. This is track-level confirmation, not yet an exact album URI or all 11 track IDs.",
+      "source": "https://open.spotify.com/track/2W4LBShR6evQnA921NIHHp",
+      "status": "partial_verified",
+      "remaining": "Resolve exact Spotify album URI and each track ID; compare later editions for additions."
+    },
+    {
+      "album": "After Midnight",
+      "artist": "Nat King Cole",
+      "finding": "Spotify album candidate 30S26T1LJHuWoMl8xb6Wl4 exposes a 12-track remastered programme. The order and durations align with the original 12-track programme recorded in 1956, but every track ID and exact Capitol W-782 release linkage still need validation. A separate 2011 22-track compilation is not the original album and must not be conflated.",
+      "source": "https://open.spotify.com/embed/album/30S26T1LJHuWoMl8xb6Wl4",
+      "status": "candidate_identity",
+      "remaining": "Validate album release identity and all 12 track IDs; research complete-session extras as separate recordings."
+    },
+    {
+      "album": "Eugene (1989)",
+      "artist": "Anthony Braxton",
+      "finding": "Spotify track page for Composition No. 59 identifies the album Eugene (1989), 1991, and the Northwest Creative Orchestra. This supports the Spotify album identity but does not establish the complete eight-track set.",
+      "source": "https://open.spotify.com/track/5rxyJfnXUvuGpsyGK2iYq5",
+      "status": "partial_verified",
+      "remaining": "Resolve album URI and all eight track IDs; compare the 1991 Black Saint edition with later releases."
+    },
+    {
+      "album": "New Works/Celebration",
+      "artist": "Bob Brookmeyer",
+      "finding": "Spotify embed for album 670JAn7MdqF3RhlK4hkNL7 exposes eight tracks and durations. Track 6 is displayed as 'Dueta'; prior sources/title variants require checking against label or discographic evidence before normalizing the title.",
+      "source": "https://open.spotify.com/embed/album/670JAn7MdqF3RhlK4hkNL7",
+      "status": "partial_verified",
+      "remaining": "Confirm exact edition identity and title spelling; verify all eight track IDs and reissue extras."
+    },
+    {
+      "album": "Hotel Hello",
+      "artist": "Gary Burton, Steve Swallow",
+      "finding": "Spotify track page for Hotel Hello lists the original nine-track programme, with original 1975 ℗/© attribution. ECM separately identifies the later 1992 CD issue; no additional recordings are verified yet.",
+      "source": "https://open.spotify.com/track/20sbeqlRBIMjqqhH2dYy9x",
+      "status": "partial_verified",
+      "remaining": "Pin exact Spotify album URI and all nine track IDs; compare the 1992 CD and later digital editions for bonus tracks."
     }
   ]
 }
