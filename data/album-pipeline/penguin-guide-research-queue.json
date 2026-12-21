@@ -105,7 +105,52 @@
       "artist": "Art Blakey",
       "album": "A Night at Birdland Vol. 2",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "blocked_identity_validation",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition_evidence": {
+          "country": "US",
+          "year": 1956,
+          "label": "Blue Note",
+          "catalog_number": "BLP 1522",
+          "format": "12-inch mono LP",
+          "source": "https://www.shugarecords.com/products/art-blakey-quintet-a-night-at-birdland-volume-2-vg-lp-record-1956-blue-note-usa-mono-original-vinyl-jazz-hard-bop",
+          "corroboration": "https://www.jazzdisco.org/art-blakey/catalog/"
+        },
+        "original_programme": {
+          "tracks": [
+            "Wee-Dot",
+            "If I Had You",
+            "Quicksilver (Alternate Master)",
+            "Now's The Time",
+            "Confirmation"
+          ],
+          "source": "https://www.shugarecords.com/products/art-blakey-quintet-a-night-at-birdland-volume-2-vg-lp-record-1956-blue-note-usa-mono-original-vinyl-jazz-hard-bop",
+          "note": "Use the five-track original 12-inch LP programme only; the 2001 Rudy Van Gelder digital edition contains later bonus material."
+        },
+        "personnel_evidence": {
+          "source": "https://www.rudyvangelder.info/session/art-blakey-quintet-a-night-at-birdland-volume-1-volume-2-rudy-van-gelder-recording-session-rvg0029/",
+          "lineup": [
+            "Clifford Brown — trumpet",
+            "Lou Donaldson — alto saxophone",
+            "Horace Silver — piano",
+            "Curly Russell — bass",
+            "Art Blakey — drums"
+          ],
+          "session_date": "1954-02-21",
+          "venue": "Birdland, New York City"
+        },
+        "spotify_candidate": {
+          "album_name": "A Night At Birdland, Vol. 2 (The Rudy Van Gelder Edition)",
+          "source": "https://volt.fm/album/826813/a-night-at-birdland-vol-2-the-rudy-van-gelder-edition-by-art-blakey-quintet",
+          "note": "This is a seven-track 2001 digital edition, not the five-track original LP. Do not create a manifest until the pinned MusicBrainz release identity and exact five Spotify recording mappings are confirmed."
+        },
+        "blockers": [
+          "No MusicBrainz release UUID for the exact original US BLP 1522 edition has been independently confirmed.",
+          "Spotify candidate is a later seven-track edition; the five original recordings must be mapped uniquely and runtime-checked before use."
+        ],
+        "next_action": "Continue with the next candidate; retain this album as blocked rather than substituting a related release."
+      }
     },
     {
       "queue_position": 14,
