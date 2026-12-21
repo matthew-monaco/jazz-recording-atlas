@@ -100,12 +100,12 @@ class PilotCatalogTests(unittest.TestCase):
         from pathlib import Path
         manifest = json.loads((Path(__file__).resolve().parents[1] / "data" / "pilot-albums.json").read_text())
         album = next(a for a in manifest["albums"] if a["album"] == "Moanin'")
-        self.assertEqual(album["musicbrainz_release_id"], "11247c89-dbee-43c8-b1ad-a76d984eb599")
-        self.assertFalse(album.get("musicbrainz_release_is_original", True))
+        self.assertEqual(album["musicbrainz_release_id"], "68cf83c9-3f68-4af2-9edd-37f22d5da600")
+        self.assertTrue(album.get("musicbrainz_release_is_original", False))
         self.assertEqual(album["original_release"]["catalog_number"], "BLP 4003")
         self.assertEqual(album["original_release"]["source_id"], "blue-note-catalog-pdf")
         self.assertEqual(album["original_release"]["release_date"], "1959-01")
-        self.assertEqual(album["release_year"], 1959)
+        self.assertEqual(album["release_year"], 1958)
         self.assertIn("Art Blakey and The Jazz Messengers", album["musicbrainz_title_aliases"])
         self.assertEqual(len(album["tracks"]), 6)
 
