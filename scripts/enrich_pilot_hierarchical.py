@@ -209,7 +209,10 @@ def fetch_rvg_session(session, url, album):
             "match_status":"verified","personnel_status":"verified","confidence":"high",
             "review_status":"verified","release_assertions":release_assertions,
             "release_assertion_sources":release_assertion_sources,"corroboration":corroboration,
-            "match_rationale":"Specialist sessionography explicitly lists this date, personnel and all original-program track titles; Jazzdisco independently corroborates the studio, original issue and tracklist."}
+            "corroboration_error":corroboration_error,
+            "match_rationale":("Specialist sessionography explicitly lists this date, personnel and all original-program track titles; Jazzdisco independently corroborates the studio, original issue and tracklist."
+                if corroboration else
+                "Primary Rudy Van Gelder sessionography explicitly lists this date, personnel and all original-program track titles; optional Jazzdisco corroboration was unavailable and is recorded separately.")}
 
 
 def personnel_lines(wikitext):
