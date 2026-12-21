@@ -38,7 +38,7 @@ def norm(value: str) -> str:
 def normalized_track_title(value: str) -> str:
     value = re.sub(r"\s*\((?:feat\.?|featuring)\s+[^)]*\)\s*$", "", value, flags=re.IGNORECASE)
     value = re.sub(r"\s+-\s+(?:(?:19|20)\d{2}\s+)?remaster(?:ed)?(?:\s+(?:19|20)\d{2})?\s*$", "", value, flags=re.IGNORECASE)
-    value = re.sub(r"\\s*\\((?:take\\s+\\d+)\\)\\s*$", "", value, flags=re.IGNORECASE)
+    value = re.sub(r"\s*\((?:take\s+\d+)\)\s*$", "", value, flags=re.IGNORECASE)
     return norm(value)
 
 
