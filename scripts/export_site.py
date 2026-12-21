@@ -523,7 +523,14 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                           rt.track_title,rt.duration_ms,rt.position,
                           rf.id AS family_id,rf.title AS family_title,
                           rf.original_release_id AS family_original_release_id,
+                          rf.original_tracklist_status AS original_tracklist_status,
                           CASE WHEN rf.review_status='verified'
+                                  AND rf.original_tracklist_status='verified'
+                                  AND EXISTS (SELECT 1 FROM release_track original_track
+                                              WHERE original_track.release_id=rf.original_release_id)
+                                  AND NOT EXISTS (SELECT 1 FROM release_track unlinked_original_track
+                                                  WHERE unlinked_original_track.release_id=rf.original_release_id
+                                                    AND unlinked_original_track.recording_id IS NULL)
                                   AND original_member.review_status='verified'
                                   AND original_member.source_id IS NOT NULL
                                   AND COALESCE(original_member.source_url,'')<>''
