@@ -225,7 +225,42 @@
       "artist": "Louis Armstrong",
       "album": "The Complete New York Town Hall and Boston Symphony Concerts",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "blocked_release_scope_validation",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "likely_release": {
+          "title": "Complete New York Town Hall & Boston Symphony Hall Concerts",
+          "artist": "Louis Armstrong",
+          "year": 2006,
+          "format": "3-CD set",
+          "label": "Definitive Records",
+          "catalog_number": "DRCD 11291",
+          "barcode": "8436006492914",
+          "evidence": [
+            "https://www.freshsoundrecords.com/louis-armstrong-albums/4339-complete-new-york-town-hall-boston-symphony-hall-concerts.html",
+            "https://www.allmusic.com/album/complete-new-york-town-hall-boston-symphony-hall-concerts-mw0000411145",
+            "https://musicbase.net/complete-new-york-town-hall-boston-symphony-hall-concerts"
+          ]
+        },
+        "programme": {
+          "discs": 3,
+          "total_tracks": 52,
+          "scope": "Two major concerts (Town Hall, 1947-05-17; Symphony Hall, 1947-11-30) plus bonus broadcasts and other 1947 performances.",
+          "evidence": "https://musicbase.net/complete-new-york-town-hall-boston-symphony-hall-concerts",
+          "note": "This 2006 box set is not a single-concert original release; distinguish the two headline concerts from the additional radio, Carnegie Hall, V-Disc and film soundtrack material."
+        },
+        "personnel": {
+          "town_hall": "Louis Armstrong, Bobby Hackett, Jack Teagarden, Peanuts Hucko, Dick Cary, Bob Haggart, Sidney Catlett; lineup varies on selected tracks.",
+          "symphony_hall": "Louis Armstrong, Jack Teagarden, Barney Bigard, Dick Cary, Arvell Shaw, Sidney Catlett, Velma Middleton.",
+          "evidence": "https://www.freshsoundrecords.com/louis-armstrong-albums/4339-complete-new-york-town-hall-boston-symphony-hall-concerts.html"
+        },
+        "blockers": [
+          "The exact MusicBrainz release UUID for Definitive Records DRCD 11291 has not been verified.",
+          "The 52-track set contains several distinct events and lineups; track-by-track event, personnel and Spotify mapping must be established before a manifest can be created.",
+          "Spotify album identity and unique track IDs for the complete three-disc sequence remain unverified."
+        ],
+        "next_action": "Pin the exact MusicBrainz 2006 three-CD release and reconcile all 52 tracks by disc, event and unique Spotify recording."
+      }
     },
     {
       "queue_position": 5,
