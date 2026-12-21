@@ -454,6 +454,37 @@ def pinned_reference_release_is_usable(
     )
 
 
+
+def pinned_original_release_with_verified_gap_is_usable(
+    detail: dict[str, Any], album: dict[str, Any], pinned_id: str,
+    title_ok: bool, artist_ok: bool, year_ok: bool,
+    missing_track_titles: list[str],
+) -> bool:
+    """Accept an incomplete MB original-edition tracklist only with exact edition and per-gap evidence."""
+    original = album.get("original_release") or {}
+    if (
+        detail.get("id") != pinned_id
+        or not album.get("musicbrainz_release_is_original")
+        or not title_ok or not artist_ok or not year_ok
+        or not original.get("catalog_number") or not original.get("format")
+    ):
+        return False
+    _, matched_fields = original_release_metadata_score(detail, original)
+    required = []
+    for field, label in (
+        ("release_year", "release year"),
+        ("country", "country"),
+        ("label", "label"),
+        ("catalog_number", "catalog number"),
+        ("format", "format"),
+    ):
+        if original.get(field):
+            required.append(label)
+    return (
+        all(field in matched_fields for field in required)
+        and musicbrainz_unlisted_track_overrides_are_valid(album, missing_track_titles)
+    )
+
 def map_release_tracks_to_manifest(
     rows: list[dict[str, Any]], album: dict[str, Any],
 ) -> dict[str, dict[str, Any]]:
@@ -502,6 +533,16 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
             return detail
         original = album.get("original_release") if album.get("musicbrainz_release_is_original") else None
         metadata_score,metadata_matches = original_release_metadata_score(detail,original or {})
+        if pinned_original_release_with_verified_gap_is_usable(
+            detail, album, str(pinned_id), pinned_title_ok, pinned_artist_ok,
+            pinned_year_ok, missing_track_titles
+        ):
+            print(
+                f"Validated pinned original MusicBrainz edition {pinned_id} for {title}: "
+                f"{coverage}/{len(expected)} MusicBrainz track rows; independently evidenced gaps "
+                f"remain provisional: {missing_track_titles}."
+            )
+            return detail
         metadata_ok = not original or (
             (not original.get("catalog_number") or "catalog number" in metadata_matches)
             and (not original.get("format") or "format" in metadata_matches)
