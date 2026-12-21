@@ -52,8 +52,10 @@ export type WikipediaEvidence = {
   scopeNotes: string[];
 };
 
+export type SessionPersonnelEntry = { personId?: string | null; name: string; instrument: string; sourceStatus: "verified" | "candidate" | "disputed" };
 export type SessionEvidence = {
-  sessionId: string; date: string | null; datePrecision: DatePrecision; location: string | null; venue: string | null;
+  sessionId: string;
+  personnelEntries?: SessionPersonnelEntry[]; date: string | null; datePrecision: DatePrecision; location: string | null; venue: string | null;
   label: string | null; leader: string | null; personnelRoster: string | null; sessionNotes: string[];
   reportMetadata: Record<string, unknown>; source: string; sourceUrl: string | null; sourceLocator: string | null;
   trackTitle: string; trackPosition: string | null; trackLocator: string | null; matrixText: string | null;
