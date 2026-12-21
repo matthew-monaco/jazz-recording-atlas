@@ -506,15 +506,56 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                 "discNumber": item["disc_number"], "trackNumber": item["track_number"],
                 "trackTitle": item["track_title"],
                 "durationSeconds": round(item["duration_ms"] / 1000) if item["duration_ms"] else None,
+                "releaseFamilyId": item["family_id"],
+                "releaseFamilyTitle": item["family_title"],
+                "releaseFamilyOriginalReleaseId": item["family_original_release_id"],
+                "releaseFamilyStatus": item["family_status"],
+                "releaseFamilyMemberStatus": item["member_status"],
+                "releaseFamilyEditionType": item["edition_type"],
+                "releaseFamilySource": item["family_source"],
+                "releaseFamilySourceUrl": item["family_source_url"],
+                "releaseFamilySourceLocator": item["family_source_locator"],
             }
             for item in db.execute(
                 """SELECT r.id AS release_id,r.title AS release_title,r.release_date,
                           r.release_date_precision,r.label AS release_label,r.catalog_number,
                           r.format AS release_format,r.country,rt.disc_number,rt.track_number,
                           rt.track_title,rt.duration_ms,rt.position,
+                          rf.id AS family_id,rf.title AS family_title,
+                          rf.original_release_id AS family_original_release_id,
+                          rf.original_tracklist_status AS original_tracklist_status,
+                          CASE WHEN rf.review_status='verified'
+                                  AND rf.original_tracklist_status='verified'
+                                  AND EXISTS (SELECT 1 FROM release_track original_track
+                                              WHERE original_track.release_id=rf.original_release_id)
+                                  AND NOT EXISTS (SELECT 1 FROM release_track unlinked_original_track
+                                                  WHERE unlinked_original_track.release_id=rf.original_release_id
+                                                    AND unlinked_original_track.recording_id IS NULL)
+                                  AND original_member.review_status='verified'
+                                  AND original_member.tracklist_status='verified'
+                                  AND original_member.source_id IS NOT NULL
+                                  AND COALESCE(original_member.source_url,'')<>''
+                                  AND COALESCE(original_member.source_locator,'')<>''
+                             THEN 'verified' ELSE rf.review_status END AS family_status,
+                          CASE WHEN rfm.review_status='verified'
+                                  AND rfm.tracklist_status='verified'
+                                  AND rfm.source_id IS NOT NULL
+                                  AND COALESCE(rfm.source_url,'')<>''
+                                  AND COALESCE(rfm.source_locator,'')<>''
+                             THEN 'verified' ELSE rfm.review_status END AS member_status,
+                          rfm.tracklist_status AS member_tracklist_status,
+                          rfm.edition_type,
+                          src.name AS family_source,rfm.source_url AS family_source_url,
+                          rfm.source_locator AS family_source_locator,
                           (SELECT GROUP_CONCAT(tag, '|') FROM release_tag WHERE release_id=r.id AND tag_type='genre') AS genres,
                           (SELECT GROUP_CONCAT(tag, '|') FROM release_tag WHERE release_id=r.id AND tag_type='style') AS styles
                    FROM release_track rt JOIN release r ON r.id=rt.release_id
+                   LEFT JOIN release_family_member rfm ON rfm.release_id=r.id
+                   LEFT JOIN release_family rf ON rf.id=rfm.family_id
+                   LEFT JOIN release_family_member original_member
+                     ON original_member.family_id=rf.id
+                    AND original_member.release_id=rf.original_release_id
+                   LEFT JOIN source src ON src.id=rfm.source_id
                    WHERE rt.recording_id=?
                    ORDER BY CASE WHEN r.release_date IS NULL THEN 1 ELSE 0 END,
                             r.release_date,rt.disc_number,rt.track_number,r.title COLLATE NOCASE""",

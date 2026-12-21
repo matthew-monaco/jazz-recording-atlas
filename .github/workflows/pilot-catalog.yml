@@ -160,9 +160,9 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Archive existing site shards and switch this branch to the pilot
-        # Pull-request builds publish only to this isolated feature branch, enabling
-        # a review deployment without touching main or the production catalogue.
-        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.publish_to_branch == true)
+        # Branch replacement is an explicit manual action only. Pull-request
+        # validation must never rewrite its own catalogue or commit generated pilot data.
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_to_branch == true
         run: |
           set -euo pipefail
           mkdir -p archive/catalog-pre-pilot
