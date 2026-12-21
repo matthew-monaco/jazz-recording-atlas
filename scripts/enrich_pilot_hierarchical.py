@@ -39,6 +39,24 @@ def fetch_page(session, title):
     rev=revisions[0]; slot=(rev.get("slots") or {}).get("main") or {}
     return page, rev, slot.get("content") or slot.get("*") or ""
 
+def parse_recorded_period(recorded):
+    """Return only the precision justified by the full album recording-period text."""
+    from datetime import datetime
+    text = str(recorded or "")
+    year_match = re.search(r"\b(18|19|20)\d{2}\b", text)
+    date_tokens = re.findall(r"\b[A-Z][a-z]+\s+\d{1,2}\b", text)
+    has_day_range = bool(re.search(r"\b\d{1,2}\s*[–-]\s*\d{1,2}\b", text))
+    full_dates = re.findall(r"[A-Z][a-z]+ \d{1,2}, \d{4}", text)
+    if len(date_tokens) == 1 and len(full_dates) == 1 and not has_day_range:
+        try:
+            return datetime.strptime(full_dates[0], "%B %d, %Y").date().isoformat(), "day"
+        except ValueError:
+            pass
+    if year_match:
+        return year_match.group(0), "year"
+    return None, "unknown"
+
+
 def personnel_lines(wikitext):
     code=mwparserfromhell.parse(wikitext)
     sections=code.get_sections(include_lead=False, include_headings=True)
@@ -157,15 +175,7 @@ def main():
                             elif key in ("label","labels"): label=clean(param.value)
                             elif key=="producer": producer=clean(param.value)
                 session_id=stable_id("wikipedia-session",f"{page['pageid']}:{rev['revid']}")
-                year_match=re.search(r"\b(18|19|20)\d{2}\b",recorded or "")
-                date_matches=re.findall(r"[A-Z][a-z]+ \d{1,2}, \d{4}",recorded or "")
-                session_date=None; date_precision="unknown"
-                if len(date_matches)==1:
-                    from datetime import datetime
-                    try: session_date=datetime.strptime(date_matches[0],"%B %d, %Y").date().isoformat(); date_precision="day"
-                    except ValueError: pass
-                elif year_match:
-                    session_date=year_match.group(0); date_precision="year"
+                session_date,date_precision=parse_recorded_period(recorded)
                 location=("Hackensack, New Jersey" if album["album"]=="Moanin'" else
                           "New York City" if studio and "New York" in studio else None)
                 db.execute("""INSERT OR IGNORE INTO recording_session
