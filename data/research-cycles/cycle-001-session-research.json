@@ -1,0 +1,601 @@
+{
+  "version": "adaptive-cycle-001-track-session-research-v1",
+  "policy": "Only source-backed track-to-session assignments are imported. If an authoritative album source explicitly states that the complete original programme was recorded within a known period, that period may be attached to those tracks only at the same or coarser precision (month/year); never infer a specific day. For multi-session albums, track-level dates and guest personnel are assigned only where the source maps the tracks to the session. An album-wide roster is not expanded into track credits where the source does not establish track applicability.",
+  "albums": [
+    {
+      "album": "Time Will Tell",
+      "source": "ECM Records official catalogue",
+      "sourceType": "official_site",
+      "url": "https://ecmrecords.com/product/time-will-tell-paul-bley-evan-parker-barre-phillips/",
+      "reviewStatus": "verified",
+      "reviewStatusRationale": "ECM's official album page confirms the January 1994 recording period, Rainbow Studio, and the complete trio personnel. ECM specifies month but not an exact day, so the importer records month precision.",
+      "sessions": [
+        {
+          "date": "1994-01",
+          "datePrecision": "month",
+          "locator": "ECM 1537 official album details; original programme tracks 1–11",
+          "venue": "Rainbow Studio",
+          "location": "Oslo, Norway",
+          "leader": "Paul Bley",
+          "tracks": [
+            "Poetic Justice",
+            "Time Will Tell",
+            "Above The Tree Line",
+            "You Will, Oscar, You Will",
+            "Sprung",
+            "No Questions",
+            "Vine Laces",
+            "Clawback",
+            "Marsh Tides",
+            "Instance",
+            "Burlesque"
+          ],
+          "personnel": [
+            {
+              "name": "Paul Bley",
+              "instrument": "piano"
+            },
+            {
+              "name": "Evan Parker",
+              "instrument": "soprano saxophone, tenor saxophone"
+            },
+            {
+              "name": "Barre Phillips",
+              "instrument": "double bass"
+            }
+          ],
+          "notes": "ECM gives January 1994 only; no day is inferred.",
+          "matchRationale": "ECM identifies the complete original album programme as recorded in January 1994 at Rainbow Studio. The track mapping is album-wide and the date is retained at month precision; no day is inferred."
+        }
+      ]
+    },
+    {
+      "album": "After Dark",
+      "source": "Criss Cross Jazz official album catalogue",
+      "sourceType": "label_catalog",
+      "url": "https://www.crisscrossjazz.com/album/1081.html",
+      "reviewStatus": "verified",
+      "reviewStatusRationale": "The label's original 1081 page gives the exact 1993-01-05 recording date, recording location, complete seven-member septet personnel, nine original tracks and their durations.",
+      "sessions": [
+        {
+          "date": "1993-01-05",
+          "datePrecision": "day",
+          "locator": "Criss Cross 1081 official album page; all nine original programme tracks",
+          "venue": null,
+          "location": "New York City, New York, USA",
+          "leader": "Don Braden Septet",
+          "tracks": [
+            "After Dark",
+            "Night",
+            "You And The Night And The Music",
+            "Creepin'",
+            "R.E.M.",
+            "Stars Fell On Alabama",
+            "Monk's Dream",
+            "Dawn",
+            "The Hang"
+          ],
+          "personnel": [
+            {
+              "name": "Don Braden",
+              "instrument": "tenor saxophone, flute"
+            },
+            {
+              "name": "Scott Wendholt",
+              "instrument": "trumpet, flugelhorn"
+            },
+            {
+              "name": "Steve Wilson",
+              "instrument": "alto saxophone"
+            },
+            {
+              "name": "Noah Bless",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Darrell Grant",
+              "instrument": "piano"
+            },
+            {
+              "name": "Christian McBride",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Carl Allen",
+              "instrument": "drums"
+            }
+          ],
+          "notes": "Criss Cross confirms recording in New York City on 1993-01-05; no studio name is supplied in the cited page, so venue is left blank.",
+          "matchRationale": "Criss Cross identifies the complete nine-track original album as recorded in New York on 1993-01-05."
+        }
+      ]
+    },
+    {
+      "album": "Calling Berlin, Vol. 1",
+      "source": "Jazzdisco Ruby Braff sessionography; original issue cross-checked against Arbors label discography",
+      "sourceType": "discography",
+      "url": "https://www.jazzdisco.org/ruby-braff/catalog/",
+      "corroboratingUrl": "https://musicbrainz.org/label/cab048d4-d45c-41e6-9296-6ef135200b82",
+      "reviewStatus": "verified",
+      "reviewStatusRationale": "The discography gives the recording period and location; the source identifies the Braff/Larkins duo and explicitly limits Bucky Pizzarelli to original programme tracks 1 and 9. The four-day period is retained at month precision because no per-track day mapping is asserted.",
+      "sessions": [
+        {
+          "date": "1994-06",
+          "datePrecision": "month",
+          "locator": "Jazzdisco Ruby Braff session listing for Calling Berlin, Vol. 1; original programme tracks 1–15",
+          "venue": "Clinton Studios",
+          "location": "New York, New York, USA",
+          "leader": "Ruby Braff and Ellis Larkins",
+          "tracks": [
+            "It's a Lovely Day Today",
+            "Blue Skies",
+            "Alexander's Ragtime Band",
+            "I'm Putting All My Eggs in One Basket",
+            "How Deep Is the Ocean?",
+            "Soft Lights and Sweet Music",
+            "Let's Face the Music and Dance",
+            "My Walking Stick",
+            "Russian Lullaby",
+            "You're Laughing at Me",
+            "This Year's Kisses",
+            "Top Hat, White Tie and Tails",
+            "They Say It's Wonderful",
+            "Steppin' Out With My Baby",
+            "Easter Parade"
+          ],
+          "personnel": [
+            {
+              "name": "Ruby Braff",
+              "instrument": "cornet"
+            },
+            {
+              "name": "Ellis Larkins",
+              "instrument": "piano"
+            },
+            {
+              "name": "Bucky Pizzarelli",
+              "instrument": "guitar",
+              "applicability": "Tracks 1 and 9 only",
+              "applies_to_tracks": [
+                "It's a Lovely Day Today",
+                "Russian Lullaby"
+              ]
+            }
+          ],
+          "notes": "Recording sessions span June 28 to July 1, 1994. The source does not provide reliable track-to-day assignments; month precision is used rather than assigning an invented day.",
+          "matchRationale": "Jazzdisco identifies the album's recording period as June 28–July 1, 1994. The date is retained at month precision because no track-to-day assignments are asserted; Bucky Pizzarelli is restricted to tracks 1 and 9."
+        }
+      ]
+    },
+    {
+      "album": "Hotel Hello",
+      "source": "ECM Records official catalogue",
+      "sourceType": "official_site",
+      "url": "https://ecmrecords.com/product/hotel-hello-gary-burton-steve-swallow/",
+      "reviewStatus": "verified",
+      "reviewStatusRationale": "ECM confirms the recording period May 13–14, 1974, Aengus Studio and the two-person ensemble. Since no per-track day assignment is given, record month precision.",
+      "sessions": [
+        {
+          "date": "1974-05",
+          "datePrecision": "month",
+          "locator": "ECM 1055 official album details; original programme tracks 1–9",
+          "venue": "Aengus Studio",
+          "location": "Fayville, Massachusetts, USA",
+          "leader": "Gary Burton",
+          "tracks": [
+            "Chelsea Bells (For Hern)",
+            "Hotel Overture & Vamp",
+            "Hotel Hello",
+            "Inside In",
+            "Domino Biscuit",
+            "Vashkar",
+            "Sweet Henry",
+            "Impromptu",
+            "Sweeping Up"
+          ],
+          "personnel": [
+            {
+              "name": "Gary Burton",
+              "instrument": "vibraphone, organ, marimba"
+            },
+            {
+              "name": "Steve Swallow",
+              "instrument": "bass, piano"
+            }
+          ],
+          "notes": "ECM gives May 13–14, 1974; track-to-day assignments are not published, so the recording date remains month precision.",
+          "matchRationale": "ECM identifies the complete original album as recorded May 13–14, 1974 at Aengus Studio. The date is retained at month precision because no track-to-day assignments are asserted."
+        }
+      ]
+    },
+    {
+      "album": "After Midnight",
+      "source": "Jazzdisco Nat King Cole catalog; original W-782 release and Capitol label issue cross-checked",
+      "sourceType": "discography",
+      "url": "https://www.jazzdisco.org/nat-king-cole/catalog/",
+      "corroboratingUrl": "https://musicbrainz.org/release/d0bb4132-3bee-4f68-8fb5-18419a27ef87",
+      "reviewStatus": "verified",
+      "reviewStatusRationale": "Jazzdisco explicitly assigns the twelve original W-782 tracks to four dated Capitol Tower sessions and lists the session-specific guest musicians plus the core trio. Recording year 1956 is kept separate from the 1957 LP issue.",
+      "sessions": [
+        {
+          "date": "1956-08-15",
+          "datePrecision": "day",
+          "locator": "Jazzdisco After Midnight entry; matrix 15790–15792; original tracks 2, 5 and 12",
+          "venue": "Capitol Tower",
+          "location": "Los Angeles, California, USA",
+          "leader": "Nat King Cole Trio",
+          "tracks": [
+            "Sweet Lorraine",
+            "It's Only a Paper Moon",
+            "(Get Your Kicks on) Route 66"
+          ],
+          "personnel": [
+            {
+              "name": "Nat King Cole",
+              "instrument": "piano, vocals"
+            },
+            {
+              "name": "John Collins",
+              "instrument": "guitar"
+            },
+            {
+              "name": "Charlie Harris",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Lee Young",
+              "instrument": "drums"
+            },
+            {
+              "name": "Harry 'Sweets' Edison",
+              "instrument": "trumpet"
+            }
+          ],
+          "matchRationale": "Jazzdisco lists each original W-782 track under its specific Capitol Tower session date and matrix sequence; session-specific guest performers are limited to those tracks."
+        },
+        {
+          "date": "1956-09-14",
+          "datePrecision": "day",
+          "locator": "Jazzdisco After Midnight entry; matrix 15895–15897; original tracks 1, 6 and 8",
+          "venue": "Capitol Tower",
+          "location": "Los Angeles, California, USA",
+          "leader": "Nat King Cole Trio",
+          "tracks": [
+            "Don't Let It Go to Your Head",
+            "You're Looking at Me",
+            "Just You, Just Me"
+          ],
+          "personnel": [
+            {
+              "name": "Nat King Cole",
+              "instrument": "piano, vocals"
+            },
+            {
+              "name": "John Collins",
+              "instrument": "guitar"
+            },
+            {
+              "name": "Charlie Harris",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Lee Young",
+              "instrument": "drums"
+            },
+            {
+              "name": "Willie Smith",
+              "instrument": "alto saxophone"
+            }
+          ],
+          "matchRationale": "Jazzdisco lists each original W-782 track under its specific Capitol Tower session date and matrix sequence; session-specific guest performers are limited to those tracks."
+        },
+        {
+          "date": "1956-09-21",
+          "datePrecision": "day",
+          "locator": "Jazzdisco After Midnight entry; matrix 15920–15922; original tracks 4, 7 and 10",
+          "venue": "Capitol Tower",
+          "location": "Los Angeles, California, USA",
+          "leader": "Nat King Cole Trio",
+          "tracks": [
+            "Caravan",
+            "Lonely One",
+            "Blame It on My Youth"
+          ],
+          "personnel": [
+            {
+              "name": "Nat King Cole",
+              "instrument": "piano, vocals"
+            },
+            {
+              "name": "John Collins",
+              "instrument": "guitar"
+            },
+            {
+              "name": "Charlie Harris",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Lee Young",
+              "instrument": "drums"
+            },
+            {
+              "name": "Juan Tizol",
+              "instrument": "valve trombone"
+            }
+          ],
+          "matchRationale": "Jazzdisco lists each original W-782 track under its specific Capitol Tower session date and matrix sequence; session-specific guest performers are limited to those tracks."
+        },
+        {
+          "date": "1956-09-24",
+          "datePrecision": "day",
+          "locator": "Jazzdisco After Midnight entry; matrix 15936–15938; original tracks 3, 9 and 11",
+          "venue": "Capitol Tower",
+          "location": "Los Angeles, California, USA",
+          "leader": "Nat King Cole Trio",
+          "tracks": [
+            "Sometimes I'm Happy",
+            "I Know That You Know",
+            "When I Grow Too Old to Dream"
+          ],
+          "personnel": [
+            {
+              "name": "Nat King Cole",
+              "instrument": "piano, vocals"
+            },
+            {
+              "name": "John Collins",
+              "instrument": "guitar"
+            },
+            {
+              "name": "Charlie Harris",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Lee Young",
+              "instrument": "drums"
+            },
+            {
+              "name": "Stuff Smith",
+              "instrument": "violin"
+            }
+          ],
+          "matchRationale": "Jazzdisco lists each original W-782 track under its specific Capitol Tower session date and matrix sequence; session-specific guest performers are limited to those tracks."
+        }
+      ]
+    },
+    {
+      "album": "Hoarded Dreams",
+      "source": "Cuneiform Records official Bandcamp album page",
+      "sourceType": "label_catalog",
+      "url": "https://cuneiformrecords.bandcamp.com/album/hoarded-dreams",
+      "reviewStatus": "verified",
+      "reviewStatusRationale": "The label page confirms a live 1983 performance, seven-part programme and complete ensemble roster. Part subtitles explicitly identify the players' instrument groups for Parts 2, 4 and 6. Only those group-to-track assignments are imported; the other ensemble members are retained as session personnel with no track-level credit until the liner notes establish their applicability.",
+      "sessions": [
+        {
+          "date": "1983",
+          "datePrecision": "year",
+          "locator": "Cuneiform Bandcamp album page: live 1983 performance; seven-part suite; Parts 2, 4 and 6 group subtitles; credits section",
+          "venue": null,
+          "location": null,
+          "leader": "Graham Collier",
+          "tracks": [
+            "Part 1 (Introduction)",
+            "Part 2 (Group One - Five Trumpets And A Baritone)",
+            "Part 3 (Ensemble One - A Ballad And A Waltz)",
+            "Part 4 (Group Two - An Alto Flute And Three Trombones)",
+            "Part 5 (Ensemble Two - Controlled Freedom)",
+            "Part 6 (Group Three - Three Tenors And Two Guitars)",
+            "Part 7 (Coda)"
+          ],
+          "personnel": [
+            {
+              "name": "Geoff Warren",
+              "instrument": "alto saxophone, alto flute",
+              "applicability": "Part 4 only — Group Two (alto flute and three trombones)",
+              "applies_to_tracks": [
+                "Part 4 (Group Two - An Alto Flute And Three Trombones)"
+              ]
+            },
+            {
+              "name": "Juhanni Aaltonen",
+              "instrument": "tenor saxophone, alto saxophone",
+              "applicability": "Part 6 only — Group Three (three tenors and two guitars)",
+              "applies_to_tracks": [
+                "Part 6 (Group Three - Three Tenors And Two Guitars)"
+              ]
+            },
+            {
+              "name": "Art Themen",
+              "instrument": "tenor saxophone, soprano saxophone",
+              "applicability": "Part 6 only — Group Three (three tenors and two guitars)",
+              "applies_to_tracks": [
+                "Part 6 (Group Three - Three Tenors And Two Guitars)"
+              ]
+            },
+            {
+              "name": "Matthias Schubert",
+              "instrument": "tenor saxophone, oboe",
+              "applicability": "Part 6 only — Group Three (three tenors and two guitars)",
+              "applies_to_tracks": [
+                "Part 6 (Group Three - Three Tenors And Two Guitars)"
+              ]
+            },
+            {
+              "name": "John Surman",
+              "instrument": "baritone saxophone, bass clarinet",
+              "applicability": "Part 2 only — Group One (five trumpets and a baritone)",
+              "applies_to_tracks": [
+                "Part 2 (Group One - Five Trumpets And A Baritone)"
+              ]
+            },
+            {
+              "name": "Kenny Wheeler",
+              "instrument": "trumpet, flugelhorn",
+              "applicability": "Part 2 only — Group One (five trumpets and a baritone)",
+              "applies_to_tracks": [
+                "Part 2 (Group One - Five Trumpets And A Baritone)"
+              ]
+            },
+            {
+              "name": "Henry Lowther",
+              "instrument": "trumpet, flugelhorn",
+              "applicability": "Part 2 only — Group One (five trumpets and a baritone)",
+              "applies_to_tracks": [
+                "Part 2 (Group One - Five Trumpets And A Baritone)"
+              ]
+            },
+            {
+              "name": "Manfred Schoof",
+              "instrument": "trumpet, flugelhorn",
+              "applicability": "Part 2 only — Group One (five trumpets and a baritone)",
+              "applies_to_tracks": [
+                "Part 2 (Group One - Five Trumpets And A Baritone)"
+              ]
+            },
+            {
+              "name": "Tomasz Stanko",
+              "instrument": "trumpet, flugelhorn",
+              "applicability": "Part 2 only — Group One (five trumpets and a baritone)",
+              "applies_to_tracks": [
+                "Part 2 (Group One - Five Trumpets And A Baritone)"
+              ]
+            },
+            {
+              "name": "Ted Curson",
+              "instrument": "trumpet, flugelhorn",
+              "applicability": "Part 2 only — Group One (five trumpets and a baritone)",
+              "applies_to_tracks": [
+                "Part 2 (Group One - Five Trumpets And A Baritone)"
+              ]
+            },
+            {
+              "name": "Malcolm Griffiths",
+              "instrument": "trombone",
+              "applicability": "Part 4 only — Group Two (alto flute and three trombones)",
+              "applies_to_tracks": [
+                "Part 4 (Group Two - An Alto Flute And Three Trombones)"
+              ]
+            },
+            {
+              "name": "Eje Thelin",
+              "instrument": "trombone",
+              "applicability": "Part 4 only — Group Two (alto flute and three trombones)",
+              "applies_to_tracks": [
+                "Part 4 (Group Two - An Alto Flute And Three Trombones)"
+              ]
+            },
+            {
+              "name": "Conny Bauer",
+              "instrument": "trombone",
+              "applicability": "Part 4 only — Group Two (alto flute and three trombones)",
+              "applies_to_tracks": [
+                "Part 4 (Group Two - An Alto Flute And Three Trombones)"
+              ]
+            },
+            {
+              "name": "Dave Powell",
+              "instrument": "tuba",
+              "applicability": "Album ensemble roster; track-level part assignment not established",
+              "applies_to_tracks": []
+            },
+            {
+              "name": "John Schröder",
+              "instrument": "guitar",
+              "applicability": "Part 6 only — Group Three (three tenors and two guitars)",
+              "applies_to_tracks": [
+                "Part 6 (Group Three - Three Tenors And Two Guitars)"
+              ]
+            },
+            {
+              "name": "Ed Speight",
+              "instrument": "guitar",
+              "applicability": "Part 6 only — Group Three (three tenors and two guitars)",
+              "applies_to_tracks": [
+                "Part 6 (Group Three - Three Tenors And Two Guitars)"
+              ]
+            },
+            {
+              "name": "Roger Dean",
+              "instrument": "piano",
+              "applicability": "Album ensemble roster; track-level part assignment not established",
+              "applies_to_tracks": []
+            },
+            {
+              "name": "Paul Bridge",
+              "instrument": "double bass",
+              "applicability": "Album ensemble roster; track-level part assignment not established",
+              "applies_to_tracks": []
+            },
+            {
+              "name": "Ashley Brown",
+              "instrument": "drums, percussion",
+              "applicability": "Album ensemble roster; track-level part assignment not established",
+              "applies_to_tracks": []
+            }
+          ],
+          "notes": "The Bandcamp page gives a full ensemble roster and track subtitles. Track-level credits are limited to the explicitly named instrument groups in Parts 2, 4 and 6; Parts 1, 3, 5 and 7 remain without inferred personnel. The live performance year is 1983; no day or venue is inferred.",
+          "matchRationale": "Cuneiform identifies the complete seven-part live performance as from 1983. Only players in the instrument groups explicitly named by Parts 2, 4 and 6 are credited to those tracks; other parts remain unmapped."
+        }
+      ]
+    },
+    {
+      "album": "Club Session With Colyer",
+      "source": "Specialist Ken Colyer discography, cross-checked against the contemporary 1957 Decca advertisement and original LK 4178 issue",
+      "sourceType": "discography",
+      "url": "https://enciclopediadeljazz.wordpress.com/2015/01/12/colyer-ken/",
+      "corroboratingUrl": "https://worldradiohistory.com/UK/Melody-Maker/50s/Melody-Maker-1957-04-27-OCR.pdf#page=10",
+      "reviewStatus": "verified",
+      "reviewStatusRationale": "The specialist discography gives the Railway Hotel venue, both 1956 recording dates and the six-person lineup. The contemporary Decca advertisement confirms the original LK 4178 11-track programme. No track-to-day mapping is asserted; all original tracks are recorded only at year precision.",
+      "sessions": [
+        {
+          "date": "1956",
+          "datePrecision": "year",
+          "locator": "Ken Colyer discography: Railway Hotel, Hampstead, 4 October and 16 November 1956; original Decca LK 4178 11-track programme; corroborated by 27 April 1957 Decca LP advertisement",
+          "venue": "Railway Hotel",
+          "location": "Hampstead, London, England",
+          "leader": "Ken Colyer's Jazzmen",
+          "tracks": [
+            "Uptown Bumps",
+            "Blame It on the Blues",
+            "Creole Song",
+            "Chrysanthemum Rag",
+            "Snag It",
+            "The Thriller Rag",
+            "Black Cat on the Fence",
+            "The Old Rugged Cross",
+            "Walking with the King",
+            "Home Sweet Home",
+            "Auf Wiederseh'n Sweetheart"
+          ],
+          "personnel": [
+            {
+              "name": "Ken Colyer",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Mac Duncan",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Ian Wheeler",
+              "instrument": "clarinet"
+            },
+            {
+              "name": "Johnny Bastable",
+              "instrument": "banjo"
+            },
+            {
+              "name": "Ron Ward",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Colin Bowden",
+              "instrument": "drums"
+            }
+          ],
+          "notes": "The original Decca LP was advertised as a May 1957 release (LK 4178). Recording took place at the Railway Hotel on 4 October and 16 November 1956. The sources do not assign individual tracks to either date, so only year precision is stored. The 2000 Lake CD merges the original LP's tracks 10 and 11; the canonical LP programme keeps them separate."
+        }
+      ]
+    }
+  ]
+}
