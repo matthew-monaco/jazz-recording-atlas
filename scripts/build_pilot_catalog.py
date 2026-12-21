@@ -152,6 +152,12 @@ def find_recording(client: MusicBrainzClient, album: dict[str, Any], title: str,
 
 def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str, Any]:
     title, artist = album["album"], album["artist"]
+    pinned_id = album.get("musicbrainz_release_id")
+    if pinned_id:
+        detail = lookup_entity(client, "release", str(pinned_id), "recordings+media+labels+artist-credits")
+        if detail.get("id") != pinned_id:
+            raise RuntimeError(f"{title}: pinned MusicBrainz release lookup returned an unexpected ID.")
+        return detail
     result = client.get("release", {
         "query": f'release:"{title}"',
         "limit": 100,
@@ -257,6 +263,30 @@ def ensure_recording(db: sqlite3.Connection, recording: dict[str, Any]) -> str:
     )
     return rid
 
+def ensure_provisional_recording(db: sqlite3.Connection, album: dict[str, Any],
+                                 release: dict[str, Any], title: str, position: int) -> str:
+    """Create a local, non-mergeable identity anchored to an original album track slot."""
+    release_mbid = str(release["id"])
+    rid = stable_id("provisional-recording", f"{release_mbid}:1:{position}:{norm(title)}")
+    db.execute(
+        """INSERT OR IGNORE INTO recording(id,canonical_title,duration_ms,review_status,notes)
+           VALUES(?,?,NULL,'needs_review',?)""",
+        (rid, title,
+         "Provisional original-album performance identity; MusicBrainz recording ID unresolved. Do not merge on title or duration."),
+    )
+    db.execute(
+        """INSERT OR IGNORE INTO source_assertion
+           (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+            source_locator,confidence,assertion_status,notes)
+           VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
+        (stable_id("provisional-recording-basis", rid), "recording", rid, "identity_basis",
+         json.dumps({"releaseMusicBrainzId": release_mbid, "disc": 1,
+                     "trackNumber": position, "title": title}, ensure_ascii=False),
+         album["source_page"], f"Original album tracklist, position {position}",
+         "Performance is distinguished by its original release track slot; no external recording identity was established."),
+    )
+    return rid
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -299,12 +329,23 @@ def main() -> None:
             for expected_index, expected_title in enumerate(album["tracks"], start=1):
                 row = matched.get(norm(expected_title))
                 synthetic_track = row is None
-                recording = row["recording"] if row else find_recording(client, album, expected_title, str(release["id"]))
-                if not recording.get("id"):
-                    raise RuntimeError(f"{album['album']} / {expected_title}: MusicBrainz recording has no ID.")
-                rid = ensure_recording(db, recording)
+                recording = row["recording"] if row else None
+                match_note = None
+                if recording is None:
+                    try:
+                        recording = find_recording(client, album, expected_title, str(release["id"]))
+                    except RuntimeError as exc:
+                        match_note = str(exc)
+                        recording = None
+                provisional = recording is None
+                if provisional:
+                    rid = ensure_provisional_recording(db, album, release, expected_title, expected_index)
+                else:
+                    if not recording.get("id"):
+                        raise RuntimeError(f"{album['album']} / {expected_title}: MusicBrainz recording has no ID.")
+                    rid = ensure_recording(db, recording)
                 db.execute("UPDATE recording SET canonical_title=? WHERE id=?", (expected_title, rid))
-                artist_credits = recording.get("artist-credit") or []
+                artist_credits = (recording or {}).get("artist-credit") or []
                 if artist_credits:
                     import_recording_artist_credits(db, rid, [
                         {"id": str((x.get("artist") or {}).get("id") or ""),
@@ -317,10 +358,12 @@ def main() -> None:
                     ])
                 # Track-level recording lookup supplies work relationships and any
                 # explicit recording artist credits; it is not inferred from the album roster.
-                full_recording = lookup_entity(
-                    client, "recording", str(recording["id"]),
-                    "artist-credits+work-rels+work-level-rels+artist-rels+isrcs+url-rels",
-                )
+                full_recording = {}
+                if not provisional:
+                    full_recording = lookup_entity(
+                        client, "recording", str(recording["id"]),
+                        "artist-credits+work-rels+work-level-rels+artist-rels+isrcs+url-rels",
+                    )
                 if full_recording.get("relations"):
                     import_work_relationships(db, rid, full_recording)
                 if full_recording.get("artist-credit"):
@@ -338,11 +381,13 @@ def main() -> None:
                        (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                         source_locator,confidence,assertion_status,notes)
                        VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
-                    (stable_id("pilot-track-title", f"{recording['id']}:{expected_title}"),
-                     "recording", rid, "pilot_album_track_title", expected_title, SOURCE_ID,
-                     f"https://musicbrainz.org/recording/{recording['id']}",
+                    (stable_id("pilot-track-title", f"{rid}:{expected_title}"),
+                     "recording", rid, "pilot_album_track_title", expected_title,
+                     "wikipedia" if provisional else SOURCE_ID,
+                     album["source_page"] if provisional else f"https://musicbrainz.org/recording/{recording['id']}",
                      f"{album['album']} track {row['number'] if row else expected_index}", "medium", "candidate",
-                     "Canonical title normalized to the approved original-album track name; recording identity remains the MusicBrainz recording ID."),
+                     ("Provisional local performance identity; " + (match_note or "external recording identity not established."))
+                     if provisional else "Canonical title normalized to the approved original-album track name; recording identity remains the MusicBrainz recording ID."),
                 )
                 if synthetic_track:
                     release_id = stable_id("release", str(release["id"]))
@@ -353,7 +398,7 @@ def main() -> None:
                     position = expected_index
                     while position in used:
                         position += 1
-                    duration = recording.get("length")
+                    duration = (recording or {}).get("length")
                     try:
                         duration = int(duration) if duration and int(duration) > 0 else None
                     except (TypeError, ValueError):
@@ -372,9 +417,14 @@ def main() -> None:
                            VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
                         (stable_id("pilot-wikipedia-track", f"{release['id']}:{position}:{expected_title}"),
                          "release", release_id, "tracklist_entry",
-                         json.dumps({"title": expected_title, "position": position, "recordingId": recording["id"]}),
+                         json.dumps({"title": expected_title, "position": position,
+                                     "recordingId": recording.get("id") if recording else None,
+                                     "localRecordingId": rid if provisional else None}),
                          "wikipedia", album["source_page"], f"Original album tracklist, position {expected_index}",
-                         "medium", "candidate", "Tracklist position/title sourced from the approved Wikipedia album article; recording candidate separately matched in MusicBrainz."),
+                         "medium", "candidate",
+                         "Tracklist position/title sourced from the approved Wikipedia album article; "
+                         + ("local provisional performance identity pending external match." if provisional
+                            else "recording candidate separately matched in MusicBrainz.")),
                     )
                 total += 1
             print(f"Imported {album['album']}: {len(album['tracks'])} original-program tracks; MusicBrainz release {release['id']}.")
