@@ -470,7 +470,10 @@ def main():
                                 "match_status":source_info.get("match_status","candidate"),
                                 "match_rationale":"Cited booklet or official source explicitly maps original-program track titles to session dates.",
                                 "confidence":source_info.get("confidence","medium"),
-                                "personnel_status":source_info.get("personnel_status",source_info.get("match_status","candidate"))})
+                                "personnel_status":source_info.get("personnel_status",source_info.get("match_status","candidate")),
+                                "review_status":source_info.get("review_status",
+                                    "verified" if source_info.get("match_status")=="verified" and
+                                    source_info.get("personnel_status",source_info.get("match_status"))=="verified" else "candidate")})
                 elif specialist_session:
                     groups.append(specialist_session)
                     item["specialistSource"]={"sourceId":specialist_session["source_id"],"url":specialist_session["source_url"],
