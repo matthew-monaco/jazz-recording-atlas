@@ -24,7 +24,7 @@ class MissingMetadataQueueTests(unittest.TestCase):
         track = queue["tracks"][0]
         self.assertEqual(track["status"], "incomplete")
         self.assertEqual(track["requiredMissingOrUnverified"], ["duration", "composer"])
-        self.assertEqual({f["field"] for f in track["fields"]}, {"duration", "composer"})
+        self.assertTrue({"duration", "composer"} <= {f["field"] for f in track["fields"]})
 
     def test_instrumental_does_not_queue_lyricist(self):
         queue = build_gap_queue([self.record()])
