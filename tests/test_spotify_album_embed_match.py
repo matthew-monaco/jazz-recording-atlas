@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from scripts.spotify_album_embed_match import normalized_track_title, parse_album, title_match_set
+from scripts.spotify_album_embed_match import manifest_title_aliases, normalized_track_title, parse_album, title_match_set
 
 
 class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
@@ -17,6 +17,22 @@ class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
         self.assertEqual(normalized_track_title("Blue Seven"), "blue 7")
         self.assertEqual(normalized_track_title("Better Get Hit In Your Soul - Instrumental"), "better git it in your soul")
         self.assertEqual(normalized_track_title("Self-Portrait In Three Colours"), "self portrait in three colors")
+
+    def test_manifest_alias_lookup_ignores_musicbrainz_punctuation_variants(self):
+        manifest = {
+            "spotify_title_aliases": {
+                "Cryin' Blues": ["Cryin' Blues - Mono Audio"],
+                "E's Flat Ah's Flat Too": ["E's Flat Ah's Flat Too - Mono Audio"],
+            }
+        }
+        self.assertEqual(
+            manifest_title_aliases(manifest, "Cryin’ Blues"),
+            ["Cryin' Blues - Mono Audio"],
+        )
+        self.assertEqual(
+            manifest_title_aliases(manifest, "E’s Flat, Ah’s Flat Too"),
+            ["E's Flat Ah's Flat Too - Mono Audio"],
+        )
 
     def test_manifest_aliases_match_black_saint_spotify_display_titles(self):
         aliases = title_match_set(
