@@ -2141,7 +2141,7 @@
       "artist": "Ornette Coleman",
       "album": "At the Golden Circle, Stockholm: Volume 2",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "researched_blocked_duration_validation",
+      "status": "researched_blocked_spotify_track_identity",
       "research": {
         "reviewed_at": "2026-12-21",
         "edition": {
@@ -2170,22 +2170,35 @@
           "tracks": [
             {
               "title": "Snowflakes and Sunshine",
+              "duration_seconds": 642,
+              "duration": "10:42",
               "composer": "Ornette Coleman"
             },
             {
               "title": "Morning Song",
+              "duration_seconds": 641,
+              "duration": "10:41",
               "composer": "Ornette Coleman"
             },
             {
               "title": "The Riddle",
+              "duration_seconds": 594,
+              "duration": "9:54",
               "composer": "Ornette Coleman"
             },
             {
               "title": "Antiques",
+              "duration_seconds": 755,
+              "duration": "12:35",
               "composer": "Ornette Coleman"
             }
           ],
-          "note": "Original LP programme only; exclude three alternate takes included on the 2002 RVG CD."
+          "note": "Original LP programme only; exclude three alternate takes included on the 2002 RVG CD.",
+          "duration_evidence": [
+            "https://www.musik-sammler.de/release/the-ornette-coleman-trio-at-the-golden-circle-stockholm-volume-two-lp-359469/",
+            "https://www.gatefold.fm/album/at-the-golden-circle-stockholm-volume-two/46775"
+          ],
+          "duration_note": "Original 1966 US LP listings agree on the first three timings; the fourth is listed as 12:35 by Musik-Sammler and 12:36 by Gatefold. Use 12:35 because it yields the Musik-Sammler side/album total of 43:52 (10:42 + 10:41 + 9:54 + 12:35). These are original-LP listings, not later CD bonus-track timings."
         },
         "personnel": {
           "source": "https://www.jazzdisco.org/ornette-coleman/catalog/",
@@ -2218,9 +2231,9 @@
         },
         "blockers": [
           "Pin the exact original BLP 4225 MusicBrainz release and validate four unique Spotify track IDs for the original performances.",
-          "Original-edition running times have not yet been verified track-by-track; do not create or publish a manifest until all four original LP track durations are sourced."
+          "Pin the exact original BLP 4225 MusicBrainz release and validate four unique Spotify track IDs for the original performances."
         ],
-        "next_action": "Verify the four original LP track durations against the 1966 vinyl programme (not later remasters/bonus-track editions), then complete Spotify mapping."
+        "next_action": "Pin the original BLP 4225 MusicBrainz release and validate the four original Spotify track IDs; the original-LP programme and timings are now researched."
       }
     },
     {
