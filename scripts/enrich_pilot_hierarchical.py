@@ -184,7 +184,9 @@ def main():
                          session_id,pid,entry["name"],entry["instrument"],entry.get("applicability"),order))
                 if release_id:
                     tracks=db.execute("SELECT id,recording_id,track_title,disc_number,track_number FROM release_track WHERE release_id=?",(release_id,)).fetchall()
+                    expected_norm={norm(x) for x in album["tracks"]}
                     for track in tracks:
+                        if norm(track["track_title"]) not in expected_norm: continue
                         if not track["recording_id"]: continue
                         db.execute("""INSERT OR IGNORE INTO recording_session_track
                             (id,session_id,recording_id,source_track_title,track_position,source_locator,
