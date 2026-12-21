@@ -2051,7 +2051,7 @@
       "artist": "Ornette Coleman",
       "album": "At the Golden Circle, Stockholm: Volume 1",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "researched_spotify_album_lookup",
+      "status": "researched_blocked_duration_validation",
       "research": {
         "reviewed_at": "2026-12-21",
         "edition": {
@@ -2130,9 +2130,10 @@
           "note": "Search surfaced Volume Two Spotify album but not a verified Volume One album URI. Do not use Volume Two or map from the expanded eight-track Volume One CD without checking exact original performances."
         },
         "blockers": [
-          "Verify Spotify Volume One album identity and unique track IDs for the four original performances; pin exact original BLP 4224 MusicBrainz release."
+          "Verify Spotify Volume One album identity and unique track IDs for the four original performances; pin exact original BLP 4224 MusicBrainz release.",
+          "Original-edition running times have not yet been verified track-by-track; do not create or publish a manifest until all four original LP track durations are sourced."
         ],
-        "next_action": "Find Spotify's Volume One release or independently verify four exact track IDs; then create a four-track original-LP manifest."
+        "next_action": "Verify the four original LP track durations against the 1966 vinyl programme (not later remasters/bonus-track editions), then complete Spotify mapping."
       }
     },
     {
@@ -2140,7 +2141,7 @@
       "artist": "Ornette Coleman",
       "album": "At the Golden Circle, Stockholm: Volume 2",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "researched_spotify_album_lookup",
+      "status": "researched_blocked_duration_validation",
       "research": {
         "reviewed_at": "2026-12-21",
         "edition": {
@@ -2216,9 +2217,10 @@
           "note": "Spotify album is the seven-track RVG Edition; first four are the original LP programme, remaining three are alternate takes. Map only the first four original performances and exclude the alternate takes."
         },
         "blockers": [
-          "Pin the exact original BLP 4225 MusicBrainz release and validate four unique Spotify track IDs for the original performances."
+          "Pin the exact original BLP 4225 MusicBrainz release and validate four unique Spotify track IDs for the original performances.",
+          "Original-edition running times have not yet been verified track-by-track; do not create or publish a manifest until all four original LP track durations are sourced."
         ],
-        "next_action": "Confirm MusicBrainz original release and verify first four Spotify track IDs; then create the original four-track manifest."
+        "next_action": "Verify the four original LP track durations against the 1966 vinyl programme (not later remasters/bonus-track editions), then complete Spotify mapping."
       }
     },
     {
@@ -5855,8 +5857,9 @@
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 3,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 24,
-    "deferred_bulk_research_strategy": 4
+    "researched_spotify_album_lookup": 22,
+    "deferred_bulk_research_strategy": 4,
+    "researched_blocked_duration_validation": 2
   },
   "nextCandidatePosition": 46,
   "processingPolicy": [
