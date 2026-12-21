@@ -29,14 +29,15 @@ class TestPilotTrackSessionHelpers(unittest.TestCase):
         self.db.close()
 
     def test_resolve_original_release_uses_musicbrainz_id_for_original_release(self):
-        self.db.execute("INSERT INTO release(id,musicbrainz_release_id) VALUES('r1','mbid-1')")
+        release_id = stable_id("release", "mbid-1")
+        self.db.execute("INSERT INTO release(id,musicbrainz_release_id) VALUES(?,NULL)", (release_id,))
         album = {
             "album": "Time Will Tell",
             "musicbrainz_release_is_original": True,
             "musicbrainz_release_id": "mbid-1",
             "original_release": {"release_year": 1995, "catalog_number": "ECM 1537"},
         }
-        self.assertEqual(resolve_original_release(self.db, album)["id"], "r1")
+        self.assertEqual(resolve_original_release(self.db, album)["id"], release_id)
 
     def test_resolve_original_release_uses_source_backed_release_for_reference_only(self):
         release_id = stable_id("pilot-original-release", "Calling Berlin, Vol. 1:1995:ARCD 19137")
