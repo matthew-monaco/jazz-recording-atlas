@@ -146,7 +146,7 @@ jobs:
                       time.sleep(delay)
               for url_entity in url_payload.get("urls", []):
                   resource = url_entity.get("resource", "")
-                  match = re.search(r"open\\.spotify\\.com/track/([A-Za-z0-9]{22})", resource)
+                  match = re.search(r"open\.spotify\.com/track/([A-Za-z0-9]{22})", resource)
                   if not match:
                       continue
                   for relation in url_entity.get("relations", []):
