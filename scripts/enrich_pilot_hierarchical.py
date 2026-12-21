@@ -404,6 +404,15 @@ def applies_to_track(entry, track_title):
         return norm(track_title) in titles
     return True
 
+def session_locator_for_group(group):
+    base=group.get("locator","Personnel section")
+    date=group.get("date") or "undated"
+    tracks=group.get("track_titles") or []
+    numbers=group.get("track_numbers") or []
+    scope=("tracks: " + ", ".join(tracks)) if tracks else ("track numbers: " + ", ".join(map(str,numbers)))
+    return base + "; " + date + "; " + scope
+
+
 def insert_track_credit(db, recording_id, person_id, person_name, instrument, source_url, locator, session_id,
                        source_id="wikipedia", source_status="candidate", confidence="medium",
                        assertion_status="candidate"):
@@ -653,11 +662,7 @@ def main():
                         f"{page['pageid']}:{rev['revid']}:{session_date or 'undated'}:{group.get('locator','')}:{group_index}")
                     source_id=group.get("source_id","wikipedia")
                     source_url=group.get("source_url") or page.get("canonicalurl") or album["source_page"]
-                    base_locator=group.get("locator","Personnel section")
-                    scoped_tracks=group.get("track_titles") or []
-                    session_locator=(base_locator + "; " + (session_date or "undated") +
-                        ("; tracks: " + ", ".join(scoped_tracks) if scoped_tracks else
-                         "; track numbers: " + ", ".join(map(str,group.get("track_numbers") or []))))
+                    session_locator=session_locator_for_group(group)
                     session_notes={"recordedText":recorded,"studio":group.get("venue") or studio,
                                    "producer":group.get("producer") or producer,"scope":group.get("scope"),
                                    "trackTitles":group.get("track_titles"),"trackNumbers":group.get("track_numbers"),
