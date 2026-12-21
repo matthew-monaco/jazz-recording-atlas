@@ -1,11 +1,17 @@
 {
   "schemaVersion": 1,
-  "next_batch_index": 1,
+  "next_batch_index": 2,
   "completed": [
     {
       "id": "batch-0001",
       "run_id": 50831255560
     }
   ],
-  "failed": []
+  "failed": [
+    {
+      "id": "batch-0002",
+      "run_id": 50833094174,
+      "status": "skipped_for_later_debugging"
+    }
+  ]
 }
