@@ -690,11 +690,28 @@ def ensure_recording(db: sqlite3.Connection, recording: dict[str, Any]) -> str:
 
 def ensure_provisional_recording(db: sqlite3.Connection, album: dict[str, Any],
                                  release: dict[str, Any], title: str, position: int,
-                                 identity_release_id: str | None = None) -> str:
-    """Create a local, non-mergeable identity anchored to an original album track slot."""
+                                 identity_release_id: str | None = None,
+                                 source_override: dict[str, Any] | None = None) -> str:
+    """Create a local, non-mergeable identity anchored to a source-backed original track slot."""
     release_mbid = str(release["id"])
     identity_key = identity_release_id or release_mbid
     rid = stable_id("provisional-recording", f"{identity_key}:1:{position}:{norm(title)}")
+    source_override = source_override or {}
+    source_id = str(source_override.get("source_id") or "wikipedia")
+    source_url = str(source_override.get("source_url") or album["source_page"])
+    source_locator = str(source_override.get("source_locator") or f"Original album tracklist, position {position}")
+    source_name = str(source_override.get("source_name") or source_id.replace("-", " ").title())
+    source_type = str(source_override.get("source_type") or "publication")
+    if source_type not in {"database", "discography", "publication", "label_catalog", "official_site", "other"}:
+        source_type = "other"
+    db.execute(
+        """INSERT OR IGNORE INTO source
+           (id,name,source_type,url,attribution_text,notes)
+           VALUES(?,?,?,?,?,?)""",
+        (source_id, source_name, source_type, source_url,
+         str(source_override.get("attribution_text") or source_name),
+         str(source_override.get("source_notes") or "Source for the original album track slot; recording-level MusicBrainz identity remains unresolved.")),
+    )
     db.execute(
         """INSERT OR IGNORE INTO recording(id,canonical_title,duration_ms,review_status,notes)
            VALUES(?,?,NULL,'needs_review',?)""",
@@ -705,12 +722,12 @@ def ensure_provisional_recording(db: sqlite3.Connection, album: dict[str, Any],
         """INSERT OR IGNORE INTO source_assertion
            (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
             source_locator,confidence,assertion_status,notes)
-           VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
+           VALUES(?,?,?,?,?,?,?,?, 'medium','candidate',?)""",
         (stable_id("provisional-recording-basis", rid), "recording", rid, "identity_basis",
          json.dumps({"releaseMusicBrainzId": release_mbid, "originalReleaseId": identity_release_id,
                      "disc": 1, "trackNumber": position, "title": title}, ensure_ascii=False),
-         album["source_page"], f"Original album tracklist, position {position}",
-         "Performance is distinguished by its original release track slot; no external recording identity was established."),
+         source_id, source_url, source_locator,
+         "Performance is distinguished by its source-backed original release track slot; no external recording identity was established."),
     )
     return rid
 
