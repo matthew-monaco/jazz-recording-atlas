@@ -69,6 +69,7 @@ class PilotCatalogTests(unittest.TestCase):
 
     def test_known_live_soundtrack_title_is_classified_as_live(self):
         # This specific soundtrack is the 1958 Newport Jazz Festival live film.
+        self.assertTrue(live_release_title("Jazz on a Summer's Day"))
         self.assertTrue(live_release_title("Live at Newport 1958"))
 
     def test_original_release_metadata_score_requires_exact_catalog_and_format(self):
