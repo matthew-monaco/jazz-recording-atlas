@@ -398,6 +398,12 @@ def main():
             'Blue Note Records; official label editorial feature.',
             'Track-by-track composition attribution for Art Blakey and the Jazz Messengers Moanin album.')""",
             ("https://www.bluenote.com/spotlight/art-blakey-the-jazz-messengers-moanin/",))
+        db.execute("""INSERT OR IGNORE INTO source
+            (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
+            VALUES('sony_music_official','Sony Music official site','label_official',?,NULL,NULL,
+            'Sony Music Entertainment; official Legacy Edition product listing.',
+            'Original-program track durations for Kind of Blue Legacy Edition.')""",
+            ("https://www.sonymusic.es/disco/kind-of-blue-legacy-edition/",))
         for album in manifest["albums"]:
             item={"album":album["album"],"page":album["source_page"],"personnel":[],"sessions":[],
                   "linkedTracks":0,"trackLevelCredits":0,"unlinkedTracks":[],"status":"ok"}
@@ -640,6 +646,26 @@ def main():
                         "sourceLocator":group.get("locator"),"sourceId":source_id,"sourceUrl":source_url,
                         "matchStatus":group.get("match_status","candidate")})
                     report["summary"]["sessionGroups"]+=1
+                # Recording-level duration fallback from an official release listing; retain its edition provenance.
+                if album.get("track_durations_ms"):
+                    duration_source=album.get("duration_source") or {}
+                    duration_source_id=duration_source.get("source_id","wikipedia")
+                    duration_source_url=duration_source.get("url") or page.get("canonicalurl") or album["source_page"]
+                    for track_title,duration_ms in album["track_durations_ms"].items():
+                        for target in tracks:
+                            if norm(target["track_title"])!=norm(track_title) or not target["recording_id"]: continue
+                            db.execute("UPDATE recording SET duration_ms=COALESCE(duration_ms,?) WHERE id=?",
+                                       (int(duration_ms),target["recording_id"]))
+                            db.execute("""INSERT OR IGNORE INTO source_assertion
+                                (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                                 source_locator,confidence,assertion_status,notes)
+                                VALUES(?,?,?,'duration_ms',?,?,?,?,?,?)""",
+                                (stable_id("recording-duration-source",f"{target['recording_id']}:{duration_source_id}"),
+                                 "recording",target["recording_id"],str(duration_ms),duration_source_id,duration_source_url,
+                                 duration_source.get("locator","Official release track listing"),
+                                 duration_source.get("confidence","medium"),
+                                 "accepted" if duration_source.get("status")=="verified" else "candidate",
+                                 duration_source.get("notes","Recording duration sourced from a cited release listing.")))
                 # Explicit work/composer credits from the label's own track-by-track album notes.
                 if album.get("track_composers"):
                     composer_source=album.get("composer_source") or {}
