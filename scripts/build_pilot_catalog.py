@@ -466,6 +466,11 @@ def main() -> None:
                     "Wikipedia contributors; article and revision identifiers retained; CC BY-SA 4.0.",
                     "Original album tracklist evidence for the four-album pilot."))
         db.execute("INSERT OR IGNORE INTO source(id,name,source_type,url,license_name,terms_url,attribution_text,notes) VALUES(?,?,?,?,?,?,?,?)",
+                   ("musicbrainz-core", "MusicBrainz Web Service v2", "database", "https://musicbrainz.org/",
+                    "CC0", "https://creativecommons.org/publicdomain/zero/1.0/",
+                    "MusicBrainz contributors; data released under CC0.",
+                    "Release, recording, work, artist-credit and relationship metadata from MusicBrainz Web Service v2."))
+        db.execute("INSERT OR IGNORE INTO source(id,name,source_type,url,license_name,terms_url,attribution_text,notes) VALUES(?,?,?,?,?,?,?,?)",
                    ("milesdavis_official", "Miles Davis Official Site", "official_site", "https://milesdavis.com/",
                     None, None, "Miles Davis official website; label/estate editorial content.",
                     "Original issue details, original-program tracklist, and session/date key."))
