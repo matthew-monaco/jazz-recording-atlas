@@ -6,11 +6,13 @@ from pathlib import Path
 from urllib.parse import unquote
 import mwparserfromhell
 import requests
-from scripts.ingest_musicbrainz import stable_id, SOURCE_ID
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+from scripts.ingest_musicbrainz import stable_id, SOURCE_ID
+
 API = "https://en.wikipedia.org/w/api.php"
 MB = "https://musicbrainz.org/ws/2"
 
