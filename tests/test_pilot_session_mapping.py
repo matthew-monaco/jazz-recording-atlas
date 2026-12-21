@@ -6,10 +6,56 @@ from scripts.enrich_pilot_hierarchical import (
     personnel_section_groups,
     recording_section_groups,
     parse_recorded_period,
+    personnel_lines,
+    fetch_jazzdisco_track_map,
 )
 
 
 class TestPilotSessionMapping(unittest.TestCase):
+
+
+    def test_moanin_wikipedia_personnel_section_is_parsed_as_musicians(self):
+        wikitext = """
+== Personnel ==
+=== Art Blakey and the Jazz Messengers ===
+* [[Lee Morgan]] – trumpet
+* [[Benny Golson]] – tenor saxophone
+* [[Bobby Timmons]] – piano
+* [[Jymie Merritt]] – bass
+* [[Art Blakey]] – drums
+=== Technical personnel ===
+* [[Alfred Lion]] – producer
+* [[Rudy Van Gelder]] – recording engineer, mastering
+"""
+        roster, locators = personnel_lines(wikitext)
+        self.assertEqual(len(roster), 5)
+        self.assertEqual({p["name"] for p in roster},
+                         {"Lee Morgan", "Benny Golson", "Bobby Timmons", "Jymie Merritt", "Art Blakey"})
+        self.assertTrue(all("producer" not in p["instrument"] for p in roster))
+
+    def test_jazzdisco_time_out_track_date_blocks_are_verified(self):
+        html = """
+        <h3>The Dave Brubeck Quartet - Time Out Columbia CL 1397</h3>
+        <p>NYC, June 25, 1959</p>
+        <p>Kathy's Waltz; Three To Get Ready; Everybody's Jumpin'</p>
+        <p>NYC, July 1, 1959</p>
+        <p>Take Five; Strange Meadowlark</p>
+        <p>NYC, August 18, 1959</p>
+        <p>Blue Rondo A La Turk; Pick Up Sticks</p>
+        """
+        class Response:
+            text = html
+            def raise_for_status(self): pass
+        class Session:
+            def get(self, url, timeout=45): return Response()
+        album = {"album": "Time Out"}
+        groups = [
+            {"date": "1959-06-25", "tracks": ["Kathy's Waltz", "Three to Get Ready", "Everybody's Jumpin'"]},
+            {"date": "1959-07-01", "tracks": ["Take Five", "Strange Meadow Lark"]},
+            {"date": "1959-08-18", "tracks": ["Blue Rondo à la Turk", "Pick Up Sticks"]},
+        ]
+        result = fetch_jazzdisco_track_map(Session(), "https://example.test/time-out", album, groups)
+        self.assertEqual(result["match_status"], "verified")
 
     def test_iso_session_date_keeps_day_precision(self):
         self.assertEqual(parse_recorded_period("1958-10-30"), ("1958-10-30", "day"))
