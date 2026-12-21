@@ -674,7 +674,7 @@ def main():
                                 db.execute("""INSERT OR IGNORE INTO source_assertion
                                     (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                                      source_locator,confidence,assertion_status,notes)
-                                    VALUES(?,?,?,'composer',?,?,?,?,?,?)""",
+                                    VALUES(?,?,?,'composer',?,?,?,?,?,?,?)""",
                                     (stable_id("composer-source",f"{work_id}:{composer_name}:{composer_source_id}"),
                                      "work",work_id,composer_name,composer_source_id,composer_source_url,
                                      composer_source.get("locator","Track-by-track composition credits"),
