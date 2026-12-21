@@ -437,6 +437,20 @@ def release_track_duration_ms(row: dict[str, Any] | None) -> int | None:
     return None
 
 
+
+def promote_release_track_duration(db: sqlite3.Connection, recording_id: str,
+                                   release_id: str) -> int | None:
+    """Fill a recording duration from its exact release track when available."""
+    db.execute("""UPDATE recording SET duration_ms=COALESCE(
+        duration_ms,
+        (SELECT duration_ms FROM release_track
+         WHERE recording_id=? AND release_id=? AND duration_ms IS NOT NULL
+         LIMIT 1))
+        WHERE id=?""", (recording_id, release_id, recording_id))
+    row = db.execute("SELECT duration_ms FROM recording WHERE id=?", (recording_id,)).fetchone()
+    return row[0] if row else None
+
+
 def ensure_recording(db: sqlite3.Connection, recording: dict[str, Any]) -> str:
     mbid = str(recording["id"])
     rid = stable_id("recording", mbid)
@@ -717,12 +731,7 @@ def main() -> None:
                     # not. Promote that same-release value onto the canonical
                     # recording so the catalogue export does not lose it.
                     exact_release_db_id = stable_id("release", str(original_release_id))
-                    db.execute("""UPDATE recording SET duration_ms=COALESCE(
-                        duration_ms,
-                        (SELECT duration_ms FROM release_track
-                         WHERE recording_id=? AND release_id=? AND duration_ms IS NOT NULL
-                         LIMIT 1))
-                        WHERE id=?""", (rid, exact_release_db_id, rid))
+                    promote_release_track_duration(db, rid, exact_release_db_id)
                     original_year=str(original["release_year"])
                     db.execute("""UPDATE recording SET
                         earliest_release_date=CASE WHEN earliest_release_date IS NULL OR substr(earliest_release_date,1,4)>?
