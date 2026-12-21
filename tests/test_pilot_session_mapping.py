@@ -62,6 +62,8 @@ Wednesday, December 2, 1959 (Track 6)
         self.assertFalse(applies_to_track(kelly, "All Blues"))
         self.assertFalse(applies_to_track(adderley, "Blue in Green"))
         self.assertTrue(applies_to_track(adderley, "All Blues"))
+        self.assertTrue(applies_to_track(evans, "So What"))
+        self.assertFalse(applies_to_track(kelly, "So What"))
 
 
 if __name__ == "__main__":
