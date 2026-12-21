@@ -72,6 +72,16 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertTrue(live_release_title("Jazz on a Summer's Day"))
         self.assertTrue(live_release_title("Live at Newport 1958"))
 
+
+    def test_time_out_uses_original_stereo_lp_not_reel_to_reel_reference(self):
+        from pathlib import Path
+        import json
+        manifest=json.loads((Path(__file__).resolve().parents[1]/"data/pilot-albums.json").read_text(encoding="utf-8"))
+        album=next(item for item in manifest["albums"] if item["album"]=="Time Out")
+        self.assertEqual(album["musicbrainz_release_id"],"fdc00f1e-7d3b-4f5b-bf87-7da137060921")
+        self.assertIn("CS 8192",album["musicbrainz_release_note"])
+        self.assertTrue(album["musicbrainz_release_is_original")
+
     def test_original_release_metadata_score_requires_exact_catalog_and_format(self):
         original = {
             "release_year": 1959, "release_date": "1959-08-17",
