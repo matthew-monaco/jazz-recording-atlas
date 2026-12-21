@@ -130,7 +130,11 @@ def fetch_tracks_by_ids(
             session, f"{API}/tracks", headers, {"ids": ",".join(batch)},
         )
         returned = response.json().get("tracks", []) or []
-        for requested_id, track in zip(batch, returned):
+        # Spotify preserves request order and uses null for unavailable IDs.
+        # Pad short/malformed responses so every requested ID is accounted for;
+        # otherwise zip() silently drops trailing IDs from the validation totals.
+        for index, requested_id in enumerate(batch):
+            track = returned[index] if index < len(returned) else None
             tracks[requested_id] = track if isinstance(track, dict) else None
     return tracks
 
