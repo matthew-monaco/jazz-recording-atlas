@@ -290,7 +290,12 @@ jobs:
           print("Next batch queued in latest main:",has_next)
           PY
           if [ "$(cat artifacts/next-batch.txt)" = "yes" ]; then
-            gh workflow run album-pipeline.yml --ref main
+            queued="$(gh run list --workflow album-pipeline.yml --json databaseId,status --limit 20 | jq -r '.[] | select(.status == "queued" or .status == "in_progress") | select(.databaseId != ${{ github.run_id }}) | .databaseId' | head -n 1)"
+            if [ -n "$queued" ]; then
+              echo "A successor run ($queued) is already queued or active; avoiding a duplicate dispatch."
+            else
+              gh workflow run album-pipeline.yml --ref main
+            fi
           else
-            echo "Curated queue is currently exhausted; the 30-minute scheduler will check again."
+            echo "Curated queue is currently exhausted; a queue update will start the next run."
           fi
