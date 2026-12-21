@@ -149,11 +149,10 @@ def main():
                              url=excluded.url,notes=excluded.notes""",
                         (source_id,source_name,album_data["sourceType"],album_data["url"],
                          "Field-specific source used for track-level session mapping in the four-album pilot."))
-            original=album.get("original_release")
-            if original:
-                release_id=stable_id("pilot-original-release",f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}")
-            else:
-                release_id=db.execute("SELECT id FROM release WHERE musicbrainz_release_id=?",(album["musicbrainz_release_id"],)).fetchone()["id"]
+            release_row=resolve_original_release(db,album)
+            if not release_row:
+                raise RuntimeError(f"{album['album']}: original release row disappeared during session import")
+            release_id=release_row["id"]
             release_tracks=db.execute("""SELECT id,recording_id,track_title,track_number FROM release_track
                                          WHERE release_id=? ORDER BY disc_number,track_number""",(release_id,)).fetchall()
             for session in album_data["sessions"]:
