@@ -588,12 +588,24 @@ def main() -> None:
                     rid = ensure_recording(db, recording)
                 db.execute("UPDATE recording SET canonical_title=? WHERE id=?", (expected_title, rid))
                 if original_release_id:
-                    db.execute("""INSERT OR IGNORE INTO release_track
-                        (id,release_id,recording_id,disc_number,track_number,track_title,duration_ms)
-                        VALUES(?,?,?,1,?,?,?)""",
-                        (stable_id("original-release-track",f"{original_release_id}:1:{expected_index}"),
-                         original_release_id,rid,expected_index,expected_title,
-                         (recording or {}).get("length") or ((row or {}).get("track") or {}).get("length")))
+                    original_track_duration=(recording or {}).get("length") or ((row or {}).get("track") or {}).get("length")
+                    if original_release_id == reference_release_id:
+                        updated=db.execute("""UPDATE release_track
+                            SET recording_id=?,track_title=?,duration_ms=COALESCE(duration_ms,?)
+                            WHERE release_id=? AND disc_number=1 AND track_number=?""",
+                            (rid,expected_title,original_track_duration,original_release_id,expected_index))
+                        if updated.rowcount==0:
+                            db.execute("""INSERT OR IGNORE INTO release_track
+                                (id,release_id,recording_id,disc_number,track_number,track_title,duration_ms)
+                                VALUES(?,?,?,1,?,?,?)""",
+                                (stable_id("original-release-track",f"{original_release_id}:1:{expected_index}"),
+                                 original_release_id,rid,expected_index,expected_title,original_track_duration))
+                    else:
+                        db.execute("""INSERT OR IGNORE INTO release_track
+                            (id,release_id,recording_id,disc_number,track_number,track_title,duration_ms)
+                            VALUES(?,?,?,1,?,?,?)""",
+                            (stable_id("original-release-track",f"{original_release_id}:1:{expected_index}"),
+                             original_release_id,rid,expected_index,expected_title,original_track_duration))
                     original_year=str(original["release_year"])
                     db.execute("""UPDATE recording SET
                         earliest_release_date=CASE WHEN earliest_release_date IS NULL OR substr(earliest_release_date,1,4)>?
