@@ -91,6 +91,55 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertEqual(tuple(external_id_source), ("musicbrainz-core",))
 
 
+
+    def test_composer_override_imports_multiple_composer_and_lyricist_credits(self):
+        import sqlite3
+        db = sqlite3.connect(":memory:")
+        db.execute("PRAGMA foreign_keys = ON")
+        db.executescript("""
+            CREATE TABLE source(id TEXT PRIMARY KEY,name TEXT,
+                source_type TEXT CHECK(source_type IN('database','discography','publication','label_catalog','official_site','other')),
+                url TEXT,attribution_text TEXT,notes TEXT);
+            CREATE TABLE person(id TEXT PRIMARY KEY,canonical_name TEXT,musicbrainz_id TEXT);
+            CREATE TABLE external_identifier(id TEXT PRIMARY KEY,entity_type TEXT,entity_id TEXT,
+                namespace TEXT,external_id TEXT,source_id TEXT REFERENCES source(id));
+            CREATE TABLE musical_work(id TEXT PRIMARY KEY,canonical_title TEXT,work_type TEXT,notes TEXT);
+            CREATE TABLE recording_work(recording_id TEXT,work_id TEXT,work_order INTEGER,relationship TEXT);
+            CREATE TABLE work_credit(id TEXT PRIMARY KEY,work_id TEXT,person_id TEXT,role TEXT,source_status TEXT);
+            CREATE TABLE source_assertion(id TEXT PRIMARY KEY,entity_type TEXT,entity_id TEXT,
+                field_name TEXT,asserted_value TEXT,source_id TEXT REFERENCES source(id),source_url TEXT,
+                source_locator TEXT,confidence TEXT,assertion_status TEXT,notes TEXT);
+        """)
+        db.execute("INSERT INTO source(id,name,source_type,url) VALUES(?,?,?,?)",
+                   ("musicbrainz-core", "MusicBrainz Core", "database", "https://musicbrainz.org/"))
+        source = {
+            "source_id": "porgy-and-bess-qobuz-credits",
+            "source_name": "Qobuz — Porgy and Bess (Mono Version) track credits",
+            "source_type": "publication",
+            "source_url": "https://www.qobuz.com/au-en/album/porgy-and-bess-mono-version-miles-davis/0886446473086",
+            "source_locator": "Track 1 — Buzzard Song; songwriter and role credits",
+        }
+        overrides = [
+            {**source, "composer": "George Gershwin", "composer_musicbrainz_id": "65744963-191a-44ef-a3c7-b693a808a158", "role": "composer"},
+            {**source, "composer": "Ira Gershwin", "role": "lyricist"},
+            {**source, "composer": "DuBose Heyward", "role": "lyricist"},
+        ]
+        import_manifest_composer_override(
+            db, "recording-1", {"album": "Porgy and Bess"}, "Buzzard Song", overrides
+        )
+        credits = db.execute(
+            "SELECT p.canonical_name,wc.role,wc.source_status FROM work_credit wc JOIN person p ON p.id=wc.person_id ORDER BY wc.role,p.canonical_name"
+        ).fetchall()
+        self.assertEqual(
+            [tuple(row) for row in credits],
+            [("George Gershwin", "composer", "verified"),
+             ("DuBose Heyward", "lyricist", "verified"),
+             ("Ira Gershwin", "lyricist", "verified")],
+        )
+        self.assertEqual(db.execute(
+            "SELECT count(*) FROM source_assertion WHERE assertion_status='accepted' AND confidence='high'"
+        ).fetchone()[0], 3)
+
     def test_track_specific_session_personnel_imports_verified_credits_and_source(self):
         import sqlite3
         db = sqlite3.connect(":memory:")
