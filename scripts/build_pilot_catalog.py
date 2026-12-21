@@ -176,8 +176,12 @@ def artist_credit_matches(credits: list[dict[str, Any]], expected_artist: str) -
     observed = set()
     for item in credits or []:
         artist = item.get("artist") or {}
-        name = str(item.get("name") or artist.get("name") or "")
-        observed.update(set(norm(name).split()) - {"and", "the"})
+        # Preserve the credited alias and the linked MusicBrainz artist's
+        # canonical name; e.g. the Money Jungle credit says "Charlie Mingus"
+        # while the linked artist entity is "Charles Mingus".
+        for name in (item.get("name"), artist.get("name")):
+            if name:
+                observed.update(set(norm(str(name)).split()) - {"and", "the"})
     return bool(expected and expected <= observed)
 
 
