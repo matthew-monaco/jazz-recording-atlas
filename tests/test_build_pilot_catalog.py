@@ -95,7 +95,9 @@ class PilotCatalogTests(unittest.TestCase):
         album = next(a for a in manifest["albums"] if a["album"] == "Moanin'")
         self.assertEqual(album["musicbrainz_release_id"], "68cf83c9-3f68-4af2-9edd-37f22d5da600")
         self.assertTrue(album.get("musicbrainz_release_is_original", True))
-        self.assertNotIn("original_release", album)
+        self.assertEqual(album["original_release"]["catalog_number"], "BLP 4003")
+        self.assertEqual(album["original_release"]["source_id"], "musicbrainz-core")
+        self.assertIn("Art Blakey and The Jazz Messengers", album["musicbrainz_title_aliases"])
         self.assertEqual(len(album["tracks"]), 6)
 
     def test_musicbrainz_lookup_encodes_include_list_as_separated_parameters(self):
