@@ -506,15 +506,33 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                 "discNumber": item["disc_number"], "trackNumber": item["track_number"],
                 "trackTitle": item["track_title"],
                 "durationSeconds": round(item["duration_ms"] / 1000) if item["duration_ms"] else None,
+                "releaseFamilyId": item["family_id"],
+                "releaseFamilyTitle": item["family_title"],
+                "releaseFamilyOriginalReleaseId": item["family_original_release_id"],
+                "releaseFamilyStatus": item["family_status"],
+                "releaseFamilyMemberStatus": item["member_status"],
+                "releaseFamilyEditionType": item["edition_type"],
+                "releaseFamilySource": item["family_source"],
+                "releaseFamilySourceUrl": item["family_source_url"],
+                "releaseFamilySourceLocator": item["family_source_locator"],
             }
             for item in db.execute(
                 """SELECT r.id AS release_id,r.title AS release_title,r.release_date,
                           r.release_date_precision,r.label AS release_label,r.catalog_number,
                           r.format AS release_format,r.country,rt.disc_number,rt.track_number,
                           rt.track_title,rt.duration_ms,rt.position,
+                          rf.id AS family_id,rf.title AS family_title,
+                          rf.original_release_id AS family_original_release_id,
+                          rf.review_status AS family_status,
+                          rfm.review_status AS member_status,rfm.edition_type,
+                          src.name AS family_source,rfm.source_url AS family_source_url,
+                          rfm.source_locator AS family_source_locator,
                           (SELECT GROUP_CONCAT(tag, '|') FROM release_tag WHERE release_id=r.id AND tag_type='genre') AS genres,
                           (SELECT GROUP_CONCAT(tag, '|') FROM release_tag WHERE release_id=r.id AND tag_type='style') AS styles
                    FROM release_track rt JOIN release r ON r.id=rt.release_id
+                   LEFT JOIN release_family_member rfm ON rfm.release_id=r.id
+                   LEFT JOIN release_family rf ON rf.id=rfm.family_id
+                   LEFT JOIN source src ON src.id=rfm.source_id
                    WHERE rt.recording_id=?
                    ORDER BY CASE WHEN r.release_date IS NULL THEN 1 ELSE 0 END,
                             r.release_date,rt.disc_number,rt.track_number,r.title COLLATE NOCASE""",
