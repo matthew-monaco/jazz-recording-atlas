@@ -4,6 +4,7 @@ from scripts.build_pilot_catalog import (
     artist_credit_matches,
     find_recording,
     live_release_title,
+    lookup_entity,
     norm,
     original_release_metadata_score,
     release_tracks,
@@ -85,6 +86,27 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertTrue(album.get("musicbrainz_release_is_original", True))
         self.assertNotIn("original_release", album)
         self.assertEqual(len(album["tracks"]), 6)
+
+    def test_musicbrainz_lookup_encodes_include_list_as_separated_parameters(self):
+        class Response:
+            status_code = 200
+            def raise_for_status(self): pass
+            def json(self): return {"id": "rec-1"}
+        class Session:
+            def get(self, url, params, timeout):
+                self.params = params
+                return Response()
+        class Client:
+            max_retries = 0
+            pause = 0
+            last_request = 0
+            session = Session()
+            def _retry_after(self, response): return None
+        client = Client()
+        lookup_entity(client, "recording", "rec-1",
+                      "artist-credits+work-rels+work-level-rels+artist-rels")
+        self.assertEqual(client.session.params["inc"],
+                         "artist-credits work-rels work-level-rels artist-rels")
 
     def test_recording_fallback_requires_exact_title_artist_and_year(self):
         payload = {"recordings": [
