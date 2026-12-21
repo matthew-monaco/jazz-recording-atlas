@@ -146,7 +146,7 @@ const albumBrowseEntries: AlbumBrowseEntry[] = (() => {
 })();
 const releaseAvailabilityLabel = (appearance: ReleaseAppearance) => {
   const year = appearance.date?.slice(0,4) || "date unknown";
-  const format = /\\bcd\\b/i.test(appearance.format || "") ? "CD" :
+  const format = /\bcd\b/i.test(appearance.format || "") ? "CD" :
     /vinyl|record|lp/i.test(appearance.format || "") ? "vinyl" :
     (appearance.releaseFamilyEditionType || "reissue").replace("_"," ");
   return "Available in " + year + " " + format + " release";
