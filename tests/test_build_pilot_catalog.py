@@ -130,6 +130,31 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertEqual(client.session.params["inc"],
                          "artist-credits work-rels work-level-rels artist-rels")
 
+    def test_optional_recording_relationship_lookup_falls_back_after_transient_503(self):
+        from unittest.mock import patch
+        class Response:
+            status_code = 503
+            def raise_for_status(self):
+                import requests
+                raise requests.HTTPError("503 unavailable")
+        class Session:
+            calls = 0
+            def get(self, *args, **kwargs):
+                self.calls += 1
+                return Response()
+        class Client:
+            max_retries = 5
+            pause = 0
+            last_request = 0
+            session = Session()
+            def _retry_after(self, response): return None
+        client = Client()
+        with patch("scripts.build_pilot_catalog.time.sleep"):
+            result = lookup_entity(client, "recording", "rec-1",
+                                   "artist-credits+work-rels", optional=True)
+        self.assertEqual(result, {"id": "rec-1"})
+        self.assertEqual(client.session.calls, 3)
+
     def test_recording_fallback_requires_exact_title_artist_and_year(self):
         payload = {"recordings": [
             {"id": "wrong-year", "title": "Freddie Freeloader", "first-release-date": "1960",
