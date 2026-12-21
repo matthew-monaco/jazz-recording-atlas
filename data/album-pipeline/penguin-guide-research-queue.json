@@ -10491,21 +10491,178 @@
       "artist": "Thelonious Monk",
       "album": "With John Coltrane at Carnegie Hall",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Thelonious Monk Quartet with John Coltrane at Carnegie Hall",
+          "artist": "Thelonious Monk Quartet; John Coltrane",
+          "country": "United States",
+          "year": 2005,
+          "label": "Blue Note",
+          "catalog_number": "0946 3 35173 2 5",
+          "format": "CD",
+          "barcode": "094633517325",
+          "evidence": [
+            "https://catalog.freelibrary.org/Record/1515694/Details",
+            "https://store.bluenote.com/collections/vinyl-sale-2026/products/thelonius-monk-quartet-with-john-coltrane-at-carnegie-hall-2lp",
+            "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/57/Down-Beat-1957-12-12-23-25.pdf#page=17"
+          ],
+          "note": "Original 2005 US Blue Note CD, nine tracks, newly discovered Voice of America recording. Captured November 29, 1957 at Carnegie Hall, New York; the original concert tapes were held at the Library of Congress."
+        },
+        "original_programme": {
+          "count": 9,
+          "source": "https://catalog.freelibrary.org/Record/1515694/TOC",
+          "tracks": [
+            {
+              "title": "Monk's Mood",
+              "duration": "7:52",
+              "composer": "Thelonious Monk"
+            },
+            {
+              "title": "Evidence",
+              "duration": "4:41",
+              "composer": "Thelonious Monk"
+            },
+            {
+              "title": "Crepuscule with Nellie",
+              "duration": "4:28",
+              "composer": "Thelonious Monk"
+            },
+            {
+              "title": "Nutty",
+              "duration": "5:03",
+              "composer": "Thelonious Monk"
+            },
+            {
+              "title": "Epistrophy",
+              "duration": "4:28",
+              "composer": "Thelonious Monk; Kenny Clarke"
+            },
+            {
+              "title": "Bye-Ya",
+              "duration": "6:31",
+              "composer": "Thelonious Monk"
+            },
+            {
+              "title": "Sweet and Lovely",
+              "duration": "9:34",
+              "composer": "Gus Arnheim; Jules LeMare; Harry Tobias"
+            },
+            {
+              "title": "Blue Monk",
+              "duration": "6:30",
+              "composer": "Thelonious Monk"
+            },
+            {
+              "title": "Epistrophy (Incomplete)",
+              "duration": "2:24",
+              "composer": "Thelonious Monk; Kenny Clarke"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://catalog.freelibrary.org/Record/1515694/Details",
+          "recording_date": "1957-11-29",
+          "recording_location": "Carnegie Hall, New York City, United States",
+          "recording_source": "Voice of America",
+          "members": [
+            {
+              "name": "Thelonious Monk",
+              "instrument": "piano"
+            },
+            {
+              "name": "John Coltrane",
+              "instrument": "tenor saxophone"
+            },
+            {
+              "name": "Ahmed Abdul-Malik",
+              "instrument": "bass"
+            },
+            {
+              "name": "Shadow Wilson",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "album_id": "3x38mYlwkm6L6vYIn0Hzqk",
+          "album_url": "https://open.spotify.com/album/3x38mYlwkm6L6vYIn0Hzqk",
+          "status": "matching 9-track Spotify album found; individual track IDs need validation",
+          "evidence": "https://open.spotify.com/embed/album/3x38mYlwkm6L6vYIn0Hzqk",
+          "note": "Spotify's nine-track sequence matches the Blue Note CD tracklist. Validate each track ID and exact concert performance before manifest."
+        },
+        "blockers": [
+          "Verify nine unique Spotify track IDs against the 2005 Blue Note release."
+        ],
+        "next_action": "Pin nine Spotify track IDs and create a nine-track concert manifest."
+      }
     },
     {
       "queue_position": 102,
       "artist": "Jelly Roll Morton",
       "album": "Jelly Roll Morton Vols. 1-5",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "note": "Jelly Roll Morton Vols. 1–5 is a five-volume chronological CD series, not one original album. The five Classics CDs span 1923–1940 and contain hundreds of tracks across many sessions, labels and ensembles. Treat each Classics volume as a separate release and avoid collapsing them into one 5-disc album unless the exact Penguin-rated box edition is identified.",
+        "evidence": [
+          "https://www.worldradiohistory.com/Archive-All-Music/CODA/1993/CODA%20JAN%201993%20ISS%20247.pdf#page=2",
+          "https://musicbrainz.org/release-group/5af05e7f-c4d8-4e29-acd0-a4c0b484cf0d",
+          "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+        ],
+        "blockers": [
+          "Pin exact five Classics catalogue numbers and determine whether Penguin refers to a box or the five separately issued volumes.",
+          "Track-by-track master, composer, personnel and Spotify mapping is a multi-hundred-track project."
+        ],
+        "next_action": "Dedicated five-volume discography research; no single album manifest."
+      }
     },
     {
       "queue_position": 103,
       "artist": "Bennie Moten",
       "album": "Band Box Shuffle 1929-1932",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "1929-1932 · Band Box Shuffle",
+          "artist": "Bennie Moten",
+          "country": "United Kingdom",
+          "year": 2000,
+          "label": "Hep Records",
+          "catalog_number": "CD4305416",
+          "format": "2×CD",
+          "barcode": "5020880430541",
+          "evidence": [
+            "https://www.prestomusic.com/jazz/products/9512661--1929-1932-band-box-shuffle",
+            "https://www.allmusic.com/album/band-box-shuffle-mw0000102840",
+            "https://www.theshfl.com/album/Band-Box-Shuffle"
+          ],
+          "note": "Exact Hep Records two-CD release, June 19, 2000, 47 tracks, 2:24:26. Covers Bennie Moten's Victor recordings from October 23, 1929 through December 13, 1932."
+        },
+        "scope": {
+          "track_count": 47,
+          "disc_count": 2,
+          "recording_period": "1929-10-23 to 1932-12-13",
+          "source": "https://www.prestomusic.com/jazz/products/9512661--1929-1932-band-box-shuffle",
+          "note": "The set includes alternate takes and multiple Bennie Moten Orchestra lineups, with Count Basie, Eddie Durham, Hot Lips Page, Ben Webster and others joining across different sessions. Track-by-track master and personnel verification required."
+        },
+        "spotify": {
+          "status": "no exact Spotify album URI and 47 track IDs verified",
+          "evidence": [
+            "https://open.spotify.com/search/Bennie%20Moten%20Band%20Box%20Shuffle"
+          ]
+        },
+        "blockers": [
+          "Verify all 47 CD tracks against Victor matrix numbers and session dates.",
+          "Audit changing orchestra personnel and composer credits by recording date.",
+          "Find exact Spotify album and 47 unique track IDs."
+        ],
+        "next_action": "Dedicated 47-track 1929–1932 session and master project; no partial manifest."
+      }
     },
     {
       "queue_position": 104,
@@ -11185,16 +11342,16 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 102,
+    "research_required": 99,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 5,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 54,
-    "deferred_bulk_research_strategy": 19,
+    "researched_spotify_album_lookup": 55,
+    "deferred_bulk_research_strategy": 21,
     "researched_blocked_duration_validation": 3,
     "researched_blocked_spotify_track_identity": 2
   },
-  "nextCandidatePosition": 101,
+  "nextCandidatePosition": 104,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
