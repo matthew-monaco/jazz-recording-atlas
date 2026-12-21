@@ -187,8 +187,20 @@ def session_evidence_for(db: sqlite3.Connection, recording_id: str) -> list[dict
             performance_notes = json.loads(item["performance_notes"] or "[]")
         except (TypeError, json.JSONDecodeError):
             performance_notes = []
+        personnel_rows = db.execute(
+            """SELECT person_id,person_name,instrument,source_status,display_order
+               FROM recording_session_personnel WHERE session_id=?
+               ORDER BY display_order,person_name""",
+            (item["session_id"],),
+        ).fetchall()
+        personnel_entries = [
+            {"personId": p["person_id"], "name": p["person_name"],
+             "instrument": p["instrument"], "sourceStatus": p["source_status"]}
+            for p in personnel_rows
+        ]
         evidence.append({
             "sessionId": item["session_id"],
+            "personnelEntries": personnel_entries,
             "date": item["session_date"],
             "datePrecision": item["session_date_precision"],
             "location": item["location"],
