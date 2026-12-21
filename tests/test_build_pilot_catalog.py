@@ -9,6 +9,7 @@ from scripts.build_pilot_catalog import (
     original_release_metadata_score,
     release_tracks,
     release_title_matches,
+    release_title_matches,
 )
 
 
@@ -23,6 +24,12 @@ class FakeClient:
 
 
 class PilotCatalogTests(unittest.TestCase):
+    def test_musicbrainz_release_entity_title_alias_is_explicitly_supported(self):
+        self.assertTrue(release_title_matches(
+            {"title": "Art Blakey and The Jazz Messengers"},
+            {"album": "Moanin'", "musicbrainz_release_title_aliases": ["Art Blakey and The Jazz Messengers"]},
+        ))
+
     def test_composite_artist_credit_matches_across_separate_credit_entries(self):
         credits = [
             {"name": "Art Blakey", "artist": {"name": "Art Blakey"}},
