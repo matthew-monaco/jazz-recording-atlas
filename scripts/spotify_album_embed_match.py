@@ -23,7 +23,7 @@ ALBUMS = {
     "Blue Train": "2Z11cXWEa2qqYQBGkJrCga",
     "Saxophone Colossus": "02xQE26B8vZRzqCd7yCXe8",
     "Waltz for Debby": "3jrQgQYZ3WDW3mn55SFuUv",
-    "Mingus Ah Um": "7pojWP7x9uEFSJgw765khA",
+    "Mingus Ah Um": "4Z8nWz3dGybOP7lhMZpcOo",
 }
 ID_RE = re.compile(r"^[A-Za-z0-9]{22}$")
 
@@ -39,7 +39,14 @@ def normalized_track_title(value: str) -> str:
     value = re.sub(r"\s*\((?:feat\.?|featuring)\s+[^)]*\)\s*$", "", value, flags=re.IGNORECASE)
     value = re.sub(r"\s+-\s+(?:(?:19|20)\d{2}\s+)?remaster(?:ed)?(?:\s+(?:19|20)\d{2})?\s*$", "", value, flags=re.IGNORECASE)
     value = re.sub(r"\s*\((?:take\s+\d+)\)\s*$", "", value, flags=re.IGNORECASE)
-    return norm(value)
+    normalized = norm(value)
+    # Spotify uses a few display-title variants for the same album recording.
+    aliases = {
+        "blue seven": "blue 7",
+        "better get hit in your soul": "better git it in your soul",
+        "self portrait in three colours": "self portrait in three colors",
+    }
+    return aliases.get(normalized, normalized)
 
 
 class ScriptParser(HTMLParser):
