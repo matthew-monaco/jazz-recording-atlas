@@ -523,8 +523,18 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                           rt.track_title,rt.duration_ms,rt.position,
                           rf.id AS family_id,rf.title AS family_title,
                           rf.original_release_id AS family_original_release_id,
-                          rf.review_status AS family_status,
-                          rfm.review_status AS member_status,rfm.edition_type,
+                          CASE WHEN rf.review_status='verified'
+                                  AND original_member.review_status='verified'
+                                  AND original_member.source_id IS NOT NULL
+                                  AND COALESCE(original_member.source_url,'')<>''
+                                  AND COALESCE(original_member.source_locator,'')<>''
+                             THEN 'verified' ELSE rf.review_status END AS family_status,
+                          CASE WHEN rfm.review_status='verified'
+                                  AND rfm.source_id IS NOT NULL
+                                  AND COALESCE(rfm.source_url,'')<>''
+                                  AND COALESCE(rfm.source_locator,'')<>''
+                             THEN 'verified' ELSE rfm.review_status END AS member_status,
+                          rfm.edition_type,
                           src.name AS family_source,rfm.source_url AS family_source_url,
                           rfm.source_locator AS family_source_locator,
                           (SELECT GROUP_CONCAT(tag, '|') FROM release_tag WHERE release_id=r.id AND tag_type='genre') AS genres,
@@ -532,6 +542,9 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                    FROM release_track rt JOIN release r ON r.id=rt.release_id
                    LEFT JOIN release_family_member rfm ON rfm.release_id=r.id
                    LEFT JOIN release_family rf ON rf.id=rfm.family_id
+                   LEFT JOIN release_family_member original_member
+                     ON original_member.family_id=rf.id
+                    AND original_member.release_id=rf.original_release_id
                    LEFT JOIN source src ON src.id=rfm.source_id
                    WHERE rt.recording_id=?
                    ORDER BY CASE WHEN r.release_date IS NULL THEN 1 ELSE 0 END,
