@@ -5,7 +5,9 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import random
 import sqlite3
+import requests
 import sys
 import time
 import unicodedata
@@ -39,19 +41,34 @@ def release_artist_names(credits: list[dict[str, Any]]) -> list[str]:
 
 
 def lookup_release(client: MusicBrainzClient, mbid: str) -> dict[str, Any]:
-    """Use the MusicBrainz release lookup endpoint, respecting its request interval."""
-    wait = client.pause - (time.monotonic() - client.last_request)
-    if wait > 0:
-        time.sleep(wait)
-    response = client.session.get(
-        "https://musicbrainz.org/ws/2/release/" + mbid,
-        params={"inc": "recordings+media+labels+artist-credits", "fmt": "json"},
-        timeout=45,
-    )
-    client.last_request = time.monotonic()
-    response.raise_for_status()
-    return response.json()
-
+    """Use MusicBrainz release lookup with the same retry discipline as the shared client."""
+    for attempt in range(client.max_retries + 1):
+        wait = client.pause - (time.monotonic() - client.last_request)
+        if wait > 0:
+            time.sleep(wait)
+        response = None
+        try:
+            response = client.session.get(
+                "https://musicbrainz.org/ws/2/release/" + mbid,
+                params={"inc": "recordings+media+labels+artist-credits", "fmt": "json"},
+                timeout=45,
+            )
+            client.last_request = time.monotonic()
+            if response.status_code == 429 or response.status_code >= 500:
+                if attempt >= client.max_retries:
+                    response.raise_for_status()
+                retry_after = client._retry_after(response)
+                delay = retry_after if retry_after is not None else min(60.0, 2.0 ** attempt)
+                time.sleep(max(client.pause, delay) + random.uniform(0, 0.25))
+                continue
+            response.raise_for_status()
+            return response.json()
+        except (requests.ConnectionError, requests.Timeout):
+            client.last_request = time.monotonic()
+            if attempt >= client.max_retries:
+                raise
+            time.sleep(max(client.pause, min(60.0, 2.0 ** attempt)) + random.uniform(0, 0.25))
+    raise RuntimeError("MusicBrainz release lookup retry loop exited unexpectedly")
 
 def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str, Any]:
     title, artist = album["album"], album["artist"]
