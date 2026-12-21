@@ -63,7 +63,7 @@ jobs:
                   if artist.get("name"):
                       db.execute("INSERT INTO recording_artist_credit VALUES(?,?)", (row["id"], artist["name"]))
               for appearance in row.get("releaseAppearances", []):
-                  db.execute("INSERT INTO release_appearance VALUES(?,?,?,?)", (row["id"], appearance.get("title",""), appearance.get("position"), appearance.get("durationSeconds")))
+                  db.execute("INSERT INTO release_appearance VALUES(?,?,?,?)", (row["id"], appearance.get("title",""), appearance.get("trackNumber"), appearance.get("durationSeconds")))
               for ident in row.get("externalIdentifiers", []):
                   namespace, value = ident.get("namespace"), ident.get("value")
                   if not namespace or not value:
