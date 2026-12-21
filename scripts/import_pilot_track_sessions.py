@@ -110,7 +110,7 @@ def main():
                      json.dumps([{"source":album_data["source"],"locator":locator,
                                   "corroboratingUrl":album_data.get("corroboratingUrl")}],ensure_ascii=False),
                      json.dumps({"researchVersion":research["version"],"album":album["album"]},ensure_ascii=False),
-                     "high",review_status)
+                     "high",review_status))
                 for order,person in enumerate(roster,1):
                     pname=person["name"]
                     candidates=db.execute("SELECT id,canonical_name FROM person").fetchall()
