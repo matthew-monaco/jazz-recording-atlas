@@ -40,3 +40,12 @@ Add rows, controlled vocabularies, and migrations rather than artist-specific co
 ## Artist credits versus performers
 
 MusicBrainz recording artist credits are preserved in `recording_artist_credit`. Their MusicBrainz entity type determines whether the credited entity is a person or group; if the type is unavailable, the credit remains unresolved rather than being guessed. Album/release artist credits belong in `release_artist_credit`. Only individually sourced session personnel belong in `recording_credit`, with instrument assignments. This prevents a name such as “Bill Evans Trio” from appearing as one performer or from being mistaken for three named musicians without session evidence.
+
+
+## Original albums and later-edition families
+
+A release is a particular physical/digital edition; it is not the conceptual album family. `release_family` identifies the family and pins its exact original release. `release_family_member` explicitly connects later releases to that family, records edition type, and retains the source URL/locator and review status. These links are never inferred from matching titles alone.
+
+The public album view uses a family only when both the family and its membership are verified. The original release's track order is preserved exactly. Additional tracks are recordings present on verified later editions but absent from the original programme, shown after the original tracks with a green availability tag derived from the specific later release date and format. A recording that appears on several editions remains one recording and can have several release appearances. A different take is a different recording identity, even when it realizes the same musical work. Tracks without a verified recording identity or verified edition relationship are not shown as bonus tracks.
+
+Existing releases without family research continue to display as standalone release pages. This makes the extension backward-compatible: no existing release or recording data needs to be rebuilt or reclassified just to adopt the new model.
