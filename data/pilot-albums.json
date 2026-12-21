@@ -1,0 +1,73 @@
+{
+  "pilot_id": "four-classic-jazz-albums-v1",
+  "scope": "Original album program only. Bonus tracks, alternate takes, later live additions, and reissue-only material are excluded from this first 25-track pilot and may be added later as separate recording/release appearances when researched.",
+  "recording_unit": "One distinct recorded performance. A track title is not itself proof that two performances are the same recording.",
+  "albums": [
+    {
+      "album": "Kind of Blue",
+      "artist": "Miles Davis",
+      "release_year": 1959,
+      "source_page": "https://en.wikipedia.org/wiki/Kind_of_Blue",
+      "tracks": [
+        "So What",
+        "Freddie Freeloader",
+        "Blue in Green",
+        "All Blues",
+        "Flamenco Sketches"
+      ]
+    },
+    {
+      "album": "Giant Steps",
+      "artist": "John Coltrane",
+      "release_year": 1960,
+      "source_page": "https://en.wikipedia.org/wiki/Giant_Steps",
+      "tracks": [
+        "Giant Steps",
+        "Cousin Mary",
+        "Countdown",
+        "Spiral",
+        "Syeeda's Song Flute",
+        "Naima",
+        "Mr. P.C."
+      ]
+    },
+    {
+      "album": "Time Out",
+      "artist": "The Dave Brubeck Quartet",
+      "release_year": 1959,
+      "source_page": "https://en.wikipedia.org/wiki/Time_Out_(Dave_Brubeck_Quartet_album)",
+      "tracks": [
+        "Blue Rondo à la Turk",
+        "Strange Meadow Lark",
+        "Take Five",
+        "Three to Get Ready",
+        "Kathy's Waltz",
+        "Everybody's Jumpin'",
+        "Pick Up Sticks"
+      ]
+    },
+    {
+      "album": "Moanin'",
+      "artist": "Art Blakey and the Jazz Messengers",
+      "release_year": 1958,
+      "source_page": "https://en.wikipedia.org/wiki/Moanin%27",
+      "tracks": [
+        "Moanin'",
+        "Are You Real",
+        "Along Came Betty",
+        "The Drum Thunder Suite",
+        "Blues March",
+        "Come Rain or Come Shine"
+      ]
+    }
+  ],
+  "expected_track_count": 25,
+  "metadata_policy": {
+    "wikipedia": "Permitted as a direct source when it supplies the requested fact; retain article revision and field/track locator where available, and follow citations when useful.",
+    "missing_values": "Use an explicit not-found state rather than inventing a value.",
+    "recording_date": "Must be supported at recording/session scope and remain distinct from release date.",
+    "personnel": "Track/session-specific only; never infer a full track lineup from a group name or album-wide roster without evidence.",
+    "duplicate_resolution": "Duration is supporting evidence only. Never merge distinct takes or performances on duration/title similarity alone.",
+    "release_history": "Keep original appearance and later reissue/compilation appearances as separate release-track links to the same recording only when identity is supported."
+  }
+}
