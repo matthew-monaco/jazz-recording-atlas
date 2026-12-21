@@ -20,10 +20,10 @@ from typing import Any
 import requests
 
 ALBUMS = {
-    "Kind of Blue": "1weenld61qoidwYuZ1GESA",
-    "Giant Steps": "3kxiL93hCFCIXkXJBLcYDi",
-    "Time Out": "0nTTEAhCZsbbeplyDMIFuA",
-    "Moanin'": "7h42sjCPyY31q6sIk52JbX",
+    "Blue Train": "2Z11cXWEa2qqYQBGkJrCga",
+    "Saxophone Colossus": "02xQE26B8vZRzqCd7yCXe8",
+    "Waltz for Debby": "3jrQgQYZ3WDW3mn55SFuUv",
+    "Mingus Ah Um": "7pojWP7x9uEFSJgw765khA",
 }
 ID_RE = re.compile(r"^[A-Za-z0-9]{22}$")
 
@@ -38,6 +38,7 @@ def norm(value: str) -> str:
 def normalized_track_title(value: str) -> str:
     value = re.sub(r"\s*\((?:feat\.?|featuring)\s+[^)]*\)\s*$", "", value, flags=re.IGNORECASE)
     value = re.sub(r"\s+-\s+(?:(?:19|20)\d{2}\s+)?remaster(?:ed)?(?:\s+(?:19|20)\d{2})?\s*$", "", value, flags=re.IGNORECASE)
+    value = re.sub(r"\\s*\\((?:take\\s+\\d+)\\)\\s*$", "", value, flags=re.IGNORECASE)
     return norm(value)
 
 
