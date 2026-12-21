@@ -143,13 +143,22 @@ jobs:
               absent = [r["title"] for r in records if not predicate(r)]
               if absent:
                   raise SystemExit(f"Pilot completeness gate failed for {field}: {absent}")
-          unresolved_earliest = [r["title"] for r in records
-                                 if not (r.get("earliestReleaseDate") or {}).get("value")]
-          if len(unresolved_earliest) > 1:
-              raise SystemExit(f"More than one pilot recording has unresolved earliest-release evidence: {unresolved_earliest}")
-          print(f"Validated {len(records)} recordings: duration, recording date, session/personnel evidence, release appearance, label and work links are populated; unresolved earliest-release dates: {unresolved_earliest}.")
+          unresolved_earliest = []
+          for record in records:
+              if (record.get("earliestReleaseDate") or {}).get("value"):
+                  continue
+              evidence = [item for item in record.get("fieldEvidence", [])
+                          if item.get("field") == "earliest_release_date" and item.get("value")]
+              years = {str(item["value"])[:4] for item in evidence}
+              if len(years) < 2:
+                  raise SystemExit(
+                      f"Unresolved earliest-release date for {record['title']} lacks explicit conflicting source years: {sorted(years)}"
+                  )
+              unresolved_earliest.append(record["title"])
+          print(f"Validated {len(records)} recordings: duration, recording date, session/personnel evidence, release appearance, label and work links are populated; earliest-release dates remain unresolved only where source years conflict: {unresolved_earliest}.")
           PY
       - name: Publish review evidence as workflow artifacts
+        if: always() && hashFiles('artifacts/pilot-recordings.json') != ''
         uses: actions/upload-artifact@v4
         with:
           name: four-album-pilot-review
