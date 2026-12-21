@@ -115,7 +115,110 @@
       "artist": "Mose Allison",
       "album": "The Word From Mose",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_blocked_spotify_album_identity",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "country": "US",
+          "year": 1964,
+          "label": "Atlantic",
+          "catalog_number": "1424",
+          "format": "12-inch vinyl LP",
+          "musicbrainz_release_id": "345136af-e5c0-392d-8a72-84951a3bee00",
+          "musicbrainz_release_url": "https://musicbrainz.org/release/345136af-e5c0-392d-8a72-84951a3bee00",
+          "release_group_id": "a17347e9-f69f-4e5c-9187-754471ba6ea6",
+          "evidence": [
+            "https://collections.si.edu/search/results.htm?fq=place%3A%22New+York%22&q=%22Allison%2C+Mose%22",
+            "https://www.jazzdisco.org/mose-allison/catalog/",
+            "https://musicbrainz.org/release-group/a17347e9-f69f-4e5c-9187-754471ba6ea6"
+          ],
+          "note": "Smithsonian National Museum of American History record confirms US vinyl, Atlantic label, catalog 1424, 1964. MusicBrainz original US release pinned separately from later CD reissues."
+        },
+        "original_programme": {
+          "count": 11,
+          "tracks": [
+            "Foolkiller",
+            "One of These Days",
+            "Look Here",
+            "Days Like This",
+            "Your Red Wagon",
+            "I'm the Wild Man",
+            "Rollin' Stone",
+            "New Parchman",
+            "Don't Forget to Smile",
+            "I'm Not Talking",
+            "Lost Mind"
+          ],
+          "durations": [
+            "2:26",
+            "3:02",
+            "2:14",
+            "2:53",
+            "2:15",
+            "1:56",
+            "3:01",
+            "3:04",
+            "2:47",
+            "2:31",
+            "4:08"
+          ],
+          "source": "https://musicbrainz.org/release/345136af-e5c0-392d-8a72-84951a3bee00",
+          "corroboration": [
+            "https://www.allmusic.com/album/the-word-from-mose-allison-mw0000661982",
+            "https://www.prestomusic.com/stream/album/8114212"
+          ]
+        },
+        "personnel_and_sessions": {
+          "source": "https://musicbrainz.org/release/345136af-e5c0-392d-8a72-84951a3bee00",
+          "lineup": [
+            "Mose Allison — piano, vocals",
+            "Ben Tucker — bass",
+            "Ron Lundberg — drums"
+          ],
+          "sessions": [
+            {
+              "date": "1964-03-10",
+              "tracks": [
+                "One of These Days",
+                "Days Like This",
+                "I'm the Wild Man",
+                "New Parchman",
+                "Don't Forget to Smile",
+                "I'm Not Talking"
+              ]
+            },
+            {
+              "date": "1964-03-12",
+              "tracks": [
+                "Foolkiller",
+                "Look Here",
+                "Your Red Wagon",
+                "Rollin' Stone",
+                "Lost Mind"
+              ]
+            }
+          ],
+          "note": "Personnel credited on the original MusicBrainz release; per-track session dates retained. Composer credits follow MusicBrainz recording relationships; tracks without a displayed composer are left unassigned."
+        },
+        "spotify": {
+          "candidate_album_name": "The Word From Mose",
+          "candidate_release_year": 1998,
+          "album_id": null,
+          "verified_track_example": {
+            "title": "Don't Forget to Smile",
+            "track_id": "3VravEHDJLuLECgn7Osw5U",
+            "url": "https://open.spotify.com/track/3VravEHDJLuLECgn7Osw5U"
+          },
+          "evidence": "https://open.spotify.com/track/3VravEHDJLuLECgn7Osw5U",
+          "status": "partial_only",
+          "note": "Spotify exposes a track under a 1998 The Word From Mose release, but the exact Spotify album URI and the other ten unique track IDs have not been confirmed. Do not create a runnable manifest yet."
+        },
+        "blockers": [
+          "Spotify album ID and ten remaining unique Spotify track IDs are not yet verified against the original 11-track programme.",
+          "The catalogue currently has no Mose Allison recording match, so candidate is not excluded as already catalogued."
+        ],
+        "next_action": "Resolve the exact Spotify album and remaining ten track mappings; then create the manifest and queue it."
+      }
     },
     {
       "queue_position": 4,
