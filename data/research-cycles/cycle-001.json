@@ -1,0 +1,1536 @@
+{
+  "schema_version": 1,
+  "cycle_id": "cycle-001",
+  "title": "Adaptive ten-album research pilot",
+  "status": "ready_for_research",
+  "created_from": "data/album-pipeline/penguin-guide-research-queue.json",
+  "selection_policy": "Resume albums with substantial original-edition metadata already researched and Spotify mapping remaining. Do not rerun completed research without a specific evidence gap.",
+  "batch_size": 10,
+  "pause_other_queue": true,
+  "rules": {
+    "preserve_existing_research": true,
+    "research_reissues_and_expanded_editions": true,
+    "original_track_order_preserved": true,
+    "additional_tracks_appended_after_original_programme": true,
+    "bonus_release_tags_require_verified_edition_and_track_appearance": true,
+    "spotify_album_and_track_ids_must_be_exact_and_unique": true,
+    "publish_only_when_existing_publication_requirements_pass": true,
+    "never_infer_release_year_from_streaming_upload_date": true
+  },
+  "retrospective": {
+    "required_after_album_count": 10,
+    "sections": [
+      "completion and blockers",
+      "source effectiveness by metadata field",
+      "Spotify identity and track-match success",
+      "reissue and bonus-track discoveries",
+      "small targeted process changes",
+      "regression checks"
+    ],
+    "change_policy": "Make small explainable changes between cycles; do not relax publication standards."
+  },
+  "albums": [
+    {
+      "cycle_status": "queued",
+      "source_queue_position": 14,
+      "artist": "Paul Bley",
+      "album": "Time Will Tell",
+      "prior_research_status": "researched_spotify_album_lookup",
+      "prior_research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Time Will Tell",
+          "artist": "Paul Bley, Evan Parker, Barre Phillips",
+          "country": "Germany",
+          "year": 1995,
+          "label": "ECM Records",
+          "catalog_number": "ECM 1537",
+          "format": "CD",
+          "musicbrainz_release_id": "1c06d78b-43c1-40c9-9c9d-a6063159d18e",
+          "evidence": [
+            "https://ecmrecords.com/product/time-will-tell-paul-bley-evan-parker-barre-phillips/",
+            "https://musicbrainz.org/release/1c06d78b-43c1-40c9-9c9d-a6063159d18e",
+            "https://www.jazzdisco.org/paul-bley/catalog/album-index/"
+          ]
+        },
+        "original_programme": {
+          "count": 11,
+          "source": "https://ecmrecords.com/product/time-will-tell-paul-bley-evan-parker-barre-phillips/",
+          "tracks": [
+            {
+              "title": "Poetic Justice",
+              "duration": "17:18",
+              "composers": [
+                "Barre Phillips",
+                "Evan Parker",
+                "Paul Bley"
+              ]
+            },
+            {
+              "title": "Time Will Tell",
+              "duration": "4:25",
+              "composers": [
+                "Barre Phillips",
+                "Evan Parker",
+                "Paul Bley"
+              ]
+            },
+            {
+              "title": "Above The Tree Line",
+              "duration": "4:48",
+              "composers": [
+                "Barre Phillips",
+                "Evan Parker",
+                "Paul Bley"
+              ]
+            },
+            {
+              "title": "You Will, Oscar, You Will",
+              "duration": "4:55",
+              "composers": [
+                "Barre Phillips",
+                "Paul Bley"
+              ]
+            },
+            {
+              "title": "Sprung",
+              "duration": "5:17",
+              "composers": [
+                "Barre Phillips",
+                "Evan Parker",
+                "Paul Bley"
+              ]
+            },
+            {
+              "title": "No Questions",
+              "duration": "5:29",
+              "composers": [
+                "Barre Phillips",
+                "Evan Parker",
+                "Paul Bley"
+              ]
+            },
+            {
+              "title": "Vine Laces",
+              "duration": "4:02",
+              "composers": [
+                "Barre Phillips",
+                "Evan Parker"
+              ]
+            },
+            {
+              "title": "Clawback",
+              "duration": "3:12",
+              "composers": [
+                "Evan Parker",
+                "Paul Bley"
+              ]
+            },
+            {
+              "title": "Marsh Tides",
+              "duration": "5:41",
+              "composers": [
+                "Barre Phillips",
+                "Evan Parker",
+                "Paul Bley"
+              ]
+            },
+            {
+              "title": "Instance",
+              "duration": "4:24",
+              "composers": [
+                "Barre Phillips",
+                "Evan Parker"
+              ]
+            },
+            {
+              "title": "Burlesque",
+              "duration": "7:15",
+              "composers": [
+                "Barre Phillips",
+                "Evan Parker",
+                "Paul Bley"
+              ]
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://ecmrecords.com/product/time-will-tell-paul-bley-evan-parker-barre-phillips/",
+          "recording_date": "1994-01",
+          "recording_location": "Rainbow Studio, Oslo",
+          "members": [
+            {
+              "name": "Paul Bley",
+              "instrument": "piano"
+            },
+            {
+              "name": "Evan Parker",
+              "instrument": "tenor saxophone, soprano saxophone"
+            },
+            {
+              "name": "Barre Phillips",
+              "instrument": "double bass"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "album identity partially verified; exact album URI lookup remaining",
+          "verified_track_example": {
+            "title": "Burlesque",
+            "spotify_track_id": "2W4LBShR6evQnA921NIHHp",
+            "duration": "7:15",
+            "source": "https://open.spotify.com/track/2W4LBShR6evQnA921NIHHp"
+          },
+          "album_tracklist_source": "https://open.spotify.com/track/2W4LBShR6evQnA921NIHHp"
+        },
+        "blockers": [
+          "Find and pin exact Spotify album URI, then validate all 11 track IDs against ECM 1537; no need to repeat the edition, programme, personnel or duration research."
+        ],
+        "next_action": "Resolve Spotify album URI and track IDs, create manifest."
+      },
+      "prior_blockers": [],
+      "prior_next_action": null
+    },
+    {
+      "cycle_status": "queued",
+      "source_queue_position": 16,
+      "artist": "Don Braden",
+      "album": "After Dark",
+      "prior_research_status": "researched_spotify_album_lookup",
+      "prior_research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "After Dark",
+          "artist": "Don Braden Septet",
+          "country": "Netherlands",
+          "year": 1993,
+          "label": "Criss Cross Jazz",
+          "catalog_number": "Criss 1081 CD / CRISS1081CD",
+          "format": "CD",
+          "barcode": "8712474108121",
+          "evidence": [
+            "https://www.crisscrossjazz.com/album/1081.html",
+            "https://musicbrainz.org/label/1f8f7bec-1cfe-4b94-b5c8-b7b43d793dd6",
+            "https://www.donbradenjazz.com/full-discography"
+          ]
+        },
+        "original_programme": {
+          "count": 9,
+          "source": "https://www.crisscrossjazz.com/album/1081.html",
+          "tracks": [
+            {
+              "title": "After Dark",
+              "duration": "6:44",
+              "composer": "Don Braden"
+            },
+            {
+              "title": "Night",
+              "duration": "6:46",
+              "composer": "Don Braden"
+            },
+            {
+              "title": "You And The Night And The Music",
+              "duration": "6:38",
+              "composers": [
+                "Arthur Schwartz",
+                "Howard Dietz"
+              ]
+            },
+            {
+              "title": "Creepin'",
+              "duration": "7:16",
+              "composer": "Stevie Wonder"
+            },
+            {
+              "title": "R.E.M.",
+              "duration": "5:54",
+              "composer": "Don Braden"
+            },
+            {
+              "title": "Stars Fell On Alabama",
+              "duration": "8:03",
+              "composers": [
+                "Frank Perkins",
+                "Mitchell Parish"
+              ]
+            },
+            {
+              "title": "Monk's Dream",
+              "duration": "7:56",
+              "composer": "Thelonious Monk"
+            },
+            {
+              "title": "Dawn",
+              "duration": "6:04",
+              "composer": "Don Braden"
+            },
+            {
+              "title": "The Hang",
+              "duration": "9:35",
+              "composer": "Don Braden"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.crisscrossjazz.com/album/1081.html",
+          "recording_date": "1993-01-05",
+          "recording_location": "New York City, NY, USA",
+          "members": [
+            {
+              "name": "Don Braden",
+              "instrument": "tenor saxophone, flute"
+            },
+            {
+              "name": "Scott Wendholt",
+              "instrument": "trumpet, flugelhorn"
+            },
+            {
+              "name": "Steve Wilson",
+              "instrument": "alto saxophone"
+            },
+            {
+              "name": "Noah Bless",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Darrell Grant",
+              "instrument": "piano"
+            },
+            {
+              "name": "Christian McBride",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Carl Allen",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "Spotify artist listing found but album URI and all nine track IDs still to be pinned",
+          "artist_page": "https://open.spotify.com/intl-fr/artist/3m4W0sQOkuJ10auMEFgpk8",
+          "apple_music": "https://music.apple.com/us/album/after-dark/1718587343"
+        },
+        "blockers": [
+          "Resolve the exact Spotify album URI and validate all nine track IDs; the Criss Cross official source already provides the original edition, track sequence, durations and lineup."
+        ],
+        "next_action": "Pin Spotify album and track IDs, then create manifest."
+      },
+      "prior_blockers": [],
+      "prior_next_action": null
+    },
+    {
+      "cycle_status": "queued",
+      "source_queue_position": 17,
+      "artist": "Ruby Braff",
+      "album": "Calling Berlin: Volume 1",
+      "prior_research_status": "researched_spotify_album_lookup",
+      "prior_research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Calling Berlin, Vol. 1",
+          "artist": "Ruby Braff & Ellis Larkins",
+          "country": "US",
+          "year": 1995,
+          "label": "Arbors Records",
+          "catalog_number": "ARCD 19139",
+          "format": "CD",
+          "barcode": "0780941113921",
+          "evidence": [
+            "https://books.rakuten.co.jp/rb/11981587/",
+            "https://www.ccmusic.com/ruby-braff-calling-berlin-1/780941113921",
+            "https://koramusic.app/release/ruby-braff-and-ellis-larkins/calling-berlin-vol-1"
+          ]
+        },
+        "original_programme": {
+          "count": 15,
+          "source": "https://koramusic.app/release/ruby-braff-and-ellis-larkins/calling-berlin-vol-1",
+          "tracks": [
+            {
+              "title": "It's a Lovely Day Today",
+              "duration": "3:59"
+            },
+            {
+              "title": "Blue Skies",
+              "duration": "6:23"
+            },
+            {
+              "title": "Alexander's Ragtime Band",
+              "duration": "6:01"
+            },
+            {
+              "title": "I'm Putting All My Eggs in One Basket",
+              "duration": "3:34"
+            },
+            {
+              "title": "How Deep Is the Ocean?",
+              "duration": "5:08"
+            },
+            {
+              "title": "Soft Lights and Sweet Music",
+              "duration": "2:47"
+            },
+            {
+              "title": "Let's Face the Music and Dance",
+              "duration": "4:22"
+            },
+            {
+              "title": "My Walking Stick",
+              "duration": "3:28"
+            },
+            {
+              "title": "Russian Lullaby",
+              "duration": "4:56"
+            },
+            {
+              "title": "You're Laughing at Me",
+              "duration": "4:02"
+            },
+            {
+              "title": "This Year's Kisses",
+              "duration": "3:42"
+            },
+            {
+              "title": "Top Hat, White Tie and Tails",
+              "duration": "3:34"
+            },
+            {
+              "title": "They Say It's Wonderful",
+              "duration": "4:25"
+            },
+            {
+              "title": "Steppin' Out With My Baby",
+              "duration": "3:01"
+            },
+            {
+              "title": "Easter Parade",
+              "duration": "5:01"
+            }
+          ]
+        },
+        "personnel": {
+          "sources": [
+            "https://www.fishpond.com/Music/Calling-Berlin-1-BRAFFRUBY-LARKINSELLIS/0780941113921",
+            "https://www.jazzdisco.org/ruby-braff/catalog/"
+          ],
+          "recording_date": "1994-06-28/1994-07-01",
+          "recording_location": "Clinton Studios, New York, NY",
+          "members": [
+            {
+              "name": "Ruby Braff",
+              "instrument": "cornet"
+            },
+            {
+              "name": "Ellis Larkins",
+              "instrument": "piano"
+            },
+            {
+              "name": "Bucky Pizzarelli",
+              "instrument": "guitar",
+              "tracks": [
+                1,
+                9
+              ]
+            }
+          ],
+          "note": "Bucky Pizzarelli is credited on tracks 1 and 9 only; remaining tracks are the Braff/Larkins duo."
+        },
+        "spotify": {
+          "status": "album URI and track IDs not yet confirmed",
+          "apple_music": "https://music.apple.com/us/album/calling-berlin-vol-1/1167529805"
+        },
+        "blockers": [
+          "Find exact Spotify album URI and validate 15 track IDs; original CD identity, track programme, durations and track-specific personnel are already sourced."
+        ],
+        "next_action": "Pin Spotify album and track IDs, then create manifest."
+      },
+      "prior_blockers": [],
+      "prior_next_action": null
+    },
+    {
+      "cycle_status": "queued",
+      "source_queue_position": 19,
+      "artist": "Anthony Braxton",
+      "album": "Eugene (1989)",
+      "prior_research_status": "researched_spotify_album_lookup",
+      "prior_research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Eugene (1989)",
+          "artist": "Anthony Braxton with The Northwest Creative Orchestra",
+          "country": "Italy",
+          "year": 1991,
+          "label": "Black Saint",
+          "catalog_number": "120137-2",
+          "format": "CD",
+          "musicbrainz_release_group_year": 1991,
+          "evidence": [
+            "https://musicbrainz.org/artist/4e5f99db-d181-4317-9124-602b776f5306",
+            "https://www.prestomusic.com/jazz/products/9593972--eugene-1989",
+            "https://black-saint.bandcamp.com/album/eugene-1989"
+          ],
+          "note": "MusicBrainz artist discography places the release in 1991; Presto identifies Black Saint 120137-2 and 28 Dec 1991. The title's 1989 refers to recording year, not CD release year."
+        },
+        "original_programme": {
+          "count": 8,
+          "source": "https://black-saint.bandcamp.com/album/eugene-1989",
+          "corroboration": "https://www.allmusic.com/album/anthony-braxton-eugene-r161245",
+          "tracks": [
+            {
+              "title": "Composition No. 112",
+              "duration": "10:03",
+              "composer": "Anthony Braxton"
+            },
+            {
+              "title": "Composition No. 91",
+              "duration": "9:53",
+              "composer": "Anthony Braxton"
+            },
+            {
+              "title": "Composition No. 134",
+              "duration": "10:49",
+              "composer": "Anthony Braxton"
+            },
+            {
+              "title": "Composition No. 100",
+              "duration": "8:48",
+              "composer": "Anthony Braxton"
+            },
+            {
+              "title": "Composition No. 93",
+              "duration": "8:26",
+              "composer": "Anthony Braxton"
+            },
+            {
+              "title": "Composition No. 45",
+              "duration": "12:55",
+              "composer": "Anthony Braxton"
+            },
+            {
+              "title": "Composition No. 71",
+              "duration": "10:32",
+              "composer": "Anthony Braxton"
+            },
+            {
+              "title": "Composition No. 59",
+              "duration": "8:01",
+              "composer": "Anthony Braxton"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://black-saint.bandcamp.com/album/eugene-1989",
+          "recording_date": "1989-01-31",
+          "recording_location": "Beall Hall, University of Oregon, Eugene, Oregon, USA",
+          "members": [
+            {
+              "name": "Anthony Braxton",
+              "instrument": "alto saxophone, conductor"
+            },
+            {
+              "name": "Carl Woideck",
+              "instrument": "reeds"
+            },
+            {
+              "name": "Forrest Moyer",
+              "instrument": "bass"
+            },
+            {
+              "name": "Jeff Homan",
+              "instrument": "reeds"
+            },
+            {
+              "name": "Joe Robinson",
+              "instrument": "guitar"
+            },
+            {
+              "name": "John Jensen",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Mike Curtis",
+              "instrument": "reeds"
+            },
+            {
+              "name": "Mike Vannice",
+              "instrument": "piano, reeds"
+            },
+            {
+              "name": "Rob Blakeslee",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Todd Barton",
+              "instrument": "synthesizer"
+            },
+            {
+              "name": "Tom Hill",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Tom Kelly",
+              "instrument": "percussion"
+            },
+            {
+              "name": "Ernie Carbajal",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Ed Kammerer",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Mike Heffley",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Thom Bergeron",
+              "instrument": "reeds"
+            },
+            {
+              "name": "Charles Dowd",
+              "instrument": "percussion, vibraphone"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "album identity found; eight track IDs need validation",
+          "verified_track_example": {
+            "title": "Composition No. 59",
+            "spotify_track_id": "5rxyJfnXUvuGpsyGK2iYq5",
+            "source": "https://open.spotify.com/track/5rxyJfnXUvuGpsyGK2iYq5"
+          },
+          "album_title": "Eugene (1989)",
+          "spotify_album_id": null,
+          "album_lookup_note": "Spotify track page confirms track belongs to Eugene (1989); exact album URI and remaining seven track IDs still need pinning."
+        },
+        "blockers": [
+          "Find exact Spotify album URI and verify all eight unique track IDs."
+        ],
+        "next_action": "Resolve Spotify album URI and track mappings; then create runnable manifest."
+      },
+      "prior_blockers": [],
+      "prior_next_action": null
+    },
+    {
+      "cycle_status": "queued",
+      "source_queue_position": 20,
+      "artist": "Bob Brookmeyer",
+      "album": "New Works/Celebration",
+      "prior_research_status": "researched_spotify_album_lookup",
+      "prior_research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "New Works Celebration",
+          "artist": "Bob Brookmeyer New Art Orchestra",
+          "country": "Germany",
+          "year": 1999,
+          "label": "Challenge Records",
+          "catalog_number": "CHR 70066",
+          "format": "CD",
+          "barcode": "608917006629",
+          "evidence": [
+            "https://www.bobbrookmeyer.com/discography/new-works",
+            "https://www.allmusic.com/album/new-works-celebration-mw0000670994",
+            "https://propermusic.com/collections/challenge-records/products/bobbrookneyernewartorchestra-newworkscelebration"
+          ]
+        },
+        "original_programme": {
+          "count": 8,
+          "source": "https://www.allmusic.com/album/new-works-celebration-mw0000670994",
+          "corroboration": "https://www.qobuz.com/us-en/album/new-works-celebration-bob-brookmeyer-new-art-orchestra/oc31nufob5qac",
+          "tracks": [
+            {
+              "title": "Celebration Jig",
+              "duration": "2:31",
+              "composer": "Bob Brookmeyer"
+            },
+            {
+              "title": "Celebration Slow Dance",
+              "duration": "8:23",
+              "composer": "Bob Brookmeyer"
+            },
+            {
+              "title": "Celebration Remembering",
+              "duration": "10:59",
+              "composer": "Bob Brookmeyer"
+            },
+            {
+              "title": "Celebration Two And",
+              "duration": "10:16",
+              "composer": "Bob Brookmeyer"
+            },
+            {
+              "title": "Idyll",
+              "duration": "9:37",
+              "composer": "Bob Brookmeyer"
+            },
+            {
+              "title": "Duets",
+              "duration": "12:45",
+              "composer": "Bob Brookmeyer"
+            },
+            {
+              "title": "Cameo",
+              "duration": "4:28",
+              "composer": "Bob Brookmeyer"
+            },
+            {
+              "title": "Boom Boom",
+              "duration": "9:32",
+              "composer": "Bob Brookmeyer"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.allmusic.com/album/new-works-celebration-mw0000670994",
+          "recording_date": "1997-07-28/1997-07-30",
+          "recording_location": "Bauer Studio, Ludwigsburg, Germany",
+          "members": [
+            {
+              "name": "Bob Brookmeyer",
+              "instrument": "valve trombone"
+            },
+            {
+              "name": "Thorsten Benkenstein",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Jörg Engels",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Ralf Hesse",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Torsten Mass",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Sebastian Strempel",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Christian Jakso",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Ludwig Nuss",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Ansgar Striepens",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Edward Partyka",
+              "instrument": "bass trombone"
+            },
+            {
+              "name": "Marko Lackner",
+              "instrument": "alto saxophone"
+            },
+            {
+              "name": "Stefan Pfeifer",
+              "instrument": "alto saxophone"
+            },
+            {
+              "name": "Marcus Bartelt",
+              "instrument": "baritone saxophone"
+            },
+            {
+              "name": "Scott Robinson",
+              "instrument": "baritone saxophone"
+            },
+            {
+              "name": "Nils van Haften",
+              "instrument": "tenor saxophone"
+            },
+            {
+              "name": "Paul Heller",
+              "instrument": "tenor saxophone"
+            },
+            {
+              "name": "Kris Goessens",
+              "instrument": "piano"
+            },
+            {
+              "name": "Jürgen Grimm",
+              "instrument": "keyboards"
+            },
+            {
+              "name": "Ingmar Heller",
+              "instrument": "bass"
+            },
+            {
+              "name": "John Hollenbeck",
+              "instrument": "drums"
+            },
+            {
+              "name": "Christopher Dell",
+              "instrument": "percussion"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "exact Spotify album URI found; eight track IDs still need validation",
+          "album_id": "670JAn7MdqF3RhlK4hkNL7",
+          "album_url": "https://open.spotify.com/album/670JAn7MdqF3RhlK4hkNL7",
+          "evidence": "https://open.spotify.com/embed/album/670JAn7MdqF3RhlK4hkNL7",
+          "note": "Spotify embed lists same eight-track programme and matching runtimes; validate individual track IDs and uniqueness before manifest."
+        },
+        "blockers": [
+          "Verify all eight Spotify track IDs against CHR 70066 sequence and uniqueness."
+        ],
+        "next_action": "Validate eight Spotify track IDs; then create runnable manifest."
+      },
+      "prior_blockers": [],
+      "prior_next_action": null
+    },
+    {
+      "cycle_status": "queued",
+      "source_queue_position": 23,
+      "artist": "Kenny Burrell",
+      "album": "Ellington Is Forever Vol. 1",
+      "prior_research_status": "researched_spotify_album_lookup",
+      "prior_research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Ellington Is Forever",
+          "artist": "Kenny Burrell",
+          "country": "United States",
+          "year": 1975,
+          "label": "Fantasy",
+          "catalog_number": "F-79005",
+          "format": "2×12-inch LP",
+          "evidence": [
+            "https://www.jazzdisco.org/kenny-burrell/catalog/",
+            "https://www.jazzdisco.org/fantasy-records/discography-1975-1976/",
+            "https://www.onamrecords.com/artists/kenny-burrell/discography/canada/fantasy-records/f-79005/ellington-is-forever",
+            "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/70s/76/DB-1976-04-22.pdf#page=22"
+          ],
+          "note": "The original 1975 double LP is titled Ellington Is Forever, catalog F-79005. 'Ellington Is Forever, Vol. 1' is the later 1993 CD title/catalog FCD-79005-2; preserve original LP identity."
+        },
+        "original_programme": {
+          "count": 12,
+          "source": "https://www.jazzdisco.org/kenny-burrell/catalog/",
+          "tracks": [
+            {
+              "title": "Jump For Joy",
+              "duration": "1:45",
+              "composer": "Duke Ellington; Sid Kuller; Paul Francis Webster"
+            },
+            {
+              "title": "Caravan",
+              "duration": "8:40",
+              "composer": "Duke Ellington; Irving Mills; Juan Tizol"
+            },
+            {
+              "title": "Chelsea Bridge",
+              "duration": "4:37",
+              "composer": "Billy Strayhorn"
+            },
+            {
+              "title": "Mood Indigo",
+              "duration": "4:31",
+              "composer": "Barney Bigard; Duke Ellington; Irving Mills"
+            },
+            {
+              "title": "Don't Get Around Much Anymore",
+              "duration": "3:13",
+              "composer": "Duke Ellington; Bob Russell"
+            },
+            {
+              "title": "C-Jam Blues",
+              "duration": "15:34",
+              "composer": "Barney Bigard; Duke Ellington"
+            },
+            {
+              "title": "It Don't Mean a Thing (If It Ain't Got That Swing)",
+              "duration": "9:33",
+              "composer": "Duke Ellington; Irving Mills"
+            },
+            {
+              "title": "I Didn't Know About You",
+              "duration": "5:10",
+              "composer": "Duke Ellington; Bob Russell"
+            },
+            {
+              "title": "My Little Brown Book",
+              "duration": "3:27",
+              "composer": "Billy Strayhorn"
+            },
+            {
+              "title": "Blues Medley: Carnegie Blues / Rocks In My Bed / Jeep's Blues / The Creole Love Call",
+              "duration": "10:26",
+              "composer": "Duke Ellington; Johnny Hodges; Bubber Miley; Milt Jackson"
+            },
+            {
+              "title": "Do Nothin' Till You Hear From Me",
+              "duration": "2:51",
+              "composer": "Duke Ellington; Bob Russell"
+            },
+            {
+              "title": "Take The 'A' Train",
+              "duration": "2:58",
+              "composer": "Billy Strayhorn"
+            }
+          ],
+          "corroborating_sources": [
+            "https://www.onamrecords.com/artists/kenny-burrell/discography/canada/fantasy-records/f-79005/ellington-is-forever",
+            "https://www.allmusic.com/album/ellington-is-forever-vol-1-mw0000618233"
+          ],
+          "note": "The Blues Medley is one original LP track, not four separate tracks."
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/kenny-burrell/catalog/",
+          "recording_date": "1975-02-04/1975-02-05",
+          "recording_location": "Fantasy Studios, Berkeley, California, United States",
+          "members": [
+            {
+              "name": "Kenny Burrell",
+              "instrument": "guitar"
+            },
+            {
+              "name": "Thad Jones",
+              "instrument": "cornet, flugelhorn"
+            },
+            {
+              "name": "Snooky Young",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Jon Faddis",
+              "instrument": "trumpet, piccolo trumpet"
+            },
+            {
+              "name": "Joe Henderson",
+              "instrument": "tenor saxophone"
+            },
+            {
+              "name": "Jerome Richardson",
+              "instrument": "tenor and soprano saxophones"
+            },
+            {
+              "name": "Jimmy Jones",
+              "instrument": "piano"
+            },
+            {
+              "name": "Jimmy Smith",
+              "instrument": "organ"
+            },
+            {
+              "name": "Stanley Gilbert",
+              "instrument": "bass"
+            },
+            {
+              "name": "Jimmie Smith",
+              "instrument": "drums"
+            },
+            {
+              "name": "Richie Goldberg",
+              "instrument": "percussion (track 2)"
+            },
+            {
+              "name": "Mel Lewis",
+              "instrument": "percussion (track 2)"
+            },
+            {
+              "name": "Ernie Andrews",
+              "instrument": "vocals (tracks 5 and 9)"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "exact album and track IDs not yet verified",
+          "evidence": [
+            "https://open.spotify.com/search/Kenny%20Burrell%20Ellington%20Is%20Forever"
+          ],
+          "note": "No exact Spotify album URI or individual track IDs verified in this pass. Do not guess IDs or import mappings from unrelated editions."
+        },
+        "blockers": [
+          "Find exact Spotify album URI and verify 12 unique track IDs against the original F-79005 programme."
+        ],
+        "next_action": "Search Spotify catalog for the original 12-track programme; pin all individual track IDs before creating a runnable manifest."
+      },
+      "prior_blockers": [],
+      "prior_next_action": null
+    },
+    {
+      "cycle_status": "queued",
+      "source_queue_position": 24,
+      "artist": "Gary Burton",
+      "album": "Hotel Hello",
+      "prior_research_status": "researched_spotify_album_lookup",
+      "prior_research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Hotel Hello",
+          "artist": "Gary Burton and Steve Swallow",
+          "country": "Germany",
+          "year": 1975,
+          "label": "ECM",
+          "catalog_number": "ECM 1055 ST",
+          "format": "12-inch LP",
+          "musicbrainz_search": "https://musicbrainz.org/search?query=Hotel+Hello+Gary+Burton&type=release&method=indexed",
+          "evidence": [
+            "https://ecmrecords.com/product/hotel-hello-gary-burton-steve-swallow/",
+            "https://www.jazzdisco.org/ecm-records/catalog-1000-series/",
+            "https://devinylhunter-records.de/en/products/gary-burton-steve-swallow-hotel-hello-vinyl-lp"
+          ],
+          "note": "Original LP released 1975; ECM's current product page lists a 1992 CD reissue date separately from the original release date. Original German LP is ECM 1055 ST."
+        },
+        "original_programme": {
+          "count": 9,
+          "source": "https://ecmrecords.com/product/hotel-hello-gary-burton-steve-swallow/",
+          "tracks": [
+            {
+              "title": "Chelsea Bells (For Hern)",
+              "duration": "4:24",
+              "composer": "Steve Swallow"
+            },
+            {
+              "title": "Hotel Overture & Vamp",
+              "duration": "3:39",
+              "composer": "Steve Swallow"
+            },
+            {
+              "title": "Hotel Hello",
+              "duration": "5:20",
+              "composer": "Steve Swallow"
+            },
+            {
+              "title": "Inside In",
+              "duration": "2:43",
+              "composer": "Michael Gibbs"
+            },
+            {
+              "title": "Domino Biscuit",
+              "duration": "1:56",
+              "composer": "Steve Swallow"
+            },
+            {
+              "title": "Vashkar",
+              "duration": "5:56",
+              "composer": "Carla Bley"
+            },
+            {
+              "title": "Sweet Henry",
+              "duration": "3:59",
+              "composer": "Jack Gregg; Steve Swallow"
+            },
+            {
+              "title": "Impromptu",
+              "duration": "2:29",
+              "composer": "Gary Burton; Steve Swallow"
+            },
+            {
+              "title": "Sweeping Up",
+              "duration": "5:25",
+              "composer": "Steve Swallow"
+            }
+          ],
+          "note": "ECM's official tracklist, durations and composer credits used. Some current digital versions show small runtime differences; original LP programme is nine tracks."
+        },
+        "personnel": {
+          "source": "https://ecmrecords.com/product/hotel-hello-gary-burton-steve-swallow/",
+          "recording_date": "1974-05-13/1974-05-14",
+          "recording_location": "Aengus Studio, Fayville, Massachusetts, United States",
+          "members": [
+            {
+              "name": "Gary Burton",
+              "instrument": "vibraphone, organ, marimba"
+            },
+            {
+              "name": "Steve Swallow",
+              "instrument": "bass, piano"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "partial track evidence; exact album URI and remaining IDs not verified",
+          "verified_track_example": {
+            "title": "Hotel Hello",
+            "track_id": "20sbeqlRBIMjqqhH2dYy9x",
+            "url": "https://open.spotify.com/track/20sbeqlRBIMjqqhH2dYy9x"
+          },
+          "evidence": [
+            "https://open.spotify.com/track/20sbeqlRBIMjqqhH2dYy9x"
+          ],
+          "note": "Spotify confirms the title track and links to other album tracks, but this pass did not verify the exact album URI and all nine unique track IDs. No manifest created."
+        },
+        "blockers": [
+          "Verify exact Spotify album URI and all nine unique Spotify track IDs against ECM 1055 original programme."
+        ],
+        "next_action": "Resolve all Spotify track mappings; then pin MusicBrainz original-release identity and build a manifest."
+      },
+      "prior_blockers": [],
+      "prior_next_action": null
+    },
+    {
+      "cycle_status": "queued",
+      "source_queue_position": 25,
+      "artist": "Nat Cole",
+      "album": "After Midnight",
+      "prior_research_status": "researched_spotify_album_lookup",
+      "prior_research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "After Midnight",
+          "artist": "Nat 'King' Cole and His Trio",
+          "country": "United States",
+          "year": 1957,
+          "label": "Capitol",
+          "catalog_number": "W-782",
+          "format": "12-inch LP",
+          "evidence": [
+            "https://www.jazzdisco.org/nat-king-cole/catalog/",
+            "https://www.worldradiohistory.com/Archive-All-Music/Billboard/50s/1957/Billboard%201957-01-12.pdf#page=21",
+            "https://www.qobuz.com/us-en/album/after-midnight-nat-king-cole/ao7gy7nx6uivb"
+          ],
+          "note": "Capitol W-782 is the original 12-track album. Later complete-session editions add five previously unreleased performances and alternate takes; those are not part of the original programme. JazzDisco dates its W-782 entry to 1956 while Billboard's January 1957 Capitol album advertisement lists W-782; retain 1957 release year pending primary label-date confirmation."
+        },
+        "original_programme": {
+          "count": 12,
+          "source": "https://www.jazzdisco.org/nat-king-cole/catalog/",
+          "corroborating_sources": [
+            "https://open.spotify.com/embed/album/30S26T1LJHuWoMl8xb6Wl4",
+            "https://www.apple.com/music/"
+          ],
+          "tracks": [
+            {
+              "title": "Just You, Just Me",
+              "duration": "3:02",
+              "composer": "Jesse Greer; Raymond Klages",
+              "guest_personnel": "Willie Smith, alto saxophone"
+            },
+            {
+              "title": "Sweet Lorraine",
+              "duration": "4:36",
+              "composer": "Cliff Burwell; Mitchell Parish",
+              "guest_personnel": "Harry 'Sweets' Edison, trumpet"
+            },
+            {
+              "title": "Sometimes I'm Happy",
+              "duration": "4:10",
+              "composer": "Irving Caesar; Vincent Youmans",
+              "guest_personnel": "Stuff Smith, violin"
+            },
+            {
+              "title": "Caravan",
+              "duration": "2:45",
+              "composer": "Duke Ellington; Irving Mills; Juan Tizol",
+              "guest_personnel": "Juan Tizol, valve trombone"
+            },
+            {
+              "title": "It's Only a Paper Moon",
+              "duration": "3:07",
+              "composer": "Harold Arlen; E. Y. Harburg; Billy Rose",
+              "guest_personnel": "Harry 'Sweets' Edison, trumpet"
+            },
+            {
+              "title": "You're Looking at Me",
+              "duration": "4:14",
+              "composer": "Bobby Troup",
+              "guest_personnel": "Willie Smith, alto saxophone"
+            },
+            {
+              "title": "The Lonely One",
+              "duration": "3:49",
+              "composer": "Lenny Hambro; Roberta Heller",
+              "guest_personnel": "Juan Tizol, valve trombone"
+            },
+            {
+              "title": "Don't Let It Go to Your Head",
+              "duration": "3:12",
+              "composer": "Henry Hadamik; Frank LaVere; Bob Nast",
+              "guest_personnel": "Willie Smith, alto saxophone"
+            },
+            {
+              "title": "I Know That You Know",
+              "duration": "2:30",
+              "composer": "Vincent Youmans; Anne Caldwell",
+              "guest_personnel": "Stuff Smith, violin"
+            },
+            {
+              "title": "Blame It on My Youth",
+              "duration": "4:12",
+              "composer": "Oscar Levant; Edward Heyman",
+              "guest_personnel": "Juan Tizol, valve trombone"
+            },
+            {
+              "title": "When I Grow Too Old to Dream",
+              "duration": "3:34",
+              "composer": "Oscar Hammerstein II; Sigmund Romberg",
+              "guest_personnel": "Stuff Smith, violin"
+            },
+            {
+              "title": "(Get Your Kicks On) Route 66",
+              "duration": "3:43",
+              "composer": "Bobby Troup",
+              "guest_personnel": "Harry 'Sweets' Edison, trumpet"
+            }
+          ],
+          "note": "Original LP sequence only; durations corroborated by Spotify album embed and Apple Music. Main trio on all tracks: Nat King Cole (piano, vocals), John Collins (guitar), Charlie Harris (bass), Lee Young (drums). Guest instrumentalists are assigned by session and track from JazzDisco."
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/nat-king-cole/catalog/",
+          "recording_dates": [
+            "1956-08-15",
+            "1956-09-14",
+            "1956-09-21",
+            "1956-09-24"
+          ],
+          "recording_location": "Capitol Tower, Los Angeles, California, United States",
+          "members": [
+            {
+              "name": "Nat King Cole",
+              "instrument": "piano, vocals (all tracks)"
+            },
+            {
+              "name": "John Collins",
+              "instrument": "guitar (all tracks)"
+            },
+            {
+              "name": "Charlie Harris",
+              "instrument": "bass (all tracks)"
+            },
+            {
+              "name": "Lee Young",
+              "instrument": "drums (all tracks)"
+            },
+            {
+              "name": "Harry 'Sweets' Edison",
+              "instrument": "trumpet (tracks 2, 5, 12)"
+            },
+            {
+              "name": "Willie Smith",
+              "instrument": "alto saxophone (tracks 1, 6, 8)"
+            },
+            {
+              "name": "Juan Tizol",
+              "instrument": "valve trombone (tracks 4, 7, 10)"
+            },
+            {
+              "name": "Stuff Smith",
+              "instrument": "violin (tracks 3, 9, 11)"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "album candidate found; all track IDs still require validation",
+          "album_id": "30S26T1LJHuWoMl8xb6Wl4",
+          "album_url": "https://open.spotify.com/album/30S26T1LJHuWoMl8xb6Wl4",
+          "evidence": "https://open.spotify.com/embed/album/30S26T1LJHuWoMl8xb6Wl4",
+          "note": "Spotify candidate displays the original 12-track programme with remastered suffixes and no complete-session bonus tracks. Verify all twelve unique track IDs and ensure no expanded reissue mapping is used."
+        },
+        "blockers": [
+          "Confirm exact original W-782 MusicBrainz release identity and validate all twelve unique Spotify track IDs against the original 12-track sequence."
+        ],
+        "next_action": "Resolve pinned MusicBrainz W-782 release and Spotify track IDs; then build manifest."
+      },
+      "prior_blockers": [],
+      "prior_next_action": null
+    },
+    {
+      "cycle_status": "queued",
+      "source_queue_position": 28,
+      "artist": "Graham Collier",
+      "album": "Hoarded Dreams",
+      "prior_research_status": "researched_spotify_album_lookup",
+      "prior_research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Hoarded Dreams",
+          "artist": "Graham Collier",
+          "country": "United States",
+          "year": 2007,
+          "label": "Cuneiform Records",
+          "catalog_number": "RUNE 252",
+          "format": "CD",
+          "evidence": [
+            "https://cuneiformrecords.bandcamp.com/album/hoarded-dreams",
+            "https://www.allmusic.com/album/mw0000547437",
+            "https://www.bright-thoughts.co.uk/hoarded-dreams.html"
+          ],
+          "note": "This is a 2007 release of a previously unreleased 1983 live performance, not an album commercially issued in 1983. Recorded at the Bracknell Jazz Festival in July 1983; Cuneiform RUNE 252."
+        },
+        "original_programme": {
+          "count": 7,
+          "source": "https://cuneiformrecords.bandcamp.com/album/hoarded-dreams",
+          "corroborating_sources": [
+            "https://www.allmusic.com/album/mw0000547437",
+            "https://www.bright-thoughts.co.uk/hoarded-dreams-more.html"
+          ],
+          "tracks": [
+            {
+              "title": "Part 1 (Introduction)",
+              "duration": "2:53",
+              "composer": "Graham Collier"
+            },
+            {
+              "title": "Part 2 (Group One - Five Trumpets And A Baritone)",
+              "duration": "14:30",
+              "composer": "Graham Collier"
+            },
+            {
+              "title": "Part 3 (Ensemble One - A Ballad And A Waltz)",
+              "duration": "11:24",
+              "composer": "Graham Collier"
+            },
+            {
+              "title": "Part 4 (Group Two - An Alto Flute And Three Trombones)",
+              "duration": "10:28",
+              "composer": "Graham Collier"
+            },
+            {
+              "title": "Part 5 (Ensemble Two - Controlled Freedom)",
+              "duration": "14:35",
+              "composer": "Graham Collier"
+            },
+            {
+              "title": "Part 6 (Group Three - Three Tenors And Two Guitars)",
+              "duration": "13:54",
+              "composer": "Graham Collier"
+            },
+            {
+              "title": "Part 7 (Coda)",
+              "duration": "2:32",
+              "composer": "Graham Collier"
+            }
+          ],
+          "note": "Seven-part suite; track subtitles appear on Bandcamp and identify orchestration/section. Runtime discrepancies of a few seconds exist between sources/masterings; Bandcamp is used for the current Cuneiform issue."
+        },
+        "personnel": {
+          "source": "https://www.bright-thoughts.co.uk/hoarded-dreams.html",
+          "recording_date": "1983-07",
+          "recording_location": "Bracknell Jazz Festival, Bracknell, England",
+          "members": [
+            {
+              "name": "Graham Collier",
+              "instrument": "composer, conductor"
+            },
+            {
+              "name": "Geoff Warren",
+              "instrument": "alto saxophone, alto flute"
+            },
+            {
+              "name": "Juhani Aaltonen",
+              "instrument": "tenor saxophone, alto saxophone"
+            },
+            {
+              "name": "Art Themen",
+              "instrument": "tenor saxophone, soprano saxophone"
+            },
+            {
+              "name": "Matthias Schubert",
+              "instrument": "tenor saxophone, oboe"
+            },
+            {
+              "name": "John Surman",
+              "instrument": "baritone saxophone, bass clarinet"
+            },
+            {
+              "name": "Kenny Wheeler",
+              "instrument": "trumpet, flugelhorn"
+            },
+            {
+              "name": "Henry Lowther",
+              "instrument": "trumpet, flugelhorn"
+            },
+            {
+              "name": "Manfred Schoof",
+              "instrument": "trumpet, flugelhorn"
+            },
+            {
+              "name": "Tomasz Stańko",
+              "instrument": "trumpet, flugelhorn"
+            },
+            {
+              "name": "Ted Curson",
+              "instrument": "trumpet, flugelhorn"
+            },
+            {
+              "name": "Malcolm Griffiths",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Eje Thelin",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Conny Bauer",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Dave Powell",
+              "instrument": "tuba"
+            },
+            {
+              "name": "John Schröder",
+              "instrument": "guitar"
+            },
+            {
+              "name": "Ed Speight",
+              "instrument": "guitar"
+            },
+            {
+              "name": "Roger Dean",
+              "instrument": "piano"
+            },
+            {
+              "name": "Paul Bridge",
+              "instrument": "bass"
+            },
+            {
+              "name": "Ashley Brown",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "exact Spotify album and seven track IDs not verified",
+          "evidence": [
+            "https://open.spotify.com/search/Graham%20Collier%20Hoarded%20Dreams"
+          ],
+          "note": "No trustworthy Spotify album URI or track IDs were established in this pass. Keep this as a researched Spotify lookup, not a runnable manifest."
+        },
+        "blockers": [
+          "Find exact Spotify album and verify seven unique track IDs against Cuneiform RUNE 252."
+        ],
+        "next_action": "Locate Spotify's exact Cuneiform RUNE 252 album and verify all seven part recordings before manifest creation."
+      },
+      "prior_blockers": [],
+      "prior_next_action": null
+    },
+    {
+      "cycle_status": "queued",
+      "source_queue_position": 29,
+      "artist": "Ken Colyer",
+      "album": "Club Session With Colyer",
+      "prior_research_status": "researched_spotify_album_lookup",
+      "prior_research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Club Session With Colyer",
+          "artist": "Ken Colyer's Jazzmen",
+          "country": "United Kingdom",
+          "year": 1957,
+          "label": "Decca",
+          "catalog_number": "LK 4178",
+          "format": "12-inch mono LP",
+          "evidence": [
+            "https://worldradiohistory.com/UK/Melody-Maker/50s/Melody-Maker-1957-04.pdf#page=32",
+            "https://www.eil.com/shop/ExtSearch.asp?DiscArtist=Ken-Colyer",
+            "https://www.theshfl.com/album/Club-Session-with-Colyer",
+            "https://www.discrepancy-records.com.au/ken-colyer-s-jazzmen-club-session-with-colyer-vinyl-lp-WZ-2701499995"
+          ],
+          "note": "Contemporary Decca advertisement in Melody Maker (April 27, 1957) confirms LK 4178 and the eleven-track programme; later catalog listings support UK 1957 issue. Recorded live at Railway Hotel, Hampstead, in two sessions on October 4 and November 16, 1956."
+        },
+        "original_programme": {
+          "count": 11,
+          "source": "https://worldradiohistory.com/UK/Melody-Maker/50s/Melody-Maker-1957-04.pdf#page=32",
+          "corroborating_sources": [
+            "https://www.discrepancy-records.com.au/ken-colyer-s-jazzmen-club-session-with-colyer-vinyl-lp-WZ-2701499995",
+            "https://www.uvmdistribution.com/jazz-instrumental/3770-milestones-of-a-legends-trad-jazz-label-membran-ean-4053796003669-annee-edition-2017-genre-jazz-format-10-cd-code-prix-uvm008-da-4053796003669.html"
+          ],
+          "tracks": [
+            {
+              "title": "Uptown Bumps",
+              "duration": "1:51"
+            },
+            {
+              "title": "Blame It on the Blues",
+              "duration": "5:56"
+            },
+            {
+              "title": "Creole Song",
+              "duration": "3:19"
+            },
+            {
+              "title": "Chrysanthemum Rag",
+              "duration": "4:09"
+            },
+            {
+              "title": "Snag It",
+              "duration": "6:30"
+            },
+            {
+              "title": "The Thriller Rag",
+              "duration": "4:02"
+            },
+            {
+              "title": "Black Cat on the Fence",
+              "duration": "4:27"
+            },
+            {
+              "title": "The Old Rugged Cross",
+              "duration": "7:38"
+            },
+            {
+              "title": "Walking with the King",
+              "duration": "4:17"
+            },
+            {
+              "title": "Home Sweet Home",
+              "duration": "2:06"
+            },
+            {
+              "title": "Auf Wiederseh'n, Sweetheart",
+              "duration": "3:21"
+            }
+          ],
+          "note": "Original LP has 11 tracks. Several CD reissues collapse the final two songs into a single track, so keep them split as on the contemporary LP advertisement. Separate durations for the two final songs are from the Membran multi-disc reissue track listing."
+        },
+        "personnel": {
+          "source": "https://enciclopediadeljazz.wordpress.com/2015/01/12/colyer-ken/",
+          "recording_dates": [
+            "1956-10-04",
+            "1956-11-16"
+          ],
+          "recording_location": "Railway Hotel, Hampstead, London, England",
+          "members": [
+            {
+              "name": "Ken Colyer",
+              "instrument": "trumpet, vocals"
+            },
+            {
+              "name": "Mac Duncan",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Ian Wheeler",
+              "instrument": "clarinet"
+            },
+            {
+              "name": "Johnny Bastable",
+              "instrument": "banjo"
+            },
+            {
+              "name": "Ron Ward",
+              "instrument": "bass"
+            },
+            {
+              "name": "Colin Bowden",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "exact Spotify album URI and eleven track IDs not verified",
+          "evidence": [
+            "https://open.spotify.com/search/Ken%20Colyer%20Club%20Session%20With%20Colyer"
+          ],
+          "note": "No exact Spotify album URI or complete set of unique track IDs found in this pass. Do not substitute Lake's later ten-track CD mapping, which combines the final two LP tracks."
+        },
+        "blockers": [
+          "Verify Spotify album identity and eleven unique track IDs against the Decca LK 4178 sequence."
+        ],
+        "next_action": "Resolve the original 11-track programme on Spotify and pin unique IDs before creating a manifest."
+      },
+      "prior_blockers": [],
+      "prior_next_action": null
+    }
+  ]
+}
