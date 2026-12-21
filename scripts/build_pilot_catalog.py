@@ -133,7 +133,8 @@ def find_recording(client: MusicBrainzClient, album: dict[str, Any], title: str,
         raise RuntimeError(f"No exact MusicBrainz recording candidate for {title} by {album['artist']}.")
     if expected_release_id:
         release_verified = []
-        for rank, item in candidates:
+        candidates.sort(key=lambda pair: pair[0])
+        for rank, item in candidates[:12]:
             detail = lookup_entity(client, "recording", str(item["id"]), "releases")
             releases = detail.get("releases") or detail.get("release-list") or []
             if any(str(release.get("id") or "") == expected_release_id for release in releases):
