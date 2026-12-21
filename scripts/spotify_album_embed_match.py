@@ -49,6 +49,20 @@ def title_match_set(title: str, aliases: list[str] | None = None) -> set[str]:
     return {normalized_track_title(value) for value in [title, *(aliases or [])]}
 
 
+def manifest_title_aliases(album_spec: dict[str, Any], canonical_title: str) -> list[str]:
+    """Find explicit aliases without depending on punctuation/case in MB titles."""
+    alias_map = album_spec.get("spotify_title_aliases", {})
+    aliases = []
+    for key, values in alias_map.items():
+        if norm(str(key)) != norm(canonical_title):
+            continue
+        if isinstance(values, str):
+            aliases.append(values)
+        else:
+            aliases.extend(str(value) for value in (values or []))
+    return aliases
+
+
 class ScriptParser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -189,7 +203,7 @@ def main():
                 album_report["tracks"].append({"title":row["canonical_title"],"trackId":matches[row["id"]].get("trackId"),"position":position,"source":"pre-existing exact MusicBrainz Spotify relationship"})
                 continue
             target_title = normalized_track_title(row["canonical_title"])
-            title_aliases = album_spec.get("spotify_title_aliases", {}).get(row["canonical_title"], [])
+            title_aliases = manifest_title_aliases(album_spec, row["canonical_title"])
             accepted_titles = title_match_set(row["canonical_title"], title_aliases)
             title_matches = [x for x in candidates if normalized_track_title(x["name"]) in accepted_titles]
             artist_names = [norm(x.strip()) for x in (row["artist_names"] or "").split(",") if x.strip()]
