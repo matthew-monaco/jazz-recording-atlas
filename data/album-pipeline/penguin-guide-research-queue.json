@@ -1725,9 +1725,12 @@
   ],
   "researchStatusCounts": {
     "blocked_identity_validation": 3,
-    "research_required": 196
+    "researched_blocked_spotify_identity": 1,
+    "researched_blocked_spotify_album_identity": 1,
+    "blocked_release_scope_validation": 1,
+    "research_required": 193
   },
-  "nextCandidatePosition": 2,
+  "nextCandidatePosition": 5,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
