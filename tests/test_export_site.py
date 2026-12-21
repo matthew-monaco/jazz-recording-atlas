@@ -73,6 +73,22 @@ class ExportSearchMetadataTests(unittest.TestCase):
         recording = export_catalog(self.db)[0]
         self.assertEqual(recording["credits"][0]["instruments"], ["double bass", "drums (drum set)"])
 
+
+    def test_earliest_release_confidence_uses_matching_accepted_evidence(self):
+        self.db.execute("INSERT INTO source(id,name,source_type,url) VALUES(?,?,?,?)",
+                        ("s-official","Artist Official Site","official_site","https://example.test/"))
+        self.db.execute("UPDATE recording SET earliest_release_date=?,earliest_release_precision=? WHERE id=?",
+                        ("1959-08-17","day","r-1"))
+        self.db.execute("""INSERT INTO source_assertion
+            (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+             source_locator,confidence,assertion_status,notes)
+            VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+            ("sa-earliest","recording","r-1","earliest_release_date","1959-08-17",
+             "s-official","https://example.test/","Original issue date","high","accepted",
+             "Official original issue date."))
+        recording = export_catalog(self.db)[0]
+        self.assertEqual(recording["earliestReleaseDate"]["confidence"], "high")
+
     def test_group_artist_credit_exports_as_group_not_personnel(self):
         self.db.execute(
             "INSERT INTO musical_group(id,name) VALUES(?,?)",
