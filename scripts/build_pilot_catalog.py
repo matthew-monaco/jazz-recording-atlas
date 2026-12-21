@@ -88,7 +88,7 @@ def lookup_entity(client: MusicBrainzClient, entity: str, mbid: str, includes: s
         try:
             response = client.session.get(
                 "https://musicbrainz.org/ws/2/" + entity + "/" + mbid,
-                params={"inc": includes, "fmt": "json"},
+                params={"inc": includes.replace("+", " "), "fmt": "json"},
                 timeout=45,
             )
             client.last_request = time.monotonic()
