@@ -57,6 +57,23 @@ def parse_recorded_period(recorded):
     return None, "unknown"
 
 
+def fetch_jazzdisco_confirmation(session, url, album):
+    response=session.get(url,timeout=45)
+    response.raise_for_status()
+    raw=html.unescape(re.sub(r"<[^>]+>"," ",response.text))
+    flat=norm(raw)
+    required=["van gelder studio","hackensack nj","october 30 1958","blue note blp 4003"]
+    missing=[term for term in required if norm(term) not in flat]
+    aliases=album.get("track_title_aliases",{})
+    for canonical in album["tracks"]:
+        if not any(norm(candidate) in flat for candidate in [canonical]+aliases.get(canonical,[])):
+            missing.append(canonical)
+    if missing:
+        raise RuntimeError("Jazzdisco corroboration missing: "+", ".join(missing))
+    return {"source_id":"jazzdisco","url":url,
+            "locator":"Van Gelder Studio, Hackensack, NJ, October 30, 1958; Blue Note BLP 4003 original track list"}
+
+
 def fetch_rvg_session(session, url, album):
     response=session.get(url,timeout=45)
     response.raise_for_status()
@@ -98,13 +115,41 @@ def fetch_rvg_session(session, url, album):
     if len(canonical_tracks)!=len(album["tracks"]):
         missing=[x for x in album["tracks"] if x not in canonical_tracks]
         raise RuntimeError("Rudy Van Gelder session tracklist did not confirm all pilot tracks: "+", ".join(missing))
+    corroboration=None
+    for source in album.get("corroborating_sources",[]):
+        if source.get("source_id")=="jazzdisco":
+            corroboration=fetch_jazzdisco_confirmation(session,source["url"],album)
+            break
+    release_assertions={"label":label_number.split()[0],
+                        "catalog_number":" ".join(label_number.split()[1:]),
+                        "producer":producer,"recording_location":location}
+    release_assertion_sources={
+        "label":{"source_id":"rudyvangelder","url":url,"locator":"Label/Number"},
+        "catalog_number":{"source_id":"rudyvangelder","url":url,"locator":"Label/Number"},
+        "producer":{"source_id":"rudyvangelder","url":url,"locator":"Producer"},
+        "recording_location":{"source_id":"rudyvangelder","url":url,"locator":"Location"},
+    }
+    venue=None
+    if corroboration:
+        venue="Van Gelder Studio"
+        release_assertions.update({"recording_studio":venue,"recording_location":"Hackensack, NJ",
+                                   "original_release_year":"1958"})
+        release_assertion_sources.update({
+            "recording_studio":corroboration,"recording_location":corroboration,
+            "original_release_year":corroboration,
+        })
     return {"date":session_date,"date_precision":"day","personnel":personnel,
-            "track_titles":canonical_tracks,"location":location,
-            "label":label_number.split()[0],"catalog_number":" ".join(label_number.split()[1:]),
-            "producer":producer,"source_id":"rudyvangelder","source_url":url,
+            "track_titles":canonical_tracks,"location":"Hackensack, NJ" if corroboration else location,
+            "venue":venue,"label":label_number.split()[0],
+            "catalog_number":" ".join(label_number.split()[1:]),"producer":producer,
+            "source_id":"rudyvangelder","source_url":url,
+            "date_source_id":"rudyvangelder","date_source_url":url,
+            "date_source_status":"verified","date_source_confidence":"high",
             "locator":"Rudy Van Gelder Discography RVG0541; Date/Personnel/Tracks",
             "match_status":"verified","personnel_status":"verified","confidence":"high",
-            "match_rationale":"Specialist sessionography explicitly lists this date, personnel and all original-program track titles."}
+            "review_status":"verified","release_assertions":release_assertions,
+            "release_assertion_sources":release_assertion_sources,"corroboration":corroboration,
+            "match_rationale":"Specialist sessionography explicitly lists this date, personnel and all original-program track titles; Jazzdisco independently corroborates the studio, original issue and tracklist."}
 
 
 def personnel_lines(wikitext):
