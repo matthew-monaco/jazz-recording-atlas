@@ -6,6 +6,8 @@ on:
       - "data/pilot-wikipedia-seeds.txt"
       - "scripts/build_pilot_catalog.py"
       - "scripts/enrich_pilot_hierarchical.py"
+      - "scripts/import_pilot_track_sessions.py"
+      - "data/pilot-track-sessions.json"
       - "data/schema.sql"
       - "scripts/export_site.py"
       - "scripts/ingest_wikipedia_album_metadata.py"
@@ -51,6 +53,8 @@ jobs:
         run: python scripts/audit_wikipedia_source_leads.py --input artifacts/pilot-wikipedia.jsonl --output artifacts/pilot-source-inventory.json
       - name: Hierarchically extract personnel and session evidence from article sections
         run: python scripts/enrich_pilot_hierarchical.py --manifest data/pilot-albums.json --db data/pilot.sqlite3 --report artifacts/pilot-hierarchical-research.json
+      - name: Import track-specific session dates and personnel
+        run: python scripts/import_pilot_track_sessions.py --manifest data/pilot-albums.json --research data/pilot-track-sessions.json --db data/pilot.sqlite3
       - name: Add other release appearances for pilot recording IDs
         run: python scripts/ingest_release_history.py --db data/pilot.sqlite3 --artist-limit 30 --release-limit 100
       - name: Enrich linked musician identities and life dates
