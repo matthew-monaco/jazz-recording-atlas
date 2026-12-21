@@ -93,6 +93,12 @@ jobs:
         run: python scripts/build_pilot_catalog.py --manifest data/pilot-albums.json --db data/pilot.sqlite3
       - name: Import approved track-specific session evidence
         run: python scripts/import_pilot_track_sessions.py --manifest data/pilot-albums.json --research data/pilot-track-sessions.json --db data/pilot.sqlite3
+      - name: Collect Wikipedia sections and citations for the four pilot albums
+        run: python scripts/collect_wikipedia_album_metadata.py --input data/pilot-wikipedia-seeds.txt --output artifacts/pilot-wikipedia.jsonl --delay 1.0
+      - name: Inventory cited source families for tiered follow-up research
+        run: python scripts/audit_wikipedia_source_leads.py --input artifacts/pilot-wikipedia.jsonl --output artifacts/pilot-source-inventory.json
+      - name: Add other release appearances for verified recording identities
+        run: python scripts/ingest_release_history.py --db data/pilot.sqlite3 --recording-limit 30 --release-limit 100 --pause 1.1
       - name: Export only the isolated pilot database
         run: python scripts/export_site.py --db data/pilot.sqlite3 --out artifacts/pilot-recordings.json --include-candidates
       - name: Inventory MusicBrainz-first pilot coverage
@@ -152,7 +158,10 @@ jobs:
           path: |
             artifacts/pilot-recordings.json
             artifacts/pilot-musicbrainz-inventory.json
+            artifacts/pilot-wikipedia.jsonl
+            artifacts/pilot-source-inventory.json
             data/pilot.sqlite3
+            data/pilot-track-sessions.json
           if-no-files-found: error
           retention-days: 30
       - name: Archive existing site shards and switch this branch to the pilot
