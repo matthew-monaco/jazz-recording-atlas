@@ -78,6 +78,19 @@ class SpotifyMatchingTests(unittest.TestCase):
         self.assertEqual(get.call_args_list[0].args[1], "https://api.spotify.com/v1/tracks")
         self.assertEqual(len(get.call_args_list[0].args[3]["ids"].split(",")), 100)
 
+    def test_batch_fetch_accounts_for_null_and_missing_track_slots(self):
+        ids = [f"{index:022d}" for index in range(3)]
+        response = Mock()
+        response.json.return_value = {
+            "tracks": [{"id": ids[0]}, None]
+        }
+        with patch("scripts.spotify_match.spotify_get", return_value=response):
+            tracks = fetch_tracks_by_ids(Mock(), {}, ids)
+        self.assertEqual(set(tracks), set(ids))
+        self.assertEqual(tracks[ids[0]], {"id": ids[0]})
+        self.assertIsNone(tracks[ids[1]])
+        self.assertIsNone(tracks[ids[2]])
+
     def test_rate_limit_respects_retry_after(self):
         response_429 = Mock(status_code=429, headers={"Retry-After": "0"})
         response_ok = Mock(status_code=200)
