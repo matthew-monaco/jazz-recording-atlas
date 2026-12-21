@@ -6101,7 +6101,123 @@
       "artist": "Scott Hamilton",
       "album": "Plays Ballads",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_blocked_spotify_track_validation",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "country": "US",
+          "year": 1989,
+          "label": "Concord Jazz",
+          "catalog_number": "CCD 4386",
+          "format": "CD",
+          "barcode": "013431438625",
+          "evidence": [
+            "https://musicbrainz.org/cdtoc/IGhHJR3SI62rtZeXgBnw2Ukeuaw-",
+            "https://www.bullmoose.com/p/56943/hamilton-scott-plays-ballads",
+            "https://www.apple.com/us/itunes/"
+          ],
+          "note": "The exact 11-track US Concord Jazz CCD 4386 disc is identified by its MusicBrainz CD TOC and barcode. Do not confuse it with the earlier eight-track LP CJ-386 or later digital repackaging."
+        },
+        "original_programme": {
+          "count": 11,
+          "tracks": [
+            {
+              "title": "I'll Only Miss Her When I Think of Her",
+              "durationSeconds": 258,
+              "composer": "Jimmy Van Heusen; Sammy Cahn"
+            },
+            {
+              "title": "Dream Dancing",
+              "durationSeconds": 377,
+              "composer": "Cole Porter"
+            },
+            {
+              "title": "'Round Midnight",
+              "durationSeconds": 361,
+              "composer": "Thelonious Monk; Bernard D. Hanighen; Cootie Williams"
+            },
+            {
+              "title": "Two Eighteen",
+              "durationSeconds": 291,
+              "composer": "Scott Hamilton"
+            },
+            {
+              "title": "Laura",
+              "durationSeconds": 294,
+              "composer": "David Raksin; Johnny Mercer"
+            },
+            {
+              "title": "Maybe September",
+              "durationSeconds": 224,
+              "composer": "Ray Evans; Jay Livingston"
+            },
+            {
+              "title": "Emily",
+              "durationSeconds": 298,
+              "composer": "Johnny Mandel; Johnny Mercer"
+            },
+            {
+              "title": "In a Sentimental Mood",
+              "durationSeconds": 301,
+              "composer": "Duke Ellington; Manny Kurtz; Irving Mills"
+            },
+            {
+              "title": "A Beautiful Friendship",
+              "durationSeconds": 331,
+              "composer": "Donald Kahn; Stanley Styne"
+            },
+            {
+              "title": "Body and Soul",
+              "durationSeconds": 327,
+              "composer": "Edward Heyman; Robert Sour; John W. Green; Frank Eyton"
+            },
+            {
+              "title": "Embraceable You",
+              "durationSeconds": 303,
+              "composer": "George Gershwin; Ira Gershwin"
+            }
+          ],
+          "source": "https://musicbrainz.org/cdtoc/IGhHJR3SI62rtZeXgBnw2Ukeuaw-",
+          "corroborating_sources": [
+            "https://www.allmusic.com/album/scott-hamilton-plays-ballads-mw0000654142",
+            "https://www.prestomusic.com/jazz/products/8477218--scott-hamilton-plays-ballads",
+            "https://www.qobuz.com/us-en/album/scott-hamilton-plays-ballads-scott-hamilton/0001343143862"
+          ],
+          "note": "The CD TOC provides the physical 11-track disc durations (total 56:07). Some digital stores show shorter remastered timings; do not replace the original CD TOC values with those."
+        },
+        "personnel": {
+          "lineup": [
+            "Scott Hamilton — tenor saxophone",
+            "Chris Flory — guitar",
+            "John Bunch — piano",
+            "Phil Flanigan — bass",
+            "Chuck Riggs — drums"
+          ],
+          "recording_period": "1989; verify session-specific exceptions before assigning track-level dates",
+          "sources": [
+            "https://www.allmusic.com/album/scott-hamilton-plays-ballads-mw0000654142",
+            "https://www.musicbase.net/plays-ballads-00jfr6q",
+            "https://jazzshiryokan.net/jazzDB/disc_detail.php?recordID=R5794"
+          ],
+          "note": "All five principal performers are consistently credited. Track-specific recording-date metadata is inconsistent across digital retailers for 'Round Midnight' and 'Embraceable You'; do not apply the 1989 date to every track without checking the original booklet/sessionography."
+        },
+        "musicbrainz": {
+          "cdtoc_id": "IGhHJR3SI62rtZeXgBnw2Ukeuaw-",
+          "cdtoc_url": "https://musicbrainz.org/cdtoc/IGhHJR3SI62rtZeXgBnw2Ukeuaw-",
+          "note": "The TOC is attached to the exact US 1989 Concord Jazz CCD 4386 release. The release UUID was not exposed in the returned TOC summary and remains to be extracted."
+        },
+        "spotify": {
+          "status": "unverified",
+          "album_id": null,
+          "note": "No exact Spotify album URI or 11 unique Spotify track IDs have been verified. Do not substitute East of the Sun or other Scott Hamilton ballad compilations."
+        },
+        "blockers": [
+          "Extract and pin the exact MusicBrainz release UUID attached to the US 1989 CCD 4386 CD TOC.",
+          "Verify all 11 unique Spotify track IDs against the original CD performances.",
+          "Resolve the conflicting recording-date metadata for 'Round Midnight' and 'Embraceable You' before track-specific session attribution."
+        ],
+        "next_action": "Pin the MusicBrainz release UUID and verify Spotify's 11 track IDs; reconcile the two disputed recording dates before creating a runnable manifest."
+      }
     },
     {
       "queue_position": 59,
@@ -7096,15 +7212,15 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 1,
     "blocked_release_scope_validation": 1,
-    "research_required": 145,
+    "research_required": 144,
     "researched_blocked_programme_reconciliation": 1,
-    "researched_blocked_spotify_track_validation": 4,
+    "researched_blocked_spotify_track_validation": 5,
     "researched_blocked_release_scope_validation": 2,
     "researched_spotify_album_lookup": 29,
     "deferred_bulk_research_strategy": 7,
     "researched_blocked_duration_validation": 2
   },
-  "nextCandidatePosition": 55,
+  "nextCandidatePosition": 59,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
