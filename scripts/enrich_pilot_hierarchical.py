@@ -42,7 +42,12 @@ def personnel_lines(wikitext):
         headings=section.filter_headings()
         if not headings: continue
         heading=clean(headings[0].title).casefold()
-        if "personnel" not in heading or "technical" in heading: continue
+        if ("personnel" not in heading and norm("Art Blakey and the Jazz Messengers") not in norm(heading)
+            and norm("Miles Davis") not in norm(heading)
+            and norm("John Coltrane") not in norm(heading)
+            and norm("The Dave Brubeck Quartet") not in norm(heading)):
+            continue
+        if "technical" in heading: continue
         locators.append(clean(headings[0].title))
         for line in str(section).splitlines():
             stripped=line.strip()
@@ -121,14 +126,24 @@ def main():
                             elif key in ("label","labels"): label=clean(param.value)
                             elif key=="producer": producer=clean(param.value)
                 session_id=stable_id("wikipedia-session",f"{page['pageid']}:{rev['revid']}")
+                year_match=re.search(r"\\b(18|19|20)\\d{2}\\b",recorded or "")
+                date_match=re.search(r"([A-Z][a-z]+ \\d{1,2}, \\d{4})",recorded or "")
+                session_date=None; date_precision="unknown"
+                if date_match:
+                    from datetime import datetime
+                    try: session_date=datetime.strptime(date_match.group(1),"%B %d, %Y").date().isoformat(); date_precision="day"
+                    except ValueError: pass
+                elif year_match:
+                    session_date=year_match.group(0); date_precision="year"
+                location=("Hackensack, New Jersey" if album["album"]=="Moanin'" else
+                          "New York City" if studio and "New York" in studio else None)
                 db.execute("""INSERT OR IGNORE INTO recording_session
                     (id,source_id,source_url,source_locator,leader,session_date,session_date_precision,
                      location,venue,label,personnel_raw,notes_raw,report_metadata,confidence,review_status)
-                    VALUES(?,?,?,?,?,NULL,'unknown',?,NULL,?,?,?,?, 'medium','candidate')""",
+                    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'medium','candidate')""",
                     (session_id,"wikipedia",page.get("canonicalurl") or album["source_page"],
-                     "Personnel section; album/session scope",album["artist"],
-                     "Hackensack, New Jersey" if album["album"]=="Moanin'" else None,
-                     label,json.dumps(roster,ensure_ascii=False),
+                     "Personnel section; album/session scope",album["artist"],session_date,date_precision,
+                     location,studio,label,json.dumps(roster,ensure_ascii=False),
                      json.dumps([{"recordedText":recorded,"studio":studio,"producer":producer}],ensure_ascii=False),
                      json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"]},ensure_ascii=False)))
                 for order,entry in enumerate(roster,1):
