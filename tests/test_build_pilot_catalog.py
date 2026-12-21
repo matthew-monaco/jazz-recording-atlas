@@ -5,6 +5,7 @@ from scripts.build_pilot_catalog import (
     find_recording,
     live_release_title,
     norm,
+    original_release_metadata_score,
     release_tracks,
 )
 
@@ -47,6 +48,24 @@ class PilotCatalogTests(unittest.TestCase):
     def test_compilation_title_alone_does_not_imply_live_performance(self):
         self.assertFalse(live_release_title("Jazz on a Summer's Day"))
         self.assertTrue(live_release_title("Live at Newport 1958"))
+
+    def test_original_release_metadata_score_requires_exact_catalog_and_format(self):
+        original = {
+            "release_year": 1959, "release_date": "1959-08-17",
+            "country": "US", "label": "Columbia",
+            "catalog_number": "CS 8163", "format": "Vinyl",
+        }
+        correct = {
+            "date": "1959-08-17", "country": "US",
+            "label-info": [{"catalog-number": "CS 8163", "label": {"name": "Columbia"}}],
+            "media": [{"format": '12" Vinyl'}],
+        }
+        score, matches = original_release_metadata_score(correct, original)
+        self.assertIn("catalog number", matches)
+        self.assertIn("format", matches)
+        wrong = {**correct, "label-info": [{"catalog-number": "CT 8163", "label": {"name": "Columbia"}}]}
+        _, wrong_matches = original_release_metadata_score(wrong, original)
+        self.assertNotIn("catalog number", wrong_matches)
 
     def test_kind_of_blue_uses_five_track_original_stereo_lp_release(self):
         import json
