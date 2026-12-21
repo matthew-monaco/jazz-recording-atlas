@@ -167,7 +167,8 @@ def main():
                 album_rows.append((release["track_number"], row))
         album_rows.sort(key=lambda x: (x[0] or 999, x[1]["canonical_title"]))
         for position, row in album_rows:
-            target_title = norm(row["canonical_title"])\n            title_matches = [x for x in candidates if norm(x["name"]) == target_title or norm(x["name"]).startswith(target_title + " remastered")]
+            target_title = norm(row["canonical_title"])
+            title_matches = [x for x in candidates if norm(x["name"]) == target_title or norm(x["name"]).startswith(target_title + " remastered")]
             if not title_matches:
                 # Spotify's display may use punctuation/diacritic-normalized title.
                 title_matches = [x for x in candidates if norm(x["name"]).replace(" ", "") == target_title.replace(" ", "") or norm(x["name"]).replace(" ", "").startswith(target_title.replace(" ", "") + "remastered")]
