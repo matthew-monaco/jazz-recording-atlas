@@ -4,7 +4,7 @@ A recording-first jazz discography: performances, musicians, instruments, compos
 
 ## Current public pilot
 
-The active site catalogue contains 50 recordings across eight original-album programs: *Kind of Blue* (5), *Giant Steps* (7), *Time Out* (7), *Moanin'* (6), *Blue Train* (5), *Saxophone Colossus* (5), *Waltz for Debby* (6), and *Mingus Ah Um* (9). Each of the 50 recordings has a verified Spotify track ID. The original 37,170-record pre-pilot catalogue is preserved under `archive/catalog-pre-pilot/`; it is not overwritten by the pilot. Catalogue refreshes are manual only.
+The active site catalogue contains 70 recordings across twelve original-album programs: *Kind of Blue* (5), *Giant Steps* (7), *Time Out* (7), *Moanin'* (6), *Blue Train* (5), *Saxophone Colossus* (5), *Waltz for Debby* (6), *Mingus Ah Um* (9), *The Shape of Jazz to Come* (6), *Maiden Voyage* (5), *The Black Saint and the Sinner Lady* (4), and *Out to Lunch!* (5). Each of the 70 recordings has a verified, unique Spotify track ID. The original 37,170-record pre-pilot catalogue is preserved under `archive/catalog-pre-pilot/`; it is not overwritten by the pilot. Catalogue refreshes are manual only.
 
 ## Current data pipeline
 
