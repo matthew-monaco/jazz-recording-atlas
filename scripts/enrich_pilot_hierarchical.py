@@ -474,6 +474,12 @@ def main():
             ("https://www.elargonauta.com/media/pdf/Muestra_86274_1.pdf",))
         db.execute("""INSERT OR IGNORE INTO source
             (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
+            VALUES('notnowmusic_official','Not Now Music official site','official_site',?,NULL,NULL,
+            'Not Now Music official product listing; label-supplied album personnel and composition notes.',
+            'Independent label source for Time Out quartet personnel and Take Five composer attribution.')""",
+            ("https://www.notnowmusic.com/product/time-out-time-further-out/",))
+        db.execute("""INSERT OR IGNORE INTO source
+            (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
             VALUES('jazzdisco','Jazzdisco sessionographies','discography',?,NULL,NULL,
             'Jazzdisco; sessionography reference.',
             'Specialist sessionographies for track-by-track recording dates, personnel, takes and original issue references.')""",
