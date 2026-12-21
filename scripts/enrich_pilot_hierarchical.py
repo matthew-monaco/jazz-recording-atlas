@@ -461,29 +461,39 @@ def main():
                     session_id=stable_id("wikipedia-session",
                         f"{page['pageid']}:{rev['revid']}:{session_date or 'undated'}:{group.get('locator','')}:{group_index}")
                     source_url=page.get("canonicalurl") or album["source_page"]
-                    session_notes={"recordedText":recorded,"studio":studio,"producer":producer,
-                                   "scope":group.get("scope"),"trackTitles":group.get("track_titles"),
-                                   "trackNumbers":group.get("track_numbers"),"dateSource":group.get("date_source_url")}
+                    source_id=group.get("source_id","wikipedia")
+                source_url=group.get("source_url") or page.get("canonicalurl") or album["source_page"]
+                session_notes={"recordedText":recorded,"studio":group.get("venue") or studio,
+                               "producer":group.get("producer") or producer,"scope":group.get("scope"),
+                               "trackTitles":group.get("track_titles"),"trackNumbers":group.get("track_numbers"),
+                               "dateSource":group.get("date_source_url"),"specialistFields":group.get("release_assertions")}
                     db.execute("""INSERT OR IGNORE INTO recording_session
                         (id,source_id,source_url,source_locator,leader,session_date,session_date_precision,
                          location,venue,label,personnel_raw,notes_raw,report_metadata,confidence,review_status)
-                        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'medium','candidate')""",
-                        (session_id,"wikipedia",source_url,group.get("locator","Personnel section"),
+                        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                        (session_id,source_id,source_url,group.get("locator","Personnel section"),
                          album["artist"],session_date,date_precision,
-                         "Hackensack, New Jersey" if album["album"]=="Moanin'" else "New York City",
-                         studio,label,json.dumps(group_roster,ensure_ascii=False),
+                         group.get("location") or ("Hackensack, New Jersey" if album["album"]=="Moanin'" else "New York City"),
+                         group.get("venue") or studio,group.get("label") or label,json.dumps(group_roster,ensure_ascii=False),
                          json.dumps([session_notes],ensure_ascii=False),
                          json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"],
-                                     "scope":group.get("scope")},ensure_ascii=False)))
+                                     "scope":group.get("scope"),"sourceId":source_id},ensure_ascii=False),
+                         group.get("confidence","medium"),group.get("review_status","candidate")))
                     person_ids={}
                     for order,entry in enumerate(group_roster,1):
-                        pid,_=mb_person(db,mb,entry["name"],args.pause)
+                        try:
+                            pid,_=mb_person(db,mb,entry["name"],args.pause)
+                        except requests.RequestException as exc:
+                            pid=None
+                            item.setdefault("personResolutionErrors",[]).append(
+                                {"name":entry["name"],"error":f"{type(exc).__name__}: {exc}"})
                         person_ids[norm(entry["name"])]=pid
                         db.execute("""INSERT OR IGNORE INTO recording_session_personnel
                             (id,session_id,person_id,person_name,instrument,applicability_text,source_status,display_order)
-                            VALUES(?,?,?,?,?,?,'candidate',?)""",
+                            VALUES(?,?,?,?,?,?,?,?)""",
                             (stable_id("session-personnel",f"{session_id}:{norm(entry['name'])}:{norm(entry['instrument'])}"),
-                             session_id,pid,entry["name"],entry["instrument"],entry.get("applicability"),order))
+                             session_id,pid,entry["name"],entry["instrument"],entry.get("applicability"),
+                             group.get("personnel_status","candidate"),order))
 
                     if group.get("track_titles"):
                         wanted={norm(x) for x in group["track_titles"]}
@@ -505,16 +515,18 @@ def main():
                         db.execute("""INSERT OR IGNORE INTO recording_session_track
                             (id,session_id,recording_id,source_track_title,track_position,source_locator,
                              match_status,match_rationale)
-                            VALUES(?,?,?,?,?,?,'candidate',?)""",
+                            VALUES(?,?,?,?,?,?,?,?)""",
                             (stable_id("wiki-session-track",f"{session_id}:{track['id']}"),session_id,rid,
                              track["track_title"],f"{track['disc_number']}.{track['track_number']}",
-                             group.get("locator","Original album tracklist"),rationale))
+                             group.get("locator","Original album tracklist"),
+                             group.get("match_status","candidate"),
+                             group.get("match_rationale") or rationale))
                         if session_date and len(session_date)==10:
                             db.execute("""UPDATE recording SET
                                 recording_date=CASE WHEN recording_date IS NULL OR recording_date_precision='year' THEN ? ELSE recording_date END,
                                 recording_date_precision=CASE WHEN recording_date IS NULL OR recording_date_precision='year' THEN 'day' ELSE recording_date_precision END,
-                                recording_date_confidence=CASE WHEN recording_date IS NULL OR recording_date_precision='year' THEN 'medium' ELSE recording_date_confidence END
-                                WHERE id=?""",(session_date,rid))
+                                recording_date_confidence=CASE WHEN recording_date IS NULL OR recording_date_precision='year' THEN ? ELSE recording_date_confidence END
+                                WHERE id=?""",(session_date,group.get("confidence","medium"),rid))
                             date_source_id=group.get("date_source_id","wikipedia")
                             date_source_url=group.get("date_source_url") or source_url
                             db.execute("""INSERT OR IGNORE INTO source_assertion
@@ -530,12 +542,15 @@ def main():
                             if not applies_to_track(entry,track["track_title"]): continue
                             pid=person_ids.get(norm(entry["name"]))
                             if insert_track_credit(db,rid,pid,entry["name"],entry["instrument"],source_url,
-                                                    group.get("locator","Personnel section"),session_id):
+                                                    group.get("locator","Personnel section"),session_id,
+                                                    source_id,group.get("personnel_status","candidate"),
+                                                    group.get("confidence","medium"),group.get("personnel_status","candidate")):
                                 item["trackLevelCredits"]+=1
                     item["sessions"].append({"sessionId":session_id,"date":session_date,
                         "datePrecision":date_precision,"trackTitles":[t["track_title"] for t in matched_tracks],
                         "personnel":[{"name":x["name"],"instrument":x["instrument"],"applicability":x.get("applicability")} for x in group_roster],
-                        "sourceLocator":group.get("locator")})
+                        "sourceLocator":group.get("locator"),"sourceId":source_id,"sourceUrl":source_url,
+                        "matchStatus":group.get("match_status","candidate")})
                     report["summary"]["sessionGroups"]+=1
                 if roster:
                     db.execute("""INSERT OR IGNORE INTO source_assertion
