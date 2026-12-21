@@ -1611,10 +1611,16 @@
     {
       "album": "After Midnight",
       "artist": "Nat King Cole",
-      "finding": "Spotify album candidate 30S26T1LJHuWoMl8xb6Wl4 exposes a 12-track remastered programme. The order and durations align with the original 12-track programme recorded in 1956, but every track ID and exact Capitol W-782 release linkage still need validation. A separate 2011 22-track compilation is not the original album and must not be conflated.",
+      "finding": "A 1999 Capitol CD expands the original 12-track W-782 programme to 18 tracks: five additional master performances from the same four 1956 sessions, plus an alternate take of 'You're Looking at Me'. A separate 2018/2020-era complete-session edition has 22 tracks: 17 masters from the four After Midnight sessions plus four tracks from a separate quartet session (the title/track count as listed by the retailer appears 22, so the edition's sequence must be checked before modelling). These are not all interchangeable: same-session additions and separate-session bonus recordings must be distinguished. Spotify candidate 30S26T1LJHuWoMl8xb6Wl4 is the original 12-track programme only.",
       "source": "https://open.spotify.com/embed/album/30S26T1LJHuWoMl8xb6Wl4",
-      "status": "candidate_identity",
-      "remaining": "Validate album release identity and all 12 track IDs; research complete-session extras as separate recordings."
+      "status": "original_programme_and_reissue_expansion_verified",
+      "remaining": "Reconcile precise 18-track Capitol CD vs 22-track complete-session edition tracklist, identify Spotify IDs for later edition tracks if available, and ensure separate quartet-session bonus recordings are not misrepresented as original After Midnight session tracks.",
+      "sources": [
+        "https://www.allmusic.com/album/release/after-midnight-mr0001355539",
+        "https://www.elusivedisc.com/nat-king-cole-after-midnight-the-complete-session-cd/",
+        "https://propermusic.com/products/natkingcole-thecompleteaftermidnightsessions",
+        "https://open.spotify.com/embed/album/30S26T1LJHuWoMl8xb6Wl4"
+      ]
     },
     {
       "album": "Eugene (1989)",
@@ -1680,6 +1686,76 @@
       "source": "https://www.theshfl.com/album/Club-Session-with-Colyer",
       "status": "metadata_verified_spotify_unresolved",
       "remaining": "Verify contemporary Decca LK 4178 issue, original 11-track sequence, and whether Spotify has any correct edition mapping; do not merge the final two tracks as some CD issues do."
+    },
+    {
+      "album": "Hotel Hello",
+      "artist": "Gary Burton, Steve Swallow",
+      "finding": "ECM's catalogue explicitly identifies ECM 1055 as a 1992 CD issue while retaining Original Release Date 1975, with the nine-track programme. Spotify's Hotel Hello track page is dated 1975 and lists the matching nine-track album. A separate MusicBrainz/Discogs-style release comparison is still needed to see whether any edition added material; no bonus tracks verified so far.",
+      "sources": [
+        "https://ecmrecords.com/product/hotel-hello-gary-burton-steve-swallow/",
+        "https://open.spotify.com/track/20sbeqlRBIMjqqhH2dYy9x",
+        "https://musicbase.net/hotel-hello"
+      ],
+      "status": "original_programme_verified_reissue_comparison_open",
+      "remaining": "Pin exact Spotify album and nine track IDs; compare later editions without assuming 1992 issue adds tracks."
+    },
+    {
+      "album": "Time Will Tell",
+      "artist": "Paul Bley",
+      "finding": "Spotify track page for 'Burlesque' exposes all 11 original tracks and the same sequence as ECM 1537. ECM gives release date 1995 and recording date January 1994. This is strong album-level programme evidence, but does not expose all unique track IDs for import.",
+      "sources": [
+        "https://ecmrecords.com/product/time-will-tell-paul-bley-evan-parker-barre-phillips/",
+        "https://open.spotify.com/track/2W4LBShR6evQnA921NIHHp",
+        "https://music.apple.com/us/album/time-will-tell/1444207620"
+      ],
+      "status": "original_programme_verified_spotify_track_mapping_open",
+      "remaining": "Capture exact Spotify album URI and all 11 individual track IDs; compare other ECM editions."
+    },
+    {
+      "album": "After Dark",
+      "artist": "Don Braden",
+      "finding": "Official Criss Cross Jazz confirms the original nine-track sequence, durations, personnel, recording date 1993-01-05 and CD catalogue number 1081. AllMusic identifies a May 31, 1994 CD issue under CRISS 1081CD. Bandcamp provides an independent nine-track digital listing. Spotify mapping remains unresolved; do not equate a similarly titled 1998 Spotify listing with this release without matching programme and label metadata.",
+      "sources": [
+        "https://www.crisscrossjazz.com/album/1081.html",
+        "https://www.allmusic.com/album/release/after-dark-mr0000662088",
+        "https://crisscrossjazz.bandcamp.com/album/after-dark"
+      ],
+      "status": "original_programme_and_cd_identity_verified_spotify_unresolved",
+      "remaining": "Resolve exact Spotify identity and all nine track IDs; compare editions for extra recordings."
+    },
+    {
+      "album": "Calling Berlin: Volume 1",
+      "artist": "Ruby Braff",
+      "finding": "Apple Music confirms Ruby Braff & Ellis Larkins, 15 songs, August 21 1996 and Arbors ℗ 1996. Original programme and personnel already captured in the prior research manifest; Spotify exact identity remains unpinned.",
+      "sources": [
+        "https://music.apple.com/us/album/calling-berlin-vol-1/1167529805",
+        "https://www.ccmusic.com/ruby-braff-calling-berlin-1/780941113921"
+      ],
+      "status": "original_programme_verified_spotify_unresolved",
+      "remaining": "Resolve Spotify album and 15 exact track IDs; verify no alternate expanded programme."
+    },
+    {
+      "album": "Ellington Is Forever Vol. 1",
+      "artist": "Kenny Burrell",
+      "finding": "Concord's official catalogue identifies the album and confirms it was recorded in 1975. Apple Music lists 12 songs and ℗ 1975 Fantasy; Onam's F-79005 discography lists the original 12-track double-LP sequence. Exact Spotify identity remains unresolved.",
+      "sources": [
+        "https://concord.com/concord-albums/ellington-is-forever-vol-1/",
+        "https://music.apple.com/us/album/ellington-is-forever-vol-1/1442925568",
+        "https://www.onamrecords.com/artists/kenny-burrell/discography/canada/fantasy-records/f-79005/ellington-is-forever"
+      ],
+      "status": "original_programme_verified_spotify_unresolved",
+      "remaining": "Resolve Spotify album and 12 track IDs; compare the 1990s CD reissues for additions."
+    },
+    {
+      "album": "Club Session With Colyer",
+      "artist": "Ken Colyer",
+      "finding": "A UK LP listing identifies the 1987 Decca Years Volume Three as an 11-track reissue of original Decca LK 4178, and supplies the programme. This corroborates that the original 11-track programme should remain canonical, despite some CD editions merging the final two songs.",
+      "sources": [
+        "https://eil.com/shop/moreinfo.asp?catalogid=664472",
+        "https://www.theshfl.com/album/Club-Session-with-Colyer"
+      ],
+      "status": "original_programme_reissue_identity_supported_spotify_unresolved",
+      "remaining": "Obtain contemporary primary Decca/press source and verify exact Spotify availability/IDs; compare later CD track splitting."
     }
   ]
 }
