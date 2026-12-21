@@ -193,7 +193,7 @@
       "initial_cycle_notes": "Official ECM source confirms 11-track original programme; Spotify track page shows same 11-track album and exact runtimes. No bonus additions identified yet."
     },
     {
-      "cycle_status": "queued",
+      "cycle_status": "research_in_progress",
       "source_queue_position": 16,
       "artist": "Don Braden",
       "album": "After Dark",
@@ -322,7 +322,7 @@
       "initial_cycle_notes": "Official Criss Cross source confirms 9-track programme, personnel and timings; Spotify album/track IDs still need exact verification."
     },
     {
-      "cycle_status": "queued",
+      "cycle_status": "research_in_progress",
       "source_queue_position": 17,
       "artist": "Ruby Braff",
       "album": "Calling Berlin: Volume 1",
@@ -1241,7 +1241,7 @@
       "initial_cycle_notes": "Research notes identify 5 previously unreleased performances/alternate takes in later complete-session editions; exact edition-to-track provenance and Spotify mapping remain open."
     },
     {
-      "cycle_status": "queued",
+      "cycle_status": "research_in_progress",
       "source_queue_position": 28,
       "artist": "Graham Collier",
       "album": "Hoarded Dreams",
@@ -1413,7 +1413,7 @@
       "initial_cycle_notes": "Cuneiform Bandcamp confirms 7-part programme and current release tracklist; Spotify identity still unverified."
     },
     {
-      "cycle_status": "queued",
+      "cycle_status": "research_in_progress",
       "source_queue_position": 29,
       "artist": "Ken Colyer",
       "album": "Club Session With Colyer",
@@ -1639,6 +1639,48 @@
       "source": "https://open.spotify.com/track/20sbeqlRBIMjqqhH2dYy9x",
       "status": "partial_verified",
       "remaining": "Pin exact Spotify album URI and all nine track IDs; compare the 1992 CD and later digital editions for bonus tracks."
+    },
+    {
+      "album": "After Dark",
+      "artist": "Don Braden",
+      "finding": "Official Criss Cross catalogue confirms the original 9-track 1081 CD, full personnel, and 1993-01-05 New York recording. Spotify artist page exposes an After Dark release dated 1998, which does not yet establish the exact 1993 Criss Cross CD or its track IDs; do not treat this as a match.",
+      "source": "https://www.crisscrossjazz.com/album/1081.html",
+      "spotify_candidate": "https://open.spotify.com/intl-fr/artist/3m4W0sQOkuJ10auMEFgpk8",
+      "status": "metadata_verified_spotify_unresolved",
+      "remaining": "Resolve whether Spotify's 1998 After Dark is the Criss Cross 1081 recording/reissue; validate all 9 IDs and label attribution."
+    },
+    {
+      "album": "Calling Berlin: Volume 1",
+      "artist": "Ruby Braff",
+      "finding": "Arbors catalogue details and Apple Music confirm the 15-track 1995/1996 issue. Discography source confirms Bucky Pizzarelli appears only on tracks 1 and 9; remaining tracks are the Braff/Larkins duo. Spotify artist discography shows a Calling Berlin Vol. 1 release, but no exact album URI or track IDs found.",
+      "source": "https://www.ccmusic.com/ruby-braff-calling-berlin-1/780941113921",
+      "spotify_candidate": "https://open.spotify.com/artist/3q0R... (search result only; no URI pinned)",
+      "status": "metadata_verified_spotify_unresolved",
+      "remaining": "Pin Spotify album and 15 track IDs; verify the track-specific guest guitar credits and compare later issues."
+    },
+    {
+      "album": "Ellington Is Forever, Vol. 1",
+      "artist": "Kenny Burrell",
+      "finding": "Qobuz lists the 1975 Fantasy programme as 12 tracks with ℗ 1975; AllMusic identifies 1975 original and later 1990, 1993, and 1995 CD editions. The 12-track programme can be cross-checked, but Spotify album/track identity not found in this search.",
+      "source": "https://www.qobuz.com/us-en/album/ellington-is-forever-vol-1-kenny-burrell/0002521879052",
+      "status": "metadata_verified_spotify_unresolved",
+      "remaining": "Pin exact original Fantasy F-79005 identity and Spotify IDs; compare the later CD editions for additional recordings."
+    },
+    {
+      "album": "Hoarded Dreams",
+      "artist": "Graham Collier",
+      "finding": "Cuneiform Bandcamp confirms the seven-part suite, timings, full ensemble credits, and 2007 release date; explicitly describes it as a previously unreleased 1983 live performance. No Spotify album identity or track IDs found.",
+      "source": "https://cuneiformrecords.bandcamp.com/album/hoarded-dreams",
+      "status": "metadata_verified_spotify_unresolved",
+      "remaining": "Locate Spotify RUNE 252 identity and verify seven unique track IDs; check later editions for additions."
+    },
+    {
+      "album": "Club Session With Colyer",
+      "artist": "Ken Colyer",
+      "finding": "The SHFL confirms the Decca album and 1956 release; existing backlog research has the contemporary Melody Maker 1957 advert and original 11-track programme. Spotify searches surfaced other Ken Colyer releases but no exact original album or track sequence.",
+      "source": "https://www.theshfl.com/album/Club-Session-with-Colyer",
+      "status": "metadata_verified_spotify_unresolved",
+      "remaining": "Verify contemporary Decca LK 4178 issue, original 11-track sequence, and whether Spotify has any correct edition mapping; do not merge the final two tracks as some CD issues do."
     }
   ]
 }
