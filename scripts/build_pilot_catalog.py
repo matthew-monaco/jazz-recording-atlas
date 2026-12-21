@@ -351,11 +351,15 @@ def main() -> None:
                 recording = row["recording"] if row else None
                 match_note = None
                 if recording is None:
-                    try:
-                        recording = find_recording(client, album, expected_title, str(release["id"]))
-                    except RuntimeError as exc:
-                        match_note = str(exc)
-                        recording = None
+                    if not tracks:
+                        match_note = ("Selected original MusicBrainz release has no tracklist; "
+                                      "skipped title-only lookup to avoid conflating another performance.")
+                    else:
+                        try:
+                            recording = find_recording(client, album, expected_title, str(release["id"]))
+                        except RuntimeError as exc:
+                            match_note = str(exc)
+                            recording = None
                 provisional = recording is None
                 if provisional:
                     rid = ensure_provisional_recording(db, album, release, expected_title, expected_index)
