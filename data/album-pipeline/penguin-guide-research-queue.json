@@ -5762,7 +5762,96 @@
       "artist": "Jim Hall",
       "album": "Concierto",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "blocked_identity_validation",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "country": "US",
+          "year": 1975,
+          "label": "CTI Records",
+          "catalog_number": "CTI 6060 S1",
+          "format": "12-inch stereo LP",
+          "evidence": [
+            "https://www.highnotes.ca/products/jim-hall-concierto-lp-album-gat-1975-used-vinyl",
+            "https://www.musik-sammler.de/album/jim-hall-concierto-98711/",
+            "https://www.jazzdisco.org/cti-records/catalog-6000-series/",
+            "https://www.worldradiohistory.com/Archive-All-Audio/Archive-High-Fidelity/70s/High-Fidelity-1975-12.pdf#page=97"
+          ],
+          "note": "Original US CTI 6060 S1 is a four-track LP. Exclude all five later CD bonus tracks and the expanded nine-track anniversary edition."
+        },
+        "original_programme": {
+          "count": 4,
+          "tracks": [
+            {
+              "title": "You'd Be So Nice to Come Home To",
+              "durationSeconds": 424,
+              "composer": "Cole Porter"
+            },
+            {
+              "title": "Two's Blues",
+              "durationSeconds": 228,
+              "composer": "Jim Hall"
+            },
+            {
+              "title": "The Answer Is Yes",
+              "durationSeconds": 456,
+              "composer": "Jane Hall"
+            },
+            {
+              "title": "Concierto de Aranjuez",
+              "durationSeconds": 1157,
+              "composer": "Joaquín Rodrigo"
+            }
+          ],
+          "totalDurationSeconds": 2265,
+          "sources": [
+            "https://musicbase.net/concierto-27d1s3r?v=2521682",
+            "https://www.highnotes.ca/products/jim-hall-concierto-lp-album-gat-1975-used-vinyl",
+            "https://deploy.musik-sammler.de/release/jim-hall-concierto-lp-1767748/"
+          ],
+          "note": "Original US LP-specific source lists 7:04, 3:48, 7:36 and 19:17, totalling 37:45. This matches the CTI 6060 four-track programme; do not use expanded remaster durations."
+        },
+        "personnel": {
+          "lineup": [
+            "Jim Hall — guitar",
+            "Paul Desmond — alto saxophone",
+            "Chet Baker — trumpet",
+            "Roland Hanna — piano",
+            "Ron Carter — bass",
+            "Steve Gadd — drums"
+          ],
+          "arranger": "Don Sebesky",
+          "producer": "Creed Taylor",
+          "engineer": "Rudy Van Gelder",
+          "recording_dates": [
+            "1975-04-16",
+            "1975-04-23"
+          ],
+          "venue": "Van Gelder Studio, Englewood Cliffs, New Jersey",
+          "sources": [
+            "https://www.jazzdisco.org/cti-records/catalog-6000-series/",
+            "https://www.worldradiohistory.com/Archive-All-Audio/Archive-High-Fidelity/70s/High-Fidelity-1975-12.pdf#page=97",
+            "https://www.jazzshiryokan.net/jazzDB/disc_detail.php?recordID=R939"
+          ]
+        },
+        "musicbrainz": {
+          "surfaced_release_id": "48f52928-310c-42e5-9544-7157e73217ae",
+          "surfaced_release_url": "https://musicbrainz.org/release/48f52928-310c-42e5-9544-7157e73217ae",
+          "note": "The surfaced MusicBrainz UUID is a 1975 France vinyl edition, not the original US CTI 6060 S1 release. Exact US MusicBrainz release UUID remains unconfirmed."
+        },
+        "spotify": {
+          "candidate_album_id": "7N3ZysMrLSuJAtPPCjCba0",
+          "candidate_album_url": "https://open.spotify.com/album/7N3ZysMrLSuJAtPPCjCba0",
+          "evidence": "https://songdata.io/album/7N3ZysMrLSuJAtPPCjCba0/Concierto-CTI-Records-40th-Anniversary-Edition-by-Jim-Hall",
+          "status": "expanded_album_candidate_only",
+          "note": "This Spotify candidate is a nine-track CTI 40th Anniversary Edition. Only the four original LP performances may be mapped; verify the four matching unique Spotify track IDs and exact recording versions."
+        },
+        "blockers": [
+          "Exact original US CTI 6060 S1 MusicBrainz release UUID remains unconfirmed; the surfaced MusicBrainz release is France.",
+          "Spotify candidate is an expanded nine-track anniversary edition; the four original LP recording IDs must be individually verified, with all five bonus tracks excluded."
+        ],
+        "next_action": "Pin the US MusicBrainz release and verify the four original Spotify performance IDs from the expanded Spotify candidate before creating a manifest."
+      }
     },
     {
       "queue_position": 58,
@@ -6772,7 +6861,7 @@
     "deferred_bulk_research_strategy": 5,
     "researched_blocked_duration_validation": 2
   },
-  "nextCandidatePosition": 57,
+  "nextCandidatePosition": 58,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
