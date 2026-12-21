@@ -1,6 +1,6 @@
 {
   "version": "adaptive-cycle-001-track-session-research-v1",
-  "policy": "Only track-specific session assignments are imported. Month-level or date-range evidence is represented at month precision when the source does not assign exact days to tracks. Album-wide ensembles without track-level assignments are not copied to every recording.",
+  "policy": "Only source-backed track-to-session assignments are imported. If an authoritative album source explicitly states that the complete original programme was recorded within a known period, that period may be attached to those tracks only at the same or coarser precision (month/year); never infer a specific day. For multi-session albums, track-level dates and guest personnel are assigned only where the source maps the tracks to the session. An album-wide roster is not expanded into track credits where the source does not establish track applicability.",
   "albums": [
     {
       "album": "Time Will Tell",
