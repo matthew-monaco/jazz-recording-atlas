@@ -12022,21 +12022,309 @@
       "artist": "Oscar Peterson",
       "album": "Girl Talk/Action/The Way I Really Play/Mellow Mood/Travelin' On/My Favorite Instrument",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "note": "The Penguin candidate lists six Oscar Peterson titles in one line: Girl Talk / Action / The Way I Really Play / Mellow Mood / Travelin' On / My Favorite Instrument. These are six distinct original MPS albums, not one album or one single-session box. They span separate release dates and recording sessions and must be represented as six independent original album identities.",
+        "evidence": [
+          "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
+          "https://www.oscarpeterson.com/discography",
+          "https://www.mps-music.com/"
+        ],
+        "blockers": [
+          "Resolve whether the Penguin Guide entry refers to a six-album box or six separate recommended titles.",
+          "Pin each original MPS catalogue number, country, release year and full programme; do not merge the six LPs into one manifest."
+        ],
+        "next_action": "Split the six titles into separate research candidates and build six original-edition manifests."
+      }
     },
     {
       "queue_position": 123,
       "artist": "Michel Petrucciani",
       "album": "Solo Live",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Solo Live",
+          "artist": "Michel Petrucciani",
+          "country": "Germany",
+          "year": 1998,
+          "label": "Dreyfus Jazz",
+          "catalog_number": "FDM 36597-9",
+          "format": "CD",
+          "evidence": [
+            "https://squartet.com/en/albums/solo-live-michel-petrucciani",
+            "https://www.prestomusic.com/jazz/products/8461420--solo-live",
+            "https://www.allmusic.com/album/solo-live-mw0000048924"
+          ],
+          "note": "Original 1998 Dreyfus Jazz CD, 11 tracks, solo piano. Recorded live at the Alte Oper, Frankfurt am Main, February 27, 1997."
+        },
+        "original_programme": {
+          "count": 11,
+          "source": "https://squartet.com/en/albums/solo-live-michel-petrucciani",
+          "tracks": [
+            {
+              "title": "Looking Up",
+              "duration": "4:25",
+              "composer": "Michel Petrucciani"
+            },
+            {
+              "title": "Besame Mucho",
+              "duration": "4:03",
+              "composer": "Consuelo Velázquez"
+            },
+            {
+              "title": "Rachid",
+              "duration": "2:22",
+              "composer": "Michel Petrucciani"
+            },
+            {
+              "title": "Chloé Meets Gershwin",
+              "duration": "4:08",
+              "composer": "Michel Petrucciani"
+            },
+            {
+              "title": "Home",
+              "duration": "3:41",
+              "composer": "Michel Petrucciani"
+            },
+            {
+              "title": "Brazilian Like",
+              "duration": "3:07",
+              "composer": "Michel Petrucciani"
+            },
+            {
+              "title": "Little Peace in C for U",
+              "duration": "4:12",
+              "composer": "Michel Petrucciani"
+            },
+            {
+              "title": "Romantic but Not Blue",
+              "duration": "3:22",
+              "composer": "Michel Petrucciani"
+            },
+            {
+              "title": "Trilogy in Blois",
+              "duration": "11:29",
+              "composer": "Michel Petrucciani"
+            },
+            {
+              "title": "Caravan",
+              "duration": "10:08",
+              "composer": "Duke Ellington; Juan Tizol; Irving Mills"
+            },
+            {
+              "title": "She Did It Again / Take the 'A' Train / She Did It Again",
+              "duration": "4:55",
+              "composer": "Michel Petrucciani; Billy Strayhorn"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://squartet.com/en/albums/solo-live-michel-petrucciani",
+          "recording_date": "1997-02-27",
+          "recording_location": "Alte Oper, Frankfurt am Main, Germany",
+          "members": [
+            {
+              "name": "Michel Petrucciani",
+              "instrument": "solo piano"
+            }
+          ]
+        },
+        "spotify": {
+          "album_id": "1UIR4gtN8IGdLQpcXPCJCO",
+          "album_url": "https://open.spotify.com/album/1UIR4gtN8IGdLQpcXPCJCO",
+          "status": "matching 11-track Spotify album found; track IDs need validation",
+          "evidence": "https://open.spotify.com/embed/album/1UIR4gtN8IGdLQpcXPCJCO"
+        },
+        "blockers": [
+          "Verify eleven unique Spotify track IDs and exact live performance against Dreyfus FDM 36597-9."
+        ],
+        "next_action": "Pin eleven Spotify track IDs and create solo-live manifest."
+      }
     },
     {
       "queue_position": 124,
       "artist": "Bud Powell",
       "album": "The Amazing Bud Powell: Volume 1",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "The Amazing Bud Powell, Volume One",
+          "artist": "Bud Powell",
+          "country": "United States",
+          "year": 1955,
+          "label": "Blue Note",
+          "catalog_number": "BLP 1503",
+          "stereo_catalog_number": "BST 81503",
+          "format": "12-inch mono LP",
+          "musicbrainz_release_id": "5e06a6cd-bb81-4303-9aa6-495768bb78f0",
+          "musicbrainz_release_url": "https://musicbrainz.org/release/5e06a6cd-bb81-4303-9aa6-495768bb78f0",
+          "evidence": [
+            "https://musicbrainz.org/release-group/34887975-3564-3094-831f-2476fe3b64e9",
+            "https://www.jazzdisco.org/bud-powell/catalog/",
+            "https://www.bluenote.com/artist/bud-powell/"
+          ],
+          "note": "Original 1955 US Blue Note 12-inch LP BLP 1503, 12 tracks. Do not substitute the earlier 1952 10-inch BLP 5003, which is a different eight-track album; the 12-inch Vol. 1 recompiled the 1949 and 1951 sessions and includes alternate masters."
+        },
+        "original_programme": {
+          "count": 12,
+          "source": "https://www.jazzdisco.org/bud-powell/catalog/",
+          "tracks": [
+            {
+              "title": "Un Poco Loco (1st Take)",
+              "duration": "3:50",
+              "composer": "Bud Powell",
+              "session_date": "1951-05-01"
+            },
+            {
+              "title": "Un Poco Loco (2nd Take)",
+              "duration": "4:28",
+              "composer": "Bud Powell",
+              "session_date": "1951-05-01"
+            },
+            {
+              "title": "Un Poco Loco",
+              "duration": "4:43",
+              "composer": "Bud Powell",
+              "session_date": "1951-05-01"
+            },
+            {
+              "title": "Dance of the Infidels",
+              "duration": "2:52",
+              "composer": "Bud Powell",
+              "session_date": "1949-08-09"
+            },
+            {
+              "title": "52nd Street Theme",
+              "duration": "2:49",
+              "composer": "Thelonious Monk",
+              "session_date": "1949-08-09"
+            },
+            {
+              "title": "It Could Happen to You (Alternate Master)",
+              "duration": "2:21",
+              "composer": "Jimmy Van Heusen; Johnny Burke",
+              "session_date": "1951-05-01"
+            },
+            {
+              "title": "A Night in Tunisia (Alternate Master)",
+              "duration": "3:50",
+              "composer": "Dizzy Gillespie; Frank Paparelli",
+              "session_date": "1951-05-01"
+            },
+            {
+              "title": "A Night in Tunisia",
+              "duration": "4:13",
+              "composer": "Dizzy Gillespie; Frank Paparelli",
+              "session_date": "1951-05-01"
+            },
+            {
+              "title": "Wail",
+              "duration": "3:03",
+              "composer": "Bud Powell",
+              "session_date": "1949-08-09"
+            },
+            {
+              "title": "Ornithology",
+              "duration": "2:21",
+              "composer": "Benny Harris; Charlie Parker",
+              "session_date": "1949-08-09"
+            },
+            {
+              "title": "Bouncing with Bud",
+              "duration": "3:02",
+              "composer": "Bud Powell",
+              "session_date": "1949-08-09"
+            },
+            {
+              "title": "Parisian Thoroughfare",
+              "duration": "3:25",
+              "composer": "Bud Powell",
+              "session_date": "1951-05-01"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/bud-powell/catalog/",
+          "sessions": [
+            {
+              "date": "1949-08-09",
+              "tracks": [
+                4,
+                5,
+                9,
+                10,
+                11
+              ],
+              "members": [
+                {
+                  "name": "Bud Powell",
+                  "instrument": "piano"
+                },
+                {
+                  "name": "Fats Navarro",
+                  "instrument": "trumpet (tracks 4, 5, 9, 11)"
+                },
+                {
+                  "name": "Sonny Rollins",
+                  "instrument": "tenor saxophone (tracks 4, 5, 9, 11)"
+                },
+                {
+                  "name": "Tommy Potter",
+                  "instrument": "bass"
+                },
+                {
+                  "name": "Roy Haynes",
+                  "instrument": "drums"
+                }
+              ]
+            },
+            {
+              "date": "1951-05-01",
+              "tracks": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8,
+                12
+              ],
+              "members": [
+                {
+                  "name": "Bud Powell",
+                  "instrument": "piano"
+                },
+                {
+                  "name": "Curly Russell",
+                  "instrument": "bass (tracks 1-3, 7-8, 12)"
+                },
+                {
+                  "name": "Max Roach",
+                  "instrument": "drums (tracks 1-3, 7-8, 12)"
+                }
+              ],
+              "note": "Track 6 'It Could Happen to You (Alternate Master)' is solo piano."
+            }
+          ]
+        },
+        "spotify": {
+          "album_id": "04Cfbf3DDnRx06uiNNghCG",
+          "album_url": "https://open.spotify.com/album/04Cfbf3DDnRx06uiNNghCG",
+          "status": "matching 12-track Spotify album candidate found; track IDs need validation",
+          "evidence": "https://open.spotify.com/embed/album/04Cfbf3DDnRx06uiNNghCG",
+          "note": "Spotify 2009 Pickwick album has the same 12-track sequence as Blue Note BLP 1503, but it is not a Blue Note release. Validate each recording/alternate-master ID before using it."
+        },
+        "blockers": [
+          "Verify all 12 Spotify track IDs and exact master identity against Blue Note BLP 1503."
+        ],
+        "next_action": "Pin twelve Spotify track IDs and create the original 12-inch LP manifest."
+      }
     },
     {
       "queue_position": 125,
@@ -12569,16 +12857,16 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 81,
+    "research_required": 78,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 5,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 65,
-    "deferred_bulk_research_strategy": 29,
+    "researched_spotify_album_lookup": 67,
+    "deferred_bulk_research_strategy": 30,
     "researched_blocked_duration_validation": 3,
     "researched_blocked_spotify_track_identity": 2
   },
-  "nextCandidatePosition": 122,
+  "nextCandidatePosition": 125,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
