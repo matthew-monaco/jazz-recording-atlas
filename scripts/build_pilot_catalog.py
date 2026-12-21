@@ -41,6 +41,12 @@ def norm(value: str | None) -> str:
     return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
 
 
+def release_title_matches(release: dict[str, Any], album: dict[str, Any]) -> bool:
+    accepted = {norm(album["album"])}
+    accepted.update(norm(x) for x in album.get("musicbrainz_title_aliases", []))
+    return norm(release.get("title")) in accepted
+
+
 def release_artist_names(credits: list[dict[str, Any]]) -> list[str]:
     return [
         str((item.get("artist") or {}).get("name") or item.get("name") or "").strip()
@@ -202,7 +208,7 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
     if pinned_id:
         detail = lookup_entity(client, "release", str(pinned_id),
             "recordings+media+labels+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels")
-        pinned_title_ok = norm(detail.get("title")) == norm(title)
+        pinned_title_ok = release_title_matches(detail, album)
         pinned_artist_ok = artist_credit_matches(detail.get("artist-credit") or [], artist)
         pinned_date = str(detail.get("date") or "")
         pinned_year_ok = not pinned_date or pinned_date.startswith(str(album["release_year"]))
