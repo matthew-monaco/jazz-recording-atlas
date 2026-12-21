@@ -1,10 +1,15 @@
 import json
 import unittest
 
-from scripts.spotify_album_embed_match import parse_album
+from scripts.spotify_album_embed_match import normalized_track_title, parse_album
 
 
 class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
+    def test_normalizes_featured_artist_and_remaster_suffixes(self):
+        self.assertEqual(normalized_track_title("So What (feat. John Coltrane & Bill Evans)"), "so what")
+        self.assertEqual(normalized_track_title("Moanin' - Remastered 2013"), "moanin")
+        self.assertEqual(normalized_track_title("Giant Steps - 2020 Remaster"), "giant steps")
+
     def test_extracts_track_id_title_artist_and_duration_from_embed_state(self):
         payload = {
             "props": {
