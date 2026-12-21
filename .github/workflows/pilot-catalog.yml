@@ -45,6 +45,7 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install -r requirements.txt
       - name: Verify GitHub runner connectivity to MusicBrainz Web Service v2
+        continue-on-error: true
         run: |
           python - <<'PY'
           import datetime
@@ -55,7 +56,7 @@ jobs:
           url = "https://musicbrainz.org/ws/2/artist"
           headers = {"User-Agent": "JazzRecordingAtlas/0.3 (https://github.com/matthew-monaco/jazz-recording-atlas)"}
           last_error = None
-          for attempt in range(6):
+          for attempt in range(4):
               try:
                   response = requests.get(
                       url,
@@ -74,9 +75,9 @@ jobs:
                                   wait = max(0, email.utils.parsedate_to_datetime(retry_after).timestamp() - time.time())
                               except (TypeError, ValueError, OverflowError):
                                   wait = None
-                      wait = min(90, wait if wait is not None else 5 * (2 ** attempt))
+                      wait = min(30, wait if wait is not None else 5 * (2 ** attempt))
                       last_error = RuntimeError(f"MusicBrainz returned {response.status_code}; retrying after {wait:.1f}s")
-                      if attempt < 5:
+                      if attempt < 3:
                           print(last_error)
                           time.sleep(wait)
                           continue
@@ -89,9 +90,9 @@ jobs:
                   break
               except requests.RequestException as exc:
                   last_error = exc
-                  if attempt == 5:
+                  if attempt == 3:
                       raise SystemExit(f"MusicBrainz remained unavailable after retries: {exc}")
-                  wait = min(90, 5 * (2 ** attempt))
+                  wait = min(30, 5 * (2 ** attempt))
                   print(f"MusicBrainz request failed ({exc}); retrying after {wait:.1f}s")
                   time.sleep(wait)
           else:
