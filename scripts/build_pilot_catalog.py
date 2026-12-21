@@ -111,13 +111,12 @@ def lookup_entity(client: MusicBrainzClient, entity: str, mbid: str, includes: s
 
 def artist_credit_matches(credits: list[dict[str, Any]], expected_artist: str) -> bool:
     expected = set(norm(expected_artist).split()) - {"and", "the"}
+    observed = set()
     for item in credits or []:
         artist = item.get("artist") or {}
         name = str(item.get("name") or artist.get("name") or "")
-        observed = set(norm(name).split()) - {"and", "the"}
-        if expected and expected <= observed:
-            return True
-    return False
+        observed.update(set(norm(name).split()) - {"and", "the"})
+    return bool(expected and expected <= observed)
 
 
 def find_recording(client: MusicBrainzClient, album: dict[str, Any], title: str, expected_release_id: str | None = None) -> dict[str, Any]:
