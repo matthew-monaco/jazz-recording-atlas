@@ -537,10 +537,12 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                                   AND COALESCE(original_member.source_locator,'')<>''
                              THEN 'verified' ELSE rf.review_status END AS family_status,
                           CASE WHEN rfm.review_status='verified'
+                                  AND rfm.tracklist_status='verified'
                                   AND rfm.source_id IS NOT NULL
                                   AND COALESCE(rfm.source_url,'')<>''
                                   AND COALESCE(rfm.source_locator,'')<>''
                              THEN 'verified' ELSE rfm.review_status END AS member_status,
+                          rfm.tracklist_status AS member_tracklist_status,
                           rfm.edition_type,
                           src.name AS family_source,rfm.source_url AS family_source_url,
                           rfm.source_locator AS family_source_locator,
