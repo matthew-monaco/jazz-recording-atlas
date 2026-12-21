@@ -187,23 +187,32 @@ def recording_section_groups(wikitext):
         headings=section.filter_headings()
         if not headings or clean(headings[0].title).casefold()!="recording": continue
         value=clean(str(section))
-        default_year_match=re.search(r"\b(18|19|20)\d{2}\b",value)
+        default_year_match=re.search(r"\\b(18|19|20)\\d{2}\\b",value)
         default_year=default_year_match.group(0) if default_year_match else None
-        pattern=re.compile(r"(?:On|and on)\s+([A-Z][a-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?,?\s+the tracks\s+(.+?)\s+were recorded",re.I)
-        for match in pattern.finditer(value):
+        date_pattern=re.compile(r"\\b(?:On|and on)\\s+([A-Z][a-z]+)\\s+(\\d{1,2})(?:,\\s*(\\d{4}))?",re.I)
+        matches=list(date_pattern.finditer(value))
+        for index,match in enumerate(matches):
             year=match.group(3) or default_year
             if not year: continue
             date=parse_iso_date(match.group(1),match.group(2),year)
             if not date: continue
-            titles=re.findall(r'["“]([^"”]+)["”]',match.group(4))
-            if titles: out.append({"date":date,"track_titles":titles,"track_numbers":[],"personnel":[],
-                                   "locator":"Recording section; "+date})
+            segment=value[match.end():matches[index+1].start() if index+1<len(matches) else len(value)]
+            if "track" not in segment.casefold() or "recorded" not in segment.casefold(): continue
+            titles=re.findall(r'["“]([^"”]+)["”]',segment)
+            if titles:
+                out.append({"date":date,"track_titles":titles,"track_numbers":[],"personnel":[],
+                            "locator":"Recording section; "+date})
     return out
 
 def applies_to_track(entry, track_title):
     applicability=(entry.get("applicability") or "").strip()
     if not applicability: return True
-    titles=[norm(x) for x in re.findall(r'["“]([^"”]+)["”]',applicability)]
+    titles=[]
+    for match in re.finditer(r'["“]([^"”]+)["”]',applicability):
+        prefix=applicability[:match.start()].casefold().rstrip()
+        if prefix.endswith("live version of"):
+            continue
+        titles.append(norm(match.group(1)))
     if not titles:
         remainder=re.sub(r"^(?:except on|on)\s+","",applicability,flags=re.I)
         remainder=re.sub(r"live version of\s+","",remainder,flags=re.I)
