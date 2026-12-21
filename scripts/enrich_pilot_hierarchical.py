@@ -759,7 +759,7 @@ def main():
                         VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
                         (stable_id("album-field",f"{field_source_id}:{release_id}:{field_name}"),
                          "release",release_id,field_name,value,field_source_id,field_source_url,
-                         field_locator,field_confidence,field_status,
+                         field_locator,field_confidence,"accepted" if field_status=="verified" else "candidate",
                          json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"]},ensure_ascii=False)))
                 expected_norm={norm(x) for x in album["tracks"]}
                 linked_norm={norm(t["track_title"]) for t in tracks if t["recording_id"] and norm(t["track_title"]) in expected_norm
