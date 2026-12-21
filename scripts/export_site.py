@@ -532,6 +532,7 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                                                   WHERE unlinked_original_track.release_id=rf.original_release_id
                                                     AND unlinked_original_track.recording_id IS NULL)
                                   AND original_member.review_status='verified'
+                                  AND original_member.tracklist_status='verified'
                                   AND original_member.source_id IS NOT NULL
                                   AND COALESCE(original_member.source_url,'')<>''
                                   AND COALESCE(original_member.source_locator,'')<>''
