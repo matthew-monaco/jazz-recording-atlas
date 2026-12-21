@@ -488,6 +488,21 @@ def main() -> None:
                      original_date,original_precision,original.get("country"),original.get("label"),
                      original.get("catalog_number"),original.get("format"),original_notes),
                 )
+                if original_release_id == reference_release_id:
+                    mb_release_entity_title=str(release.get("title") or "")
+                    canonical_release_title=original.get("title") or album["album"]
+                    if mb_release_entity_title and norm(mb_release_entity_title)!=norm(canonical_release_title):
+                        db.execute("UPDATE release SET title=? WHERE id=?",
+                                   (canonical_release_title,original_release_id))
+                        db.execute("""INSERT OR IGNORE INTO source_assertion
+                            (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                             source_locator,confidence,assertion_status,notes)
+                            VALUES(?,?,?,'musicbrainz_release_entity_title',?,?,?,?, 'high','accepted',?)""",
+                            (stable_id("musicbrainz-release-entity-title",original_release_id),
+                             "release",original_release_id,mb_release_entity_title,SOURCE_ID,
+                             f"https://musicbrainz.org/release/{release.get('id')}",
+                             "MusicBrainz release entity title",
+                             "The canonical album/release display title is normalized to the original album title; the MusicBrainz release entity title is retained here as provenance."))
                 db.execute("""UPDATE release SET
                     release_date=CASE WHEN substr(COALESCE(release_date,''),1,4)=? AND release_date_precision='year' AND ?='day'
                         THEN ? ELSE COALESCE(release_date,?) END,
