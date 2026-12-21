@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts.ingest_musicbrainz import (
     import_recording_personnel_relationships,
     recording_personnel_relationship_entries,
+    import_work_relationships,
 )
 
 
@@ -77,6 +78,107 @@ class TestMusicBrainzRecordingPersonnel(unittest.TestCase):
         self.assertEqual(
             db.execute("SELECT COUNT(*) FROM recording_artist_credit").fetchone()[0],
             0,
+        )
+
+
+    def test_explicit_musicbrainz_composer_relationship_is_accepted(self):
+        payload = {
+            "id": "recording-without-mbid",
+            "relations": [{
+                "type": "performance",
+                "target-type": "work",
+                "work": {
+                    "id": "work-mbid-1",
+                    "title": "Example Tune",
+                    "relations": [{
+                        "type": "composer",
+                        "target-type": "artist",
+                        "artist": {
+                            "id": "composer-mbid-1",
+                            "name": "Example Composer",
+                        },
+                    }],
+                },
+            }],
+        }
+        db = sqlite3.connect(":memory:")
+        db.execute("PRAGMA foreign_keys=ON")
+        db.executescript(Path("data/schema.sql").read_text(encoding="utf-8"))
+        db.execute(
+            """INSERT INTO source(id,name,source_type,url)
+               VALUES('musicbrainz-core','MusicBrainz','database','https://musicbrainz.org/')"""
+        )
+        db.execute(
+            "INSERT INTO recording(id,canonical_title) VALUES(?,?)",
+            ("local-provisional-recording", "Example Tune"),
+        )
+
+        count = import_work_relationships(db, "local-provisional-recording", payload)
+
+        self.assertEqual(count, 1)
+        self.assertEqual(
+            db.execute(
+                """SELECT p.canonical_name,wc.role,wc.source_status
+                   FROM work_credit wc
+                   JOIN person p ON p.id=wc.person_id"""
+            ).fetchall(),
+            [("Example Composer", "composer", "verified")],
+        )
+        self.assertEqual(
+            db.execute(
+                "SELECT assertion_status FROM source_assertion WHERE field_name='composer'"
+            ).fetchall(),
+            [("accepted",)],
+        )
+
+    def test_embedded_work_relationships_survive_missing_recording_mbid(self):
+        from scripts.build_pilot_catalog import release_track_duration_ms, release_tracks
+
+        release = {"media": [{"position": 1, "tracks": [{
+            "position": 1,
+            "title": "Example Tune",
+            "length": 213000,
+            "recording": {
+                "title": "Example Tune",
+                "relations": [{
+                    "type": "performance",
+                    "target-type": "work",
+                    "work": {
+                        "id": "work-mbid-2",
+                        "title": "Example Tune",
+                        "relations": [{
+                            "type": "composer",
+                            "target-type": "artist",
+                            "artist": {"id": "composer-mbid-2", "name": "Another Composer"},
+                        }],
+                    },
+                }],
+            },
+        }]}]}
+        row = release_tracks(release)[0]
+        self.assertNotIn("id", row["recording"])
+        self.assertEqual(row["recording"]["relations"][0]["work"]["title"], "Example Tune")
+        self.assertEqual(release_track_duration_ms(row), 213000)
+
+        db = sqlite3.connect(":memory:")
+        db.execute("PRAGMA foreign_keys=ON")
+        db.executescript(Path("data/schema.sql").read_text(encoding="utf-8"))
+        db.execute(
+            """INSERT INTO source(id,name,source_type,url)
+               VALUES('musicbrainz-core','MusicBrainz','database','https://musicbrainz.org/')"""
+        )
+        db.execute(
+            "INSERT INTO recording(id,canonical_title,duration_ms) VALUES(?,?,?)",
+            ("local-provisional-recording", "Example Tune", release_track_duration_ms(row)),
+        )
+        import_work_relationships(db, "local-provisional-recording", row["recording"])
+        self.assertEqual(
+            db.execute("SELECT duration_ms FROM recording WHERE id='local-provisional-recording'").fetchone()[0],
+            213000,
+        )
+        self.assertEqual(
+            db.execute("SELECT canonical_name FROM person WHERE musicbrainz_id='composer-mbid-2'").fetchone()[0],
+            "Another Composer",
         )
 
 
