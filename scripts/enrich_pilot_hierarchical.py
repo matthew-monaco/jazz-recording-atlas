@@ -52,7 +52,11 @@ def fetch_page(session, title):
 def parse_recorded_period(recorded):
     """Return only the precision justified by the full album recording-period text."""
     from datetime import datetime
-    text = str(recorded or "")
+    text = str(recorded or "").strip()
+    if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}",text):
+        return text,"day"
+    if re.fullmatch(r"\\d{4}-\\d{2}",text):
+        return text,"month"
     year_match = re.search(r"\b(18|19|20)\d{2}\b", text)
     date_tokens = re.findall(r"\b[A-Z][a-z]+\s+\d{1,2}\b", text)
     has_day_range = bool(re.search(r"\b\d{1,2}\s*[–-]\s*\d{1,2}\b", text))
@@ -548,8 +552,12 @@ def main():
                                 "locator":session_source.get("locator","Personnel section; album/session roster"),
                                 "date_source_id":session_source.get("source_id","wikipedia"),
                                 "date_source_url":session_source.get("url") or page.get("canonicalurl") or album["source_page"],
-                                "date_source_confidence":session_source.get("confidence","medium"),
-                                "date_source_status":session_source.get("match_status","candidate")})
+                                "date_source_confidence":session_source.get("date_source_confidence",session_source.get("confidence","medium")),
+                                "date_source_status":session_source.get("date_source_status",session_source.get("match_status","candidate")),
+                                "personnel_status":specialist_session.get("personnel_status","verified") if specialist_session else session_source.get("personnel_status","candidate"),
+                                "personnel_confidence":specialist_session.get("confidence","high") if specialist_session else session_source.get("personnel_confidence","medium"),
+                                "match_status":specialist_session.get("match_status","candidate") if specialist_session else session_source.get("match_status","candidate"),
+                                "confidence":specialist_session.get("confidence","high") if specialist_session else session_source.get("confidence","medium")})
                 linked_recording_ids=set()
                 for group_index,group in enumerate(groups,1):
                     group_roster=group.get("personnel") or roster
