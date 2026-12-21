@@ -229,8 +229,21 @@ def mb_person(db, session, name, pause):
     if existing:
         pid=existing["id"]
     elif mbid:
-        pid=stable_id("person",mbid)
-        db.execute("INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",(pid,name,mbid))
+        # A MusicBrainz artist may already exist under a different canonical name
+        # or alias. Resolve by MBID before creating a deterministic local ID;
+        # INSERT OR IGNORE alone can otherwise return an ID that was never inserted.
+        by_mbid=db.execute("SELECT id,canonical_name FROM person WHERE musicbrainz_id=?",(mbid,)).fetchone()
+        if by_mbid:
+            pid=by_mbid["id"]
+            if norm(by_mbid["canonical_name"]) != norm(name):
+                db.execute("INSERT OR IGNORE INTO person_alias(person_id,alias,source_id) VALUES(?,?,?)",
+                           (pid,name,SOURCE_ID))
+        else:
+            pid=stable_id("person",mbid)
+            db.execute("INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",(pid,name,mbid))
+            resolved=db.execute("SELECT id FROM person WHERE musicbrainz_id=?",(mbid,)).fetchone()
+            if resolved:
+                pid=resolved["id"]
     else:
         pid=stable_id("person","wikipedia:"+norm(name))
         db.execute("INSERT OR IGNORE INTO person(id,canonical_name) VALUES(?,?)",(pid,name))
