@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from scripts.spotify_album_embed_match import manifest_title_aliases, normalized_track_title, parse_album, title_match_set
+from scripts.spotify_album_embed_match import manifest_artist_names, manifest_title_aliases, normalized_track_title, parse_album, title_match_set
 
 
 class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
@@ -17,6 +17,13 @@ class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
         self.assertEqual(normalized_track_title("Blue Seven"), "blue 7")
         self.assertEqual(normalized_track_title("Better Get Hit In Your Soul - Instrumental"), "better git it in your soul")
         self.assertEqual(normalized_track_title("Self-Portrait In Three Colours"), "self portrait in three colors")
+
+    def test_manifest_artist_aliases_are_explicit_and_album_scoped(self):
+        manifest = {"spotify_artist_aliases": ["Charles Mingus"]}
+        self.assertEqual(
+            manifest_artist_names("Charlie Mingus", manifest),
+            ["charlie mingus", "charles mingus"],
+        )
 
     def test_manifest_alias_lookup_ignores_musicbrainz_punctuation_variants(self):
         manifest = {
