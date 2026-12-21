@@ -2,7 +2,7 @@
 
 import unittest
 
-from scripts.merge_catalog_exports import merge_catalogs, validate_batch_overlaps
+from scripts.merge_catalog_exports import merge_catalogs, merge_batch_catalog, validate_batch_overlaps
 
 
 class MergeCatalogExportsTests(unittest.TestCase):
@@ -66,6 +66,82 @@ class MergeCatalogExportsTests(unittest.TestCase):
                   "spotify": {"status": "matched", "trackId": "A" * 22}}]
         with self.assertRaisesRegex(ValueError, "already assigned"):
             validate_batch_overlaps(old, fresh)
+
+
+    def test_remaps_provisional_id_when_exact_release_slot_and_spotify_identity_match(self):
+        old = [{
+            "id": "provisional-id",
+            "title": "Humph",
+            "spotify": {"status": "matched", "trackId": "A" * 22},
+            "releaseAppearances": [{
+                "releaseId": "release-1", "discNumber": 1, "trackNumber": 12,
+                "trackTitle": "Humph",
+            }],
+            "credits": [{"name": "Existing performer"}],
+        }]
+        fresh = [{
+            "id": "musicbrainz-id",
+            "title": "Humph",
+            "spotify": {"status": "matched", "trackId": "A" * 22},
+            "releaseAppearances": [{
+                "releaseId": "release-1", "discNumber": 1, "trackNumber": 12,
+                "trackTitle": "Humph",
+            }],
+            "externalIdentifiers": [{"namespace": "musicbrainz-recording", "value": "mbid-1"}],
+            "credits": [{"name": "New evidenced performer"}],
+        }]
+        merged, enriched, added, remapped = merge_batch_catalog(old, fresh)
+        self.assertEqual((enriched, added, remapped), (1, 0, 1))
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["id"], "provisional-id")
+        self.assertEqual(merged[0]["spotify"]["trackId"], "A" * 22)
+        self.assertEqual(merged[0]["externalIdentifiers"][0]["value"], "mbid-1")
+        self.assertEqual({credit["name"] for credit in merged[0]["credits"]},
+                         {"Existing performer", "New evidenced performer"})
+
+    def test_rejects_spotify_overlap_when_original_release_slot_differs(self):
+        old = [{
+            "id": "recording-1",
+            "title": "Humph",
+            "spotify": {"status": "matched", "trackId": "A" * 22},
+            "releaseAppearances": [{
+                "releaseId": "release-1", "discNumber": 1, "trackNumber": 12,
+                "trackTitle": "Humph",
+            }],
+        }]
+        fresh = [{
+            "id": "recording-2",
+            "title": "Humph",
+            "spotify": {"status": "matched", "trackId": "A" * 22},
+            "releaseAppearances": [{
+                "releaseId": "release-2", "discNumber": 1, "trackNumber": 12,
+                "trackTitle": "Humph",
+            }],
+        }]
+        with self.assertRaisesRegex(ValueError, "different recording"):
+            merge_batch_catalog(old, fresh)
+
+    def test_rejects_conflicting_musicbrainz_recording_ids_on_same_slot(self):
+        old = [{
+            "id": "recording-1",
+            "spotify": {"status": "matched", "trackId": "A" * 22},
+            "externalIdentifiers": [{"namespace": "musicbrainz-recording", "value": "mbid-old"}],
+            "releaseAppearances": [{
+                "releaseId": "release-1", "discNumber": 1, "trackNumber": 1,
+                "trackTitle": "Tune",
+            }],
+        }]
+        fresh = [{
+            "id": "recording-2",
+            "spotify": {"status": "matched", "trackId": "A" * 22},
+            "externalIdentifiers": [{"namespace": "musicbrainz-recording", "value": "mbid-new"}],
+            "releaseAppearances": [{
+                "releaseId": "release-1", "discNumber": 1, "trackNumber": 1,
+                "trackTitle": "Tune",
+            }],
+        }]
+        with self.assertRaisesRegex(ValueError, "conflicting MusicBrainz"):
+            merge_batch_catalog(old, fresh)
 
     def test_fresh_nonempty_values_win(self):
         result = merge_catalogs(
