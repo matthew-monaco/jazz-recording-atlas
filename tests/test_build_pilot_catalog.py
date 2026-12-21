@@ -1,0 +1,64 @@
+import unittest
+
+from scripts.build_pilot_catalog import (
+    artist_credit_matches,
+    find_recording,
+    norm,
+    release_tracks,
+)
+
+
+class FakeClient:
+    def __init__(self, payload):
+        self.payload = payload
+        self.query = None
+
+    def get(self, entity, params):
+        self.query = (entity, params)
+        return self.payload
+
+
+class PilotCatalogTests(unittest.TestCase):
+    def test_title_normalization_handles_accents_and_punctuation(self):
+        self.assertEqual(norm("Blue Rondo à la Turk"), "blue rondo a la turk")
+        self.assertEqual(norm("Syeeda's Song Flute"), "syeeda s song flute")
+
+    def test_ensemble_credit_matches_article_and_ampersand_variants(self):
+        credits = [{"name": "Art Blakey & The Jazz Messengers", "artist": {"name": "Art Blakey & The Jazz Messengers"}}]
+        self.assertTrue(artist_credit_matches(credits, "Art Blakey and the Jazz Messengers"))
+
+    def test_release_tracks_keep_disc_and_track_positions(self):
+        release = {"media": [{"position": 1, "tracks": [
+            {"position": 1, "title": "So What", "recording": {"id": "rec-1", "title": "So What"}},
+            {"position": 2, "title": "Freddie Freeloader", "recording": {"id": "rec-2", "title": "Freddie Freeloader"}},
+        ]}]}
+        rows = release_tracks(release)
+        self.assertEqual([(r["title"], r["disc"], r["number"]) for r in rows],
+                         [("So What", 1, 1), ("Freddie Freeloader", 1, 2)])
+
+    def test_recording_fallback_requires_exact_title_artist_and_year(self):
+        payload = {"recordings": [
+            {"id": "wrong-year", "title": "Freddie Freeloader", "first-release-date": "1960",
+             "artist-credit": [{"name": "Miles Davis", "artist": {"name": "Miles Davis"}}]},
+            {"id": "correct", "title": "Freddie Freeloader", "first-release-date": "1959",
+             "artist-credit": [{"name": "Miles Davis", "artist": {"name": "Miles Davis"}}]},
+            {"id": "wrong-artist", "title": "Freddie Freeloader", "first-release-date": "1959",
+             "artist-credit": [{"name": "Other Artist", "artist": {"name": "Other Artist"}}]},
+        ]}
+        client = FakeClient(payload)
+        album = {"album": "Kind of Blue", "artist": "Miles Davis", "release_year": 1959}
+        result = find_recording(client, album, "Freddie Freeloader")
+        self.assertEqual(result["id"], "correct")
+        self.assertEqual(client.query[0], "recording")
+
+    def test_recording_fallback_refuses_ambiguous_matches(self):
+        candidate = {"title": "Naima", "first-release-date": "1960",
+                     "artist-credit": [{"name": "John Coltrane", "artist": {"name": "John Coltrane"}}]}
+        client = FakeClient({"recordings": [{**candidate, "id": "one"}, {**candidate, "id": "two"}]})
+        album = {"album": "Giant Steps", "artist": "John Coltrane", "release_year": 1960}
+        with self.assertRaisesRegex(RuntimeError, "Ambiguous"):
+            find_recording(client, album, "Naima")
+
+
+if __name__ == "__main__":
+    unittest.main()
