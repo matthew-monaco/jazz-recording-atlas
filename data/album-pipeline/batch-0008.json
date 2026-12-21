@@ -69,9 +69,15 @@
         "release_year": 1966,
         "label": "Blue Note",
         "catalog_number": "BLP 4219",
-        "format": "12\" Vinyl"
+        "format": "12\" Vinyl",
+        "source_id": "jazzdisco-wayne-shorter",
+        "source_name": "Jazzdisco — Wayne Shorter discography",
+        "source_type": "discography",
+        "source_url": "https://www.jazzdisco.org/wayne-shorter/discography/",
+        "attribution_text": "Jazzdisco — Wayne Shorter discography",
+        "notes": "Original LP catalog identity and track program are retained separately from any pinned non-original MusicBrainz reference edition."
       },
-      "source_page": "https://musicbrainz.org/doc/Jazz/Labels/Blue_Note",
+      "source_page": "https://www.jazzdisco.org/wayne-shorter/discography/",
       "musicbrainz_release_note": "Original US Blue Note LP, BLP 4219; five-track original program.",
       "spotify_album_id": "4N4dY3g7Sm4mMNKwXC3ieT",
       "tracks": [
@@ -80,7 +86,59 @@
         "Chaos",
         "Face of the Deep",
         "Mephistopheles"
-      ]
+      ],
+      "duration_overrides": {
+        "The All Seeing Eye": {
+          "source_id": "allmusic-the-all-seeing-eye",
+          "source_name": "AllMusic — The All Seeing Eye original album track listing",
+          "source_type": "publication",
+          "source_url": "https://www.allmusic.com/album/the-all-seeing-eye-mw0000097755",
+          "attribution_text": "AllMusic original album track listing and durations.",
+          "duration_ms": 632000,
+          "source_locator": "Track 1 — The All Seeing Eye, 10:32",
+          "notes": "Original album track duration."
+        },
+        "Genesis": {
+          "source_id": "allmusic-the-all-seeing-eye",
+          "source_name": "AllMusic — The All Seeing Eye original album track listing",
+          "source_type": "publication",
+          "source_url": "https://www.allmusic.com/album/the-all-seeing-eye-mw0000097755",
+          "attribution_text": "AllMusic original album track listing and durations.",
+          "duration_ms": 704000,
+          "source_locator": "Track 2 — Genesis, 11:44",
+          "notes": "Original album track duration."
+        },
+        "Chaos": {
+          "source_id": "allmusic-the-all-seeing-eye",
+          "source_name": "AllMusic — The All Seeing Eye original album track listing",
+          "source_type": "publication",
+          "source_url": "https://www.allmusic.com/album/the-all-seeing-eye-mw0000097755",
+          "attribution_text": "AllMusic original album track listing and durations.",
+          "duration_ms": 415000,
+          "source_locator": "Track 3 — Chaos, 6:55",
+          "notes": "Original album track duration."
+        },
+        "Face of the Deep": {
+          "source_id": "allmusic-the-all-seeing-eye",
+          "source_name": "AllMusic — The All Seeing Eye original album track listing",
+          "source_type": "publication",
+          "source_url": "https://www.allmusic.com/album/the-all-seeing-eye-mw0000097755",
+          "attribution_text": "AllMusic original album track listing and durations.",
+          "duration_ms": 329000,
+          "source_locator": "Track 4 — Face of the Deep, 5:29",
+          "notes": "Original album track duration."
+        },
+        "Mephistopheles": {
+          "source_id": "allmusic-the-all-seeing-eye",
+          "source_name": "AllMusic — The All Seeing Eye original album track listing",
+          "source_type": "publication",
+          "source_url": "https://www.allmusic.com/album/the-all-seeing-eye-mw0000097755",
+          "attribution_text": "AllMusic original album track listing and durations.",
+          "duration_ms": 579000,
+          "source_locator": "Track 5 — Mephistopheles, 9:39",
+          "notes": "Original album track duration."
+        }
+      }
     },
     {
       "album": "Go!",
@@ -104,7 +162,32 @@
         "Love for Sale",
         "Where Are You?",
         "Three O'Clock in the Morning"
-      ]
+      ],
+      "composer_overrides": {
+        "Second Balcony Jump": [
+          {
+            "composer": "Billy Eckstine",
+            "role": "composer",
+            "source_id": "allmusic-go-second-balcony-jump",
+            "source_name": "AllMusic — Dexter Gordon Go! track credits",
+            "source_type": "publication",
+            "source_url": "https://www.allmusic.com/album/go%21-mw0000245374",
+            "source_locator": "Track 3 — Second Balcony Jump; composer credits",
+            "attribution_text": "AllMusic track-level composer credits.",
+            "notes": "Composer credit listed for Second Balcony Jump."
+          },
+          {
+            "composer": "Gerald Valentine",
+            "role": "composer",
+            "source_id": "allmusic-go-second-balcony-jump",
+            "source_name": "AllMusic — Dexter Gordon Go! track credits",
+            "source_type": "publication",
+            "source_url": "https://www.allmusic.com/album/go%21-mw0000245374",
+            "source_locator": "Track 3 — Second Balcony Jump; composer credits",
+            "notes": "Composer credit listed for Second Balcony Jump."
+          }
+        ]
+      }
     }
   ]
 }
