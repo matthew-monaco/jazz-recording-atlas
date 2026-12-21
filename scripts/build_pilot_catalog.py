@@ -326,6 +326,24 @@ def main() -> None:
             if release_year != str(album["release_year"]):
                 raise RuntimeError(f"{album['album']}: selected release year {release_year} conflicts with approved original year.")
             import_release_appearance(db, release)
+            release_id = stable_id("release", str(release["id"]))
+            db.execute(
+                """UPDATE release SET
+                     release_date=COALESCE(release_date,?),
+                     release_date_precision=CASE WHEN release_date IS NULL THEN 'year' ELSE release_date_precision END
+                   WHERE id=?""",
+                (str(album["release_year"]), release_id),
+            )
+            db.execute(
+                """INSERT OR IGNORE INTO source_assertion
+                   (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                    source_locator,confidence,assertion_status,notes)
+                   VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
+                (stable_id("pilot-original-release-year", str(release["id"])),
+                 "release", release_id, "original_release_year", str(album["release_year"]),
+                 album["source_page"], "Original album publication year",
+                 "Original-release year from the approved pilot manifest; only fills a missing year-precision release date."),
+            )
             for expected_index, expected_title in enumerate(album["tracks"], start=1):
                 row = matched.get(norm(expected_title))
                 synthetic_track = row is None
