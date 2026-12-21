@@ -4,7 +4,9 @@ on:
   pull_request:
     paths:
       - "data/research-cycles/cycle-001-build-manifest.json"
+      - "data/research-cycles/cycle-001-session-research.json"
       - "scripts/build_pilot_catalog.py"
+      - "scripts/import_pilot_track_sessions.py"
       - "scripts/export_site.py"
       - "scripts/missing_metadata.py"
       - ".github/workflows/adaptive-research-cycle.yml"
@@ -34,6 +36,12 @@ jobs:
           python scripts/build_pilot_catalog.py \
             --manifest data/research-cycles/cycle-001-build-manifest.json \
             --db artifacts/adaptive-cycle-001/cycle-001.sqlite3
+      - name: Import verified track-specific session evidence
+        run: |
+          python scripts/import_pilot_track_sessions.py \
+            --manifest data/research-cycles/cycle-001-build-manifest.json \
+            --research data/research-cycles/cycle-001-session-research.json \
+            --db artifacts/adaptive-cycle-001/cycle-001.sqlite3
       - name: Export research records for review only
         run: |
           python scripts/export_site.py \
@@ -46,6 +54,7 @@ jobs:
           import json
           import sqlite3
           from pathlib import Path
+          from scripts.ingest_musicbrainz import stable_id
 
           manifest = json.loads(Path("data/research-cycles/cycle-001-build-manifest.json").read_text(encoding="utf-8"))
           exported = json.loads(Path("artifacts/adaptive-cycle-001/recordings-review-only.json").read_text(encoding="utf-8"))
@@ -63,9 +72,14 @@ jobs:
               status = row.get("reviewStatus") or "missing"
               report["reviewStatusCounts"][status] = report["reviewStatusCounts"].get(status, 0) + 1
           for album in manifest["albums"]:
+              original = album["original_release"]
+              release_id = stable_id(
+                  "pilot-original-release",
+                  f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}"
+              )
               release = db.execute(
-                  "SELECT id,title,review_status FROM release WHERE musicbrainz_release_id=?",
-                  (album["musicbrainz_release_id"],)
+                  "SELECT id,title,review_status FROM release WHERE id=?",
+                  (release_id,)
               ).fetchone()
               if not release:
                   raise SystemExit(f"Missing pinned original release: {album['album']}")
