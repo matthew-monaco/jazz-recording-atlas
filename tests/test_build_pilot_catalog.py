@@ -142,6 +142,10 @@ class PilotCatalogTests(unittest.TestCase):
         """)
         db.execute("INSERT INTO source(id,name,source_type,url) VALUES(?,?,?,?)",
                    ("musicbrainz-core", "MusicBrainz Core", "database", "https://musicbrainz.org/"))
+        db.executemany(
+            "INSERT INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,NULL)",
+            [("existing-ira", "Ira Gershwin"), ("existing-dubose", "DuBose Heyward")],
+        )
         source = {
             "source_id": "porgy-and-bess-qobuz-credits",
             "source_name": "Qobuz — Porgy and Bess (Mono Version) track credits",
@@ -169,6 +173,11 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertEqual(db.execute(
             "SELECT count(*) FROM source_assertion WHERE assertion_status='accepted' AND confidence='high'"
         ).fetchone()[0], 3)
+        self.assertEqual(db.execute("SELECT count(*) FROM person").fetchone()[0], 3)
+        self.assertEqual(
+            {row[0] for row in db.execute("SELECT person_id FROM work_credit WHERE role='lyricist'")},
+            {"existing-ira", "existing-dubose"},
+        )
 
     def test_track_specific_session_personnel_imports_verified_credits_and_source(self):
         import sqlite3
