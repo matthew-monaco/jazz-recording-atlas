@@ -1433,7 +1433,8 @@
               "name": "Ashley Brown",
               "instrument": "drums"
             }
-          ]
+          ],
+          "track_level_blocker": "Parts 1, 3, 5 and 7 have no source-backed named performer mapping in the public Cuneiform Bandcamp page; do not copy the full ensemble roster to these tracks."
         },
         "spotify": {
           "status": "exact Spotify album and seven track IDs not verified",
@@ -1445,7 +1446,42 @@
         "blockers": [
           "Find exact Spotify album and verify seven unique track IDs against Cuneiform RUNE 252."
         ],
-        "next_action": "Locate Spotify's exact Cuneiform RUNE 252 album and verify all seven part recordings before manifest creation."
+        "next_action": "Locate Spotify's exact Cuneiform RUNE 252 album and verify all seven part recordings before manifest creation.",
+        "track_specific_groups": [
+          {
+            "track": "Part 2 (Group One - Five Trumpets And A Baritone)",
+            "players": [
+              "Kenny Wheeler",
+              "Henry Lowther",
+              "Manfred Schoof",
+              "Tomasz Stanko",
+              "Ted Curson",
+              "John Surman"
+            ],
+            "status": "verified_from_track_subtitle_and_ensemble_roster"
+          },
+          {
+            "track": "Part 4 (Group Two - An Alto Flute And Three Trombones)",
+            "players": [
+              "Geoff Warren",
+              "Malcolm Griffiths",
+              "Eje Thelin",
+              "Conny Bauer"
+            ],
+            "status": "verified_from_track_subtitle_and_ensemble_roster"
+          },
+          {
+            "track": "Part 6 (Group Three - Three Tenors And Two Guitars)",
+            "players": [
+              "Juhanni Aaltonen",
+              "Art Themen",
+              "Matthias Schubert",
+              "John Schröder",
+              "Ed Speight"
+            ],
+            "status": "verified_from_track_subtitle_and_ensemble_roster"
+          }
+        ]
       },
       "prior_blockers": [],
       "prior_next_action": null,
@@ -1804,10 +1840,10 @@
     {
       "album": "Hoarded Dreams",
       "artist": "Graham Collier",
-      "finding": "Cuneiform Bandcamp confirms the seven-part suite, timings, full ensemble credits, and 2007 release date; explicitly describes it as a previously unreleased 1983 live performance. No Spotify album identity or track IDs found.",
+      "finding": "Cuneiform's official Bandcamp page confirms the seven-part suite, its live 1983 performance, the complete 19-player ensemble roster, and release on 2007-01-16. The track subtitles explicitly identify three subgroup mappings: Part 2 = five trumpets plus baritone; Part 4 = alto flute plus three trombones; Part 6 = three tenors plus two guitars. Those unique instrument groups can be mapped to named players from the roster. Parts 1, 3, 5 and 7 do not have sufficiently explicit player assignments in the public page; no ensemble-wide credits are copied to those tracks.",
       "source": "https://cuneiformrecords.bandcamp.com/album/hoarded-dreams",
-      "status": "metadata_verified_spotify_unresolved",
-      "remaining": "Locate Spotify RUNE 252 identity and verify seven unique track IDs; check later editions for additions.",
+      "status": "seven_part_programme_and_three_track_specific_groups_verified",
+      "remaining": "Obtain liner notes or a reliable session report identifying track-level players for Parts 1, 3, 5 and 7; pin exact 1983 concert date/venue if available; resolve Spotify identity if any.",
       "sources": [
         "https://cuneiformrecords.bandcamp.com/album/hoarded-dreams"
       ],
