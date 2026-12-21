@@ -1,0 +1,108 @@
+name: Build Four-Album Pilot Catalogue
+on:
+  pull_request:
+    paths:
+      - "data/pilot-albums.json"
+      - "data/pilot-wikipedia-seeds.txt"
+      - "scripts/build_pilot_catalog.py"
+      - "scripts/ingest_wikipedia_album_metadata.py"
+      - "scripts/collect_wikipedia_album_metadata.py"
+      - "scripts/export_site.py"
+      - "scripts/split_site_catalog.py"
+      - ".github/workflows/pilot-catalog.yml"
+  workflow_dispatch:
+    inputs:
+      publish_to_branch:
+        description: "Archive the existing shards and replace the branch's site catalogue with the audited 25-track pilot"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: four-album-pilot
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run repository tests
+        run: python -m unittest discover -s tests -v
+      - name: Build isolated pilot database from original album tracklists
+        run: python scripts/build_pilot_catalog.py --manifest data/pilot-albums.json --db data/pilot.sqlite3
+      - name: Collect Wikipedia album and track evidence
+        run: |
+          mkdir -p artifacts
+          python scripts/collect_wikipedia_album_metadata.py --input data/pilot-wikipedia-seeds.txt --delay 1 --output artifacts/pilot-wikipedia.jsonl
+          python -m scripts.ingest_wikipedia_album_metadata --db data/pilot.sqlite3 --input artifacts/pilot-wikipedia.jsonl --output artifacts/pilot-wikipedia-review.json
+      - name: Enrich linked musician identities and life dates
+        run: python scripts/enrich_wikidata.py --db data/pilot.sqlite3 --batch-size 80
+      - name: Export only the isolated pilot database
+        run: python scripts/export_site.py --db data/pilot.sqlite3 --out artifacts/pilot-recordings.json --include-candidates
+      - name: Enforce pilot scope and inventory
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("data/pilot-albums.json").read_text(encoding="utf-8"))
+          records = json.loads(Path("artifacts/pilot-recordings.json").read_text(encoding="utf-8"))
+          expected = manifest["expected_track_count"]
+          if len(records) != expected:
+              raise SystemExit(f"Expected exactly {expected} distinct recording rows; export contains {len(records)}.")
+          ids = [r["id"] for r in records]
+          if len(ids) != len(set(ids)):
+              raise SystemExit("Duplicate recording IDs in pilot export.")
+          titles = {r["title"].casefold() for r in records}
+          missing = [t for album in manifest["albums"] for t in album["tracks"] if t.casefold() not in titles]
+          if missing:
+              raise SystemExit(f"Expected pilot track titles missing from export: {missing}")
+          print(f"Validated {len(records)} recording rows from the isolated pilot database.")
+          PY
+      - name: Publish review evidence as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: four-album-pilot-review
+          path: |
+            artifacts/pilot-recordings.json
+            artifacts/pilot-wikipedia.jsonl
+            artifacts/pilot-wikipedia-review.json
+            data/pilot.sqlite3
+          if-no-files-found: error
+          retention-days: 30
+      - name: Archive existing site shards and switch this branch to the pilot
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_to_branch == true
+        run: |
+          set -euo pipefail
+          mkdir -p archive/catalog-pre-pilot
+          if [ -d src/catalog-shards ] && [ -z "$(find archive/catalog-pre-pilot -maxdepth 1 -name 'recordings-*.json' -print -quit)" ]; then
+            cp -a src/catalog-shards/recordings-*.json archive/catalog-pre-pilot/
+          fi
+          python scripts/split_site_catalog.py --input artifacts/pilot-recordings.json --output-dir src/catalog-shards --manifest src/data.ts --max-bytes 33554432
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          records = json.loads(Path("artifacts/pilot-recordings.json").read_text(encoding="utf-8"))
+          if len(records) != 25:
+              raise SystemExit("Refusing branch switch: pilot export is not exactly 25 records.")
+          archive = sorted(Path("archive/catalog-pre-pilot").glob("recordings-*.json"))
+          if len(archive) != 4:
+              raise SystemExit(f"Refusing branch switch: expected all four original shards in archive; found {len(archive)}.")
+          archived_count = sum(len(json.loads(p.read_text(encoding="utf-8"))) for p in archive)
+          if archived_count < 1:
+              raise SystemExit("Refusing branch switch: archived catalogue appears empty.")
+          print(f"Archived {archived_count} original records in {len(archive)} untouched source shards.")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A archive/catalog-pre-pilot src/catalog-shards src/data.ts
+          git commit -m "Switch branch site catalogue to four-album pilot"
+          git push
