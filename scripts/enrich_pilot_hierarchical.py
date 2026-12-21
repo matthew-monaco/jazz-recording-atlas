@@ -168,9 +168,13 @@ def fetch_rvg_session(session, url, album):
         missing=[x for x in album["tracks"] if x not in canonical_tracks]
         raise RuntimeError("Rudy Van Gelder session tracklist did not confirm all pilot tracks: "+", ".join(missing))
     corroboration=None
+    corroboration_error=None
     for source in album.get("corroborating_sources",[]):
         if source.get("source_id")=="jazzdisco":
-            corroboration=fetch_jazzdisco_confirmation(session,source["url"],album)
+            try:
+                corroboration=fetch_jazzdisco_confirmation(session,source["url"],album)
+            except Exception as exc:
+                corroboration_error=f"{source['url']}: {type(exc).__name__}: {exc}"
             break
     label_parts=label_number.split()
     catalog_number=label_parts[-1] if len(label_parts)>1 else None
