@@ -113,18 +113,37 @@ class ExportSearchMetadataTests(unittest.TestCase):
                         ("s-archive","Blue Note archive","publication","https://example.test/archive.pdf"))
         self.db.execute("UPDATE recording SET earliest_release_date=?,earliest_release_precision=? WHERE id=?",
                         ("1958","year","r-1"))
-        for sid,value in (("s-mb","1958"),("s-archive","1959-01")):
+        for sid,value,locator in (("s-mb","1958","release-track:1:1"),
+                                  ("s-archive","1959-01","Original issue catalogue")):
             self.db.execute("""INSERT INTO source_assertion
                 (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                  source_locator,confidence,assertion_status,notes)
                 VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
                 ("sa-"+sid,"recording","r-1","earliest_release_date",value,sid,
-                 "https://example.test/","Original release date","medium","candidate",
+                 "https://example.test/",locator,"medium","candidate",
                  "Unresolved original issue date."))
         recording=export_catalog(self.db)[0]
         self.assertIsNone(recording["earliestReleaseDate"]["value"])
         self.assertEqual(recording["earliestReleaseDate"]["precision"],"unknown")
         self.assertEqual(len([e for e in recording["fieldEvidence"] if e["field"]=="earliest_release_date"]),2)
+
+
+    def test_later_reissues_do_not_make_earliest_release_date_ambiguous(self):
+        self.db.execute("INSERT INTO source(id,name,source_type,url) VALUES(?,?,?,?)",
+                        ("s-mb","MusicBrainz","database","https://musicbrainz.org/"))
+        self.db.execute("UPDATE recording SET earliest_release_date=?,earliest_release_precision=? WHERE id=?",
+                        ("1959","year","r-1"))
+        for sid,value in (("1959","1959"),("1961","1961"),("1993","1993")):
+            self.db.execute("""INSERT INTO source_assertion
+                (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                 source_locator,confidence,assertion_status,notes)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                ("sa-"+sid,"recording","r-1","earliest_release_date",value,"s-mb",
+                 "https://musicbrainz.org/","release-track:1:1","medium","candidate",
+                 "Release appearance date."))
+        recording=export_catalog(self.db)[0]
+        self.assertEqual(recording["earliestReleaseDate"]["value"],"1959")
+        self.assertEqual(recording["earliestReleaseDate"]["precision"],"year")
 
     def test_group_artist_credit_exports_as_group_not_personnel(self):
         self.db.execute(
