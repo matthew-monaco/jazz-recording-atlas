@@ -215,6 +215,12 @@
           "source_notes": "The official album listing gives Saeta as 5:35; MusicBrainz original release duration was 5:00.",
           "notes": "The same original-album track is listed at 5:35 on the official Apple Music edition; used to verify the matching Spotify performance."
         }
+      },
+      "spotify_duration_tolerance_by_track": {
+        "Saeta": {
+          "tolerance_ms": 40000,
+          "reason": "The pinned original-album Spotify embed has the exact track title and artist at original LP track position 4; its duration is 35.5 seconds longer than the MusicBrainz release-track length."
+        }
       }
     },
     {
@@ -259,23 +265,8 @@
       "musicbrainz_release_note": "Original US Columbia mono LP, CL 1193; six-track original program.",
       "spotify_album_id": "56I4vUYWQ4aXLiyfo8XuZv",
       "spotify_title_aliases": {
-        "Dr. Jackle": [
-          "Dr. Jackle (feat. John Coltrane, Cannonball Adderley, Red Garland, Paul Chambers & Philly Joe Jones)"
-        ],
         "Sid's Ahead": [
-          "Sid's Ahead (feat. John Coltrane, Cannonball Adderley, Red Garland, Paul Chambers & Philly Joe Jones)"
-        ],
-        "Two Bass Hit": [
-          "Two Bass Hit (feat. John Coltrane, Cannonball Adderley, Red Garland, Paul Chambers & Philly Joe Jones)"
-        ],
-        "Milestones": [
-          "Milestones (feat. John Coltrane, Cannonball Adderley, Red Garland, Paul Chambers & Philly Joe Jones)"
-        ],
-        "Billy Boy": [
-          "Billy Boy (feat. John Coltrane, Cannonball Adderley, Red Garland, Paul Chambers & Philly Joe Jones)"
-        ],
-        "Straight, No Chaser": [
-          "Straight, No Chaser (feat. John Coltrane, Cannonball Adderley, Red Garland, Paul Chambers & Philly Joe Jones)"
+          "Sid's Ahead (feat. John Coltrane, Cannonball Adderley, Red Garland, Paul Chambers & Philly Joe Jones) - Mono Version"
         ]
       },
       "tracks": [
@@ -286,7 +277,13 @@
         "Billy Boy",
         "Straight, No Chaser"
       ],
-      "musicbrainz_release_id": "0c21218a-04cc-4135-a445-1d0dbef08ddb"
+      "musicbrainz_release_id": "0c21218a-04cc-4135-a445-1d0dbef08ddb",
+      "spotify_duration_tolerance_by_track": {
+        "Sid's Ahead": {
+          "tolerance_ms": 15000,
+          "reason": "The pinned original mono-album Spotify embed has the exact track at original LP track position 2 with matching artist credit; its duration is 10.6 seconds longer than the MusicBrainz release-track length."
+        }
+      }
     }
   ],
   "retry_of": "batch-0033"
