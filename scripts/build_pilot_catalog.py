@@ -30,7 +30,7 @@ def live_release_title(title):
     markers=("jazz on a summer s day","at newport","newport jazz festival",
              "at the village vanguard","village vanguard","at carnegie hall",
              "at the lighthouse","at the half note")
-    return bool(re.search(r"\\blive\\b",value)) or any(marker in value for marker in markers)
+    return bool(re.search(r"\blive\b",value)) or any(marker in value for marker in markers)
 
 
 def norm(value: str | None) -> str:
