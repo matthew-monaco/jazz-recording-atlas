@@ -37,6 +37,21 @@ def release_artist_names(credits: list[dict[str, Any]]) -> list[str]:
     ]
 
 
+def lookup_release(client: MusicBrainzClient, mbid: str) -> dict[str, Any]:
+    """Use the MusicBrainz release lookup endpoint, respecting its request interval."""
+    wait = client.pause - (time.monotonic() - client.last_request)
+    if wait > 0:
+        time.sleep(wait)
+    response = client.session.get(
+        "https://musicbrainz.org/ws/2/release/" + mbid,
+        params={"inc": "recordings+media+labels+artist-credits", "fmt": "json"},
+        timeout=45,
+    )
+    client.last_request = time.monotonic()
+    response.raise_for_status()
+    return response.json()
+
+
 def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str, Any]:
     title, artist = album["album"], album["artist"]
     result = client.get("release", {
@@ -64,10 +79,7 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
         str(x.get("id") or ""),
     ))
     selected = candidates[0]
-    detail = client.get("release", {
-        "inc": "recordings+media+labels+artist-credits",
-        "id": selected["id"],
-    })
+    detail = lookup_release(client, str(selected["id"]))
     if detail.get("id") != selected.get("id"):
         raise RuntimeError(f"MusicBrainz release lookup did not return expected ID for {title}.")
     return detail
