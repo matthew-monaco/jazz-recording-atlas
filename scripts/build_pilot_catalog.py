@@ -388,6 +388,22 @@ def release_tracks(release: dict[str, Any]) -> list[dict[str, Any]]:
     return rows
 
 
+def release_track_duration_ms(row: dict[str, Any] | None) -> int | None:
+    """Prefer the exact release-track length; fall back to recording length."""
+    if not row:
+        return None
+    track = row.get("track") or {}
+    recording = row.get("recording") or {}
+    for value in (track.get("length"), recording.get("length")):
+        try:
+            duration = int(value) if value is not None else 0
+        except (TypeError, ValueError):
+            continue
+        if duration > 0:
+            return duration
+    return None
+
+
 def ensure_recording(db: sqlite3.Connection, recording: dict[str, Any]) -> str:
     mbid = str(recording["id"])
     rid = stable_id("recording", mbid)
@@ -634,9 +650,7 @@ def main() -> None:
                     rid = ensure_recording(db, recording)
                 db.execute("UPDATE recording SET canonical_title=? WHERE id=?", (expected_title, rid))
                 if original_release_id:
-                    track_length=((row or {}).get("track") or {}).get("length")
-                    recording_length=(recording or {}).get("length")
-                    original_track_duration=track_length or recording_length
+                    original_track_duration=release_track_duration_ms(row)
                     # Keep the canonical recording duration populated from the exact
                     # selected release track when MusicBrainz omits recording.length.
                     if original_track_duration:
