@@ -4940,7 +4940,98 @@
       "artist": "Jan Garbarek",
       "album": "Dis",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Dis",
+          "artist": "Jan Garbarek",
+          "country": "Germany",
+          "year": 1977,
+          "label": "ECM",
+          "catalog_number": "ECM 1093",
+          "format": "12-inch LP",
+          "evidence": [
+            "https://ecmrecords.com/product/dis-jan-garbarek/",
+            "https://www.soundohm.com/product/dis-cd",
+            "https://www.jazzdisco.org/ecm-records/catalog-1000-series/"
+          ],
+          "note": "Original ECM 1093 LP, released May 1, 1977; recorded December 1976 at Talent Studios, Oslo. The six tracks are all Jan Garbarek compositions. Ralph Towner plays guitars; Den Norske Messingsekstett appears on 'Skygger'; windharp is heard on 'Vandrere', 'Viddene' and 'Dis'."
+        },
+        "original_programme": {
+          "count": 6,
+          "source": "https://ecmrecords.com/product/dis-jan-garbarek/",
+          "tracks": [
+            {
+              "title": "Vandrere",
+              "duration": "13:37",
+              "composer": "Jan Garbarek"
+            },
+            {
+              "title": "Krusning",
+              "duration": "5:36",
+              "composer": "Jan Garbarek"
+            },
+            {
+              "title": "Viddene",
+              "duration": "5:36",
+              "composer": "Jan Garbarek"
+            },
+            {
+              "title": "Skygger",
+              "duration": "10:06",
+              "composer": "Jan Garbarek"
+            },
+            {
+              "title": "Yr",
+              "duration": "5:55",
+              "composer": "Jan Garbarek"
+            },
+            {
+              "title": "Dis",
+              "duration": "7:52",
+              "composer": "Jan Garbarek"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://ecmrecords.com/product/dis-jan-garbarek/",
+          "recording_date": "1976-12",
+          "recording_location": "Talent Studios, Oslo, Norway",
+          "members": [
+            {
+              "name": "Jan Garbarek",
+              "instrument": "tenor saxophone, soprano saxophone, wood flute"
+            },
+            {
+              "name": "Ralph Towner",
+              "instrument": "12-string guitar, classical guitar, windharp"
+            },
+            {
+              "name": "Den Norske Messingsekstett",
+              "instrument": "brass ensemble (track 4)"
+            }
+          ],
+          "note": "Windharp was built by Sverre Larssen and recorded by Jan Erik Kongshaug; it is played by the wind, not an additional instrumental performer."
+        },
+        "spotify": {
+          "status": "one exact Spotify track found; album URI and five remaining track IDs not yet verified",
+          "verified_track_example": {
+            "title": "Dis",
+            "track_id": "3HmmINH0CojUDrmJOzD1ug",
+            "url": "https://open.spotify.com/track/3HmmINH0CojUDrmJOzD1ug"
+          },
+          "evidence": [
+            "https://open.spotify.com/track/3HmmINH0CojUDrmJOzD1ug"
+          ],
+          "note": "Spotify track page identifies the title track on the 1977 album Dis. Need exact album URI and remaining five unique IDs; don't use the 2013 ECM Selected Signs compilation as the album."
+        },
+        "blockers": [
+          "Pin exact MusicBrainz original ECM 1093 release identity.",
+          "Verify six unique Spotify track IDs against the original ECM 1093 track sequence."
+        ],
+        "next_action": "Find exact Spotify album URI and map the remaining five tracks."
+      }
     },
     {
       "queue_position": 48,
