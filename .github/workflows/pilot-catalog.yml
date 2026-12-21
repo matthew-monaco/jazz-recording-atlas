@@ -17,8 +17,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: four-album-pilot
-  cancel-in-progress: false
+  group: four-album-pilot-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
