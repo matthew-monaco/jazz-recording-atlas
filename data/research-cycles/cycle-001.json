@@ -1109,14 +1109,15 @@
             "https://www.jazzdisco.org/nat-king-cole/catalog/",
             "https://www.worldradiohistory.com/Archive-All-Music/Billboard/50s/1957/Billboard%201957-01-12.pdf#page=21",
             "https://www.qobuz.com/us-en/album/after-midnight-nat-king-cole/ao7gy7nx6uivb",
-            "https://musicbrainz.org/release/ca97bae2-ab27-4a69-b043-da1eda2973eb"
+            "https://musicbrainz.org/release/d0bb4132-3bee-4f68-8fb5-18419a27ef87",
+            "https://musicbrainz.org/label/abea2d3e-eabf-4480-ab24-9382dd642c73?page=14"
           ],
-          "note": "Capitol W-782 original 12-track LP. Billboard's January 1957 Capitol advertisement supports a 1957 issue; Jazzdisco/MusicBrainz catalogue metadata carries 1956, so preserve the conflict until the original label date is pinned. Recording sessions are in 1956.",
-          "musicbrainz_release_id": "ca97bae2-ab27-4a69-b043-da1eda2973eb"
+          "note": "Exact original US Capitol W-782 12-inch LP is confirmed as a 1957 release in the Capitol MusicBrainz label discography; exact release MBID d0bb4132-3bee-4f68-8fb5-18419a27ef87. Recording sessions are in 1956; do not confuse session year with issue year.",
+          "musicbrainz_release_id": "d0bb4132-3bee-4f68-8fb5-18419a27ef87"
         },
         "original_programme": {
           "count": 12,
-          "source": "https://www.jazzdisco.org/nat-king-cole/catalog/",
+          "source": "https://musicbrainz.org/release/d0bb4132-3bee-4f68-8fb5-18419a27ef87",
           "corroborating_sources": [
             "https://open.spotify.com/embed/album/30S26T1LJHuWoMl8xb6Wl4",
             "https://www.apple.com/music/"
@@ -1195,7 +1196,7 @@
               "guest_personnel": "Harry 'Sweets' Edison, trumpet"
             }
           ],
-          "note": "Original Capitol W-782 12-track LP programme only. Expanded 1999 Capitol Jazz 18-track CD adds five same-session master performances plus one alternate take; later 22-track compilation appears to add four separate quartet-session recordings, but exact edition identity is not yet verified."
+          "note": "Original 1957 W-782 12-track LP sequence; preserve exact original release track names/order and track durations separately from remastered digital variants."
         },
         "personnel": {
           "source": "https://www.jazzdisco.org/nat-king-cole/catalog/",
@@ -1659,26 +1660,26 @@
     {
       "album": "After Midnight",
       "artist": "Nat King Cole",
-      "finding": "MusicBrainz identifies the original 1956 Capitol 12-inch vinyl release (SM-11796) as a 12-track album. It separately identifies the 1999 Capitol Jazz 'After Midnight: The Complete Session' CD (catalogue 5166154) as an 18-track edition: the original 12 plus five additional master performances from the same 1956 sessions and one alternate take of 'You're Looking at Me'. The later 22-track Spotify compilation 4LUiF4ujuvWnBpyhBBxhGe adds four quartet-session recordings beyond those 18; it is a compilation/reissue presentation, not the original album. Spotify's 12-track candidate 30S26T1LJHuWoMl8xb6Wl4 matches the original programme sequence.",
+      "finding": "MusicBrainz Capitol label discography pins the exact original US Capitol W-782 12-inch LP as a 1957 release with 12 tracks; exact original-release MBID is d0bb4132-3bee-4f68-8fb5-18419a27ef87. The MusicBrainz release page includes the original track order, durations, and extensive track-level performer/composer credits. The 1999 Capitol Jazz Complete Session is a distinct 18-track edition (original 12 plus five additional same-session masters and one alternate take). A separate 22-track Spotify compilation candidate appears to add four quartet-session performances beyond those 18; its exact edition identity still needs track-by-track confirmation.",
       "source": "https://open.spotify.com/embed/album/30S26T1LJHuWoMl8xb6Wl4",
-      "status": "original_and_expanded_release_identities_verified",
-      "remaining": "Use exact MBIDs to ingest original 12-track release and 1999 18-track expansion, then link the six extra recordings to their 1999 release appearance and the four quartet tracks only to the later 22-track compilation. Resolve Spotify track IDs without conflating the three edition identities.",
+      "status": "original_1957_W782_release_identity_and_12_track_programme_verified",
+      "remaining": "Use the exact W-782 MBID and MusicBrainz track-level date/credit relationships to create the original release manifest; reconcile composer relationship anomalies and per-track session dates against Jazzdisco/Capitol evidence; compare 1999 18-track and later 22-track editions.",
       "sources": [
         "https://www.allmusic.com/album/release/after-midnight-mr0001355539",
         "https://www.elusivedisc.com/nat-king-cole-after-midnight-the-complete-session-cd/",
         "https://propermusic.com/products/natkingcole-thecompleteaftermidnightsessions",
         "https://open.spotify.com/embed/album/30S26T1LJHuWoMl8xb6Wl4",
         "https://open.spotify.com/album/4LUiF4ujuvWnBpyhBBxhGe",
-        "https://musicbrainz.org/release/ca97bae2-ab27-4a69-b043-da1eda2973eb",
         "https://musicbrainz.org/release/e97a8a47-e4b0-3487-b8f3-50e235b21883",
-        "https://musicbrainz.org/label/abea2d3e-eabf-4480-ab24-9382dd642c73?page=14"
+        "https://musicbrainz.org/label/abea2d3e-eabf-4480-ab24-9382dd642c73?page=14",
+        "https://musicbrainz.org/release/d0bb4132-3bee-4f68-8fb5-18419a27ef87"
       ],
-      "musicbrainz_original_release_id": "ca97bae2-ab27-4a69-b043-da1eda2973eb",
+      "musicbrainz_original_release_id": "d0bb4132-3bee-4f68-8fb5-18419a27ef87",
       "musicbrainz_expanded_release_ids": [
         "e97a8a47-e4b0-3487-b8f3-50e235b21883"
       ],
       "original_programme_track_count": 12,
-      "original_release_year": 1956
+      "original_release_year": 1957
     },
     {
       "album": "Eugene (1989)",
