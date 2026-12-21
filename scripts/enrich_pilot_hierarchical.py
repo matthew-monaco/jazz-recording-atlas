@@ -64,7 +64,14 @@ def personnel_lines(wikitext):
             if not match: continue
             name,instrument=match.group(1).strip(" *"),match.group(2).strip()
             if not name or not instrument: continue
-            if any(x in instrument.casefold() for x in ("producer","engineer","photography","liner notes","mastering")): continue
+            instrument_terms = (
+                "trumpet","cornet","flugelhorn","saxophone","trombone","tuba","clarinet",
+                "flute","piccolo","piano","organ","keyboard","guitar","bass","drum",
+                "percussion","vibraphone","marimba","violin","viola","cello","harp",
+                "harmonica","banjo","mandolin","accordion","vocal","voice","strings",
+            )
+            if not any(term in instrument.casefold() for term in instrument_terms): continue
+            if any(x in instrument.casefold() for x in ("producer","engineer","photography","liner notes","mastering","reissue","design","artwork","supervision","coordination","records","compact disc","vinyl record")): continue
             scope_match=re.search(r"\s+(except on|on)\s+(.+)$",instrument,re.I)
             applicability=(scope_match.group(1)+" "+scope_match.group(2)).strip() if scope_match else None
             clean_instrument=instrument[:scope_match.start()].strip() if scope_match else instrument
