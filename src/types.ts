@@ -32,6 +32,13 @@ export type ReleaseAppearance = {
   labels?: { name: string; catalogNumber?: string | null; discogsLabelId?: string | null; source?: string | null }[];
   identifiers?: { type: string; value: string; description?: string | null; source?: string | null }[];
   genres?: string[]; styles?: string[];
+  releaseFamilyId?: string | null; releaseFamilyTitle?: string | null;
+  releaseFamilyOriginalReleaseId?: string | null;
+  releaseFamilyStatus?: "verified" | "candidate" | "disputed" | null;
+  releaseFamilyMemberStatus?: "verified" | "candidate" | "disputed" | null;
+  releaseFamilyEditionType?: "original" | "reissue" | "remaster" | "expanded" | "anniversary" | "compilation" | "other" | null;
+  releaseFamilySource?: string | null; releaseFamilySourceUrl?: string | null;
+  releaseFamilySourceLocator?: string | null;
   discNumber: number; trackNumber: number; trackTitle: string; durationSeconds: number | null;
 };
 
