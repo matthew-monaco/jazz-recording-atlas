@@ -3,6 +3,7 @@ import unittest
 from scripts.build_pilot_catalog import (
     artist_credit_matches,
     find_recording,
+    live_release_title,
     norm,
     release_tracks,
 )
@@ -35,6 +36,10 @@ class PilotCatalogTests(unittest.TestCase):
         rows = release_tracks(release)
         self.assertEqual([(r["title"], r["disc"], r["number"]) for r in rows],
                          [("So What", 1, 1), ("Freddie Freeloader", 1, 2)])
+
+    def test_compilation_title_alone_does_not_imply_live_performance(self):
+        self.assertFalse(live_release_title("Jazz on a Summer's Day"))
+        self.assertTrue(live_release_title("Live at Newport 1958"))
 
     def test_recording_fallback_requires_exact_title_artist_and_year(self):
         payload = {"recordings": [
