@@ -184,7 +184,7 @@ jobs:
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/catalog-shards src/data.ts data/album-pipeline
+          git add src/catalog-shards src/data.ts data/album-pipeline/state.json data/album-pipeline/queue.json data/album-pipeline/batch-*.json data/album-pipeline/spotify-matches.json data/album-pipeline/failures
           git commit -m "Publish ${{ steps.select.outputs.batch_id }} jazz album batch"
           git push origin HEAD:main
 
