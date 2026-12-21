@@ -371,16 +371,12 @@ def main():
             'Section-level personnel, session and track mapping evidence; article revision and locator retained.')""")
         db.execute("""INSERT OR IGNORE INTO source
             (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
-            VALUES('time-out-booklet','Time Out 50th Anniversary booklet','publication',?,NULL,NULL,
-            'Alfred Music Publishing; bibliographic source used for factual session dates.',
-            'Track-specific recording dates cross-checked against the album personnel roster.')""",
-            ("https://www.elargonauta.com/media/pdf/Muestra_86274_1.pdf",))
         db.execute("""INSERT OR IGNORE INTO source
             (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
             VALUES('jazzdisco','Jazzdisco sessionographies','discography',?,NULL,NULL,
             'Jazzdisco; sessionography reference.',
-            'Van Gelder Studio session date, personnel, takes and original issue references.')""",
-            ("https://www.jazzdisco.org/van-gelder-studio/discography-1958/",))
+            'Specialist sessionographies for track-by-track recording dates, personnel, takes and original issue references.')""",
+            ("https://www.jazzdisco.org/",))
         db.execute("""INSERT OR IGNORE INTO source
             (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
             VALUES('milesdavis_official','Miles Davis Official Site','official_site',?,NULL,NULL,
