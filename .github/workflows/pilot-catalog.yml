@@ -47,20 +47,55 @@ jobs:
       - name: Verify GitHub runner connectivity to MusicBrainz Web Service v2
         run: |
           python - <<'PY'
+          import datetime
+          import email.utils
           import time
           import requests
-          response = requests.get(
-              "https://musicbrainz.org/ws/2/artist",
-              params={"query": 'artist:"Miles Davis"', "limit": 1, "fmt": "json"},
-              headers={"User-Agent": "JazzRecordingAtlas/0.1 (https://github.com/matthew-monaco/jazz-recording-atlas)"},
-              timeout=30,
-          )
-          response.raise_for_status()
-          payload = response.json()
-          if not payload.get("artists"):
-              raise SystemExit("MusicBrainz API reachable, but expected artist search returned no results.")
-          print("MusicBrainz Web Service v2 reachable; returned artist:", payload["artists"][0].get("name"))
-          time.sleep(1.1)
+
+          url = "https://musicbrainz.org/ws/2/artist"
+          headers = {"User-Agent": "JazzRecordingAtlas/0.3 (https://github.com/matthew-monaco/jazz-recording-atlas)"}
+          last_error = None
+          for attempt in range(6):
+              try:
+                  response = requests.get(
+                      url,
+                      params={"query": 'artist:"Miles Davis"', "limit": 1, "fmt": "json"},
+                      headers=headers,
+                      timeout=30,
+                  )
+                  if response.status_code in (429, 503):
+                      retry_after = response.headers.get("Retry-After")
+                      wait = None
+                      if retry_after:
+                          try:
+                              wait = float(retry_after)
+                          except ValueError:
+                              try:
+                                  wait = max(0, email.utils.parsedate_to_datetime(retry_after).timestamp() - time.time())
+                              except (TypeError, ValueError, OverflowError):
+                                  wait = None
+                      wait = min(90, wait if wait is not None else 5 * (2 ** attempt))
+                      last_error = RuntimeError(f"MusicBrainz returned {response.status_code}; retrying after {wait:.1f}s")
+                      if attempt < 5:
+                          print(last_error)
+                          time.sleep(wait)
+                          continue
+                  response.raise_for_status()
+                  payload = response.json()
+                  if not payload.get("artists"):
+                      raise SystemExit("MusicBrainz API reachable, but expected artist search returned no results.")
+                  print("MusicBrainz Web Service v2 reachable; returned artist:", payload["artists"][0].get("name"))
+                  time.sleep(1.1)
+                  break
+              except requests.RequestException as exc:
+                  last_error = exc
+                  if attempt == 5:
+                      raise SystemExit(f"MusicBrainz remained unavailable after retries: {exc}")
+                  wait = min(90, 5 * (2 ** attempt))
+                  print(f"MusicBrainz request failed ({exc}); retrying after {wait:.1f}s")
+                  time.sleep(wait)
+          else:
+              raise SystemExit(f"MusicBrainz remained unavailable after retries: {last_error}")
           PY
       - name: Run repository tests
         run: python -m unittest discover -s tests -v
