@@ -30,7 +30,7 @@ ID_RE = re.compile(r"^[A-Za-z0-9]{22}$")
 
 def norm(value: str) -> str:
     import unicodedata
-    value = unicodedata.normalize("NFKD", value.casefold())
+    value = unicodedata.normalize("NFKD", value.casefold().replace("&", " and "))
     value = "".join(ch for ch in value if not unicodedata.combining(ch))
     return " ".join(re.findall(r"[a-z0-9]+", value))
 
@@ -59,19 +59,23 @@ class ScriptParser(HTMLParser):
 
 def track_objects(value: Any):
     if isinstance(value, dict):
-        uri = value.get("uri") or value.get("link")
-        uri_match = re.search(r"spotify:track:([A-Za-z0-9]{22})", uri) if isinstance(uri, str) else None
-        track_id = value.get("id") or (uri_match.group(1) if uri_match else None)
-        is_track = value.get("type") == "track" or value.get("entityType") == "track" or bool(uri_match)
-        if is_track and isinstance(track_id, str) and ID_RE.fullmatch(track_id) and (value.get("name") or value.get("title")):
+        uri = value.get("uri")
+        track_id = value.get("id")
+        if isinstance(uri, str) and uri.startswith("spotify:track:"):
+            track_id = uri.rsplit(":", 1)[-1]
+        name = value.get("name") or value.get("title")
+        is_track = value.get("type") == "track" or (
+            isinstance(uri, str) and uri.startswith("spotify:track:")
+        )
+        if is_track and isinstance(track_id, str) and ID_RE.fullmatch(track_id) and isinstance(name, str):
             artists = value.get("artists") or value.get("artist") or value.get("subtitle") or []
             if isinstance(artists, str):
                 artists = [{"name": artists}]
-            if isinstance(artists, dict):
+            elif isinstance(artists, dict):
                 artists = [artists]
             yield {
                 "id": track_id,
-                "name": value.get("name") or value.get("title"),
+                "name": name,
                 "artists": artists,
                 "duration_ms": value.get("duration_ms") or value.get("durationMs") or value.get("duration"),
             }
@@ -163,10 +167,10 @@ def main():
                 album_rows.append((release["track_number"], row))
         album_rows.sort(key=lambda x: (x[0] or 999, x[1]["canonical_title"]))
         for position, row in album_rows:
-            title_matches = [x for x in candidates if norm(x["name"]) == norm(row["canonical_title"])]
+            target_title = norm(row["canonical_title"])\n            title_matches = [x for x in candidates if norm(x["name"]) == target_title or norm(x["name"]).startswith(target_title + " remastered")]
             if not title_matches:
                 # Spotify's display may use punctuation/diacritic-normalized title.
-                title_matches = [x for x in candidates if norm(x["name"]).replace(" ", "") == norm(row["canonical_title"]).replace(" ", "")]
+                title_matches = [x for x in candidates if norm(x["name"]).replace(" ", "") == target_title.replace(" ", "") or norm(x["name"]).replace(" ", "").startswith(target_title.replace(" ", "") + "remastered")]
             artist_names = [norm(x.strip()) for x in (row["artist_names"] or "").split(",") if x.strip()]
             compatible = []
             for item in title_matches:
