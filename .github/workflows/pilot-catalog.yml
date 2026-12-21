@@ -93,17 +93,9 @@ jobs:
         run: python scripts/build_pilot_catalog.py --manifest data/pilot-albums.json --db data/pilot.sqlite3
       - name: Import approved track-specific session evidence
         run: python scripts/import_pilot_track_sessions.py --manifest data/pilot-albums.json --research data/pilot-track-sessions.json --db data/pilot.sqlite3
-      - name: Collect Wikipedia sections and citations for the four pilot albums
-        run: python scripts/collect_wikipedia_album_metadata.py --input data/pilot-wikipedia-seeds.txt --output artifacts/pilot-wikipedia.jsonl --delay 1.0
-      - name: Inventory cited source families for tiered follow-up research
-        run: python scripts/audit_wikipedia_source_leads.py --input artifacts/pilot-wikipedia.jsonl --output artifacts/pilot-source-inventory.json
-      - name: Enrich track-specific personnel, session dates and composer evidence
-        run: python scripts/enrich_pilot_hierarchical.py --manifest data/pilot-albums.json --db data/pilot.sqlite3 --report artifacts/pilot-hierarchical-research.json --pause 1.1
-      - name: Add other release appearances for verified recording identities
-        run: python scripts/ingest_release_history.py --db data/pilot.sqlite3 --recording-limit 30 --release-limit 100 --pause 1.1
       - name: Export only the isolated pilot database
         run: python scripts/export_site.py --db data/pilot.sqlite3 --out artifacts/pilot-recordings.json --include-candidates
-      - name: Inventory MusicBrainz-first pilot coverage
+      - name: Inventory first-pass pilot coverage
         run: |
           mkdir -p artifacts
           python - <<'PY'
@@ -122,7 +114,7 @@ jobs:
               "exportedTracks": len(records),
               "albums": [],
               "totals": {},
-              "notes": "This is the MusicBrainz-first pass plus approved session-map data. Missing fields are reported, not silently fabricated or used to block the website preview."
+              "notes": "This is the MusicBrainz first pass plus approved track-specific session evidence. Secondary-source research is deferred to the field-specific missing-metadata queue."
           }
           fields = {
               "duration": lambda r: bool(r.get("durationSeconds")),
@@ -152,6 +144,8 @@ jobs:
               json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
           print(json.dumps(report, ensure_ascii=False, indent=2))
           PY
+      - name: Build bounded, field-specific missing-metadata queue
+        run: python scripts/missing_metadata.py --input artifacts/pilot-recordings.json --out artifacts/missing-metadata-queue.json --field-timeout 15 --track-timeout 45
       - name: Publish review evidence as workflow artifacts
         if: always() && hashFiles('artifacts/pilot-recordings.json') != ''
         uses: actions/upload-artifact@v4
@@ -160,9 +154,7 @@ jobs:
           path: |
             artifacts/pilot-recordings.json
             artifacts/pilot-musicbrainz-inventory.json
-            artifacts/pilot-wikipedia.jsonl
-            artifacts/pilot-source-inventory.json
-            artifacts/pilot-hierarchical-research.json
+            artifacts/missing-metadata-queue.json
             data/pilot.sqlite3
             data/pilot-track-sessions.json
           if-no-files-found: error
