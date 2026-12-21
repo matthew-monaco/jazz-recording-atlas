@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Import reviewed, track-specific session mappings from the pilot research ledger."""
+from __future__ import annotations
+import argparse, json, re, sqlite3, unicodedata
+from pathlib import Path
+from scripts.ingest_musicbrainz import stable_id
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def norm(value: str) -> str:
+    value = unicodedata.normalize("NFKD", str(value or "")).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--manifest",default=str(ROOT/"data/pilot-albums.json"))
+    parser.add_argument("--research",default=str(ROOT/"data/pilot-track-sessions.json"))
+    parser.add_argument("--db",default=str(ROOT/"data/pilot.sqlite3"))
+    args=parser.parse_args()
+    manifest=json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    research=json.loads(Path(args.research).read_text(encoding="utf-8"))
+    db=sqlite3.connect(args.db); db.row_factory=sqlite3.Row
+    try:
+        db.execute("PRAGMA foreign_keys=ON")
+        album_map={a["album"]:a for a in manifest["albums"]}
+        pilot_recording_ids=set()
+        for album in manifest["albums"]:
+            original=album.get("original_release")
+            if original:
+                rid=stable_id("pilot-original-release",f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}")
+                rel=db.execute("SELECT id FROM release WHERE id=?",(rid,)).fetchone()
+            else:
+                rel=db.execute("SELECT id FROM release WHERE musicbrainz_release_id=?",(album["musicbrainz_release_id"],)).fetchone()
+            if not rel:
+                raise RuntimeError(f"{album['album']}: exact pilot release not found in isolated database")
+            tracks=db.execute("SELECT id,recording_id,track_title,track_number FROM release_track WHERE release_id=? ORDER BY disc_number,track_number",(rel["id"],)).fetchall()
+            expected=album["tracks"]
+            for i,title in enumerate(expected,1):
+                found=next((t for t in tracks if norm(t["track_title"])==norm(title)),None)
+                if not found:
+                    aliases=album.get("track_title_aliases",{}).get(title,[])
+                    found=next((t for t in tracks if norm(t["track_title"]) in {norm(x) for x in aliases}),None)
+                if not found:
+                    found=next((t for t in tracks if t["track_number"]==i),None)
+                if not found or not found["recording_id"]:
+                    raise RuntimeError(f"{album['album']} / {title}: no safe original-program release-track identity")
+                pilot_recording_ids.add(found["recording_id"])
+        # The Wikipedia article's album-level date range/roster is retained as evidence,
+        # but its earlier broad track links are replaced by track-specific sourced mappings.
+        db.execute("""DELETE FROM recording_session_track
+                      WHERE session_id IN (SELECT id FROM recording_session
+                                           WHERE source_id='wikipedia'
+                                             AND source_locator='Personnel section; album/session scope')""")
+        for rid in pilot_recording_ids:
+            db.execute("""UPDATE recording SET recording_date=NULL,recording_date_precision='unknown',
+                          recording_date_confidence='unknown' WHERE id=?""",(rid,))
+        source_cache={}
+        for album_data in research["albums"]:
+            album=album_map[album_data["album"]]
+            source_name=album_data["source"]
+            source_id=stable_id("pilot-source",source_name)
+            source_cache[source_name]=source_id
+            db.execute("""INSERT INTO source(id,name,source_type,url,notes)
+                           VALUES(?,?,?,?,?)
+                           ON CONFLICT(id) DO UPDATE SET name=excluded.name,source_type=excluded.source_type,
+                             url=excluded.url,notes=excluded.notes""",
+                        (source_id,source_name,album_data["sourceType"],album_data["url"],
+                         "Field-specific source used for track-level session mapping in the four-album pilot."))
+            original=album.get("original_release")
+            if original:
+                release_id=stable_id("pilot-original-release",f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}")
+            else:
+                release_id=db.execute("SELECT id FROM release WHERE musicbrainz_release_id=?",(album["musicbrainz_release_id"],)).fetchone()["id"]
+            release_tracks=db.execute("""SELECT id,recording_id,track_title,track_number FROM release_track
+                                         WHERE release_id=? ORDER BY disc_number,track_number""",(release_id,)).fetchall()
+            for session in album_data["sessions"]:
+                locator=session["locator"]
+                session_id=stable_id("curated-session",f"{source_id}:{album['album']}:{session['date']}:{locator}")
+                roster=session["personnel"]
+                db.execute("""INSERT INTO recording_session
+                    (id,source_id,source_url,source_locator,leader,session_date,session_date_precision,
+                     location,venue,label,personnel_raw,notes_raw,report_metadata,confidence,review_status)
+                    VALUES(?,?,?,?,?,?,'day',?,?,?,?,?,?, 'high','candidate')
+                    ON CONFLICT(id) DO UPDATE SET session_date=excluded.session_date,
+                     location=excluded.location,venue=excluded.venue,personnel_raw=excluded.personnel_raw,
+                     notes_raw=excluded.notes_raw,confidence='high',review_status='candidate'""",
+                    (session_id,source_id,album_data["url"],locator,session["leader"],session["date"],
+                     session.get("location"),session.get("venue"),None,json.dumps(roster,ensure_ascii=False),
+                     json.dumps([{"source":album_data["source"],"locator":locator,
+                                  "corroboratingUrl":album_data.get("corroboratingUrl")}],ensure_ascii=False),
+                     json.dumps({"researchVersion":research["version"],"album":album["album"]},ensure_ascii=False)))
+                for order,person in enumerate(roster,1):
+                    pname=person["name"]
+                    candidates=db.execute("SELECT id,canonical_name FROM person").fetchall()
+                    pid=next((p["id"] for p in candidates if norm(p["canonical_name"])==norm(pname)),None)
+                    if not pid:
+                        alias=db.execute("""SELECT pa.person_id FROM person_alias pa
+                                            WHERE lower(pa.alias)=lower(?) LIMIT 1""",(pname,)).fetchone()
+                        pid=alias["person_id"] if alias else None
+                    db.execute("""INSERT INTO recording_session_personnel
+                        (id,session_id,person_id,person_name,instrument,applicability_text,source_status,display_order)
+                        VALUES(?,?,?,?,?,?,'candidate',?)
+                        ON CONFLICT(id) DO UPDATE SET person_id=excluded.person_id,
+                          applicability_text=excluded.applicability_text""",
+                        (stable_id("curated-session-person",f"{session_id}:{norm(pname)}:{norm(person['instrument'])}"),
+                         session_id,pid,pname,person["instrument"],person.get("applicability"),order))
+                for title in session["tracks"]:
+                    found=next((t for t in release_tracks if norm(t["track_title"])==norm(title)),None)
+                    if not found:
+                        aliases=album.get("track_title_aliases",{}).get(title,[])
+                        found=next((t for t in release_tracks if norm(t["track_title"]) in {norm(x) for x in aliases}),None)
+                    if not found:
+                        position=album["tracks"].index(title)+1
+                        found=next((t for t in release_tracks if t["track_number"]==position),None)
+                    if not found or not found["recording_id"]:
+                        raise RuntimeError(f"{album['album']} / {title}: could not map researched session to recording")
+                    recording_id=found["recording_id"]
+                    track_pos=str(found["track_number"])
+                    db.execute("""INSERT INTO recording_session_track
+                        (id,session_id,recording_id,source_track_title,track_position,source_locator,
+                         match_status,match_rationale)
+                        VALUES(?,?,?,?,?,?,'candidate',?)
+                        ON CONFLICT(id) DO UPDATE SET recording_id=excluded.recording_id,
+                         source_track_title=excluded.source_track_title,match_status='candidate',
+                         match_rationale=excluded.match_rationale""",
+                        (stable_id("curated-session-track",f"{session_id}:{recording_id}"),session_id,
+                         recording_id,title,track_pos,locator,
+                         "Track-to-session assignment is explicitly stated in the cited edition/discography notes; candidate pending editorial review."))
+                    db.execute("""UPDATE recording SET recording_date=?,recording_date_precision='day',
+                                  recording_date_confidence='high' WHERE id=?""",(session["date"],recording_id))
+                    db.execute("""INSERT OR IGNORE INTO source_assertion
+                        (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                         source_locator,confidence,assertion_status,notes)
+                        VALUES(?,?,?,?,?,?,?,?,?,'candidate',?)""",
+                        (stable_id("track-session-date",f"{recording_id}:{session['date']}:{source_id}"),
+                         "recording",recording_id,"recording_date",session["date"],source_id,
+                         album_data["url"],locator,"high",
+                         "Track-specific session assignment from the cited source; distinct from album release date."))
+        db.commit()
+        print(json.dumps({"pilotRecordings":len(pilot_recording_ids),
+                          "curatedSessions":sum(len(a["sessions"]) for a in research["albums"]),
+                          "trackSessionLinks":sum(len(s["tracks"]) for a in research["albums"] for s in a["sessions"]),
+                          "recordingDatesAssigned":len(pilot_recording_ids)},ensure_ascii=False))
+    finally:
+        db.close()
+
+if __name__=="__main__":
+    main()
