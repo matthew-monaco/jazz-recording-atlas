@@ -1547,5 +1547,16 @@
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
       "status": "research_required"
     }
+  ],
+  "researchStatusCounts": {
+    "blocked_identity_validation": 3,
+    "research_required": 196
+  },
+  "nextCandidatePosition": 2,
+  "processingPolicy": [
+    "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
+    "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
+    "Never substitute a reissue, compilation, or expanded digital edition for the original release.",
+    "Keep blocked candidates in this research queue with source evidence and explicit blockers; do not advance them to the publish queue."
   ]
 }
