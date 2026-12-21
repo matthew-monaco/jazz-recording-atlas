@@ -408,12 +408,17 @@ def insert_track_credit(db, recording_id, person_id, person_name, instrument, so
                        source_id="wikipedia", source_status="candidate", confidence="medium",
                        assertion_status="candidate"):
     if not person_id: return False
-    credit_id=stable_id("recording-credit",f"{recording_id}:{person_id}:performer:{person_name}")
+    person_row=db.execute("SELECT musicbrainz_id FROM person WHERE id=?",(person_id,)).fetchone()
+    identity_key=person_row["musicbrainz_id"] if person_row and person_row["musicbrainz_id"] else person_id
+    credit_id=stable_id("recording-credit",f"{recording_id}:{identity_key}:performer")
     role_note=f"Session-inherited: {instrument}"
     db.execute("""INSERT OR IGNORE INTO recording_credit
         (id,recording_id,person_id,credit_type,credited_as,role_note,source_status,display_order)
         VALUES(?,?,?,'performer',?,?,?,100)""",
         (credit_id,recording_id,person_id,person_name,role_note,source_status))
+    if source_status=="verified":
+        db.execute("UPDATE recording_credit SET source_status='verified' WHERE id=? AND source_status!='disputed'",
+                   (credit_id,))
     existing_instrument=db.execute("SELECT id FROM instrument WHERE lower(name)=lower(?)",(instrument,)).fetchone()
     instrument_id=existing_instrument["id"] if existing_instrument else stable_id("instrument",norm(instrument))
     if not existing_instrument:
