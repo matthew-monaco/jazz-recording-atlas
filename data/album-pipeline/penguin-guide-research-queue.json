@@ -10295,21 +10295,196 @@
       "artist": "Roscoe Mitchell",
       "album": "Sound",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Sound",
+          "artist": "Roscoe Mitchell Sextet",
+          "country": "United States",
+          "year": 1966,
+          "label": "Delmark",
+          "catalog_number": "DL-408",
+          "stereo_catalog_number": "DS-408",
+          "format": "12-inch LP",
+          "evidence": [
+            "https://musicbrainz.org/label/342dfc5a-eab6-46eb-81ad-08ec6faa84c6",
+            "https://www.jazzreader.com/city-of-glass-stan-kenton/",
+            "https://www.allmusic.com/album/sound-mw0000613368",
+            "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/67/Down-Beat-1967-06-15.pdf#page=29"
+          ],
+          "note": "Original 1966 Delmark DL-408 mono LP, three tracks. Stereo counterpart DS-408. The 1996 CD expands the original LP by splitting 'Sound' into two takes and adding an alternate 'Ornette'; preserve the original three-track LP programme."
+        },
+        "original_programme": {
+          "count": 3,
+          "source": "https://www.allmusic.com/album/sound-mw0000613368",
+          "tracks": [
+            {
+              "title": "Ornette",
+              "duration": "5:22",
+              "composer": "Roscoe Mitchell"
+            },
+            {
+              "title": "The Little Suite",
+              "duration": "10:20",
+              "composer": "Roscoe Mitchell"
+            },
+            {
+              "title": "Sound",
+              "duration": "21:30",
+              "composer": "Roscoe Mitchell"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.soundamerican.org/issues/roscoe-mitchell/flow-things-roscoe-mitchells-life-music",
+          "recording_dates": [
+            "1966-08-10",
+            "1966-08-26"
+          ],
+          "recording_location": "Sound Studios, Chicago, Illinois, United States",
+          "members": [
+            {
+              "name": "Roscoe Mitchell",
+              "instrument": "alto saxophone, clarinet, flute, recorder"
+            },
+            {
+              "name": "Lester Bowie",
+              "instrument": "trumpet, flugelhorn, harmonica"
+            },
+            {
+              "name": "Maurice McIntyre",
+              "instrument": "tenor saxophone"
+            },
+            {
+              "name": "Lester Lashley",
+              "instrument": "trombone, cello"
+            },
+            {
+              "name": "Malachi Favors",
+              "instrument": "bass"
+            },
+            {
+              "name": "Alvin Fielder",
+              "instrument": "percussion"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "exact Spotify album URI and three unique track IDs not verified",
+          "evidence": [
+            "https://open.spotify.com/search/Roscoe%20Mitchell%20Sextet%20Sound%20Delmark"
+          ],
+          "note": "Apple Music and the original Delmark catalogue confirm the original three-track album; Spotify search did not surface the exact DL-408 release."
+        },
+        "blockers": [
+          "Find exact Spotify album URI and verify three unique track IDs for original Delmark DL-408."
+        ],
+        "next_action": "Resolve Spotify album and track mappings."
+      }
     },
     {
       "queue_position": 99,
       "artist": "Modern Jazz Quartet",
       "album": "The Complete Last Concert",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "The Complete Last Concert",
+          "artist": "Modern Jazz Quartet",
+          "country": "United States",
+          "year": 1988,
+          "label": "Atlantic",
+          "catalog_number": "81976-2",
+          "format": "2×CD",
+          "musicbrainz_release_id": "c47582a5-4c35-43cf-8c48-45039b0e23ce",
+          "musicbrainz_release_url": "https://musicbrainz.org/release/c47582a5-4c35-43cf-8c48-45039b0e23ce",
+          "evidence": [
+            "https://musicbrainz.org/release/c47582a5-4c35-43cf-8c48-45039b0e23ce",
+            "https://www.jazzdisco.org/modern-jazz-quartet/catalog/",
+            "https://www.qobuz.com/us-en/album/the-complete-last-concert-modern-jazz-quartet/0081227819768"
+          ],
+          "note": "Original 1988 US Atlantic 2-CD set 81976-2, 22 tracks. It combines the original 1974 Last Concert album, More from the Last Concert and two further performances; it is not the original 14-track 1974 LP."
+        },
+        "original_programme": {
+          "count": 22,
+          "source": "https://musicbrainz.org/release/c47582a5-4c35-43cf-8c48-45039b0e23ce",
+          "note": "22-track sequence across two discs. The original Last Concert and More From The Last Concert material plus two additional performances are all from the November 25, 1974 Avery Fisher Hall concert."
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/modern-jazz-quartet/catalog/",
+          "recording_date": "1974-11-25",
+          "recording_location": "Avery Fisher Hall, Lincoln Center, New York City, United States",
+          "members": [
+            {
+              "name": "Milt Jackson",
+              "instrument": "vibraphone"
+            },
+            {
+              "name": "John Lewis",
+              "instrument": "piano"
+            },
+            {
+              "name": "Percy Heath",
+              "instrument": "bass"
+            },
+            {
+              "name": "Connie Kay",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "exact Spotify album URI and 22 unique track IDs not verified",
+          "evidence": [
+            "https://open.spotify.com/search/Modern%20Jazz%20Quartet%20The%20Complete%20Last%20Concert"
+          ],
+          "note": "No exact Spotify album surfaced in search. Need track-level validation before using any individual recordings from other MJQ live compilations."
+        },
+        "blockers": [
+          "Verify all 22 unique Spotify track IDs against Atlantic 81976-2 and the concert sequence."
+        ],
+        "next_action": "Resolve Spotify album and track mappings."
+      }
     },
     {
       "queue_position": 100,
       "artist": "Miff Mole",
       "album": "Slippin' Around",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Slippin' Around: Miff Mole, Volume 1",
+          "artist": "Miff Mole",
+          "country": "United Kingdom",
+          "year": 1998,
+          "label": "Frog Records",
+          "catalog_number": "DGF 19",
+          "format": "CD",
+          "evidence": [
+            "https://www.frog-records.co.uk/products/dgf19",
+            "https://www.theshfl.com/album/Slippin-Around-Miff-Mole-Vol-1",
+            "https://www.allmusic.com/album/slippin-around-miff-mole-vol-1-mw0000054189"
+          ],
+          "note": "Exact 1998 Frog CD DGF 19, 26 tracks, spanning 1927–1930. This is a multi-session historical anthology of Miff Mole's Molers, Red and Miff's Stompers, Sophie Tucker accompaniments and Red Nichols Orchestra sides."
+        },
+        "scope": {
+          "track_count": 26,
+          "recording_period": "1927-10 to 1930-10",
+          "source": "https://www.frog-records.co.uk/products/dgf19",
+          "note": "The official Frog Records sequence groups recordings from several ensembles and dates; some tracks are alternate/previously unissued takes. Each needs a master/date/lineup audit."
+        },
+        "blockers": [
+          "Map 26 CD tracks to original matrices, sessions, ensembles and source labels.",
+          "Verify composers and track-specific personnel across the changing 1927–1930 groups.",
+          "Find exact Spotify album and 26 unique track IDs."
+        ],
+        "next_action": "Dedicated early-jazz 26-track matrix research; no partial manifest."
+      }
     },
     {
       "queue_position": 101,
@@ -11010,16 +11185,16 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 105,
+    "research_required": 102,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 5,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 52,
-    "deferred_bulk_research_strategy": 18,
+    "researched_spotify_album_lookup": 54,
+    "deferred_bulk_research_strategy": 19,
     "researched_blocked_duration_validation": 3,
     "researched_blocked_spotify_track_identity": 2
   },
-  "nextCandidatePosition": 98,
+  "nextCandidatePosition": 101,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
