@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build a conservative, provenance-tracked starter catalog from MusicBrainz.
+"""Build a provenance-tracked starter catalog from MusicBrainz.
 
-MusicBrainz recording search provides recording-level artist credits and first
-release dates, but those credits are NOT complete session personnel. Everything
-imported here remains a candidate until independently reviewed.
+Recording artist credits are kept separate from session personnel. Explicit,
+typed MusicBrainz recording-level performer/instrument relationships are
+accepted as sourced personnel credits; their presence does not imply that a
+recording's personnel list is necessarily exhaustive.
 """
 from __future__ import annotations
 
@@ -252,7 +253,7 @@ def import_recording_session_relationships(db: sqlite3.Connection, recording_id:
 
 def import_recording_personnel_relationships(db: sqlite3.Connection, recording_id: str,
                                              recording_data: dict[str, Any]) -> int:
-    """Persist explicit MusicBrainz recording-level performer/instrument relationships as candidates."""
+    """Accept explicit MusicBrainz recording-level performer/instrument relationships as sourced credits."""
     imported=0
     for order,entry in enumerate(recording_personnel_relationship_entries(recording_data),start=1):
         if entry["artist_type"]!="person":
@@ -271,7 +272,7 @@ def import_recording_personnel_relationships(db: sqlite3.Connection, recording_i
         credit_id=stable_id("recording-credit",f"{recording_id}:{entry['artist_mbid']}:performer")
         db.execute("""INSERT OR IGNORE INTO recording_credit
                       (id,recording_id,person_id,credit_type,credited_as,role_note,source_status,display_order)
-                      VALUES(?,?,?,'performer',?,?,'candidate',?)""",
+                      VALUES(?,?,?,'performer',?,?,'verified',?)""",
                    (credit_id,recording_id,person_id,entry.get("credited_as"),role_note,order))
         for instrument_name in entry["instruments"]:
             instrument_id=stable_id("instrument",norm_instrument(instrument_name))
@@ -282,13 +283,13 @@ def import_recording_personnel_relationships(db: sqlite3.Connection, recording_i
         db.execute("""INSERT OR IGNORE INTO source_assertion
                       (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                        source_locator,confidence,assertion_status,notes)
-                      VALUES(?,?,?,?,?,?,?,?, 'medium','candidate',?)""",
+                      VALUES(?,?,?,?,?,?,?,?, 'high','accepted',?)""",
                    (stable_id("musicbrainz-personnel-assertion",f"{recording_id}:{entry['artist_mbid']}:{order}"),
                     "recording",recording_id,"personnel",
                     json.dumps(entry,ensure_ascii=False),SOURCE_ID,
                     f"https://musicbrainz.org/recording/{recording_data.get('id','')}",
                     f"Recording-level relationship {order}",
-                    "Explicit MusicBrainz recording-level performer relationship; candidate pending source review."))
+                    "Explicit MusicBrainz recording-level performer/instrument relationship; accepted as a sourced credit. This does not assert that the source lists every session participant."))
         imported+=1
     return imported
 

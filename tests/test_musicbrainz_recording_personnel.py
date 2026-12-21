@@ -65,6 +65,16 @@ class TestMusicBrainzRecordingPersonnel(unittest.TestCase):
             db, "recording-local-1", payload
         )
         self.assertEqual(count, 1)
+        # Explicit MusicBrainz performer relationships are accepted as sourced
+        # credits; they are not held in a manual-review candidate state.
+        self.assertEqual(
+            db.execute("SELECT source_status FROM recording_credit").fetchall(),
+            [("verified",)],
+        )
+        self.assertEqual(
+            db.execute("SELECT assertion_status FROM source_assertion WHERE field_name='personnel'").fetchall(),
+            [("accepted",)],
+        )
         credits = db.execute(
             "SELECT credit_type,role_note FROM recording_credit"
         ).fetchall()
