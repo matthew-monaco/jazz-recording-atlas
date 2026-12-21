@@ -359,14 +359,18 @@ def main() -> None:
                 recording = row["recording"] if row else None
                 match_note = None
                 if album["album"] == "Moanin'" and norm(expected_title) == norm("Moanin'") and recording and recording.get("id"):
-                    identity_detail = lookup_entity(client, "recording", str(recording["id"]), "releases")
-                    release_titles = [norm(x.get("title")) for x in identity_detail.get("releases", []) or []]
-                    if any("jazz on a summer s day" in title for title in release_titles):
-                        match_note = ("MusicBrainz recording identity also appears on the live film/soundtrack "
-                                      "Jazz on a Summer's Day; refusing to conflate that live performance "
-                                      "with the original studio-album track.")
+                    try:
+                        identity_detail = lookup_entity(client, "recording", str(recording["id"]), "releases")
+                        release_titles = [norm(x.get("title")) for x in identity_detail.get("releases", []) or []]
+                        if any("jazz on a summer s day" in title for title in release_titles):
+                            match_note = ("MusicBrainz recording identity also appears on the live film/soundtrack "
+                                          "Jazz on a Summer's Day; refusing to conflate that live performance "
+                                          "with the original studio-album track.")
+                            recording = None
+                    except requests.RequestException as exc:
+                        match_note = f"Could not validate MusicBrainz release history for this identity ({exc}); kept provisional."
                         recording = None
-                if recording is None:
+                if recording is None and not match_note:
                     if not tracks:
                         match_note = ("Selected original MusicBrainz release has no tracklist; "
                                       "skipped title-only lookup to avoid conflating another performance.")
