@@ -19,6 +19,11 @@ SOURCE_STATUS = {
     "spotify": {"name": "Spotify public track metadata", "status": "integrated"},
     "rights-database": {"name": "Publisher and performing-rights databases", "status": "planned"},
     "official-biography": {"name": "Official artist/estate biographies", "status": "partial"},
+    "milesdavis-official": {"name": "Miles Davis official archive", "status": "partial"},
+    "qobuz-liner-notes": {"name": "Columbia liner notes reproduced by Qobuz", "status": "partial"},
+    "time-out-booklet": {"name": "Alfred Music Time Out 50th Anniversary booklet", "status": "partial"},
+    "blue-note-official": {"name": "Blue Note official album features and catalog", "status": "partial"},
+    "sony-music-official": {"name": "Sony Music Legacy Edition catalog", "status": "partial"},
     "editorial-review": {"name": "Editorially reviewed classification", "status": "planned"},
 }
 
@@ -27,8 +32,9 @@ SOURCE_STATUS = {
 FIELD_SOURCE_PRIORITY = {
     "recordingIdentity": [
         "musicbrainz-core", "wikipedia-article-sections",
-        "official-label-site", "jazzdisco-sessionography",
-        "rudy-van-gelder-discography", "original-liner-notes",
+        "qobuz-liner-notes", "official-label-site",
+        "jazzdisco-sessionography", "rudy-van-gelder-discography",
+        "original-liner-notes",
     ],
     "compositionIdentity": [
         "musicbrainz-core", "wikipedia-article-sections",
@@ -36,9 +42,9 @@ FIELD_SOURCE_PRIORITY = {
     ],
     "recordingDate": [
         "musicbrainz-core", "wikipedia-article-sections",
-        "official-artist-site", "official-label-site",
-        "jazzdisco-sessionography", "rudy-van-gelder-discography",
-        "original-liner-notes",
+        "official-artist-site", "milesdavis-official", "time-out-booklet",
+        "official-label-site", "jazzdisco-sessionography",
+        "rudy-van-gelder-discography", "original-liner-notes",
     ],
     "recordingLocation": [
         "musicbrainz-core", "wikipedia-article-sections",
@@ -54,7 +60,8 @@ FIELD_SOURCE_PRIORITY = {
     ],
     "performerCredits": [
         "musicbrainz-core", "wikipedia-article-sections",
-        "official-label-site", "official-artist-site",
+        "qobuz-liner-notes", "official-label-site", "official-artist-site",
+        "milesdavis-official", "blue-note-official",
         "jazzdisco-sessionography", "rudy-van-gelder-discography",
         "original-liner-notes", "discogs-data-dump",
     ],
@@ -66,11 +73,11 @@ FIELD_SOURCE_PRIORITY = {
     ],
     "duration": [
         "musicbrainz-core", "wikipedia-article-sections",
-        "official-label-site", "discogs-data-dump", "spotify",
+        "sony-music-official", "official-label-site", "discogs-data-dump", "spotify",
     ],
     "composerCredits": [
         "musicbrainz-core", "wikipedia-article-sections",
-        "official-label-site", "rights-database",
+        "blue-note-official", "official-label-site", "rights-database",
         "original-liner-notes", "discogs-data-dump",
     ],
     "lyricistCredits": [
