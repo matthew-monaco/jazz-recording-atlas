@@ -1,0 +1,23 @@
+name: Deploy after album pipeline
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/deploy-after-album-pipeline.yml"
+  workflow_run:
+    workflows: ["Continuous Four-Album Jazz Catalogue Pipeline"]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  dispatch_pages_deployment:
+    if: github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch the normal verified Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
