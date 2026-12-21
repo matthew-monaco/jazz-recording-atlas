@@ -1,13 +1,9 @@
 name: Continuous Four-Album Jazz Catalogue Pipeline
 
+# Paused while the adaptive 10-album research pilot is developed.
+# Manual dispatch remains available for controlled legacy-queue recovery only.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "data/album-pipeline/queue.json"
   workflow_dispatch:
-  schedule:
-    - cron: "*/6 * * * *"
 
 permissions:
   contents: write
