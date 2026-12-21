@@ -235,21 +235,15 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
         })
         candidates = []
         for hit in result.get("releases", []) or []:
-        if norm(hit.get("title")) != norm(title):
-            continue
-        names = release_artist_names(hit.get("artist-credit") or [])
-        expected_tokens = set(norm(artist).split()) - {"and", "the"}
-        credit_matches = any(
-            expected_tokens <= (set(norm(name).split()) - {"and", "the"})
-            for name in names
-        )
-        if not credit_matches:
-            continue
-        date = str(hit.get("date") or "")
-        year = date[:4] if re.match(r"^\d{4}", date) else None
-        if year and year != str(album["release_year"]):
-            continue
-        candidates.append(hit)
+            if norm(hit.get("title")) != norm(title):
+                continue
+            if not artist_credit_matches(hit.get("artist-credit") or [], artist):
+                continue
+            date = str(hit.get("date") or "")
+            year = date[:4] if re.match(r"^\d{4}", date) else None
+            if year and year != str(album["release_year"]):
+                continue
+            candidates.append(hit)
     if not candidates:
         raise RuntimeError(f"No exact MusicBrainz release match for {title} by {artist} ({album['release_year']}).")
     # Evaluate actual release media before selecting an edition. A title/year
@@ -264,7 +258,7 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
     expected = {norm(track) for track in album["tracks"]}
     evaluated = []
     for hit in candidates[:20]:
-        detail = lookup_entity(client, "release", str(hit["id"]), "recordings+media+labels+artist-credits")
+        detail = lookup_entity(client, "release", str(hit["id"]), "recordings+media+labels+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels")
         if detail.get("id") != hit.get("id"):
             continue
         rows = release_tracks(detail)
