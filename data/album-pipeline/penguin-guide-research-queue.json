@@ -11178,21 +11178,174 @@
       "artist": "King Oliver",
       "album": "King Oliver's Creole Jazz Band - The Complete Set",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "King Oliver's Creole Jazz Band: The Complete Set",
+          "artist": "King Oliver's Creole Jazz Band",
+          "country": "Netherlands",
+          "year": 2004,
+          "label": "Retrieval",
+          "catalog_number": "RTR 79007",
+          "format": "2×CD",
+          "barcode": "608917900712",
+          "musicbrainz_release_id": "8ac05656-24ab-4b70-90b8-472fc4c6f981",
+          "musicbrainz_release_url": "https://musicbrainz.org/release/8ac05656-24ab-4b70-90b8-472fc4c6f981",
+          "evidence": [
+            "https://www.challengerecords.com/products/1182852228",
+            "https://musicbrainz.org/release/8ac05656-24ab-4b70-90b8-472fc4c6f981",
+            "https://www.hotclubny.org/kingoliver1"
+          ],
+          "note": "Exact 2004 Retrieval reissue of the complete King Oliver Creole Jazz Band set, 2 CDs, 1:55:11. The package includes the 1923 Creole Jazz Band recordings plus Oliver sides with Jelly Roll Morton and vocal duo Butterbeans & Susie."
+        },
+        "scope": {
+          "track_count": 41,
+          "disc_count": 2,
+          "recording_period": "1923-04 to 1930",
+          "source": "https://www.challengerecords.com/products/1182852228",
+          "note": "Forty-one tracks spanning numerous sessions, labels and changing personnel; includes several alternate takes and sides with other groups. The original 1923 Creole Jazz Band core alone has 37 sides; the Retrieval set adds later material."
+        },
+        "blockers": [
+          "Map 41 tracks to original matrices, dates, ensembles and source labels.",
+          "Verify all track-specific personnel, including non-Creole-Jazz-Band sides.",
+          "Find exact Spotify album and 41 unique track IDs."
+        ],
+        "next_action": "Dedicated 41-track chronological master audit; no partial manifest."
+      }
     },
     {
       "queue_position": 111,
       "artist": "Original Dixieland Jazz Band",
       "album": "The Original Dixieland Jazz Band 1927-1921",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "The First Jazz Recordings 1917-1921",
+          "artist": "Original Dixieland Jazz Band",
+          "country": "Denmark",
+          "year": 1992,
+          "label": "Timeless",
+          "catalog_number": "CBC 1-009",
+          "format": "CD",
+          "evidence": [
+            "https://jazzviking.blogspot.com/2016/09/the-original-dixieland-jazz-band-first.html",
+            "https://www.odjb.com/",
+            "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/90s/92/DownBeat-1992-09-24.pdf#page=29"
+          ],
+          "note": "The queue's '1927-1921' is a typo; the intended title is The First Jazz Recordings 1917-1921, Timeless CBC 1-009. The 26-track CD covers the group's first recordings through 1921."
+        },
+        "scope": {
+          "track_count": 26,
+          "recording_period": "1917-02-26 to 1921",
+          "source": "https://jazzviking.blogspot.com/2016/09/the-original-dixieland-jazz-band-first.html",
+          "note": "Multiple Victor, Aeolian/Vocalion, Columbia and other recording sessions, with changes to personnel in later years. Must map each track to original matrix and exact take; several titles have alternate takes and multiple versions."
+        },
+        "blockers": [
+          "Confirm exact CBC 1-009 track sequence and map 26 tracks to matrix/session records.",
+          "Audit personnel changes and composers across 1917–1921.",
+          "Find exact Spotify album and 26 unique track IDs."
+        ],
+        "next_action": "Dedicated early-jazz matrix-level research; no partial manifest."
+      }
     },
     {
       "queue_position": 112,
       "artist": "Greg Osby",
       "album": "Banned in New York",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Banned in New York",
+          "artist": "Greg Osby",
+          "country": "United States",
+          "year": 1998,
+          "label": "Blue Note",
+          "catalog_number": "7243 4 96860 2 1",
+          "format": "CD",
+          "barcode": "724349686021",
+          "evidence": [
+            "https://www.allmusic.com/album/banned-in-new-york-mw0000032692",
+            "https://www.jazzdisco.org/greg-osby/catalog/",
+            "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/90s/98/DownBeat-1998-04-23.pdf#page=28"
+          ],
+          "note": "Original 1998 US Blue Note CD, six tracks, recorded live at Sweet Basil, New York City, December 1997. The title track and all six pieces are Greg Osby compositions."
+        },
+        "original_programme": {
+          "count": 6,
+          "source": "https://www.allmusic.com/album/banned-in-new-york-mw0000032692",
+          "tracks": [
+            {
+              "title": "The Griots",
+              "duration": "5:28",
+              "composer": "Greg Osby"
+            },
+            {
+              "title": "The Spy Who Came in from the Cold",
+              "duration": "7:42",
+              "composer": "Greg Osby"
+            },
+            {
+              "title": "Banned in New York",
+              "duration": "5:48",
+              "composer": "Greg Osby"
+            },
+            {
+              "title": "The Flasher",
+              "duration": "5:14",
+              "composer": "Greg Osby"
+            },
+            {
+              "title": "Zydeco",
+              "duration": "8:11",
+              "composer": "Greg Osby"
+            },
+            {
+              "title": "Mimi",
+              "duration": "5:16",
+              "composer": "Greg Osby"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/greg-osby/catalog/",
+          "recording_date": "1997-12",
+          "recording_location": "Sweet Basil, New York City, United States",
+          "members": [
+            {
+              "name": "Greg Osby",
+              "instrument": "alto saxophone"
+            },
+            {
+              "name": "Jason Moran",
+              "instrument": "piano"
+            },
+            {
+              "name": "Atsushi Osada",
+              "instrument": "bass"
+            },
+            {
+              "name": "Rodney Green",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "exact Spotify album URI and six unique track IDs not verified",
+          "evidence": [
+            "https://open.spotify.com/search/Greg%20Osby%20Banned%20in%20New%20York"
+          ],
+          "note": "Apple Music and AllMusic list the exact six-track Blue Note CD, but Spotify search did not surface an exact album."
+        },
+        "blockers": [
+          "Find exact Spotify album URI and verify six unique track IDs against Blue Note 7243 4 96860 2 1."
+        ],
+        "next_action": "Resolve Spotify album and track mappings."
+      }
     },
     {
       "queue_position": 113,
@@ -11809,16 +11962,16 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 93,
+    "research_required": 90,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 5,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 59,
-    "deferred_bulk_research_strategy": 23,
+    "researched_spotify_album_lookup": 60,
+    "deferred_bulk_research_strategy": 25,
     "researched_blocked_duration_validation": 3,
     "researched_blocked_spotify_track_identity": 2
   },
-  "nextCandidatePosition": 110,
+  "nextCandidatePosition": 113,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
