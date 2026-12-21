@@ -8,6 +8,7 @@ from scripts.build_pilot_catalog import (
     norm,
     original_release_metadata_score,
     release_tracks,
+    release_track_duration_ms,
     release_title_matches,
     release_title_matches,
 )
@@ -53,6 +54,18 @@ class PilotCatalogTests(unittest.TestCase):
         rows = release_tracks(release)
         self.assertEqual([(r["title"], r["disc"], r["number"]) for r in rows],
                          [("So What", 1, 1), ("Freddie Freeloader", 1, 2)])
+
+    def test_release_track_duration_preferred_when_recording_length_missing(self):
+        row = {"track": {"length": 572000}, "recording": {"id": "rec-1"}}
+        self.assertEqual(release_track_duration_ms(row), 572000)
+
+    def test_release_track_duration_falls_back_to_recording_length(self):
+        row = {"track": {"length": None}, "recording": {"length": 571000}}
+        self.assertEqual(release_track_duration_ms(row), 571000)
+
+    def test_release_track_duration_ignores_invalid_or_nonpositive_lengths(self):
+        row = {"track": {"length": 0}, "recording": {"length": "invalid"}}
+        self.assertIsNone(release_track_duration_ms(row))
 
     def test_compilation_title_alone_does_not_imply_live_performance(self):
         self.assertFalse(live_release_title("Jazz on a Summer's Day"))
