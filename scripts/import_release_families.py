@@ -48,8 +48,11 @@ def validate_family(family: dict[str, Any]) -> None:
             raise ValueError(f"verified release membership requires tracklist_status='verified': {member.get('release_id')}")
         if member_status == "verified" and not all(member.get(key) for key in ("source_id", "source_url", "source_locator")):
             raise ValueError(f"verified release membership requires source_id, source_url, and source_locator: {member.get('release_id')}")
-    if tracklist_status == "verified" and original[0].get("review_status", "candidate") != "verified":
-        raise ValueError("a verified original tracklist requires verified original-release membership")
+    if tracklist_status == "verified" and (
+        original[0].get("review_status", "candidate") != "verified"
+        or original[0].get("tracklist_status", "candidate") != "verified"
+    ):
+        raise ValueError("a verified original tracklist requires verified original-release membership and tracklist")
     if status == "verified" and tracklist_status != "verified":
         raise ValueError("a verified release family requires original_tracklist_status='verified'")
 
