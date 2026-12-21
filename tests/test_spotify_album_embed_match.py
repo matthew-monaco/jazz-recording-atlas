@@ -34,6 +34,26 @@ class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
         rejected, _ = duration_match_allowed(300000, 335506, album, "Saeta", 4, 3)
         self.assertFalse(rejected)
 
+
+    def test_original_porgy_track_duration_exception_rejects_bonus_take_position(self):
+        album = {
+            "spotify_duration_tolerance_by_track": {
+                "I Loves You, Porgy": {
+                    "tolerance_ms": 30000,
+                    "reason": "The pinned original-album embed places the original take at track position 12 and a separate bonus take at position 14.",
+                }
+            }
+        }
+        accepted, note = duration_match_allowed(
+            247000, 219440, album, "I Loves You, Porgy", 12, 12
+        )
+        self.assertTrue(accepted)
+        self.assertIn("exact original album track position", note)
+        rejected, _ = duration_match_allowed(
+            247000, 219440, album, "I Loves You, Porgy", 12, 14
+        )
+        self.assertFalse(rejected)
+
     def test_duration_exception_is_not_applied_without_manifest_evidence(self):
         accepted, note = duration_match_allowed(782000, 792620, {}, "Sid's Ahead", 2, 2)
         self.assertFalse(accepted)
