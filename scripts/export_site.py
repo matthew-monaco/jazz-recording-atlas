@@ -168,7 +168,7 @@ def personnel_applies_to_track(applicability: str | None, track_title: str) -> b
     def n(value: str) -> str:
         return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
     if text.startswith("on "):
-        names = [part.strip() for part in re.split(r"\\s+and\\s+", text[3:].removesuffix(" only"))]
+        names = [part.strip() for part in re.split(r"\s+and\s+", text[3:].removesuffix(" only"))]
         return n(track_title) in {n(name) for name in names}
     if text.startswith("except on "):
         names = [part.strip() for part in re.split(r"\\s+and\\s+", text[len("except on "):])]
