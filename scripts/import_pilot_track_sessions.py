@@ -167,7 +167,9 @@ def main():
                             pid=alias["person_id"] if alias else None
                         if not pid:
                             continue
-                        credit_id=stable_id("recording-credit",f"{recording_id}:{pid}:performer")
+                        person_row=db.execute("SELECT musicbrainz_id FROM person WHERE id=?",(pid,)).fetchone()
+                        identity_key=person_row["musicbrainz_id"] if person_row and person_row["musicbrainz_id"] else pid
+                        credit_id=stable_id("recording-credit",f"{recording_id}:{identity_key}:performer")
                         db.execute("""INSERT OR IGNORE INTO recording_credit
                             (id,recording_id,person_id,credit_type,credited_as,role_note,source_status,display_order)
                             VALUES(?,?,?,'performer',?,?,?,100)""",
