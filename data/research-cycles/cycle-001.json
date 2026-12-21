@@ -479,9 +479,9 @@
             "https://www.prestomusic.com/jazz/products/9593972--eugene-1989",
             "https://black-saint.bandcamp.com/album/eugene-1989"
           ],
-          "note": "1991 Italian Black Saint CD 120 137-2; the title's 1989 is the recording year. MusicBrainz pins the exact release and 8-track count.",
-          "musicbrainz_release_id": "45667341-c29e-472c-891f-96e4cb5404d6",
-          "musicbrainz_release_group_id": "cadaee35-c5ab-45a7-befe-f191336fb50e"
+          "note": "Original Black Saint 120 137-2 CD (Italy, 1991), eight tracks. MusicBrainz release 45667341... is used only as an 8/8 tracklist reference; the canonical original release is represented separately from the verified Black Saint label metadata.",
+          "musicbrainz_release_group_id": "cadaee35-c5ab-45a7-befe-f191336fb50e",
+          "musicbrainz_tracklist_reference_id": "45667341-c29e-472c-891f-96e4cb5404d6"
         },
         "original_programme": {
           "count": 8,
@@ -1764,10 +1764,10 @@
     {
       "album": "Eugene (1989)",
       "artist": "Anthony Braxton",
-      "finding": "MusicBrainz confirms the official 1991 Italian Black Saint CD (catalogue 120 137-2) with eight tracks, credited to Anthony Braxton with The Northwestern Creative Orchestra. Spotify's Composition No. 59 page identifies the same album, 1991 date, and orchestra. The MusicBrainz release detail endpoint was not accessible in this research pass, so track-level order, durations and credits still need to be pulled through the MusicBrainz API.",
+      "finding": "The exact original 1991 Italian Black Saint CD is catalog 120 137-2, eight tracks, recorded live at Beall Hall on 1989-01-31. The MusicBrainz artist discography links release 45667341-c29e-472c-891f-96e4cb5404d6 as an 8-track reference, but its release-level metadata is incomplete for the original-edition check; it is retained as a tracklist/recording reference only. The canonical original Black Saint edition is represented separately from verified label metadata. Black Saint's public listing and Presto Music confirm the 1989 recording and 1991 issue. The full ensemble roster is album-level only; the seven-part? no, eight compositions have not yet been mapped to individual performers, so no roster is copied to all tracks.",
       "source": "https://open.spotify.com/track/5rxyJfnXUvuGpsyGK2iYq5",
-      "status": "original_release_identity_and_eight_track_count_verified",
-      "remaining": "Fetch full MusicBrainz tracklist and personnel via API; resolve all eight Spotify track IDs; compare reissues/alternate programme.",
+      "status": "original_Black_Saint_edition_verified_MB_tracklist_reference_track_personnel_unresolved",
+      "remaining": "Obtain liner notes or a reliable session report mapping the orchestra's individual players to the eight compositions; exact Spotify mapping is optional enrichment, not a publication prerequisite.",
       "sources": [
         "https://black-saint.bandcamp.com/album/eugene-1989",
         "https://www.prestomusic.com/jazz/products/9593972--eugene-1989",
@@ -1776,9 +1776,9 @@
         "https://musicbrainz.org/release/45667341-c29e-472c-891f-96e4cb5404d6"
       ],
       "musicbrainz_release_group_id": "cadaee35-c5ab-45a7-befe-f191336fb50e",
-      "musicbrainz_original_release_id": "45667341-c29e-472c-891f-96e4cb5404d6",
       "original_programme_track_count": 8,
-      "original_release_year": 1991
+      "original_release_year": 1991,
+      "musicbrainz_tracklist_reference_id": "45667341-c29e-472c-891f-96e4cb5404d6"
     },
     {
       "album": "New Works/Celebration",
