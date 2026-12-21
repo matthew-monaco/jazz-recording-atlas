@@ -352,6 +352,9 @@ def main() -> None:
                 )
             for expected_index, expected_title in enumerate(album["tracks"], start=1):
                 row = matched.get(norm(expected_title))
+                if row is None:
+                    aliases = album.get("track_title_aliases", {}).get(expected_title, [])
+                    row = next((matched.get(norm(alias)) for alias in aliases if matched.get(norm(alias))), None)
                 synthetic_track = row is None
                 recording = row["recording"] if row else None
                 match_note = None
@@ -381,6 +384,11 @@ def main() -> None:
                         raise RuntimeError(f"{album['album']} / {expected_title}: MusicBrainz recording has no ID.")
                     rid = ensure_recording(db, recording)
                 db.execute("UPDATE recording SET canonical_title=? WHERE id=?", (expected_title, rid))
+                if row is not None:
+                    release_id_for_track = stable_id("release", str(release["id"]))
+                    db.execute("""UPDATE release_track SET recording_id=?,track_title=?
+                        WHERE release_id=? AND disc_number=? AND track_number=? AND recording_id IS NULL""",
+                        (rid,expected_title,release_id_for_track,row["disc"],row["number"]))
                 artist_credits = (recording or {}).get("artist-credit") or []
                 if artist_credits:
                     import_recording_artist_credits(db, rid, [
