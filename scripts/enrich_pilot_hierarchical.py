@@ -389,6 +389,12 @@ def main():
             'Rudy Van Gelder Discography, session RVG0541.',
             'Session date, personnel, tracklist, label/catalog number, location and producer.')""",
             ("https://rudyvangelder.info/session/art-blakey-the-jazz-messengers-moanin-rudy-van-gelder-recording-session-rvg0541/",))
+        db.execute("""INSERT OR IGNORE INTO source
+            (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
+            VALUES('blue_note_official','Blue Note Records official site','publication',?,NULL,NULL,
+            'Blue Note Records; official label editorial feature.',
+            'Track-by-track composition attribution for Art Blakey and the Jazz Messengers Moanin album.')""",
+            ("https://www.bluenote.com/spotlight/art-blakey-the-jazz-messengers-moanin/",))
         for album in manifest["albums"]:
             item={"album":album["album"],"page":album["source_page"],"personnel":[],"sessions":[],
                   "linkedTracks":0,"trackLevelCredits":0,"unlinkedTracks":[],"status":"ok"}
@@ -612,6 +618,45 @@ def main():
                         "sourceLocator":group.get("locator"),"sourceId":source_id,"sourceUrl":source_url,
                         "matchStatus":group.get("match_status","candidate")})
                     report["summary"]["sessionGroups"]+=1
+                # Explicit work/composer credits from the label's own track-by-track album notes.
+                if album.get("track_composers"):
+                    composer_source=album.get("composer_source") or {}
+                    composer_source_id=composer_source.get("source_id","wikipedia")
+                    composer_source_url=composer_source.get("url") or page.get("canonicalurl") or album["source_page"]
+                    composer_status=composer_source.get("status","candidate")
+                    composer_confidence=composer_source.get("confidence","medium")
+                    for track_title,composer_names in album["track_composers"].items():
+                        target_tracks=[t for t in tracks if norm(t["track_title"])==norm(track_title) and t["recording_id"]]
+                        for target in target_tracks:
+                            rid=target["recording_id"]
+                            existing_works=db.execute("""SELECT mw.id,mw.canonical_title FROM recording_work rw
+                                JOIN musical_work mw ON mw.id=rw.work_id WHERE rw.recording_id=?""",(rid,)).fetchall()
+                            exact_work=next((w for w in existing_works if norm(w["canonical_title"])==norm(track_title)),None)
+                            if exact_work:
+                                work_id=exact_work["id"]
+                            elif len(existing_works)==1:
+                                work_id=existing_works[0]["id"]
+                            else:
+                                work_id=stable_id("work","local-composition:"+norm(track_title))
+                                db.execute("""INSERT OR IGNORE INTO musical_work(id,canonical_title,work_type,notes)
+                                    VALUES(?,?,'composition',?)""",
+                                    (work_id,track_title,"Composition identity sourced from official Blue Note track-by-track album notes."))
+                            db.execute("""INSERT OR IGNORE INTO recording_work(recording_id,work_id,work_order,relationship)
+                                VALUES(?,?,1,'performance')""",(rid,work_id))
+                            for composer_name in composer_names:
+                                composer_id,_=mb_person(db,mb,composer_name,args.pause)
+                                db.execute("""INSERT OR IGNORE INTO work_credit(id,work_id,person_id,role,source_status)
+                                    VALUES(?,?,?,'composer',?)""",
+                                    (stable_id("work-composer",f"{work_id}:{composer_id}"),work_id,composer_id,composer_status))
+                                db.execute("""INSERT OR IGNORE INTO source_assertion
+                                    (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                                     source_locator,confidence,assertion_status,notes)
+                                    VALUES(?,?,?,'composer',?,?,?,?,?,?)""",
+                                    (stable_id("composer-source",f"{work_id}:{composer_id}:{composer_source_id}"),
+                                     "work",work_id,composer_name,composer_source_id,composer_source_url,
+                                     composer_source.get("locator","Track-by-track composition credits"),
+                                     composer_confidence,composer_status,
+                                     "Composer attribution stated in the record label's official album feature."))
                 if roster:
                     roster_source_id=specialist_session.get("source_id") if specialist_session else (album.get("track_session_source",{}).get("personnel_source_id") or "wikipedia")
                     roster_source_url=specialist_session.get("source_url") if specialist_session else (album.get("track_session_source",{}).get("personnel_source_url") or page.get("canonicalurl") or album["source_page"])
