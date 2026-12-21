@@ -15,8 +15,6 @@ on:
         required: false
         type: string
         default: "250"
-  schedule:
-    - cron: "0 7 * * 0"
   push:
     branches: [main]
     paths:
@@ -51,6 +49,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   refresh:
+    # Data refresh is explicitly on-demand only. Push-triggered runs are inert;
+    # this also prevents a catalogue refresh from running during the pilot deploy.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
