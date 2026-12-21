@@ -29,6 +29,22 @@ class TestHierarchicalPersonnelExtraction(unittest.TestCase):
         self.assertIn("Freddie Freeloader", by_name["Wynton Kelly"]["applicability"])
         self.assertNotIn("Fred Plaut", by_name)
 
+    def test_compact_dash_format_in_time_out_article(self):
+        wikitext = """
+== Personnel ==
+The Dave Brubeck Quartet
+* Dave Brubeck—piano
+* Paul Desmond—alto saxophone
+* Eugene Wright—bass
+* Joe Morello—drums
+Production
+* Teo Macero—producer
+* Fred Plaut—engineer
+"""
+        rows, _ = personnel_lines(wikitext)
+        self.assertEqual({row["name"] for row in rows},
+                         {"Dave Brubeck", "Paul Desmond", "Eugene Wright", "Joe Morello"})
+
     def test_personnel_parser_does_not_promote_other_sections(self):
         wikitext = """
 == Recording ==
