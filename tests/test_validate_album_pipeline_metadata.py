@@ -1,0 +1,46 @@
+import unittest
+
+from scripts.validate_album_pipeline_metadata import validate_metadata
+
+
+class ValidateAlbumPipelineMetadataTests(unittest.TestCase):
+    def setUp(self):
+        self.manifest = {"pilot_id": "test-batch", "expected_track_count": 1}
+        self.row = {
+            "title": "Test Track",
+            "durationSeconds": 180,
+            "credits": [{"creditType": "performer", "sourceStatus": "verified"}],
+            "works": [],
+        }
+
+    def test_missing_composer_is_reported_but_does_not_block(self):
+        report = validate_metadata(self.manifest, [self.row])
+        self.assertEqual(report["composerCreditsMissing"], ["Test Track"])
+        self.assertEqual(report["blockers"], [])
+
+    def test_verified_composer_is_allowed(self):
+        row = {**self.row, "works": [{"credits": [
+            {"role": "composer", "name": "A Composer", "sourceStatus": "verified"}
+        ]}]}
+        self.assertEqual(validate_metadata(self.manifest, [row])["blockers"], [])
+
+    def test_unverified_composer_blocks_publication(self):
+        row = {**self.row, "works": [{"credits": [
+            {"role": "composer", "name": "A Composer", "sourceStatus": "candidate"}
+        ]}]}
+        report = validate_metadata(self.manifest, [row])
+        self.assertTrue(report["blockers"])
+        self.assertEqual(report["unverifiedComposerCredits"][0]["status"], "candidate")
+
+    def test_duration_and_personnel_remain_hard_requirements(self):
+        row = {**self.row, "durationSeconds": None, "credits": []}
+        report = validate_metadata(self.manifest, [row])
+        self.assertEqual(len(report["blockers"]), 2)
+
+    def test_track_count_remains_a_hard_requirement(self):
+        report = validate_metadata(self.manifest, [])
+        self.assertTrue(any("Expected 1 tracks" in item for item in report["blockers"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
