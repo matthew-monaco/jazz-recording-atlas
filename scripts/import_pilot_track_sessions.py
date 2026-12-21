@@ -159,6 +159,40 @@ def main():
                          album_data["url"],locator,"high",
                          "accepted" if review_status=="verified" else "candidate",
                          "Track-specific session assignment from the cited source; distinct from album release date."))
+                    for person in roster:
+                        pname=person["name"]
+                        pid=next((p["id"] for p in candidates if norm(p["canonical_name"])==norm(pname)),None)
+                        if not pid:
+                            alias=db.execute("SELECT person_id FROM person_alias WHERE lower(alias)=lower(?) LIMIT 1",(pname,)).fetchone()
+                            pid=alias["person_id"] if alias else None
+                        if not pid:
+                            continue
+                        credit_id=stable_id("recording-credit",f"{recording_id}:{pid}:performer")
+                        db.execute("""INSERT OR IGNORE INTO recording_credit
+                            (id,recording_id,person_id,credit_type,credited_as,role_note,source_status,display_order)
+                            VALUES(?,?,?,'performer',?,?,?,100)""",
+                            (credit_id,recording_id,pid,pname,f"Session-inherited: {person['instrument']}",review_status))
+                        if review_status=="verified":
+                            db.execute("""UPDATE recording_credit SET source_status='verified'
+                                WHERE recording_id=? AND person_id=? AND credit_type='performer' AND source_status='candidate'""",
+                                (recording_id,pid))
+                        instrument=person["instrument"]
+                        instrument_row=db.execute("SELECT id FROM instrument WHERE lower(name)=lower(?)",(instrument,)).fetchone()
+                        instrument_id=instrument_row["id"] if instrument_row else stable_id("instrument",norm(instrument))
+                        if not instrument_row:
+                            db.execute("INSERT OR IGNORE INTO instrument(id,name) VALUES(?,?)",(instrument_id,instrument))
+                        db.execute("INSERT OR IGNORE INTO recording_credit_instrument(credit_id,instrument_id) VALUES(?,?)",
+                                   (credit_id,instrument_id))
+                        db.execute("""INSERT OR IGNORE INTO source_assertion
+                            (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                             source_locator,confidence,assertion_status,notes)
+                            VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                            (stable_id("session-inherited-performer",f"{recording_id}:{pid}:{instrument}:{session_id}"),
+                             "recording",recording_id,"session_inherited_performer",
+                             json.dumps({"name":pname,"instrument":instrument},ensure_ascii=False),
+                             source_id,album_data["url"],locator,"high",
+                             "accepted" if review_status=="verified" else "candidate",
+                             "Track-level personnel supported by the cited session-specific official edition roster."))
         db.commit()
         imported_sessions=sum(len(a["sessions"]) for a in research["albums"] if a["album"] in target_names)
         imported_links=sum(len(s["tracks"]) for a in research["albums"] if a["album"] in target_names for s in a["sessions"])
