@@ -118,7 +118,7 @@ jobs:
                       walk(recording, recording.get("id"))
               release_reports.append({"album": album["album"], "releaseMbid": mbid, "spotifyRecordingLinks": album_links})
               time.sleep(1.1)
-          db = sqlite3.connect("data/pilot.sqlite3")
+          db = sqlite3.connect("data/pilot-spotify.sqlite3")
           seeded = {}
           for mbid, link in found.items():
               row = db.execute(
@@ -156,7 +156,7 @@ jobs:
             echo "::error::Spotify credentials are not configured; refusing to mark any tracks as unavailable."
             exit 1
           fi
-          python scripts/spotify_match.py --db data/pilot.sqlite3 --cache data/spotify-matches.json --limit 25 --pause 0.25
+          python scripts/spotify_match.py --db data/pilot-spotify.sqlite3 --cache data/spotify-matches.json --limit 25 --pause 0.25
       - name: Apply Spotify match results to the pilot site shard
         run: |
           mkdir -p artifacts
