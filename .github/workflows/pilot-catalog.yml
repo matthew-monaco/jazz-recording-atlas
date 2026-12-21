@@ -44,6 +44,24 @@ jobs:
           python-version: "3.12"
       - name: Install Python dependencies
         run: python -m pip install -r requirements.txt
+      - name: Verify GitHub runner connectivity to MusicBrainz Web Service v2
+        run: |
+          python - <<'PY'
+          import time
+          import requests
+          response = requests.get(
+              "https://musicbrainz.org/ws/2/artist",
+              params={"query": 'artist:"Miles Davis"', "limit": 1, "fmt": "json"},
+              headers={"User-Agent": "JazzRecordingAtlas/0.1 (https://github.com/matthew-monaco/jazz-recording-atlas)"},
+              timeout=30,
+          )
+          response.raise_for_status()
+          payload = response.json()
+          if not payload.get("artists"):
+              raise SystemExit("MusicBrainz API reachable, but expected artist search returned no results.")
+          print("MusicBrainz Web Service v2 reachable; returned artist:", payload["artists"][0].get("name"))
+          time.sleep(1.1)
+          PY
       - name: Run repository tests
         run: python -m unittest discover -s tests -v
       - name: Build isolated pilot database from original album tracklists
