@@ -79,6 +79,7 @@ def main():
             album=album_map[album_data["album"]]
             source_name=album_data["source"]
             source_id=stable_id("pilot-source",source_name)
+            review_status=album_data.get("reviewStatus","candidate")
             source_cache[source_name]=source_id
             db.execute("""INSERT INTO source(id,name,source_type,url,notes)
                            VALUES(?,?,?,?,?)
@@ -100,15 +101,16 @@ def main():
                 db.execute("""INSERT INTO recording_session
                     (id,source_id,source_url,source_locator,leader,session_date,session_date_precision,
                      location,venue,label,personnel_raw,notes_raw,report_metadata,confidence,review_status)
-                    VALUES(?,?,?,?,?,?,'day',?,?,?,?,?,?, 'high','candidate')
+                    VALUES(?,?,?,?,?,?,'day',?,?,?,?,?,?,?,?)
                     ON CONFLICT(id) DO UPDATE SET session_date=excluded.session_date,
                      location=excluded.location,venue=excluded.venue,personnel_raw=excluded.personnel_raw,
-                     notes_raw=excluded.notes_raw,confidence='high',review_status='candidate'""",
+                     notes_raw=excluded.notes_raw,confidence=excluded.confidence,review_status=excluded.review_status""",
                     (session_id,source_id,album_data["url"],locator,session["leader"],session["date"],
                      session.get("location"),session.get("venue"),None,json.dumps(roster,ensure_ascii=False),
                      json.dumps([{"source":album_data["source"],"locator":locator,
                                   "corroboratingUrl":album_data.get("corroboratingUrl")}],ensure_ascii=False),
-                     json.dumps({"researchVersion":research["version"],"album":album["album"]},ensure_ascii=False)))
+                     json.dumps({"researchVersion":research["version"],"album":album["album"]},ensure_ascii=False),
+                     "high",review_status)
                 for order,person in enumerate(roster,1):
                     pname=person["name"]
                     candidates=db.execute("SELECT id,canonical_name FROM person").fetchall()
@@ -119,11 +121,11 @@ def main():
                         pid=alias["person_id"] if alias else None
                     db.execute("""INSERT INTO recording_session_personnel
                         (id,session_id,person_id,person_name,instrument,applicability_text,source_status,display_order)
-                        VALUES(?,?,?,?,?,?,'candidate',?)
+                        VALUES(?,?,?,?,?,?,?,?)
                         ON CONFLICT(id) DO UPDATE SET person_id=excluded.person_id,
-                          applicability_text=excluded.applicability_text""",
+                          applicability_text=excluded.applicability_text,source_status=excluded.source_status""",
                         (stable_id("curated-session-person",f"{session_id}:{norm(pname)}:{norm(person['instrument'])}"),
-                         session_id,pid,pname,person["instrument"],person.get("applicability"),order))
+                         session_id,pid,pname,person["instrument"],person.get("applicability"),review_status,order))
                 for title in session["tracks"]:
                     found=next((t for t in release_tracks if norm(t["track_title"])==norm(title)),None)
                     if not found:
@@ -139,22 +141,23 @@ def main():
                     db.execute("""INSERT INTO recording_session_track
                         (id,session_id,recording_id,source_track_title,track_position,source_locator,
                          match_status,match_rationale)
-                        VALUES(?,?,?,?,?,?,'candidate',?)
+                        VALUES(?,?,?,?,?,?,?,?)
                         ON CONFLICT(id) DO UPDATE SET recording_id=excluded.recording_id,
-                         source_track_title=excluded.source_track_title,match_status='candidate',
+                         source_track_title=excluded.source_track_title,match_status=excluded.match_status,
                          match_rationale=excluded.match_rationale""",
                         (stable_id("curated-session-track",f"{session_id}:{recording_id}"),session_id,
-                         recording_id,title,track_pos,locator,
-                         "Track-to-session assignment is explicitly stated in the cited edition/discography notes; candidate pending editorial review."))
+                         recording_id,title,track_pos,locator,review_status,
+                         "Track-to-session assignment is explicitly stated in the cited official edition/discography notes."))
                     db.execute("""UPDATE recording SET recording_date=?,recording_date_precision='day',
                                   recording_date_confidence='high' WHERE id=?""",(session["date"],recording_id))
                     db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                          source_locator,confidence,assertion_status,notes)
-                        VALUES(?,?,?,?,?,?,?,?,?,'candidate',?)""",
+                        VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
                         (stable_id("track-session-date",f"{recording_id}:{session['date']}:{source_id}"),
                          "recording",recording_id,"recording_date",session["date"],source_id,
                          album_data["url"],locator,"high",
+                         "accepted" if review_status=="verified" else "candidate",
                          "Track-specific session assignment from the cited source; distinct from album release date."))
         db.commit()
         imported_sessions=sum(len(a["sessions"]) for a in research["albums"] if a["album"] in target_names)
