@@ -21,7 +21,7 @@ jobs:
   metadata_then_spotify:
     if: github.event_name == 'push' && github.ref == 'refs/heads/feat/next-four-albums-pilot'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
