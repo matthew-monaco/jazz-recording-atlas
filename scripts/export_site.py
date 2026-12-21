@@ -529,11 +529,17 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                              if e.get("field")=="earliest_release_date" and e.get("value")]
         accepted_years={str(e["value"])[:4] for e in earliest_assertions
                         if e.get("status") in ("accepted","verified")}
-        candidate_years={str(e["value"])[:4] for e in earliest_assertions
-                         if e.get("status") not in ("accepted","verified")}
-        # Do not publish a single earliest year where independent, unaccepted
-        # sources disagree. Preserve the candidate dates in fieldEvidence instead.
-        if not accepted_years and len(candidate_years)>1:
+        explicit_issue_years={str(e["value"])[:4] for e in earliest_assertions
+                              if not str(e.get("locator") or "").startswith("release-track:")}
+        release_track_years={str(e["value"])[:4] for e in earliest_assertions
+                             if str(e.get("locator") or "").startswith("release-track:")}
+        # Later reissues naturally have later years and are not evidence of a
+        # conflict. Suppress the canonical earliest date only when a source
+        # explicitly describing the original issue disagrees with a release-track
+        # date (as with the disputed BLP 4003 date for Moanin').
+        if not accepted_years and explicit_issue_years and any(
+            year not in explicit_issue_years for year in release_track_years
+        ):
             earliest_value=None
             earliest_precision="unknown"
         # The recording's label is commonly inherited from its original issue,
