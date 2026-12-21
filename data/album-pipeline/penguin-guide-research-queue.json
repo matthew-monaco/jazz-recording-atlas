@@ -1062,7 +1062,96 @@
       "artist": "Anthony Braxton",
       "album": "For Alto",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_blocked_spotify_track_validation",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "For Alto (Original issue)",
+          "artist": "Anthony Braxton",
+          "country": "US",
+          "year": 1971,
+          "label": "Delmark Records",
+          "catalog_number": "DS-420/421",
+          "format": "2×12-inch vinyl",
+          "musicbrainz_release_id": "fbd69275-7e9d-41cd-9939-225742e21a80",
+          "evidence": [
+            "https://musicbrainz.org/release/fbd69275-7e9d-41cd-9939-225742e21a80",
+            "https://www.jazzdisco.org/anthony-braxton/catalog/",
+            "https://musicbrainz.org/label/342dfc5a-eab6-46eb-81ad-08ec6faa84c6"
+          ],
+          "note": "MusicBrainz identifies this as the original US Delmark issue with Delmark's Seven West Grand address. Recorded summer 1969; original double-LP release year is 1971."
+        },
+        "original_programme": {
+          "count": 8,
+          "source": "https://musicbrainz.org/release/fbd69275-7e9d-41cd-9939-225742e21a80",
+          "tracks": [
+            {
+              "title": "Dedicated to Multi-Instrumentalist Jack Gell",
+              "duration": "0:42",
+              "composer": "Anthony Braxton"
+            },
+            {
+              "title": "To Composer John Cage",
+              "duration": "9:30",
+              "composer": "Anthony Braxton"
+            },
+            {
+              "title": "To Artist Murray De Pillars",
+              "duration": "4:17",
+              "composer": "Anthony Braxton"
+            },
+            {
+              "title": "To Pianist Cecil Taylor",
+              "duration": "5:18",
+              "composer": "Anthony Braxton"
+            },
+            {
+              "title": "Dedicated to Ann and Peter Allen",
+              "duration": "12:54",
+              "composer": "Anthony Braxton"
+            },
+            {
+              "title": "Dedicated to Susan Axelrod",
+              "duration": "10:24",
+              "composer": "Anthony Braxton"
+            },
+            {
+              "title": "To My Friend Kenny McKenny",
+              "duration": "10:06",
+              "composer": "Anthony Braxton"
+            },
+            {
+              "title": "Dedicated to Multi-Instrumentalist Leroy Jenkins",
+              "duration": "19:47",
+              "composer": "Anthony Braxton"
+            }
+          ],
+          "note": "Original two-disc sequence: five tracks on Vol. I and three on Vol. II."
+        },
+        "personnel": {
+          "source": "https://musicbrainz.org/release/fbd69275-7e9d-41cd-9939-225742e21a80",
+          "recording_date": "1969 summer",
+          "recording_location": "Parkway Community Center, Chicago, Illinois",
+          "members": [
+            {
+              "name": "Anthony Braxton",
+              "instrument": "alto saxophone"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "album candidate found; eight track IDs still need individual validation",
+          "candidate_album_id": "5cZjM0N9SoWsieFsJQ1AWH",
+          "album_url": "https://open.spotify.com/album/5cZjM0N9SoWsieFsJQ1AWH",
+          "candidate_release": "For Alto — Anthony Braxton (2000 Delmark reissue)",
+          "evidence": "https://open.spotify.com/embed/album/5cZjM0N9SoWsieFsJQ1AWH",
+          "note": "Spotify album candidate exposes the exact eight-track original programme and durations. This 2000 streaming release is not the 1971 original LP. Track IDs still need extraction and uniqueness checks."
+        },
+        "blockers": [
+          "Verify all eight Spotify track IDs against the original eight-track programme and ensure uniqueness."
+        ],
+        "next_action": "Resolve eight Spotify track IDs; then create the runnable manifest."
+      }
     },
     {
       "queue_position": 19,
@@ -2334,10 +2423,14 @@
   ],
   "researchStatusCounts": {
     "blocked_identity_validation": 3,
-    "researched_blocked_spotify_identity": 1,
+    "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 1,
     "blocked_release_scope_validation": 1,
-    "research_required": 193
+    "research_required": 184,
+    "researched_blocked_programme_reconciliation": 1,
+    "researched_blocked_spotify_track_validation": 2,
+    "researched_blocked_release_scope_validation": 1,
+    "researched_spotify_album_lookup": 3
   },
   "nextCandidatePosition": 5,
   "processingPolicy": [
