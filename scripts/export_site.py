@@ -160,6 +160,22 @@ def credit_evidence_for(db: sqlite3.Connection, recording_id: str, person_id: st
     return evidence
 
 
+def personnel_applies_to_track(applicability: str | None, track_title: str) -> bool:
+    """Interpret explicit track-only / except-on notes without applying live-version exceptions to studio tracks."""
+    if not applicability:
+        return True
+    text = applicability.strip().casefold()
+    def n(value: str) -> str:
+        return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
+    if text.startswith("on "):
+        names = [part.strip() for part in re.split(r"\\s+and\\s+", text[3:].removesuffix(" only"))]
+        return n(track_title) in {n(name) for name in names}
+    if text.startswith("except on "):
+        names = [part.strip() for part in re.split(r"\\s+and\\s+", text[len("except on "):])]
+        return n(track_title) not in {n(name) for name in names}
+    return True
+
+
 def session_evidence_for(db: sqlite3.Connection, recording_id: str) -> list[dict]:
     """Export session-level source leads without converting rosters into track credits."""
     rows = db.execute(
@@ -195,7 +211,9 @@ def session_evidence_for(db: sqlite3.Connection, recording_id: str) -> list[dict
         ).fetchall()
         personnel_entries = [
             {"personId": p["person_id"], "name": p["person_name"],
-             "instrument": p["instrument"], "applicability": p["applicability_text"], "sourceStatus": p["source_status"]}
+             "instrument": p["instrument"], "applicability": p["applicability_text"],
+             "appliesToTrack": personnel_applies_to_track(p["applicability_text"], item["source_track_title"]),
+             "sourceStatus": p["source_status"]}
             for p in personnel_rows
         ]
         evidence.append({
