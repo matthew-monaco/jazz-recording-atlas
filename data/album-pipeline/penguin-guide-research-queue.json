@@ -2051,7 +2051,89 @@
       "artist": "Ornette Coleman",
       "album": "At the Golden Circle, Stockholm: Volume 1",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "At the 'Golden Circle' Stockholm, Volume One",
+          "artist": "The Ornette Coleman Trio",
+          "country": "United States",
+          "year": 1966,
+          "label": "Blue Note",
+          "catalog_number": "BLP 4224",
+          "format": "12-inch LP",
+          "musicbrainz_release_id": "c457e518-dcfe-428f-91a5-07c06a9ed1da",
+          "musicbrainz_release_url": "https://musicbrainz.org/release/c457e518-dcfe-428f-91a5-07c06a9ed1da",
+          "release_group_id": "873c13c3-17e7-3b3f-b287-4868289ae27c",
+          "evidence": [
+            "https://musicbrainz.org/release-group/873c13c3-17e7-3b3f-b287-4868289ae27c",
+            "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/66/Downbeat-1966-02-24.pdf#page=25",
+            "https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/60s/1966/CB-1966-09-24.pdf#page=38",
+            "https://www.bluenote.com/spotlight/ornette-coleman-trio-at-the-golden-circle/"
+          ],
+          "note": "Original four-track LP is BLP 4224; stereo counterpart BST 84224. MusicBrainz lists the original US LP release with a 1965 date, but contemporary 1966 advertisements and Blue Note historical material support 1966 commercial issue. Recording took place December 3–4, 1965."
+        },
+        "original_programme": {
+          "count": 4,
+          "source": "https://www.jazzdisco.org/ornette-coleman/catalog/",
+          "corroborating_sources": [
+            "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/66/Downbeat-1966-02-24.pdf#page=25",
+            "https://www.mion.music/en/records/artists/the-ornette-coleman-trio/albums/the-ornette-coleman-trio-at-the-golden-circle-stockholm-volume-one"
+          ],
+          "tracks": [
+            {
+              "title": "Faces and Places",
+              "composer": "Ornette Coleman"
+            },
+            {
+              "title": "European Echoes",
+              "composer": "Ornette Coleman"
+            },
+            {
+              "title": "Dee Dee",
+              "composer": "Ornette Coleman"
+            },
+            {
+              "title": "Dawn",
+              "composer": "Ornette Coleman"
+            }
+          ],
+          "note": "Original LP contains four live performances only. Exclude announcement, alternate takes, and 'Doughnuts' from later CD editions."
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/ornette-coleman/catalog/",
+          "recording_dates": [
+            "1965-12-03",
+            "1965-12-04"
+          ],
+          "recording_location": "Gyllene Cirkeln (Golden Circle), Stockholm, Sweden",
+          "members": [
+            {
+              "name": "Ornette Coleman",
+              "instrument": "alto saxophone"
+            },
+            {
+              "name": "David Izenzon",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Charles Moffett",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "exact Spotify album URI and four track IDs not verified",
+          "evidence": [
+            "https://open.spotify.com/search/Ornette%20Coleman%20At%20The%20Golden%20Circle%20Stockholm%20Volume%20One"
+          ],
+          "note": "Search surfaced Volume Two Spotify album but not a verified Volume One album URI. Do not use Volume Two or map from the expanded eight-track Volume One CD without checking exact original performances."
+        },
+        "blockers": [
+          "Verify Spotify Volume One album identity and unique track IDs for the four original performances; pin exact original BLP 4224 MusicBrainz release."
+        ],
+        "next_action": "Find Spotify's Volume One release or independently verify four exact track IDs; then create a four-track original-LP manifest."
+      }
     },
     {
       "queue_position": 27,
