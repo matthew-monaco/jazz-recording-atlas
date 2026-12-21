@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Curated four-album batches. Append a fully pinned batch manifest only after checking original-edition tracklist and Spotify album program.",
+  "description": "Curated four-album batches. Failed historical batches are retried under new IDs without erasing their failure records. Append only complete, curated manifests.",
   "batches": [
     {
       "id": "batch-0001",
@@ -365,6 +365,341 @@
     {
       "id": "batch-0092",
       "manifest": "data/album-pipeline/batch-0092.json"
+    },
+    {
+      "id": "batch-0092",
+      "manifest": "data/album-pipeline/batch-0002.json",
+      "retry_of": "batch-0002"
+    },
+    {
+      "id": "batch-0093",
+      "manifest": "data/album-pipeline/batch-0003.json",
+      "retry_of": "batch-0003"
+    },
+    {
+      "id": "batch-0094",
+      "manifest": "data/album-pipeline/batch-0004.json",
+      "retry_of": "batch-0004"
+    },
+    {
+      "id": "batch-0095",
+      "manifest": "data/album-pipeline/batch-0005.json",
+      "retry_of": "batch-0005"
+    },
+    {
+      "id": "batch-0096",
+      "manifest": "data/album-pipeline/batch-0006.json",
+      "retry_of": "batch-0006"
+    },
+    {
+      "id": "batch-0097",
+      "manifest": "data/album-pipeline/batch-0007.json",
+      "retry_of": "batch-0007"
+    },
+    {
+      "id": "batch-0098",
+      "manifest": "data/album-pipeline/batch-0008.json",
+      "retry_of": "batch-0008"
+    },
+    {
+      "id": "batch-0099",
+      "manifest": "data/album-pipeline/batch-0009.json",
+      "retry_of": "batch-0009"
+    },
+    {
+      "id": "batch-0100",
+      "manifest": "data/album-pipeline/batch-0010.json",
+      "retry_of": "batch-0010"
+    },
+    {
+      "id": "batch-0101",
+      "manifest": "data/album-pipeline/batch-0011.json",
+      "retry_of": "batch-0011"
+    },
+    {
+      "id": "batch-0102",
+      "manifest": "data/album-pipeline/batch-0012.json",
+      "retry_of": "batch-0012"
+    },
+    {
+      "id": "batch-0103",
+      "manifest": "data/album-pipeline/batch-0013.json",
+      "retry_of": "batch-0013"
+    },
+    {
+      "id": "batch-0104",
+      "manifest": "data/album-pipeline/batch-0014.json",
+      "retry_of": "batch-0014"
+    },
+    {
+      "id": "batch-0105",
+      "manifest": "data/album-pipeline/batch-0015.json",
+      "retry_of": "batch-0015"
+    },
+    {
+      "id": "batch-0106",
+      "manifest": "data/album-pipeline/batch-0017.json",
+      "retry_of": "batch-0017"
+    },
+    {
+      "id": "batch-0107",
+      "manifest": "data/album-pipeline/batch-0018.json",
+      "retry_of": "batch-0018"
+    },
+    {
+      "id": "batch-0108",
+      "manifest": "data/album-pipeline/batch-0019.json",
+      "retry_of": "batch-0019"
+    },
+    {
+      "id": "batch-0109",
+      "manifest": "data/album-pipeline/batch-0020.json",
+      "retry_of": "batch-0020"
+    },
+    {
+      "id": "batch-0110",
+      "manifest": "data/album-pipeline/batch-0021.json",
+      "retry_of": "batch-0021"
+    },
+    {
+      "id": "batch-0111",
+      "manifest": "data/album-pipeline/batch-0022.json",
+      "retry_of": "batch-0022"
+    },
+    {
+      "id": "batch-0112",
+      "manifest": "data/album-pipeline/batch-0023.json",
+      "retry_of": "batch-0023"
+    },
+    {
+      "id": "batch-0113",
+      "manifest": "data/album-pipeline/batch-0024.json",
+      "retry_of": "batch-0024"
+    },
+    {
+      "id": "batch-0114",
+      "manifest": "data/album-pipeline/batch-0025.json",
+      "retry_of": "batch-0025"
+    },
+    {
+      "id": "batch-0115",
+      "manifest": "data/album-pipeline/batch-0026.json",
+      "retry_of": "batch-0026"
+    },
+    {
+      "id": "batch-0116",
+      "manifest": "data/album-pipeline/batch-0028.json",
+      "retry_of": "batch-0028"
+    },
+    {
+      "id": "batch-0117",
+      "manifest": "data/album-pipeline/batch-0029.json",
+      "retry_of": "batch-0029"
+    },
+    {
+      "id": "batch-0118",
+      "manifest": "data/album-pipeline/batch-0031.json",
+      "retry_of": "batch-0031"
+    },
+    {
+      "id": "batch-0119",
+      "manifest": "data/album-pipeline/batch-0032.json",
+      "retry_of": "batch-0032"
+    },
+    {
+      "id": "batch-0120",
+      "manifest": "data/album-pipeline/batch-0033.json",
+      "retry_of": "batch-0033"
+    },
+    {
+      "id": "batch-0121",
+      "manifest": "data/album-pipeline/batch-0034.json",
+      "retry_of": "batch-0034"
+    },
+    {
+      "id": "batch-0122",
+      "manifest": "data/album-pipeline/batch-0035.json",
+      "retry_of": "batch-0035"
+    },
+    {
+      "id": "batch-0123",
+      "manifest": "data/album-pipeline/batch-0038.json",
+      "retry_of": "batch-0038"
+    },
+    {
+      "id": "batch-0124",
+      "manifest": "data/album-pipeline/batch-0039.json",
+      "retry_of": "batch-0039"
+    },
+    {
+      "id": "batch-0125",
+      "manifest": "data/album-pipeline/batch-0040.json",
+      "retry_of": "batch-0040"
+    },
+    {
+      "id": "batch-0126",
+      "manifest": "data/album-pipeline/batch-0043.json",
+      "retry_of": "batch-0043"
+    },
+    {
+      "id": "batch-0127",
+      "manifest": "data/album-pipeline/batch-0044.json",
+      "retry_of": "batch-0044"
+    },
+    {
+      "id": "batch-0128",
+      "manifest": "data/album-pipeline/batch-0046.json",
+      "retry_of": "batch-0046"
+    },
+    {
+      "id": "batch-0129",
+      "manifest": "data/album-pipeline/batch-0047.json",
+      "retry_of": "batch-0047"
+    },
+    {
+      "id": "batch-0130",
+      "manifest": "data/album-pipeline/batch-0050.json",
+      "retry_of": "batch-0050"
+    },
+    {
+      "id": "batch-0131",
+      "manifest": "data/album-pipeline/batch-0051.json",
+      "retry_of": "batch-0051"
+    },
+    {
+      "id": "batch-0132",
+      "manifest": "data/album-pipeline/batch-0052.json",
+      "retry_of": "batch-0052"
+    },
+    {
+      "id": "batch-0133",
+      "manifest": "data/album-pipeline/batch-0053.json",
+      "retry_of": "batch-0053"
+    },
+    {
+      "id": "batch-0134",
+      "manifest": "data/album-pipeline/batch-0054.json",
+      "retry_of": "batch-0054"
+    },
+    {
+      "id": "batch-0135",
+      "manifest": "data/album-pipeline/batch-0055.json",
+      "retry_of": "batch-0055"
+    },
+    {
+      "id": "batch-0136",
+      "manifest": "data/album-pipeline/batch-0056.json",
+      "retry_of": "batch-0056"
+    },
+    {
+      "id": "batch-0137",
+      "manifest": "data/album-pipeline/batch-0057.json",
+      "retry_of": "batch-0057"
+    },
+    {
+      "id": "batch-0138",
+      "manifest": "data/album-pipeline/batch-0058.json",
+      "retry_of": "batch-0058"
+    },
+    {
+      "id": "batch-0139",
+      "manifest": "data/album-pipeline/batch-0059.json",
+      "retry_of": "batch-0059"
+    },
+    {
+      "id": "batch-0140",
+      "manifest": "data/album-pipeline/batch-0063.json",
+      "retry_of": "batch-0063"
+    },
+    {
+      "id": "batch-0141",
+      "manifest": "data/album-pipeline/batch-0060.json",
+      "retry_of": "batch-0060"
+    },
+    {
+      "id": "batch-0142",
+      "manifest": "data/album-pipeline/batch-0064.json",
+      "retry_of": "batch-0064"
+    },
+    {
+      "id": "batch-0143",
+      "manifest": "data/album-pipeline/batch-0065.json",
+      "retry_of": "batch-0065"
+    },
+    {
+      "id": "batch-0144",
+      "manifest": "data/album-pipeline/batch-0066.json",
+      "retry_of": "batch-0066"
+    },
+    {
+      "id": "batch-0145",
+      "manifest": "data/album-pipeline/batch-0067.json",
+      "retry_of": "batch-0067"
+    },
+    {
+      "id": "batch-0146",
+      "manifest": "data/album-pipeline/batch-0068.json",
+      "retry_of": "batch-0068"
+    },
+    {
+      "id": "batch-0147",
+      "manifest": "data/album-pipeline/batch-0069.json",
+      "retry_of": "batch-0069"
+    },
+    {
+      "id": "batch-0148",
+      "manifest": "data/album-pipeline/batch-0070.json",
+      "retry_of": "batch-0070"
+    },
+    {
+      "id": "batch-0149",
+      "manifest": "data/album-pipeline/batch-0071.json",
+      "retry_of": "batch-0071"
+    },
+    {
+      "id": "batch-0150",
+      "manifest": "data/album-pipeline/batch-0072.json",
+      "retry_of": "batch-0072"
+    },
+    {
+      "id": "batch-0151",
+      "manifest": "data/album-pipeline/batch-0073.json",
+      "retry_of": "batch-0073"
+    },
+    {
+      "id": "batch-0152",
+      "manifest": "data/album-pipeline/batch-0074.json",
+      "retry_of": "batch-0074"
+    },
+    {
+      "id": "batch-0153",
+      "manifest": "data/album-pipeline/batch-0075.json",
+      "retry_of": "batch-0075"
+    },
+    {
+      "id": "batch-0154",
+      "manifest": "data/album-pipeline/batch-0076.json",
+      "retry_of": "batch-0076"
+    },
+    {
+      "id": "batch-0155",
+      "manifest": "data/album-pipeline/batch-0078.json",
+      "retry_of": "batch-0078"
+    },
+    {
+      "id": "batch-0156",
+      "manifest": "data/album-pipeline/batch-0083.json",
+      "retry_of": "batch-0083"
+    },
+    {
+      "id": "batch-0157",
+      "manifest": "data/album-pipeline/batch-0085.json",
+      "retry_of": "batch-0085"
+    },
+    {
+      "id": "batch-0158",
+      "manifest": "data/album-pipeline/batch-0086.json",
+      "retry_of": "batch-0086"
     }
   ]
 }
