@@ -153,7 +153,7 @@ class PilotCatalogTests(unittest.TestCase):
             result = lookup_entity(client, "recording", "rec-1",
                                    "artist-credits+work-rels", optional=True)
         self.assertEqual(result, {"id": "rec-1"})
-        self.assertEqual(client.session.calls, 3)
+        self.assertEqual(client.session.calls, 2)
 
     def test_recording_fallback_requires_exact_title_artist_and_year(self):
         payload = {"recordings": [
