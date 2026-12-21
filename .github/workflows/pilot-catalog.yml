@@ -44,6 +44,8 @@ jobs:
           mkdir -p artifacts
           python scripts/collect_wikipedia_album_metadata.py --input data/pilot-wikipedia-seeds.txt --delay 1 --output artifacts/pilot-wikipedia.jsonl
           python -m scripts.ingest_wikipedia_album_metadata --db data/pilot.sqlite3 --input artifacts/pilot-wikipedia.jsonl --output artifacts/pilot-wikipedia-review.json
+      - name: Add other release appearances for pilot recording IDs
+        run: python scripts/ingest_release_history.py --db data/pilot.sqlite3 --artist-limit 30 --release-limit 100
       - name: Enrich linked musician identities and life dates
         run: python scripts/enrich_wikidata.py --db data/pilot.sqlite3 --batch-size 80
       - name: Export only the isolated pilot database
