@@ -164,7 +164,12 @@ def main():
                      json.dumps([{"recordedText":recorded,"studio":studio,"producer":producer}],ensure_ascii=False),
                      json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"]},ensure_ascii=False)))
                 for order,entry in enumerate(roster,1):
-                    pid,_=mb_person(db,mb,entry["name"],args.pause)
+                    try:
+                        pid,_=mb_person(db,mb,entry["name"],args.pause)
+                    except requests.RequestException as exc:
+                        pid=None
+                        item.setdefault("personResolutionErrors",[]).append(
+                            {"name":entry["name"],"error":f"{type(exc).__name__}: {exc}"})
                     db.execute("""INSERT OR IGNORE INTO recording_session_personnel
                         (id,session_id,person_id,person_name,instrument,applicability_text,source_status,display_order)
                         VALUES(?,?,?,?,?,?,'candidate',?)""",
