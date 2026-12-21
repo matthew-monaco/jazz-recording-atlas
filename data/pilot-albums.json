@@ -7,7 +7,7 @@
       "album": "Kind of Blue",
       "artist": "Miles Davis",
       "release_year": 1959,
-      "musicbrainz_release_id": "49234de2-790c-46e5-b780-3cd6be79a2db",
+      "musicbrainz_release_id": "bee5e0cd-1767-4a8e-9578-6455e87ba60b",
       "source_page": "https://en.wikipedia.org/wiki/Kind_of_Blue",
       "tracks": [
         "So What",
@@ -119,7 +119,7 @@
         "notes": "Duration sourced from the official Sony Music Legacy Edition listing; performance duration may vary slightly across mastering editions."
       },
       "musicbrainz_release_is_original": true,
-      "musicbrainz_release_note": "Pinned to the MusicBrainz original US stereo LP release whose media contains all five original-program tracks. The three-track reel-to-reel issue is a separate edition and must not be selected."
+      "musicbrainz_release_note": "Original US stereo LP Columbia CS 8163, five-track program, released August 17, 1959. The three-track reel-to-reel edition is not used as the canonical album release."
     },
     {
       "album": "Giant Steps",
@@ -217,8 +217,8 @@
           "The Drum Thunder (Miniature) Suite"
         ]
       },
-      "musicbrainz_release_is_original": false,
-      "musicbrainz_release_note": "Pinned MusicBrainz release is used only as a candidate track-identity reference; the canonical 1958 original LP release is modeled separately from Wikipedia/Jazzdisco issue evidence. Never derive original release chronology from the pinned reissue.",
+      "musicbrainz_release_is_original": true,
+      "musicbrainz_release_note": "Original US Blue Note BLP 4003, six-track 1958 program; use the MusicBrainz original release rather than a manually duplicated release row.",
       "session_source": {
         "source_id": "rudyvangelder",
         "url": "https://rudyvangelder.info/session/art-blakey-the-jazz-messengers-moanin-rudy-van-gelder-recording-session-rvg0541/",
@@ -262,20 +262,6 @@
         "locator": "Blue Note official album feature; track-by-track composer attribution",
         "confidence": "high",
         "status": "verified"
-      },
-      "original_release": {
-        "title": "Moanin'",
-        "release_year": 1958,
-        "country": "US",
-        "label": "Blue Note",
-        "catalog_number": "BLP 4003",
-        "format": "Vinyl",
-        "source_id": "wikipedia",
-        "source_url": "https://en.wikipedia.org/wiki/Moanin%27",
-        "source_locator": "Album infobox and Original release track listing; original mono catalog number BLP 4003",
-        "confidence": "medium",
-        "status": "candidate",
-        "notes": "Wikipedia identifies the album as released late 1958 and lists the original six-track LP program; its notes also record that some sources place release in January 1959. Keep the release date at year precision (1958) pending primary issue documentation."
       }
     }
   ],
