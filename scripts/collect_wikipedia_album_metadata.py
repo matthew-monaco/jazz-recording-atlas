@@ -5,6 +5,7 @@ import argparse, json, re, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 import mwparserfromhell
 import requests
 
@@ -43,6 +44,7 @@ def citations_by_section(wikitext: str) -> dict[str, list[str]]:
     return {key: list(dict.fromkeys(value)) for key, value in grouped.items()}
 
 def extract_page(title: str, session: requests.Session) -> dict:
+    title = unquote(title)
     # One query response returns page identity, revision identity/timestamp, and
     # the full wikitext needed for infobox, tracklist, and citation extraction.
     response = session.get(
@@ -50,6 +52,7 @@ def extract_page(title: str, session: requests.Session) -> dict:
         params={
             "action": "query",
             "titles": title,
+            "redirects": "1",
             "prop": "info|revisions",
             "inprop": "url",
             "rvprop": "ids|timestamp|content",
