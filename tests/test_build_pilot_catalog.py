@@ -80,7 +80,7 @@ class PilotCatalogTests(unittest.TestCase):
         album=next(item for item in manifest["albums"] if item["album"]=="Time Out")
         self.assertEqual(album["musicbrainz_release_id"],"fdc00f1e-7d3b-4f5b-bf87-7da137060921")
         self.assertIn("CS 8192",album["musicbrainz_release_note"])
-        self.assertTrue(album["musicbrainz_release_is_original")
+        self.assertTrue(album["musicbrainz_release_is_original"])
 
     def test_original_release_metadata_score_requires_exact_catalog_and_format(self):
         original = {
