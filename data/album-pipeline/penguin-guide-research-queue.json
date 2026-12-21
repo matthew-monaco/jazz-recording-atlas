@@ -13481,21 +13481,243 @@
       "artist": "Artie Shaw",
       "album": "Self Portrait",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Self Portrait",
+          "artist": "Artie Shaw",
+          "country": "United States",
+          "year": 2001,
+          "label": "Bluebird / RCA",
+          "catalog_number": "09026 63808-2",
+          "format": "5×CD box",
+          "evidence": [
+            "https://www.jazzmusicarchives.com/album/artie-shaw/self-portrait%28compilation%29",
+            "https://www.classical-music.com/features/jazz/self-portrait",
+            "https://www.syncopatedtimes.com/artie-shaw-self-portrait/"
+          ],
+          "note": "Exact 2001 Bluebird/RCA five-CD box, 95 selections, approximately six hours, spanning 1936–1954. It is a career retrospective of many different orchestras and Gramercy Five lineups, not one original album."
+        },
+        "scope": {
+          "track_count": 95,
+          "disc_count": 5,
+          "recording_period": "1936 to 1954",
+          "source": "https://www.jazzmusicarchives.com/album/artie-shaw/self-portrait%28compilation%29",
+          "note": "Dozens of sessions, groups and personnel changes, including Billie Holiday, Mel Tormé, Hot Lips Page, Roy Eldridge, Zoot Sims, Al Cohn and others. Requires full session-level audit."
+        },
+        "blockers": [
+          "Map 95 selections to original masters, recording dates, bands and personnel.",
+          "Verify track-level composer credits and alternate takes.",
+          "Find exact Spotify box/95 unique track IDs."
+        ],
+        "next_action": "Dedicated five-CD Artie Shaw discography project; no partial manifest."
+      }
     },
     {
       "queue_position": 136,
       "artist": "Archie Shepp",
       "album": "Four for Trane",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Four for Trane",
+          "artist": "Archie Shepp",
+          "country": "United States",
+          "year": 1965,
+          "label": "Impulse!",
+          "catalog_number": "AS-71",
+          "format": "12-inch stereo LP",
+          "evidence": [
+            "https://www.prestomusic.com/jazz/products/8518990--four-for-trane",
+            "https://www.jazzdisco.org/archie-shepp/catalog/",
+            "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/65/Down-Beat-1965-01-07-23-25.pdf#page=29"
+          ],
+          "note": "Original 1965 US Impulse! AS-71 LP, five tracks. Recorded August 10, 1964 at Van Gelder Studio, Englewood Cliffs, New Jersey."
+        },
+        "original_programme": {
+          "count": 5,
+          "source": "https://www.prestomusic.com/jazz/products/8518990--four-for-trane",
+          "tracks": [
+            {
+              "title": "Syeeda's Song Flute",
+              "duration": "8:26",
+              "composer": "John Coltrane"
+            },
+            {
+              "title": "Mr. Syms",
+              "duration": "7:38",
+              "composer": "John Coltrane"
+            },
+            {
+              "title": "Cousin Mary",
+              "duration": "7:11",
+              "composer": "John Coltrane"
+            },
+            {
+              "title": "Naima",
+              "duration": "7:06",
+              "composer": "John Coltrane"
+            },
+            {
+              "title": "Rufus (Swung, His Face at Last to the Wind, Then His Neck Snapped)",
+              "duration": "6:23",
+              "composer": "Archie Shepp"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.prestomusic.com/jazz/products/8518990--four-for-trane",
+          "recording_date": "1964-08-10",
+          "recording_location": "Van Gelder Studio, Englewood Cliffs, New Jersey, United States",
+          "members": [
+            {
+              "name": "Archie Shepp",
+              "instrument": "tenor saxophone"
+            },
+            {
+              "name": "John Tchicai",
+              "instrument": "alto saxophone"
+            },
+            {
+              "name": "Alan Shorter",
+              "instrument": "trumpet, flugelhorn"
+            },
+            {
+              "name": "Roswell Rudd",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Reggie Workman",
+              "instrument": "bass"
+            },
+            {
+              "name": "Charles Moffett",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "album_id": "3sAkK5Zm8cigSNCgeoAqOa",
+          "album_url": "https://open.spotify.com/album/3sAkK5Zm8cigSNCgeoAqOa",
+          "status": "matching 5-track Spotify album found; track IDs need validation",
+          "evidence": "https://open.spotify.com/embed/album/3sAkK5Zm8cigSNCgeoAqOa"
+        },
+        "blockers": [
+          "Verify five unique Spotify track IDs and original Impulse masters."
+        ],
+        "next_action": "Pin five Spotify track IDs and create original AS-71 manifest."
+      }
     },
     {
       "queue_position": 137,
       "artist": "Zoot Sims",
       "album": "If I'm Lucky",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "If I'm Lucky",
+          "artist": "Zoot Sims Meets Jimmy Rowles",
+          "country": "United States",
+          "year": 1977,
+          "label": "Pablo",
+          "catalog_number": "2310-803",
+          "format": "12-inch stereo LP",
+          "evidence": [
+            "https://www.jazzdisco.org/zoot-sims/catalog/",
+            "https://squartet.com/en/albums/if-im-lucky-zoot-sims-meets-jimmy-rowles",
+            "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/70s/78/Down-Beat-1978-10-05.pdf#page=24"
+          ],
+          "note": "Original 1977 US Pablo 2310-803 LP, eight tracks. Recorded October 27–28, 1977 at RCA Recording Studios, New York City."
+        },
+        "original_programme": {
+          "count": 8,
+          "source": "https://squartet.com/en/albums/if-im-lucky-zoot-sims-meets-jimmy-rowles",
+          "tracks": [
+            {
+              "title": "(I Wonder) Where Our Love Has Gone",
+              "duration": "4:57",
+              "composer": "Buddy Johnson"
+            },
+            {
+              "title": "Legs",
+              "duration": "6:27",
+              "composer": "Neal Hefti"
+            },
+            {
+              "title": "If I'm Lucky",
+              "duration": "5:28",
+              "composer": "Eddie DeLange; Josef Myrow"
+            },
+            {
+              "title": "Shadow Waltz",
+              "duration": "5:30",
+              "composer": "Harry Warren; Al Dubin"
+            },
+            {
+              "title": "You're My Everything",
+              "duration": "5:21",
+              "composer": "Harry Warren; Mort Dixon; Joe Young"
+            },
+            {
+              "title": "It's All Right with Me",
+              "duration": "6:46",
+              "composer": "Cole Porter"
+            },
+            {
+              "title": "Gypsy Sweetheart",
+              "duration": "4:14",
+              "composer": "Mitchell Parish"
+            },
+            {
+              "title": "I Hear a Rhapsody",
+              "duration": "6:28",
+              "composer": "Jack Baker; George Fragos; Dick Gasparre"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/zoot-sims/catalog/",
+          "recording_dates": [
+            "1977-10-27",
+            "1977-10-28"
+          ],
+          "recording_location": "RCA Recording Studios, New York City, United States",
+          "members": [
+            {
+              "name": "Zoot Sims",
+              "instrument": "tenor saxophone"
+            },
+            {
+              "name": "Jimmy Rowles",
+              "instrument": "piano"
+            },
+            {
+              "name": "George Mraz",
+              "instrument": "bass"
+            },
+            {
+              "name": "Mousie Alexander",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "no exact Spotify album URI or eight track IDs found",
+          "evidence": [
+            "https://open.spotify.com/search/Zoot%20Sims%20If%20I%27m%20Lucky"
+          ],
+          "note": "Spotify search did not surface Pablo 2310-803; other Zoot Sims live recordings and compilations are not substitutes."
+        },
+        "blockers": [
+          "Find exact Spotify album URI and verify eight unique track IDs for Pablo 2310-803."
+        ],
+        "next_action": "Resolve Spotify album and track mappings."
+      }
     },
     {
       "queue_position": 138,
@@ -13937,16 +14159,16 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 68,
+    "research_required": 65,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 5,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 74,
-    "deferred_bulk_research_strategy": 33,
+    "researched_spotify_album_lookup": 76,
+    "deferred_bulk_research_strategy": 34,
     "researched_blocked_duration_validation": 3,
     "researched_blocked_spotify_track_identity": 2
   },
-  "nextCandidatePosition": 135,
+  "nextCandidatePosition": 138,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
