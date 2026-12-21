@@ -59,6 +59,20 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.db.close()
 
 
+
+    def test_export_deduplicates_common_bass_and_drum_synonyms(self):
+        instruments = [
+            ("i-bass", "bass"), ("i-double-bass", "double bass"),
+            ("i-drums", "drums"), ("i-drum-set", "drums (drum set)"),
+        ]
+        self.db.executemany("INSERT INTO instrument(id,name) VALUES(?,?)", instruments)
+        self.db.executemany(
+            "INSERT INTO recording_credit_instrument(credit_id,instrument_id) VALUES(?,?)",
+            [("rc-1", instrument_id) for instrument_id, _ in instruments],
+        )
+        recording = export_catalog(self.db)[0]
+        self.assertEqual(recording["credits"][0]["instruments"], ["double bass", "drums (drum set)"])
+
     def test_group_artist_credit_exports_as_group_not_personnel(self):
         self.db.execute(
             "INSERT INTO musical_group(id,name) VALUES(?,?)",
