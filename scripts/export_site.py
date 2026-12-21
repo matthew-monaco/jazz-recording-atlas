@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Export recording and musical-work metadata to the frontend search contract."""
 from __future__ import annotations
-import argparse, json, sqlite3
+import argparse, json, re, sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -367,13 +367,30 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
         spotify_link_id = (
             spotify_links[0]["external_id"] if len(spotify_links) == 1 else None
         )
+        cached_isrc_query = (
+            re.fullmatch(r"isrc:([A-Z0-9]+)", str(spotify["query_used"] or ""), re.IGNORECASE)
+            if spotify else None
+        )
+        cached_match_has_current_isrc = bool(
+            cached_isrc_query and db.execute(
+                """SELECT 1 FROM recording_identifier_observation
+                   WHERE recording_id=? AND namespace='isrc' AND UPPER(external_id)=?
+                   LIMIT 1""",
+                (row["id"], cached_isrc_query.group(1).upper()),
+            ).fetchone()
+        )
+        # When MusicBrainz links several Spotify tracks, an old title-based
+        # match cannot resolve that ambiguity. Preserve only a match backed by
+        # an exact ISRC that is still present on this recording.
         existing_spotify_match = bool(
             spotify and spotify["match_status"] == "matched" and spotify["spotify_track_id"]
+            and (len(spotify_links) <= 1 or cached_match_has_current_isrc)
         )
         spotify_track_id = (
             spotify["spotify_track_id"] if existing_spotify_match
-            else (spotify_link_id if spotify_link_id
-                  else (spotify["spotify_track_id"] if spotify else None))
+            else (None if len(spotify_links) > 1
+                  else (spotify_link_id if spotify_link_id
+                        else (spotify["spotify_track_id"] if spotify else None)))
         )
         spotify_url = (
             f"https://open.spotify.com/track/{spotify_track_id}"
