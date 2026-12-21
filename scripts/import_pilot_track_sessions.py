@@ -26,8 +26,15 @@ def main():
     try:
         db.execute("PRAGMA foreign_keys=ON")
         album_map={a["album"]:a for a in manifest["albums"]}
+        # The hierarchical importer already has better source-specific mappings
+        # for albums with a curated track_session_map or specialist session_source.
+        # This ledger fills the remaining multi-session gap (currently Giant Steps)
+        # without duplicating those independently sourced sessions.
+        target_albums=[a for a in manifest["albums"]
+                       if not a.get("track_session_map") and not a.get("session_source")]
+        target_names={a["album"] for a in target_albums}
         pilot_recording_ids=set()
-        for album in manifest["albums"]:
+        for album in target_albums:
             original=album.get("original_release")
             if original:
                 rid=stable_id("pilot-original-release",f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}")
@@ -50,15 +57,19 @@ def main():
                 pilot_recording_ids.add(found["recording_id"])
         # The Wikipedia article's album-level date range/roster is retained as evidence,
         # but its earlier broad track links are replaced by track-specific sourced mappings.
-        db.execute("""DELETE FROM recording_session_track
-                      WHERE session_id IN (SELECT id FROM recording_session
-                                           WHERE source_id='wikipedia'
-                                             AND source_locator='Personnel section; album/session scope')""")
+        placeholders=",".join("?" for _ in pilot_recording_ids)
+        if pilot_recording_ids:
+            ids=tuple(pilot_recording_ids)
+            db.execute(f"""DELETE FROM recording_session_track
+                           WHERE recording_id IN ({placeholders})
+                             AND session_id IN (SELECT id FROM recording_session WHERE source_id='wikipedia')""",ids)
         for rid in pilot_recording_ids:
             db.execute("""UPDATE recording SET recording_date=NULL,recording_date_precision='unknown',
                           recording_date_confidence='unknown' WHERE id=?""",(rid,))
         source_cache={}
         for album_data in research["albums"]:
+            if album_data["album"] not in target_names:
+                continue
             album=album_map[album_data["album"]]
             source_name=album_data["source"]
             source_id=stable_id("pilot-source",source_name)
@@ -140,9 +151,12 @@ def main():
                          album_data["url"],locator,"high",
                          "Track-specific session assignment from the cited source; distinct from album release date."))
         db.commit()
+        imported_sessions=sum(len(a["sessions"]) for a in research["albums"] if a["album"] in target_names)
+        imported_links=sum(len(s["tracks"]) for a in research["albums"] if a["album"] in target_names for s in a["sessions"])
         print(json.dumps({"pilotRecordings":len(pilot_recording_ids),
-                          "curatedSessions":sum(len(a["sessions"]) for a in research["albums"]),
-                          "trackSessionLinks":sum(len(s["tracks"]) for a in research["albums"] for s in a["sessions"]),
+                          "targetAlbums":sorted(target_names),
+                          "curatedSessions":imported_sessions,
+                          "trackSessionLinks":imported_links,
                           "recordingDatesAssigned":len(pilot_recording_ids)},ensure_ascii=False))
     finally:
         db.close()
