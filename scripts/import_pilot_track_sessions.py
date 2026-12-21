@@ -60,9 +60,15 @@ def main():
         placeholders=",".join("?" for _ in pilot_recording_ids)
         if pilot_recording_ids:
             ids=tuple(pilot_recording_ids)
-            db.execute(f"""DELETE FROM recording_session_track
+            # Replace any incomplete/album-level Giant Steps mappings with the explicit
+            # track/date/line-up groups from the official Warner booklet source.
+            db.execute(f"DELETE FROM recording_session_track WHERE recording_id IN ({placeholders})",ids)
+            db.execute(f"""DELETE FROM source_assertion
+                           WHERE entity_type='recording' AND entity_id IN ({placeholders})
+                             AND field_name='session_inherited_performer'""",ids)
+            db.execute(f"""DELETE FROM recording_credit
                            WHERE recording_id IN ({placeholders})
-                             AND session_id IN (SELECT id FROM recording_session WHERE source_id='wikipedia')""",ids)
+                             AND role_note LIKE 'Session-inherited:%'""",ids)
         for rid in pilot_recording_ids:
             db.execute("""UPDATE recording SET recording_date=NULL,recording_date_precision='unknown',
                           recording_date_confidence='unknown' WHERE id=?""",(rid,))
