@@ -3367,7 +3367,168 @@
       "artist": "Arne Domnerus",
       "album": "Face to Face",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Face to Face",
+          "artist": "Arne Domnérus and Bernt Rosengren",
+          "country": "Sweden",
+          "year": 1999,
+          "label": "Dragon Records",
+          "catalog_number": "DRCD 344",
+          "format": "CD",
+          "barcode": "7391953003440",
+          "musicbrainz_release_id": "936646e3-7d09-4d90-a8ff-875efef30ada",
+          "musicbrainz_release_url": "https://musicbrainz.org/release/936646e3-7d09-4d90-a8ff-875efef30ada",
+          "evidence": [
+            "https://dragonrecords.se/releases/arne-domn-rus-bernt-rosengren-face-to-face",
+            "https://www.squartet.com/en/albums/face-to-face-arne-domnerus",
+            "https://www.gramodesky.cz/album/arne-domnerus-bernt-rosengren-face-to-face-4792665"
+          ],
+          "note": "Exact Swedish Dragon CD edition DRCD 344, released 1999. This is a modern studio album, not an archival reissue. MusicBrainz release ID confirmed from the Squartet page's linked release."
+        },
+        "original_programme": {
+          "count": 13,
+          "source": "https://dragonrecords.se/releases/arne-domn-rus-bernt-rosengren-face-to-face",
+          "corroborating_sources": [
+            "https://www.squartet.com/en/albums/face-to-face-arne-domnerus",
+            "https://www.gramodesky.cz/album/arne-domnerus-bernt-rosengren-face-to-face-4792665"
+          ],
+          "tracks": [
+            {
+              "title": "Out of Nowhere",
+              "duration": "6:00",
+              "composer": "Johnny Green"
+            },
+            {
+              "title": "Body and Soul",
+              "duration": "4:56",
+              "composer": "Johnny Green; Edward Heyman; Robert Sour"
+            },
+            {
+              "title": "But Not for Me",
+              "duration": "5:47",
+              "composer": "George Gershwin"
+            },
+            {
+              "title": "Stardust",
+              "duration": "5:49",
+              "composer": "Hoagy Carmichael"
+            },
+            {
+              "title": "That Tired Old Routine Called Love",
+              "duration": "3:12",
+              "composer": "Matt Dennis"
+            },
+            {
+              "title": "St. Louis Blues",
+              "duration": "4:41",
+              "composer": "W. C. Handy"
+            },
+            {
+              "title": "My Old Flame",
+              "duration": "4:02",
+              "composer": "Arthur Johnston"
+            },
+            {
+              "title": "I Cover the Waterfront",
+              "duration": "6:39",
+              "composer": "Johnny Green; Edward Heyman"
+            },
+            {
+              "title": "Lover Man",
+              "duration": "4:44",
+              "composer": "Jimmy Davis; Roger Ramirez; Jimmy Sherman"
+            },
+            {
+              "title": "Just Friends",
+              "duration": "5:17",
+              "composer": "John Klenner; Sam M. Lewis"
+            },
+            {
+              "title": "Just One of Those Things",
+              "duration": "5:37",
+              "composer": "Cole Porter"
+            },
+            {
+              "title": "What Kind of Fool Am I",
+              "duration": "4:41",
+              "composer": "Leslie Bricusse; Anthony Newley"
+            },
+            {
+              "title": "It Don't Mean a Thing (If It Ain't Got That Swing)",
+              "duration": "6:10",
+              "composer": "Duke Ellington; Irving Mills"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://dragonrecords.se/releases/arne-domn-rus-bernt-rosengren-face-to-face",
+          "recording_dates": [
+            "1999-05-26",
+            "1999-05-27",
+            "1999-05-28"
+          ],
+          "recording_location": "Studio 9, Swedish Radio, Stockholm, Sweden",
+          "session_track_map": {
+            "1999-05-26": [
+              5,
+              11
+            ],
+            "1999-05-27": [
+              1,
+              2,
+              3,
+              7,
+              8,
+              12,
+              13
+            ],
+            "1999-05-28": [
+              4,
+              6,
+              9,
+              10
+            ]
+          },
+          "members": [
+            {
+              "name": "Arne Domnérus",
+              "instrument": "alto saxophone, clarinet"
+            },
+            {
+              "name": "Bernt Rosengren",
+              "instrument": "tenor saxophone, flute"
+            },
+            {
+              "name": "Jan Lundgren",
+              "instrument": "piano"
+            },
+            {
+              "name": "Hans Backenroth",
+              "instrument": "bass"
+            },
+            {
+              "name": "Aage Tanggaard",
+              "instrument": "drums"
+            }
+          ],
+          "note": "Dragon's official page provides personnel and per-track recording dates. Squartet's open-data profile indicates the two saxophonists are credited on ten tracks; verify instrument participation per track against the original booklet/MusicBrainz recording credits before manifest."
+        },
+        "spotify": {
+          "status": "exact Spotify album URI and thirteen unique track IDs not verified",
+          "evidence": [
+            "https://open.spotify.com/search/Arne%20Domnerus%20Bernt%20Rosengren%20Face%20To%20Face"
+          ],
+          "note": "Spotify searches surfaced the artist catalogue but not this Dragon DRCD 344 album. No guessed album ID or track IDs."
+        },
+        "blockers": [
+          "Verify exact Spotify album URI and thirteen unique track IDs.",
+          "Confirm which ten tracks feature the two saxophonists and track-specific instrument assignments from booklet or recording credits."
+        ],
+        "next_action": "Locate Spotify's exact Dragon DRCD 344 album and complete track-level personnel checks."
+      }
     },
     {
       "queue_position": 37,
