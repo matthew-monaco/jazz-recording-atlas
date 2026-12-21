@@ -20,7 +20,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.ingest_musicbrainz import (
     MusicBrainzClient, SOURCE_ID, stable_id,
-    import_recording_artist_credits, import_work_relationships,
+    import_recording_artist_credits, import_work_relationships, import_recording_personnel_relationships,
 )
 from scripts.ingest_release_history import import_release_appearance
 
@@ -58,7 +58,7 @@ def lookup_release(client: MusicBrainzClient, mbid: str) -> dict[str, Any]:
         try:
             response = client.session.get(
                 "https://musicbrainz.org/ws/2/release/" + mbid,
-                params={"inc": "recordings+media+labels+artist-credits", "fmt": "json"},
+                params={"inc": "recordings+media+labels+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels", "fmt": "json"},
                 timeout=45,
             )
             client.last_request = time.monotonic()
@@ -424,7 +424,7 @@ def main() -> None:
                 match_note = None
                 if recording and recording.get("id"):
                     try:
-                        identity_detail = lookup_entity(client, "recording", str(recording["id"]), "releases")
+                        identity_detail = lookup_entity(client, "recording", str(recording["id"]), "releases+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels")
                         live_titles = [str(x.get("title") or "") for x in identity_detail.get("releases", []) or []
                                        if live_release_title(x.get("title") or "")]
                         if live_titles:
