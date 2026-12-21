@@ -543,6 +543,24 @@ def main():
                          json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"],
                                      "scope":group.get("scope"),"sourceId":source_id},ensure_ascii=False),
                          group.get("confidence","medium"),group.get("review_status","verified" if group.get("match_status")=="verified" else "candidate")))
+                    if release_id and group.get("release_assertions"):
+                        if group.get("label"):
+                            db.execute("UPDATE release SET label=COALESCE(label,?) WHERE id=?",(group["label"],release_id))
+                        for field_name,value in group["release_assertions"].items():
+                            if not value: continue
+                            source_spec=group.get("release_assertion_sources",{}).get(field_name,{})
+                            assertion_source_id=source_spec.get("source_id",source_id)
+                            assertion_source_url=source_spec.get("url",source_url)
+                            assertion_locator=source_spec.get("locator",group.get("locator","Specialist sessionography"))
+                            db.execute("""INSERT OR IGNORE INTO source_assertion
+                                (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                                 source_locator,confidence,assertion_status,notes)
+                                VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                                (stable_id("specialist-release-field",f"{release_id}:{field_name}:{assertion_source_id}"),
+                                 "release",release_id,field_name,str(value),assertion_source_id,assertion_source_url,
+                                 assertion_locator,group.get("confidence","medium"),
+                                 group.get("match_status","candidate"),
+                                 "Specialist source assertion retained independently from the album article."))
                     person_ids={}
                     for order,entry in enumerate(group_roster,1):
                         try:
