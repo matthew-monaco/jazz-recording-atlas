@@ -6862,21 +6862,166 @@
       "artist": "Earl Hines",
       "album": "Earl Hines Plays Duke Ellington Vol. 2",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "note": "The title 'Earl Hines Plays Duke Ellington Vol. 2' resolves to more than one related issue. Original Master Jazz MJR 2-8126 is catalogued as a combined Volumes 2 & 3 LP with 14 selections; the 1997 New World 80532-2 CD is a 10-track selection and was released under the Vol. II title. Other sources list a 7-track Australian Swaggie S1323 from only the November 27, 1972 session. Do not treat these as interchangeable.",
+        "evidence": [
+          "https://www.worldradiohistory.com/Archive-All-Music/CODA/1976/CODA%20JAN-FEB%201976%20ISS%20144.pdf#page=2",
+          "https://www.prestomusic.com/jazz/products/80532-2",
+          "https://www.allmusic.com/album/earl-hines-plays-duke-ellington-vol-2-mw0000029803",
+          "https://www.jazzmusicarchives.com/album/earl-hines/plays-duke-ellington-volume-two"
+        ],
+        "blockers": [
+          "Establish which exact edition the Penguin Guide entry refers to (MJR 2-8126 14-track Vol. 2 & 3, Swaggie S1323 7-track session, or New World 80532-2 10-track selection).",
+          "Pin exact MusicBrainz release and Spotify programme only after edition scope is chosen."
+        ],
+        "next_action": "Resolve the title/edition ambiguity against the Penguin Guide entry; no runnable manifest."
+      }
     },
     {
       "queue_position": 69,
       "artist": "Billie Holiday",
       "album": "Lady Day Swings!",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Lady Day Swings!",
+          "artist": "Billie Holiday",
+          "country": "United States",
+          "year": 2002,
+          "label": "Columbia / Legacy",
+          "catalog_number": "86579",
+          "format": "CD compilation",
+          "barcode": "696998657927",
+          "evidence": [
+            "https://www.allmusic.com/album/release/lady-day-swings%21-mr0000305020",
+            "https://billieholiday.be/album/0151_lady_day_swings_%28columbia_legacy_86579%29.html",
+            "https://www.allaboutjazz.com/lady-day-swings-billie-holiday-sony-legacy-music-review-by-charlie-b-dahan/"
+          ],
+          "note": "Exact 2002 Columbia/Legacy 86579, 16-track compilation of swing performances from 1935–1944. The Billie Holiday discography page provides matrix numbers, dates and original 78 labels for each selected master."
+        },
+        "scope": {
+          "track_count": 16,
+          "recording_period": "1935-07 to 1944-09",
+          "source": "https://billieholiday.be/album/0151_lady_day_swings_%28columbia_legacy_86579%29.html",
+          "note": "Sixteen recordings from multiple Teddy Wilson, Benny Goodman, Count Basie and other sessions; each needs its own session lineup, matrix and master identity. Spotify search did not surface the exact Legacy album."
+        },
+        "spotify": {
+          "status": "exact Spotify album URI not found",
+          "evidence": [
+            "https://open.spotify.com/search/Billie%20Holiday%20Lady%20Day%20Swings"
+          ]
+        },
+        "blockers": [
+          "Map all 16 compilation tracks to original matrix/recording IDs and verify personnel for each distinct session.",
+          "Find exact Spotify album or validate 16 individual track IDs."
+        ],
+        "next_action": "Dedicated 16-track historical compilation mapping; no partial manifest."
+      }
     },
     {
       "queue_position": 70,
       "artist": "Dave Holland",
       "album": "Conference of the Birds",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Conference of the Birds",
+          "artist": "Dave Holland Quartet",
+          "country": "Germany",
+          "year": 1973,
+          "label": "ECM",
+          "catalog_number": "ECM 1027",
+          "format": "12-inch LP",
+          "evidence": [
+            "https://ecmrecords.com/product/conference-of-the-birds-david-holland-quartet/",
+            "https://musicbrainz.org/artist/e0734f97-1523-498d-8a04-8b99a1619105/releases",
+            "https://www.allmusic.com/album/conference-of-the-birds-mw0000196973"
+          ],
+          "note": "Original German ECM 1027 LP, released June 20, 1973; recorded November 30, 1972 at Allegro Studio, New York. Six tracks, all composed by Dave Holland. A MusicBrainz US 2000 CD release exists (fffc2a35-7464-448b-afbd-8b1ea192308e) but is not the original German LP."
+        },
+        "original_programme": {
+          "count": 6,
+          "source": "https://ecmrecords.com/product/conference-of-the-birds-david-holland-quartet/",
+          "tracks": [
+            {
+              "title": "Four Winds",
+              "duration": "6:32",
+              "composer": "Dave Holland"
+            },
+            {
+              "title": "Q & A",
+              "duration": "8:34",
+              "composer": "Dave Holland"
+            },
+            {
+              "title": "Conference of the Birds",
+              "duration": "4:34",
+              "composer": "Dave Holland"
+            },
+            {
+              "title": "Interception",
+              "duration": "8:20",
+              "composer": "Dave Holland"
+            },
+            {
+              "title": "Now Here (Nowhere)",
+              "duration": "4:34",
+              "composer": "Dave Holland"
+            },
+            {
+              "title": "See-Saw",
+              "duration": "6:40",
+              "composer": "Dave Holland"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://ecmrecords.com/product/conference-of-the-birds-david-holland-quartet/",
+          "recording_date": "1972-11-30",
+          "recording_location": "Allegro Studio, New York City, United States",
+          "members": [
+            {
+              "name": "Dave Holland",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Anthony Braxton",
+              "instrument": "reeds, flute"
+            },
+            {
+              "name": "Sam Rivers",
+              "instrument": "reeds, flute"
+            },
+            {
+              "name": "Barry Altschul",
+              "instrument": "percussion, marimba"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "one exact Spotify track found; album URI and five remaining IDs not verified",
+          "verified_track_example": {
+            "title": "Conference of the Birds",
+            "track_id": "5Vmt3ascqbh0QJCV1een0Q",
+            "url": "https://open.spotify.com/track/5Vmt3ascqbh0QJCV1een0Q"
+          },
+          "evidence": [
+            "https://open.spotify.com/embed/track/5Vmt3ascqbh0QJCV1een0Q"
+          ],
+          "note": "Spotify exposes the title track, but exact album URI and all six unique track IDs still need verification."
+        },
+        "blockers": [
+          "Pin exact MusicBrainz original German ECM 1027 release (the identified MB ID is a 2000 US CD).",
+          "Verify six unique Spotify track IDs against the original LP programme."
+        ],
+        "next_action": "Locate exact Spotify album and remaining five track IDs; pin original German release."
+      }
     },
     {
       "queue_position": 71,
@@ -7787,15 +7932,15 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 135,
+    "research_required": 132,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 4,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 32,
-    "deferred_bulk_research_strategy": 11,
+    "researched_spotify_album_lookup": 33,
+    "deferred_bulk_research_strategy": 13,
     "researched_blocked_duration_validation": 3
   },
-  "nextCandidatePosition": 68,
+  "nextCandidatePosition": 71,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
