@@ -262,7 +262,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#29221b 0%,#11100f 47rem)}
     grid-template-columns:24px 34px minmax(0,1fr) auto;
     grid-template-areas:
       "index save play duration"
-      "main main main main";
+      "main main main main"
+      "review review review review";
     gap:8px 10px;
     align-items:center;
     min-height:0;
@@ -273,7 +274,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#29221b 0%,#11100f 47rem)}
   .row-play{grid-area:play;justify-self:start}
   .record-main{grid-area:main;min-width:0;padding:0 2px 1px}
   .record-duration{grid-area:duration;justify-self:end;align-self:center;font-size:11px}
-  .review-pill{display:none}
+  .review-pill{grid-area:review;display:inline-block;justify-self:start;margin:1px 0 0 2px;font-size:8px;padding:4px 6px}
   .record-main h3{font-size:16px;line-height:1.25;margin:0 0 7px}
   .record-main .record-artist,
   .record-main .record-personnel,
