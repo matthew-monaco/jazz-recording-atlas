@@ -180,6 +180,10 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
         if detail.get("id") == pinned_id and pinned_title_ok and pinned_artist_ok and pinned_year_ok and coverage == len(expected):
             print(f"Validated pinned MusicBrainz release {pinned_id} for {title}: {coverage}/{len(expected)} original-program tracks.")
             return detail
+        if (detail.get("id") == pinned_id and pinned_title_ok and pinned_artist_ok and pinned_year_ok
+                and album.get("original_release") and coverage > 0):
+            print(f"Retaining pinned MusicBrainz release {pinned_id} for {title} as a partial-format reference only: {coverage}/{len(expected)} original-program tracks; canonical original LP will be represented separately from explicit manifest metadata.")
+            return detail
         print(f"Rejecting pinned MusicBrainz release {pinned_id} for {title}: title={pinned_title_ok}, artist={pinned_artist_ok}, year={pinned_year_ok}, track coverage={coverage}/{len(expected)}; searching for a complete original-program release instead.")
     result = client.get("release", {
         "query": f'release:"{title}"',
