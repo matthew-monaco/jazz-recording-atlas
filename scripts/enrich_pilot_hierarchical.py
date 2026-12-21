@@ -98,16 +98,18 @@ def fetch_jazzdisco_track_map(session,url,album,groups):
     raw=re.sub(r"(?i)<br\s*/?>|</(?:p|div|tr|td|th|li|h1|h2|h3|h4|dt|dd)>","\n",raw)
     text=html.unescape(re.sub(r"<[^>]+>"," ",raw))
     flat=norm(text)
-    if "time out" not in flat or "columbia cl 1397" not in flat:
-        raise RuntimeError("Jazzdisco page did not confirm Time Out / Columbia CL 1397.")
+    album_marker=norm("Time Out Columbia CL 1397")
+    album_start=flat.find(album_marker)
+    if album_start<0:
+        raise RuntimeError("Jazzdisco page did not confirm the Time Out / Columbia CL 1397 album entry.")
     from datetime import date
     positions={}
     for group in groups:
         parsed=date.fromisoformat(group["date"])
         needle=norm(f"{parsed.strftime('%B')} {parsed.day}, {parsed.year}")
-        position=flat.find(needle)
+        position=flat.find(needle,album_start)
         if position<0:
-            raise RuntimeError(f"Jazzdisco page did not contain session date {group['date']}.")
+            raise RuntimeError(f"Jazzdisco Time Out entry did not contain session date {group['date']}.")
         positions[group["date"]]=position
     ordered=sorted(positions.items(),key=lambda item:item[1])
     for index,(session_date,start) in enumerate(ordered):
