@@ -131,11 +131,18 @@ def main():
                              "personnel":roster})
                 report["summary"]["pagesProcessed"]+=1
                 report["summary"]["personnelEntries"]+=len(roster)
-                pinned_mbid=album.get("musicbrainz_release_id")
-                if pinned_mbid:
-                    candidates=db.execute("SELECT id FROM release WHERE musicbrainz_release_id=?",(pinned_mbid,)).fetchall()
-                    release_id=candidates[0]["id"] if len(candidates)==1 else None
+                if album.get("original_release"):
+                    original=album["original_release"]
+                    release_id=stable_id("pilot-original-release",
+                        f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}")
+                    exists=db.execute("SELECT id FROM release WHERE id=?",(release_id,)).fetchone()
+                    if not exists: release_id=None
                 else:
+                    pinned_mbid=album.get("musicbrainz_release_id")
+                    if pinned_mbid:
+                        candidates=db.execute("SELECT id FROM release WHERE musicbrainz_release_id=?",(pinned_mbid,)).fetchall()
+                        release_id=candidates[0]["id"] if len(candidates)==1 else None
+                    else:
                     rows=db.execute("SELECT id,title,release_date FROM release").fetchall()
                     candidates=[r for r in rows if norm(r["title"])==norm(album["album"]) and
                                  (not r["release_date"] or str(r["release_date"])[:4]==str(album["release_year"]))]
