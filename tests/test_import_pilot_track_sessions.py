@@ -1,7 +1,7 @@
 import sqlite3
 import unittest
 
-from scripts.import_pilot_track_sessions import person_applies_to_track, resolve_original_release, resolve_person, split_instruments
+from scripts.import_pilot_track_sessions import merge_recording_date, person_applies_to_track, resolve_original_release, resolve_person, split_instruments
 from scripts.ingest_musicbrainz import stable_id
 
 
@@ -22,6 +22,12 @@ class TestPilotTrackSessionHelpers(unittest.TestCase):
             CREATE TABLE release (
                 id TEXT PRIMARY KEY,
                 musicbrainz_release_id TEXT
+            );
+            CREATE TABLE recording (
+                id TEXT PRIMARY KEY,
+                recording_date TEXT,
+                recording_date_precision TEXT,
+                recording_date_confidence TEXT
             );
         """)
 
@@ -49,6 +55,34 @@ class TestPilotTrackSessionHelpers(unittest.TestCase):
             "original_release": {"release_year": 1995, "catalog_number": "ARCD 19137"},
         }
         self.assertEqual(resolve_original_release(self.db, album)["id"], release_id)
+
+    def test_merge_recording_date_preserves_more_precise_existing_date(self):
+        self.db.execute("INSERT INTO recording(id,recording_date,recording_date_precision) VALUES('r1','1994-01-15','day')")
+        status = merge_recording_date(self.db, "r1", "1994-01", "month", "high", "verified")
+        row = self.db.execute("SELECT recording_date,recording_date_precision FROM recording WHERE id='r1'").fetchone()
+        self.assertEqual(status, "accepted")
+        self.assertEqual((row["recording_date"], row["recording_date_precision"]), ("1994-01-15", "day"))
+
+    def test_merge_recording_date_upgrades_precision_when_consistent(self):
+        self.db.execute("INSERT INTO recording(id,recording_date,recording_date_precision) VALUES('r2','1994','year')")
+        status = merge_recording_date(self.db, "r2", "1994-01-15", "day", "high", "verified")
+        row = self.db.execute("SELECT recording_date,recording_date_precision FROM recording WHERE id='r2'").fetchone()
+        self.assertEqual(status, "accepted")
+        self.assertEqual((row["recording_date"], row["recording_date_precision"]), ("1994-01-15", "day"))
+
+    def test_merge_recording_date_marks_conflicts_disputed_without_overwrite(self):
+        self.db.execute("INSERT INTO recording(id,recording_date,recording_date_precision) VALUES('r3','1993-01','month')")
+        status = merge_recording_date(self.db, "r3", "1994-01", "month", "high", "verified")
+        row = self.db.execute("SELECT recording_date,recording_date_precision FROM recording WHERE id='r3'").fetchone()
+        self.assertEqual(status, "disputed")
+        self.assertEqual((row["recording_date"], row["recording_date_precision"]), ("1993-01", "month"))
+
+    def test_merge_recording_date_does_not_promote_candidate_source(self):
+        self.db.execute("INSERT INTO recording(id) VALUES('r4')")
+        status = merge_recording_date(self.db, "r4", "1983", "year", "medium", "candidate")
+        row = self.db.execute("SELECT recording_date FROM recording WHERE id='r4'").fetchone()
+        self.assertEqual(status, "candidate")
+        self.assertIsNone(row["recording_date"])
 
     def test_resolve_person_reuses_existing_and_creates_missing(self):
         self.db.execute("INSERT INTO person(id,canonical_name) VALUES('p1','Gary Burton')")
