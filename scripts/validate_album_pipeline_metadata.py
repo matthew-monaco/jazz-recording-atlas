@@ -13,10 +13,15 @@ from pathlib import Path
 from typing import Any
 
 
+def has_valid_duration(value: Any) -> bool:
+    """Accept only positive integer seconds; reject bools, strings and fractions."""
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
 def validate_metadata(manifest: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
     expected = int(manifest["expected_track_count"])
     missing = {
-        "duration": [row.get("title", "") for row in rows if not row.get("durationSeconds")],
+        "duration": [row.get("title", "") for row in rows if not has_valid_duration(row.get("durationSeconds"))],
         "verifiedPersonnel": [
             row.get("title", "") for row in rows
             if not any(
