@@ -551,7 +551,7 @@ def main() -> None:
                         WHERE release_id=? AND disc_number=? AND track_number=? AND recording_id IS NULL""",
                         (rid,expected_title,(row["track"] or {}).get("length"),
                          reference_release_id,row["disc"],row["number"]))
-                if synthetic_track:
+                if synthetic_track and not original_release_id:
                     release_id = stable_id("release", str(release["id"]))
                     used = {x[0] for x in db.execute(
                         "SELECT track_number FROM release_track WHERE release_id=? AND disc_number=1",
