@@ -25,6 +25,70 @@ from scripts.ingest_musicbrainz import (
 from scripts.ingest_release_history import import_release_appearance
 
 
+def import_manifest_composer_override(
+    db: sqlite3.Connection, recording_id: str, album: dict[str, Any],
+    track_title: str, override: dict[str, Any],
+) -> None:
+    """Import a track-specific composer assertion with explicit external provenance."""
+    composer = str(override["composer"]).strip()
+    composer_mbid = str(override["composer_musicbrainz_id"]).strip()
+    source_id = str(override["source_id"]).strip()
+    source_name = str(override["source_name"]).strip()
+    source_url = str(override["source_url"]).strip()
+    source_locator = str(override["source_locator"]).strip()
+    if not all((composer, composer_mbid, source_id, source_name, source_url, source_locator)):
+        raise ValueError(f"{album['album']} / {track_title}: incomplete composer override provenance")
+
+    db.execute(
+        """INSERT OR IGNORE INTO source
+           (id,name,source_type,url,attribution_text,notes)
+           VALUES(?,?,?,?,?,?)""",
+        (source_id, source_name, str(override.get("source_type") or "publication"),
+         source_url, str(override.get("attribution_text") or source_name),
+         str(override.get("source_notes") or "Track-specific composer evidence supplied in the approved album manifest.")),
+    )
+    person_id = stable_id("person", composer_mbid)
+    db.execute(
+        "INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",
+        (person_id, composer, composer_mbid),
+    )
+    db.execute(
+        """INSERT OR IGNORE INTO external_identifier
+           (id,entity_type,entity_id,namespace,external_id,source_id)
+           VALUES(?,?,?,?,?,?)""",
+        (stable_id("person-xid", composer_mbid), "person", person_id,
+         "musicbrainz-artist", composer_mbid, SOURCE_ID),
+    )
+    work_id = stable_id("manifest-work", f"{album['album']}:{track_title}")
+    db.execute(
+        """INSERT OR IGNORE INTO musical_work(id,canonical_title,work_type,notes)
+           VALUES(?,?,?,?)""",
+        (work_id, track_title, "composition",
+         f"Track-specific work record sourced from {source_name}; no MusicBrainz work ID asserted."),
+    )
+    db.execute(
+        """INSERT OR IGNORE INTO recording_work(recording_id,work_id,work_order,relationship)
+           VALUES(?,?,1,'performance')""",
+        (recording_id, work_id),
+    )
+    db.execute(
+        """INSERT OR IGNORE INTO work_credit(id,work_id,person_id,role,source_status)
+           VALUES(?,?,?,'composer','verified')""",
+        (stable_id("work-credit", f"{work_id}:{person_id}:composer"),
+         work_id, person_id),
+    )
+    db.execute(
+        """INSERT OR IGNORE INTO source_assertion
+           (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+            source_locator,confidence,assertion_status,notes)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+        (stable_id("composer-override", f"{work_id}:{person_id}"),
+         "work", work_id, "composer", composer, source_id, source_url,
+         source_locator, "high", "accepted",
+         str(override.get("notes") or "Explicit track-specific composer credit; accepted for this recording only.")),
+    )
+
+
 def live_release_title(title):
     value=norm(title)
     # This is a specifically known live soundtrack title, not a generic
@@ -861,6 +925,9 @@ def main() -> None:
                     import_recording_session_relationships(db, rid, full_recording)
                     import_recording_personnel_relationships(db, rid, full_recording)
                     import_work_relationships(db, rid, full_recording)
+                composer_override = album.get("composer_overrides", {}).get(expected_title)
+                if composer_override:
+                    import_manifest_composer_override(db, rid, album, expected_title, composer_override)
                 if full_recording.get("artist-credit"):
                     import_recording_artist_credits(db, rid, [
                         {"id": str((x.get("artist") or {}).get("id") or ""),
