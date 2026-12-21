@@ -215,8 +215,8 @@
     {
       "album": "Moanin'",
       "artist": "Art Blakey and the Jazz Messengers",
-      "release_year": 1958,
-      "musicbrainz_release_id": "68cf83c9-3f68-4af2-9edd-37f22d5da600",
+      "release_year": 1959,
+      "musicbrainz_release_id": "11247c89-dbee-43c8-b1ad-a76d984eb599",
       "source_page": "https://en.wikipedia.org/wiki/Moanin%27",
       "tracks": [
         "Moanin'",
@@ -232,8 +232,8 @@
           "The Drum Thunder (Miniature) Suite"
         ]
       },
-      "musicbrainz_release_is_original": true,
-      "musicbrainz_release_note": "Original US 12-inch Blue Note LP is titled 'Art Blakey and The Jazz Messengers' in the release entity, while the release group is titled 'Moanin''. It is the six-track BLP 4003 issue; the title alias is intentional.",
+      "musicbrainz_release_is_original": false,
+      "musicbrainz_release_note": "Complete six-track MusicBrainz CD edition used only as a recording-track identity reference. The original US Blue Note BLP 4003 LP is represented separately from the Blue Note catalog's January 1959 entry.",
       "session_source": {
         "source_id": "rudyvangelder",
         "url": "https://rudyvangelder.info/session/art-blakey-the-jazz-messengers-moanin-rudy-van-gelder-recording-session-rvg0541/",
@@ -284,17 +284,18 @@
       ],
       "original_release": {
         "title": "Moanin'",
-        "release_year": 1958,
+        "release_year": 1959,
+        "release_date": "1959-01",
         "country": "US",
         "label": "Blue Note",
         "catalog_number": "BLP 4003",
         "format": "Vinyl",
-        "source_id": "musicbrainz-core",
-        "source_url": "https://musicbrainz.org/release/68cf83c9-3f68-4af2-9edd-37f22d5da600",
-        "source_locator": "Original release details and six-track BLP 4003 program; MusicBrainz release group Moanin'",
-        "confidence": "high",
-        "status": "verified",
-        "notes": "The original release entity is titled Art Blakey and The Jazz Messengers; the release group is titled Moanin'. MusicBrainz lists US, 1958, Blue Note BLP 4003, 12-inch vinyl, six tracks."
+        "source_id": "blue-note-catalog-pdf",
+        "source_url": "https://bsnpubs.com/new/bluenote.pdf#page=14",
+        "source_locator": "Modern Jazz 4000 series: BLP 4003 — Moanin' [1/59]",
+        "confidence": "medium",
+        "status": "candidate",
+        "notes": "The archival Blue Note catalogue lists BLP 4003 as [1/59]. Jazzdisco and some Blue Note discographies index BLP 4003 under 1958; retain that conflicting catalogue-year assertion separately rather than collapsing it into the recording date."
       }
     }
   ],
