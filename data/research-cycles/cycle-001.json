@@ -1112,8 +1112,13 @@
             "https://musicbrainz.org/release/d0bb4132-3bee-4f68-8fb5-18419a27ef87",
             "https://musicbrainz.org/label/abea2d3e-eabf-4480-ab24-9382dd642c73?page=14"
           ],
-          "note": "Exact original US Capitol W-782 12-inch LP is confirmed as a 1957 release in the Capitol MusicBrainz label discography; exact release MBID d0bb4132-3bee-4f68-8fb5-18419a27ef87. Recording sessions are in 1956; do not confuse session year with issue year.",
-          "musicbrainz_release_id": "d0bb4132-3bee-4f68-8fb5-18419a27ef87"
+          "note": "Capitol MusicBrainz label discography lists 1957; Jazzdisco lists W-782 under 1956; Billboard's 1957 advertisement confirms availability by Jan 12, 1957 but not the first on-sale date. Original release identity and 12-track programme are confirmed; do not publish the year until primary issue-date evidence resolves the conflict.",
+          "musicbrainz_release_id": "d0bb4132-3bee-4f68-8fb5-18419a27ef87",
+          "release_year_candidates": [
+            1956,
+            1957
+          ],
+          "release_year_status": "disputed"
         },
         "original_programme": {
           "count": 12,
@@ -1696,10 +1701,10 @@
     {
       "album": "After Midnight",
       "artist": "Nat King Cole",
-      "finding": "MusicBrainz Capitol label discography pins the exact original US Capitol W-782 12-inch LP as a 1957 release with 12 tracks; exact original-release MBID is d0bb4132-3bee-4f68-8fb5-18419a27ef87. The MusicBrainz release page includes the original track order, durations, and extensive track-level performer/composer credits. The 1999 Capitol Jazz Complete Session is a distinct 18-track edition (original 12 plus five additional same-session masters and one alternate take). A separate 22-track Spotify compilation candidate appears to add four quartet-session performances beyond those 18; its exact edition identity still needs track-by-track confirmation.",
+      "finding": "MusicBrainz Capitol label discography pins the exact original US Capitol W-782 12-inch LP as a 12-track release and gives 1957; Jazzdisco's Nat King Cole catalog lists W-782 under 1956. A January 1957 Billboard advertisement supports a 1957 retail issue but does not prove the first on-sale date. The original release identity and tracklist are verified; the year is intentionally disputed pending a primary LP/label date. Jazzdisco maps all 12 original tracks to four dated Capitol Tower sessions (Aug 15, Sep 14, Sep 21, Sep 24 1956), with matrix numbers and session-specific guest personnel. The 1999 Capitol Jazz Complete Session is a distinct 18-track edition (original 12 plus five additional same-session masters and one alternate take). A separate 22-track Spotify compilation candidate appears to add four quartet-session performances beyond those 18; its exact edition identity still needs track-by-track confirmation.",
       "source": "https://open.spotify.com/embed/album/30S26T1LJHuWoMl8xb6Wl4",
-      "status": "original_1957_W782_release_identity_and_12_track_programme_verified",
-      "remaining": "Use the exact W-782 MBID and MusicBrainz track-level date/credit relationships to create the original release manifest; reconcile composer relationship anomalies and per-track session dates against Jazzdisco/Capitol evidence; compare 1999 18-track and later 22-track editions.",
+      "status": "original_W782_identity_tracklist_and_four_session_maps_verified_release_year_disputed",
+      "remaining": "Resolve 1956 vs 1957 first-issue date from the original Capitol LP label, jacket, or trade announcement; reconcile the 1999 18-track expansion and 22-track compilation candidate against exact tracklists.",
       "sources": [
         "https://www.allmusic.com/album/release/after-midnight-mr0001355539",
         "https://www.elusivedisc.com/nat-king-cole-after-midnight-the-complete-session-cd/",
@@ -1708,14 +1713,16 @@
         "https://open.spotify.com/album/4LUiF4ujuvWnBpyhBBxhGe",
         "https://musicbrainz.org/release/e97a8a47-e4b0-3487-b8f3-50e235b21883",
         "https://musicbrainz.org/label/abea2d3e-eabf-4480-ab24-9382dd642c73?page=14",
-        "https://musicbrainz.org/release/d0bb4132-3bee-4f68-8fb5-18419a27ef87"
+        "https://musicbrainz.org/release/d0bb4132-3bee-4f68-8fb5-18419a27ef87",
+        "https://www.jazzdisco.org/nat-king-cole/catalog/"
       ],
       "musicbrainz_original_release_id": "d0bb4132-3bee-4f68-8fb5-18419a27ef87",
       "musicbrainz_expanded_release_ids": [
         "e97a8a47-e4b0-3487-b8f3-50e235b21883"
       ],
       "original_programme_track_count": 12,
-      "original_release_year": 1957
+      "original_release_year": 1957,
+      "original_release_year_status": "disputed"
     },
     {
       "album": "Eugene (1989)",
