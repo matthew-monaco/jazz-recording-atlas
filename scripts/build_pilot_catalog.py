@@ -534,7 +534,7 @@ def main() -> None:
                 match_note = None
                 if recording and recording.get("id"):
                     try:
-                        identity_detail = lookup_entity(client, "recording", str(recording["id"]), "releases+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels")
+                        identity_detail = lookup_entity(client, "recording", str(recording["id"]), "releases+artist-credits+work-rels+work-level-rels+artist-rels")
                         live_titles = [str(x.get("title") or "") for x in identity_detail.get("releases", []) or []
                                        if live_release_title(x.get("title") or "")]
                         if live_titles:
