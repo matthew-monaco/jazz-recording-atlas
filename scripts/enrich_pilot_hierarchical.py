@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse, json, re, sqlite3, time, unicodedata
 from pathlib import Path
+from urllib.parse import unquote
 import mwparserfromhell
 import requests
 from scripts.ingest_musicbrainz import stable_id, SOURCE_ID
@@ -104,7 +105,7 @@ def main():
         for album in manifest["albums"]:
             item={"album":album["album"],"page":album["source_page"],"personnel":[],"linkedTracks":0,"unlinkedTracks":[],"status":"ok"}
             try:
-                title=album["source_page"].split("/wiki/")[-1].replace("_"," ")
+                title=unquote(album["source_page"].split("/wiki/")[-1]).replace("_"," ")
                 page,rev,wikitext=fetch_page(wiki,title)
                 roster,locators=personnel_lines(wikitext)
                 item.update({"pageTitle":page.get("title"),"pageId":page.get("pageid"),"revisionId":rev.get("revid"),
@@ -127,11 +128,11 @@ def main():
                             elif key=="producer": producer=clean(param.value)
                 session_id=stable_id("wikipedia-session",f"{page['pageid']}:{rev['revid']}")
                 year_match=re.search(r"\b(18|19|20)\d{2}\b",recorded or "")
-                date_match=re.search(r"([A-Z][a-z]+ \d{1,2}, \d{4})",recorded or "")
+                date_matches=re.findall(r"[A-Z][a-z]+ \d{1,2}, \d{4}",recorded or "")
                 session_date=None; date_precision="unknown"
-                if date_match:
+                if len(date_matches)==1:
                     from datetime import datetime
-                    try: session_date=datetime.strptime(date_match.group(1),"%B %d, %Y").date().isoformat(); date_precision="day"
+                    try: session_date=datetime.strptime(date_matches[0],"%B %d, %Y").date().isoformat(); date_precision="day"
                     except ValueError: pass
                 elif year_match:
                     session_date=year_match.group(0); date_precision="year"
