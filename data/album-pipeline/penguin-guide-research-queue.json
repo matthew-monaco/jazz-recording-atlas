@@ -164,7 +164,57 @@
       "artist": "Arthur Blythe",
       "album": "Lenox Avenue Breakdown",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "blocked_identity_validation",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition_evidence": {
+          "country": "US",
+          "year": 1979,
+          "label": "Columbia",
+          "catalog_number": "JC 35638",
+          "format": "stereo LP",
+          "source": "https://www.copyrightencyclopedia.com/in-the-tradition-of-from-mccoy-tyner-with-stanley-clarke/",
+          "corroboration": "https://squartet.com/en/albums/lenox-avenue-breakdown-arthur-blythe"
+        },
+        "original_programme": {
+          "tracks": [
+            "Down San Diego Way",
+            "Lenox Avenue Breakdown",
+            "Slidin' Through",
+            "Odessa"
+          ],
+          "durations": [
+            "7:44",
+            "13:11",
+            "9:33",
+            "9:30"
+          ],
+          "source": "https://squartet.com/en/albums/lenox-avenue-breakdown-arthur-blythe",
+          "corroboration": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/70s/79/Down-Beat-1979-05-03.pdf#page=26"
+        },
+        "personnel_evidence": {
+          "source": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/70s/79/Down-Beat-1979-05-03.pdf#page=26",
+          "lineup": [
+            "Arthur Blythe — alto saxophone",
+            "James Newton — flute",
+            "Bob Stewart — tuba",
+            "James Blood Ulmer — guitar",
+            "Cecil McBee — bass",
+            "Jack DeJohnette — drums",
+            "Guilherme Franco — percussion"
+          ]
+        },
+        "musicbrainz": {
+          "artist_url": "https://musicbrainz.org/artist/91652f18-ce2d-40e1-b6ab-07179a82fb12",
+          "release_group_url": "https://musicbrainz.org/release-group/750ffadf-6c9d-3cc6-93f2-3eb35fc1eb13",
+          "note": "MusicBrainz lists three releases for the original 1979 album release group, but the exact original US Columbia JC 35638 release UUID and track-level data have not yet been confirmed. A surfaced 2016 BGO 2-CD compilation is not an acceptable substitute."
+        },
+        "blockers": [
+          "Exact MusicBrainz release UUID for the original US Columbia JC 35638 LP is not yet verified.",
+          "Exact Spotify album identity and unique recording IDs for all four original LP tracks remain unverified."
+        ],
+        "next_action": "Continue validating the original MusicBrainz release and Spotify track mappings before creating a runnable manifest."
+      }
     },
     {
       "queue_position": 16,
