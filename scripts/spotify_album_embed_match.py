@@ -187,6 +187,10 @@ def main():
                 candidate_names = [norm(str(a.get("name") or "")) for a in candidate_artists if isinstance(a,dict)]
                 artist_ok = not artist_names or any(
                     wanted == actual or wanted in actual or actual in wanted
+                    or (
+                        len(re.sub(r"\\s+(?:quintet|quartet|trio|orchestra)$", "", wanted).split()) >= 2
+                        and re.sub(r"\\s+(?:quintet|quartet|trio|orchestra)$", "", wanted) in actual
+                    )
                     for wanted in artist_names for actual in candidate_names
                 )
                 duration = row["duration_ms"]
