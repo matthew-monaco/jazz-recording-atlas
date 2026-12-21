@@ -515,9 +515,10 @@ def main() -> None:
                 if not provisional:
                     full_recording = lookup_entity(
                         client, "recording", str(recording["id"]),
-                        "artist-credits+work-rels+work-level-rels+artist-rels+isrcs+url-rels",
+                        "artist-credits+work-rels+work-level-rels+artist-rels+recording-level-rels+isrcs+url-rels",
                     )
                 if full_recording.get("relations"):
+                    import_recording_personnel_relationships(db, rid, full_recording)
                     import_work_relationships(db, rid, full_recording)
                 if full_recording.get("artist-credit"):
                     import_recording_artist_credits(db, rid, [
