@@ -39,7 +39,7 @@ class TestPilotSessionMapping(unittest.TestCase):
         <p>NYC, June 25, 1959</p>
         <p>Kathy's Waltz; Three To Get Ready; Everybody's Jumpin'</p>
         <p>NYC, July 1, 1959</p>
-        <p>Take Five; Strange Meadowlark</p>
+        <p>Take Five; Strange Meadow Lark</p>
         <p>NYC, August 18, 1959</p>
         <p>Blue Rondo A La Turk; Pick Up Sticks</p>
         """
