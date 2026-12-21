@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from scripts.spotify_match import (
-    apply_cache, load_cache, normalize, query_for, query_for_isrc, match_one, save_cache, score_track,
+    apply_cache, invalidate_stale_isrc_matches, load_cache, normalize, query_for, query_for_isrc, match_one, save_cache, score_track,
     spotify_get, run_matching, SpotifyQuotaExceeded,
 )
 
@@ -181,6 +181,37 @@ class SpotifyMatchingTests(unittest.TestCase):
                 ('no-isrc', 'not_found', 'track:"Impressions" artist:"John Coltrane"');
         """)
         self.assertEqual([row["id"] for row in recording_rows(db, None)], ["retry"])
+        db.close()
+
+
+    def test_cached_matches_are_invalidated_when_musicbrainz_isrc_changes(self):
+        db = sqlite3.connect(":memory:")
+        db.executescript("""
+            CREATE TABLE recording_identifier_observation(
+                recording_id TEXT, namespace TEXT, external_id TEXT
+            );
+            CREATE TABLE spotify_match(recording_id TEXT);
+            INSERT INTO recording_identifier_observation VALUES
+                ('title-only', 'isrc', 'USABC1234567'),
+                ('old-isrc', 'isrc', 'USDEF1234567'),
+                ('exact-isrc', 'isrc', 'USGHI1234567');
+            INSERT INTO spotify_match VALUES
+                ('title-only'), ('old-isrc'), ('exact-isrc');
+        """)
+        matches = {
+            "title-only": {"status": "matched", "query": 'track:"Blue Train" artist:"John Coltrane"'},
+            "old-isrc": {"status": "matched", "query": "isrc:USOLD1234567"},
+            "exact-isrc": {"status": "matched", "query": "isrc:USGHI1234567"},
+        }
+
+        invalidated = invalidate_stale_isrc_matches(db, matches)
+
+        self.assertEqual(invalidated, 2)
+        self.assertEqual(set(matches), {"exact-isrc"})
+        self.assertEqual(
+            {row[0] for row in db.execute("SELECT recording_id FROM spotify_match")},
+            {"exact-isrc"},
+        )
         db.close()
 
 if __name__ == "__main__":
