@@ -211,6 +211,8 @@ jobs:
           path: |
             artifacts/spotify-pilot-report.json
             artifacts/musicbrainz-spotify-relationships.json
+            artifacts/spotify-embed-match-report.json
+            artifacts/spotify-embed-*.html
             artifacts/pilot-recordings.json
             data/spotify-matches.json
           if-no-files-found: error
