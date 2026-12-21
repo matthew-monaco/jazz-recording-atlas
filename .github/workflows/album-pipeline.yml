@@ -194,6 +194,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          mkdir -p artifacts
+          [ ! -f data/album-pipeline/work.sqlite3 ] || cp data/album-pipeline/work.sqlite3 artifacts/work.sqlite3
+          [ ! -f data/album-pipeline/spotify-matches.json ] || cp data/album-pipeline/spotify-matches.json artifacts/spotify-matches.json
           git fetch origin main
           git reset --hard origin/main
           mkdir -p data/album-pipeline/failures
