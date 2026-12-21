@@ -1514,9 +1514,12 @@
             "https://www.eil.com/shop/ExtSearch.asp?DiscArtist=Ken-Colyer",
             "https://www.theshfl.com/album/Club-Session-with-Colyer",
             "https://www.discrepancy-records.com.au/ken-colyer-s-jazzmen-club-session-with-colyer-vinyl-lp-WZ-2701499995",
-            "https://worldradiohistory.com/UK/Melody-Maker/50s/Melody-Maker-1957-04-27-OCR.pdf#page=10"
+            "https://worldradiohistory.com/UK/Melody-Maker/50s/Melody-Maker-1957-04-27-OCR.pdf#page=10",
+            "https://enciclopediadeljazz.wordpress.com/2015/01/12/colyer-ken/",
+            "https://www.fellside.com/catalogue-of-releases/"
           ],
-          "note": "Contemporary Decca ad in Melody Maker (27 April 1957) announces the May 1957 LP release as LK 4178 and prints the 11-track original sequence. Recording was made in two 1956 sessions; distinguish issue date from recording year."
+          "note": "Contemporary Decca ad in Melody Maker (27 April 1957) announces the May 1957 LP release as LK 4178 and prints the 11-track original sequence. Recording was made in two 1956 sessions; distinguish issue date from recording year.",
+          "release_date_status": "May 1957 release announced in contemporary Decca advertisement"
         },
         "original_programme": {
           "count": 11,
@@ -1571,7 +1574,15 @@
               "duration": "3:21"
             }
           ],
-          "note": "Original LP has 11 tracks. Several CD reissues collapse the final two songs into a single track, so keep them split as on the contemporary LP advertisement. Separate durations for the two final songs are from the Membran multi-disc reissue track listing."
+          "note": "Original LP has 11 tracks. Several CD reissues collapse the final two songs into a single track, so keep them split as on the contemporary LP advertisement. Separate durations for the two final songs are from the Membran multi-disc reissue track listing.",
+          "track_title_variants": [
+            {
+              "canonical": "Uptown Bumps",
+              "variant": "Uptown Jumps",
+              "source": "1987 Lake LP LA5006 retailer listing",
+              "status": "variant_not_canonical"
+            }
+          ]
         },
         "personnel": {
           "source": "https://enciclopediadeljazz.wordpress.com/2015/01/12/colyer-ken/",
@@ -1605,6 +1616,20 @@
               "name": "Colin Bowden",
               "instrument": "drums"
             }
+          ],
+          "recording_sessions": [
+            {
+              "date": "1956-10-04",
+              "venue": "Railway Hotel",
+              "location": "Hampstead, London, England",
+              "track_assignment": "not established by source"
+            },
+            {
+              "date": "1956-11-16",
+              "venue": "Railway Hotel",
+              "location": "Hampstead, London, England",
+              "track_assignment": "not established by source"
+            }
           ]
         },
         "spotify": {
@@ -1617,7 +1642,18 @@
         "blockers": [
           "Verify Spotify album identity and eleven unique track IDs against the Decca LK 4178 sequence."
         ],
-        "next_action": "Resolve the original 11-track programme on Spotify and pin unique IDs before creating a manifest."
+        "next_action": "Resolve the original 11-track programme on Spotify and pin unique IDs before creating a manifest.",
+        "expanded_editions": [
+          {
+            "title": "Club Session With Colyer",
+            "label": "Lake Records",
+            "catalog_number": "LACD06",
+            "year": 2000,
+            "track_count": 10,
+            "relationship": "Original LP tracks 10 and 11 are merged into one CD track.",
+            "source": "https://www.musicmagpie.co.uk/store/products/club-session-with-colyer-1956/"
+          }
+        ]
       },
       "prior_blockers": [],
       "prior_next_action": null,
@@ -1861,16 +1897,18 @@
     {
       "album": "Club Session With Colyer",
       "artist": "Ken Colyer",
-      "finding": "A contemporary Decca advertisement in Melody Maker (27 April 1957) explicitly announces Club Session with Colyer as a new May-release LP, catalog LK 4178, and prints the original 11-track sequence. The original programme has separate tracks 10 'Home Sweet Home' and 11 'Auf Wiederseh'n, Sweetheart'. The album was recorded at the Railway Hotel, Hampstead, in 1956 (reported session dates 4 October and 16 November); do not confuse recording year with 1957 LP issue. The 1987 Lake LP reissue LA 5006 retains 11 tracks. Later Lake CD LACD06 merges the final two into one track, yielding 10 CD tracks; preserve the canonical 11-track LP sequence.",
+      "finding": "A contemporary Decca advertisement in Melody Maker (27 April 1957) announces Club Session with Colyer as a May 1957 release, catalog LK 4178, and prints the original 11-track sequence. A specialist discography confirms the Railway Hotel, Hampstead, recording sessions on 4 October and 16 November 1956 and the six-person lineup (Colyer, Mac Duncan, Ian Wheeler, Johnny Bastable, Ron Ward, Colin Bowden). The sources do not map individual tracks to either date, so only year precision is assigned to all original LP tracks. The 1987 Lake LP LA5006 preserves 11 tracks; the 2000 Lake CD LACD06 merges the original final two tracks into one, resulting in 10 CD tracks. The canonical LP sequence keeps 'Home Sweet Home' and 'Auf Wiederseh'n Sweetheart' separate. The original track 1 is 'Uptown Bumps'; the 1987 reissue listing has a 'Uptown Jumps' title variant.",
       "source": "https://www.theshfl.com/album/Club-Session-with-Colyer",
-      "status": "original_1957_LP_identity_and_11_track_sequence_verified",
-      "remaining": "Pin original Decca LK 4178 release entity if available; compare exact per-track recording-date assignments; resolve Spotify availability and avoid attaching unrelated Colyer tracks.",
+      "status": "original_1957_LK4178_identity_11_track_programme_and_album_session_period_verified",
+      "remaining": "Obtain original Decca sleeve/label scans to settle the exact title spelling variant for track 1 and any track-to-day mapping; find exact Spotify/Discogs recording identities if available.",
       "sources": [
         "https://eil.com/shop/moreinfo.asp?catalogid=664472",
         "https://www.theshfl.com/album/Club-Session-with-Colyer",
         "https://worldradiohistory.com/UK/Melody-Maker/50s/Melody-Maker-1957-04-27-OCR.pdf#page=10",
         "https://www.musicmagpie.co.uk/store/products/club-session-with-colyer-1956/",
-        "https://pro-jazz.com/audio/new-orleans-jazz-cd-ken-colyer-s-jazzmen-club-session-with-colyer-1956-2000-flac-tracks-cue-lossless.html"
+        "https://pro-jazz.com/audio/new-orleans-jazz-cd-ken-colyer-s-jazzmen-club-session-with-colyer-1956-2000-flac-tracks-cue-lossless.html",
+        "https://enciclopediadeljazz.wordpress.com/2015/01/12/colyer-ken/",
+        "https://www.fellside.com/catalogue-of-releases/"
       ],
       "original_programme_track_count": 11,
       "original_release_year": 1957
