@@ -97,6 +97,8 @@ jobs:
         run: python scripts/collect_wikipedia_album_metadata.py --input data/pilot-wikipedia-seeds.txt --output artifacts/pilot-wikipedia.jsonl --delay 1.0
       - name: Inventory cited source families for tiered follow-up research
         run: python scripts/audit_wikipedia_source_leads.py --input artifacts/pilot-wikipedia.jsonl --output artifacts/pilot-source-inventory.json
+      - name: Enrich track-specific personnel, session dates and composer evidence
+        run: python scripts/enrich_pilot_hierarchical.py --manifest data/pilot-albums.json --db data/pilot.sqlite3 --report artifacts/pilot-hierarchical-research.json --pause 1.1
       - name: Add other release appearances for verified recording identities
         run: python scripts/ingest_release_history.py --db data/pilot.sqlite3 --recording-limit 30 --release-limit 100 --pause 1.1
       - name: Export only the isolated pilot database
@@ -160,6 +162,7 @@ jobs:
             artifacts/pilot-musicbrainz-inventory.json
             artifacts/pilot-wikipedia.jsonl
             artifacts/pilot-source-inventory.json
+            artifacts/pilot-hierarchical-research.json
             data/pilot.sqlite3
             data/pilot-track-sessions.json
           if-no-files-found: error
