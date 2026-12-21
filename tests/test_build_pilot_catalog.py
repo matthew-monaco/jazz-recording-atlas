@@ -53,7 +53,7 @@ class PilotCatalogTests(unittest.TestCase):
         from pathlib import Path
         manifest = json.loads((Path(__file__).resolve().parents[1] / "data" / "pilot-albums.json").read_text())
         album = next(a for a in manifest["albums"] if a["album"] == "Kind of Blue")
-        self.assertEqual(album["musicbrainz_release_id"], "49234de2-790c-46e5-b780-3cd6be79a2db")
+        self.assertEqual(album["musicbrainz_release_id"], "bee5e0cd-1767-4a8e-9578-6455e87ba60b")
         self.assertIn("five", album["musicbrainz_release_note"].casefold())
         self.assertEqual(len(album["tracks"]), 5)
 
