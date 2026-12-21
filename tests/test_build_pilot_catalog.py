@@ -163,6 +163,7 @@ class PilotCatalogTests(unittest.TestCase):
                 "Concierto de Aranjuez: Adagio": {
                     "source_id": "miles-davis-official-track",
                     "source_name": "Miles Davis official track page",
+                    "source_type": "discography",
                     "source_url": "https://milesdavis.com/track/concierto-de-aranjuez-adagio-mono-version/",
                     "attribution": "Official track-level session credits.",
                     "session_description": "Columbia 30th Street Studio, New York City, November 20, 1959",
@@ -182,7 +183,7 @@ class PilotCatalogTests(unittest.TestCase):
         ).fetchone()[0], 2)
         self.assertEqual(db.execute(
             "SELECT source_type FROM source WHERE id='miles-davis-official-track'"
-        ).fetchone()[0], "official_site")
+        ).fetchone()[0], "discography")
         self.assertEqual(db.execute(
             "SELECT count(*) FROM source_assertion WHERE assertion_status='accepted' AND confidence='high'"
         ).fetchone()[0], 2)
