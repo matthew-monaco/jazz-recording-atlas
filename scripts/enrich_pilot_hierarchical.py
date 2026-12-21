@@ -60,7 +60,7 @@ def personnel_lines(wikitext):
             value=clean(stripped.lstrip("*#;: "))
             value=re.sub(r"\[\d+\]", "", value).strip()
             if not value or len(value)>240: continue
-            match=re.match(r"^(.{2,90}?)\s+[–—-]\s+(.{2,100})$", value)
+            match=re.match(r"^(.{2,90}?)\s*[–—-]\s*(.{2,100})$", value)
             if not match: continue
             name,instrument=match.group(1).strip(" *"),match.group(2).strip()
             if not name or not instrument: continue
@@ -77,9 +77,13 @@ def mb_person(db, session, name, pause):
     existing=db.execute("SELECT id,musicbrainz_id FROM person WHERE lower(canonical_name)=lower(?)",(name,)).fetchone()
     if existing: return existing[0], existing[1]
     time.sleep(pause)
-    response=session.get(MB+"/artist/",params={"query":f'artist:"{name}"',"limit":10,"fmt":"json"},timeout=45)
-    response.raise_for_status()
-    matches=[a for a in response.json().get("artists",[]) if norm(a.get("name"))==norm(name)]
+    try:
+        response=session.get(MB+"/artist/",params={"query":f'artist:"{name}"',"limit":10,"fmt":"json"},timeout=45)
+        response.raise_for_status()
+        matches=[a for a in response.json().get("artists",[]) if norm(a.get("name"))==norm(name)]
+    except requests.RequestException as exc:
+        print(f"MusicBrainz person lookup deferred for {name}: {exc}")
+        return None, None
     ids={a.get("id") for a in matches if a.get("id")}
     if len(ids)!=1: return None, None
     artist=next(a for a in matches if a.get("id") in ids)
@@ -120,10 +124,15 @@ def main():
                              "personnel":roster})
                 report["summary"]["pagesProcessed"]+=1
                 report["summary"]["personnelEntries"]+=len(roster)
-                rows=db.execute("SELECT id,title,release_date FROM release").fetchall()
-                candidates=[r for r in rows if norm(r["title"])==norm(album["album"]) and
-                             (not r["release_date"] or str(r["release_date"])[:4]==str(album["release_year"]))]
-                release_id=candidates[0]["id"] if len(candidates)==1 else None
+                pinned_mbid=album.get("musicbrainz_release_id")
+                if pinned_mbid:
+                    candidates=db.execute("SELECT id FROM release WHERE musicbrainz_release_id=?",(pinned_mbid,)).fetchall()
+                    release_id=candidates[0]["id"] if len(candidates)==1 else None
+                else:
+                    rows=db.execute("SELECT id,title,release_date FROM release").fetchall()
+                    candidates=[r for r in rows if norm(r["title"])==norm(album["album"]) and
+                                 (not r["release_date"] or str(r["release_date"])[:4]==str(album["release_year"]))]
+                    release_id=candidates[0]["id"] if len(candidates)==1 else None
                 recorded=None; studio=None; label=None; producer=None
                 for template in mwparserfromhell.parse(wikitext).filter_templates(recursive=True):
                     if norm(str(template.name)) in ("infobox album","infobox musical album"):
