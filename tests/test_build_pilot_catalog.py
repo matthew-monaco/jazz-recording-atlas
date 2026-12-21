@@ -8,6 +8,7 @@ from scripts.build_pilot_catalog import (
     ensure_provisional_recording,
     import_original_release_track,
     musicbrainz_unlisted_track_overrides_are_valid,
+    pinned_original_release_with_verified_gap_is_usable,
     map_release_tracks_to_manifest,
     find_recording,
     live_release_title,
@@ -98,6 +99,44 @@ class PilotCatalogTests(unittest.TestCase):
         }}
         self.assertFalse(musicbrainz_unlisted_track_overrides_are_valid(wrong_position, ["Mister Walker"]))
         self.assertFalse(musicbrainz_unlisted_track_overrides_are_valid(album, ["A", "Mister Walker"]))
+
+    def test_original_edition_gap_requires_exact_edition_and_complete_independent_evidence(self):
+        album = {
+            "album": "Outward Bound",
+            "tracks": ["G.W.", "On Green Dolphin Street"],
+            "release_year": 1960,
+            "musicbrainz_release_is_original": True,
+            "original_release": {
+                "release_year": 1960, "country": "US", "label": "New Jazz",
+                "catalog_number": "NJLP 8236", "format": '12" Vinyl',
+            },
+            "duration_overrides": {"On Green Dolphin Street": {"duration_ms": 344000}},
+            "composer_overrides": {"On Green Dolphin Street": [
+                {"composer": "Bronislaw Kaper", "source_id": "credits", "source_name": "Credits",
+                 "source_url": "https://example.org/credits", "source_locator": "Composer"},
+            ]},
+            "session_personnel_by_track": {"On Green Dolphin Street": {"personnel": [{"name": "Eric Dolphy", "instrument": "bass clarinet"}]}},
+            "musicbrainz_unlisted_track_overrides": {"On Green Dolphin Street": {
+                "source_id": "official", "source_url": "https://example.org/official",
+                "source_locator": "Outward Bound track 2", "track_number": 2, "duration_ms": 344000,
+            }},
+        }
+        detail = {
+            "id": "pinned", "date": "1960", "country": "US",
+            "label-info": [{"label": {"name": "New Jazz"}, "catalog-number": "NJLP 8236"}],
+            "media": [{"format": '12" Vinyl'}],
+        }
+        self.assertTrue(pinned_original_release_with_verified_gap_is_usable(
+            detail, album, "pinned", True, True, True, ["On Green Dolphin Street"]
+        ))
+        wrong_catalog = {**detail, "label-info": [{"label": {"name": "New Jazz"}, "catalog-number": "NJLP 9999"}]}
+        self.assertFalse(pinned_original_release_with_verified_gap_is_usable(
+            wrong_catalog, album, "pinned", True, True, True, ["On Green Dolphin Street"]
+        ))
+        no_personnel = {**album, "session_personnel_by_track": {}}
+        self.assertFalse(pinned_original_release_with_verified_gap_is_usable(
+            detail, no_personnel, "pinned", True, True, True, ["On Green Dolphin Street"]
+        ))
 
     def test_provisional_recording_uses_independent_track_slot_source(self):
         import sqlite3
