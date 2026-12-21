@@ -6707,7 +6707,155 @@
       "artist": "Earl Hines",
       "album": "Earl Hines Plays Duke Ellington",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Earl Hines Plays Duke Ellington",
+          "artist": "Earl Hines",
+          "country": "United States",
+          "year": 1988,
+          "label": "New World Records",
+          "catalog_number": "80361 / 80361-2",
+          "format": "2×CD",
+          "evidence": [
+            "https://www.newworldrecords.org/products/earl-hines-plays-duke-ellington",
+            "https://nwr-site-liner-notes.s3.amazonaws.com/80361.pdf",
+            "https://www.allmusic.com/album/earl-hines-plays-duke-ellington-mw0000200265"
+          ],
+          "note": "Exact 1988 New World 2-CD selection, catalogue 80361-2, 20 tracks. It is a curated selection from Hines's four-LP solo-piano Ellington project recorded across four sessions between December 1971 and April 1975; not a single-session recording."
+        },
+        "original_programme": {
+          "count": 20,
+          "source": "https://nwr-site-liner-notes.s3.amazonaws.com/80361.pdf",
+          "tracks": [
+            {
+              "title": "Love You Madly",
+              "duration": "5:16",
+              "composer": "Duke Ellington"
+            },
+            {
+              "title": "Sophisticated Lady",
+              "duration": "4:13",
+              "composer": "Duke Ellington; Mitchell Parish; Irving Mills"
+            },
+            {
+              "title": "I'm Beginning to See the Light",
+              "duration": "4:13",
+              "composer": "Duke Ellington; Don George; Johnny Hodges; Harry James"
+            },
+            {
+              "title": "Black and Tan Fantasy",
+              "duration": "3:51",
+              "composer": "Duke Ellington; Bubber Miley"
+            },
+            {
+              "title": "Warm Valley",
+              "duration": "7:25",
+              "composer": "Duke Ellington; Bob Russell"
+            },
+            {
+              "title": "Do Nothin' Till You Hear from Me",
+              "duration": "3:44",
+              "composer": "Duke Ellington; Bob Russell"
+            },
+            {
+              "title": "C Jam Blues",
+              "duration": "4:31",
+              "composer": "Duke Ellington; Barney Bigard"
+            },
+            {
+              "title": "Caravan",
+              "duration": "5:57",
+              "composer": "Duke Ellington; Irving Mills; Juan Tizol"
+            },
+            {
+              "title": "Everything But You",
+              "duration": "4:37",
+              "composer": "Duke Ellington; Johnny James; Don George"
+            },
+            {
+              "title": "Mood Indigo",
+              "duration": "6:58",
+              "composer": "Duke Ellington; Irving Mills; Barney Bigard"
+            },
+            {
+              "title": "Just Squeeze Me",
+              "duration": "5:09",
+              "composer": "Duke Ellington; Lee Gaines"
+            },
+            {
+              "title": "Come Sunday",
+              "duration": "5:10",
+              "composer": "Duke Ellington"
+            },
+            {
+              "title": "The Creole Love Call",
+              "duration": "7:08",
+              "composer": "Duke Ellington"
+            },
+            {
+              "title": "I Ain't Got Nothin' But the Blues",
+              "duration": "6:36",
+              "composer": "Duke Ellington; Don George"
+            },
+            {
+              "title": "The Shepherd",
+              "duration": "10:44",
+              "composer": "Duke Ellington"
+            },
+            {
+              "title": "Don't Get Around Much Anymore",
+              "duration": "6:56",
+              "composer": "Duke Ellington; Bob Russell"
+            },
+            {
+              "title": "Black Butterfly",
+              "duration": "10:42",
+              "composer": "Duke Ellington; Billy Strayhorn; Irving Mills"
+            },
+            {
+              "title": "Take Love Easy",
+              "duration": "6:20",
+              "composer": "Duke Ellington; John Latouche"
+            },
+            {
+              "title": "The Jeep Is Jumping",
+              "duration": "4:51",
+              "composer": "Duke Ellington; Johnny Hodges"
+            },
+            {
+              "title": "Heaven",
+              "duration": "5:49",
+              "composer": "Duke Ellington"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://nwr-site-liner-notes.s3.amazonaws.com/80361.pdf",
+          "recording_period": "1971-12 to 1975-04",
+          "members": [
+            {
+              "name": "Earl Hines",
+              "instrument": "solo piano"
+            }
+          ],
+          "note": "Official New World liner notes identify four recording dates over three and a half years, but the accessible tracklist does not map each selected track to its individual date. Track-specific session dates need reconciliation against the four original Master Jazz LP volumes."
+        },
+        "spotify": {
+          "status": "no exact Spotify album URI or 20 track IDs verified",
+          "evidence": [
+            "https://open.spotify.com/search/Earl%20Hines%20Plays%20Duke%20Ellington"
+          ],
+          "note": "Apple Music and New World Records list the exact 20-track CD programme, but Spotify search did not surface a matching album."
+        },
+        "blockers": [
+          "Map all 20 tracks to their original four session dates using the Master Jazz source LPs.",
+          "Find exact Spotify album URI and verify 20 unique track IDs.",
+          "Pin the exact MusicBrainz release for New World 80361-2."
+        ],
+        "next_action": "Reconcile track dates against the four original Master Jazz LPs, then search Spotify track-by-track."
+      }
     },
     {
       "queue_position": 68,
@@ -7639,15 +7787,15 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 136,
+    "research_required": 135,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 4,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 31,
+    "researched_spotify_album_lookup": 32,
     "deferred_bulk_research_strategy": 11,
     "researched_blocked_duration_validation": 3
   },
-  "nextCandidatePosition": 67,
+  "nextCandidatePosition": 68,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
