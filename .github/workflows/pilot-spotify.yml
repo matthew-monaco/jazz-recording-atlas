@@ -5,23 +5,23 @@ on:
     paths:
       - ".github/workflows/pilot-spotify.yml"
       - "data/pilot-albums.json"
-      - "scripts/spotify_match.py"
+      - "scripts/spotify_match.py"\n      - "scripts/spotify_public_match.py"
       - "scripts/build_pilot_catalog.py"
       - "scripts/export_site.py"
 permissions:
   contents: write
 concurrency:
-  group: pilot-spotify-${{ github.event.pull_request.number }}
+  group: pilot-spotify-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   match:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/feat/spotify-playback-four-album-pilot') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.ref }}
+          ref: ${{ github.head_ref || github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
