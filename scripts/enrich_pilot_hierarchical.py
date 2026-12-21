@@ -658,22 +658,32 @@ def main():
                             db.execute("""INSERT OR IGNORE INTO recording_work(recording_id,work_id,work_order,relationship)
                                 VALUES(?,?,1,'performance')""",(rid,work_id))
                             for composer_name in composer_names:
-                                composer_id,_=mb_person(db,mb,composer_name,args.pause)
-                                db.execute("""INSERT OR IGNORE INTO work_credit(id,work_id,person_id,role,source_status)
-                                    VALUES(?,?,?,'composer',?)""",
-                                    (stable_id("work-composer",f"{work_id}:{composer_id}"),work_id,composer_id,composer_status))
+                                try:
+                                    composer_id,_=mb_person(db,mb,composer_name,args.pause)
+                                except requests.RequestException as exc:
+                                    composer_id=None
+                                    item.setdefault("personResolutionErrors",[]).append(
+                                        {"name":composer_name,"error":f"{type(exc).__name__}: {exc}"})
+                                if composer_id:
+                                    db.execute("""INSERT OR IGNORE INTO work_credit(id,work_id,person_id,role,source_status)
+                                        VALUES(?,?,?,'composer',?)""",
+                                        (stable_id("work-composer",f"{work_id}:{composer_id}"),work_id,composer_id,composer_status))
                                 db.execute("""INSERT OR IGNORE INTO source_assertion
                                     (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                                      source_locator,confidence,assertion_status,notes)
                                     VALUES(?,?,?,'composer',?,?,?,?,?,?)""",
-                                    (stable_id("composer-source",f"{work_id}:{composer_id}:{composer_source_id}"),
+                                    (stable_id("composer-source",f"{work_id}:{composer_name}:{composer_source_id}"),
                                      "work",work_id,composer_name,composer_source_id,composer_source_url,
                                      composer_source.get("locator","Track-by-track composition credits"),
                                      composer_confidence,composer_status,
                                      "Composer attribution stated in the record label's official album feature."))
                 if roster:
-                    roster_source_id=specialist_session.get("source_id") if specialist_session else (album.get("track_session_source",{}).get("personnel_source_id") or "wikipedia")
-                    roster_source_url=specialist_session.get("source_url") if specialist_session else (album.get("track_session_source",{}).get("personnel_source_url") or page.get("canonicalurl") or album["source_page"])
+                    roster_source_id=specialist_session.get("source_id") if specialist_session else (
+                        album.get("track_session_source",{}).get("personnel_source_id") or
+                        album.get("track_session_source",{}).get("source_id") or "wikipedia")
+                    roster_source_url=specialist_session.get("source_url") if specialist_session else (
+                        album.get("track_session_source",{}).get("personnel_source_url") or
+                        album.get("track_session_source",{}).get("url") or page.get("canonicalurl") or album["source_page"])
                     roster_locator=specialist_session.get("locator") if specialist_session else (album.get("track_session_source",{}).get("locator") or "Personnel section")
                     db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
@@ -688,12 +698,18 @@ def main():
                 if label: db.execute("UPDATE release SET label=COALESCE(label,?) WHERE id=?",(label,release_id))
                 for field_name,value in (("recorded_period",recorded),("studio",studio),("producer",producer),("label",label)):
                     if not value: continue
+                    field_source_id=specialist_session.get("source_id") if specialist_session else "wikipedia"
+                    field_source_url=specialist_session.get("source_url") if specialist_session else (page.get("canonicalurl") or album["source_page"])
+                    field_locator=specialist_session.get("locator") if specialist_session else "Album infobox"
+                    field_confidence=specialist_session.get("confidence","high") if specialist_session else "medium"
+                    field_status=specialist_session.get("match_status","verified") if specialist_session else "candidate"
                     db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                          source_locator,confidence,assertion_status,notes)
-                        VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
-                        (stable_id("wiki-album-field",f"{page['pageid']}:{rev['revid']}:{field_name}"),
-                         "release",release_id,field_name,value,source_url,"Album infobox",
+                        VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                        (stable_id("album-field",f"{field_source_id}:{release_id}:{field_name}"),
+                         "release",release_id,field_name,value,field_source_id,field_source_url,
+                         field_locator,field_confidence,field_status,
                          json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"]},ensure_ascii=False)))
                 expected_norm={norm(x) for x in album["tracks"]}
                 linked_norm={norm(t["track_title"]) for t in tracks if t["recording_id"] and norm(t["track_title"]) in expected_norm
