@@ -8323,21 +8323,271 @@
       "artist": "Stan Kenton",
       "album": "City of Glass",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "City of Glass",
+          "artist": "Stan Kenton",
+          "country": "United States",
+          "year": 1951,
+          "label": "Capitol",
+          "catalog_number": "H-353",
+          "format": "10-inch LP",
+          "evidence": [
+            "https://www.thejazztome.info/stan-kenton-city-of-glass/",
+            "https://www.jazzdisco.org/stan-kenton/catalog/",
+            "https://www.jazzreader.com/city-of-glass-stan-kenton/"
+          ],
+          "note": "The original 1951 Capitol H-353 10-inch LP contains four movements of Bob Graettinger's City of Glass. The Penguin-era 1995 CD marketed as City of Glass / Stan Kenton Plays Bob Graettinger is a 16-track anthology that adds other Graettinger works recorded 1950–1953, with separate source LPs and sessions. Do not confuse the four-track original with the expanded CD."
+        },
+        "scope": {
+          "original_lp_tracks": 4,
+          "expanded_cd_tracks": 16,
+          "expanded_cd_catalog": "7243 8 32084 2 5",
+          "source": "https://www.jazzreader.com/city-of-glass-stan-kenton/",
+          "note": "The 16-track CD includes tracks first issued on Capitol T-172, T-189, T-248, H-353, H-460 and T-569. The expanded CD is a cross-release anthology, not a straight reissue of H-353."
+        },
+        "blockers": [
+          "Determine whether the Penguin Guide candidate refers to the original 4-track H-353 LP or the 16-track 1995 Capitol CD.",
+          "If the 16-track CD is intended, map each track to its original source release and session before manifest."
+        ],
+        "next_action": "Resolve intended edition/scope; defer the 16-track multi-session anthology."
+      }
     },
     {
       "queue_position": 81,
       "artist": "Rahsaan Roland Kirk",
       "album": "Rip, Rig and Panic/Now Please Don't You Cry, Beautiful Edith",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Rip, Rig and Panic / Now Please Don't You Cry, Beautiful Edith",
+          "artist": "Rahsaan Roland Kirk",
+          "country": "Europe",
+          "year": 1990,
+          "label": "EmArcy / Verve",
+          "catalog_number": "832 164-2",
+          "format": "CD twofer",
+          "barcode": "0042283216426",
+          "evidence": [
+            "https://www.allmusic.com/album/rip-rig-and-panic-now-please-dont-you-cry-beautiful-edith-mw0000654920",
+            "https://www.kosu.org/music/2001-07-31/rahsaan-roland-kirk-rip-rig-panic-now-please-dont-you-cry-beautiful-edith",
+            "https://retrounit.com.au/products/roland-kirk-rip-rig-panic-now-please-dont-you-cry-beautiful-edith-cd"
+          ],
+          "note": "The 1990 EmArcy CD is a twofer containing two separate original albums: Rip, Rig and Panic (1965, Limelight) and Now Please Don't You Cry, Beautiful Edith (1967, Verve). The Penguin Guide rates the twofer, but it is not one original album identity."
+        },
+        "scope": {
+          "track_count": 15,
+          "source": "https://www.allmusic.com/album/rip-rig-and-panic-now-please-dont-you-cry-beautiful-edith-mw0000654920",
+          "note": "15-track twofer, with tracks 1–7 from the 1965 Limelight album and tracks 8–15 from the 1967 Verve album. The source LPs have different session dates, personnel and labels."
+        },
+        "blockers": [
+          "Decide whether to represent this as two original albums or a distinct 1990 twofer edition; never merge the two source albums into one original release.",
+          "Map the 15 CD tracks to the two original LP sequences and verify Spotify track IDs."
+        ],
+        "next_action": "Keep as a multi-album twofer scope project; no runnable single-album manifest."
+      }
     },
     {
       "queue_position": 82,
       "artist": "Rahsaan Roland Kirk",
       "album": "A Meeting of the Times",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "A Meeting of the Times",
+          "artist": "Rahsaan Roland Kirk and Al Hibbler",
+          "country": "United States",
+          "year": 1972,
+          "label": "Atlantic",
+          "catalog_number": "SD 1630",
+          "format": "12-inch stereo LP",
+          "evidence": [
+            "https://www.jazzdisco.org/roland-kirk/catalog/",
+            "https://www.allmusic.com/album/a-meeting-of-the-times-mw0000757200",
+            "https://www.jazzprofiles.com/profile/rahsaan-roland-kirk/"
+          ],
+          "note": "Original US Atlantic SD 1630, issued December 1972. Nine tracks: eight recorded March 30–31, 1972 at Atlantic Studios, plus 'Dream' from a March 14, 1965 New York live performance. The 1965 performance is not a 1972 studio session."
+        },
+        "original_programme": {
+          "count": 9,
+          "source": "https://www.allmusic.com/album/a-meeting-of-the-times-mw0000757200",
+          "tracks": [
+            {
+              "title": "Do Nothin' Till You Hear from Me",
+              "duration": "4:38",
+              "composer": "Duke Ellington; Bob Russell",
+              "session_date": "1972-03-31"
+            },
+            {
+              "title": "Daybreak",
+              "duration": "3:12",
+              "composer": "Ferde Grofé; Harold Adamson; John La Touche",
+              "session_date": "1972-03-30"
+            },
+            {
+              "title": "Lover, Come Back to Me",
+              "duration": "3:48",
+              "composer": "Sigmund Romberg; Oscar Hammerstein II",
+              "session_date": "1972-03-30"
+            },
+            {
+              "title": "Don't Get Around Much Anymore",
+              "duration": "2:55",
+              "composer": "Duke Ellington; Bob Russell",
+              "session_date": "1972-03-30"
+            },
+            {
+              "title": "This Love of Mine",
+              "duration": "4:55",
+              "composer": "Sol Parker; Henry W. Sanicola; Frank Sinatra",
+              "session_date": "1972-03-31"
+            },
+            {
+              "title": "Carney and Bigard Place",
+              "duration": "5:33",
+              "composer": "Rahsaan Roland Kirk",
+              "session_date": "1972-03-31"
+            },
+            {
+              "title": "I Didn't Know About You",
+              "duration": "4:01",
+              "composer": "Duke Ellington; Bob Russell",
+              "session_date": "1972-03-31"
+            },
+            {
+              "title": "Something 'Bout Believing",
+              "duration": "6:05",
+              "composer": "Duke Ellington",
+              "session_date": "1972-03-30"
+            },
+            {
+              "title": "Dream",
+              "duration": "2:30",
+              "composer": "Rahsaan Roland Kirk",
+              "session_date": "1965-03-14"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/roland-kirk/catalog/",
+          "sessions": [
+            {
+              "date": "1972-03-30",
+              "tracks": [
+                2,
+                3,
+                4,
+                8
+              ],
+              "members": [
+                {
+                  "name": "Rahsaan Roland Kirk",
+                  "instrument": "tenor saxophone, manzello, stritch, flute, clarinet, baritone saxophone"
+                },
+                {
+                  "name": "Al Hibbler",
+                  "instrument": "vocals"
+                },
+                {
+                  "name": "Hank Jones",
+                  "instrument": "piano"
+                },
+                {
+                  "name": "Ron Carter",
+                  "instrument": "bass"
+                },
+                {
+                  "name": "Oliver Jackson",
+                  "instrument": "drums"
+                }
+              ]
+            },
+            {
+              "date": "1972-03-31",
+              "tracks": [
+                1,
+                5,
+                6,
+                7
+              ],
+              "members": [
+                {
+                  "name": "Rahsaan Roland Kirk",
+                  "instrument": "tenor saxophone, manzello, stritch, flute, clarinet, baritone saxophone"
+                },
+                {
+                  "name": "Al Hibbler",
+                  "instrument": "vocals (tracks 1, 5, 7)"
+                },
+                {
+                  "name": "Hank Jones",
+                  "instrument": "piano"
+                },
+                {
+                  "name": "Ron Carter",
+                  "instrument": "bass"
+                },
+                {
+                  "name": "Oliver Jackson",
+                  "instrument": "drums"
+                }
+              ]
+            },
+            {
+              "date": "1965-03-14",
+              "tracks": [
+                9
+              ],
+              "location": "Live in New York City",
+              "members": [
+                {
+                  "name": "Rahsaan Roland Kirk",
+                  "instrument": "woodwinds"
+                },
+                {
+                  "name": "Leon Thomas",
+                  "instrument": "vocals"
+                },
+                {
+                  "name": "Lonnie Liston Smith",
+                  "instrument": "piano"
+                },
+                {
+                  "name": "Major Holley",
+                  "instrument": "bass"
+                },
+                {
+                  "name": "Charles Crosby",
+                  "instrument": "drums"
+                }
+              ]
+            }
+          ]
+        },
+        "spotify": {
+          "status": "matching 9-track Spotify album identified via individual track page; album URI and nine unique track IDs not fully verified",
+          "verified_track_example": {
+            "title": "Don't Get Around Much Anymore",
+            "track_id": "4PFSbg5yNq1SZpzt1EqmKC",
+            "url": "https://open.spotify.com/track/4PFSbg5yNq1SZpzt1EqmKC"
+          },
+          "evidence": [
+            "https://open.spotify.com/track/4PFSbg5yNq1SZpzt1EqmKC"
+          ],
+          "note": "Spotify's track page shows the same nine-track 1972 album and exact title sequence. Need album URI and all individual track IDs."
+        },
+        "blockers": [
+          "Pin exact MusicBrainz original US SD 1630 release (identified MusicBrainz CD release is a 2004 Europe reissue).",
+          "Verify all nine unique Spotify track IDs, including the 1965 live 'Dream' master."
+        ],
+        "next_action": "Resolve original MusicBrainz release and validate nine Spotify track IDs."
+      }
     },
     {
       "queue_position": 83,
@@ -9164,16 +9414,16 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 123,
+    "research_required": 120,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 5,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 38,
-    "deferred_bulk_research_strategy": 14,
+    "researched_spotify_album_lookup": 39,
+    "deferred_bulk_research_strategy": 16,
     "researched_blocked_duration_validation": 3,
     "researched_blocked_spotify_track_identity": 2
   },
-  "nextCandidatePosition": 80,
+  "nextCandidatePosition": 83,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
