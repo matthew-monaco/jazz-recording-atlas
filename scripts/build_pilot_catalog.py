@@ -533,16 +533,6 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
             return detail
         original = album.get("original_release") if album.get("musicbrainz_release_is_original") else None
         metadata_score,metadata_matches = original_release_metadata_score(detail,original or {})
-        if pinned_original_release_with_verified_gap_is_usable(
-            detail, album, str(pinned_id), pinned_title_ok, pinned_artist_ok,
-            pinned_year_ok, missing_track_titles
-        ):
-            print(
-                f"Validated pinned original MusicBrainz edition {pinned_id} for {title}: "
-                f"{coverage}/{len(expected)} MusicBrainz track rows; independently evidenced gaps "
-                f"remain provisional: {missing_track_titles}."
-            )
-            return detail
         metadata_ok = not original or (
             (not original.get("catalog_number") or "catalog number" in metadata_matches)
             and (not original.get("format") or "format" in metadata_matches)
@@ -554,6 +544,16 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
         )
         pinned_year_ok = (not pinned_date or pinned_date.startswith(str(album["release_year"])
                           ) or edition_identity_verified)
+        if pinned_original_release_with_verified_gap_is_usable(
+            detail, album, str(pinned_id), pinned_title_ok, pinned_artist_ok,
+            pinned_year_ok, missing_track_titles
+        ):
+            print(
+                f"Validated pinned original MusicBrainz edition {pinned_id} for {title}: "
+                f"{coverage}/{len(expected)} MusicBrainz track rows; independently evidenced gaps "
+                f"remain provisional: {missing_track_titles}."
+            )
+            return detail
         if detail.get("id") == pinned_id and pinned_title_ok and pinned_artist_ok and pinned_year_ok and coverage == len(expected) and metadata_ok:
             print(f"Validated pinned MusicBrainz release {pinned_id} for {title}: {coverage}/{len(expected)} original-program tracks.")
             return detail
