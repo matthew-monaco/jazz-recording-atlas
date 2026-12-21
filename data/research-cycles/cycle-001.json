@@ -2,7 +2,7 @@
   "schema_version": 1,
   "cycle_id": "cycle-001",
   "title": "Adaptive ten-album research pilot",
-  "status": "ready_for_research",
+  "status": "research_in_progress",
   "created_from": "data/album-pipeline/penguin-guide-research-queue.json",
   "selection_policy": "Resume albums with substantial original-edition metadata already researched and Spotify mapping remaining. Do not rerun completed research without a specific evidence gap.",
   "batch_size": 10,
@@ -189,7 +189,8 @@
         "next_action": "Resolve Spotify album URI and track IDs, create manifest."
       },
       "prior_blockers": [],
-      "prior_next_action": null
+      "prior_next_action": null,
+      "initial_cycle_notes": "Official ECM source confirms 11-track original programme; Spotify track page shows same 11-track album and exact runtimes. No bonus additions identified yet."
     },
     {
       "cycle_status": "queued",
@@ -317,7 +318,8 @@
         "next_action": "Pin Spotify album and track IDs, then create manifest."
       },
       "prior_blockers": [],
-      "prior_next_action": null
+      "prior_next_action": null,
+      "initial_cycle_notes": "Official Criss Cross source confirms 9-track programme, personnel and timings; Spotify album/track IDs still need exact verification."
     },
     {
       "cycle_status": "queued",
@@ -445,7 +447,8 @@
         "next_action": "Pin Spotify album and track IDs, then create manifest."
       },
       "prior_blockers": [],
-      "prior_next_action": null
+      "prior_next_action": null,
+      "initial_cycle_notes": "Apple Music listing confirms 15-track album and 1996 availability; Spotify mapping and reissue comparison remain open."
     },
     {
       "cycle_status": "queued",
@@ -786,7 +789,8 @@
         "next_action": "Validate eight Spotify track IDs; then create runnable manifest."
       },
       "prior_blockers": [],
-      "prior_next_action": null
+      "prior_next_action": null,
+      "initial_cycle_notes": "Spotify album embed confirms all 8 tracks and runtimes; title discrepancy 'Duets' vs 'Dueta' needs source reconciliation."
     },
     {
       "cycle_status": "queued",
@@ -955,7 +959,8 @@
         "next_action": "Search Spotify catalog for the original 12-track programme; pin all individual track IDs before creating a runnable manifest."
       },
       "prior_blockers": [],
-      "prior_next_action": null
+      "prior_next_action": null,
+      "initial_cycle_notes": "Original 1975 double-LP identity and 12-track programme must be kept distinct from later Vol. 1 CD edition; Spotify remains unverified."
     },
     {
       "cycle_status": "queued",
@@ -1066,7 +1071,8 @@
         "next_action": "Resolve all Spotify track mappings; then pin MusicBrainz original-release identity and build a manifest."
       },
       "prior_blockers": [],
-      "prior_next_action": null
+      "prior_next_action": null,
+      "initial_cycle_notes": "ECM confirms original 1975 release and later CD release 1992; Spotify album track listing matches 9-track original programme; no additions confirmed."
     },
     {
       "cycle_status": "queued",
@@ -1231,7 +1237,8 @@
         "next_action": "Resolve pinned MusicBrainz W-782 release and Spotify track IDs; then build manifest."
       },
       "prior_blockers": [],
-      "prior_next_action": null
+      "prior_next_action": null,
+      "initial_cycle_notes": "Research notes identify 5 previously unreleased performances/alternate takes in later complete-session editions; exact edition-to-track provenance and Spotify mapping remain open."
     },
     {
       "cycle_status": "queued",
@@ -1402,7 +1409,8 @@
         "next_action": "Locate Spotify's exact Cuneiform RUNE 252 album and verify all seven part recordings before manifest creation."
       },
       "prior_blockers": [],
-      "prior_next_action": null
+      "prior_next_action": null,
+      "initial_cycle_notes": "Cuneiform Bandcamp confirms 7-part programme and current release tracklist; Spotify identity still unverified."
     },
     {
       "cycle_status": "queued",
@@ -1530,7 +1538,64 @@
         "next_action": "Resolve the original 11-track programme on Spotify and pin unique IDs before creating a manifest."
       },
       "prior_blockers": [],
-      "prior_next_action": null
+      "prior_next_action": null,
+      "initial_cycle_notes": "Original LP has 11 tracks; some CD reissues merge final two tracks, so edition-specific track splitting must be preserved."
+    }
+  ],
+  "initial_research_sources": [
+    {
+      "album": "Time Will Tell",
+      "artist": "Paul Bley",
+      "source": "https://ecmrecords.com/product/time-will-tell-paul-bley-evan-parker-barre-phillips/",
+      "finding": "ECM confirms 1995 release and original 11-track programme."
+    },
+    {
+      "album": "Time Will Tell",
+      "artist": "Paul Bley",
+      "source": "https://open.spotify.com/track/2W4LBShR6evQnA921NIHHp",
+      "finding": "Spotify track page lists the full 11-track album programme."
+    },
+    {
+      "album": "After Dark",
+      "artist": "Don Braden",
+      "source": "https://www.crisscrossjazz.com/album/1081.html",
+      "finding": "Label source confirms original nine-track programme, personnel, recording date and durations."
+    },
+    {
+      "album": "Calling Berlin, Vol. 1",
+      "artist": "Ruby Braff",
+      "source": "https://music.apple.com/us/album/calling-berlin-vol-1/1167529805",
+      "finding": "Apple Music lists 15 songs and 1996 release."
+    },
+    {
+      "album": "New Works - Celebration",
+      "artist": "Bob Brookmeyer",
+      "source": "https://open.spotify.com/embed/album/670JAn7MdqF3RhlK4hkNL7",
+      "finding": "Spotify embed exposes exact eight-track sequence and durations."
+    },
+    {
+      "album": "Hotel Hello",
+      "artist": "Gary Burton, Steve Swallow",
+      "source": "https://ecmrecords.com/product/hotel-hello-gary-burton-steve-swallow/",
+      "finding": "ECM distinguishes original release 1975 from later CD issue dated 1992; original programme is nine tracks."
+    },
+    {
+      "album": "Hotel Hello",
+      "artist": "Gary Burton, Steve Swallow",
+      "source": "https://open.spotify.com/track/20sbeqlRBIMjqqhH2dYy9x",
+      "finding": "Spotify shows the original nine-track programme."
+    },
+    {
+      "album": "Hoarded Dreams",
+      "artist": "Graham Collier",
+      "source": "https://cuneiformrecords.bandcamp.com/album/hoarded-dreams",
+      "finding": "Label Bandcamp confirms seven-part programme."
+    },
+    {
+      "album": "Ellington Is Forever",
+      "artist": "Kenny Burrell",
+      "source": "https://www.onamrecords.com/artists/kenny-burrell/discography/canada/fantasy-records/f-79005/ellington-is-forever",
+      "finding": "Original 12-track double LP programme."
     }
   ]
 }
