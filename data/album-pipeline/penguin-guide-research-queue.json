@@ -4537,21 +4537,235 @@
       "artist": "Art Farmer",
       "album": "Portrait of Art",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Portrait of Art Farmer",
+          "artist": "Art Farmer",
+          "country": "United States",
+          "year": 1958,
+          "label": "Contemporary Records",
+          "catalog_number": "C 3554",
+          "format": "12-inch mono LP",
+          "evidence": [
+            "https://www.jazzdisco.org/contemporary-records/catalog-3500-7500-series/",
+            "https://www.jazzcodex.com/albums/art-farmer-portrait-of-art-farmer/",
+            "https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/50s/1959/CB-1959-01-17.pdf#page=46"
+          ],
+          "note": "Original 1958 US mono C 3554; stereo 1958 issue was on separate Stereo Records S 7027. Contemporary S 7554 is a 1975 reissue."
+        },
+        "original_programme": {
+          "count": 8,
+          "source": "https://www.jazzdisco.org/contemporary-records/catalog-3500-7500-series/",
+          "tracks": [
+            {
+              "title": "Back in the Cage",
+              "duration": "5:02",
+              "composer": "Art Farmer",
+              "session_date": "1958-04-19"
+            },
+            {
+              "title": "Stablemates",
+              "duration": "4:32",
+              "composer": "Benny Golson",
+              "session_date": "1958-04-19"
+            },
+            {
+              "title": "The Very Thought of You",
+              "duration": "6:34",
+              "composer": "Ray Noble",
+              "session_date": "1958-04-19"
+            },
+            {
+              "title": "And Now...",
+              "duration": "6:05",
+              "composer": "Art Farmer",
+              "session_date": "1958-05-01"
+            },
+            {
+              "title": "Nita",
+              "duration": "4:25",
+              "composer": "George Russell",
+              "session_date": "1958-04-19"
+            },
+            {
+              "title": "By Myself",
+              "duration": "6:13",
+              "composer": "Howard Dietz; Arthur Schwartz",
+              "session_date": "1958-04-19"
+            },
+            {
+              "title": "Too Late Now",
+              "duration": "5:55",
+              "composer": "Alan Jay Lerner; Burton Lane",
+              "session_date": "1958-04-19"
+            },
+            {
+              "title": "Earth",
+              "duration": "4:10",
+              "composer": "Art Farmer",
+              "session_date": "1958-05-01"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/art-farmer/catalog/",
+          "recording_dates": [
+            "1958-04-19",
+            "1958-05-01"
+          ],
+          "location": "New York City, United States",
+          "members": [
+            {
+              "name": "Art Farmer",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Hank Jones",
+              "instrument": "piano"
+            },
+            {
+              "name": "Addison Farmer",
+              "instrument": "bass"
+            },
+            {
+              "name": "Roy Haynes",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "album_id": "1b82GJ6BMVKdqXlaAFDuJC",
+          "album_url": "https://open.spotify.com/album/1b82GJ6BMVKdqXlaAFDuJC",
+          "status": "matching 8-track Spotify album candidate found; individual IDs need validation",
+          "evidence": "https://open.spotify.com/embed/album/1b82GJ6BMVKdqXlaAFDuJC",
+          "note": "Spotify's remastered album lists the same eight original titles. Validate individual IDs and recording versions against C 3554."
+        },
+        "blockers": [
+          "Pin exact MusicBrainz original C 3554 release.",
+          "Verify eight unique Spotify track IDs and match original recording versions."
+        ],
+        "next_action": "Resolve MusicBrainz release and validate all Spotify tracks."
+      }
     },
     {
       "queue_position": 44,
       "artist": "Ella Fitzgerald",
       "album": "The Cole Porter Songbook",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Ella Fitzgerald Sings the Cole Porter Song Book",
+          "artist": "Ella Fitzgerald",
+          "country": "United States",
+          "year": 1956,
+          "label": "Verve",
+          "catalog_number": "MG V-4001-2",
+          "format": "2×12-inch LP",
+          "evidence": [
+            "https://www.worldradiohistory.com/Archive-All-Music/Billboard/50s/1956/Billboard%201956-05-26.pdf#page=23",
+            "https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/50s/1956/CB-1956-06-02.pdf#page=20",
+            "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/EllaFitzgeraldColePorterSongBook.pdf"
+          ],
+          "note": "Original double LP contains 32 Cole Porter songs. Contemporary advertisements and the Library of Congress confirm scope and Buddy Bregman orchestral accompaniment."
+        },
+        "scope": {
+          "track_count": 32,
+          "recording_period": "1956-02 to 1956-03",
+          "source": "https://www.jazzcodex.com/albums/ella-fitzgerald-sings-the-cole-porter-song-book/",
+          "note": "Full 32-track programme and session windows established; track-specific orchestral personnel and complete Spotify mapping need a dedicated pass."
+        },
+        "spotify": {
+          "album_id": "6pIMMoNk2q5LPT0ozvOKDD",
+          "album_url": "https://open.spotify.com/album/6pIMMoNk2q5LPT0ozvOKDD",
+          "status": "Spotify result has only 16 tracks, not the original 32-track album"
+        },
+        "blockers": [
+          "Find exact 32-track Spotify representation or validate all individual track IDs.",
+          "Verify track-specific orchestra personnel across February and March 1956 sessions."
+        ],
+        "next_action": "Dedicated 32-track mapping and session-personnel project; no manifest yet."
+      }
     },
     {
       "queue_position": 45,
       "artist": "Chico Freeman",
       "album": "Destiny's Dance",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Destiny's Dance",
+          "artist": "Chico Freeman",
+          "country": "United States",
+          "year": 1982,
+          "label": "Contemporary Records",
+          "catalog_number": "14008",
+          "format": "12-inch stereo LP",
+          "evidence": [
+            "https://www.jazzdisco.org/contemporary-records/catalog-14000-series/",
+            "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/80s/82/Down-beat-1982-08.pdf#page=36",
+            "https://www.squartet.com/en/albums/destinys-dance-chico-freeman"
+          ],
+          "note": "Original US Contemporary 14008 LP, released 1982; recorded Oct 29–30, 1981 at Ocean Way Recording, Hollywood."
+        },
+        "original_programme": {
+          "count": 6,
+          "tracks": [
+            {
+              "title": "Destiny's Dance",
+              "duration": "4:11",
+              "composer": "Chico Freeman"
+            },
+            {
+              "title": "Same Shame",
+              "duration": "5:37",
+              "composer": "Bobby Hutcherson"
+            },
+            {
+              "title": "Crossing the Sudan",
+              "duration": "5:46",
+              "composer": "Chico Freeman"
+            },
+            {
+              "title": "Wilpan's Walk",
+              "duration": "9:18",
+              "composer": "Cecil McBee"
+            },
+            {
+              "title": "Embracing Oneness",
+              "duration": "6:59",
+              "composer": "Chico Freeman"
+            },
+            {
+              "title": "C & M",
+              "duration": "4:17",
+              "composer": "Muhal Richard Abrams; Chico Freeman"
+            }
+          ],
+          "source": "https://www.jazzdisco.org/contemporary-records/catalog-14000-series/"
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/contemporary-records/catalog-14000-series/",
+          "recording_date": "1981-10-29/1981-10-30",
+          "location": "Ocean Way Recording, Hollywood, California, United States",
+          "note": "Track-specific personnel documented in the Contemporary discography: Wynton Marsalis plays tracks 1,3,4,6; Dennis Moorman piano 1,4,6; Paulinho da Costa percussion 4. Core lineup is Chico Freeman, Bobby Hutcherson, Cecil McBee and Ronnie Burrage, with instrumentation varying by track."
+        },
+        "spotify": {
+          "status": "exact Spotify album URI and six unique track IDs not found",
+          "evidence": [
+            "https://open.spotify.com/search/Chico%20Freeman%20Destiny%27s%20Dance"
+          ]
+        },
+        "blockers": [
+          "Find exact Spotify album URI and six unique track IDs against Contemporary 14008."
+        ],
+        "next_action": "Resolve Spotify album/track mappings and create six-track manifest."
+      }
     },
     {
       "queue_position": 46,
@@ -5637,14 +5851,14 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 1,
     "blocked_release_scope_validation": 1,
-    "research_required": 168,
+    "research_required": 157,
     "researched_blocked_programme_reconciliation": 1,
-    "researched_blocked_spotify_track_validation": 2,
+    "researched_blocked_spotify_track_validation": 3,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 16,
-    "deferred_bulk_research_strategy": 2
+    "researched_spotify_album_lookup": 24,
+    "deferred_bulk_research_strategy": 4
   },
-  "nextCandidatePosition": 35,
+  "nextCandidatePosition": 46,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
