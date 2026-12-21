@@ -1,79 +1,124 @@
-"""Field-specific metadata source priorities for gap-driven collection.
+"""Field-specific source order for the jazz recording catalogue.
 
-Only sources marked integrated are currently wired into the automated pipeline.
-Planned sources are explicit targets, not claims of existing integration.
+The order is operational: query low-friction structured sources first, then
+article/label sources, then specialist sessionographies and archival references.
+A source can only assert fields it actually contains; a source outage is not a
+no-result and must never suppress later retries.
 """
 
 SOURCE_STATUS = {
-    "musicbrainz-core": {"name": "MusicBrainz", "status": "integrated"},
-    "wikipedia-article-sections": {"name": "Wikipedia article sections and cited references", "status": "integrated"},
-    "jazzdisco-sessionography": {"name": "Jazzdisco sessionographies", "status": "planned"},
-    "rudy-van-gelder-discography": {"name": "Rudy Van Gelder Discography", "status": "planned"},
+    "musicbrainz-core": {"name": "MusicBrainz Web Service v2", "status": "integrated"},
+    "wikipedia-article-sections": {"name": "Wikipedia article sections and citations", "status": "integrated"},
+    "official-label-site": {"name": "Official label catalogue/editorial archive", "status": "partial"},
+    "official-artist-site": {"name": "Official artist/estate archive", "status": "partial"},
+    "jazzdisco-sessionography": {"name": "Jazzdisco sessionographies", "status": "partial"},
+    "rudy-van-gelder-discography": {"name": "Rudy Van Gelder Discography", "status": "partial"},
     "original-liner-notes": {"name": "Original album liner notes and archival booklets", "status": "planned"},
-    "jazz-trio-database": {"name": "Jazz Trio Database", "status": "integrated"},
-    "discogs-data-dump": {"name": "Discogs", "status": "integrated"},
-    "wikidata-structured-data": {"name": "Wikidata", "status": "integrated"},
-    "spotify": {"name": "Spotify", "status": "integrated"},
-    "sessionography": {"name": "Specialist sessionographies", "status": "planned"},
-    "liner-notes": {"name": "Original liner notes and session documentation", "status": "planned"},
-    "label-catalogue": {"name": "Official label catalogues and archives", "status": "planned"},
+    "discogs-data-dump": {"name": "Discogs release database", "status": "integrated"},
+    "wikidata-structured-data": {"name": "Wikidata structured biographies", "status": "integrated"},
+    "spotify": {"name": "Spotify public track metadata", "status": "integrated"},
     "rights-database": {"name": "Publisher and performing-rights databases", "status": "planned"},
-    "official-biography": {"name": "Official artist, estate, and label biographies", "status": "planned"},
+    "official-biography": {"name": "Official artist/estate biographies", "status": "partial"},
     "editorial-review": {"name": "Editorially reviewed classification", "status": "planned"},
 }
 
-# Ordered per field. A source is included only when it can credibly assert that
-# field; in particular Discogs release dates are not recording-session dates.
+# Each list is ordered. MusicBrainz is first wherever its entity model can
+# contribute; lower tiers fill only the fields it does not actually provide.
 FIELD_SOURCE_PRIORITY = {
+    "recordingIdentity": [
+        "musicbrainz-core", "wikipedia-article-sections",
+        "official-label-site", "jazzdisco-sessionography",
+        "rudy-van-gelder-discography", "original-liner-notes",
+    ],
+    "compositionIdentity": [
+        "musicbrainz-core", "wikipedia-article-sections",
+        "official-label-site", "rights-database", "original-liner-notes",
+    ],
     "recordingDate": [
-        "jazz-trio-database", "musicbrainz-core", "wikipedia-article-sections",
-        "jazzdisco-sessionography", "rudy-van-gelder-discography", "original-liner-notes",
+        "musicbrainz-core", "wikipedia-article-sections",
+        "official-artist-site", "official-label-site",
+        "jazzdisco-sessionography", "rudy-van-gelder-discography",
+        "original-liner-notes",
     ],
     "recordingLocation": [
-        "jazz-trio-database", "wikipedia-article-sections", "jazzdisco-sessionography",
-        "rudy-van-gelder-discography", "original-liner-notes", "label-catalogue",
+        "musicbrainz-core", "wikipedia-article-sections",
+        "official-artist-site", "official-label-site",
+        "jazzdisco-sessionography", "rudy-van-gelder-discography",
+        "original-liner-notes",
     ],
     "recordingVenueOrStudio": [
-        "jazz-trio-database", "sessionography", "liner-notes", "label-catalogue",
+        "musicbrainz-core", "wikipedia-article-sections",
+        "official-artist-site", "official-label-site",
+        "jazzdisco-sessionography", "rudy-van-gelder-discography",
+        "original-liner-notes",
     ],
     "performerCredits": [
-        "jazz-trio-database", "wikipedia-article-sections", "jazzdisco-sessionography",
-        "rudy-van-gelder-discography", "original-liner-notes", "discogs-data-dump",
+        "musicbrainz-core", "wikipedia-article-sections",
+        "official-label-site", "official-artist-site",
+        "jazzdisco-sessionography", "rudy-van-gelder-discography",
+        "original-liner-notes", "discogs-data-dump",
     ],
     "instrumentCredits": [
-        "jazz-trio-database", "sessionography", "liner-notes", "discogs-data-dump",
+        "musicbrainz-core", "wikipedia-article-sections",
+        "official-label-site", "jazzdisco-sessionography",
+        "rudy-van-gelder-discography", "original-liner-notes",
+        "discogs-data-dump",
     ],
-    "duration": ["musicbrainz-core", "discogs-data-dump", "spotify"],
+    "duration": [
+        "musicbrainz-core", "wikipedia-article-sections",
+        "official-label-site", "discogs-data-dump", "spotify",
+    ],
     "composerCredits": [
-        "musicbrainz-core", "rights-database", "liner-notes", "discogs-data-dump",
+        "musicbrainz-core", "wikipedia-article-sections",
+        "official-label-site", "rights-database",
+        "original-liner-notes", "discogs-data-dump",
     ],
     "lyricistCredits": [
-        "musicbrainz-core", "rights-database", "liner-notes", "discogs-data-dump",
+        "musicbrainz-core", "wikipedia-article-sections",
+        "rights-database", "official-label-site",
+        "original-liner-notes", "discogs-data-dump",
     ],
-    "releaseAppearances": ["musicbrainz-core", "discogs-data-dump", "label-catalogue"],
-    "releaseDate": ["musicbrainz-core", "discogs-data-dump", "label-catalogue"],
-    "label": ["musicbrainz-core", "discogs-data-dump", "label-catalogue"],
-    "catalogNumber": ["musicbrainz-core", "discogs-data-dump", "label-catalogue"],
-    "format": ["musicbrainz-core", "discogs-data-dump", "label-catalogue"],
-    "country": ["musicbrainz-core", "discogs-data-dump", "label-catalogue"],
-    "genres": ["musicbrainz-core", "discogs-data-dump", "editorial-review"],
-    "personIdentity": ["musicbrainz-core", "wikidata-structured-data", "official-biography"],
+    "releaseAppearances": [
+        "musicbrainz-core", "discogs-data-dump", "official-label-site",
+    ],
+    "releaseDate": [
+        "musicbrainz-core", "wikipedia-article-sections",
+        "discogs-data-dump", "official-label-site",
+    ],
+    "label": [
+        "musicbrainz-core", "wikipedia-article-sections",
+        "discogs-data-dump", "official-label-site",
+    ],
+    "catalogNumber": [
+        "musicbrainz-core", "wikipedia-article-sections",
+        "discogs-data-dump", "official-label-site",
+    ],
+    "format": [
+        "musicbrainz-core", "discogs-data-dump", "official-label-site",
+    ],
+    "country": [
+        "musicbrainz-core", "discogs-data-dump", "official-label-site",
+    ],
+    "personIdentity": [
+        "musicbrainz-core", "wikidata-structured-data", "official-biography",
+    ],
+    "personLifeDates": [
+        "musicbrainz-core", "wikidata-structured-data", "official-biography",
+    ],
     "spotifyMatch": ["spotify"],
 }
 
 
 def source_priority(field: str) -> list[dict]:
-    """Return ordered source metadata for one field."""
-    if field not in FIELD_SOURCE_PRIORITY:
-        return []
+    """Return the ordered, honest source status for one field."""
     return [
         {"sourceId": source_id, **SOURCE_STATUS[source_id]}
-        for source_id in FIELD_SOURCE_PRIORITY[field]
+        for source_id in FIELD_SOURCE_PRIORITY.get(field, [])
     ]
 
 
 def next_sources(field: str, checked_source_ids: set[str] | None = None) -> list[dict]:
-    """Return sources not yet checked, preserving field-specific priority."""
+    """Return not-yet-checked sources in their field-specific priority order."""
     checked = checked_source_ids or set()
     return [
         source for source in source_priority(field)
