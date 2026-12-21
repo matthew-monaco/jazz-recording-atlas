@@ -10669,21 +10669,254 @@
       "artist": "Paul Motian",
       "album": "Sound of Love",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Sound of Love",
+          "artist": "Paul Motian",
+          "country": "Germany",
+          "year": 1997,
+          "label": "Winter & Winter",
+          "catalog_number": "910 008-2",
+          "format": "CD",
+          "barcode": "025091000821",
+          "musicbrainz_release_id": "661961aa-5bc8-4b74-9fa1-422c38988f9e",
+          "musicbrainz_release_url": "https://musicbrainz.org/release/661961aa-5bc8-4b74-9fa1-422c38988f9e",
+          "evidence": [
+            "https://musicbrainz.org/release/661961aa-5bc8-4b74-9fa1-422c38988f9e",
+            "https://www.winterandwinter.com/",
+            "https://www.allmusic.com/album/sound-of-love-mw0000594777"
+          ],
+          "note": "Original 1997 German Winter & Winter CD 910 008-2, seven tracks. Recorded live at the Village Vanguard, New York, June 7–10, 1995."
+        },
+        "original_programme": {
+          "count": 7,
+          "source": "https://www.allmusic.com/album/sound-of-love-mw0000594777",
+          "tracks": [
+            {
+              "title": "Sound of Love",
+              "duration": "7:25",
+              "composer": "Paul Motian"
+            },
+            {
+              "title": "For the Love of Sarah",
+              "duration": "6:27",
+              "composer": "Paul Motian"
+            },
+            {
+              "title": "The Sunflower",
+              "duration": "8:10",
+              "composer": "Paul Motian"
+            },
+            {
+              "title": "The Owl of Cranston",
+              "duration": "5:13",
+              "composer": "Paul Motian"
+            },
+            {
+              "title": "Circle Dance",
+              "duration": "7:50",
+              "composer": "Paul Motian"
+            },
+            {
+              "title": "The New Sad",
+              "duration": "6:35",
+              "composer": "Paul Motian"
+            },
+            {
+              "title": "A Song for Helen",
+              "duration": "6:03",
+              "composer": "Paul Motian"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.allmusic.com/album/sound-of-love-mw0000594777",
+          "recording_dates": [
+            "1995-06-07",
+            "1995-06-10"
+          ],
+          "recording_location": "Village Vanguard, New York City, United States",
+          "members": [
+            {
+              "name": "Paul Motian",
+              "instrument": "drums"
+            },
+            {
+              "name": "Joe Lovano",
+              "instrument": "tenor and soprano saxophones"
+            },
+            {
+              "name": "Bill Frisell",
+              "instrument": "guitar"
+            },
+            {
+              "name": "Marc Johnson",
+              "instrument": "bass"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "exact Spotify album URI and seven unique track IDs not verified",
+          "evidence": [
+            "https://open.spotify.com/search/Paul%20Motian%20Sound%20of%20Love%201997"
+          ],
+          "note": "Apple Music and MusicBrainz identify the seven-track Winter & Winter CD, but Spotify search did not surface an exact album URI."
+        },
+        "blockers": [
+          "Find exact Spotify album URI and validate seven unique track IDs against Winter & Winter 910 008-2."
+        ],
+        "next_action": "Resolve Spotify album and track mappings."
+      }
     },
     {
       "queue_position": 105,
       "artist": "Gerry Mulligan",
       "album": "The Original Quartet",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "The Original Quartet",
+          "artist": "Gerry Mulligan Quartet with Chet Baker",
+          "country": "United States",
+          "year": 1998,
+          "label": "Columbia / Legacy",
+          "catalog_number": "4-47927",
+          "format": "2×CD",
+          "barcode": "074644792724",
+          "evidence": [
+            "https://www.allmusic.com/album/the-original-quartet-mw0000047034",
+            "https://www.discogs.com/release/13590475-Gerry-Mulligan-The-Original-Quartet",
+            "https://www.jazzdisco.org/gerry-mulligan/catalog/"
+          ],
+          "note": "Exact 1998 Columbia/Legacy two-CD anthology, 42 tracks, compiling the 1952–1953 Pacific Jazz quartet recordings with Chet Baker. It is a retrospective set, not one original album."
+        },
+        "scope": {
+          "track_count": 42,
+          "disc_count": 2,
+          "recording_period": "1952-06 to 1953-12",
+          "source": "https://www.jazzdisco.org/gerry-mulligan/catalog/",
+          "note": "The programme spans multiple sessions, with Chet Baker, Gerry Mulligan, Bob Whitlock, Chico Hamilton and occasional Larry Bunker; session-specific personnel and takes must be mapped for each track."
+        },
+        "blockers": [
+          "Verify 42-track sequence and map each performance to original Pacific Jazz session/matrix.",
+          "Audit session-specific personnel and composer credits.",
+          "Find exact Spotify album and 42 unique track IDs."
+        ],
+        "next_action": "Dedicated 42-track historical session mapping; no partial manifest."
+      }
     },
     {
       "queue_position": 106,
       "artist": "David Murray",
       "album": "Ming",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Ming",
+          "artist": "David Murray Octet",
+          "country": "Italy",
+          "year": 1980,
+          "label": "Black Saint",
+          "catalog_number": "BSR 0045",
+          "format": "12-inch LP",
+          "evidence": [
+            "https://black-saint.bandcamp.com/album/ming",
+            "https://www.allmusic.com/album/ming-mw0000188486",
+            "https://www.jazzdisco.org/black-saint-records/catalog/"
+          ],
+          "note": "Original Italian Black Saint BSR 0045 LP, released December 28, 1980. Five tracks, recorded July 25 and 28, 1980 at Right Track Recording Studios, New York."
+        },
+        "original_programme": {
+          "count": 5,
+          "source": "https://black-saint.bandcamp.com/album/ming",
+          "tracks": [
+            {
+              "title": "The Fast Life",
+              "duration": "8:53",
+              "composer": "David Murray"
+            },
+            {
+              "title": "The Hill",
+              "duration": "10:40",
+              "composer": "David Murray"
+            },
+            {
+              "title": "Ming",
+              "duration": "4:24",
+              "composer": "David Murray"
+            },
+            {
+              "title": "Jasvan",
+              "duration": "8:48",
+              "composer": "David Murray"
+            },
+            {
+              "title": "Dewey's Circle",
+              "duration": "6:32",
+              "composer": "David Murray"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://black-saint.bandcamp.com/album/ming",
+          "recording_dates": [
+            "1980-07-25",
+            "1980-07-28"
+          ],
+          "recording_location": "Right Track Recording Studios, New York City, United States",
+          "members": [
+            {
+              "name": "David Murray",
+              "instrument": "tenor saxophone, bass clarinet"
+            },
+            {
+              "name": "Henry Threadgill",
+              "instrument": "alto saxophone"
+            },
+            {
+              "name": "Olu Dara",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Lawrence 'Butch' Morris",
+              "instrument": "cornet, conductor"
+            },
+            {
+              "name": "George Lewis",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Anthony Davis",
+              "instrument": "piano"
+            },
+            {
+              "name": "Wilber Morris",
+              "instrument": "bass"
+            },
+            {
+              "name": "Steve McCall",
+              "instrument": "drums, percussion"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "exact Spotify album URI and five unique track IDs not verified",
+          "evidence": [
+            "https://open.spotify.com/search/David%20Murray%20Octet%20Ming%201980"
+          ],
+          "note": "Apple Music and Bandcamp expose the five-track Black Saint LP programme; Spotify search did not surface the exact album."
+        },
+        "blockers": [
+          "Find exact Spotify album URI and validate five unique track IDs against Black Saint BSR 0045."
+        ],
+        "next_action": "Resolve Spotify album and track mappings."
+      }
     },
     {
       "queue_position": 107,
@@ -11342,16 +11575,16 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 99,
+    "research_required": 96,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 5,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 55,
-    "deferred_bulk_research_strategy": 21,
+    "researched_spotify_album_lookup": 57,
+    "deferred_bulk_research_strategy": 22,
     "researched_blocked_duration_validation": 3,
     "researched_blocked_spotify_track_identity": 2
   },
-  "nextCandidatePosition": 104,
+  "nextCandidatePosition": 107,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
