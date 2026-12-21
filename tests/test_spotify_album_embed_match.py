@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from scripts.spotify_album_embed_match import normalized_track_title, parse_album
+from scripts.spotify_album_embed_match import normalized_track_title, parse_album, title_match_set
 
 
 class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
@@ -15,6 +15,14 @@ class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
         self.assertEqual(normalized_track_title("Blue Seven"), "blue 7")
         self.assertEqual(normalized_track_title("Better Get Hit In Your Soul - Instrumental"), "better git it in your soul")
         self.assertEqual(normalized_track_title("Self-Portrait In Three Colours"), "self portrait in three colors")
+
+    def test_manifest_aliases_match_black_saint_spotify_display_titles(self):
+        aliases = title_match_set(
+            "Track D: Trio and Group Dancers / Mode E: Single Solos and Group Dance / Mode F: Group and Solo Dance",
+            ["Medley: Mode D-Trio and Group Dancers/Mode E- Single solos and Group Dance/ModeF-Group and Solo Dance"],
+        )
+        self.assertIn(normalized_track_title("Medley: Mode D-Trio and Group Dancers/Mode E- Single solos and Group Dance/ModeF-Group and Solo Dance"), aliases)
+        self.assertIn(normalized_track_title("Track D: Trio and Group Dancers / Mode E: Single Solos and Group Dance / Mode F: Group and Solo Dance"), aliases)
 
     def test_extracts_track_id_title_artist_and_duration_from_embed_state(self):
         payload = {
