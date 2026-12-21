@@ -90,6 +90,8 @@ def fetch_rvg_session(session, url, album):
     personnel_text=field("Personnel:","Tracks:")
     tracks_text=field("Tracks:","Location:")
     location=field("Location:","Producer:")
+    if location and norm(location)=="hackensack":
+        location="Hackensack, New Jersey"
     producer=field("Producer:","Liner Notes:")
     if not all((date_text,label_number,personnel_text,tracks_text,location,producer)):
         raise RuntimeError("Rudy Van Gelder session page did not expose all expected labeled fields.")
