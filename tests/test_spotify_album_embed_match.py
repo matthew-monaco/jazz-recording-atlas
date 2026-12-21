@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from scripts.spotify_album_embed_match import manifest_artist_names, manifest_title_aliases, normalized_track_title, parse_album, title_match_set
+from scripts.spotify_album_embed_match import duration_match_allowed, manifest_artist_names, manifest_title_aliases, normalized_track_title, parse_album, title_match_set
 
 
 class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
@@ -17,6 +17,27 @@ class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
         self.assertEqual(normalized_track_title("Blue Seven"), "blue 7")
         self.assertEqual(normalized_track_title("Better Get Hit In Your Soul - Instrumental"), "better git it in your soul")
         self.assertEqual(normalized_track_title("Self-Portrait In Three Colours"), "self portrait in three colors")
+
+
+    def test_explicit_duration_exception_requires_exact_pinned_album_position(self):
+        album = {
+            "spotify_duration_tolerance_by_track": {
+                "Saeta": {
+                    "tolerance_ms": 40000,
+                    "reason": "Exact title and artist on the pinned original album embed; track position is identical.",
+                }
+            }
+        }
+        accepted, note = duration_match_allowed(300000, 335506, album, "Saeta", 4, 4)
+        self.assertTrue(accepted)
+        self.assertIn("Explicit manifest duration exception", note)
+        rejected, _ = duration_match_allowed(300000, 335506, album, "Saeta", 4, 3)
+        self.assertFalse(rejected)
+
+    def test_duration_exception_is_not_applied_without_manifest_evidence(self):
+        accepted, note = duration_match_allowed(782000, 792620, {}, "Sid's Ahead", 2, 2)
+        self.assertFalse(accepted)
+        self.assertIsNone(note)
 
     def test_manifest_artist_aliases_are_explicit_and_album_scoped(self):
         manifest = {"spotify_artist_aliases": ["Charles Mingus"]}
