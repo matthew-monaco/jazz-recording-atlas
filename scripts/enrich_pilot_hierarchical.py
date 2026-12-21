@@ -187,14 +187,17 @@ def recording_section_groups(wikitext):
         headings=section.filter_headings()
         if not headings or clean(headings[0].title).casefold()!="recording": continue
         value=clean(str(section))
-        pattern=re.compile(r"On\s+([A-Z][a-z]+\s+\d{1,2},\s+\d{4}),\s+the tracks\s+(.+?)\s+were recorded",re.I)
+        default_year_match=re.search(r"\b(18|19|20)\d{2}\b",value)
+        default_year=default_year_match.group(0) if default_year_match else None
+        pattern=re.compile(r"(?:On|and on)\s+([A-Z][a-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?,\s+the tracks\s+(.+?)\s+were recorded",re.I)
         for match in pattern.finditer(value):
-            date_text=match.group(1)
-            from datetime import datetime
-            try: date=datetime.strptime(date_text,"%B %d, %Y").date().isoformat()
-            except ValueError: continue
-            titles=re.findall(r'["“]([^"”]+)["”]',match.group(2))
-            if titles: out.append({"date":date,"track_titles":titles,"track_numbers":[],"personnel":[],"locator":"Recording section; "+date_text})
+            year=match.group(3) or default_year
+            if not year: continue
+            date=parse_iso_date(match.group(1),match.group(2),year)
+            if not date: continue
+            titles=re.findall(r'["“]([^"”]+)["”]',match.group(4))
+            if titles: out.append({"date":date,"track_titles":titles,"track_numbers":[],"personnel":[],
+                                   "locator":"Recording section; "+date})
     return out
 
 def applies_to_track(entry, track_title):
@@ -332,10 +335,12 @@ def main():
                                 session_date=parse_iso_date(date_matches[0][0],date_matches[0][1],date_matches[0][2]); precision="day"
                             elif year_match:
                                 session_date=year_match.group(0); precision="year"
+                            session_source=album.get("session_source") or {}
                             groups.append({"date":session_date,"date_precision":precision,
                                 "track_titles":album["tracks"],"track_numbers":[],"personnel":roster,
-                                "locator":"Personnel section; album/session roster",
-                                "date_source_id":"wikipedia","date_source_url":page.get("canonicalurl") or album["source_page"]})
+                                "locator":session_source.get("locator","Personnel section; album/session roster"),
+                                "date_source_id":session_source.get("source_id","wikipedia"),
+                                "date_source_url":session_source.get("url") or page.get("canonicalurl") or album["source_page"]})
                 linked_recording_ids=set()
                 for group_index,group in enumerate(groups,1):
                     group_roster=group.get("personnel") or roster
