@@ -126,8 +126,8 @@ def main():
                             elif key in ("label","labels"): label=clean(param.value)
                             elif key=="producer": producer=clean(param.value)
                 session_id=stable_id("wikipedia-session",f"{page['pageid']}:{rev['revid']}")
-                year_match=re.search(r"\\b(18|19|20)\\d{2}\\b",recorded or "")
-                date_match=re.search(r"([A-Z][a-z]+ \\d{1,2}, \\d{4})",recorded or "")
+                year_match=re.search(r"\b(18|19|20)\d{2}\b",recorded or "")
+                date_match=re.search(r"([A-Z][a-z]+ \d{1,2}, \d{4})",recorded or "")
                 session_date=None; date_precision="unknown"
                 if date_match:
                     from datetime import datetime
