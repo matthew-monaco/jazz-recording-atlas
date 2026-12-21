@@ -57,6 +57,16 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertIn("five", album["musicbrainz_release_note"].casefold())
         self.assertEqual(len(album["tracks"]), 5)
 
+    def test_moanin_uses_original_six_track_blp4003_musicbrainz_release(self):
+        import json
+        from pathlib import Path
+        manifest = json.loads((Path(__file__).resolve().parents[1] / "data" / "pilot-albums.json").read_text())
+        album = next(a for a in manifest["albums"] if a["album"] == "Moanin'")
+        self.assertEqual(album["musicbrainz_release_id"], "68cf83c9-3f68-4af2-9edd-37f22d5da600")
+        self.assertTrue(album.get("musicbrainz_release_is_original", True))
+        self.assertNotIn("original_release", album)
+        self.assertEqual(len(album["tracks"]), 6)
+
     def test_recording_fallback_requires_exact_title_artist_and_year(self):
         payload = {"recordings": [
             {"id": "wrong-year", "title": "Freddie Freeloader", "first-release-date": "1960",
