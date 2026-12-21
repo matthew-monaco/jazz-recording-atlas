@@ -526,8 +526,11 @@ def main():
 
                 if album.get("original_release"):
                     original=album["original_release"]
-                    release_id=stable_id("pilot-original-release",
-                        f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}")
+                    pinned_mbid=album.get("musicbrainz_release_id")
+                    candidates=db.execute("SELECT id FROM release WHERE musicbrainz_release_id=?",(pinned_mbid,)).fetchall() if (pinned_mbid and album.get("musicbrainz_release_is_original")) else []
+                    release_id=(candidates[0]["id"] if len(candidates)==1 else
+                        stable_id("pilot-original-release",
+                            f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}"))
                 else:
                     pinned_mbid=album.get("musicbrainz_release_id")
                     candidates=db.execute("SELECT id FROM release WHERE musicbrainz_release_id=?",(pinned_mbid,)).fetchall() if pinned_mbid else []
