@@ -470,6 +470,17 @@ def main() -> None:
                     None, None, "Miles Davis official website; label/estate editorial content.",
                     "Original issue details, original-program tracklist, and session/date key."))
         for album in manifest["albums"]:
+            original_source=album.get("original_release") or {}
+            original_source_id=original_source.get("source_id")
+            if original_source_id:
+                original_source_name=original_source.get("source_name") or original_source_id.replace("-"," ").title()
+                original_source_url=original_source.get("source_url") or album.get("source_page") or "https://example.invalid/"
+                original_source_notes=original_source.get("notes") or "Original release metadata source supplied by the pilot manifest."
+                db.execute("""INSERT OR IGNORE INTO source
+                    (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
+                    VALUES(?,?,'publication',?,NULL,NULL,?,?)""",
+                    (original_source_id,original_source_name,original_source_url,
+                     original_source_name,original_source_notes))
             release = choose_release(client, album)
             tracks = release_tracks(release)
             expected_by_title = {norm(title): title for title in album["tracks"]}
