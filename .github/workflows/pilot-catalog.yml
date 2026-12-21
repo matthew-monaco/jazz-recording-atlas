@@ -1,5 +1,18 @@
 name: Build Four-Album Pilot Catalogue
 on:
+  push:
+    branches:
+      - feat/four-album-pilot-catalog
+    paths:
+      - "data/pilot-albums.json"
+      - "data/pilot-wikipedia-seeds.txt"
+      - "data/schema.sql"
+      - "scripts/build_pilot_catalog.py"
+      - "scripts/enrich_pilot_hierarchical.py"
+      - "scripts/collect_wikipedia_album_metadata.py"
+      - "scripts/ingest_wikipedia_album_metadata.py"
+      - "scripts/export_site.py"
+      - ".github/workflows/pilot-catalog.yml"
   pull_request:
     paths:
       - "data/pilot-albums.json"
