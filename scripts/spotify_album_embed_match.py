@@ -60,19 +60,20 @@ class ScriptParser(HTMLParser):
 def track_objects(value: Any):
     if isinstance(value, dict):
         uri = value.get("uri") or value.get("link")
-        track_id = value.get("id")
-        is_track = value.get("type") == "track" or (
-            isinstance(uri, str) and uri.startswith("spotify:track:")
-        )
-        if is_track and isinstance(track_id, str) and ID_RE.fullmatch(track_id) and value.get("name"):
-            artists = value.get("artists") or value.get("artist") or []
+        uri_match = re.search(r"spotify:track:([A-Za-z0-9]{22})", uri) if isinstance(uri, str) else None
+        track_id = value.get("id") or (uri_match.group(1) if uri_match else None)
+        is_track = value.get("type") == "track" or value.get("entityType") == "track" or bool(uri_match)
+        if is_track and isinstance(track_id, str) and ID_RE.fullmatch(track_id) and (value.get("name") or value.get("title")):
+            artists = value.get("artists") or value.get("artist") or value.get("subtitle") or []
+            if isinstance(artists, str):
+                artists = [{"name": artists}]
             if isinstance(artists, dict):
                 artists = [artists]
             yield {
                 "id": track_id,
-                "name": value.get("name"),
+                "name": value.get("name") or value.get("title"),
                 "artists": artists,
-                "duration_ms": value.get("duration_ms") or value.get("durationMs"),
+                "duration_ms": value.get("duration_ms") or value.get("durationMs") or value.get("duration"),
             }
         for child in value.values():
             yield from track_objects(child)
