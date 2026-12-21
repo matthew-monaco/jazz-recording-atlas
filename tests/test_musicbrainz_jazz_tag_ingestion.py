@@ -49,6 +49,42 @@ class MusicBrainzJazzTagIngestionTests(unittest.TestCase):
         self.assertTrue(importer._at_limit())
 
 
+    def test_recording_budget_resumes_at_exact_next_result(self):
+        class FakeClient:
+            def __init__(self):
+                self.offsets = []
+
+            def get(self, entity, params):
+                self.assert_entity = entity
+                offset = params["offset"]
+                self.offsets.append(offset)
+                return {
+                    "count": 120,
+                    "recordings": [
+                        {"id": f"mb-recording-{index}", "title": f"Track {index}",
+                         "artist-credit": []}
+                        for index in range(offset, min(offset + 100, 120))
+                    ],
+                }
+
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            checkpoint = Path(directory) / "checkpoint.json"
+            client = FakeClient()
+            first = JazzTagImporter(self.db, client, max_recordings=50, checkpoint_path=checkpoint)
+            result1 = first.run(2000, 2000)
+            self.assertEqual(result1["scanned_search_results"], 50)
+            self.assertEqual(client.offsets, [0])
+            self.assertEqual(first.pending[0]["offset"], 50)
+            self.db.commit()
+
+            second = JazzTagImporter(self.db, client, max_recordings=50, checkpoint_path=checkpoint)
+            result2 = second.run(2000, 2000)
+            self.assertEqual(result2["scanned_search_results"], 50)
+            self.assertEqual(client.offsets, [0, 50])
+            self.assertEqual(second.pending[0]["offset"], 100)
+            self.assertEqual(self.db.execute("SELECT COUNT(*) FROM recording").fetchone()[0], 100)
+
     def test_existing_recording_is_enriched_only_where_fields_are_missing(self):
         mbid = "mb-recording-existing"
         recording_id = stable_id("recording", mbid)
