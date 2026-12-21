@@ -20,6 +20,13 @@ class FakeClient:
 
 
 class PilotCatalogTests(unittest.TestCase):
+    def test_composite_artist_credit_matches_across_separate_credit_entries(self):
+        credits = [
+            {"name": "Art Blakey", "artist": {"name": "Art Blakey"}},
+            {"name": "The Jazz Messengers", "artist": {"name": "The Jazz Messengers"}},
+        ]
+        self.assertTrue(artist_credit_matches(credits, "Art Blakey and the Jazz Messengers"))
+
     def test_title_normalization_handles_accents_and_punctuation(self):
         self.assertEqual(norm("Blue Rondo à la Turk"), "blue rondo a la turk")
         self.assertEqual(norm("Syeeda's Song Flute"), "syeeda s song flute")
