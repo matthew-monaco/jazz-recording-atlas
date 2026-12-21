@@ -150,15 +150,18 @@ def main():
                          "Track-to-session assignment is explicitly stated in the cited official edition/discography notes."))
                     db.execute("""UPDATE recording SET recording_date=?,recording_date_precision='day',
                                   recording_date_confidence='high' WHERE id=?""",(session["date"],recording_id))
+                    date_assertion_id=stable_id("track-session-date",f"{recording_id}:{session['date']}:{source_id}")
                     db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                          source_locator,confidence,assertion_status,notes)
                         VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
-                        (stable_id("track-session-date",f"{recording_id}:{session['date']}:{source_id}"),
-                         "recording",recording_id,"recording_date",session["date"],source_id,
+                        (date_assertion_id,"recording",recording_id,"recording_date",session["date"],source_id,
                          album_data["url"],locator,"high",
                          "accepted" if review_status=="verified" else "candidate",
                          "Track-specific session assignment from the cited source; distinct from album release date."))
+                    if review_status=="verified":
+                        db.execute("UPDATE source_assertion SET assertion_status='accepted' WHERE id=? AND assertion_status='candidate'",
+                                   (date_assertion_id,))
                     for person in roster:
                         pname=person["name"]
                         pid=next((p["id"] for p in candidates if norm(p["canonical_name"])==norm(pname)),None)
@@ -185,16 +188,19 @@ def main():
                             db.execute("INSERT OR IGNORE INTO instrument(id,name) VALUES(?,?)",(instrument_id,instrument))
                         db.execute("INSERT OR IGNORE INTO recording_credit_instrument(credit_id,instrument_id) VALUES(?,?)",
                                    (credit_id,instrument_id))
+                        performer_assertion_id=stable_id("session-inherited-performer",f"{recording_id}:{pid}:{instrument}:{session_id}")
                         db.execute("""INSERT OR IGNORE INTO source_assertion
                             (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                              source_locator,confidence,assertion_status,notes)
                             VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
-                            (stable_id("session-inherited-performer",f"{recording_id}:{pid}:{instrument}:{session_id}"),
-                             "recording",recording_id,"session_inherited_performer",
+                            (performer_assertion_id,"recording",recording_id,"session_inherited_performer",
                              json.dumps({"name":pname,"instrument":instrument},ensure_ascii=False),
                              source_id,album_data["url"],locator,"high",
                              "accepted" if review_status=="verified" else "candidate",
                              "Track-level personnel supported by the cited session-specific official edition roster."))
+                        if review_status=="verified":
+                            db.execute("UPDATE source_assertion SET assertion_status='accepted' WHERE id=? AND assertion_status='candidate'",
+                                       (performer_assertion_id,))
         db.commit()
         imported_sessions=sum(len(a["sessions"]) for a in research["albums"] if a["album"] in target_names)
         imported_links=sum(len(s["tracks"]) for a in research["albums"] if a["album"] in target_names for s in a["sessions"])
