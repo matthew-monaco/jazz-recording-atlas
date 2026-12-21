@@ -51,6 +51,9 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write(f"has_catalog={'true' if has_catalog else 'false'}\n")
           PY
+      - name: Enforce verified-only public catalogue
+        if: steps.catalog.outputs.has_catalog == 'true'
+        run: python scripts/filter_public_catalog.py
       - name: Install frontend dependencies
         if: steps.catalog.outputs.has_catalog == 'true'
         run: npm install
