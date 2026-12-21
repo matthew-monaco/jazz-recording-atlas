@@ -39,12 +39,12 @@ FIELD_SOURCE_PRIORITY = {
     ],
     "compositionIdentity": [
         "musicbrainz-core", "wikipedia-article-sections",
-        "official-label-site", "blue-note-catalog-pdf", "rights-database", "original-liner-notes",
+        "official-label-site", "rights-database", "original-liner-notes",
     ],
     "recordingDate": [
         "musicbrainz-core", "wikipedia-article-sections",
         "official-artist-site", "milesdavis-official", "time-out-booklet",
-        "official-label-site", "blue-note-catalog-pdf", "jazzdisco-sessionography",
+        "official-label-site", "jazzdisco-sessionography",
         "rudy-van-gelder-discography", "original-liner-notes",
     ],
     "recordingLocation": [
@@ -91,21 +91,21 @@ FIELD_SOURCE_PRIORITY = {
     ],
     "releaseDate": [
         "musicbrainz-core", "wikipedia-article-sections",
-        "discogs-data-dump", "official-label-site",
+        "discogs-data-dump", "official-label-site", "blue-note-catalog-pdf",
     ],
     "label": [
         "musicbrainz-core", "wikipedia-article-sections",
-        "discogs-data-dump", "official-label-site",
+        "discogs-data-dump", "official-label-site", "blue-note-catalog-pdf",
     ],
     "catalogNumber": [
         "musicbrainz-core", "wikipedia-article-sections",
-        "discogs-data-dump", "official-label-site",
+        "discogs-data-dump", "official-label-site", "blue-note-catalog-pdf",
     ],
     "format": [
-        "musicbrainz-core", "discogs-data-dump", "official-label-site",
+        "musicbrainz-core", "discogs-data-dump", "official-label-site", "blue-note-catalog-pdf",
     ],
     "country": [
-        "musicbrainz-core", "discogs-data-dump", "official-label-site",
+        "musicbrainz-core", "discogs-data-dump", "official-label-site", "blue-note-catalog-pdf",
     ],
     "personIdentity": [
         "musicbrainz-core", "wikidata-structured-data", "official-biography",
