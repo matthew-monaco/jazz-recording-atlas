@@ -765,6 +765,18 @@ def main() -> None:
                     db.execute("""UPDATE release_track SET recording_id=?,track_title=?
                         WHERE release_id=? AND disc_number=? AND track_number=? AND recording_id IS NULL""",
                         (rid,expected_title,release_id_for_track,row["disc"],row["number"]))
+                # Promote the exact selected MusicBrainz release-track duration
+                # even when the manifest has no separate original_release object.
+                # The release-track row is the authoritative duration fallback for
+                # this exact release/disc/track; do not require a recording.length.
+                if row is not None:
+                    release_id_for_track = stable_id("release", str(release["id"]))
+                    track_duration = release_track_duration_ms(row)
+                    db.execute("""UPDATE release_track SET recording_id=?,track_title=?,
+                        duration_ms=COALESCE(duration_ms,?)
+                        WHERE release_id=? AND disc_number=? AND track_number=?""",
+                        (rid,expected_title,track_duration,release_id_for_track,row["disc"],row["number"]))
+                    promote_release_track_duration(db, rid, release_id_for_track)
                 artist_credits = (recording or {}).get("artist-credit") or []
                 if artist_credits:
                     import_recording_artist_credits(db, rid, [
