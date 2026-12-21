@@ -9,6 +9,9 @@ class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
         self.assertEqual(normalized_track_title("So What (feat. John Coltrane & Bill Evans)"), "so what")
         self.assertEqual(normalized_track_title("Moanin' - Remastered 2013"), "moanin")
         self.assertEqual(normalized_track_title("Giant Steps - 2020 Remaster"), "giant steps")
+        self.assertEqual(normalized_track_title("Waltz for Debby (take 2)"), "waltz for debby")
+        self.assertEqual(normalized_track_title("Detour Ahead (take 2)"), "detour ahead")
+        self.assertEqual(normalized_track_title("My Romance (take 1)"), "my romance")
 
     def test_extracts_track_id_title_artist_and_duration_from_embed_state(self):
         payload = {
