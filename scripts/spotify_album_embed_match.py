@@ -35,6 +35,12 @@ def norm(value: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", value))
 
 
+def normalized_track_title(value: str) -> str:
+    value = re.sub(r"\\s*\\((?:feat\\.?|featuring)\\s+[^)]*\\)\\s*$", "", value, flags=re.IGNORECASE)
+    value = re.sub(r"\\s+-\\s+(?:(?:19|20)\\d{2}\\s+)?remaster(?:ed)?(?:\\s+(?:19|20)\\d{2})?\\s*$", "", value, flags=re.IGNORECASE)
+    return norm(value)
+
+
 class ScriptParser(HTMLParser):
     def __init__(self):
         super().__init__()
