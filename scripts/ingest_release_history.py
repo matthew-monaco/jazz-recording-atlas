@@ -351,11 +351,11 @@ def main() -> None:
     with sqlite3.connect(args.db) as db:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript((Path(__file__).resolve().parents[1] / "data" / "schema.sql").read_text(encoding="utf-8"))
-        artists, releases, tracks = import_catalog_release_history(
+        recordings, releases, tracks = import_catalog_release_history(
             db, MusicBrainzClient(args.pause, args.max_retries),
-            args.artist_limit, args.release_limit,
+            args.recording_limit, args.release_limit,
         )
-    print(f"Imported release history for {artists} artists: {releases} releases, {tracks} tracks.")
+    print(f"Imported release history for {recordings} recordings: {releases} releases, {tracks} catalogue appearances.")
 
 if __name__ == "__main__":
     main()
