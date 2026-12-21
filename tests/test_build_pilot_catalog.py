@@ -9,6 +9,7 @@ from scripts.build_pilot_catalog import (
     lookup_entity,
     norm,
     original_release_metadata_score,
+    pinned_reference_release_is_usable,
     release_tracks,
     release_track_duration_ms,
     release_title_matches,
@@ -27,6 +28,35 @@ class FakeClient:
 
 
 class PilotCatalogTests(unittest.TestCase):
+
+    def test_pinned_reissue_can_supply_tracklist_only_when_original_edition_is_documented(self):
+        album = {
+            "album": "Speak No Evil",
+            "tracks": ["Witch Hunt", "Wild Flower", "Speak No Evil"],
+            "musicbrainz_release_is_original": False,
+            "source_page": "https://www.jazzdisco.org/wayne-shorter/catalog/",
+            "original_release": {
+                "release_year": 1966,
+                "catalog_number": "BLP 4194",
+                "label": "Blue Note",
+                "format": "12\" Vinyl",
+            },
+        }
+        detail = {"id": "reissue-id", "date": "1987"}
+        self.assertTrue(pinned_reference_release_is_usable(
+            detail, album, "reissue-id", True, True, 3
+        ))
+        self.assertFalse(pinned_reference_release_is_usable(
+            detail, album, "reissue-id", True, True, 2
+        ))
+        self.assertFalse(pinned_reference_release_is_usable(
+            detail, album, "reissue-id", True, False, 3
+        ))
+        incomplete = {**album, "original_release": {"release_year": 1966}}
+        self.assertFalse(pinned_reference_release_is_usable(
+            detail, incomplete, "reissue-id", True, True, 3
+        ))
+
     def test_musicbrainz_release_entity_title_alias_is_explicitly_supported(self):
         self.assertTrue(release_title_matches(
             {"title": "Art Blakey and The Jazz Messengers"},
