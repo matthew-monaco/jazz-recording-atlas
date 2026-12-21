@@ -49,7 +49,7 @@ To enable matching, add these repository Actions secrets:
 
 Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard). Spotify's current Development Mode requirements include a Premium account for the developer. See [Client Credentials](https://developer.spotify.com/documentation/web-api/concepts/client-credentials-flow) and [Development Mode changes](https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security).
 
-The matcher processes up to 1,000 previously unmatched recordings per catalog refresh and stores results in `data/spotify-matches.json`, so routine rebuilds do not repeat completed searches. Strong matches are selected automatically; ambiguous candidates remain marked for review. Spotify API rate limits and quota-exceeded responses are handled explicitly.
+The matcher processes up to 1,000 previously unmatched recordings per catalog refresh and stores results in `data/spotify-matches.json`, so routine rebuilds do not repeat completed searches. Strong matches are selected automatically; ambiguous candidates remain marked for review. Spotify API rate limits and quota-exceeded responses are handled explicitly. MusicBrainz recording-level Spotify URL relationships are imported directly when present, avoiding a Spotify Search call. For already-known IDs, `python scripts/spotify_match.py --validate-linked` optionally checks availability through Spotify's multi-track endpoint in batches of 100; this is metadata validation, not batch discovery, and Spotify still charges quota per item.
 
 
 ## Wikipedia source discovery and specialist discographies
