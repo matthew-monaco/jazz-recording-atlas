@@ -37,10 +37,15 @@ def validate_family(family: dict[str, Any]) -> None:
     for member in members:
         edition_type = member.get("edition_type", "reissue")
         member_status = member.get("review_status", "candidate")
+        member_tracklist_status = member.get("tracklist_status", "candidate")
+        if member_tracklist_status not in TRACKLIST_STATUSES:
+            raise ValueError(f"invalid tracklist_status for {member.get('release_id')}: {member_tracklist_status}")
         if edition_type not in EDITION_TYPES:
             raise ValueError(f"invalid edition_type for {member.get('release_id')}: {edition_type}")
         if member_status not in REVIEW_STATUSES:
             raise ValueError(f"invalid member review_status for {member.get('release_id')}: {member_status}")
+        if member_status == "verified" and member_tracklist_status != "verified":
+            raise ValueError(f"verified release membership requires tracklist_status='verified': {member.get('release_id')}")
         if member_status == "verified" and not all(member.get(key) for key in ("source_id", "source_url", "source_locator")):
             raise ValueError(f"verified release membership requires source_id, source_url, and source_locator: {member.get('release_id')}")
     if tracklist_status == "verified" and original[0].get("review_status", "candidate") != "verified":
@@ -82,15 +87,16 @@ def import_release_families(db: sqlite3.Connection, payload: dict[str, Any]) -> 
         for member in family["members"]:
             db.execute(
                 """INSERT INTO release_family_member
-                   (family_id,release_id,edition_type,review_status,source_id,source_url,source_locator,notes)
-                   VALUES(?,?,?,?,?,?,?,?)
+                   (family_id,release_id,edition_type,review_status,tracklist_status,source_id,source_url,source_locator,notes)
+                   VALUES(?,?,?,?,?,?,?,?,?)
                    ON CONFLICT(family_id,release_id) DO UPDATE SET
                      edition_type=excluded.edition_type,review_status=excluded.review_status,
+                     tracklist_status=excluded.tracklist_status,
                      source_id=excluded.source_id,source_url=excluded.source_url,
                      source_locator=excluded.source_locator,notes=excluded.notes""",
                 (family["id"], member["release_id"], member.get("edition_type", "reissue"),
-                 member.get("review_status", "candidate"), member.get("source_id"),
-                 member.get("source_url"), member.get("source_locator"), member.get("notes")),
+                 member.get("review_status", "candidate"), member.get("tracklist_status", "candidate"),
+                 member.get("source_id"), member.get("source_url"), member.get("source_locator"), member.get("notes")),
             )
             member_count += 1
     db.commit()
