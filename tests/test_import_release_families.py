@@ -33,10 +33,10 @@ class ReleaseFamilyImportTests(unittest.TestCase):
             "review_status": "verified",
             "original_tracklist_status": "verified",
             "members": [
-                {"release_id": "original", "edition_type": "original", "review_status": "verified",
+                {"release_id": "original", "edition_type": "original", "review_status": "verified", "tracklist_status": "verified",
                  "source_id": "label-notes", "source_url": "https://example.test/original",
                  "source_locator": "Original LP tracklist"},
-                {"release_id": "expanded", "edition_type": "expanded", "review_status": "verified",
+                {"release_id": "expanded", "edition_type": "expanded", "review_status": "verified", "tracklist_status": "verified",
                  "source_id": "label-notes", "source_url": "https://example.test/expanded",
                  "source_locator": "Expanded CD tracklist"},
             ],
