@@ -74,6 +74,22 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(recording["credits"][0]["instruments"], ["double bass", "drums (drum set)"])
 
 
+
+    def test_recording_label_falls_back_to_earliest_release_appearance(self):
+        self.db.execute(
+            """INSERT INTO release(id,title,release_date,release_date_precision,label,catalog_number,format)
+               VALUES(?,?,?,?,?,?,?)""",
+            ("rel-1","Kind of Blue","1959","year","Columbia","CS 8163","12 inch Vinyl"),
+        )
+        self.db.execute(
+            """INSERT INTO release_track(id,release_id,recording_id,track_number,track_title)
+               VALUES(?,?,?,?,?)""",
+            ("rt-1","rel-1","r-1",1,"'Round Midnight"),
+        )
+        recording=export_catalog(self.db)[0]
+        self.assertEqual(recording["label"],"Columbia")
+        self.assertEqual(recording["releaseAppearances"][0]["label"],"Columbia")
+
     def test_earliest_release_confidence_uses_matching_accepted_evidence(self):
         self.db.execute("INSERT INTO source(id,name,source_type,url) VALUES(?,?,?,?)",
                         ("s-official","Artist Official Site","official_site","https://example.test/"))
