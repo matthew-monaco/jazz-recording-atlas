@@ -614,24 +614,42 @@ def main() -> None:
                 synthetic_track = row is None and not original_release_id
                 recording = row["recording"] if row and (row["recording"] or {}).get("id") else None
                 match_note = None
-                if recording and recording.get("id"):
+                # The validated release lookup already includes recordings and
+                # recording-level relationships for every track. Reuse that embedded
+                # payload; do not issue a second Web Service request per track.
+                # The Moanin' title track is the one known identity conflict, so only
+                # that recording receives a targeted releases lookup.
+                if (recording and recording.get("id")
+                        and album["album"] == "Moanin'"
+                        and norm(expected_title) == norm("Moanin'")):
                     try:
-                        identity_detail = lookup_entity(client, "recording", str(recording["id"]), "releases+artist-credits+work-rels+work-level-rels+artist-rels", optional=True)
-                        if "releases" not in identity_detail and album["album"] == "Moanin'" and norm(expected_title) == norm("Moanin'"):
+                        identity_detail = lookup_entity(
+                            client, "recording", str(recording["id"]),
+                            "releases+artist-credits+work-rels+work-level-rels+artist-rels",
+                            optional=True,
+                        )
+                        if "releases" not in identity_detail:
                             match_note = "Could not verify MusicBrainz release history for the Moanin' title track; kept the original-LP recording identity provisional."
                             recording = None
-                        live_titles = [str(x.get("title") or "") for x in identity_detail.get("releases", []) or []
-                                       if live_release_title(x.get("title") or "")]
-                        if live_titles:
-                            match_note = ("MusicBrainz recording identity is also attached to live release(s): "
-                                          + "; ".join(live_titles[:4])
-                                          + ". Refusing to conflate a live performance with this studio-album track; "
-                                          "a separate provisional recording identity is retained.")
-                            recording = None
+                        else:
+                            live_titles = [
+                                str(x.get("title") or "")
+                                for x in identity_detail.get("releases", []) or []
+                                if live_release_title(x.get("title") or "")
+                            ]
+                            if live_titles:
+                                match_note = (
+                                    "MusicBrainz recording identity is also attached to live release(s): "
+                                    + "; ".join(live_titles[:4])
+                                    + ". Refusing to conflate a live performance with this studio-album track; "
+                                    "a separate provisional recording identity is retained."
+                                )
+                                recording = None
+                            else:
+                                recording = {**recording, **identity_detail}
                     except requests.RequestException as exc:
-                        if album["album"] == "Moanin'" and norm(expected_title) == norm("Moanin'"):
-                            match_note = f"Could not validate MusicBrainz release history for the known Moanin' identity conflict ({exc}); kept provisional."
-                            recording = None
+                        match_note = f"Could not validate MusicBrainz release history for the known Moanin' identity conflict ({exc}); kept provisional."
+                        recording = None
                 if recording is None and not match_note:
                     if not release_is_original:
                         match_note = ("MusicBrainz release is an expanded reissue used only as a tracklist reference; "
@@ -716,14 +734,12 @@ def main() -> None:
                         for x in artist_credits
                         if (x.get("artist") or {}).get("id") and (x.get("name") or (x.get("artist") or {}).get("name"))
                     ])
-                # Track-level recording lookup supplies work relationships and any
-                # explicit recording artist credits; it is not inferred from the album roster.
-                full_recording = {}
-                if not provisional:
-                    full_recording = lookup_entity(
-                        client, "recording", str(recording["id"]),
-                        "artist-credits+work-rels+work-level-rels+artist-rels",
-                    )
+                # The album release lookup requested recording-level-rels,
+                # work-rels and work-level-rels. Those relationships are embedded
+                # under each track's recording object, so import them directly.
+                # This avoids another 25 serial lookups and keeps all track metadata
+                # from one consistent MusicBrainz snapshot.
+                full_recording = recording or {}
                 if full_recording.get("relations"):
                     import_recording_session_relationships(db, rid, full_recording)
                     import_recording_personnel_relationships(db, rid, full_recording)
