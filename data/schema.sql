@@ -208,6 +208,7 @@ CREATE TABLE IF NOT EXISTS recording_session_personnel (
  person_id TEXT REFERENCES person(id),
  person_name TEXT NOT NULL,
  instrument TEXT NOT NULL,
+ applicability_text TEXT,
  source_status TEXT NOT NULL DEFAULT 'candidate'
    CHECK(source_status IN('verified','candidate','disputed')),
  display_order INTEGER NOT NULL DEFAULT 100,
