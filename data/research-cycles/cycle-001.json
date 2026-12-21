@@ -1640,15 +1640,19 @@
     {
       "album": "Eugene (1989)",
       "artist": "Anthony Braxton",
-      "finding": "Spotify track page for Composition No. 59 identifies the album Eugene (1989), 1991, and the Northwest Creative Orchestra. This supports the Spotify album identity but does not establish the complete eight-track set. Spotify track page for 'Composition No. 59' shows Eugene (1989), 1991, and the Northwest Creative Orchestra, corroborating the release identity but not the complete track ID mapping.",
+      "finding": "MusicBrainz confirms the official 1991 Italian Black Saint CD (catalogue 120 137-2) with eight tracks, credited to Anthony Braxton with The Northwestern Creative Orchestra. Spotify's Composition No. 59 page identifies the same album, 1991 date, and orchestra. The MusicBrainz release detail endpoint was not accessible in this research pass, so track-level order, durations and credits still need to be pulled through the MusicBrainz API.",
       "source": "https://open.spotify.com/track/5rxyJfnXUvuGpsyGK2iYq5",
-      "status": "original_programme_verified_spotify_identity_partial",
-      "remaining": "Resolve album URI and all eight track IDs; compare the 1991 Black Saint edition with later releases.",
+      "status": "original_release_identity_and_eight_track_count_verified",
+      "remaining": "Fetch full MusicBrainz tracklist and personnel via API; resolve all eight Spotify track IDs; compare reissues/alternate programme.",
       "sources": [
         "https://black-saint.bandcamp.com/album/eugene-1989",
         "https://www.prestomusic.com/jazz/products/9593972--eugene-1989",
-        "https://open.spotify.com/track/5rxyJfnXUvuGpsyGK2iYq5"
-      ]
+        "https://open.spotify.com/track/5rxyJfnXUvuGpsyGK2iYq5",
+        "https://musicbrainz.org/release-group/cadaee35-c5ab-45a7-befe-f191336fb50e",
+        "https://musicbrainz.org/release/45667341-c29e-472c-891f-96e4cb5404d6"
+      ],
+      "musicbrainz_release_group_id": "cadaee35-c5ab-45a7-befe-f191336fb50e",
+      "musicbrainz_original_release_id": "45667341-c29e-472c-891f-96e4cb5404d6"
     },
     {
       "album": "New Works/Celebration",
@@ -1665,15 +1669,19 @@
     {
       "album": "Hotel Hello",
       "artist": "Gary Burton, Steve Swallow",
-      "finding": "ECM's catalogue explicitly identifies ECM 1055 as a 1992 CD issue while retaining Original Release Date 1975, with the nine-track programme. Spotify's Hotel Hello track page is dated 1975 and lists the matching nine-track album. A separate MusicBrainz/Discogs-style release comparison is still needed to see whether any edition added material; no bonus tracks verified so far. Spotify's Hotel Hello track page exposes all nine tracks, 1975 ECM ℗/© attribution, and full artist line-up; it supports the original programme but does not provide each track's individual Spotify URI.",
+      "finding": "MusicBrainz resolves the original 1975 German ECM 1055 ST vinyl (nine tracks, 36:00) and confirms two later CD editions: PolyGram US 1992-10-03 and ECM 835 586-2, both also nine tracks. The original track-level page gives 1974-05-13/14 recording dates at Aengus Studio and credits Gary Burton and Steve Swallow. No additional recordings are present on the two listed CD editions.",
       "source": "https://open.spotify.com/track/20sbeqlRBIMjqqhH2dYy9x",
-      "status": "original_programme_verified_reissue_comparison_open",
-      "remaining": "Pin exact Spotify album and nine track IDs; compare later editions without assuming 1992 issue adds tracks.",
+      "status": "original_and_two_cd_editions_verified_no_bonus_tracks",
+      "remaining": "Capture exact Spotify album and all nine track IDs; check any other territory/anniversary editions not represented by the three MusicBrainz releases.",
       "sources": [
         "https://open.spotify.com/track/20sbeqlRBIMjqqhH2dYy9x",
         "https://ecmrecords.com/product/hotel-hello-gary-burton-steve-swallow/",
-        "https://musicbase.net/hotel-hello"
-      ]
+        "https://musicbase.net/hotel-hello",
+        "https://musicbrainz.org/release/66506574-723f-34e6-90bb-310c9097f378",
+        "https://musicbrainz.org/release-group/ad5f416e-432b-33c2-bc37-1c71db02f0d7"
+      ],
+      "musicbrainz_original_release_id": "66506574-723f-34e6-90bb-310c9097f378",
+      "musicbrainz_release_group_id": "ad5f416e-432b-33c2-bc37-1c71db02f0d7"
     },
     {
       "album": "After Dark",
