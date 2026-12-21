@@ -1603,7 +1603,7 @@
     {
       "album": "Time Will Tell",
       "artist": "Paul Bley",
-      "finding": "Spotify track page for 'Burlesque' exposes all 11 original tracks and the same sequence as ECM 1537. ECM gives release date 1995 and recording date January 1994. This is strong album-level programme evidence, but does not expose all unique track IDs for import.",
+      "finding": "Spotify track page for 'Burlesque' exposes all 11 original tracks and the same sequence as ECM 1537. ECM gives release date 1995 and recording date January 1994. This is strong album-level programme evidence, but does not expose all unique track IDs for import. Spotify's Burlesque track page lists all 11 album tracks, the full artist line-up, 1995 ECM ℗/© attribution, and sequence; it is direct album-programme evidence, though it does not expose all individual track IDs in search output.",
       "source": "https://open.spotify.com/track/2W4LBShR6evQnA921NIHHp",
       "status": "original_programme_verified_spotify_track_mapping_open",
       "remaining": "Capture exact Spotify album URI and all 11 individual track IDs; compare other ECM editions.",
@@ -1616,15 +1616,16 @@
     {
       "album": "After Midnight",
       "artist": "Nat King Cole",
-      "finding": "The original Capitol W-782 programme is 12 tracks. Capitol's 1999 Complete Session adds six recordings from the same 1956 sessions: five previously unreleased master performances ('I Was a Little Too Lonely', 'You Can Depend on Me', 'What Is There to Say', 'Two Loves Have I', 'Candy') plus an alternate take of 'You're Looking at Me'. A later 22-track Complete After Midnight Sessions edition includes the 17 recordings from those four sessions plus four separate quartet-session bonus performances ('Don't Blame Me', 'It Could Happen to You', 'I Surrender Dear', 'Little Girl'). These four are extra recordings on that edition but are not part of the original album sessions. Spotify candidate 30S26T1LJHuWoMl8xb6Wl4 matches the 12-track original programme only.",
+      "finding": "The original Capitol W-782 programme is 12 tracks. Capitol's 1999 Complete Session adds six recordings from the same 1956 sessions: five previously unreleased master performances ('I Was a Little Too Lonely', 'You Can Depend on Me', 'What Is There to Say', 'Two Loves Have I', 'Candy') plus an alternate take of 'You're Looking at Me'. A later 22-track Complete After Midnight Sessions edition includes the 17 recordings from those four sessions plus four separate quartet-session bonus performances ('Don't Blame Me', 'It Could Happen to You', 'I Surrender Dear', 'Little Girl'). These four are extra recordings on that edition but are not part of the original album sessions. Spotify candidate 30S26T1LJHuWoMl8xb6Wl4 matches the 12-track original programme only. Fresh Spotify search confirms the 12-track Spotify album candidate 30S26T1LJHuWoMl8xb6Wl4, and a separate 22-track Spotify compilation 4LUiF4ujuvWnBpyhBBxhGe. The 22-track compilation has original album's 12 tracks followed by ten bonus tracks, including the four quartet-session titles; its listing/label is a 2011 compilation, not the original album. Do not assign this 22-track compilation as the canonical original edition.",
       "source": "https://open.spotify.com/embed/album/30S26T1LJHuWoMl8xb6Wl4",
       "status": "original_and_expanded_editions_verified",
-      "remaining": "Capture Spotify's exact 12 track IDs and search for exact Spotify mappings for the later-edition six same-session additions; retain the four separate-session bonus recordings with their distinct session provenance.",
+      "remaining": "The Spotify album candidates establish a 12-track original-programme listing and a distinct 22-track compilation, but exact per-track Spotify IDs and the six 1999 Capitol additions still need edition-specific resolution.",
       "sources": [
         "https://www.allmusic.com/album/release/after-midnight-mr0001355539",
         "https://www.elusivedisc.com/nat-king-cole-after-midnight-the-complete-session-cd/",
         "https://propermusic.com/products/natkingcole-thecompleteaftermidnightsessions",
-        "https://open.spotify.com/embed/album/30S26T1LJHuWoMl8xb6Wl4"
+        "https://open.spotify.com/embed/album/30S26T1LJHuWoMl8xb6Wl4",
+        "https://open.spotify.com/album/4LUiF4ujuvWnBpyhBBxhGe"
       ]
     },
     {
@@ -1655,7 +1656,7 @@
     {
       "album": "Hotel Hello",
       "artist": "Gary Burton, Steve Swallow",
-      "finding": "ECM's catalogue explicitly identifies ECM 1055 as a 1992 CD issue while retaining Original Release Date 1975, with the nine-track programme. Spotify's Hotel Hello track page is dated 1975 and lists the matching nine-track album. A separate MusicBrainz/Discogs-style release comparison is still needed to see whether any edition added material; no bonus tracks verified so far.",
+      "finding": "ECM's catalogue explicitly identifies ECM 1055 as a 1992 CD issue while retaining Original Release Date 1975, with the nine-track programme. Spotify's Hotel Hello track page is dated 1975 and lists the matching nine-track album. A separate MusicBrainz/Discogs-style release comparison is still needed to see whether any edition added material; no bonus tracks verified so far. Spotify's Hotel Hello track page exposes all nine tracks, 1975 ECM ℗/© attribution, and full artist line-up; it supports the original programme but does not provide each track's individual Spotify URI.",
       "source": "https://open.spotify.com/track/20sbeqlRBIMjqqhH2dYy9x",
       "status": "original_programme_verified_reissue_comparison_open",
       "remaining": "Pin exact Spotify album and nine track IDs; compare later editions without assuming 1992 issue adds tracks.",
@@ -1723,12 +1724,11 @@
     {
       "album": "Club Session With Colyer",
       "artist": "Ken Colyer",
-      "finding": "A UK LP listing identifies the 1987 Decca Years Volume Three as an 11-track reissue of original Decca LK 4178, and supplies the programme. This corroborates that the original 11-track programme should remain canonical, despite some CD editions merging the final two songs.",
+      "finding": "A UK LP listing identifies the 1987 Decca Years Volume Three as an 11-track reissue of original Decca LK 4178, and supplies the programme. This corroborates that the original 11-track programme should remain canonical, despite some CD editions merging the final two songs. The Spotify result previously associated with this album (Sing On) is actually from The Greatest Hits of the 50's, Vol. 9 (2013), not Club Session With Colyer. It is not valid evidence of the original album's Spotify mapping and is excluded.",
       "source": "https://www.theshfl.com/album/Club-Session-with-Colyer",
-      "status": "original_programme_reissue_identity_supported_spotify_unresolved",
-      "remaining": "Obtain contemporary primary Decca/press source and verify exact Spotify availability/IDs; compare later CD track splitting.",
+      "status": "original_programme_verified_spotify_unresolved",
+      "remaining": "No exact Spotify release mapping located; discard unrelated track-level result. Verify availability independently rather than attaching unrelated compilation track IDs.",
       "sources": [
-        "https://open.spotify.com/intl-de/track/4LonXSaIRem5cfvXYRwtKq",
         "https://eil.com/shop/moreinfo.asp?catalogid=664472",
         "https://www.theshfl.com/album/Club-Session-with-Colyer"
       ]
