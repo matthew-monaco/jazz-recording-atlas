@@ -4774,7 +4774,166 @@
       "artist": "Bill Frisell",
       "album": "Have a Little Faith",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Have a Little Faith",
+          "artist": "Bill Frisell",
+          "country": "United States",
+          "year": 1993,
+          "label": "Elektra Nonesuch",
+          "catalog_number": "79301",
+          "format": "CD",
+          "barcode": "075597930122",
+          "evidence": [
+            "https://www.billfrisell.com/have-a-little-faith",
+            "https://www.nonesuch.com/albums/have-little-faith",
+            "https://www.prestomusic.com/jazz/products/8109645--have-a-little-faith",
+            "https://www.musicbrainz.org/release/1971d7aa-3ac4-3ab2-b03e-10678ad9bce7"
+          ],
+          "note": "Nonesuch's official page confirms US selection 79301, UPC 075597930122, release 1993-02-19, 18-track CD. The MusicBrainz release ID found is a 1993 German/Netherlands issue of the same catalogue/UPC; do not mislabel it as the US pressing."
+        },
+        "original_programme": {
+          "count": 18,
+          "source": "https://www.nonesuch.com/albums/have-little-faith",
+          "tracks": [
+            {
+              "title": "Billy the Kid: The Open Prairie",
+              "duration": "3:11",
+              "composer": "Aaron Copland"
+            },
+            {
+              "title": "Billy the Kid: Street Scene in a Frontier Town",
+              "duration": "1:45",
+              "composer": "Aaron Copland"
+            },
+            {
+              "title": "Billy the Kid: Mexican Dance and Finale",
+              "duration": "3:44",
+              "composer": "Aaron Copland"
+            },
+            {
+              "title": "Billy the Kid: Prairie Night (Card Game at Night), Gun Battle",
+              "duration": "5:02",
+              "composer": "Aaron Copland"
+            },
+            {
+              "title": "Billy the Kid: Celebration After Billy's Capture",
+              "duration": "2:17",
+              "composer": "Aaron Copland"
+            },
+            {
+              "title": "Billy the Kid: Billy in Prison",
+              "duration": "1:33",
+              "composer": "Aaron Copland"
+            },
+            {
+              "title": "Billy the Kid: The Open Prairie Again",
+              "duration": "2:34",
+              "composer": "Aaron Copland"
+            },
+            {
+              "title": "The 'Saint-Gaudens' in Boston Common (Excerpt #1)",
+              "duration": "0:41",
+              "composer": "Charles Ives"
+            },
+            {
+              "title": "Just Like a Woman",
+              "duration": "4:49",
+              "composer": "Bob Dylan"
+            },
+            {
+              "title": "I Can't Be Satisfied",
+              "duration": "3:00",
+              "composer": "McKinley Morganfield (Muddy Waters)"
+            },
+            {
+              "title": "Live to Tell",
+              "duration": "10:10",
+              "composer": "Madonna; Patrick Leonard"
+            },
+            {
+              "title": "The 'Saint-Gaudens' in Boston Common (Excerpt #2)",
+              "duration": "3:05",
+              "composer": "Charles Ives"
+            },
+            {
+              "title": "No Moe",
+              "duration": "2:37",
+              "composer": "Sonny Rollins"
+            },
+            {
+              "title": "Washington Post March",
+              "duration": "2:05",
+              "composer": "John Philip Sousa"
+            },
+            {
+              "title": "When I Fall in Love",
+              "duration": "3:26",
+              "composer": "Edward Heyman; Victor Young"
+            },
+            {
+              "title": "Little Jenny Dow",
+              "duration": "3:30",
+              "composer": "Stephen Foster"
+            },
+            {
+              "title": "Have a Little Faith in Me",
+              "duration": "5:39",
+              "composer": "John Hiatt"
+            },
+            {
+              "title": "Billy Boy",
+              "duration": "1:38",
+              "composer": "Traditional"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.billfrisell.com/have-a-little-faith",
+          "recording_date": "1992-03",
+          "recording_location": "RPM Studios, New York City, United States",
+          "members": [
+            {
+              "name": "Bill Frisell",
+              "instrument": "guitar"
+            },
+            {
+              "name": "Don Byron",
+              "instrument": "clarinet, bass clarinet"
+            },
+            {
+              "name": "Guy Klucevsek",
+              "instrument": "accordion"
+            },
+            {
+              "name": "Kermit Driscoll",
+              "instrument": "bass"
+            },
+            {
+              "name": "Joey Baron",
+              "instrument": "drums"
+            }
+          ],
+          "production": {
+            "producer": "Wayne Horvitz",
+            "recording_engineer": "Joe Ferla",
+            "mastering_engineer": "Greg Calbi"
+          }
+        },
+        "spotify": {
+          "album_id": "6oMlklL1QnJFf0gBw1VZix",
+          "album_url": "https://open.spotify.com/album/6oMlklL1QnJFf0gBw1VZix",
+          "status": "matching 18-track Spotify album found; individual track IDs need validation",
+          "evidence": "https://open.spotify.com/embed/album/6oMlklL1QnJFf0gBw1VZix"
+        },
+        "blockers": [
+          "Pin the exact US 1993 MusicBrainz release identity (the found MB release is German/Netherlands).",
+          "Verify all 18 unique Spotify track IDs against Nonesuch 79301 and confirm exact track versions."
+        ],
+        "next_action": "Resolve US MusicBrainz release and validate all 18 Spotify track IDs."
+      }
     },
     {
       "queue_position": 47,
