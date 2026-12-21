@@ -523,6 +523,11 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
         ]
 
         recording_field_evidence=field_evidence_for(db, "recording", row["id"])
+        # The recording's label is commonly inherited from its original issue,
+        # not stored as a property of the performance itself. Prefer the earliest
+        # release appearance with an explicit label; retain the per-release labels
+        # in releaseAppearances so later reissues remain distinct.
+        primary_label=next((item["label"] for item in release_appearances if item.get("label")),None)
         output.append({
             "id": row["id"],
             "fieldEvidence": recording_field_evidence,
@@ -539,7 +544,7 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                 "confidence": evidence_confidence(recording_field_evidence,"earliest_release_date",row["earliest_release_date"]),
             },
             "groupName": " · ".join(dict.fromkeys(group_names)) or None,
-            "artistCredits": artist_credits, "label": row["label"],
+            "artistCredits": artist_credits, "label": row["label"] or primary_label,
             "credits": credits, "works": works, "genres": genres, "provenance": provenance,
             "sessionEvidence": session_evidence_for(db, row["id"]),
             "wikipediaEvidence": wikipedia_evidence_for_recording(db, row["id"]),
