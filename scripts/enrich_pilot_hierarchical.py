@@ -143,10 +143,10 @@ def main():
                         candidates=db.execute("SELECT id FROM release WHERE musicbrainz_release_id=?",(pinned_mbid,)).fetchall()
                         release_id=candidates[0]["id"] if len(candidates)==1 else None
                     else:
-                    rows=db.execute("SELECT id,title,release_date FROM release").fetchall()
-                    candidates=[r for r in rows if norm(r["title"])==norm(album["album"]) and
-                                 (not r["release_date"] or str(r["release_date"])[:4]==str(album["release_year"]))]
-                    release_id=candidates[0]["id"] if len(candidates)==1 else None
+                        rows=db.execute("SELECT id,title,release_date FROM release").fetchall()
+                        candidates=[r for r in rows if norm(r["title"])==norm(album["album"]) and
+                                    (not r["release_date"] or str(r["release_date"])[:4]==str(album["release_year"]))]
+                        release_id=candidates[0]["id"] if len(candidates)==1 else None
                 recorded=None; studio=None; label=None; producer=None
                 for template in mwparserfromhell.parse(wikitext).filter_templates(recursive=True):
                     if norm(str(template.name)) in ("infobox album","infobox musical album"):
