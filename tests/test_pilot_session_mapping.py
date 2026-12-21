@@ -2,6 +2,7 @@ import unittest
 
 from scripts.enrich_pilot_hierarchical import (
     applies_to_track,
+    fetch_rvg_session,
     personnel_section_groups,
     recording_section_groups,
 )
@@ -51,6 +52,35 @@ Wednesday, December 2, 1959 (Track 6)
                          [[8, 9, 13, 14], [3, 4, 11], [1, 2, 5, 7, 10, 12, 15], [6]])
         self.assertIn("Cedar Walton", [p["name"] for p in groups[0]["personnel"]])
         self.assertIn("Wynton Kelly", [p["name"] for p in groups[3]["personnel"]])
+
+
+    def test_rudy_van_gelder_session_source_confirms_moanin_original_session(self):
+        html = """
+        <p>Date: | Thursday, October 30, 1958</p>
+        <p>Label/Number: | Blue Note 4003</p>
+        <p>Personnel: | Art Blakey (d) Lee Morgan (tp) Benny Golson (ts) Bobby Timmons (p) Jymie Merritt (b)</p>
+        <p>Tracks: | Are You Real / Moanin’ / The Drum Miniature Suite: (Drum Thunder / Cry A Blue Tear / Harlem’s Disciples) / Along Came Betty / Blues March / Come Rain Or Come Shine</p>
+        <p>Location: | Hackensack</p>
+        <p>Producer: | Alfred Lion</p>
+        <p>Liner Notes: | Leonard Feather</p>
+        """
+        class Response:
+            text = html
+            def raise_for_status(self): pass
+        class Session:
+            def get(self, url, timeout=45): return Response()
+        album = {
+            "tracks": ["Moanin'", "Are You Real", "Along Came Betty", "The Drum Thunder Suite", "Blues March", "Come Rain or Come Shine"],
+            "track_title_aliases": {"The Drum Thunder Suite": ["The Drum Miniature Suite"]},
+        }
+        result = fetch_rvg_session(Session(), "https://rudyvangelder.info/session/test", album)
+        self.assertEqual(result["date"], "1958-10-30")
+        self.assertEqual(result["label"], "Blue Note")
+        self.assertEqual(result["catalog_number"], "4003")
+        self.assertEqual(result["location"], "Hackensack, New Jersey")
+        self.assertEqual(len(result["personnel"]), 5)
+        self.assertEqual(len(result["track_titles"]), 6)
+        self.assertEqual(result["match_status"], "verified")
 
     def test_kind_of_blue_personnel_exceptions_apply_per_track(self):
         evans = {"applicability": 'except on "Freddie Freeloader" and live version of "So What"'}
