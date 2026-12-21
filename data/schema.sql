@@ -226,6 +226,8 @@ CREATE TABLE IF NOT EXISTS release_family (
  original_release_id TEXT NOT NULL REFERENCES release(id),
  review_status TEXT NOT NULL DEFAULT 'candidate'
    CHECK(review_status IN('verified','candidate','disputed')),
+ original_tracklist_status TEXT NOT NULL DEFAULT 'candidate'
+   CHECK(original_tracklist_status IN('verified','candidate','incomplete','disputed')),
  notes TEXT,
  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
