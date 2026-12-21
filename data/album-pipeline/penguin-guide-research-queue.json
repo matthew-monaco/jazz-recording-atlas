@@ -1592,7 +1592,20 @@
       "artist": "Clifford Brown",
       "album": "The Complete Blue Note and Pacific Jazz Recordings",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "scope_assessment": "This is a multi-session, multi-label retrospective rather than a single original album edition. It spans Blue Note and Pacific Jazz material, so a single edition/programme/personnel mapping would be misleading.",
+        "evidence": [
+          "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+        ],
+        "blockers": [
+          "Identify the exact Penguin-recommended compilation/box-set edition and its catalogue number, label, territory, year and disc count.",
+          "Reconstruct disc-by-disc programme and session-level personnel/composer credits.",
+          "Determine whether Spotify represents this exact compilation or whether the source selection must be modelled as multiple distinct original releases."
+        ],
+        "next_action": "Return with a dedicated compilation/session-level research pass; do not spend time patching individual missing fields or create a runnable manifest until scope is resolved."
+      }
     },
     {
       "queue_position": 23,
@@ -2839,13 +2852,14 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 1,
     "blocked_release_scope_validation": 1,
-    "research_required": 181,
+    "research_required": 180,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 2,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 5
+    "researched_spotify_album_lookup": 5,
+    "deferred_bulk_research_strategy": 1
   },
-  "nextCandidatePosition": 22,
+  "nextCandidatePosition": 23,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
