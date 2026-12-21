@@ -189,7 +189,7 @@ def recording_section_groups(wikitext):
         value=clean(str(section))
         default_year_match=re.search(r"\b(18|19|20)\d{2}\b",value)
         default_year=default_year_match.group(0) if default_year_match else None
-        pattern=re.compile(r"(?:On|and on)\s+([A-Z][a-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?,\s+the tracks\s+(.+?)\s+were recorded",re.I)
+        pattern=re.compile(r"(?:On|and on)\s+([A-Z][a-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?,?\s+the tracks\s+(.+?)\s+were recorded",re.I)
         for match in pattern.finditer(value):
             year=match.group(3) or default_year
             if not year: continue
