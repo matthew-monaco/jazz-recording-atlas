@@ -131,6 +131,39 @@ class TestMusicBrainzRecordingPersonnel(unittest.TestCase):
             [("accepted",)],
         )
 
+    def test_exact_release_track_duration_is_promoted_to_recording(self):
+        from scripts.build_pilot_catalog import promote_release_track_duration
+
+        db = sqlite3.connect(":memory:")
+        db.execute("PRAGMA foreign_keys=ON")
+        db.executescript(Path("data/schema.sql").read_text(encoding="utf-8"))
+        db.execute(
+            "INSERT INTO recording(id,canonical_title) VALUES(?,?)",
+            ("recording-local-duration", "Take Five"),
+        )
+        db.execute(
+            "INSERT INTO release(id,title) VALUES(?,?)",
+            ("release-local-original", "Time Out"),
+        )
+        db.execute(
+            """INSERT INTO release_track
+               (id,release_id,recording_id,disc_number,track_number,track_title,duration_ms)
+               VALUES(?,?,?,1,5,?,?)""",
+            ("track-local-take-five", "release-local-original",
+             "recording-local-duration", "Take Five", 326533),
+        )
+
+        duration = promote_release_track_duration(
+            db, "recording-local-duration", "release-local-original"
+        )
+        self.assertEqual(duration, 326533)
+        self.assertEqual(
+            db.execute(
+                "SELECT duration_ms FROM recording WHERE id='recording-local-duration'"
+            ).fetchone()[0],
+            326533,
+        )
+
     def test_embedded_work_relationships_survive_missing_recording_mbid(self):
         from scripts.build_pilot_catalog import release_track_duration_ms, release_tracks
 
