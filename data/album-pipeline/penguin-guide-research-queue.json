@@ -1495,7 +1495,97 @@
       "artist": "Peter Brötzmann",
       "album": "Machine Gun",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_blocked_release_scope_validation",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Machine Gun",
+          "artist": "Peter Brötzmann Octet",
+          "country": "Germany",
+          "year": 1968,
+          "label": "BRÖ Records",
+          "catalog_number": "BRÖ 2",
+          "format": "12-inch LP",
+          "evidence": [
+            "https://bells.free-jazz.net/bells-part-two/peter-broetzmann/",
+            "https://www.jazzforschung.hfm-weimar.de/wp-content/uploads/2019/06/JazzforschungHeute2019_Knauer-Broetzmann-Machine-Gun.pdf",
+            "https://clubdiva.ee/The-Peter/Machine-Gun/33410"
+          ],
+          "note": "Original 1968 BRÖ 2 LP is the three-track programme. FMP 0090 is a 1972 reissue, not the original; expanded six-track digital/CD editions add alternate takes and a live performance."
+        },
+        "original_programme": {
+          "count": 3,
+          "source": "https://bells.free-jazz.net/bells-part-two/peter-broetzmann/",
+          "tracks": [
+            {
+              "title": "Machine Gun",
+              "duration": "17:13",
+              "composer": "Peter Brötzmann"
+            },
+            {
+              "title": "Responsible (for Jan van de Ven)",
+              "duration": "8:12",
+              "composer": "Fred Van Hove"
+            },
+            {
+              "title": "Music for Han Bennink I",
+              "duration": "11:22",
+              "composer": "Willem Breuker"
+            }
+          ],
+          "note": "Original LP sequence only; exclude the two alternate takes and Frankfurt live performance found on expanded editions."
+        },
+        "personnel": {
+          "source": "https://bells.free-jazz.net/bells-part-two/peter-broetzmann/",
+          "recording_date": "1968-05",
+          "recording_location": "Lila Eule, Bremen, Germany",
+          "members": [
+            {
+              "name": "Peter Brötzmann",
+              "instrument": "tenor and baritone saxophones"
+            },
+            {
+              "name": "Willem Breuker",
+              "instrument": "tenor saxophone, bass clarinet"
+            },
+            {
+              "name": "Evan Parker",
+              "instrument": "tenor saxophone"
+            },
+            {
+              "name": "Fred Van Hove",
+              "instrument": "piano"
+            },
+            {
+              "name": "Peter Kowald",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Buschi Niebergall",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Sven-Åke Johansson",
+              "instrument": "drums"
+            },
+            {
+              "name": "Han Bennink",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "expanded album candidate found; original-programme track identity still needs validation",
+          "album_id": "0fwlNodwJFh7FB3BVl6ifh",
+          "album_url": "https://open.spotify.com/album/0fwlNodwJFh7FB3BVl6ifh",
+          "evidence": "https://open.spotify.com/embed/album/0fwlNodwJFh7FB3BVl6ifh",
+          "note": "Spotify candidate is The Complete Machine Gun Sessions and contains the three original performances plus two alternate takes and one live performance. The first three programme mappings and unique track IDs must be verified. Do not import the expanded six-track sequence as the original album."
+        },
+        "blockers": [
+          "Verify the three Spotify track IDs and confirm the exact original takes against BRÖ 2; keep later bonus performances excluded."
+        ],
+        "next_action": "Validate original three Spotify track IDs; create a manifest only for the original BRÖ 2 programme."
+      }
     },
     {
       "queue_position": 22,
@@ -2749,13 +2839,13 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 1,
     "blocked_release_scope_validation": 1,
-    "research_required": 182,
+    "research_required": 181,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 2,
-    "researched_blocked_release_scope_validation": 1,
+    "researched_blocked_release_scope_validation": 2,
     "researched_spotify_album_lookup": 5
   },
-  "nextCandidatePosition": 21,
+  "nextCandidatePosition": 22,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
