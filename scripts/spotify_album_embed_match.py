@@ -126,6 +126,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default="data/pilot-spotify.sqlite3")
     ap.add_argument("--cache", default="data/spotify-matches.json")
+    ap.add_argument("--manifest", default="data/next-pilot-albums.json")
     ap.add_argument("--artifact-dir", default="artifacts")
     args = ap.parse_args()
 
@@ -140,6 +141,8 @@ def main():
     by_title = {}
     for row in records:
         by_title.setdefault(norm(row["canonical_title"]), []).append(row)
+    manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    album_tracklists = {item["album"]: item["tracks"] for item in manifest["albums"]}
 
     cache_path = Path(args.cache)
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {"schemaVersion":1,"matches":{}}
@@ -161,18 +164,17 @@ def main():
         Path(args.artifact_dir, f"spotify-embed-{re.sub(r'[^a-z0-9]+','-',album.casefold()).strip('-')}.html").write_text(html, encoding="utf-8")
         candidates = parse_album(html)
         album_report = {"album":album,"spotifyAlbumId":album_id,"htmlBytes":len(html),"trackObjects":len(candidates),"tracks":[]}
-        # Select catalog tracks by album order from release appearances, not title alone.
+        # The approved manifest defines the original-program order. This avoids
+        # depending on optional release_appearance tables in isolated pilot DBs.
         album_rows = []
-        for row in records:
-            release = db.execute("""
-                SELECT ra.track_number,ra.duration_seconds,ra.title
-                FROM release_appearance ra
-                WHERE ra.recording_id=? AND lower(ra.title)=lower(?)
-                ORDER BY ra.track_number LIMIT 1
-            """, (row["id"], album)).fetchone()
-            if release:
-                album_rows.append((release["track_number"], row))
-        album_rows.sort(key=lambda x: (x[0] or 999, x[1]["canonical_title"]))
+        for position, title in enumerate(album_tracklists[album], start=1):
+            candidates_for_title = by_title.get(norm(title), [])
+            if len(candidates_for_title) != 1:
+                raise RuntimeError(
+                    f"Expected one catalog recording for {album} track {position} ({title}); "
+                    f"found {len(candidates_for_title)}."
+                )
+            album_rows.append((position, candidates_for_title[0]))
         for position, row in album_rows:
             if matches.get(row["id"], {}).get("status") == "matched":
                 album_report["tracks"].append({"title":row["canonical_title"],"trackId":matches[row["id"]].get("trackId"),"position":position,"source":"pre-existing exact MusicBrainz Spotify relationship"})
