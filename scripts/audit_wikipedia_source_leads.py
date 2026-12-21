@@ -9,6 +9,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
+from scripts.discover_wikipedia_sources import classify_url, urls_in
+
 
 def domain_for(url: str) -> str:
     host = (urlparse(url).hostname or "").lower()
@@ -46,6 +48,29 @@ def build_inventory(records: list[dict]) -> dict:
 
         page_title = record.get("page_title") or "(untitled)"
         citations = record.get("citations") or []
+        if not citations:
+            # The album metadata collector stores references by article section,
+            # rather than in the flat "citations" shape emitted by the separate
+            # source-discovery collector. Normalize both formats here.
+            section_citations = record.get("section_citations") or {}
+            normalized = []
+            if isinstance(section_citations, dict):
+                for section, entries in section_citations.items():
+                    for raw in entries or []:
+                        if isinstance(raw, dict):
+                            citation = dict(raw)
+                            citation.setdefault("section", section)
+                            normalized.append(citation)
+                        else:
+                            text = str(raw)
+                            urls = urls_in(text)
+                            normalized.append({
+                                "section": section,
+                                "display_text": text,
+                                "urls": urls,
+                                "source_categories": sorted({classify_url(url) for url in urls}),
+                            })
+            citations = normalized
         external_links = record.get("external_links") or []
         total_citations += len(citations)
         total_external_links += len(external_links)
