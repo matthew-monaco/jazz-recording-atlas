@@ -7,6 +7,7 @@ import json
 import re
 import sqlite3
 import sys
+import time
 import unicodedata
 from pathlib import Path
 from typing import Any
@@ -55,15 +56,20 @@ def lookup_release(client: MusicBrainzClient, mbid: str) -> dict[str, Any]:
 def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str, Any]:
     title, artist = album["album"], album["artist"]
     result = client.get("release", {
-        "query": f'release:"{title}" AND artist:"{artist}"',
-        "limit": 25,
+        "query": f'release:"{title}"',
+        "limit": 100,
     })
     candidates = []
     for hit in result.get("releases", []) or []:
         if norm(hit.get("title")) != norm(title):
             continue
         names = release_artist_names(hit.get("artist-credit") or [])
-        if not any(norm(name) == norm(artist) for name in names):
+        expected_tokens = set(norm(artist).split()) - {"and", "the"}
+        credit_matches = any(
+            expected_tokens <= (set(norm(name).split()) - {"and", "the"})
+            for name in names
+        )
+        if not credit_matches:
             continue
         date = str(hit.get("date") or "")
         year = date[:4] if re.match(r"^\d{4}", date) else None
