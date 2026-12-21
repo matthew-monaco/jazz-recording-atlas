@@ -35,9 +35,19 @@ def fetch_page(session, title):
     pages=payload.get("query",{}).get("pages",[])
     if not pages or pages[0].get("missing"): raise RuntimeError(f"Wikipedia page missing: {title}")
     page=pages[0]; revisions=page.get("revisions") or []
-    if not revisions: raise RuntimeError(f"Wikipedia returned no revision: {title}")
-    rev=revisions[0]; slot=(rev.get("slots") or {}).get("main") or {}
-    return page, rev, slot.get("content") or slot.get("*") or ""
+    if revisions:
+        rev=revisions[0]; slot=(rev.get("slots") or {}).get("main") or {}
+        wikitext=slot.get("content") or slot.get("*") or ""
+    else:
+        parsed=session.get(API,params={"action":"parse","page":page.get("title",title),
+            "prop":"wikitext|revid","format":"json"},timeout=60)
+        parsed.raise_for_status()
+        parse_data=parsed.json().get("parse") or {}
+        raw=parse_data.get("wikitext") or ""
+        wikitext=raw.get("*","") if isinstance(raw,dict) else raw
+        if not wikitext: raise RuntimeError(f"Wikipedia query and parse endpoints returned no wikitext: {title}")
+        rev={"revid":parse_data.get("revid"),"timestamp":None}
+    return page, rev, wikitext
 
 def parse_recorded_period(recorded):
     """Return only the precision justified by the full album recording-period text."""
