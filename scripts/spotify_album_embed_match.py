@@ -19,12 +19,6 @@ from typing import Any
 
 import requests
 
-ALBUMS = {
-    "Blue Train": "2Z11cXWEa2qqYQBGkJrCga",
-    "Saxophone Colossus": "02xQE26B8vZRzqCd7yCXe8",
-    "Waltz for Debby": "3jrQgQYZ3WDW3mn55SFuUv",
-    "Mingus Ah Um": "4Z8nWz3dGybOP7lhMZpcOo",
-}
 ID_RE = re.compile(r"^[A-Za-z0-9]{22}$")
 
 
@@ -48,6 +42,11 @@ def normalized_track_title(value: str) -> str:
         "self portrait in three colours": "self portrait in three colors",
     }
     return aliases.get(normalized, normalized)
+
+
+def title_match_set(title: str, aliases: list[str] | None = None) -> set[str]:
+    """Normalized canonical title plus explicitly sourced edition-display aliases."""
+    return {normalized_track_title(value) for value in [title, *(aliases or [])]}
 
 
 class ScriptParser(HTMLParser):
@@ -150,7 +149,7 @@ def main():
     for row in records:
         by_title.setdefault(norm(row["canonical_title"]), []).append(row)
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-    album_tracklists = {item["album"]: item["tracks"] for item in manifest["albums"]}
+    album_specs = manifest["albums"]
 
     cache_path = Path(args.cache)
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {"schemaVersion":1,"matches":{}}
@@ -164,7 +163,9 @@ def main():
     Path(args.artifact_dir).mkdir(parents=True, exist_ok=True)
     report = {"albums": [], "accepted": 0, "unmatched": []}
 
-    for album, album_id in ALBUMS.items():
+    for album_spec in album_specs:
+        album = album_spec["album"]
+        album_id = album_spec["spotify_album_id"]
         url = f"https://open.spotify.com/embed/album/{album_id}?utm_source=generator&theme=0"
         response = session.get(url, timeout=30)
         response.raise_for_status()
@@ -175,7 +176,7 @@ def main():
         # The approved manifest defines the original-program order. This avoids
         # depending on optional release_appearance tables in isolated pilot DBs.
         album_rows = []
-        for position, title in enumerate(album_tracklists[album], start=1):
+        for position, title in enumerate(album_spec["tracks"], start=1):
             candidates_for_title = by_title.get(norm(title), [])
             if len(candidates_for_title) != 1:
                 raise RuntimeError(
@@ -188,7 +189,9 @@ def main():
                 album_report["tracks"].append({"title":row["canonical_title"],"trackId":matches[row["id"]].get("trackId"),"position":position,"source":"pre-existing exact MusicBrainz Spotify relationship"})
                 continue
             target_title = normalized_track_title(row["canonical_title"])
-            title_matches = [x for x in candidates if normalized_track_title(x["name"]) == target_title]
+            title_aliases = album_spec.get("spotify_title_aliases", {}).get(row["canonical_title"], [])
+            accepted_titles = title_match_set(row["canonical_title"], title_aliases)
+            title_matches = [x for x in candidates if normalized_track_title(x["name"]) in accepted_titles]
             artist_names = [norm(x.strip()) for x in (row["artist_names"] or "").split(",") if x.strip()]
             compatible = []
             for item in title_matches:
@@ -206,7 +209,7 @@ def main():
                 )
                 duration = row["duration_ms"]
                 candidate_duration = item.get("duration_ms")
-                duration_ok = duration is None or candidate_duration is None or abs(int(duration)-int(candidate_duration)) <= 15000
+                duration_ok = duration is not None and candidate_duration is not None and abs(int(duration)-int(candidate_duration)) <= 7000
                 if artist_ok and duration_ok:
                     compatible.append(item)
             # When a release contains alternate takes with the same title,
