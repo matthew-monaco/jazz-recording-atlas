@@ -41,6 +41,15 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertFalse(live_release_title("Jazz on a Summer's Day"))
         self.assertTrue(live_release_title("Live at Newport 1958"))
 
+    def test_kind_of_blue_uses_five_track_original_stereo_lp_release(self):
+        import json
+        from pathlib import Path
+        manifest = json.loads((Path(__file__).resolve().parents[1] / "data" / "pilot-albums.json").read_text())
+        album = next(a for a in manifest["albums"] if a["album"] == "Kind of Blue")
+        self.assertEqual(album["musicbrainz_release_id"], "bee5e0cd-1767-4a8e-9578-6455e87ba60b")
+        self.assertIn("five", album["musicbrainz_release_note"].casefold())
+        self.assertEqual(len(album["tracks"]), 5)
+
     def test_recording_fallback_requires_exact_title_artist_and_year(self):
         payload = {"recordings": [
             {"id": "wrong-year", "title": "Freddie Freeloader", "first-release-date": "1960",
