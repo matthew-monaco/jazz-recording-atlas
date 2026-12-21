@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 API = "https://musicbrainz.org/ws/2"
 SOURCE_ID = "musicbrainz-core"
 SOURCE_URL = "https://musicbrainz.org/"
-RECORDING_BROWSE_INCLUDES = "artist-credits+work-rels+work-level-rels+artist-rels+isrcs+url-rels"
+RECORDING_BROWSE_INCLUDES = "artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels+isrcs+url-rels"
 NAMESPACE = uuid.UUID("4a8d3d7d-14c8-4bb8-9f3b-40c71a12c8e7")
 # Broad starter coverage across early jazz, swing, bebop, hard bop,
 # cool/West Coast, modal, free, Latin, fusion, vocal, and modern scenes.
@@ -632,6 +632,7 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
                 import_recording_artist_credits(db, rid, credits)
                 related_recording = recording_relations.get(str(recording_mbid))
                 if related_recording:
+                    import_recording_personnel_relationships(db, rid, related_recording)
                     import_work_relationships(db, rid, related_recording)
                 recording_count += 1
             # MusicBrainz stores writer credits on Work entities. Browse works
