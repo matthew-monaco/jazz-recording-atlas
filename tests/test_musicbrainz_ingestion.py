@@ -11,6 +11,7 @@ from scripts.ingest_musicbrainz import (
     register_source, stable_id, work_relationship_entries, import_work_relationships,
     import_artist_work_relationships, import_recording_identifiers,
     spotify_track_ids_from_recording, import_recording_spotify_links,
+    recording_personnel_relationship_entries, import_recording_personnel_relationships,
 )
 
 
@@ -46,6 +47,34 @@ class MusicBrainzIngestionTests(unittest.TestCase):
         self.assertEqual([entry["entityType"] for entry in entries], ["person", "group", "unknown", "person"])
         self.assertEqual(normalize_artist_type("Orchestra"), "group")
         self.assertEqual(normalize_artist_type("Person"), "person")
+
+    def test_instrument_named_recording_relationships_become_track_personnel(self):
+        recording_data = {"id": "recording-mbid", "relations": [
+            {"target-type": "artist", "type": "piano",
+             "artist": {"id": "bill-mbid", "name": "Bill Evans", "type": "Person"}},
+            {"target-type": "artist", "type": "double bass",
+             "artist": {"id": "paul-mbid", "name": "Paul Chambers", "type": "Person"}},
+            {"target-type": "artist", "type": "drums (drum set)",
+             "artist": {"id": "jimmy-mbid", "name": "Jimmy Cobb", "type": "Person"}},
+            {"target-type": "artist", "type": "recording engineer",
+             "artist": {"id": "rudy-mbid", "name": "Rudy van Gelder", "type": "Person"}},
+            {"target-type": "artist", "type": "composer",
+             "artist": {"id": "miles-mbid", "name": "Miles Davis", "type": "Person"}},
+        ]}
+        entries = recording_personnel_relationship_entries(recording_data)
+        self.assertEqual([(x["name"], x["instruments"]) for x in entries], [
+            ("Bill Evans", ["piano"]),
+            ("Paul Chambers", ["double bass"]),
+            ("Jimmy Cobb", ["drums (drum set)"]),
+        ])
+        db = sqlite3.connect(":memory:")
+        db.executescript(open("data/schema.sql", encoding="utf-8").read())
+        register_source(db)
+        db.execute("INSERT INTO recording(id,canonical_title) VALUES(?,?)", ("rec", "Kind of Blue"))
+        self.assertEqual(import_recording_personnel_relationships(db, "rec", recording_data), 3)
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM recording_credit").fetchone()[0], 3)
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM recording_credit_instrument").fetchone()[0], 3)
+        db.close()
 
     def test_recording_artist_group_is_not_inserted_as_a_performer(self):
         db = sqlite3.connect(":memory:")
