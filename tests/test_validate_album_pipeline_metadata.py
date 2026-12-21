@@ -37,6 +37,14 @@ class ValidateAlbumPipelineMetadataTests(unittest.TestCase):
         report = validate_metadata(self.manifest, [row])
         self.assertEqual(len(report["blockers"]), 2)
 
+    def test_duration_must_be_positive_integer_seconds(self):
+        for invalid in (None, 0, -1, "0", "180", 180.5, True, ""):
+            with self.subTest(durationSeconds=invalid):
+                row = {**self.row, "durationSeconds": invalid}
+                report = validate_metadata(self.manifest, [row])
+                self.assertIn("Test Track", report["missing"]["duration"])
+                self.assertTrue(any("Missing durations" in item for item in report["blockers"]))
+
     def test_track_count_remains_a_hard_requirement(self):
         report = validate_metadata(self.manifest, [])
         self.assertTrue(any("Expected 1 tracks" in item for item in report["blockers"]))
