@@ -898,6 +898,8 @@ def main():
                 db.commit()
             except Exception as exc:
                 item["status"]="error"; item["error"]=f"{type(exc).__name__}: {exc}"
+                item["traceback"]=traceback.format_exc()
+                print(item["traceback"])
                 report["summary"]["errors"].append({"album":album["album"],"error":item["error"]})
             report["albums"].append(item)
             print(f"{item['status'].upper()} {album['album']}: {len(item.get('personnel',[]))} personnel; "
