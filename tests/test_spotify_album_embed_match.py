@@ -13,6 +13,8 @@ class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
         self.assertEqual(normalized_track_title("The Natives Are Restless Tonight - Rudy Van Gelder Edition/1999 Digital Remaster"), "the natives are restless tonight")
         self.assertEqual(normalized_track_title("Maiden Voyage - Remastered 1999/Rudy Van Gelder Edition"), "maiden voyage")
         self.assertEqual(normalized_track_title("Something Sweet, Something Tender - Remastered 1998/Rudy Van Gelder Edition"), "something sweet something tender")
+        self.assertEqual(normalized_track_title("Cute - Rudy Van Gelder Edition"), "cute")
+        self.assertEqual(normalized_track_title("Les - Rudy Van Gelder Remaster"), "les")
         self.assertEqual(normalized_track_title("Waltz for Debby (take 2)"), "waltz for debby")
         self.assertEqual(normalized_track_title("Detour Ahead (take 2)"), "detour ahead")
         self.assertEqual(normalized_track_title("My Romance (take 1)"), "my romance")
