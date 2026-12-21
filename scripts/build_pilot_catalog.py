@@ -1029,6 +1029,7 @@ def main() -> None:
                 if row is None:
                     aliases = album.get("track_title_aliases", {}).get(expected_title, [])
                     row = next((matched.get(norm(alias)) for alias in aliases if matched.get(norm(alias))), None)
+                unlisted_override = (album.get("musicbrainz_unlisted_track_overrides") or {}).get(expected_title) or {}
                 synthetic_track = row is None and not original_release_id
                 # Keep the release-track's embedded recording payload separately from
                 # its identity decision. A recording may have no usable MBID (or may
@@ -1050,8 +1051,10 @@ def main() -> None:
                                       "kept a provisional recording rather than making a title-only search.")
                 provisional = recording is None
                 if provisional:
-                    rid = ensure_provisional_recording(db, album, release, expected_title, expected_index,
-                                                       original_release_id)
+                    rid = ensure_provisional_recording(
+                        db, album, release, expected_title, expected_index,
+                        original_release_id, unlisted_override
+                    )
                 else:
                     if not recording.get("id"):
                         raise RuntimeError(f"{album['album']} / {expected_title}: MusicBrainz recording has no ID.")
@@ -1170,6 +1173,29 @@ def main() -> None:
                         for x in full_recording["artist-credit"]
                         if (x.get("artist") or {}).get("id") and (x.get("name") or (x.get("artist") or {}).get("name"))
                     ])
+                title_source_id = (
+                    str(unlisted_override.get("source_id")) if unlisted_override
+                    else "wikipedia" if provisional else SOURCE_ID
+                )
+                title_source_url = (
+                    str(unlisted_override.get("source_url")) if unlisted_override
+                    else album["source_page"] if provisional
+                    else f"https://musicbrainz.org/recording/{recording['id']}"
+                )
+                title_source_locator = (
+                    str(unlisted_override.get("source_locator")) if unlisted_override
+                    else f"{album['album']} track {row['number'] if row else expected_index}"
+                )
+                title_confidence = str(unlisted_override.get("confidence") or ("high" if unlisted_override else "medium"))
+                title_status = str(unlisted_override.get("status") or ("accepted" if unlisted_override else "candidate"))
+                title_notes = (
+                    str(unlisted_override.get("notes") or
+                        "Original LP track title and position are independently sourced; no MusicBrainz recording row exists, so the local recording identity remains provisional.")
+                    if unlisted_override else
+                    ("Provisional local performance identity; " + (match_note or "external recording identity not established."))
+                    if provisional else
+                    "Canonical title normalized to the approved original-album track name; recording identity remains the MusicBrainz recording ID."
+                )
                 db.execute(
                     """INSERT OR IGNORE INTO source_assertion
                        (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
@@ -1177,11 +1203,8 @@ def main() -> None:
                        VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
                     (stable_id("pilot-track-title", f"{rid}:{expected_title}"),
                      "recording", rid, "pilot_album_track_title", expected_title,
-                     "wikipedia" if provisional else SOURCE_ID,
-                     album["source_page"] if provisional else f"https://musicbrainz.org/recording/{recording['id']}",
-                     f"{album['album']} track {row['number'] if row else expected_index}", "medium", "candidate",
-                     ("Provisional local performance identity; " + (match_note or "external recording identity not established."))
-                     if provisional else "Canonical title normalized to the approved original-album track name; recording identity remains the MusicBrainz recording ID."),
+                     title_source_id, title_source_url, title_source_locator,
+                     title_confidence, title_status, title_notes),
                 )
                 if row is not None:
                     # Preserve the reissue track appearance, but point it at the pilot's
@@ -1192,6 +1215,22 @@ def main() -> None:
                         WHERE release_id=? AND disc_number=? AND track_number=? AND recording_id IS NULL""",
                         (rid,expected_title,(row["track"] or {}).get("length"),
                          reference_release_id,row["disc"],row["number"]))
+                if original_release_id and original_release_id != stable_id("release", str(release["id"])):
+                    original_duration = (
+                        int(duration_override.get("duration_ms"))
+                        if duration_override and duration_override.get("duration_ms")
+                        else release_track_duration_ms(row)
+                    )
+                    if original_duration is None:
+                        raw_duration = (recording or {}).get("length")
+                        try:
+                            original_duration = int(raw_duration) if raw_duration and int(raw_duration) > 0 else None
+                        except (TypeError, ValueError):
+                            original_duration = None
+                    import_original_release_track(
+                        db, album, original_release_id, rid, expected_title,
+                        expected_index, original_duration, unlisted_override
+                    )
                 if synthetic_track and not original_release_id:
                     release_id = stable_id("release", str(release["id"]))
                     used = {x[0] for x in db.execute(
