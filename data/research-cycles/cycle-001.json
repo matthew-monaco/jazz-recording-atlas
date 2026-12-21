@@ -1603,10 +1603,15 @@
     {
       "album": "Time Will Tell",
       "artist": "Paul Bley",
-      "finding": "Spotify track page for Burlesque exposes the complete 11-track album sequence and durations, matching the ECM original programme. The page confirms the 1995 ECM recording/album identity. This is track-level confirmation, not yet an exact album URI or all 11 track IDs.",
+      "finding": "Spotify track page for 'Burlesque' exposes all 11 original tracks and the same sequence as ECM 1537. ECM gives release date 1995 and recording date January 1994. This is strong album-level programme evidence, but does not expose all unique track IDs for import.",
       "source": "https://open.spotify.com/track/2W4LBShR6evQnA921NIHHp",
-      "status": "partial_verified",
-      "remaining": "Spotify track page confirms the 11-track sequence but exposes only the page's own track ID, not all 11 individual IDs. Resolve exact Spotify album URI and each track ID; compare other ECM editions."
+      "status": "original_programme_verified_spotify_track_mapping_open",
+      "remaining": "Capture exact Spotify album URI and all 11 individual track IDs; compare other ECM editions.",
+      "sources": [
+        "https://open.spotify.com/track/2W4LBShR6evQnA921NIHHp",
+        "https://ecmrecords.com/product/time-will-tell-paul-bley-evan-parker-barre-phillips/",
+        "https://music.apple.com/us/album/time-will-tell/1444207620"
+      ]
     },
     {
       "album": "After Midnight",
@@ -1650,27 +1655,37 @@
     {
       "album": "Hotel Hello",
       "artist": "Gary Burton, Steve Swallow",
-      "finding": "Spotify track page for Hotel Hello lists the original nine-track programme, with original 1975 ℗/© attribution. ECM separately identifies the later 1992 CD issue; no additional recordings are verified yet. Spotify's track page exposes the same nine-track album with 1975 ECM ℗ attribution; small duration differences from ECM are present and should not be used to infer alternate performances.",
+      "finding": "ECM's catalogue explicitly identifies ECM 1055 as a 1992 CD issue while retaining Original Release Date 1975, with the nine-track programme. Spotify's Hotel Hello track page is dated 1975 and lists the matching nine-track album. A separate MusicBrainz/Discogs-style release comparison is still needed to see whether any edition added material; no bonus tracks verified so far.",
       "source": "https://open.spotify.com/track/20sbeqlRBIMjqqhH2dYy9x",
-      "status": "partial_verified",
-      "remaining": "Pin exact Spotify album URI and all nine track IDs; compare the 1992 CD and later digital editions for bonus tracks."
+      "status": "original_programme_verified_reissue_comparison_open",
+      "remaining": "Pin exact Spotify album and nine track IDs; compare later editions without assuming 1992 issue adds tracks.",
+      "sources": [
+        "https://open.spotify.com/track/20sbeqlRBIMjqqhH2dYy9x",
+        "https://ecmrecords.com/product/hotel-hello-gary-burton-steve-swallow/",
+        "https://musicbase.net/hotel-hello"
+      ]
     },
     {
       "album": "After Dark",
       "artist": "Don Braden",
-      "finding": "Official Criss Cross catalogue confirms the original 9-track 1081 CD, full personnel, and 1993-01-05 New York recording. Spotify artist page exposes an After Dark release dated 1998, which does not yet establish the exact 1993 Criss Cross CD or its track IDs; do not treat this as a match.",
+      "finding": "Official Criss Cross Jazz confirms the original nine-track sequence, durations, personnel, recording date 1993-01-05 and CD catalogue number 1081. AllMusic identifies a May 31, 1994 CD issue under CRISS 1081CD. Bandcamp provides an independent nine-track digital listing. Spotify mapping remains unresolved; do not equate a similarly titled 1998 Spotify listing with this release without matching programme and label metadata.",
       "source": "https://www.crisscrossjazz.com/album/1081.html",
       "spotify_candidate": "https://open.spotify.com/intl-fr/artist/3m4W0sQOkuJ10auMEFgpk8",
-      "status": "metadata_verified_spotify_unresolved",
-      "remaining": "Resolve whether Spotify's 1998 After Dark is the Criss Cross 1081 recording/reissue; validate all 9 IDs and label attribution."
+      "status": "original_programme_and_cd_identity_verified_spotify_unresolved",
+      "remaining": "Resolve exact Spotify identity and all nine track IDs; compare editions for extra recordings.",
+      "sources": [
+        "https://www.crisscrossjazz.com/album/1081.html",
+        "https://www.allmusic.com/album/release/after-dark-mr0000662088",
+        "https://crisscrossjazz.bandcamp.com/album/after-dark"
+      ]
     },
     {
       "album": "Calling Berlin: Volume 1",
       "artist": "Ruby Braff",
-      "finding": "Arbors catalogue/retailer listings confirm ARCD 19139, UPC 780941113921, and the 15-track programme; Apple Music shows the same 15 tracks under ℗ 1996, while CC Music lists the CD release as 1995. The track-specific personnel source assigns Bucky Pizzarelli to tracks 1 and 9 only. This date discrepancy likely reflects original CD vs streaming catalogue date and must remain edition-specific.",
+      "finding": "Apple Music confirms Ruby Braff & Ellis Larkins, 15 songs, August 21 1996 and Arbors ℗ 1996. Original programme and personnel already captured in the prior research manifest; Spotify exact identity remains unpinned.",
       "source": "https://www.ccmusic.com/ruby-braff-calling-berlin-1/780941113921",
-      "status": "original_programme_and_personnel_verified_spotify_unresolved",
-      "remaining": "Resolve ARCD 19139 Spotify mapping and all 15 IDs; retain the distinction between the 1995 CD issue and Apple's 1996 listing.",
+      "status": "original_programme_verified_spotify_unresolved",
+      "remaining": "Resolve Spotify album and 15 exact track IDs; verify no alternate expanded programme.",
       "sources": [
         "https://www.ccmusic.com/ruby-braff-calling-berlin-1/780941113921",
         "https://music.apple.com/us/album/calling-berlin-vol-1/1167529805",
@@ -1698,65 +1713,23 @@
       "finding": "Cuneiform Bandcamp confirms the seven-part suite, timings, full ensemble credits, and 2007 release date; explicitly describes it as a previously unreleased 1983 live performance. No Spotify album identity or track IDs found.",
       "source": "https://cuneiformrecords.bandcamp.com/album/hoarded-dreams",
       "status": "metadata_verified_spotify_unresolved",
-      "remaining": "Locate Spotify RUNE 252 identity and verify seven unique track IDs; check later editions for additions."
+      "remaining": "Locate Spotify RUNE 252 identity and verify seven unique track IDs; check later editions for additions.",
+      "sources": [
+        "https://cuneiformrecords.bandcamp.com/album/hoarded-dreams"
+      ]
     },
     {
       "album": "Club Session With Colyer",
       "artist": "Ken Colyer",
-      "finding": "The SHFL confirms the Decca album and 1956 release; existing backlog research has the contemporary Melody Maker 1957 advert and original 11-track programme. Spotify searches surfaced other Ken Colyer releases but no exact original album or track sequence. Spotify artist discography search did not surface Club Session With Colyer; results included unrelated Ken Colyer albums. No substitute mapping is acceptable.",
+      "finding": "A UK LP listing identifies the 1987 Decca Years Volume Three as an 11-track reissue of original Decca LK 4178, and supplies the programme. This corroborates that the original 11-track programme should remain canonical, despite some CD editions merging the final two songs.",
       "source": "https://www.theshfl.com/album/Club-Session-with-Colyer",
-      "status": "original_programme_verified_spotify_unresolved",
-      "remaining": "Verify contemporary Decca LK 4178 issue, original 11-track sequence, and whether Spotify has any correct edition mapping; do not merge the final two tracks as some CD issues do.",
+      "status": "original_programme_reissue_identity_supported_spotify_unresolved",
+      "remaining": "Obtain contemporary primary Decca/press source and verify exact Spotify availability/IDs; compare later CD track splitting.",
       "sources": [
-        "https://open.spotify.com/intl-de/track/4LonXSaIRem5cfvXYRwtKq"
+        "https://open.spotify.com/intl-de/track/4LonXSaIRem5cfvXYRwtKq",
+        "https://eil.com/shop/moreinfo.asp?catalogid=664472",
+        "https://www.theshfl.com/album/Club-Session-with-Colyer"
       ]
-    },
-    {
-      "album": "Hotel Hello",
-      "artist": "Gary Burton, Steve Swallow",
-      "finding": "ECM's catalogue explicitly identifies ECM 1055 as a 1992 CD issue while retaining Original Release Date 1975, with the nine-track programme. Spotify's Hotel Hello track page is dated 1975 and lists the matching nine-track album. A separate MusicBrainz/Discogs-style release comparison is still needed to see whether any edition added material; no bonus tracks verified so far.",
-      "sources": [
-        "https://ecmrecords.com/product/hotel-hello-gary-burton-steve-swallow/",
-        "https://open.spotify.com/track/20sbeqlRBIMjqqhH2dYy9x",
-        "https://musicbase.net/hotel-hello"
-      ],
-      "status": "original_programme_verified_reissue_comparison_open",
-      "remaining": "Pin exact Spotify album and nine track IDs; compare later editions without assuming 1992 issue adds tracks."
-    },
-    {
-      "album": "Time Will Tell",
-      "artist": "Paul Bley",
-      "finding": "Spotify track page for 'Burlesque' exposes all 11 original tracks and the same sequence as ECM 1537. ECM gives release date 1995 and recording date January 1994. This is strong album-level programme evidence, but does not expose all unique track IDs for import.",
-      "sources": [
-        "https://ecmrecords.com/product/time-will-tell-paul-bley-evan-parker-barre-phillips/",
-        "https://open.spotify.com/track/2W4LBShR6evQnA921NIHHp",
-        "https://music.apple.com/us/album/time-will-tell/1444207620"
-      ],
-      "status": "original_programme_verified_spotify_track_mapping_open",
-      "remaining": "Capture exact Spotify album URI and all 11 individual track IDs; compare other ECM editions."
-    },
-    {
-      "album": "After Dark",
-      "artist": "Don Braden",
-      "finding": "Official Criss Cross Jazz confirms the original nine-track sequence, durations, personnel, recording date 1993-01-05 and CD catalogue number 1081. AllMusic identifies a May 31, 1994 CD issue under CRISS 1081CD. Bandcamp provides an independent nine-track digital listing. Spotify mapping remains unresolved; do not equate a similarly titled 1998 Spotify listing with this release without matching programme and label metadata.",
-      "sources": [
-        "https://www.crisscrossjazz.com/album/1081.html",
-        "https://www.allmusic.com/album/release/after-dark-mr0000662088",
-        "https://crisscrossjazz.bandcamp.com/album/after-dark"
-      ],
-      "status": "original_programme_and_cd_identity_verified_spotify_unresolved",
-      "remaining": "Resolve exact Spotify identity and all nine track IDs; compare editions for extra recordings."
-    },
-    {
-      "album": "Calling Berlin: Volume 1",
-      "artist": "Ruby Braff",
-      "finding": "Apple Music confirms Ruby Braff & Ellis Larkins, 15 songs, August 21 1996 and Arbors ℗ 1996. Original programme and personnel already captured in the prior research manifest; Spotify exact identity remains unpinned.",
-      "sources": [
-        "https://music.apple.com/us/album/calling-berlin-vol-1/1167529805",
-        "https://www.ccmusic.com/ruby-braff-calling-berlin-1/780941113921"
-      ],
-      "status": "original_programme_verified_spotify_unresolved",
-      "remaining": "Resolve Spotify album and 15 exact track IDs; verify no alternate expanded programme."
     },
     {
       "album": "Ellington Is Forever Vol. 1",
@@ -1769,17 +1742,6 @@
       ],
       "status": "original_programme_verified_spotify_unresolved",
       "remaining": "Resolve Spotify album and 12 track IDs; compare the 1990s CD reissues for additions."
-    },
-    {
-      "album": "Club Session With Colyer",
-      "artist": "Ken Colyer",
-      "finding": "A UK LP listing identifies the 1987 Decca Years Volume Three as an 11-track reissue of original Decca LK 4178, and supplies the programme. This corroborates that the original 11-track programme should remain canonical, despite some CD editions merging the final two songs.",
-      "sources": [
-        "https://eil.com/shop/moreinfo.asp?catalogid=664472",
-        "https://www.theshfl.com/album/Club-Session-with-Colyer"
-      ],
-      "status": "original_programme_reissue_identity_supported_spotify_unresolved",
-      "remaining": "Obtain contemporary primary Decca/press source and verify exact Spotify availability/IDs; compare later CD track splitting."
     }
   ]
 }
