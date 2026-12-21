@@ -265,10 +265,12 @@ def ensure_recording(db: sqlite3.Connection, recording: dict[str, Any]) -> str:
     return rid
 
 def ensure_provisional_recording(db: sqlite3.Connection, album: dict[str, Any],
-                                 release: dict[str, Any], title: str, position: int) -> str:
+                                 release: dict[str, Any], title: str, position: int,
+                                 identity_release_id: str | None = None) -> str:
     """Create a local, non-mergeable identity anchored to an original album track slot."""
     release_mbid = str(release["id"])
-    rid = stable_id("provisional-recording", f"{release_mbid}:1:{position}:{norm(title)}")
+    identity_key = identity_release_id or release_mbid
+    rid = stable_id("provisional-recording", f"{identity_key}:1:{position}:{norm(title)}")
     db.execute(
         """INSERT OR IGNORE INTO recording(id,canonical_title,duration_ms,review_status,notes)
            VALUES(?,?,NULL,'needs_review',?)""",
@@ -281,8 +283,8 @@ def ensure_provisional_recording(db: sqlite3.Connection, album: dict[str, Any],
             source_locator,confidence,assertion_status,notes)
            VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
         (stable_id("provisional-recording-basis", rid), "recording", rid, "identity_basis",
-         json.dumps({"releaseMusicBrainzId": release_mbid, "disc": 1,
-                     "trackNumber": position, "title": title}, ensure_ascii=False),
+         json.dumps({"releaseMusicBrainzId": release_mbid, "originalReleaseId": identity_release_id,
+                     "disc": 1, "trackNumber": position, "title": title}, ensure_ascii=False),
          album["source_page"], f"Original album tracklist, position {position}",
          "Performance is distinguished by its original release track slot; no external recording identity was established."),
     )
@@ -330,7 +332,47 @@ def main() -> None:
                 if release_year != str(album["release_year"]):
                     raise RuntimeError(f"{album['album']}: selected original release year {release_year} conflicts with approved original year.")
             import_release_appearance(db, release)
-            release_id = stable_id("release", str(release["id"]))
+            reference_release_id = stable_id("release", str(release["id"]))
+            original_release_id = None
+            if album.get("original_release"):
+                original = album["original_release"]
+                original_release_id = stable_id(
+                    "pilot-original-release",
+                    f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}",
+                )
+                db.execute(
+                    """INSERT OR IGNORE INTO release
+                       (id,title,release_date,release_date_precision,country,label,catalog_number,format,
+                        musicbrainz_release_id,notes)
+                       VALUES(?,?,?,'year',?,?,?,?,NULL,?)""",
+                    (original_release_id, original.get("title") or album["album"],
+                     str(original["release_year"]), original.get("country"), original.get("label"),
+                     original.get("catalog_number"), original.get("format"), original.get("notes")),
+                )
+                ref_credits=db.execute(
+                    """SELECT artist_mbid,credited_name,artist_type,person_id,group_id,source_status,display_order
+                       FROM release_artist_credit WHERE release_id=?""",(reference_release_id,)
+                ).fetchall()
+                for credit in ref_credits:
+                    db.execute("""INSERT OR IGNORE INTO release_artist_credit
+                        (id,release_id,artist_mbid,credited_name,artist_type,person_id,group_id,source_status,display_order)
+                        VALUES(?,?,?,?,?,?,?,?,?)""",
+                        (stable_id("original-release-artist-credit",
+                                   f"{original_release_id}:{credit['artist_mbid']}:{credit['display_order']}"),
+                         original_release_id,credit["artist_mbid"],credit["credited_name"],credit["artist_type"],
+                         credit["person_id"],credit["group_id"],credit["source_status"],credit["display_order"]))
+                for field_name,value in (("original_release_year",str(original["release_year"])),
+                                         ("label",original.get("label")),
+                                         ("catalog_number",original.get("catalog_number"))):
+                    if not value: continue
+                    db.execute("""INSERT OR IGNORE INTO source_assertion
+                        (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                         source_locator,confidence,assertion_status,notes)
+                        VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
+                        (stable_id("original-release-field",f"{original_release_id}:{field_name}"),
+                         "release",original_release_id,field_name,value,album["source_page"],
+                         "Original issue metadata",original.get("notes") or "From the original album article and discography evidence."))
+            release_id = reference_release_id
             if actual_release_date:
                 db.execute(
                     """UPDATE release SET
@@ -382,12 +424,29 @@ def main() -> None:
                             recording = None
                 provisional = recording is None
                 if provisional:
-                    rid = ensure_provisional_recording(db, album, release, expected_title, expected_index)
+                    rid = ensure_provisional_recording(db, album, release, expected_title, expected_index,
+                                                       original_release_id)
                 else:
                     if not recording.get("id"):
                         raise RuntimeError(f"{album['album']} / {expected_title}: MusicBrainz recording has no ID.")
                     rid = ensure_recording(db, recording)
                 db.execute("UPDATE recording SET canonical_title=? WHERE id=?", (expected_title, rid))
+                if original_release_id:
+                    db.execute("""INSERT OR IGNORE INTO release_track
+                        (id,release_id,recording_id,disc_number,track_number,track_title,duration_ms)
+                        VALUES(?,?,?,1,?,?,?)""",
+                        (stable_id("original-release-track",f"{original_release_id}:1:{expected_index}"),
+                         original_release_id,rid,expected_index,expected_title,
+                         (recording or {}).get("length")))
+                    db.execute("""INSERT OR IGNORE INTO source_assertion
+                        (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                         source_locator,confidence,assertion_status,notes)
+                        VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
+                        (stable_id("original-release-tracklist-entry",f"{original_release_id}:{expected_index}"),
+                         "release",original_release_id,"tracklist_entry",
+                         json.dumps({"title":expected_title,"position":expected_index,"recordingId":rid},ensure_ascii=False),
+                         album["source_page"],f"Original LP track {expected_index}",
+                         "Tracklist entry for the original LP; recording identity is provisional unless separately verified."))
                 if row is not None:
                     release_id_for_track = stable_id("release", str(release["id"]))
                     db.execute("""UPDATE release_track SET recording_id=?,track_title=?
