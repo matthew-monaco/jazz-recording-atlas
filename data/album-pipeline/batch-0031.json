@@ -292,6 +292,12 @@
             }
           ]
         }
+      },
+      "spotify_duration_tolerance_by_track": {
+        "I Loves You, Porgy": {
+          "tolerance_ms": 30000,
+          "reason": "The pinned original-album Spotify embed identifies this original LP performance at track position 12 under its alternate title; the same embed places a separately titled take in the bonus section at position 14, while the MusicBrainz duration differs by 27.56 seconds."
+        }
       }
     },
     {
