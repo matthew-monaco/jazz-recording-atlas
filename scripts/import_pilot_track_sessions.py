@@ -40,10 +40,16 @@ def split_instruments(value: str) -> list[str]:
     return [part.strip() for part in re.split(r"\s*(?:,|;|/|\band\b)\s*", str(value or ""), flags=re.I) if part.strip()]
 
 def resolve_original_release(db: sqlite3.Connection, album: dict):
-    if album.get("musicbrainz_release_is_original", True) and album.get("musicbrainz_release_id"):
+    musicbrainz_id = album.get("musicbrainz_release_id")
+    is_original = album.get("musicbrainz_release_is_original", True)
+    if musicbrainz_id and is_original:
+        release_id = stable_id("release", str(musicbrainz_id))
+        release = db.execute("SELECT id FROM release WHERE id=?", (release_id,)).fetchone()
+        if release:
+            return release
         release = db.execute(
             "SELECT id FROM release WHERE musicbrainz_release_id=?",
-            (album["musicbrainz_release_id"],)
+            (musicbrainz_id,)
         ).fetchone()
         if release:
             return release
@@ -56,10 +62,14 @@ def resolve_original_release(db: sqlite3.Connection, album: dict):
         release = db.execute("SELECT id FROM release WHERE id=?", (release_id,)).fetchone()
         if release:
             return release
-    if album.get("musicbrainz_release_id"):
+    if musicbrainz_id:
+        release_id = stable_id("release", str(musicbrainz_id))
+        release = db.execute("SELECT id FROM release WHERE id=?", (release_id,)).fetchone()
+        if release:
+            return release
         return db.execute(
             "SELECT id FROM release WHERE musicbrainz_release_id=?",
-            (album["musicbrainz_release_id"],)
+            (musicbrainz_id,)
         ).fetchone()
     return None
 
