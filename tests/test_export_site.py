@@ -619,11 +619,11 @@ class ExportSearchMetadataTests(unittest.TestCase):
         )
         self.db.executemany(
             """INSERT INTO release_family_member
-               (family_id,release_id,edition_type,review_status,source_id,source_url,source_locator)
-               VALUES(?,?,?,?,?,?,?)""",
+               (family_id,release_id,edition_type,review_status,tracklist_status,source_id,source_url,source_locator)
+               VALUES(?,?,?,?,?,?,?,?)""",
             [
-                ("family-blue-train", "rel-original", "original", "verified", "s-reissue", "https://example.test/original", "Original issue tracklist"),
-                ("family-blue-train", "rel-expanded", "expanded", "verified", "s-reissue", "https://example.test/expanded", "Expanded CD tracklist"),
+                ("family-blue-train", "rel-original", "original", "verified", "verified", "s-reissue", "https://example.test/original", "Original issue tracklist"),
+                ("family-blue-train", "rel-expanded", "expanded", "verified", "verified", "s-reissue", "https://example.test/expanded", "Expanded CD tracklist"),
             ],
         )
         appearances = export_catalog(self.db)[0]["releaseAppearances"]
