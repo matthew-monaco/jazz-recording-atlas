@@ -5631,21 +5631,131 @@
       "artist": "Grant Green",
       "album": "The Complete Quartets With Sonny Clark",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "blockers": [
+          "The Complete Quartets with Sonny Clark is a 19-track, two-disc retrospective assembled from multiple recording sessions rather than a single original-edition album programme.",
+          "Disc-by-disc session identity and track-specific personnel must be reconciled; do not apply one quartet lineup to all 19 tracks.",
+          "The exact MusicBrainz and Spotify representation and all 19 unique recording IDs require a dedicated compilation mapping pass."
+        ],
+        "next_action": "Defer to a dedicated Grant Green multi-session project; no partial manifest."
+      }
     },
     {
       "queue_position": 55,
       "artist": "Lars Gullin",
       "album": "Danny's Dream",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "blockers": [
+          "The surfaced album Danny's Dream is Lars Gullin 1951-1954, a 1974 two-LP retrospective (Metronome JMLP 2-101), not a single-session original album.",
+          "The title refers to one recording within a multi-year anthology; the full original two-LP programme and session-specific lineups must be reconstructed.",
+          "MusicBrainz and Spotify edition identities and unique track mappings remain unverified."
+        ],
+        "evidence": [
+          "https://www.jazzdisco.org/lars-gullin/catalog/",
+          "https://www.jazzdisco.org/lars-gullin/discography/",
+          "https://gullin.net/musiken/om-dannys-dream/"
+        ],
+        "next_action": "Defer to a dedicated Lars Gullin retrospective project; do not substitute the 2005 1953-55 Vol. 8 digital compilation or treat the single track as the album."
+      }
     },
     {
       "queue_position": 56,
       "artist": "Charlie Haden",
       "album": "Beyond the Missouri Sky",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_blocked_spotify_track_validation",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Beyond the Missouri Sky (Short Stories)",
+          "country": "US",
+          "year": 1997,
+          "label": "Verve",
+          "catalog_number": "314 537 130-2",
+          "format": "CD",
+          "evidence": [
+            "https://www.jazzmusicarchives.com/album/charlie-haden/beyond-the-missouri-sky-with-pat-metheny",
+            "https://musicbrainz.org/release/7f8ccf20-709f-38a9-88f6-d54bd1ca9974",
+            "https://www.prestomusic.com/jazz/products/8520328--beyond-the-missouri-sky"
+          ],
+          "note": "US Verve CD identity 314 537 130-2 is distinct from later vinyl reissues. The surfaced MusicBrainz UUID 7f8ccf20-709f-38a9-88f6-d54bd1ca9974 is a French 1997 CD (537 130-2), so do not pin it as the US release."
+        },
+        "original_programme": {
+          "count": 13,
+          "tracks": [
+            "Waltz for Ruth",
+            "Our Spanish Love Song",
+            "Message to a Friend",
+            "Two for the Road",
+            "First Song",
+            "The Moon Is a Harsh Mistress",
+            "Precious Jewel",
+            "He's Gone Away",
+            "The Moon Song",
+            "Tears of Rain",
+            "Cinema Paradiso (Love Theme)",
+            "Cinema Paradiso (Main Theme)",
+            "Spiritual"
+          ],
+          "durationsSeconds": [
+            269,
+            342,
+            373,
+            318,
+            400,
+            245,
+            228,
+            258,
+            419,
+            332,
+            217,
+            267,
+            501
+          ],
+          "sources": [
+            "https://tidal.com/track/3974261",
+            "https://www.prestomusic.com/jazz/products/8520328--beyond-the-missouri-sky",
+            "https://www.amazon.com/dp/B000VROBQQ"
+          ],
+          "note": "Thirteen-track sequence and durations corroborated by contemporary/official digital catalogue sources. Keep original album sequence; do not include later bonus material."
+        },
+        "personnel": {
+          "lineup": [
+            "Charlie Haden — double bass",
+            "Pat Metheny — acoustic guitar"
+          ],
+          "recording_year": 1996,
+          "venue": "Right Track Recording, New York, NY",
+          "producer": "Charlie Haden and Pat Metheny",
+          "sources": [
+            "https://musicbrainz.org/release/7f8ccf20-709f-38a9-88f6-d54bd1ca9974",
+            "https://www.prestomusic.com/jazz/products/8520328--beyond-the-missouri-sky",
+            "https://www.jazzmusicarchives.com/album/charlie-haden/beyond-the-missouri-sky-with-pat-metheny"
+          ]
+        },
+        "musicbrainz": {
+          "surfaced_release_id": "7f8ccf20-709f-38a9-88f6-d54bd1ca9974",
+          "surfaced_release_url": "https://musicbrainz.org/release/7f8ccf20-709f-38a9-88f6-d54bd1ca9974",
+          "note": "This is a France 1997 Verve 537 130-2 release. Exact US MusicBrainz release UUID for Verve 314 537 130-2 remains to be pinned."
+        },
+        "spotify": {
+          "candidate_album_id": "6PrwIDWc5ODPwqqzAlzEMg",
+          "candidate_album_url": "https://open.spotify.com/album/6PrwIDWc5ODPwqqzAlzEMg",
+          "evidence": "https://open.spotify.com/album/6PrwIDWc5ODPwqqzAlzEMg",
+          "status": "album_candidate_only",
+          "note": "Spotify exposes a 13-track candidate titled 'Beyond The Missoury Sky'. All 13 unique track IDs and original-version correspondence remain unverified."
+        },
+        "blockers": [
+          "Pin the exact US 1997 MusicBrainz release for Verve 314 537 130-2; do not use the French release UUID as a US identity.",
+          "Verify all 13 unique Spotify track IDs against the original 13-track programme and ensure the Spotify candidate is the matching recording set."
+        ],
+        "next_action": "Resolve US MusicBrainz release and verify all 13 Spotify track IDs before building a runnable manifest."
+      }
     },
     {
       "queue_position": 57,
@@ -6662,7 +6772,7 @@
     "deferred_bulk_research_strategy": 5,
     "researched_blocked_duration_validation": 2
   },
-  "nextCandidatePosition": 54,
+  "nextCandidatePosition": 57,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
