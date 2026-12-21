@@ -129,7 +129,24 @@ jobs:
           missing = [t for album in manifest["albums"] for t in album["tracks"] if norm(t) not in titles]
           if missing:
               raise SystemExit(f"Expected pilot track titles missing from export: {missing}")
-          print(f"Validated {len(records)} recording rows from the isolated pilot database.")
+          checks = {
+              "duration": lambda r: bool(r.get("durationSeconds")),
+              "recording date": lambda r: bool((r.get("recordingDate") or {}).get("value")),
+              "session evidence": lambda r: bool(r.get("sessionEvidence")),
+              "track-level personnel": lambda r: bool(r.get("credits")),
+              "release appearance": lambda r: bool(r.get("releaseAppearances")),
+              "label": lambda r: bool(r.get("label")),
+              "composition/work link": lambda r: bool(r.get("works")),
+          }
+          for field, predicate in checks.items():
+              absent = [r["title"] for r in records if not predicate(r)]
+              if absent:
+                  raise SystemExit(f"Pilot completeness gate failed for {field}: {absent}")
+          unresolved_earliest = [r["title"] for r in records
+                                 if not (r.get("earliestReleaseDate") or {}).get("value")]
+          if len(unresolved_earliest) > 1:
+              raise SystemExit(f"More than one pilot recording has unresolved earliest-release evidence: {unresolved_earliest}")
+          print(f"Validated {len(records)} recordings: duration, recording date, session/personnel evidence, release appearance, label and work links are populated; unresolved earliest-release dates: {unresolved_earliest}.")
           PY
       - name: Publish review evidence as workflow artifacts
         uses: actions/upload-artifact@v4
