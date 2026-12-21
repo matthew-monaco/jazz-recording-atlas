@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 
 from scripts.spotify_match import (
     apply_cache, invalidate_stale_isrc_matches, load_cache, normalize, query_for, query_for_isrc, match_one, save_cache, score_track,
-    spotify_get, run_matching, SpotifyQuotaExceeded,
+    spotify_get, run_matching, SpotifyQuotaExceeded, fetch_tracks_by_ids,
 )
 
 
@@ -59,6 +59,24 @@ class SpotifyMatchingTests(unittest.TestCase):
                 db.execute("SELECT spotify_track_id,match_status FROM spotify_match").fetchone(),
                 ("abc", "matched"),
             )
+
+    def test_batch_fetch_known_spotify_ids_uses_chunks_of_one_hundred(self):
+        ids = [f"{index:022d}" for index in range(205)]
+        responses = []
+        for offset in (0, 100, 200):
+            response = Mock()
+            response.json.return_value = {
+                "tracks": [{"id": value} for value in ids[offset:offset + 100]]
+            }
+            responses.append(response)
+        session = Mock()
+        with patch("scripts.spotify_match.spotify_get", side_effect=responses) as get:
+            tracks = fetch_tracks_by_ids(session, {}, ids + [ids[0], "invalid"])
+        self.assertEqual(get.call_count, 3)
+        self.assertEqual(len(tracks), 205)
+        self.assertEqual(tracks[ids[-1]]["id"], ids[-1])
+        self.assertEqual(get.call_args_list[0].args[1], "https://api.spotify.com/v1/tracks")
+        self.assertEqual(len(get.call_args_list[0].args[3]["ids"].split(",")), 100)
 
     def test_rate_limit_respects_retry_after(self):
         response_429 = Mock(status_code=429, headers={"Retry-After": "0"})
