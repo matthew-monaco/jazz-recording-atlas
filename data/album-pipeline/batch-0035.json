@@ -267,6 +267,9 @@
       "spotify_title_aliases": {
         "Sid's Ahead": [
           "Sid's Ahead (feat. John Coltrane, Cannonball Adderley, Red Garland, Paul Chambers & Philly Joe Jones) - Mono Version"
+        ],
+        "Billy Boy": [
+          "Billy Boy (feat. John Coltrane, Cannonball Adderley, Red Garland, Paul Chambers & Philly Joe Jones)"
         ]
       },
       "tracks": [
@@ -282,6 +285,10 @@
         "Sid's Ahead": {
           "tolerance_ms": 15000,
           "reason": "The pinned original mono-album Spotify embed has the exact track at original LP track position 2 with matching artist credit; its duration is 10.6 seconds longer than the MusicBrainz release-track length."
+        },
+        "Billy Boy": {
+          "tolerance_ms": 15000,
+          "reason": "The pinned original-album Spotify embed has the exact track title and artist at original LP track position 5; its duration is approximately 8.8 seconds shorter than the MusicBrainz release-track length."
         }
       }
     }
