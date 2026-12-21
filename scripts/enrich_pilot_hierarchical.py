@@ -88,6 +88,40 @@ def fetch_jazzdisco_confirmation(session, url, album):
             "locator":"Van Gelder Studio, Hackensack, NJ, October 30, 1958; Blue Note BLP 4003 original track list"}
 
 
+
+def fetch_jazzdisco_track_map(session,url,album,groups):
+    """Verify track-to-session date mappings against the specialist Jazzdisco page."""
+    response=session.get(url,timeout=45)
+    response.raise_for_status()
+    raw=response.text
+    raw=re.sub(r"(?is)<(script|style).*?>.*?</\1>"," ",raw)
+    raw=re.sub(r"(?i)<br\s*/?>|</(?:p|div|tr|td|th|li|h1|h2|h3|h4|dt|dd)>","\n",raw)
+    text=html.unescape(re.sub(r"<[^>]+>"," ",raw))
+    flat=norm(text)
+    if "time out" not in flat or "columbia cl 1397" not in flat:
+        raise RuntimeError("Jazzdisco page did not confirm Time Out / Columbia CL 1397.")
+    from datetime import date
+    positions={}
+    for group in groups:
+        parsed=date.fromisoformat(group["date"])
+        needle=norm(f"{parsed.strftime('%B')} {parsed.day}, {parsed.year}")
+        position=flat.find(needle)
+        if position<0:
+            raise RuntimeError(f"Jazzdisco page did not contain session date {group['date']}.")
+        positions[group["date"]]=position
+    ordered=sorted(positions.items(),key=lambda item:item[1])
+    for index,(session_date,start) in enumerate(ordered):
+        end=ordered[index+1][1] if index+1<len(ordered) else min(len(flat),start+1800)
+        block=flat[start:end]
+        group=next(g for g in groups if g["date"]==session_date)
+        missing=[title for title in group["tracks"] if norm(title) not in block]
+        if missing:
+            raise RuntimeError(f"Jazzdisco session {session_date} did not contain mapped tracks: {missing}")
+    return {"source_id":"jazzdisco","url":url,
+            "locator":"Paul Desmond catalog; Time Out, Columbia CL 1397; dated NYC session blocks",
+            "match_status":"verified","confidence":"high"}
+
+
 def fetch_rvg_session(session, url, album):
     response=session.get(url,timeout=45)
     response.raise_for_status()
@@ -506,12 +540,21 @@ def main():
                         except Exception as exc:
                             item.setdefault("specialistSourceErrors",[]).append(f"{source_info['url']}: {exc}")
                             use_track_map=False
+                    elif source_info.get("source_id")=="jazzdisco":
+                        try:
+                            verified=fetch_jazzdisco_track_map(wiki,source_info["url"],album,album["track_session_map"])
+                            source_info={**source_info,"match_status":"verified","date_source_status":"verified",
+                                         "date_source_confidence":"high","confidence":"high",
+                                         "verification_locator":verified["locator"]}
+                        except Exception as exc:
+                            item.setdefault("specialistSourceErrors",[]).append(f"{source_info['url']}: {exc}")
+                            use_track_map=False
                     if use_track_map:
                         for mapped in album["track_session_map"]:
                             groups.append({"date":mapped["date"],"date_precision":"day",
                                 "track_titles":mapped["tracks"],"track_numbers":[],
                                 "personnel":mapped.get("personnel") or roster,
-                                "locator":source_info.get("locator","Track/date mapping from cited source"),
+                                "locator":source_info.get("verification_locator") or source_info.get("locator","Track/date mapping from cited source"),
                                 "date_source_id":source_info.get("date_source_id",source_info.get("source_id","time-out-booklet")),
                                 "date_source_url":source_info.get("date_source_url") or source_info.get("url"),
                                 "source_id":(source_info.get("personnel_source_id") or source_info.get("source_id","wikipedia")),
