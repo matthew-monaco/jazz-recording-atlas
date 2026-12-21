@@ -91,9 +91,10 @@ class WikipediaAlbumEvidenceTests(unittest.TestCase):
         self.assertEqual(fields["lyricist_text"] if "lyricist_text" in fields else None, None)
         self.assertNotIn("recording_date", fields)
 
-        # Candidate evidence never mutates the canonical release or track.
+        # Candidate evidence never changes the canonical release date. It may fill
+        # a missing release-track duration, but never overwrites an existing one.
         self.assertEqual(self.db.execute("SELECT release_date FROM release WHERE id='rel-1'").fetchone()[0], "1959-08-17")
-        self.assertIsNone(self.db.execute("SELECT duration_ms FROM release_track WHERE id='rt-1'").fetchone()[0])
+        self.assertEqual(self.db.execute("SELECT duration_ms FROM release_track WHERE id='rt-1'").fetchone()[0], 562000)
         self.assertTrue(all(row[0] == "candidate" for row in self.db.execute("SELECT assertion_status FROM source_assertion")))
         notes = json.loads(self.db.execute("SELECT notes FROM source_assertion LIMIT 1").fetchone()[0])
         self.assertEqual(notes["license"], "CC BY-SA 4.0")
