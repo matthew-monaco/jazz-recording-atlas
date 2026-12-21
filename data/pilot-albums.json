@@ -233,7 +233,7 @@
         ]
       },
       "musicbrainz_release_is_original": true,
-      "musicbrainz_release_note": "Original US Blue Note BLP 4003, six-track 1958 program; use the MusicBrainz original release rather than a manually duplicated release row.",
+      "musicbrainz_release_note": "Original US 12-inch Blue Note LP is titled 'Art Blakey and The Jazz Messengers' in the release entity, while the release group is titled 'Moanin''. It is the six-track BLP 4003 issue; the title alias is intentional.",
       "session_source": {
         "source_id": "rudyvangelder",
         "url": "https://rudyvangelder.info/session/art-blakey-the-jazz-messengers-moanin-rudy-van-gelder-recording-session-rvg0541/",
@@ -280,7 +280,25 @@
       },
       "musicbrainz_title_aliases": [
         "Art Blakey and The Jazz Messengers"
-      ]
+      ],
+      "musicbrainz_release_title_aliases": [
+        "Art Blakey and The Jazz Messengers",
+        "Art Blakey and the Jazz Messengers"
+      ],
+      "original_release": {
+        "title": "Moanin'",
+        "release_year": 1958,
+        "country": "US",
+        "label": "Blue Note",
+        "catalog_number": "BLP 4003",
+        "format": "Vinyl",
+        "source_id": "musicbrainz-core",
+        "source_url": "https://musicbrainz.org/release/68cf83c9-3f68-4af2-9edd-37f22d5da600",
+        "source_locator": "Original release details and six-track BLP 4003 program; MusicBrainz release group Moanin'",
+        "confidence": "high",
+        "status": "verified",
+        "notes": "The original release entity is titled Art Blakey and The Jazz Messengers; the release group is titled Moanin'. MusicBrainz lists US, 1958, Blue Note BLP 4003, 12-inch vinyl, six tracks."
+      }
     }
   ],
   "expected_track_count": 25,
