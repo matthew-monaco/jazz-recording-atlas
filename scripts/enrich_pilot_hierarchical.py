@@ -492,7 +492,8 @@ def main():
                                     source_info.get("personnel_confidence",source_info.get("confidence","medium"))),
                                 "review_status":source_info.get("review_status",
                                     "verified" if source_info.get("match_status")=="verified" and
-                                    source_info.get("personnel_status",source_info.get("match_status"))=="verified" else "candidate")})
+                                    (source_info.get("match_status") if mapped.get("personnel") else
+                                     source_info.get("personnel_status",source_info.get("match_status")))=="verified" else "candidate")})
                 elif specialist_session:
                     groups.append(specialist_session)
                     item["specialistSource"]={"sourceId":specialist_session["source_id"],"url":specialist_session["source_url"],
