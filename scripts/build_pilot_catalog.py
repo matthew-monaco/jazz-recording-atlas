@@ -25,6 +25,41 @@ from scripts.ingest_musicbrainz import (
 from scripts.ingest_release_history import import_release_appearance
 
 
+def import_manifest_duration_override(
+    db: sqlite3.Connection, recording_id: str, album: dict[str, Any],
+    track_title: str, override: dict[str, Any],
+) -> None:
+    """Apply a source-backed duration correction for a specific original recording."""
+    duration_ms = int(override["duration_ms"])
+    if duration_ms <= 0:
+        raise ValueError(f"{album['album']} / {track_title}: duration override must be positive.")
+    source_id = str(override["source_id"]).strip()
+    source_name = str(override["source_name"]).strip()
+    source_url = str(override["source_url"]).strip()
+    source_locator = str(override["source_locator"]).strip()
+    if not all((source_id, source_name, source_url, source_locator)):
+        raise ValueError(f"{album['album']} / {track_title}: incomplete duration override provenance.")
+    db.execute(
+        """INSERT OR IGNORE INTO source
+           (id,name,source_type,url,attribution_text,notes)
+           VALUES(?,?,?,?,?,?)""",
+        (source_id, source_name, "official_site", source_url,
+         str(override.get("attribution_text") or source_name),
+         str(override.get("source_notes") or "Track-specific duration evidence supplied in the approved album manifest.")),
+    )
+    db.execute("UPDATE recording SET duration_ms=? WHERE id=?", (duration_ms, recording_id))
+    db.execute(
+        """INSERT OR IGNORE INTO source_assertion
+           (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+            source_locator,confidence,assertion_status,notes)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+        (stable_id("duration-override", f"{recording_id}:{source_id}"),
+         "recording", recording_id, "duration_ms", str(duration_ms), source_id, source_url,
+         source_locator, "high", "accepted",
+         str(override.get("notes") or "Track-specific duration corrected from an authoritative album track listing.")),
+    )
+
+
 def import_manifest_composer_override(
     db: sqlite3.Connection, recording_id: str, album: dict[str, Any],
     track_title: str, override: dict[str, Any],
@@ -930,6 +965,9 @@ def main() -> None:
                     import_recording_session_relationships(db, rid, full_recording)
                     import_recording_personnel_relationships(db, rid, full_recording)
                     import_work_relationships(db, rid, full_recording)
+                duration_override = album.get("duration_overrides", {}).get(expected_title)
+                if duration_override:
+                    import_manifest_duration_override(db, rid, album, expected_title, duration_override)
                 composer_override = album.get("composer_overrides", {}).get(expected_title)
                 if composer_override:
                     import_manifest_composer_override(db, rid, album, expected_title, composer_override)
