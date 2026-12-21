@@ -397,7 +397,7 @@ def main() -> None:
                 if row is None:
                     aliases = album.get("track_title_aliases", {}).get(expected_title, [])
                     row = next((matched.get(norm(alias)) for alias in aliases if matched.get(norm(alias))), None)
-                synthetic_track = row is None
+                synthetic_track = row is None and not original_release_id
                 recording = row["recording"] if row else None
                 match_note = None
                 if album["album"] == "Moanin'" and norm(expected_title) == norm("Moanin'") and recording and recording.get("id"):
@@ -413,7 +413,10 @@ def main() -> None:
                         match_note = f"Could not validate MusicBrainz release history for this identity ({exc}); kept provisional."
                         recording = None
                 if recording is None and not match_note:
-                    if not tracks:
+                    if not release_is_original:
+                        match_note = ("MusicBrainz release is an expanded reissue used only as a tracklist reference; "
+                                      "no external recording ID was established for the original LP performance.")
+                    elif not tracks:
                         match_note = ("Selected original MusicBrainz release has no tracklist; "
                                       "skipped title-only lookup to avoid conflating another performance.")
                     else:
