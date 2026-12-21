@@ -438,6 +438,7 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
             if any(norm(v) in pinned_titles for v in variants):
                 pinned_titles.add(norm(canonical))
         coverage = len(expected & pinned_titles)
+        missing_track_titles = [title for title in album["tracks"] if norm(title) not in pinned_titles]
         if pinned_reference_release_is_usable(
             detail, album, str(pinned_id), pinned_title_ok, pinned_artist_ok, coverage
         ):
@@ -467,7 +468,7 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
                 and album.get("original_release") and not album.get("musicbrainz_release_is_original") and coverage > 0):
             print(f"Retaining pinned MusicBrainz release {pinned_id} for {title} as a partial-format reference only: {coverage}/{len(expected)} original-program tracks; canonical original LP will be represented separately from explicit manifest metadata.")
             return detail
-        print(f"Rejecting pinned MusicBrainz release {pinned_id} for {title}: title={pinned_title_ok}, artist={pinned_artist_ok}, year={pinned_year_ok}, track coverage={coverage}/{len(expected)}, original-edition metadata={metadata_matches}; searching for a complete original-program release instead.")
+        print(f"Rejecting pinned MusicBrainz release {pinned_id} for {title}: title={pinned_title_ok}, artist={pinned_artist_ok}, year={pinned_year_ok}, track coverage={coverage}/{len(expected)}, missing original-program titles={missing_track_titles}, original-edition metadata={metadata_matches}; searching for a complete original-program release instead.")
     # Resolve the album-level composition of editions first. MusicBrainz
     # recommends search -> MBID -> lookup/browse; browsing a release-group
     # avoids relying on a title-only release search and gives us the complete
