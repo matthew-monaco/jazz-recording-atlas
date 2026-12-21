@@ -14,6 +14,27 @@ def norm(value: str) -> str:
     value = unicodedata.normalize("NFKD", str(value or "")).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
 
+def resolve_person(db: sqlite3.Connection, name: str) -> str:
+    candidates = db.execute("SELECT id,canonical_name FROM person").fetchall()
+    match = next((p["id"] for p in candidates if norm(p["canonical_name"]) == norm(name)), None)
+    if match:
+        return match
+    alias = db.execute(
+        "SELECT person_id FROM person_alias WHERE lower(alias)=lower(?) LIMIT 1", (name,)
+    ).fetchone()
+    if alias:
+        return alias["person_id"]
+    person_id = stable_id("person-name", norm(name))
+    db.execute(
+        "INSERT OR IGNORE INTO person(id,canonical_name) VALUES(?,?)",
+        (person_id, name.strip())
+    )
+    return person_id
+
+def person_applies_to_track(person: dict, title: str) -> bool:
+    applies = person.get("applies_to_tracks")
+    return not applies or norm(title) in {norm(item) for item in applies}
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--manifest",default=str(ROOT/"data/pilot-albums.json"))
@@ -65,7 +86,7 @@ def main():
             db.execute(f"DELETE FROM recording_session_track WHERE recording_id IN ({placeholders})",ids)
             db.execute(f"""DELETE FROM source_assertion
                            WHERE entity_type='recording' AND entity_id IN ({placeholders})
-                             AND field_name='session_inherited_performer'""",ids)
+                             AND field_name IN ('session_inherited_performer','recording_date')""",ids)
             db.execute(f"""DELETE FROM recording_credit
                            WHERE recording_id IN ({placeholders})
                              AND role_note LIKE 'Session-inherited:%'""",ids)
@@ -109,31 +130,32 @@ def main():
                 db.execute("""INSERT INTO recording_session
                     (id,source_id,source_url,source_locator,leader,session_date,session_date_precision,
                      location,venue,label,personnel_raw,notes_raw,report_metadata,confidence,review_status)
-                    VALUES(?,?,?,?,?,?,'day',?,?,?,?,?,?,?,?)
+                    VALUES(?,?,?,?,?,?,?, ?,?,?,?,?,?,?,?)
                     ON CONFLICT(id) DO UPDATE SET session_date=excluded.session_date,
+                     session_date_precision=excluded.session_date_precision,
                      location=excluded.location,venue=excluded.venue,personnel_raw=excluded.personnel_raw,
                      notes_raw=excluded.notes_raw,confidence=excluded.confidence,review_status=excluded.review_status""",
                     (session_id,source_id,album_data["url"],locator,session["leader"],session["date"],
-                     session.get("location"),session.get("venue"),None,json.dumps(roster,ensure_ascii=False),
+                     session.get("datePrecision","day"),session.get("location"),session.get("venue"),None,
+                     json.dumps(roster,ensure_ascii=False),
                      json.dumps([{"source":album_data["source"],"locator":locator,
-                                  "corroboratingUrl":album_data.get("corroboratingUrl")}],ensure_ascii=False),
+                                  "corroboratingUrl":album_data.get("corroboratingUrl"),
+                                  "notes":session.get("notes")}],ensure_ascii=False),
                      json.dumps({"researchVersion":research["version"],"album":album["album"]},ensure_ascii=False),
                      "high",review_status))
                 for order,person in enumerate(roster,1):
                     pname=person["name"]
-                    candidates=db.execute("SELECT id,canonical_name FROM person").fetchall()
-                    pid=next((p["id"] for p in candidates if norm(p["canonical_name"])==norm(pname)),None)
-                    if not pid:
-                        alias=db.execute("""SELECT pa.person_id FROM person_alias pa
-                                            WHERE lower(pa.alias)=lower(?) LIMIT 1""",(pname,)).fetchone()
-                        pid=alias["person_id"] if alias else None
+                    pid=resolve_person(db,pname)
+                    applicability=person.get("applicability")
+                    if not applicability and person.get("applies_to_tracks"):
+                        applicability="Tracks: "+", ".join(person["applies_to_tracks"])
                     db.execute("""INSERT INTO recording_session_personnel
                         (id,session_id,person_id,person_name,instrument,applicability_text,source_status,display_order)
                         VALUES(?,?,?,?,?,?,?,?)
                         ON CONFLICT(id) DO UPDATE SET person_id=excluded.person_id,
                           applicability_text=excluded.applicability_text,source_status=excluded.source_status""",
                         (stable_id("curated-session-person",f"{session_id}:{norm(pname)}:{norm(person['instrument'])}"),
-                         session_id,pid,pname,person["instrument"],person.get("applicability"),review_status,order))
+                         session_id,pid,pname,person["instrument"],applicability,review_status,order))
                 for title in session["tracks"]:
                     found=next((t for t in release_tracks if norm(t["track_title"])==norm(title)),None)
                     if not found:
@@ -156,8 +178,10 @@ def main():
                         (stable_id("curated-session-track",f"{session_id}:{recording_id}"),session_id,
                          recording_id,title,track_pos,locator,review_status,
                          "Track-to-session assignment is explicitly stated in the cited official edition/discography notes."))
-                    db.execute("""UPDATE recording SET recording_date=?,recording_date_precision='day',
-                                  recording_date_confidence='high' WHERE id=?""",(session["date"],recording_id))
+                    date_precision=session.get("datePrecision","day")
+                    db.execute("""UPDATE recording SET recording_date=?,recording_date_precision=?,
+                                  recording_date_confidence='high' WHERE id=?""",
+                               (session["date"],date_precision,recording_id))
                     date_assertion_id=stable_id("track-session-date",f"{recording_id}:{session['date']}:{source_id}")
                     db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
@@ -171,13 +195,10 @@ def main():
                         db.execute("UPDATE source_assertion SET assertion_status='accepted' WHERE id=? AND assertion_status='candidate'",
                                    (date_assertion_id,))
                     for person in roster:
-                        pname=person["name"]
-                        pid=next((p["id"] for p in candidates if norm(p["canonical_name"])==norm(pname)),None)
-                        if not pid:
-                            alias=db.execute("SELECT person_id FROM person_alias WHERE lower(alias)=lower(?) LIMIT 1",(pname,)).fetchone()
-                            pid=alias["person_id"] if alias else None
-                        if not pid:
+                        if not person_applies_to_track(person,title):
                             continue
+                        pname=person["name"]
+                        pid=resolve_person(db,pname)
                         person_row=db.execute("SELECT musicbrainz_id FROM person WHERE id=?",(pid,)).fetchone()
                         identity_key=person_row["musicbrainz_id"] if person_row and person_row["musicbrainz_id"] else pid
                         credit_id=stable_id("recording-credit",f"{recording_id}:{identity_key}:performer")
