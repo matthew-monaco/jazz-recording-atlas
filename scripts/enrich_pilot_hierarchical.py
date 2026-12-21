@@ -610,7 +610,8 @@ def main():
                             if insert_track_credit(db,rid,pid,entry["name"],entry["instrument"],source_url,
                                                     group.get("locator","Personnel section"),session_id,
                                                     source_id,group.get("personnel_status","candidate"),
-                                                    group.get("confidence","medium"),group.get("personnel_status","candidate")):
+                                                    group.get("personnel_confidence",group.get("confidence","medium")),
+                                                    "accepted" if group.get("personnel_status")=="verified" else "candidate"):
                                 item["trackLevelCredits"]+=1
                     item["sessions"].append({"sessionId":session_id,"date":session_date,
                         "datePrecision":date_precision,"trackTitles":[t["track_title"] for t in matched_tracks],
