@@ -603,12 +603,14 @@ def main():
                              group.get("locator","Original album tracklist"),
                              group.get("match_status","candidate"),
                              group.get("match_rationale") or rationale))
-                        if session_date and len(session_date)==10:
+                        if session_date:
+                            new_precision="day" if len(session_date)==10 else "year"
                             db.execute("""UPDATE recording SET
-                                recording_date=CASE WHEN recording_date IS NULL OR recording_date_precision='year' THEN ? ELSE recording_date END,
-                                recording_date_precision=CASE WHEN recording_date IS NULL OR recording_date_precision='year' THEN 'day' ELSE recording_date_precision END,
-                                recording_date_confidence=CASE WHEN recording_date IS NULL OR recording_date_precision='year' THEN ? ELSE recording_date_confidence END
-                                WHERE id=?""",(session_date,group.get("confidence","medium"),rid))
+                                recording_date=CASE WHEN recording_date IS NULL OR (recording_date_precision='year' AND ?='day') THEN ? ELSE recording_date END,
+                                recording_date_precision=CASE WHEN recording_date IS NULL OR (recording_date_precision='year' AND ?='day') THEN ? ELSE recording_date_precision END,
+                                recording_date_confidence=CASE WHEN recording_date IS NULL OR (recording_date_precision='year' AND ?='day') THEN ? ELSE recording_date_confidence END
+                                WHERE id=?""",(new_precision,session_date,new_precision,new_precision,new_precision,
+                                              group.get("confidence","medium"),rid))
                             date_source_id=group.get("date_source_id",source_id)
                             date_source_url=group.get("date_source_url") or source_url
                             date_source_confidence=group.get("date_source_confidence",group.get("confidence","medium"))
