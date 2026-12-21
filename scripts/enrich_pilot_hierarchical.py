@@ -582,6 +582,8 @@ def main():
                     groups.append(specialist_session)
                     item["specialistSource"]={"sourceId":specialist_session["source_id"],"url":specialist_session["source_url"],
                                               "locator":specialist_session["locator"],"date":specialist_session["date"]}
+                    if specialist_session.get("corroboration_error"):
+                        item.setdefault("specialistSourceErrors",[]).append(specialist_session["corroboration_error"])
                 else:
                     rec_groups=recording_section_groups(wikitext)
                     if rec_groups:
