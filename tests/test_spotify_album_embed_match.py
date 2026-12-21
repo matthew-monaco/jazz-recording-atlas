@@ -35,6 +35,26 @@ class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
         self.assertFalse(rejected)
 
 
+
+    def test_sid_ahead_duration_exception_is_limited_to_original_track_position(self):
+        album = {
+            "spotify_duration_tolerance_by_track": {
+                "Sid's Ahead": {
+                    "tolerance_ms": 15000,
+                    "reason": "Exact pinned original mono-album title, artist, and position.",
+                }
+            }
+        }
+        accepted, note = duration_match_allowed(
+            782000, 792620, album, "Sid's Ahead", 2, 2
+        )
+        self.assertTrue(accepted)
+        self.assertIn("Explicit manifest duration exception", note)
+        rejected, _ = duration_match_allowed(
+            782000, 792620, album, "Sid's Ahead", 2, 3
+        )
+        self.assertFalse(rejected)
+
     def test_original_porgy_track_duration_exception_rejects_bonus_take_position(self):
         album = {
             "spotify_duration_tolerance_by_track": {
