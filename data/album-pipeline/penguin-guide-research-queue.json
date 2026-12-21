@@ -12516,21 +12516,230 @@
       "artist": "Django Reinhardt",
       "album": "The Classic Early Recordings in Chronological Order",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "The Classic Early Recordings in Chronological Order",
+          "artist": "Django Reinhardt",
+          "country": "United Kingdom",
+          "year": 2001,
+          "label": "JSP Records",
+          "catalog_number": "JSP 920",
+          "format": "4×CD",
+          "evidence": [
+            "https://www.jsprecords.com/",
+            "https://www.allmusic.com/album/the-classic-early-recordings-in-chronological-order-mw0000015718",
+            "https://www.djangopedia.com/"
+          ],
+          "note": "Four-CD chronological archive of Django Reinhardt's early recordings, spanning 1928–1943. The box covers multiple ensembles, labels and session lineups rather than a single original album."
+        },
+        "scope": {
+          "disc_count": 4,
+          "recording_period": "1928-02 to 1943",
+          "note": "Numerous Hot Club of France and other sessions, with changing personnel and alternate takes. Exact track count and matrix mapping need confirmation from the JSP booklet."
+        },
+        "blockers": [
+          "Confirm exact JSP 920 track sequence, track count and catalogue/edition metadata.",
+          "Map every track to original matrix/session and session-specific personnel.",
+          "Verify Spotify album and track identities across four discs."
+        ],
+        "next_action": "Dedicated 4-CD early Django matrix audit; no partial manifest."
+      }
     },
     {
       "queue_position": 127,
       "artist": "Max Roach",
       "album": "Alone Together",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Alone Together: The Best of the Mercury Years",
+          "artist": "Clifford Brown and Max Roach",
+          "country": "United States",
+          "year": 1995,
+          "label": "Verve",
+          "catalog_number": "526 373-2",
+          "format": "2×CD",
+          "barcode": "731452637322",
+          "evidence": [
+            "https://en.wikipedia.org/wiki/Alone_Together%3A_The_Best_of_the_Mercury_Years",
+            "https://www.supraphonline.cz/album/418233-alone-together-the-best-of-the-mercury-years",
+            "https://www.jazzdisco.org/clifford-brown/catalog/"
+          ],
+          "note": "The queue's Max Roach / Alone Together refers to the 1995 Verve two-CD compilation, not a Max Roach solo album. It collects Clifford Brown/Max Roach groups and other Mercury-era ensembles."
+        },
+        "scope": {
+          "disc_count": 2,
+          "track_count": 27,
+          "recording_period": "1954-08 to 1960-10",
+          "source": "https://www.supraphonline.cz/album/418233-alone-together-the-best-of-the-mercury-years",
+          "note": "The 2:31:28 compilation spans multiple recording sessions, groups and personnel including Clifford Brown, Kenny Dorham, Booker Little, Tommy Turrentine, and various saxophone/rhythm sections."
+        },
+        "blockers": [
+          "Map all tracks to the original Mercury/EmArcy albums and recording sessions.",
+          "Audit changing personnel by track and verify composer credits.",
+          "Find exact Spotify album and 27 track IDs."
+        ],
+        "next_action": "Dedicated two-CD multi-session compilation audit; no single original album manifest."
+      }
     },
     {
       "queue_position": 128,
       "artist": "Max Roach",
       "album": "We Insist! Freedom Now Suite",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "We Insist! Max Roach's Freedom Now Suite",
+          "artist": "Max Roach",
+          "country": "United States",
+          "year": 1961,
+          "label": "Candid",
+          "catalog_number": "CJM 8002",
+          "stereo_catalog_number": "CJS 9002",
+          "format": "12-inch LP",
+          "evidence": [
+            "https://www.jazzdisco.org/max-roach/catalog/",
+            "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/We-Insist-Max-Roachs-Freedom-Now-Suite_Gammage.pdf#page=1",
+            "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/61/DB%201961-03-30.pdf#page=36"
+          ],
+          "note": "Original 1961 US Candid LP, mono CJM 8002 / stereo CJS 9002, five tracks. Recorded August 31 and September 6, 1960 at Nola Penthouse Sound Studios, New York. Later reissues may add 'Oh Yeah, Oh Yeah' or other bonus tracks."
+        },
+        "original_programme": {
+          "count": 5,
+          "source": "https://www.allmusic.com/album/mw0000194826",
+          "tracks": [
+            {
+              "title": "Driva' Man",
+              "duration": "5:10",
+              "composer": "Max Roach; Oscar Brown Jr."
+            },
+            {
+              "title": "Freedom Day",
+              "duration": "6:02",
+              "composer": "Max Roach; Oscar Brown Jr."
+            },
+            {
+              "title": "Triptych: Prayer / Protest / Peace",
+              "duration": "7:58",
+              "composer": "Max Roach"
+            },
+            {
+              "title": "All Africa",
+              "duration": "7:57",
+              "composer": "Max Roach; Oscar Brown Jr."
+            },
+            {
+              "title": "Tears for Johannesburg",
+              "duration": "9:36",
+              "composer": "Max Roach"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/max-roach/catalog/",
+          "sessions": [
+            {
+              "date": "1960-08-31",
+              "tracks": [
+                1,
+                2
+              ],
+              "members": [
+                {
+                  "name": "Max Roach",
+                  "instrument": "drums"
+                },
+                {
+                  "name": "Abbey Lincoln",
+                  "instrument": "vocals"
+                },
+                {
+                  "name": "Booker Little",
+                  "instrument": "trumpet"
+                },
+                {
+                  "name": "Julian Priester",
+                  "instrument": "trombone"
+                },
+                {
+                  "name": "Walter Benton",
+                  "instrument": "tenor saxophone"
+                },
+                {
+                  "name": "Coleman Hawkins",
+                  "instrument": "tenor saxophone (track 1 only)"
+                },
+                {
+                  "name": "James Schenck",
+                  "instrument": "bass"
+                }
+              ]
+            },
+            {
+              "date": "1960-09-06",
+              "tracks": [
+                3,
+                4,
+                5
+              ],
+              "members": [
+                {
+                  "name": "Max Roach",
+                  "instrument": "drums"
+                },
+                {
+                  "name": "Abbey Lincoln",
+                  "instrument": "vocals"
+                },
+                {
+                  "name": "Booker Little",
+                  "instrument": "trumpet (tracks 4-5)"
+                },
+                {
+                  "name": "Julian Priester",
+                  "instrument": "trombone (tracks 4-5)"
+                },
+                {
+                  "name": "Walter Benton",
+                  "instrument": "tenor saxophone (tracks 4-5)"
+                },
+                {
+                  "name": "James Schenck",
+                  "instrument": "bass (tracks 4-5)"
+                },
+                {
+                  "name": "Michael Olatunji",
+                  "instrument": "congas, voices (tracks 4-5)"
+                },
+                {
+                  "name": "Ray Mantilla",
+                  "instrument": "percussion (tracks 4-5)"
+                },
+                {
+                  "name": "Tomas DuVall",
+                  "instrument": "percussion (tracks 4-5)"
+                }
+              ]
+            }
+          ]
+        },
+        "spotify": {
+          "album_id": "0AFwXU8Y6geV2rxREgKp6a",
+          "album_url": "https://open.spotify.com/album/0AFwXU8Y6geV2rxREgKp6a",
+          "status": "matching 5-track Spotify album found; track IDs need validation",
+          "evidence": "https://open.spotify.com/album/0AFwXU8Y6geV2rxREgKp6a"
+        },
+        "blockers": [
+          "Verify five unique Spotify track IDs and exact original Candid masters; exclude later bonus material."
+        ],
+        "next_action": "Pin five Spotify track IDs and create the original five-track manifest."
+      }
     },
     {
       "queue_position": 129,
@@ -13035,16 +13244,16 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 77,
+    "research_required": 74,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 5,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 68,
-    "deferred_bulk_research_strategy": 30,
+    "researched_spotify_album_lookup": 69,
+    "deferred_bulk_research_strategy": 32,
     "researched_blocked_duration_validation": 3,
     "researched_blocked_spotify_track_identity": 2
   },
-  "nextCandidatePosition": 126,
+  "nextCandidatePosition": 129,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
