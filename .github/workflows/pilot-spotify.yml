@@ -9,21 +9,10 @@ on:
       - "tests/test_spotify_album_embed_match.py"
       - "scripts/spotify_match.py"
       - "src/catalog-shards/recordings-000.json"
-  pull_request:
-    branches: [main]
-    paths:
-      - ".github/workflows/pilot-spotify.yml"
-      - "data/pilot-albums.json"
-      - "scripts/spotify_match.py"
-      - "scripts/spotify_public_match.py"
-      - "scripts/spotify_album_embed_match.py"
-      - "tests/test_spotify_album_embed_match.py"
-      - "scripts/build_pilot_catalog.py"
-      - "scripts/export_site.py"
 permissions:
   contents: write
 concurrency:
-  group: pilot-spotify-${{ github.event.pull_request.number || github.ref }}
+  group: pilot-spotify-${{ github.ref_name }}
   cancel-in-progress: true
 jobs:
   match:
@@ -220,7 +209,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Commit only when all 25 tracks have a verified Spotify ID
-        if: success()
+        if: github.event_name == 'push' && success()
         run: |
           if python - <<'PY'
           import json
