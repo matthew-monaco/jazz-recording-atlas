@@ -523,6 +523,19 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
         ]
 
         recording_field_evidence=field_evidence_for(db, "recording", row["id"])
+        earliest_value=row["earliest_release_date"]
+        earliest_precision=row["earliest_release_precision"]
+        earliest_assertions=[e for e in recording_field_evidence
+                             if e.get("field")=="earliest_release_date" and e.get("value")]
+        accepted_years={str(e["value"])[:4] for e in earliest_assertions
+                        if e.get("status") in ("accepted","verified")}
+        candidate_years={str(e["value"])[:4] for e in earliest_assertions
+                         if e.get("status") not in ("accepted","verified")}
+        # Do not publish a single earliest year where independent, unaccepted
+        # sources disagree. Preserve the candidate dates in fieldEvidence instead.
+        if not accepted_years and len(candidate_years)>1:
+            earliest_value=None
+            earliest_precision="unknown"
         # The recording's label is commonly inherited from its original issue,
         # not stored as a property of the performance itself. Prefer the earliest
         # release appearance with an explicit label; retain the per-release labels
@@ -540,8 +553,8 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                 "confidence": row["recording_date_confidence"],
             },
             "earliestReleaseDate": {
-                "value": row["earliest_release_date"], "precision": row["earliest_release_precision"],
-                "confidence": evidence_confidence(recording_field_evidence,"earliest_release_date",row["earliest_release_date"]),
+                "value": earliest_value, "precision": earliest_precision,
+                "confidence": ("low" if earliest_value is None else evidence_confidence(recording_field_evidence,"earliest_release_date",earliest_value)),
             },
             "groupName": " · ".join(dict.fromkeys(group_names)) or None,
             "artistCredits": artist_credits, "label": row["label"] or primary_label,
