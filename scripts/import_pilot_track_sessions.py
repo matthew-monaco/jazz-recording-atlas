@@ -3,9 +3,12 @@
 from __future__ import annotations
 import argparse, json, re, sqlite3, unicodedata
 from pathlib import Path
-from scripts.ingest_musicbrainz import stable_id
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from scripts.ingest_musicbrainz import stable_id
 
 def norm(value: str) -> str:
     value = unicodedata.normalize("NFKD", str(value or "")).encode("ascii", "ignore").decode()
