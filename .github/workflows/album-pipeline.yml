@@ -216,11 +216,12 @@ jobs:
             "verify":"${{ steps.verify.outcome }}",
             "publish":"${{ steps.publish.outcome }}"
           }
+          from datetime import datetime, timezone
           report={
             "batch_id":batch["id"],"manifest":batch["manifest"],
             "run_id":int("${{ github.run_id }}"),
             "run_url":"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}",
-            "recorded_at":"${{ github.run_started_at }}",
+            "recorded_at":datetime.now(timezone.utc).isoformat(),
             "step_outcomes":outcomes,
             "status":"skipped_for_later_debugging",
             "note":"No partial catalogue publication was made for this batch. Inspect the linked run and retained evidence artifact before retrying."
@@ -254,14 +255,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          git fetch origin main
           python - <<'PY'
-          import json
+          import json,subprocess
           from pathlib import Path
-          state=json.loads(Path("data/album-pipeline/state.json").read_text())
-          queue=json.loads(Path("data/album-pipeline/queue.json").read_text())
+          state=json.loads(subprocess.check_output(["git","show","origin/main:data/album-pipeline/state.json"]))
+          queue=json.loads(subprocess.check_output(["git","show","origin/main:data/album-pipeline/queue.json"]))
           has_next=int(state.get("next_batch_index",0)) < len(queue.get("batches",[]))
           Path("artifacts/next-batch.txt").write_text("yes" if has_next else "no")
-          print("Next batch queued:",has_next)
+          print("Next batch queued in latest main:",has_next)
           PY
           if [ "$(cat artifacts/next-batch.txt)" = "yes" ]; then
             gh workflow run album-pipeline.yml --ref main
