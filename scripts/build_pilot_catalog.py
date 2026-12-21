@@ -732,6 +732,73 @@ def ensure_provisional_recording(db: sqlite3.Connection, album: dict[str, Any],
     return rid
 
 
+def import_original_release_track(
+    db: sqlite3.Connection, album: dict[str, Any], original_release_id: str,
+    recording_id: str, title: str, position: int, duration_ms: int | None,
+    track_source: dict[str, Any] | None = None,
+) -> None:
+    """Build the canonical original LP tracklist independently of a reissue/reference tracklist."""
+    original = album.get("original_release") or {}
+    track_source = track_source or {}
+    source_id = str(track_source.get("source_id") or original.get("source_id") or "wikipedia")
+    source_url = str(track_source.get("source_url") or original.get("source_url") or album["source_page"])
+    source_locator = str(track_source.get("source_locator") or original.get("source_locator") or f"Original LP track {position}")
+    source_name = str(track_source.get("source_name") or original.get("source_name") or source_id.replace("-", " ").title())
+    source_type = str(track_source.get("source_type") or original.get("source_type") or "publication")
+    if source_type not in {"database", "discography", "publication", "label_catalog", "official_site", "other"}:
+        source_type = "other"
+    source_notes = str(track_source.get("source_notes") or original.get("notes") or source_name)
+    db.execute(
+        """INSERT OR IGNORE INTO source
+           (id,name,source_type,url,attribution_text,notes)
+           VALUES(?,?,?,?,?,?)""",
+        (source_id, source_name, source_type, source_url,
+         str(track_source.get("attribution_text") or original.get("attribution_text") or source_name),
+         source_notes),
+    )
+    existing = db.execute(
+        """SELECT id,recording_id,track_title FROM release_track
+           WHERE release_id=? AND disc_number=1 AND track_number=?""",
+        (original_release_id, position),
+    ).fetchone()
+    if existing:
+        if norm(str(existing["track_title"])) != norm(title):
+            raise RuntimeError(
+                f"{album['album']}: source-backed original track {position} conflicts with existing "
+                f"release-track title {existing['track_title']!r}; refusing to overwrite."
+            )
+        if existing["recording_id"] not in (None, recording_id):
+            raise RuntimeError(
+                f"{album['album']}: original track {position} already points to a different recording identity."
+            )
+        db.execute(
+            "UPDATE release_track SET recording_id=?,duration_ms=COALESCE(duration_ms,?) WHERE id=?",
+            (recording_id, duration_ms, existing["id"]),
+        )
+    else:
+        db.execute(
+            """INSERT INTO release_track
+               (id,release_id,recording_id,disc_number,track_number,track_title,duration_ms)
+               VALUES(?,?,?,1,?,?,?)""",
+            (stable_id("original-release-track", f"{original_release_id}:1:{position}"),
+             original_release_id, recording_id, position, title, duration_ms),
+        )
+    status = str(track_source.get("status") or original.get("status") or "candidate")
+    assertion_status = "accepted" if status == "verified" else status
+    confidence = str(track_source.get("confidence") or original.get("confidence") or "medium")
+    db.execute(
+        """INSERT OR IGNORE INTO source_assertion
+           (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+            source_locator,confidence,assertion_status,notes)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+        (stable_id("original-release-tracklist-entry", f"{original_release_id}:{position}:{title}"),
+         "release", original_release_id, "tracklist_entry",
+         json.dumps({"title": title, "position": position, "recordingId": recording_id}, ensure_ascii=False),
+         source_id, source_url, source_locator, confidence, assertion_status,
+         "Original LP track order is represented separately from the MusicBrainz reference edition."),
+    )
+
+
 def import_manifest_session_personnel(db: sqlite3.Connection, recording_id: str,
                                         album: dict[str, Any], expected_title: str) -> int:
     """Import track-applicable personnel from a cited album/session source."""
