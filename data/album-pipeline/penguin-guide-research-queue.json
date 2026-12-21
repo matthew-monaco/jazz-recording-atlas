@@ -6578,21 +6578,129 @@
       "artist": "Joe Henderson",
       "album": "The State of the Tenor Volumes One and Two",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "blockers": [
+          "The State of the Tenor Volumes One and Two represents two separate Joe Henderson live albums/volumes, not one unambiguous original-edition album.",
+          "The original LP identities, separate track programmes and recording-session boundaries must be modelled as two independent releases.",
+          "Spotify and MusicBrainz identities and all track-level performance mappings must be verified separately for each volume."
+        ],
+        "next_action": "Defer until the two-volume split is researched as two independent album candidates; do not merge both volumes into one manifest."
+      }
     },
     {
       "queue_position": 65,
       "artist": "Woody Herman",
       "album": "Blowin' Up a Storm",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "blockers": [
+          "Blowin' Up a Storm is a historical Woody Herman anthology spanning multiple recording sessions and personnel configurations.",
+          "The exact intended compilation edition, full programme and track-specific recording dates/personnel have not been pinned.",
+          "MusicBrainz and Spotify compilation identities and unique track mappings remain unverified."
+        ],
+        "next_action": "Defer to a dedicated Woody Herman historical-session compilation project; no partial manifest."
+      }
     },
     {
       "queue_position": 66,
       "artist": "Andrew Hill",
       "album": "Andrew!!!",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "blocked_identity_validation",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "country": "US",
+          "year": 1968,
+          "label": "Blue Note",
+          "catalog_number": "BST 84203 (stereo); BLP 4203 (mono)",
+          "format": "12-inch LP",
+          "evidence": [
+            "https://www.jazzdisco.org/andrew-hill/catalog/",
+            "https://eil.com/shop/moreinfo.asp?catalogid=847740",
+            "https://www.tonepoettracker.com/releases/andrew-hill-andrew-lp-tone-poet-vinyl"
+          ],
+          "note": "The original US six-track LP is the 1968 Blue Note issue, recorded in 1964. Preserve the 1968 release year and distinguish BLP 4203 / BST 84203 from later remasters and the Mosaic session box."
+        },
+        "original_programme": {
+          "count": 6,
+          "tracks": [
+            {
+              "title": "The Groits",
+              "durationSeconds": 360,
+              "composer": "Andrew Hill"
+            },
+            {
+              "title": "Black Monday",
+              "durationSeconds": 530,
+              "composer": "Andrew Hill"
+            },
+            {
+              "title": "Duplicity",
+              "durationSeconds": 365,
+              "composer": "Andrew Hill"
+            },
+            {
+              "title": "Le Serpent Qui Danse",
+              "durationSeconds": 410,
+              "composer": "Andrew Hill"
+            },
+            {
+              "title": "No Doubt",
+              "durationSeconds": 260,
+              "composer": "Andrew Hill"
+            },
+            {
+              "title": "Symmetry",
+              "durationSeconds": 430,
+              "composer": "Andrew Hill"
+            }
+          ],
+          "sources": [
+            "https://eil.com/shop/moreinfo.asp?catalogid=847740",
+            "https://www.tonepoettracker.com/releases/andrew-hill-andrew-lp-tone-poet-vinyl",
+            "https://www.jazzdisco.org/andrew-hill/catalog/"
+          ],
+          "note": "The first track is correctly 'The Groits'; 'The Griots' is a long-standing title error on some secondary listings. The original six-track sequence is not the expanded eight-track CD sequence containing alternate takes."
+        },
+        "personnel": {
+          "lineup": [
+            "Andrew Hill — piano",
+            "John Gilmore — tenor saxophone (tracks 1, 2, 4, 5, 6)",
+            "Bobby Hutcherson — vibraphone",
+            "Richard Davis — bass",
+            "Joe Chambers — drums"
+          ],
+          "recording_date": "1964-06-25",
+          "venue": "Van Gelder Studio, Englewood Cliffs, New Jersey",
+          "producer": "Alfred Lion",
+          "engineer": "Rudy Van Gelder",
+          "sources": [
+            "https://www.jazzdisco.org/andrew-hill/catalog/",
+            "https://www.jazzdisco.org/van-gelder-studio/catalog-1964/",
+            "https://www.tonepoettracker.com/releases/andrew-hill-andrew-lp-tone-poet-vinyl"
+          ]
+        },
+        "musicbrainz": {
+          "surfaced_later_cd_release_id": "93f7d9e5-2986-440c-b6e6-4683792826d1",
+          "surfaced_later_cd_url": "https://musicbrainz.org/release/93f7d9e5-2986-440c-b6e6-4683792826d1",
+          "note": "The surfaced MusicBrainz UUID is a later CD edition, not the original 1968 US LP. Exact original BLP 4203 / BST 84203 MusicBrainz release UUID remains unconfirmed."
+        },
+        "spotify": {
+          "status": "unverified",
+          "album_id": null,
+          "note": "No exact Spotify album URI or six unique Spotify track IDs have been verified. Do not substitute the expanded remaster with alternate takes."
+        },
+        "blockers": [
+          "Pin exact MusicBrainz release UUID for the original 1968 US BLP 4203 / BST 84203 LP.",
+          "Verify the exact Spotify album representation and all six unique original-LP performance IDs; exclude the two later alternate takes."
+        ],
+        "next_action": "Resolve the original MusicBrainz release and Spotify mapping for all six original LP tracks before creating a manifest."
+      }
     },
     {
       "queue_position": 67,
@@ -7527,19 +7635,19 @@
     }
   ],
   "researchStatusCounts": {
-    "blocked_identity_validation": 4,
+    "blocked_identity_validation": 5,
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 139,
+    "research_required": 136,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 4,
     "researched_blocked_release_scope_validation": 2,
     "researched_spotify_album_lookup": 31,
-    "deferred_bulk_research_strategy": 9,
+    "deferred_bulk_research_strategy": 11,
     "researched_blocked_duration_validation": 3
   },
-  "nextCandidatePosition": 64,
+  "nextCandidatePosition": 67,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
