@@ -5,6 +5,9 @@ from scripts.build_pilot_catalog import (
     import_manifest_composer_override,
     import_manifest_duration_override,
     import_manifest_session_personnel,
+    ensure_provisional_recording,
+    import_original_release_track,
+    musicbrainz_unlisted_track_overrides_are_valid,
     find_recording,
     live_release_title,
     lookup_entity,
@@ -45,18 +48,105 @@ class PilotCatalogTests(unittest.TestCase):
         }
         detail = {"id": "reissue-id", "date": "1987"}
         self.assertTrue(pinned_reference_release_is_usable(
-            detail, album, "reissue-id", True, True, 3
+            detail, album, "reissue-id", True, True, 3, []
         ))
         self.assertFalse(pinned_reference_release_is_usable(
-            detail, album, "reissue-id", True, True, 2
+            detail, album, "reissue-id", True, True, 2, []
         ))
         self.assertFalse(pinned_reference_release_is_usable(
-            detail, album, "reissue-id", True, False, 3
+            detail, album, "reissue-id", True, False, 3, []
         ))
         incomplete = {**album, "original_release": {"release_year": 1966}}
         self.assertFalse(pinned_reference_release_is_usable(
-            detail, incomplete, "reissue-id", True, True, 3
+            detail, incomplete, "reissue-id", True, True, 3, []
         ))
+
+
+    def test_unlisted_musicbrainz_track_requires_complete_independent_evidence(self):
+        album = {
+            "tracks": ["A", "Mister Walker"],
+            "duration_overrides": {"Mister Walker": {"duration_ms": 268000}},
+            "composer_overrides": {"Mister Walker": {"composer": "Wes Montgomery"}},
+            "session_personnel_by_track": {"Mister Walker": {"personnel": [{"name": "Wes Montgomery", "instrument": "guitar"}]}},
+            "musicbrainz_unlisted_track_overrides": {
+                "Mister Walker": {
+                    "source_id": "jazzmusicarchives-wes",
+                    "source_url": "https://www.jazzmusicarchives.com/album/wes-montgomery/the-incredible-jazz-guitar-of-wes-montgomery",
+                    "source_locator": "Original Riverside RLP 12-320, Side B, track 3",
+                    "track_number": 2,
+                    "duration_ms": 268000,
+                }
+            },
+        }
+        self.assertTrue(musicbrainz_unlisted_track_overrides_are_valid(album, ["Mister Walker"]))
+        missing_personnel = {**album, "session_personnel_by_track": {}}
+        self.assertFalse(musicbrainz_unlisted_track_overrides_are_valid(missing_personnel, ["Mister Walker"]))
+        wrong_position = {**album, "musicbrainz_unlisted_track_overrides": {
+            "Mister Walker": {**album["musicbrainz_unlisted_track_overrides"]["Mister Walker"], "track_number": 1}
+        }}
+        self.assertFalse(musicbrainz_unlisted_track_overrides_are_valid(wrong_position, ["Mister Walker"]))
+        self.assertFalse(musicbrainz_unlisted_track_overrides_are_valid(album, ["A", "Mister Walker"]))
+
+    def test_provisional_recording_uses_independent_track_slot_source(self):
+        import sqlite3
+        db = sqlite3.connect(":memory:")
+        db.executescript("""
+            CREATE TABLE source(id TEXT PRIMARY KEY,name TEXT,source_type TEXT,url TEXT,attribution_text TEXT,notes TEXT);
+            CREATE TABLE recording(id TEXT PRIMARY KEY,canonical_title TEXT,duration_ms INTEGER,review_status TEXT,notes TEXT);
+            CREATE TABLE source_assertion(id TEXT PRIMARY KEY,entity_type TEXT,entity_id TEXT,field_name TEXT,
+                asserted_value TEXT,source_id TEXT REFERENCES source(id),source_url TEXT,source_locator TEXT,
+                confidence TEXT,assertion_status TEXT,notes TEXT);
+        """)
+        source = {
+            "source_id": "jazzmusicarchives-wes",
+            "source_name": "Jazz Music Archives — Wes Montgomery",
+            "source_type": "discography",
+            "source_url": "https://www.jazzmusicarchives.com/album/wes-montgomery/the-incredible-jazz-guitar-of-wes-montgomery",
+            "source_locator": "Original Riverside RLP 12-320, Side B, track 3",
+        }
+        rid = ensure_provisional_recording(
+            db, {"album": "The Incredible Jazz Guitar", "source_page": source["source_url"]},
+            {"id": "musicbrainz-release-id"}, "Mister Walker", 7, "original-release-id", source
+        )
+        self.assertEqual(db.execute("SELECT review_status FROM recording WHERE id=?", (rid,)).fetchone()[0], "needs_review")
+        assertion = db.execute("SELECT source_id,source_url,source_locator,assertion_status FROM source_assertion").fetchone()
+        self.assertEqual(tuple(assertion), ("jazzmusicarchives-wes", source["source_url"], source["source_locator"], "candidate"))
+
+    def test_original_release_tracklist_is_built_from_manifest_order(self):
+        import sqlite3
+        db = sqlite3.connect(":memory:")
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA foreign_keys = ON")
+        db.executescript("""
+            CREATE TABLE source(id TEXT PRIMARY KEY,name TEXT,source_type TEXT,url TEXT,attribution_text TEXT,notes TEXT);
+            CREATE TABLE release(id TEXT PRIMARY KEY);
+            CREATE TABLE recording(id TEXT PRIMARY KEY);
+            CREATE TABLE release_track(id TEXT PRIMARY KEY,release_id TEXT REFERENCES release(id),
+                recording_id TEXT REFERENCES recording(id),disc_number INTEGER,track_number INTEGER,
+                track_title TEXT,duration_ms INTEGER,UNIQUE(release_id,disc_number,track_number));
+            CREATE TABLE source_assertion(id TEXT PRIMARY KEY,entity_type TEXT,entity_id TEXT,field_name TEXT,
+                asserted_value TEXT,source_id TEXT REFERENCES source(id),source_url TEXT,source_locator TEXT,
+                confidence TEXT,assertion_status TEXT,notes TEXT);
+        """)
+        db.execute("INSERT INTO release(id) VALUES('original-release')")
+        db.execute("INSERT INTO recording(id) VALUES('provisional-recording')")
+        source = {
+            "source_id": "jazzmusicarchives-wes",
+            "source_name": "Jazz Music Archives — Wes Montgomery",
+            "source_type": "discography",
+            "source_url": "https://www.jazzmusicarchives.com/album/wes-montgomery/the-incredible-jazz-guitar-of-wes-montgomery",
+            "source_locator": "Original Riverside RLP 12-320, Side B, track 3",
+            "status": "accepted",
+            "confidence": "high",
+        }
+        import_original_release_track(
+            db, {"album": "The Incredible Jazz Guitar", "original_release": source,
+                 "source_page": source["source_url"]},
+            "original-release", "provisional-recording", "Mister Walker", 7, 268000, source
+        )
+        row = db.execute("SELECT recording_id,track_number,track_title,duration_ms FROM release_track").fetchone()
+        self.assertEqual(tuple(row), ("provisional-recording", 7, "Mister Walker", 268000))
+        self.assertEqual(db.execute("SELECT field_name,assertion_status FROM source_assertion").fetchone()[1], "accepted")
 
     def test_musicbrainz_release_entity_title_alias_is_explicitly_supported(self):
         self.assertTrue(release_title_matches(
