@@ -47,7 +47,36 @@
         "Kathy's Waltz",
         "Everybody's Jumpin'",
         "Pick Up Sticks"
-      ]
+      ],
+      "track_session_map": [
+        {
+          "date": "1959-08-18",
+          "tracks": [
+            "Blue Rondo à la Turk",
+            "Pick Up Sticks"
+          ]
+        },
+        {
+          "date": "1959-07-01",
+          "tracks": [
+            "Strange Meadow Lark",
+            "Take Five"
+          ]
+        },
+        {
+          "date": "1959-06-25",
+          "tracks": [
+            "Three to Get Ready",
+            "Kathy's Waltz",
+            "Everybody's Jumpin'"
+          ]
+        }
+      ],
+      "track_session_source": {
+        "source_id": "time-out-booklet",
+        "url": "https://www.elargonauta.com/media/pdf/Muestra_86274_1.pdf",
+        "locator": "Time Out 50th Anniversary booklet; track-by-track recorded-date headings"
+      }
     },
     {
       "album": "Moanin'",
@@ -64,7 +93,9 @@
         "Come Rain or Come Shine"
       ],
       "track_title_aliases": {
-        "The Drum Thunder Suite": ["The Drum Thunder (Miniature) Suite"]
+        "The Drum Thunder Suite": [
+          "The Drum Thunder (Miniature) Suite"
+        ]
       },
       "original_release": {
         "title": "Moanin'",
@@ -76,7 +107,12 @@
         "notes": "Original LP issue; marketed as Art Blakey and the Jazz Messengers and commonly known as Moanin'. Some sources date release to January 1959; retain 1958 as the earliest documented year, with the date conflict preserved in source evidence."
       },
       "musicbrainz_release_is_original": false,
-      "musicbrainz_release_note": "Pinned MusicBrainz entry is an expanded RVG reissue with bonus material, used only as a track-identity reference; it is not the original release."
+      "musicbrainz_release_note": "Pinned MusicBrainz entry is an expanded RVG reissue with bonus material, used only as a track-identity reference; it is not the original release.",
+      "session_source": {
+        "source_id": "jazzdisco",
+        "url": "https://www.jazzdisco.org/van-gelder-studio/discography-1958/",
+        "locator": "Art Blakey and the Jazz Messengers; Van Gelder Studio, October 30, 1958; tracks tk.1, tk.4, tk.7/9/12/14, tk.16, tk.19, tk.21"
+      }
     }
   ],
   "expected_track_count": 25,
