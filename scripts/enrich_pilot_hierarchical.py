@@ -501,14 +501,7 @@ def main():
                                     groups.append({**g,"track_numbers":numbers,"date_source_id":"wikipedia",
                                         "date_source_url":page.get("canonicalurl") or album["source_page"]})
                         else:
-                            from datetime import datetime
-                            date_matches=re.findall(r"([A-Z][a-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?",recorded or "")
-                            year_match=re.search(r"\b(18|19|20)\d{2}\b",recorded or "")
-                            session_date=None; precision="unknown"
-                            if len(date_matches)==1 and date_matches[0][2]:
-                                session_date=parse_iso_date(date_matches[0][0],date_matches[0][1],date_matches[0][2]); precision="day"
-                            elif year_match:
-                                session_date=year_match.group(0); precision="year"
+                            session_date,precision=parse_recorded_period(recorded)
                             session_source=album.get("session_source") or {}
                             groups.append({"date":session_date,"date_precision":precision,
                                 "track_titles":album["tracks"],"track_numbers":[],"personnel":roster,
