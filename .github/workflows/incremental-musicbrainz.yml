@@ -1,0 +1,111 @@
+# Purpose: add a small, resumable MusicBrainz batch and publish each completed checkpoint.
+# The SQLite database and scan cursor are cached together so later runs continue where the last one stopped.
+name: Incremental MusicBrainz Catalog Growth
+on:
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: "Maximum MusicBrainz search results to process in this run"
+        required: true
+        type: number
+        default: 50
+  schedule:
+    - cron: "30 7 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: catalog-refresh
+  cancel-in-progress: false
+jobs:
+  incremental:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Restore persistent database and MusicBrainz cursor
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            jazz-atlas-musicbrainz-v1-
+      - name: Preserve the currently published catalog
+        run: |
+          mkdir -p artifacts
+          python scripts/split_site_catalog.py --combine --output artifacts/prior-recordings.json
+      - name: Initialize database schema
+        run: python scripts/init_db.py
+      - name: Bootstrap the starter catalog if no database cache was restored
+        run: |
+          if [ ! -s data/atlas.sqlite3 ] || [ ! -s data/musicbrainz-jazz-tag-checkpoint.json ]; then
+            echo "No resumable database/checkpoint pair found; bootstrapping the starter catalog."
+            python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200
+          else
+            echo "Restored the existing catalog database and scan checkpoint."
+          fi
+      - name: Import one bounded MusicBrainz batch
+        env:
+          BATCH_SIZE: ${{ inputs.batch_size || 50 }}
+        run: |
+          python -m scripts.ingest_musicbrainz_jazz_tag \
+            --db data/atlas.sqlite3 \
+            --max-recordings "$BATCH_SIZE" \
+            --max-pages 1 \
+            --checkpoint data/musicbrainz-jazz-tag-checkpoint.json
+      - name: Export the updated database
+        run: python scripts/export_site.py --include-candidates
+      - name: Preserve older published records and verify continuity
+        run: |
+          python scripts/merge_catalog_exports.py \
+            --db data/atlas.sqlite3 \
+            --preserve artifacts/prior-recordings.json \
+            --current src/recordings.json \
+            --out src/recordings.json
+          python scripts/audit_catalog_continuity.py \
+            --prior artifacts/prior-recordings.json \
+            --current src/recordings.json \
+            --db data/atlas.sqlite3
+      - name: Split and validate the published catalog
+        run: |
+          python scripts/audit_catalog.py --input src/recordings.json --output artifacts/catalog-audit.json
+          python scripts/split_site_catalog.py \
+            --input src/recordings.json \
+            --output-dir src/catalog-shards \
+            --manifest src/data.ts \
+            --max-bytes 33554432
+      - name: Commit the completed checkpoint to the site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f --ignore-unmatch src/recordings.json
+          git add -A src/catalog-shards src/data.ts
+          if git diff --cached --quiet; then
+            echo "No catalog changes to publish in this batch."
+          else
+            git commit -m "Incrementally grow MusicBrainz recording catalog"
+            git fetch origin main
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Report checkpoint progress
+        if: always()
+        run: |
+          if [ -f data/musicbrainz-jazz-tag-checkpoint.json ]; then
+            python - <<'PY'
+            import json
+            from pathlib import Path
+            checkpoint = json.loads(Path("data/musicbrainz-jazz-tag-checkpoint.json").read_text())
+            print("Remaining queued partitions:", len(checkpoint.get("pending", [])))
+            print("Undated scan complete:", checkpoint.get("undated_complete", False))
+            PY
+          else
+            echo "No checkpoint file was produced."
+          fi
