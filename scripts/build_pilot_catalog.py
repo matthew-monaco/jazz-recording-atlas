@@ -158,6 +158,44 @@ def find_recording(client: MusicBrainzClient, album: dict[str, Any], title: str,
     return best[0]
 
 
+
+def original_release_metadata_score(release: dict[str, Any], original: dict[str, Any]) -> tuple[int, list[str]]:
+    """Score an exact edition against explicitly documented original-issue fields."""
+    if not original:
+        return 0, []
+    score=0
+    matched=[]
+    expected_date=str(original.get("release_date") or "")
+    actual_date=str(release.get("date") or "")
+    if expected_date:
+        if actual_date==expected_date:
+            score+=2; matched.append("exact release date")
+        elif actual_date.startswith(str(original.get("release_year"))):
+            score+=1; matched.append("release year")
+    elif original.get("release_year") and actual_date.startswith(str(original["release_year"])):
+        score+=1; matched.append("release year")
+    expected_country=str(original.get("country") or "").casefold()
+    if expected_country:
+        if str(release.get("country") or "").casefold()==expected_country:
+            score+=1; matched.append("country")
+    label_info=release.get("label-info") or []
+    expected_catalog=norm(str(original.get("catalog_number") or ""))
+    actual_catalogs=[norm(str(item.get("catalog-number") or "")) for item in label_info]
+    if expected_catalog:
+        if expected_catalog in actual_catalogs:
+            score+=4; matched.append("catalog number")
+    expected_label=norm(str(original.get("label") or ""))
+    actual_labels=[norm(str((item.get("label") or {}).get("name") or "")) for item in label_info]
+    if expected_label and any(expected_label==label or expected_label in label for label in actual_labels):
+        score+=2; matched.append("label")
+    expected_format=norm(str(original.get("format") or ""))
+    actual_formats=[norm(str(media.get("format") or "")) for media in release.get("media",[]) or []]
+    if expected_format and any(expected_format in fmt for fmt in actual_formats):
+        score+=1; matched.append("format")
+    return score,matched
+
+
+
 def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str, Any]:
     title, artist = album["album"], album["artist"]
     pinned_id = album.get("musicbrainz_release_id")
@@ -176,14 +214,20 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
             if any(norm(v) in pinned_titles for v in variants):
                 pinned_titles.add(norm(canonical))
         coverage = len(expected & pinned_titles)
-        if detail.get("id") == pinned_id and pinned_title_ok and pinned_artist_ok and pinned_year_ok and coverage == len(expected):
+        original = album.get("original_release") if album.get("musicbrainz_release_is_original") else None
+        metadata_score,metadata_matches = original_release_metadata_score(detail,original or {})
+        metadata_ok = not original or (
+            (not original.get("catalog_number") or "catalog number" in metadata_matches)
+            and (not original.get("format") or "format" in metadata_matches)
+        )
+        if detail.get("id") == pinned_id and pinned_title_ok and pinned_artist_ok and pinned_year_ok and coverage == len(expected) and metadata_ok:
             print(f"Validated pinned MusicBrainz release {pinned_id} for {title}: {coverage}/{len(expected)} original-program tracks.")
             return detail
         if (detail.get("id") == pinned_id and pinned_title_ok and pinned_artist_ok and pinned_year_ok
-                and album.get("original_release") and coverage > 0):
+                and album.get("original_release") and not album.get("musicbrainz_release_is_original") and coverage > 0):
             print(f"Retaining pinned MusicBrainz release {pinned_id} for {title} as a partial-format reference only: {coverage}/{len(expected)} original-program tracks; canonical original LP will be represented separately from explicit manifest metadata.")
             return detail
-        print(f"Rejecting pinned MusicBrainz release {pinned_id} for {title}: title={pinned_title_ok}, artist={pinned_artist_ok}, year={pinned_year_ok}, track coverage={coverage}/{len(expected)}; searching for a complete original-program release instead.")
+        print(f"Rejecting pinned MusicBrainz release {pinned_id} for {title}: title={pinned_title_ok}, artist={pinned_artist_ok}, year={pinned_year_ok}, track coverage={coverage}/{len(expected)}, original-edition metadata={metadata_matches}; searching for a complete original-program release instead.")
     # Resolve the album-level composition of editions first. MusicBrainz
     # recommends search -> MBID -> lookup/browse; browsing a release-group
     # avoids relying on a title-only release search and gives us the complete
@@ -256,7 +300,7 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
     ))
     expected = {norm(track) for track in album["tracks"]}
     evaluated = []
-    for hit in candidates[:20]:
+    for hit in candidates[:40]:
         detail = lookup_entity(client, "release", str(hit["id"]), "recordings+media+labels+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels")
         if detail.get("id") != hit.get("id"):
             continue
@@ -264,25 +308,36 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
         mapping = {norm(row["title"]): str((row["recording"] or {}).get("id") or "")
                    for row in rows if norm(row["title"]) in expected}
         coverage = len(set(mapping) & expected)
-        evaluated.append((coverage, mapping, hit, detail))
+        metadata_score,metadata_matches=original_release_metadata_score(
+            detail,album.get("original_release") if album.get("musicbrainz_release_is_original") else {})
+        evaluated.append((coverage,metadata_score,metadata_matches,mapping,hit,detail))
+        print(f"MusicBrainz release candidate {hit.get('id')} {hit.get('date')} {hit.get('country')} "
+              f"catalogs={[x.get('catalog-number') for x in detail.get('label-info',[]) or []]} "
+              f"formats={[x.get('format') for x in detail.get('media',[]) or []]} "
+              f"coverage={coverage}/{len(expected)} original-metadata={metadata_matches}")
     if not evaluated:
         raise RuntimeError(f"No readable MusicBrainz release tracklist for {title}.")
     best_coverage = max(item[0] for item in evaluated)
     best = [item for item in evaluated if item[0] == best_coverage]
     if best_coverage < len(expected):
         raise RuntimeError(f"No MusicBrainz release candidate contains the complete expected original-program tracklist for {title}: best coverage {best_coverage}/{len(expected)}. Refusing a partial or potentially wrong release.")
+    if album.get("musicbrainz_release_is_original") and album.get("original_release"):
+        best_metadata_score=max(item[1] for item in best)
+        best=[item for item in best if item[1]==best_metadata_score]
+        if album["original_release"].get("catalog_number") and not any("catalog number" in item[2] for item in best):
+            raise RuntimeError(f"No complete MusicBrainz release for {title} matched the documented original catalog number {album['original_release']['catalog_number']}.")
     # Multiple editions are safe only when their matched title->recording-ID
     # map is identical. Otherwise the release identity is genuinely ambiguous.
-    maps = {tuple(sorted(item[1].items())) for item in best}
+    maps = {tuple(sorted(item[3].items())) for item in best}
     if len(maps) > 1:
-        raise RuntimeError(f"Ambiguous original-release tracklists for {title}; top candidates map titles to different recording IDs.")
+        raise RuntimeError(f"Ambiguous original-release tracklists for {title}; top metadata-matched candidates map titles to different recording IDs.")
     best.sort(key=lambda item: (
-        0 if str(item[2].get("date") or "").startswith(str(album["release_year"])) else 1,
-        0 if str(item[2].get("country") or "").upper() == "US" else 1,
-        str(item[2].get("date") or "9999"),
-        str(item[2].get("id") or ""),
+        0 if str(item[4].get("date") or "").startswith(str(album["release_year"])) else 1,
+        0 if str(item[4].get("country") or "").upper() == "US" else 1,
+        str(item[4].get("date") or "9999"),
+        str(item[4].get("id") or ""),
     ))
-    selected_detail = best[0][3]
+    selected_detail = best[0][5]
     print(f"Selected MusicBrainz release {selected_detail['id']} for {title}: {best_coverage}/{len(expected)} expected tracks present.")
     return selected_detail
 
