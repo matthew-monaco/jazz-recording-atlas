@@ -182,6 +182,20 @@ def main():
                          "release",release_id,"personnel_roster",json.dumps(roster,ensure_ascii=False),
                          page.get("canonicalurl") or album["source_page"],"Personnel section",
                          json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"]},ensure_ascii=False)))
+                if release_id:
+                    if label:
+                        db.execute("UPDATE release SET label=COALESCE(label,?) WHERE id=?", (label,release_id))
+                    for field_name,value in (("recorded_period",recorded),("studio",studio),
+                                              ("producer",producer),("label",label)):
+                        if not value: continue
+                        db.execute("""INSERT OR IGNORE INTO source_assertion
+                            (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                             source_locator,confidence,assertion_status,notes)
+                            VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
+                            (stable_id("wiki-album-field",f"{page['pageid']}:{rev['revid']}:{field_name}"),
+                             "release",release_id,field_name,value,
+                             page.get("canonicalurl") or album["source_page"],
+                             "Album infobox",json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"]},ensure_ascii=False)))
                 report["summary"]["linkedReleaseTracks"]+=item["linkedTracks"]
                 report["summary"]["unlinkedTracks"]+=len(item["unlinkedTracks"])
                 db.commit()
