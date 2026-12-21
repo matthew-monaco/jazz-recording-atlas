@@ -56,7 +56,8 @@ export type SessionPersonnelEntry = { personId?: string | null; name: string; in
 export type SessionEvidence = {
   sessionId: string;
   personnelEntries?: SessionPersonnelEntry[]; date: string | null; datePrecision: DatePrecision; location: string | null; venue: string | null;
-  label: string | null; leader: string | null; personnelRoster: string | null; sessionNotes: string[];
+  label: string | null; leader: string | null; personnelRoster: string | null;
+  sessionNotes: (string | { recordedText?: string | null; studio?: string | null; producer?: string | null })[];
   reportMetadata: Record<string, unknown>; source: string; sourceUrl: string | null; sourceLocator: string | null;
   trackTitle: string; trackPosition: string | null; trackLocator: string | null; matrixText: string | null;
   issueReferences: string[]; sourceDurationSeconds: number | null; composerText: string | null; performanceNotes: string[];
