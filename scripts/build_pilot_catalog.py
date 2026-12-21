@@ -581,19 +581,21 @@ def ensure_provisional_recording(db: sqlite3.Connection, album: dict[str, Any],
 def import_manifest_session_personnel(db: sqlite3.Connection, recording_id: str,
                                         album: dict[str, Any], expected_title: str) -> int:
     """Import track-applicable personnel from a cited album/session source."""
-    roster = album.get("session_personnel") or []
+    track_source = (album.get("session_personnel_by_track") or {}).get(expected_title) or {}
+    roster = track_source.get("personnel") or album.get("session_personnel") or []
     if not roster:
         return 0
-    source_id = str(album.get("session_personnel_source_id") or "")
-    source_url = str(album.get("session_personnel_source_url") or "")
+    source_id = str(track_source.get("source_id") or album.get("session_personnel_source_id") or "")
+    source_url = str(track_source.get("source_url") or album.get("session_personnel_source_url") or "")
+    source_name = track_source.get("source_name") or album.get("session_personnel_source_name") or source_id
+    source_attribution = track_source.get("attribution") or album.get("session_personnel_attribution") or "Source attribution retained in recording-level assertions."
+    session_description = track_source.get("session_description") or album.get("session_description")
     if not source_id or not source_url:
-        raise RuntimeError(f"{album['album']}: session personnel require a named source and URL.")
+        raise RuntimeError(f"{album['album']} / {expected_title}: session personnel require a named source and URL.")
     db.execute("""INSERT OR IGNORE INTO source
         (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
         VALUES(?,?,?,?,NULL,NULL,?,?)""",
-        (source_id, album.get("session_personnel_source_name") or source_id,
-         "official_site", source_url,
-         album.get("session_personnel_attribution") or "Source attribution retained in recording-level assertions.",
+        (source_id, source_name, "official_site", source_url, source_attribution,
          "Track/session-specific personnel source for the approved album pilot."))
     imported = 0
     for order, entry in enumerate(roster, start=1):
@@ -617,7 +619,7 @@ def import_manifest_session_personnel(db: sqlite3.Connection, recording_id: str,
         db.execute("INSERT OR IGNORE INTO recording_credit_instrument(credit_id,instrument_id) VALUES(?,?)",
                    (credit_id, instrument_id))
         assertion = {"person": name, "person_id": person_id, "role": instrument,
-                     "track": expected_title, "session": album.get("session_description")}
+                     "track": expected_title, "session": session_description}
         db.execute("""INSERT OR IGNORE INTO source_assertion
             (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
              source_locator,confidence,assertion_status,notes)
@@ -625,7 +627,7 @@ def import_manifest_session_personnel(db: sqlite3.Connection, recording_id: str,
             (stable_id("session-personnel-assertion", f"{recording_id}:{person_id}:{source_id}"),
              "recording", recording_id, "performer_credit",
              json.dumps(assertion, ensure_ascii=False), source_id, source_url,
-             f"{album['album']} — {expected_title}; {album.get('session_description') or 'session personnel'}",
+             f"{album['album']} — {expected_title}; {session_description or 'session personnel'}",
              "Explicit session/album personnel roster applies to this original-program track; source and locator are retained."))
         imported += 1
     return imported
