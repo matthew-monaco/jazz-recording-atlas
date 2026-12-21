@@ -214,20 +214,21 @@ def main():
                             db.execute("""UPDATE recording_credit SET source_status='verified'
                                 WHERE recording_id=? AND person_id=? AND credit_type='performer' AND source_status='candidate'""",
                                 (recording_id,pid))
-                        for instrument in split_instruments(person["instrument"]):
-                            instrument_row=db.execute("SELECT id FROM instrument WHERE lower(name)=lower(?)",(instrument,)).fetchone()
-                            instrument_id=instrument_row["id"] if instrument_row else stable_id("instrument",norm(instrument))
+                        instrument_names=split_instruments(person["instrument"])
+                        for instrument_name in instrument_names:
+                            instrument_row=db.execute("SELECT id FROM instrument WHERE lower(name)=lower(?)",(instrument_name,)).fetchone()
+                            instrument_id=instrument_row["id"] if instrument_row else stable_id("instrument",norm(instrument_name))
                             if not instrument_row:
-                                db.execute("INSERT OR IGNORE INTO instrument(id,name) VALUES(?,?)",(instrument_id,instrument))
+                                db.execute("INSERT OR IGNORE INTO instrument(id,name) VALUES(?,?)",(instrument_id,instrument_name))
                             db.execute("INSERT OR IGNORE INTO recording_credit_instrument(credit_id,instrument_id) VALUES(?,?)",
                                        (credit_id,instrument_id))
-                        performer_assertion_id=stable_id("session-inherited-performer",f"{recording_id}:{pid}:{instrument}:{session_id}")
+                        performer_assertion_id=stable_id("session-inherited-performer",f"{recording_id}:{pid}:{person['instrument']}:{session_id}")
                         db.execute("""INSERT OR IGNORE INTO source_assertion
                             (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                              source_locator,confidence,assertion_status,notes)
                             VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
                             (performer_assertion_id,"recording",recording_id,"session_inherited_performer",
-                             json.dumps({"name":pname,"instrument":instrument},ensure_ascii=False),
+                             json.dumps({"name":pname,"instrument":person["instrument"]},ensure_ascii=False),
                              source_id,album_data["url"],locator,"high",
                              "accepted" if review_status=="verified" else "candidate",
                              "Track-level personnel supported by the cited session-specific official edition roster."))
