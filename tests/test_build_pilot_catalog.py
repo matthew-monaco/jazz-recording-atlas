@@ -25,9 +25,32 @@ from scripts.build_pilot_catalog import (
 
 
 class FakeClient:
+    max_retries = 0
+    pause = 0
+    last_request = 0
+
+    class Response:
+        status_code = 200
+        def __init__(self, payload):
+            self.payload = payload
+        def json(self):
+            return self.payload
+        def raise_for_status(self):
+            return None
+
+    class Session:
+        def __init__(self, payload):
+            self.payload = payload
+        def get(self, *args, **kwargs):
+            return FakeClient.Response(self.payload)
+
     def __init__(self, payload):
         self.payload = payload
         self.query = None
+        self.session = self.Session(payload)
+
+    def _retry_after(self, response):
+        return None
 
     def get(self, entity, params):
         self.query = (entity, params)
