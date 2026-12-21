@@ -104,11 +104,32 @@ def import_manifest_composer_override(
              str(item.get("source_notes") or "Track-specific work-credit evidence supplied in the approved album manifest.")),
         )
 
-        person_id = stable_id("person", person_mbid) if person_mbid else stable_id("person-name", norm(person_name))
-        db.execute(
-            "INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",
-            (person_id, person_name, person_mbid or None),
-        )
+        existing_person = None
+        if person_mbid:
+            existing_person = db.execute(
+                "SELECT id,musicbrainz_id FROM person WHERE musicbrainz_id=? LIMIT 1",
+                (person_mbid,),
+            ).fetchone()
+        if existing_person is None:
+            existing_person = db.execute(
+                "SELECT id,musicbrainz_id FROM person WHERE lower(canonical_name)=lower(?) ORDER BY id LIMIT 1",
+                (person_name,),
+            ).fetchone()
+        if existing_person is not None:
+            person_id = str(existing_person[0])
+            existing_mbid = str(existing_person[1] or "")
+            if person_mbid and existing_mbid and existing_mbid != person_mbid:
+                raise ValueError(
+                    f"{album['album']} / {track_title}: person {person_name!r} has a conflicting MusicBrainz artist ID."
+                )
+            if person_mbid and not existing_mbid:
+                db.execute("UPDATE person SET musicbrainz_id=? WHERE id=?", (person_mbid, person_id))
+        else:
+            person_id = stable_id("person", person_mbid) if person_mbid else stable_id("person-name", norm(person_name))
+            db.execute(
+                "INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",
+                (person_id, person_name, person_mbid or None),
+            )
         if person_mbid:
             db.execute(
                 """INSERT OR IGNORE INTO external_identifier
