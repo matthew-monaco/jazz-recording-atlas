@@ -256,11 +256,10 @@ class JazzTagImporter:
             print(f"PAGE {self.pages}: {len(items)} results, {result['created']} new; total {self.created} new / {self.scanned} scanned")
             recording_budget_reached = (self.max_recordings is not None
                                          and self.scanned >= self.max_recordings)
-            if recording_budget_reached:
-                # Keep this page's original cursor; a later unbounded run can safely
-                # replay it because recording identifiers are imported idempotently.
-                pass
-            elif next_offset < int(count) and len(items) == PAGE_SIZE:
+            if next_offset < int(count):
+                # Advance by the number actually committed, not the API page size.
+                # This matters when --max-recordings deliberately slices a page:
+                # the next run resumes at the first unprocessed result.
                 task["offset"] = next_offset
                 task["count"] = count
             else:
