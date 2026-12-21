@@ -10,10 +10,16 @@ permissions:
 
 jobs:
   dispatch_pages_deployment:
-    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
-      - name: Dispatch the normal verified Pages deployment
+      - name: Dispatch Pages deployment only after successful publication
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api "repos/${{ github.repository }}/actions/workflows/deploy.yml/dispatches" -f ref=main
+          PIPELINE_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          conclusion="$(gh run view "$PIPELINE_RUN_ID" --json conclusion --jq .conclusion)"
+          if [ "$conclusion" = "success" ]; then
+            gh workflow run deploy.yml --ref main
+          else
+            echo "Pipeline concluded $conclusion; no site deployment is needed."
+          fi
