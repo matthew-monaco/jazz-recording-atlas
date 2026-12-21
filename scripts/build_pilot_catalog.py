@@ -340,14 +340,23 @@ def main() -> None:
                     "pilot-original-release",
                     f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}",
                 )
+                original_date=str(original.get("release_date") or original["release_year"])
+                original_precision="day" if len(original_date)==10 else "year"
+                original_source_id=original.get("source_id","wikipedia")
+                original_source_url=original.get("source_url") or album["source_page"]
+                original_source_locator=original.get("source_locator","Original LP issue metadata")
+                original_confidence=original.get("confidence","medium")
+                original_status=original.get("status","candidate")
+                original_assertion_status="accepted" if original_status=="verified" else original_status
+                original_notes=original.get("notes") or "Original LP issue metadata; verify against primary issue documentation."
                 db.execute(
                     """INSERT OR IGNORE INTO release
                        (id,title,release_date,release_date_precision,country,label,catalog_number,format,
                         musicbrainz_release_id,notes)
-                       VALUES(?,?,?,'year',?,?,?,?,NULL,?)""",
+                       VALUES(?,?,?,?,?,?,?,?,NULL,?)""",
                     (original_release_id, original.get("title") or album["album"],
-                     str(original["release_year"]), original.get("country"), original.get("label"),
-                     original.get("catalog_number"), original.get("format"), original.get("notes")),
+                     original_date,original_precision,original.get("country"),original.get("label"),
+                     original.get("catalog_number"),original.get("format"),original_notes),
                 )
                 ref_credits=db.execute(
                     """SELECT artist_mbid,credited_name,artist_type,person_id,group_id,source_status,display_order
@@ -361,17 +370,18 @@ def main() -> None:
                                    f"{original_release_id}:{credit['artist_mbid']}:{credit['display_order']}"),
                          original_release_id,credit["artist_mbid"],credit["credited_name"],credit["artist_type"],
                          credit["person_id"],credit["group_id"],credit["source_status"],credit["display_order"]))
-                for field_name,value in (("original_release_year",str(original["release_year"])),
-                                         ("label",original.get("label")),
-                                         ("catalog_number",original.get("catalog_number"))):
+                original_fields=[("original_release_year",str(original["release_year"])),
+                                 ("release_date",original_date if original_date!=str(original["release_year"]) else None),
+                                 ("label",original.get("label")),("catalog_number",original.get("catalog_number"))]
+                for field_name,value in original_fields:
                     if not value: continue
                     db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                          source_locator,confidence,assertion_status,notes)
-                        VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
+                        VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
                         (stable_id("original-release-field",f"{original_release_id}:{field_name}"),
-                         "release",original_release_id,field_name,value,album["source_page"],
-                         "Original issue metadata",original.get("notes") or "From the original album article and discography evidence."))
+                         "release",original_release_id,field_name,value,original_source_id,original_source_url,
+                         original_source_locator,original_confidence,original_assertion_status,original_notes))
             release_id = reference_release_id
             if actual_release_date:
                 db.execute(
@@ -443,17 +453,22 @@ def main() -> None:
                          (recording or {}).get("length") or ((row or {}).get("track") or {}).get("length")))
                     original_year=str(original["release_year"])
                     db.execute("""UPDATE recording SET
-                        earliest_release_date=CASE WHEN earliest_release_date IS NULL OR substr(earliest_release_date,1,4)>? THEN ? ELSE earliest_release_date END,
-                        earliest_release_precision=CASE WHEN earliest_release_date IS NULL OR substr(earliest_release_date,1,4)>? THEN 'year' ELSE earliest_release_precision END
-                        WHERE id=?""",(original_year,original_year,original_year,rid))
+                        earliest_release_date=CASE WHEN earliest_release_date IS NULL OR substr(earliest_release_date,1,4)>?
+                            OR (substr(earliest_release_date,1,4)=? AND earliest_release_precision='year' AND ?='day')
+                            THEN ? ELSE earliest_release_date END,
+                        earliest_release_precision=CASE WHEN earliest_release_date IS NULL OR substr(earliest_release_date,1,4)>?
+                            OR (substr(earliest_release_date,1,4)=? AND earliest_release_precision='year' AND ?='day')
+                            THEN ? ELSE earliest_release_precision END
+                        WHERE id=?""",
+                        (original_year,original_year,original_precision,original_date,
+                         original_year,original_year,original_precision,original_precision,rid))
                     db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                          source_locator,confidence,assertion_status,notes)
-                        VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
-                        (stable_id("original-earliest-release",f"{rid}:{original_year}"),
-                         "recording",rid,"earliest_release_date",original_year,album["source_page"],
-                         "Original LP issue metadata",
-                         original.get("notes") or "Candidate earliest issue year from original-release metadata; verify against primary issue documentation."))
+                        VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                        (stable_id("original-earliest-release",f"{rid}:{original_date}"),
+                         "recording",rid,"earliest_release_date",original_date,original_source_id,original_source_url,
+                         original_source_locator,original_confidence,original_assertion_status,original_notes))
                     db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                          source_locator,confidence,assertion_status,notes)
@@ -463,7 +478,7 @@ def main() -> None:
                          json.dumps({"title":expected_title,"position":expected_index,"recordingId":rid},ensure_ascii=False),
                          album["source_page"],f"Original LP track {expected_index}",
                          "Tracklist entry for the original LP; recording identity is provisional unless separately verified."))
-                if row is not None:
+                if row is not None and not original_release_id:
                     release_id_for_track = stable_id("release", str(release["id"]))
                     db.execute("""UPDATE release_track SET recording_id=?,track_title=?
                         WHERE release_id=? AND disc_number=? AND track_number=? AND recording_id IS NULL""",
