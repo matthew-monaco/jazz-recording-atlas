@@ -199,6 +199,16 @@ def main():
                 duration_ok = duration is None or candidate_duration is None or abs(int(duration)-int(candidate_duration)) <= 15000
                 if artist_ok and duration_ok:
                     compatible.append(item)
+            # When a release contains alternate takes with the same title,
+            # use the original album's track number to select the corresponding
+            # position in the Spotify album program (e.g. Waltz for Debby).
+            if len(compatible) > 1:
+                at_original_position = [
+                    item for embed_position, item in enumerate(candidates, start=1)
+                    if embed_position == position and item in compatible
+                ]
+                if len(at_original_position) == 1:
+                    compatible = at_original_position
             if len(compatible) == 1:
                 item = compatible[0]
                 track_id = item["id"]
