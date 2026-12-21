@@ -507,7 +507,7 @@ def main() -> None:
                          json.dumps({"title":expected_title,"position":expected_index,"recordingId":rid},ensure_ascii=False),
                          album["source_page"],f"Original LP track {expected_index}",
                          "Tracklist entry for the original LP; recording identity is provisional unless separately verified."))
-                if row is not None and not original_release_id:
+                if row is not None and not provisional:
                     release_id_for_track = stable_id("release", str(release["id"]))
                     db.execute("""UPDATE release_track SET recording_id=?,track_title=?
                         WHERE release_id=? AND disc_number=? AND track_number=? AND recording_id IS NULL""",
