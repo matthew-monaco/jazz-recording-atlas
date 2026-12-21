@@ -55,6 +55,7 @@ class TestPilotTrackSessionHelpers(unittest.TestCase):
         self.assertTrue(person_applies_to_track(person, "Russian Lullaby"))
         self.assertFalse(person_applies_to_track(person, "Blue Skies"))
         self.assertTrue(person_applies_to_track({"name": "Ruby Braff"}, "Blue Skies"))
+        self.assertFalse(person_applies_to_track({"name": "ensemble member", "applies_to_tracks": []}, "Part 3"))
 
 
 if __name__ == "__main__":
