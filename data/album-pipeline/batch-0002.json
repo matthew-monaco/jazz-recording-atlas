@@ -61,21 +61,24 @@
       "album": "The Incredible Jazz Guitar of Wes Montgomery",
       "artist": "Wes Montgomery",
       "release_year": 1960,
-      "musicbrainz_release_is_original": true,
+      "musicbrainz_release_is_original": false,
       "original_release": {
         "country": "US",
         "release_year": 1960,
         "label": "Riverside",
         "catalog_number": "RLP 12-320",
         "format": "12\" Vinyl",
-        "source_id": "musicbrainz-riverside-rlp-12-320",
-        "source_name": "MusicBrainz — original Riverside RLP 12-320 release",
-        "source_type": "database",
-        "source_url": "https://musicbrainz.org/release/cb0596fc-0d8a-496b-95d8-89035284c990",
-        "attribution_text": "MusicBrainz release record for the original US Riverside LP.",
-        "notes": "Exact original catalog number, country, year, label, and 12-inch vinyl format; Mr. Walker is an explicitly documented title variant."
+        "source_id": "jazzmusicarchives-wes-montgomery",
+        "source_name": "Jazz Music Archives — The Incredible Jazz Guitar of Wes Montgomery",
+        "source_type": "discography",
+        "source_url": "https://www.jazzmusicarchives.com/album/wes-montgomery/the-incredible-jazz-guitar-of-wes-montgomery",
+        "attribution_text": "Jazz Music Archives original Riverside RLP 12-320 track listing, durations, and personnel.",
+        "notes": "Original US Riverside RLP 12-320, 1960. The pinned MusicBrainz entry is retained as a reference; its missing Mister Walker recording row is represented by a source-backed provisional identity.",
+        "source_locator": "Original Riverside RLP 12-320 track listing and line-up",
+        "confidence": "high",
+        "status": "accepted"
       },
-      "source_page": "https://musicbrainz.org/release/cb0596fc-0d8a-496b-95d8-89035284c990",
+      "source_page": "https://www.jazzmusicarchives.com/album/wes-montgomery/the-incredible-jazz-guitar-of-wes-montgomery",
       "musicbrainz_release_note": "Original US Riverside LP, RLP 12-320; eight-track original program.",
       "spotify_album_id": "0WZHSs8O3aVte1d0MOUZla",
       "tracks": [
@@ -93,6 +96,76 @@
         "Mister Walker": [
           "Mr. Walker"
         ]
+      },
+      "musicbrainz_unlisted_track_overrides": {
+        "Mister Walker": {
+          "source_id": "jazzmusicarchives-wes-montgomery",
+          "source_name": "Jazz Music Archives — The Incredible Jazz Guitar of Wes Montgomery",
+          "source_type": "discography",
+          "source_url": "https://www.jazzmusicarchives.com/album/wes-montgomery/the-incredible-jazz-guitar-of-wes-montgomery",
+          "attribution_text": "Jazz Music Archives original Riverside RLP 12-320 track listing, durations, and personnel.",
+          "source_locator": "Original Riverside RLP 12-320, Side B track 3 (track 7 of 8)",
+          "track_number": 7,
+          "duration_ms": 268000,
+          "confidence": "high",
+          "status": "accepted",
+          "notes": "Mister Walker is present at original LP track position 7; MusicBrainz has no recording-level row for this slot. Preserve as a provisional local identity rather than inventing an MBID."
+        }
+      },
+      "duration_overrides": {
+        "Mister Walker": {
+          "source_id": "jazzmusicarchives-wes-montgomery",
+          "source_name": "Jazz Music Archives — The Incredible Jazz Guitar of Wes Montgomery",
+          "source_type": "discography",
+          "source_url": "https://www.jazzmusicarchives.com/album/wes-montgomery/the-incredible-jazz-guitar-of-wes-montgomery",
+          "attribution_text": "Jazz Music Archives original Riverside RLP 12-320 track listing, durations, and personnel.",
+          "source_locator": "Track 7 — Mister Walker, 4:28",
+          "duration_ms": 268000,
+          "notes": "Original-program duration from the Riverside/OJC track listing."
+        }
+      },
+      "composer_overrides": {
+        "Mister Walker": {
+          "source_id": "jazzmusicarchives-wes-montgomery",
+          "source_name": "Jazz Music Archives — The Incredible Jazz Guitar of Wes Montgomery",
+          "source_type": "discography",
+          "source_url": "https://www.jazzmusicarchives.com/album/wes-montgomery/the-incredible-jazz-guitar-of-wes-montgomery",
+          "attribution_text": "Jazz Music Archives original Riverside RLP 12-320 track listing, durations, and personnel.",
+          "source_locator": "Track 7 — Mister Walker, composer credit",
+          "composer": "Wes Montgomery",
+          "role": "composer",
+          "notes": "Composer credit for the original LP track."
+        }
+      },
+      "session_personnel_by_track": {
+        "Mister Walker": {
+          "source_id": "jazzmusicarchives-wes-montgomery",
+          "source_name": "Jazz Music Archives — The Incredible Jazz Guitar of Wes Montgomery",
+          "source_type": "discography",
+          "source_url": "https://www.jazzmusicarchives.com/album/wes-montgomery/the-incredible-jazz-guitar-of-wes-montgomery",
+          "attribution_text": "Jazz Music Archives original Riverside RLP 12-320 track listing, durations, and personnel.",
+          "source_locator": "Original Riverside RLP 12-320 track listing and line-up",
+          "session_description": "Recorded in New York City, January 26 and 28, 1960.",
+          "attribution": "Jazz Music Archives album line-up for the original Riverside recording.",
+          "personnel": [
+            {
+              "name": "Wes Montgomery",
+              "instrument": "guitar"
+            },
+            {
+              "name": "Tommy Flanagan",
+              "instrument": "piano"
+            },
+            {
+              "name": "Percy Heath",
+              "instrument": "bass"
+            },
+            {
+              "name": "Albert Heath",
+              "instrument": "drums"
+            }
+          ]
+        }
       }
     },
     {
