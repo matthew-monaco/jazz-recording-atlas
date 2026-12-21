@@ -44,6 +44,8 @@ def norm(value: str | None) -> str:
 def release_title_matches(release: dict[str, Any], album: dict[str, Any]) -> bool:
     accepted = {norm(album["album"])}
     accepted.update(norm(x) for x in album.get("musicbrainz_title_aliases", []))
+    accepted.update(norm(x) for x in album.get("musicbrainz_release_title_aliases", []))
+    accepted.update(norm(x) for x in album.get("release_title_aliases", []))
     return norm(release.get("title")) in accepted
 
 
