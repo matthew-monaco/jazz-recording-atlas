@@ -100,24 +100,134 @@ def personnel_lines(wikitext):
 
 def mb_person(db, session, name, pause):
     existing=db.execute("SELECT id,musicbrainz_id FROM person WHERE lower(canonical_name)=lower(?)",(name,)).fetchone()
-    if existing: return existing[0], existing[1]
-    time.sleep(pause)
-    try:
-        response=session.get(MB+"/artist/",params={"query":f'artist:"{name}"',"limit":10,"fmt":"json"},timeout=45)
-        response.raise_for_status()
-        matches=[a for a in response.json().get("artists",[]) if norm(a.get("name"))==norm(name)]
-    except requests.RequestException as exc:
-        print(f"MusicBrainz person lookup deferred for {name}: {exc}")
-        return None, None
-    ids={a.get("id") for a in matches if a.get("id")}
-    if len(ids)!=1: return None, None
-    artist=next(a for a in matches if a.get("id") in ids)
-    mbid=artist["id"]; pid=stable_id("person",mbid)
-    db.execute("INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",(pid,artist.get("name") or name,mbid))
-    db.execute("""INSERT OR IGNORE INTO external_identifier
-        (id,entity_type,entity_id,namespace,external_id,source_id)
-        VALUES(?,?,?,?,?,?)""",(stable_id("person-xid",mbid),"person",pid,"musicbrainz-artist",mbid,SOURCE_ID))
+    mbid=existing["musicbrainz_id"] if existing else None
+    if not mbid:
+        try:
+            time.sleep(pause)
+            response=session.get(MB+"/artist/",params={"query":f'artist:"{name}"',"limit":10,"fmt":"json"},timeout=45)
+            response.raise_for_status()
+            matches=[a for a in response.json().get("artists",[]) if norm(a.get("name"))==norm(name)]
+            ids={a.get("id") for a in matches if a.get("id")}
+            if len(ids)==1: mbid=next(iter(ids))
+        except requests.RequestException as exc:
+            print(f"MusicBrainz person lookup deferred for {name}: {exc}")
+    if existing:
+        pid=existing["id"]
+    elif mbid:
+        pid=stable_id("person",mbid)
+        db.execute("INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",(pid,name,mbid))
+    else:
+        pid=stable_id("person","wikipedia:"+norm(name))
+        db.execute("INSERT OR IGNORE INTO person(id,canonical_name) VALUES(?,?)",(pid,name))
+    if mbid:
+        db.execute("UPDATE person SET musicbrainz_id=COALESCE(musicbrainz_id,?) WHERE id=?",(mbid,pid))
+        db.execute("""INSERT OR IGNORE INTO external_identifier
+            (id,entity_type,entity_id,namespace,external_id,source_id)
+            VALUES(?,?,?,?,?,?)""",
+            (stable_id("person-xid",mbid),"person",pid,"musicbrainz-artist",mbid,SOURCE_ID))
     return pid,mbid
+
+def parse_iso_date(month, day, year):
+    from datetime import datetime
+    try:
+        return datetime.strptime(f"{month} {day}, {year}","%B %d, %Y").date().isoformat()
+    except ValueError:
+        return None
+
+def personnel_section_groups(wikitext):
+    code=mwparserfromhell.parse(wikitext)
+    groups=[]
+    for section in code.get_sections(include_lead=False,include_headings=True):
+        headings=section.filter_headings()
+        if not headings or "personnel" not in clean(headings[0].title).casefold(): continue
+        scope=None; rows=[]
+        def flush():
+            nonlocal rows,scope
+            if not rows: return
+            date_pattern=re.compile(r"(?:[A-Z][a-z]+,\s*)?([A-Z][a-z]+)\s+(\d{1,2}),\s*(\d{4})\s*\((?:Tracks?|tracks?)\s*([^)]+)\)")
+            matches=list(date_pattern.finditer(scope or ""))
+            if matches:
+                for match in matches:
+                    track_numbers=sorted({int(x) for x in re.findall(r"\d+",match.group(4))})
+                    groups.append({"scope":scope,"date":parse_iso_date(match.group(1),match.group(2),match.group(3)),
+                                   "track_numbers":track_numbers,"track_titles":[],"personnel":list(rows),
+                                   "locator":"Personnel section; "+scope})
+            else:
+                groups.append({"scope":scope,"date":None,"track_numbers":[],"track_titles":[],
+                               "personnel":list(rows),"locator":"Personnel section"+(": "+scope if scope else "")})
+            rows=[]
+        for line in str(section).splitlines():
+            stripped=line.strip()
+            if stripped.startswith(("*","#",";",":")):
+                value=clean(stripped.lstrip("*#;: "))
+                value=re.sub(r"\[\d+\]","",value).strip()
+                match=re.match(r"^(.{2,90}?)\s*[–—-]\s*(.{2,100})$",value)
+                if not match: continue
+                name,instrument=match.group(1).strip(" *"),match.group(2).strip()
+                terms=("trumpet","cornet","flugelhorn","saxophone","trombone","tuba","clarinet","flute","piccolo",
+                       "piano","organ","keyboard","guitar","bass","drum","percussion","vibraphone","marimba",
+                       "violin","viola","cello","harp","harmonica","banjo","mandolin","accordion","vocal","voice","strings")
+                if not any(term in instrument.casefold() for term in terms): continue
+                if any(x in instrument.casefold() for x in ("producer","engineer","photography","liner notes","mastering","reissue","design","artwork","supervision","coordination")): continue
+                scope_match=re.search(r"\s+(except on|on)\s+(.+)$",instrument,re.I)
+                applicability=(scope_match.group(1)+" "+scope_match.group(2)).strip() if scope_match else None
+                clean_instrument=instrument[:scope_match.start()].strip() if scope_match else instrument
+                rows.append({"name":name,"instrument":clean_instrument,"applicability":applicability,"raw":value})
+            else:
+                value=clean(stripped)
+                if value and re.search(r"\b(?:18|19|20)\d{2}\b",value) and re.search(r"\btracks?\b",value,re.I):
+                    flush(); scope=value
+        flush()
+    return groups
+
+def recording_section_groups(wikitext):
+    code=mwparserfromhell.parse(wikitext)
+    out=[]
+    for section in code.get_sections(include_lead=False,include_headings=True):
+        headings=section.filter_headings()
+        if not headings or clean(headings[0].title).casefold()!="recording": continue
+        value=clean(str(section))
+        pattern=re.compile(r"On\s+([A-Z][a-z]+\s+\d{1,2},\s+\d{4}),\s+the tracks\s+(.+?)\s+were recorded",re.I)
+        for match in pattern.finditer(value):
+            date_text=match.group(1)
+            from datetime import datetime
+            try: date=datetime.strptime(date_text,"%B %d, %Y").date().isoformat()
+            except ValueError: continue
+            titles=re.findall(r'["“]([^"”]+)["”]',match.group(2))
+            if titles: out.append({"date":date,"track_titles":titles,"track_numbers":[],"personnel":[],"locator":"Recording section; "+date_text})
+    return out
+
+def applies_to_track(entry, track_title):
+    applicability=(entry.get("applicability") or "").strip()
+    if not applicability: return True
+    titles=[norm(x) for x in re.findall(r'["“]([^"”]+)["”]',applicability)]
+    if applicability.casefold().startswith("except on"):
+        return norm(track_title) not in titles
+    if applicability.casefold().startswith("on "):
+        return norm(track_title) in titles
+    return True
+
+def insert_track_credit(db, recording_id, person_id, person_name, instrument, source_url, locator, session_id):
+    if not person_id: return False
+    credit_id=stable_id("recording-credit",f"{recording_id}:{person_id}:performer:{person_name}")
+    role_note=f"Session-inherited: {instrument}"
+    db.execute("""INSERT OR IGNORE INTO recording_credit
+        (id,recording_id,person_id,credit_type,credited_as,role_note,source_status,display_order)
+        VALUES(?,?,?,'performer',?,?,'candidate',100)""",
+        (credit_id,recording_id,person_id,person_name,role_note))
+    instrument_id=stable_id("instrument",norm(instrument))
+    db.execute("INSERT OR IGNORE INTO instrument(id,name) VALUES(?,?)",(instrument_id,instrument))
+    db.execute("INSERT OR IGNORE INTO recording_credit_instrument(credit_id,instrument_id) VALUES(?,?)",
+               (credit_id,instrument_id))
+    db.execute("""INSERT OR IGNORE INTO source_assertion
+        (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,source_locator,
+         confidence,assertion_status,notes)
+        VALUES(?,?,?,'session_inherited_performer',?,'wikipedia',?,?, 'medium','candidate',?)""",
+        (stable_id("session-inherited-performer",f"{recording_id}:{person_id}:{instrument}:{session_id}"),
+         "recording",recording_id,json.dumps({"name":person_name,"instrument":instrument},ensure_ascii=False),
+         source_url,locator,
+         "Track-level performer assignment derived from the cited session roster and explicit track/date association; candidate until independently corroborated."))
+    return True
 
 def main():
     p=argparse.ArgumentParser()
@@ -127,44 +237,53 @@ def main():
     p.add_argument("--pause",type=float,default=1.1)
     args=p.parse_args()
     manifest=json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-    wiki=requests.Session(); wiki.headers["User-Agent"]="JazzRecordingAtlas/0.2 (https://github.com/matthew-monaco/jazz-recording-atlas)"
-    mb=requests.Session(); mb.headers["User-Agent"]="JazzRecordingAtlas/0.2 (https://github.com/matthew-monaco/jazz-recording-atlas)"
-    report={"albums":[],"summary":{"pagesProcessed":0,"personnelEntries":0,"linkedReleaseTracks":0,"unlinkedTracks":0,"errors":[]}}
+    wiki=requests.Session(); wiki.headers["User-Agent"]="JazzRecordingAtlas/0.3 (https://github.com/matthew-monaco/jazz-recording-atlas)"
+    mb=requests.Session(); mb.headers["User-Agent"]="JazzRecordingAtlas/0.3 (https://github.com/matthew-monaco/jazz-recording-atlas)"
+    report={"albums":[],"summary":{"pagesProcessed":0,"personnelEntries":0,"sessionGroups":0,
+        "linkedReleaseTracks":0,"trackLevelCredits":0,"unlinkedTracks":0,"errors":[]}}
     with sqlite3.connect(args.db) as db:
         db.row_factory=sqlite3.Row
+        db.execute("PRAGMA foreign_keys=ON")
         db.executescript((ROOT/"data/schema.sql").read_text(encoding="utf-8"))
         db.execute("""INSERT OR IGNORE INTO source
             (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
             VALUES('wikipedia','Wikipedia album articles','publication','https://en.wikipedia.org/','CC BY-SA 4.0',
             'https://creativecommons.org/licenses/by-sa/4.0/','Wikipedia contributors; article revision retained.',
-            'Section-level personnel and recording metadata; album/session scope is preserved.')""")
+            'Section-level personnel, session and track mapping evidence; article revision and locator retained.')""")
+        db.execute("""INSERT OR IGNORE INTO source
+            (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
+            VALUES('time-out-booklet','Time Out 50th Anniversary booklet','booklet',?,NULL,NULL,
+            'Alfred Music Publishing; bibliographic source used for factual session dates.',
+            'Track-specific recording dates cross-checked against the album personnel roster.')""",
+            ("https://www.elargonauta.com/media/pdf/Muestra_86274_1.pdf",))
+        db.execute("""INSERT OR IGNORE INTO source
+            (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
+            VALUES('jazzdisco','Jazzdisco sessionographies','discography',?,NULL,NULL,
+            'Jazzdisco; sessionography reference.',
+            'Van Gelder Studio session date, personnel, takes and original issue references.')""",
+            ("https://www.jazzdisco.org/van-gelder-studio/discography-1958/",))
         for album in manifest["albums"]:
-            item={"album":album["album"],"page":album["source_page"],"personnel":[],"linkedTracks":0,"unlinkedTracks":[],"status":"ok"}
+            item={"album":album["album"],"page":album["source_page"],"personnel":[],"sessions":[],
+                  "linkedTracks":0,"trackLevelCredits":0,"unlinkedTracks":[],"status":"ok"}
             try:
                 title=unquote(album["source_page"].split("/wiki/")[-1]).replace("_"," ")
                 page,rev,wikitext=fetch_page(wiki,title)
                 roster,locators=personnel_lines(wikitext)
+                p_groups=personnel_section_groups(wikitext)
                 item.update({"pageTitle":page.get("title"),"pageId":page.get("pageid"),"revisionId":rev.get("revid"),
                              "revisionTimestamp":rev.get("timestamp"),"personnelSectionLocators":locators,
                              "personnel":roster})
                 report["summary"]["pagesProcessed"]+=1
                 report["summary"]["personnelEntries"]+=len(roster)
+
                 if album.get("original_release"):
                     original=album["original_release"]
                     release_id=stable_id("pilot-original-release",
                         f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}")
-                    exists=db.execute("SELECT id FROM release WHERE id=?",(release_id,)).fetchone()
-                    if not exists: release_id=None
                 else:
                     pinned_mbid=album.get("musicbrainz_release_id")
-                    if pinned_mbid:
-                        candidates=db.execute("SELECT id FROM release WHERE musicbrainz_release_id=?",(pinned_mbid,)).fetchall()
-                        release_id=candidates[0]["id"] if len(candidates)==1 else None
-                    else:
-                        rows=db.execute("SELECT id,title,release_date FROM release").fetchall()
-                        candidates=[r for r in rows if norm(r["title"])==norm(album["album"]) and
-                                    (not r["release_date"] or str(r["release_date"])[:4]==str(album["release_year"]))]
-                        release_id=candidates[0]["id"] if len(candidates)==1 else None
+                    candidates=db.execute("SELECT id FROM release WHERE musicbrainz_release_id=?",(pinned_mbid,)).fetchall() if pinned_mbid else []
+                    release_id=candidates[0]["id"] if len(candidates)==1 else None
                 recorded=None; studio=None; label=None; producer=None
                 for template in mwparserfromhell.parse(wikitext).filter_templates(recursive=True):
                     if norm(str(template.name)) in ("infobox album","infobox musical album"):
@@ -174,87 +293,166 @@ def main():
                             elif key in ("studio","studios"): studio=clean(param.value)
                             elif key in ("label","labels"): label=clean(param.value)
                             elif key=="producer": producer=clean(param.value)
-                session_id=stable_id("wikipedia-session",f"{page['pageid']}:{rev['revid']}")
-                session_date,date_precision=parse_recorded_period(recorded)
-                location=("Hackensack, New Jersey" if album["album"]=="Moanin'" else
-                          "New York City" if studio and "New York" in studio else None)
-                db.execute("""INSERT OR IGNORE INTO recording_session
-                    (id,source_id,source_url,source_locator,leader,session_date,session_date_precision,
-                     location,venue,label,personnel_raw,notes_raw,report_metadata,confidence,review_status)
-                    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'medium','candidate')""",
-                    (session_id,"wikipedia",page.get("canonicalurl") or album["source_page"],
-                     "Personnel section; album/session scope",album["artist"],session_date,date_precision,
-                     location,studio,label,json.dumps(roster,ensure_ascii=False),
-                     json.dumps([{"recordedText":recorded,"studio":studio,"producer":producer}],ensure_ascii=False),
-                     json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"]},ensure_ascii=False)))
-                for order,entry in enumerate(roster,1):
-                    try:
+                if not release_id: raise RuntimeError("Could not resolve the approved original/reference release row.")
+                tracks=db.execute("""SELECT id,recording_id,track_title,disc_number,track_number
+                    FROM release_track WHERE release_id=? ORDER BY disc_number,track_number""",(release_id,)).fetchall()
+                expected_titles={norm(x):x for x in album["tracks"]}
+
+                # Build the smallest session groups supported by explicit source mappings.
+                groups=[]
+                if album.get("track_session_map"):
+                    source_info=album.get("track_session_source") or {}
+                    for mapped in album["track_session_map"]:
+                        groups.append({"date":mapped["date"],"track_titles":mapped["tracks"],"track_numbers":[],
+                            "personnel":roster,"locator":source_info.get("locator","Track/date mapping from cited booklet"),
+                            "date_source_id":source_info.get("source_id","time-out-booklet"),
+                            "date_source_url":source_info.get("url")})
+                else:
+                    rec_groups=recording_section_groups(wikitext)
+                    if rec_groups:
+                        for g in rec_groups:
+                            g["personnel"]=roster
+                            g["date_source_id"]="wikipedia"; g["date_source_url"]=page.get("canonicalurl") or album["source_page"]
+                            groups.append(g)
+                    else:
+                        explicit=[g for g in p_groups if g.get("track_numbers")]
+                        if explicit:
+                            for g in explicit:
+                                # Exclude alternate takes and expanded-edition track numbers outside the approved LP program.
+                                numbers=[n for n in g["track_numbers"] if 1 <= n <= len(album["tracks"])]
+                                if numbers:
+                                    groups.append({**g,"track_numbers":numbers,"date_source_id":"wikipedia",
+                                        "date_source_url":page.get("canonicalurl") or album["source_page"]})
+                        else:
+                            from datetime import datetime
+                            date_matches=re.findall(r"([A-Z][a-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?",recorded or "")
+                            year_match=re.search(r"\b(18|19|20)\d{2}\b",recorded or "")
+                            session_date=None; precision="unknown"
+                            if len(date_matches)==1 and date_matches[0][2]:
+                                session_date=parse_iso_date(date_matches[0][0],date_matches[0][1],date_matches[0][2]); precision="day"
+                            elif year_match:
+                                session_date=year_match.group(0); precision="year"
+                            groups.append({"date":session_date,"date_precision":precision,
+                                "track_titles":album["tracks"],"track_numbers":[],"personnel":roster,
+                                "locator":"Personnel section; album/session roster",
+                                "date_source_id":"wikipedia","date_source_url":page.get("canonicalurl") or album["source_page"]})
+                linked_recording_ids=set()
+                for group_index,group in enumerate(groups,1):
+                    group_roster=group.get("personnel") or roster
+                    if not group_roster: continue
+                    session_date=group.get("date")
+                    date_precision=group.get("date_precision") or ("day" if session_date and len(session_date)==10 else "year" if session_date else "unknown")
+                    session_id=stable_id("wikipedia-session",
+                        f"{page['pageid']}:{rev['revid']}:{session_date or 'undated'}:{group.get('locator','')}:{group_index}")
+                    source_url=page.get("canonicalurl") or album["source_page"]
+                    session_notes={"recordedText":recorded,"studio":studio,"producer":producer,
+                                   "scope":group.get("scope"),"trackTitles":group.get("track_titles"),
+                                   "trackNumbers":group.get("track_numbers"),"dateSource":group.get("date_source_url")}
+                    db.execute("""INSERT OR IGNORE INTO recording_session
+                        (id,source_id,source_url,source_locator,leader,session_date,session_date_precision,
+                         location,venue,label,personnel_raw,notes_raw,report_metadata,confidence,review_status)
+                        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'medium','candidate')""",
+                        (session_id,"wikipedia",source_url,group.get("locator","Personnel section"),
+                         album["artist"],session_date,date_precision,
+                         "Hackensack, New Jersey" if album["album"]=="Moanin'" else "New York City",
+                         studio,label,json.dumps(group_roster,ensure_ascii=False),
+                         json.dumps([session_notes],ensure_ascii=False),
+                         json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"],
+                                     "scope":group.get("scope")},ensure_ascii=False)))
+                    person_ids={}
+                    for order,entry in enumerate(group_roster,1):
                         pid,_=mb_person(db,mb,entry["name"],args.pause)
-                    except requests.RequestException as exc:
-                        pid=None
-                        item.setdefault("personResolutionErrors",[]).append(
-                            {"name":entry["name"],"error":f"{type(exc).__name__}: {exc}"})
-                    db.execute("""INSERT OR IGNORE INTO recording_session_personnel
-                        (id,session_id,person_id,person_name,instrument,applicability_text,source_status,display_order)
-                        VALUES(?,?,?,?,?,?,'candidate',?)""",
-                        (stable_id("session-personnel",f"{session_id}:{norm(entry['name'])}:{norm(entry['instrument'])}"),
-                         session_id,pid,entry["name"],entry["instrument"],entry.get("applicability"),order))
-                if release_id:
-                    tracks=db.execute("SELECT id,recording_id,track_title,disc_number,track_number FROM release_track WHERE release_id=?",(release_id,)).fetchall()
-                    expected_norm={norm(x) for x in album["tracks"]}
-                    for track in tracks:
-                        if norm(track["track_title"]) not in expected_norm: continue
+                        person_ids[norm(entry["name"])]=pid
+                        db.execute("""INSERT OR IGNORE INTO recording_session_personnel
+                            (id,session_id,person_id,person_name,instrument,applicability_text,source_status,display_order)
+                            VALUES(?,?,?,?,?,?,'candidate',?)""",
+                            (stable_id("session-personnel",f"{session_id}:{norm(entry['name'])}:{norm(entry['instrument'])}"),
+                             session_id,pid,entry["name"],entry["instrument"],entry.get("applicability"),order))
+
+                    if group.get("track_titles"):
+                        wanted={norm(x) for x in group["track_titles"]}
+                        matched_tracks=[t for t in tracks if norm(t["track_title"]) in wanted and norm(t["track_title"]) in expected_titles]
+                    elif group.get("track_numbers"):
+                        wanted=set(group["track_numbers"])
+                        matched_tracks=[t for t in tracks if t["disc_number"]==1 and t["track_number"] in wanted
+                                        and norm(t["track_title"]) in expected_titles]
+                    else:
+                        matched_tracks=[t for t in tracks if norm(t["track_title"]) in expected_titles]
+                    for track in matched_tracks:
                         if not track["recording_id"]: continue
+                        rid=track["recording_id"]; linked_recording_ids.add(rid)
+                        rationale=("Exact title/date association from the Wikipedia Recording section."
+                            if group.get("track_titles") else
+                            "Exact original-program track number in the Wikipedia Personnel section."
+                            if group.get("track_numbers") else
+                            "Original-program track belongs to the album's documented single session/roster.")
                         db.execute("""INSERT OR IGNORE INTO recording_session_track
                             (id,session_id,recording_id,source_track_title,track_position,source_locator,
                              match_status,match_rationale)
                             VALUES(?,?,?,?,?,?,'candidate',?)""",
-                            (stable_id("wiki-session-track",f"{session_id}:{track['id']}"),session_id,
-                             track["recording_id"],track["track_title"],f"{track['disc_number']}.{track['track_number']}",
-                             "Original album release tracklist",
-                             "Exact MusicBrainz release-track relationship; personnel remains session-scoped, not asserted as track-specific."))
-                        item["linkedTracks"]+=1
-                        if session_date:
+                            (stable_id("wiki-session-track",f"{session_id}:{track['id']}"),session_id,rid,
+                             track["track_title"],f"{track['disc_number']}.{track['track_number']}",
+                             group.get("locator","Original album tracklist"),rationale))
+                        if session_date and len(session_date)==10:
                             db.execute("""UPDATE recording SET
-                                recording_date=COALESCE(recording_date,?),
-                                recording_date_precision=CASE WHEN recording_date IS NULL THEN ? ELSE recording_date_precision END,
-                                recording_date_confidence=CASE WHEN recording_date IS NULL THEN 'medium' ELSE recording_date_confidence END
-                                WHERE id=?""",(session_date,date_precision,track["recording_id"]))
-                    linked_norm={norm(t["track_title"]) for t in tracks if t["recording_id"]}
-                    item["unlinkedTracks"]=[x for x in album["tracks"] if norm(x) not in linked_norm]
-                else:
-                    item["unlinkedTracks"]=album["tracks"][:]
-                if release_id and roster:
+                                recording_date=CASE WHEN recording_date IS NULL OR recording_date_precision='year' THEN ? ELSE recording_date END,
+                                recording_date_precision=CASE WHEN recording_date IS NULL OR recording_date_precision='year' THEN 'day' ELSE recording_date_precision END,
+                                recording_date_confidence=CASE WHEN recording_date IS NULL OR recording_date_precision='year' THEN 'medium' ELSE recording_date_confidence END
+                                WHERE id=?""",(session_date,rid))
+                            date_source_id=group.get("date_source_id","wikipedia")
+                            date_source_url=group.get("date_source_url") or source_url
+                            db.execute("""INSERT OR IGNORE INTO source_assertion
+                                (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,source_locator,
+                                 confidence,assertion_status,notes)
+                                VALUES(?, 'recording', ?, 'recording_date', ?, ?, ?, ?, 'medium','candidate',?)""",
+                                (stable_id("session-date-evidence",f"{rid}:{session_id}:{session_date}"),
+                                 rid,session_date,date_source_id,date_source_url,group.get("locator","Session track/date mapping"),
+                                 "Recording date attached through an explicit session-to-track source mapping."))
+                        for entry in group_roster:
+                            if not applies_to_track(entry,track["track_title"]): continue
+                            pid=person_ids.get(norm(entry["name"]))
+                            if insert_track_credit(db,rid,pid,entry["name"],entry["instrument"],source_url,
+                                                    group.get("locator","Personnel section"),session_id):
+                                item["trackLevelCredits"]+=1
+                    item["sessions"].append({"sessionId":session_id,"date":session_date,
+                        "datePrecision":date_precision,"trackTitles":[t["track_title"] for t in matched_tracks],
+                        "personnel":[{"name":x["name"],"instrument":x["instrument"],"applicability":x.get("applicability")} for x in group_roster],
+                        "sourceLocator":group.get("locator")})
+                    report["summary"]["sessionGroups"]+=1
+                if roster:
                     db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                          source_locator,confidence,assertion_status,notes)
                         VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
                         (stable_id("wiki-personnel-roster",f"{page['pageid']}:{rev['revid']}"),
                          "release",release_id,"personnel_roster",json.dumps(roster,ensure_ascii=False),
-                         page.get("canonicalurl") or album["source_page"],"Personnel section",
+                         source_url,"Personnel section",
                          json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"]},ensure_ascii=False)))
-                if release_id:
-                    if label:
-                        db.execute("UPDATE release SET label=COALESCE(label,?) WHERE id=?", (label,release_id))
-                    for field_name,value in (("recorded_period",recorded),("studio",studio),
-                                              ("producer",producer),("label",label)):
-                        if not value: continue
-                        db.execute("""INSERT OR IGNORE INTO source_assertion
-                            (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
-                             source_locator,confidence,assertion_status,notes)
-                            VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
-                            (stable_id("wiki-album-field",f"{page['pageid']}:{rev['revid']}:{field_name}"),
-                             "release",release_id,field_name,value,
-                             page.get("canonicalurl") or album["source_page"],
-                             "Album infobox",json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"]},ensure_ascii=False)))
+                if label: db.execute("UPDATE release SET label=COALESCE(label,?) WHERE id=?",(label,release_id))
+                for field_name,value in (("recorded_period",recorded),("studio",studio),("producer",producer),("label",label)):
+                    if not value: continue
+                    db.execute("""INSERT OR IGNORE INTO source_assertion
+                        (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                         source_locator,confidence,assertion_status,notes)
+                        VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
+                        (stable_id("wiki-album-field",f"{page['pageid']}:{rev['revid']}:{field_name}"),
+                         "release",release_id,field_name,value,source_url,"Album infobox",
+                         json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"]},ensure_ascii=False)))
+                expected_norm={norm(x) for x in album["tracks"]}
+                linked_norm={norm(t["track_title"]) for t in tracks if t["recording_id"] and norm(t["track_title"]) in expected_norm
+                             and t["recording_id"] in linked_recording_ids}
+                item["linkedTracks"]=len(linked_norm)
+                item["unlinkedTracks"]=[x for x in album["tracks"] if norm(x) not in linked_norm]
                 report["summary"]["linkedReleaseTracks"]+=item["linkedTracks"]
+                report["summary"]["trackLevelCredits"]+=item["trackLevelCredits"]
                 report["summary"]["unlinkedTracks"]+=len(item["unlinkedTracks"])
                 db.commit()
             except Exception as exc:
                 item["status"]="error"; item["error"]=f"{type(exc).__name__}: {exc}"
                 report["summary"]["errors"].append({"album":album["album"],"error":item["error"]})
             report["albums"].append(item)
-            print(f"{item['status'].upper()} {album['album']}: {len(item.get('personnel',[]))} personnel; {item['linkedTracks']} release-track links")
+            print(f"{item['status'].upper()} {album['album']}: {len(item.get('personnel',[]))} personnel; "
+                  f"{item['linkedTracks']} track links; {item['trackLevelCredits']} track credits")
     out=Path(args.report); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(report["summary"],ensure_ascii=False))
 
