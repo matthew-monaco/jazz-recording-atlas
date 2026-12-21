@@ -32,8 +32,9 @@ def resolve_person(db: sqlite3.Connection, name: str) -> str:
     return person_id
 
 def person_applies_to_track(person: dict, title: str) -> bool:
-    applies = person.get("applies_to_tracks")
-    return not applies or norm(title) in {norm(item) for item in applies}
+    if "applies_to_tracks" not in person:
+        return True
+    return norm(title) in {norm(item) for item in person.get("applies_to_tracks", [])}
 
 def split_instruments(value: str) -> list[str]:
     return [part.strip() for part in re.split(r"\s*(?:,|;|/|\band\b)\s*", str(value or ""), flags=re.I) if part.strip()]
