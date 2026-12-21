@@ -609,7 +609,10 @@ def main() -> None:
                 match_note = None
                 if recording and recording.get("id"):
                     try:
-                        identity_detail = lookup_entity(client, "recording", str(recording["id"]), "releases+artist-credits+work-rels+work-level-rels+artist-rels")
+                        identity_detail = lookup_entity(client, "recording", str(recording["id"]), "releases+artist-credits+work-rels+work-level-rels+artist-rels", optional=True)
+                        if "releases" not in identity_detail and album["album"] == "Moanin'" and norm(expected_title) == norm("Moanin'"):
+                            match_note = "Could not verify MusicBrainz release history for the Moanin' title track; kept the original-LP recording identity provisional."
+                            recording = None
                         live_titles = [str(x.get("title") or "") for x in identity_detail.get("releases", []) or []
                                        if live_release_title(x.get("title") or "")]
                         if live_titles:
