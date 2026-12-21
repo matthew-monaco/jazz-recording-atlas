@@ -1603,29 +1603,38 @@
     {
       "album": "Time Will Tell",
       "artist": "Paul Bley",
-      "finding": "Spotify track page for 'Burlesque' exposes all 11 original tracks and the same sequence as ECM 1537. ECM gives release date 1995 and recording date January 1994. This is strong album-level programme evidence, but does not expose all unique track IDs for import. Spotify's Burlesque track page lists all 11 album tracks, the full artist line-up, 1995 ECM ℗/© attribution, and sequence; it is direct album-programme evidence, though it does not expose all individual track IDs in search output.",
+      "finding": "MusicBrainz resolves the exact official ECM 1537 CD release (1995; 11 tracks; 1:07:12) with the complete original sequence, track durations, recording date January 1994 at Rainbow Studio, and per-track trio credits. Spotify's Burlesque page independently exposes the same 11-track sequence and 1995 ECM attribution. This gives a strong original-release identity; exact Spotify IDs for the other ten tracks remain open.",
       "source": "https://open.spotify.com/track/2W4LBShR6evQnA921NIHHp",
-      "status": "original_programme_verified_spotify_track_mapping_open",
-      "remaining": "Capture exact Spotify album URI and all 11 individual track IDs; compare other ECM editions.",
+      "status": "original_release_and_full_tracklist_verified_spotify_track_ids_partial",
+      "remaining": "Capture Spotify album URI and each of the 11 Spotify track IDs; check whether any later ECM edition contains extra recordings.",
       "sources": [
         "https://open.spotify.com/track/2W4LBShR6evQnA921NIHHp",
         "https://ecmrecords.com/product/time-will-tell-paul-bley-evan-parker-barre-phillips/",
-        "https://music.apple.com/us/album/time-will-tell/1444207620"
-      ]
+        "https://music.apple.com/us/album/time-will-tell/1444207620",
+        "https://musicbrainz.org/release/1c06d78b-43c1-40c9-9c9d-a6063159d18e"
+      ],
+      "musicbrainz_original_release_id": "1c06d78b-43c1-40c9-9c9d-a6063159d18e"
     },
     {
       "album": "After Midnight",
       "artist": "Nat King Cole",
-      "finding": "The original Capitol W-782 programme is 12 tracks. Capitol's 1999 Complete Session adds six recordings from the same 1956 sessions: five previously unreleased master performances ('I Was a Little Too Lonely', 'You Can Depend on Me', 'What Is There to Say', 'Two Loves Have I', 'Candy') plus an alternate take of 'You're Looking at Me'. A later 22-track Complete After Midnight Sessions edition includes the 17 recordings from those four sessions plus four separate quartet-session bonus performances ('Don't Blame Me', 'It Could Happen to You', 'I Surrender Dear', 'Little Girl'). These four are extra recordings on that edition but are not part of the original album sessions. Spotify candidate 30S26T1LJHuWoMl8xb6Wl4 matches the 12-track original programme only. Fresh Spotify search confirms the 12-track Spotify album candidate 30S26T1LJHuWoMl8xb6Wl4, and a separate 22-track Spotify compilation 4LUiF4ujuvWnBpyhBBxhGe. The 22-track compilation has original album's 12 tracks followed by ten bonus tracks, including the four quartet-session titles; its listing/label is a 2011 compilation, not the original album. Do not assign this 22-track compilation as the canonical original edition.",
+      "finding": "MusicBrainz identifies the original 1956 Capitol 12-inch vinyl release (SM-11796) as a 12-track album. It separately identifies the 1999 Capitol Jazz 'After Midnight: The Complete Session' CD (catalogue 5166154) as an 18-track edition: the original 12 plus five additional master performances from the same 1956 sessions and one alternate take of 'You're Looking at Me'. The later 22-track Spotify compilation 4LUiF4ujuvWnBpyhBBxhGe adds four quartet-session recordings beyond those 18; it is a compilation/reissue presentation, not the original album. Spotify's 12-track candidate 30S26T1LJHuWoMl8xb6Wl4 matches the original programme sequence.",
       "source": "https://open.spotify.com/embed/album/30S26T1LJHuWoMl8xb6Wl4",
-      "status": "original_and_expanded_editions_verified",
-      "remaining": "The Spotify album candidates establish a 12-track original-programme listing and a distinct 22-track compilation, but exact per-track Spotify IDs and the six 1999 Capitol additions still need edition-specific resolution.",
+      "status": "original_and_expanded_release_identities_verified",
+      "remaining": "Use exact MBIDs to ingest original 12-track release and 1999 18-track expansion, then link the six extra recordings to their 1999 release appearance and the four quartet tracks only to the later 22-track compilation. Resolve Spotify track IDs without conflating the three edition identities.",
       "sources": [
         "https://www.allmusic.com/album/release/after-midnight-mr0001355539",
         "https://www.elusivedisc.com/nat-king-cole-after-midnight-the-complete-session-cd/",
         "https://propermusic.com/products/natkingcole-thecompleteaftermidnightsessions",
         "https://open.spotify.com/embed/album/30S26T1LJHuWoMl8xb6Wl4",
-        "https://open.spotify.com/album/4LUiF4ujuvWnBpyhBBxhGe"
+        "https://open.spotify.com/album/4LUiF4ujuvWnBpyhBBxhGe",
+        "https://musicbrainz.org/release/ca97bae2-ab27-4a69-b043-da1eda2973eb",
+        "https://musicbrainz.org/release/e97a8a47-e4b0-3487-b8f3-50e235b21883",
+        "https://musicbrainz.org/label/abea2d3e-eabf-4480-ab24-9382dd642c73?page=14"
+      ],
+      "musicbrainz_original_release_id": "ca97bae2-ab27-4a69-b043-da1eda2973eb",
+      "musicbrainz_expanded_release_ids": [
+        "e97a8a47-e4b0-3487-b8f3-50e235b21883"
       ]
     },
     {
