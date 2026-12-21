@@ -149,21 +149,25 @@ jobs:
       - name: Commit playback-ready pilot only when all 25 tracks are matched
         if: success()
         run: |
-          python - <<'PY'
+          if python - <<'PY'
           import json
           from pathlib import Path
           rows = json.loads(Path("artifacts/pilot-recordings.json").read_text(encoding="utf-8"))
           unmatched = [r["title"] for r in rows if (r.get("spotify") or {}).get("status") != "matched" or not (r.get("spotify") or {}).get("trackId")]
           if unmatched:
               print("Not committing incomplete playback data. Tracks still requiring a reliable match:", ", ".join(unmatched))
-              raise SystemExit(0)
+              raise SystemExit(1)
           PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/catalog-shards src/data.ts data/spotify-matches.json
-          if git diff --cached --quiet; then
-            echo "Playback data is unchanged."
+          then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/catalog-shards src/data.ts data/spotify-matches.json
+            if git diff --cached --quiet; then
+              echo "Playback data is unchanged."
+            else
+              git commit -m "Add Spotify playback IDs to four-album pilot"
+              git push origin HEAD:${{ github.event.pull_request.head.ref }}
+            fi
           else
-            git commit -m "Add Spotify playback IDs to four-album pilot"
-            git push origin HEAD:${{ github.event.pull_request.head.ref }}
+            echo "Incomplete matching report uploaded; published shard left unchanged."
           fi
