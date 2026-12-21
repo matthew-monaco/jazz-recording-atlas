@@ -7584,7 +7584,7 @@
           "title": "The Eminent Jay Jay Johnson, Volume 1",
           "artist": "J.J. Johnson",
           "country": "United States",
-          "year": 1956,
+          "year": 1955,
           "label": "Blue Note",
           "catalog_number": "BLP 1505",
           "stereo_catalog_number": "BST 81505",
@@ -7595,44 +7595,85 @@
             "https://store.bluenote.com/products/j-j-johnson-the-eminent-jay-jay-johnson-volume-1-lp-blue-note-classic-vinyl-series",
             "https://www.jazzcodex.com/albums/j-j-johnson-the-eminent-jay-jay-johnson-volume-1/"
           ],
-          "note": "Original US mono Blue Note BLP 1505; stereo counterpart BST 81505. Some databases label the release 1955, while the specialist catalog identifies the 12-inch BLP 1505 commercial issue as 1956 (the underlying performances were first issued on 10-inch BLP 5028/5057 in 1953–54). Preserve the 12-inch compilation identity and distinguish recording dates from release date."
+          "note": "Original US mono Blue Note BLP 1505; stereo counterpart BST 81505. Some databases label the release 1955, while the specialist catalog identifies the 12-inch BLP 1505 commercial issue as 1956 (the underlying performances were first issued on 10-inch BLP 5028/5057 in 1953–54). Preserve the 12-inch compilation identity and distinguish recording dates from release date. Commercial issue year remains disputed: AllMusic/Musicbase/JazzCodex report 1955, while the JazzDisco catalog lists the 12-inch BLP 1505 as 1956. Resolve this before pinning the exact release year."
         },
         "original_programme": {
           "count": 10,
           "source": "https://www.musicbase.net/the-eminent-jay-jay-johnson-volume-1-08wfxf3",
           "tracks": [
             {
-              "title": "Turnpike"
+              "title": "Turnpike",
+              "composer": "J.J. Johnson",
+              "session_date": "1953-06-22",
+              "reference_duration": "4:20",
+              "duration_status": "reissue_reference_only"
             },
             {
-              "title": "Lover Man"
+              "title": "Lover Man",
+              "composer": "Jimmy Davis; Ram Ramirez; James Sherman",
+              "session_date": "1953-06-22",
+              "reference_duration": "3:55",
+              "duration_status": "reissue_reference_only"
             },
             {
-              "title": "Get Happy"
+              "title": "Get Happy",
+              "composer": "Harold Arlen; Ted Koehler",
+              "session_date": "1953-06-22",
+              "reference_duration": "4:50",
+              "duration_status": "reissue_reference_only"
             },
             {
-              "title": "Sketch 1"
+              "title": "Sketch 1",
+              "composer": "John Lewis",
+              "session_date": "1953-06-22",
+              "reference_duration": "4:25",
+              "duration_status": "reissue_reference_only"
             },
             {
-              "title": "Capri"
+              "title": "Capri",
+              "composer": "Ray Evans; Jay Livingston",
+              "session_date": "1953-06-22",
+              "reference_duration": "3:39",
+              "duration_status": "reissue_reference_only"
             },
             {
-              "title": "Jay"
+              "title": "Jay",
+              "composer": "J.J. Johnson",
+              "session_date": "1954-09-24",
+              "reference_duration": "3:44",
+              "duration_status": "reissue_reference_only"
             },
             {
-              "title": "Old Devil Moon"
+              "title": "Old Devil Moon",
+              "composer": "Burton Lane; E. Y. Harburg",
+              "session_date": "1954-09-24",
+              "reference_duration": "3:53",
+              "duration_status": "reissue_reference_only"
             },
             {
-              "title": "It's You Or No One"
+              "title": "It's You or No One",
+              "composer": "Sammy Cahn; Jule Styne",
+              "session_date": "1954-09-24",
+              "reference_duration": "4:07",
+              "duration_status": "reissue_reference_only"
             },
             {
-              "title": "Too Marvelous For Words"
+              "title": "Too Marvelous for Words",
+              "composer": "Johnny Mercer; Richard A. Whiting",
+              "session_date": "1954-09-24",
+              "reference_duration": "3:36",
+              "duration_status": "reissue_reference_only"
             },
             {
-              "title": "Coffee Pot"
+              "title": "Coffee Pot",
+              "composer": "J.J. Johnson",
+              "session_date": "1954-09-24",
+              "reference_duration": "4:10",
+              "duration_status": "reissue_reference_only"
             }
           ],
-          "note": "The ten-track BLP 1505 programme combines two distinct sessions: A1–A5 recorded June 22, 1953; B1–B5 recorded September 24, 1954. Do not use the alternate takes or extra tracks from later CD reissues."
+          "note": "The ten-track BLP 1505 programme combines two distinct sessions: A1–A5 recorded June 22, 1953; B1–B5 recorded September 24, 1954. Do not use the alternate takes or extra tracks from later CD reissues. Composer credits and session assignments from the previous research pass are retained. The listed reference timings come from the 2022 Blue Note Classic reissue page and are not accepted as original BLP 1505 LP durations; the duration gate remains blocked.",
+          "reference_duration_source": "https://store.bluenote.com/products/j-j-johnson-the-eminent-jay-jay-johnson-volume-1-lp-blue-note-classic-vinyl-series"
         },
         "personnel": {
           "source": "https://www.musicbase.net/the-eminent-jay-jay-johnson-volume-1-08wfxf3",
@@ -7692,9 +7733,10 @@
         "blockers": [
           "Verify all ten original BLP 1505 track durations from original-edition evidence; do not borrow timings from the 2022 reissue or expanded CD.",
           "Pin the exact original BLP 1505 MusicBrainz release, if present; the surfaced MB candidate is a later CD transfer.",
-          "Verify the exact Spotify album and ten unique track IDs against the original ten-track LP programme."
+          "Verify the exact Spotify album and ten unique track IDs against the original ten-track LP programme.",
+          "Resolve the 1955 versus 1956 original BLP 1505 commercial issue-year discrepancy."
         ],
-        "next_action": "Find original-edition track timings and exact original MusicBrainz/Spotify identities before creating any runnable manifest."
+        "next_action": "Resolve the original commercial issue year and original-LP timings, then pin exact original MusicBrainz and Spotify identities."
       }
     },
     {
@@ -8766,16 +8808,16 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 125,
+    "research_required": 126,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 5,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 37,
+    "researched_spotify_album_lookup": 36,
     "deferred_bulk_research_strategy": 13,
     "researched_blocked_duration_validation": 3,
     "researched_blocked_spotify_track_identity": 2
   },
-  "nextCandidatePosition": 76,
+  "nextCandidatePosition": 77,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
