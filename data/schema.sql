@@ -216,3 +216,31 @@ CREATE TABLE IF NOT EXISTS recording_session_personnel (
 );
 CREATE INDEX IF NOT EXISTS idx_session_personnel_session
  ON recording_session_personnel(session_id,display_order);
+
+
+-- A release family groups one original programme with documented later editions.
+-- Membership is explicit and evidence-backed; matching titles alone never establish a family.
+CREATE TABLE IF NOT EXISTS release_family (
+ id TEXT PRIMARY KEY,
+ title TEXT NOT NULL,
+ original_release_id TEXT NOT NULL REFERENCES release(id),
+ review_status TEXT NOT NULL DEFAULT 'candidate'
+   CHECK(review_status IN('verified','candidate','disputed')),
+ notes TEXT,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS release_family_member (
+ family_id TEXT NOT NULL REFERENCES release_family(id) ON DELETE CASCADE,
+ release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,
+ edition_type TEXT NOT NULL DEFAULT 'reissue'
+   CHECK(edition_type IN('original','reissue','remaster','expanded','anniversary','compilation','other')),
+ review_status TEXT NOT NULL DEFAULT 'candidate'
+   CHECK(review_status IN('verified','candidate','disputed')),
+ source_id TEXT REFERENCES source(id),
+ source_url TEXT,
+ source_locator TEXT,
+ notes TEXT,
+ PRIMARY KEY(family_id,release_id)
+);
+CREATE INDEX IF NOT EXISTS idx_release_family_original ON release_family(original_release_id);
+CREATE INDEX IF NOT EXISTS idx_release_family_member_release ON release_family_member(release_id,review_status);
