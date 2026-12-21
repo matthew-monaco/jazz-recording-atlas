@@ -16,7 +16,7 @@ permissions:
   contents: write
 concurrency:
   group: next-four-albums-pilot
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   metadata_then_spotify:
     if: github.event_name == 'push' && github.ref == 'refs/heads/feat/next-four-albums-pilot'
