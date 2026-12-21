@@ -62,69 +62,77 @@ def import_manifest_duration_override(
 
 def import_manifest_composer_override(
     db: sqlite3.Connection, recording_id: str, album: dict[str, Any],
-    track_title: str, override: dict[str, Any],
+    track_title: str, override: dict[str, Any] | list[dict[str, Any]],
 ) -> None:
-    """Import a track-specific composer assertion with explicit external provenance."""
-    composer = str(override["composer"]).strip()
-    composer_mbid = str(override["composer_musicbrainz_id"]).strip()
-    source_id = str(override["source_id"]).strip()
-    source_name = str(override["source_name"]).strip()
-    source_url = str(override["source_url"]).strip()
-    source_locator = str(override["source_locator"]).strip()
-    if not all((composer, composer_mbid, source_id, source_name, source_url, source_locator)):
-        raise ValueError(f"{album['album']} / {track_title}: incomplete composer override provenance")
-
-    source_type = str(override.get("source_type") or "publication")
-    if source_type not in {"database", "discography", "publication", "label_catalog", "official_site", "other"}:
-        source_type = "publication"
-    db.execute(
-        """INSERT OR IGNORE INTO source
-           (id,name,source_type,url,attribution_text,notes)
-           VALUES(?,?,?,?,?,?)""",
-        (source_id, source_name, source_type,
-         source_url, str(override.get("attribution_text") or source_name),
-         str(override.get("source_notes") or "Track-specific composer evidence supplied in the approved album manifest.")),
-    )
-    person_id = stable_id("person", composer_mbid)
-    db.execute(
-        "INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",
-        (person_id, composer, composer_mbid),
-    )
-    db.execute(
-        """INSERT OR IGNORE INTO external_identifier
-           (id,entity_type,entity_id,namespace,external_id,source_id)
-           VALUES(?,?,?,?,?,?)""",
-        (stable_id("person-xid", composer_mbid), "person", person_id,
-         "musicbrainz-artist", composer_mbid, SOURCE_ID),
-    )
+    """Import track-specific composer/lyricist assertions with explicit provenance."""
+    overrides = override if isinstance(override, list) else [override]
     work_id = stable_id("manifest-work", f"{album['album']}:{track_title}")
     db.execute(
         """INSERT OR IGNORE INTO musical_work(id,canonical_title,work_type,notes)
            VALUES(?,?,?,?)""",
         (work_id, track_title, "composition",
-         f"Track-specific work record sourced from {source_name}; no MusicBrainz work ID asserted."),
+         f"Track-specific work record sourced from the approved album manifest; no MusicBrainz work ID asserted."),
     )
     db.execute(
         """INSERT OR IGNORE INTO recording_work(recording_id,work_id,work_order,relationship)
            VALUES(?,?,1,'performance')""",
         (recording_id, work_id),
     )
-    db.execute(
-        """INSERT OR IGNORE INTO work_credit(id,work_id,person_id,role,source_status)
-           VALUES(?,?,?,'composer','verified')""",
-        (stable_id("work-credit", f"{work_id}:{person_id}:composer"),
-         work_id, person_id),
-    )
-    db.execute(
-        """INSERT OR IGNORE INTO source_assertion
-           (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
-            source_locator,confidence,assertion_status,notes)
-           VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
-        (stable_id("composer-override", f"{work_id}:{person_id}"),
-         "work", work_id, "composer", composer, source_id, source_url,
-         source_locator, "high", "accepted",
-         str(override.get("notes") or "Explicit track-specific composer credit; accepted for this recording only.")),
-    )
+
+    for item in overrides:
+        person_name = str(item.get("composer") or item.get("person") or item.get("name") or "").strip()
+        person_mbid = str(item.get("composer_musicbrainz_id") or item.get("musicbrainz_id") or "").strip()
+        role = str(item.get("role") or "composer").strip().casefold()
+        source_id = str(item.get("source_id") or "").strip()
+        source_name = str(item.get("source_name") or "").strip()
+        source_url = str(item.get("source_url") or "").strip()
+        source_locator = str(item.get("source_locator") or "").strip()
+        if role not in {"composer", "lyricist"}:
+            raise ValueError(f"{album['album']} / {track_title}: unsupported work-credit role {role!r}")
+        if not all((person_name, source_id, source_name, source_url, source_locator)):
+            raise ValueError(f"{album['album']} / {track_title}: incomplete work-credit provenance")
+
+        source_type = str(item.get("source_type") or "publication")
+        if source_type not in {"database", "discography", "publication", "label_catalog", "official_site", "other"}:
+            source_type = "publication"
+        db.execute(
+            """INSERT OR IGNORE INTO source
+               (id,name,source_type,url,attribution_text,notes)
+               VALUES(?,?,?,?,?,?)""",
+            (source_id, source_name, source_type, source_url,
+             str(item.get("attribution_text") or source_name),
+             str(item.get("source_notes") or "Track-specific work-credit evidence supplied in the approved album manifest.")),
+        )
+
+        person_id = stable_id("person", person_mbid) if person_mbid else stable_id("person-name", norm(person_name))
+        db.execute(
+            "INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",
+            (person_id, person_name, person_mbid or None),
+        )
+        if person_mbid:
+            db.execute(
+                """INSERT OR IGNORE INTO external_identifier
+                   (id,entity_type,entity_id,namespace,external_id,source_id)
+                   VALUES(?,?,?,?,?,?)""",
+                (stable_id("person-xid", person_mbid), "person", person_id,
+                 "musicbrainz-artist", person_mbid, SOURCE_ID),
+            )
+        db.execute(
+            """INSERT OR IGNORE INTO work_credit(id,work_id,person_id,role,source_status)
+               VALUES(?,?,?,?, 'verified')""",
+            (stable_id("work-credit", f"{work_id}:{person_id}:{role}"),
+             work_id, person_id, role),
+        )
+        db.execute(
+            """INSERT OR IGNORE INTO source_assertion
+               (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                source_locator,confidence,assertion_status,notes)
+               VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+            (stable_id("work-credit-override", f"{work_id}:{person_id}:{role}"),
+             "work", work_id, role, person_name, source_id, source_url,
+             source_locator, "high", "accepted",
+             str(item.get("notes") or f"Explicit track-specific {role} credit; accepted for this recording only.")),
+        )
 
 
 def live_release_title(title):
