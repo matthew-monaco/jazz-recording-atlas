@@ -124,6 +124,94 @@ def import_recording_artist_credits(db: sqlite3.Connection, recording_id: str, c
     return imported
 
 
+
+def recording_personnel_relationship_entries(recording: dict[str, Any]) -> list[dict[str, Any]]:
+    """Extract only explicit recording-level artist relationships; never use album artist credits as personnel."""
+    entries=[]
+    accepted={"performer","vocal","instrument","instrumental","guest performer"}
+    for relation in recording.get("relations",[]) or []:
+        if relation.get("target-type")!="artist":
+            continue
+        artist=relation.get("artist") or {}
+        if not artist.get("id") or not artist.get("name"):
+            continue
+        role=str(relation.get("type") or "").casefold()
+        if role not in accepted:
+            continue
+        attributes=relation.get("attributes") or []
+        if isinstance(attributes,dict):
+            attributes=list(attributes.values())
+        instruments=[]
+        for attribute in attributes:
+            if isinstance(attribute,str):
+                instruments.append(attribute)
+            elif isinstance(attribute,dict):
+                name=attribute.get("type") or attribute.get("name") or attribute.get("value")
+                if name: instruments.append(str(name))
+        for key in ("attribute-values","attribute-credits"):
+            values=relation.get(key) or {}
+            if isinstance(values,dict):
+                for value in values.values():
+                    if isinstance(value,str): instruments.append(value)
+                    elif isinstance(value,list): instruments.extend(str(v) for v in value if isinstance(v,str))
+        entries.append({
+            "artist_mbid":str(artist["id"]),
+            "name":str(artist["name"]),
+            "artist_type":str(artist.get("type") or "").casefold(),
+            "role":role,
+            "instruments":list(dict.fromkeys(x.strip() for x in instruments if x and x.strip())),
+            "credited_as":relation.get("credited-as"),
+        })
+    return entries
+
+
+def import_recording_personnel_relationships(db: sqlite3.Connection, recording_id: str,
+                                             recording_data: dict[str, Any]) -> int:
+    """Persist explicit MusicBrainz recording-level performer/instrument relationships as candidates."""
+    imported=0
+    for order,entry in enumerate(recording_personnel_relationship_entries(recording_data),start=1):
+        if entry["artist_type"]!="person":
+            continue
+        person_id=stable_id("person",entry["artist_mbid"])
+        db.execute("""INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id)
+                      VALUES(?,?,?)""",(person_id,entry["name"],entry["artist_mbid"]))
+        db.execute("""INSERT OR IGNORE INTO external_identifier
+                      (id,entity_type,entity_id,namespace,external_id,source_id)
+                      VALUES(?,?,?,?,?,?)""",
+                   (stable_id("person-xid",entry["artist_mbid"]),"person",person_id,
+                    "musicbrainz-artist",entry["artist_mbid"],SOURCE_ID))
+        role_note="MusicBrainz recording-level relationship: "+entry["role"]
+        if entry["instruments"]:
+            role_note+="; attributes: "+", ".join(entry["instruments"])
+        credit_id=stable_id("recording-credit",f"{recording_id}:{entry['artist_mbid']}:performer")
+        db.execute("""INSERT OR IGNORE INTO recording_credit
+                      (id,recording_id,person_id,credit_type,credited_as,role_note,source_status,display_order)
+                      VALUES(?,?,?,'performer',?,?,'candidate',?)""",
+                   (credit_id,recording_id,person_id,entry.get("credited_as"),role_note,order))
+        for instrument_name in entry["instruments"]:
+            instrument_id=stable_id("instrument",norm_instrument(instrument_name))
+            db.execute("""INSERT OR IGNORE INTO instrument(id,name,family) VALUES(?,?,NULL)""",
+                       (instrument_id,instrument_name))
+            db.execute("""INSERT OR IGNORE INTO recording_credit_instrument(credit_id,instrument_id)
+                          VALUES(?,?)""",(credit_id,instrument_id))
+        db.execute("""INSERT OR IGNORE INTO source_assertion
+                      (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                       source_locator,confidence,assertion_status,notes)
+                      VALUES(?,?,?,?,?,?,?,?, 'medium','candidate',?)""",
+                   (stable_id("musicbrainz-personnel-assertion",f"{recording_id}:{entry['artist_mbid']}:{order}"),
+                    "recording",recording_id,"personnel",
+                    json.dumps(entry,ensure_ascii=False),SOURCE_ID,
+                    f"https://musicbrainz.org/recording/{recording_data.get('id','')}",
+                    f"Recording-level relationship {order}",
+                    "Explicit MusicBrainz recording-level performer relationship; candidate pending source review."))
+        imported+=1
+    return imported
+
+
+def norm_instrument(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+"," ",value.casefold()).strip()
+
+
 def work_relationship_entries(recording: dict[str, Any]) -> list[dict[str, Any]]:
     """Extract linked compositions and their writer relationships from a recording browse result."""
     entries: list[dict[str, Any]] = []
