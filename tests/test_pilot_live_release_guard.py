@@ -5,7 +5,7 @@ from scripts.build_pilot_catalog import live_release_title
 
 class TestLiveReleaseGuard(unittest.TestCase):
     def test_detects_known_live_release_titles(self):
-        self.assertTrue(live_release_title("Jazz on a Summer's Day"))
+        self.assertFalse(live_release_title("Jazz on a Summer's Day"))  # 1992 compilation title, not proof of a live performance
         self.assertTrue(live_release_title("Live at the Village Vanguard"))
         self.assertTrue(live_release_title("Newport Jazz Festival 1958"))
 
