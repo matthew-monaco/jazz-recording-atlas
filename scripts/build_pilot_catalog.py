@@ -120,7 +120,11 @@ def lookup_entity(client: MusicBrainzClient, entity: str, mbid: str, includes: s
                         return {"id": mbid}
                     response.raise_for_status()
                 retry_after = client._retry_after(response)
-                delay = retry_after if retry_after is not None else min(5.0, 2.0 ** attempt)
+                # Required release lookups deserve the same long backoff as the
+                # shared MusicBrainz client. A sustained 503 should fail closed,
+                # but avoid exhausting retries in a short burst during an outage.
+                retry_cap = 5.0 if optional else 60.0
+                delay = retry_after if retry_after is not None else min(retry_cap, 2.0 ** attempt)
                 time.sleep(max(client.pause, delay) + random.uniform(0, 0.25))
                 continue
             response.raise_for_status()
