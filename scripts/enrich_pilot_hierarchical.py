@@ -676,14 +676,19 @@ def main():
                                  "accepted" if duration_source.get("status")=="verified" else "candidate",
                                  duration_source.get("notes","Recording duration sourced from a cited release listing.")))
                 # Explicit work/composer credits from the label's own track-by-track album notes.
-                if album.get("track_composers"):
+                credit_maps=[]
+                for track_title,names in album.get("track_composers",{}).items():
+                    credit_maps.append((track_title,names,"composer"))
+                for track_title,names in album.get("track_lyricists",{}).items():
+                    credit_maps.append((track_title,names,"lyricist"))
+                if credit_maps:
                     composer_source=album.get("composer_source") or {}
                     composer_source_id=composer_source.get("source_id","wikipedia")
                     composer_source_url=composer_source.get("url") or page.get("canonicalurl") or album["source_page"]
                     composer_status=composer_source.get("status","candidate")
                     composer_assertion_status="accepted" if composer_status=="verified" else composer_status
                     composer_confidence=composer_source.get("confidence","medium")
-                    for track_title,composer_names in album["track_composers"].items():
+                    for track_title,credit_names,credit_role in credit_maps:
                         target_tracks=[t for t in tracks if norm(t["track_title"])==norm(track_title) and t["recording_id"]]
                         for target in target_tracks:
                             rid=target["recording_id"]
@@ -698,29 +703,30 @@ def main():
                                 work_id=stable_id("work","local-composition:"+norm(track_title))
                                 db.execute("""INSERT OR IGNORE INTO musical_work(id,canonical_title,work_type,notes)
                                     VALUES(?,?,'composition',?)""",
-                                    (work_id,track_title,"Composition identity sourced from official Blue Note track-by-track album notes."))
+                                    (work_id,track_title,"Work identity sourced from official Blue Note track-by-track album notes."))
                             db.execute("""INSERT OR IGNORE INTO recording_work(recording_id,work_id,work_order,relationship)
                                 VALUES(?,?,1,'performance')""",(rid,work_id))
-                            for composer_name in composer_names:
+                            for credit_name in credit_names:
                                 try:
-                                    composer_id,_=mb_person(db,mb,composer_name,args.pause)
+                                    credit_person_id,_=mb_person(db,mb,credit_name,args.pause)
                                 except requests.RequestException as exc:
-                                    composer_id=None
+                                    credit_person_id=None
                                     item.setdefault("personResolutionErrors",[]).append(
-                                        {"name":composer_name,"error":f"{type(exc).__name__}: {exc}"})
-                                if composer_id:
+                                        {"name":credit_name,"error":f"{type(exc).__name__}: {exc}"})
+                                if credit_person_id:
                                     db.execute("""INSERT OR IGNORE INTO work_credit(id,work_id,person_id,role,source_status)
-                                        VALUES(?,?,?,'composer',?)""",
-                                        (stable_id("work-composer",f"{work_id}:{composer_id}"),work_id,composer_id,composer_status))
+                                        VALUES(?,?,?,?,?)""",
+                                        (stable_id("work-credit",f"{work_id}:{credit_person_id}:{credit_role}"),
+                                         work_id,credit_person_id,credit_role,composer_status))
                                 db.execute("""INSERT OR IGNORE INTO source_assertion
                                     (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                                      source_locator,confidence,assertion_status,notes)
-                                    VALUES(?,?,?,'composer',?,?,?,?,?,?,?)""",
-                                    (stable_id("composer-source",f"{work_id}:{composer_name}:{composer_source_id}"),
-                                     "work",work_id,composer_name,composer_source_id,composer_source_url,
+                                    VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                                    (stable_id("work-credit-source",f"{work_id}:{credit_name}:{composer_source_id}:{credit_role}"),
+                                     "work",work_id,credit_role,credit_name,composer_source_id,composer_source_url,
                                      composer_source.get("locator","Track-by-track composition credits"),
                                      composer_confidence,composer_assertion_status,
-                                     "Composer attribution stated in the record label's official album feature."))
+                                     f"{credit_role.title()} attribution stated in the record label's official album feature."))
                 if roster:
                     roster_source_id=specialist_session.get("source_id") if specialist_session else (
                         album.get("track_session_source",{}).get("personnel_source_id") or
