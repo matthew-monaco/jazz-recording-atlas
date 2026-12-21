@@ -185,12 +185,56 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
             print(f"Retaining pinned MusicBrainz release {pinned_id} for {title} as a partial-format reference only: {coverage}/{len(expected)} original-program tracks; canonical original LP will be represented separately from explicit manifest metadata.")
             return detail
         print(f"Rejecting pinned MusicBrainz release {pinned_id} for {title}: title={pinned_title_ok}, artist={pinned_artist_ok}, year={pinned_year_ok}, track coverage={coverage}/{len(expected)}; searching for a complete original-program release instead.")
-    result = client.get("release", {
-        "query": f'release:"{title}"',
-        "limit": 100,
-    })
+    # Resolve the album-level composition of editions first. MusicBrainz
+    # recommends search -> MBID -> lookup/browse; browsing a release-group
+    # avoids relying on a title-only release search and gives us the complete
+    # edition set (including results beyond the 25-item lookup include limit).
     candidates = []
-    for hit in result.get("releases", []) or []:
+    group_result = client.get("release-group", {
+        "query": f'releasegroup:"{title}" AND artist:"{artist}"',
+        "limit": 25,
+    })
+    groups = group_result.get("release-groups") or group_result.get("release_groups") or []
+    exact_groups = [
+        group for group in groups
+        if norm(group.get("title")) == norm(title)
+        and artist_credit_matches(group.get("artist-credit") or [], artist)
+    ]
+    for group in exact_groups:
+        offset = 0
+        total = None
+        while offset < 500:
+            page = client.get("release", {
+                "release-group": str(group["id"]),
+                "limit": 100,
+                "offset": offset,
+                "inc": "artist-credits",
+            })
+            releases = page.get("releases") or []
+            if not releases:
+                break
+            for hit in releases:
+                if norm(hit.get("title")) != norm(title):
+                    continue
+                if not artist_credit_matches(hit.get("artist-credit") or [], artist):
+                    continue
+                hit_year = str(hit.get("date") or "")[:4]
+                if hit_year and hit_year != str(album["release_year"]):
+                    continue
+                candidates.append(hit)
+            total = page.get("release-count", total)
+            offset += len(releases)
+            if len(releases) < 100 or (total is not None and offset >= int(total)):
+                break
+    # Fall back to the release search index if the release-group browse has
+    # no usable exact-title edition. This is still followed by exact lookup.
+    if not candidates:
+        result = client.get("release", {
+            "query": f'release:"{title}" AND artist:"{artist}"',
+            "limit": 100,
+        })
+        candidates = []
+        for hit in result.get("releases", []) or []:
         if norm(hit.get("title")) != norm(title):
             continue
         names = release_artist_names(hit.get("artist-credit") or [])
