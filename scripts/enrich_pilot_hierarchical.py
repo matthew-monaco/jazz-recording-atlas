@@ -460,13 +460,12 @@ def main():
                     date_precision=group.get("date_precision") or ("day" if session_date and len(session_date)==10 else "year" if session_date else "unknown")
                     session_id=stable_id("wikipedia-session",
                         f"{page['pageid']}:{rev['revid']}:{session_date or 'undated'}:{group.get('locator','')}:{group_index}")
-                    source_url=page.get("canonicalurl") or album["source_page"]
                     source_id=group.get("source_id","wikipedia")
-                source_url=group.get("source_url") or page.get("canonicalurl") or album["source_page"]
-                session_notes={"recordedText":recorded,"studio":group.get("venue") or studio,
-                               "producer":group.get("producer") or producer,"scope":group.get("scope"),
-                               "trackTitles":group.get("track_titles"),"trackNumbers":group.get("track_numbers"),
-                               "dateSource":group.get("date_source_url"),"specialistFields":group.get("release_assertions")}
+                    source_url=group.get("source_url") or page.get("canonicalurl") or album["source_page"]
+                    session_notes={"recordedText":recorded,"studio":group.get("venue") or studio,
+                                   "producer":group.get("producer") or producer,"scope":group.get("scope"),
+                                   "trackTitles":group.get("track_titles"),"trackNumbers":group.get("track_numbers"),
+                                   "dateSource":group.get("date_source_url"),"specialistFields":group.get("release_assertions")}
                     db.execute("""INSERT OR IGNORE INTO recording_session
                         (id,source_id,source_url,source_locator,leader,session_date,session_date_precision,
                          location,venue,label,personnel_raw,notes_raw,report_metadata,confidence,review_status)
@@ -478,7 +477,7 @@ def main():
                          json.dumps([session_notes],ensure_ascii=False),
                          json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"],
                                      "scope":group.get("scope"),"sourceId":source_id},ensure_ascii=False),
-                         group.get("confidence","medium"),group.get("review_status","candidate")))
+                         group.get("confidence","medium"),group.get("review_status","verified" if group.get("match_status")=="verified" else "candidate")))
                     person_ids={}
                     for order,entry in enumerate(group_roster,1):
                         try:
@@ -527,16 +526,18 @@ def main():
                                 recording_date_precision=CASE WHEN recording_date IS NULL OR recording_date_precision='year' THEN 'day' ELSE recording_date_precision END,
                                 recording_date_confidence=CASE WHEN recording_date IS NULL OR recording_date_precision='year' THEN ? ELSE recording_date_confidence END
                                 WHERE id=?""",(session_date,group.get("confidence","medium"),rid))
-                            date_source_id=group.get("date_source_id","wikipedia")
+                            date_source_id=group.get("date_source_id",source_id)
                             date_source_url=group.get("date_source_url") or source_url
+                            date_source_confidence=group.get("date_source_confidence",group.get("confidence","medium"))
+                            date_source_status=group.get("date_source_status",group.get("match_status","candidate"))
                             db.execute("""INSERT OR IGNORE INTO source_assertion
                                 (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,source_locator,
                                  confidence,assertion_status,notes)
                                 VALUES(?, 'recording', ?, 'recording_date', ?, ?, ?, ?, ?, ?, ?)""",
                                 (stable_id("session-date-evidence",f"{rid}:{session_id}:{session_date}"),
                                  rid,session_date,date_source_id,date_source_url,group.get("locator","Session track/date mapping"),
-                                 group.get("date_source_confidence","medium"),
-                                 "accepted" if group.get("date_source_status")=="verified" else "candidate",
+                                 date_source_confidence,
+                                 "accepted" if date_source_status=="verified" else "candidate",
                                  "Recording date attached through an explicit session-to-track source mapping."))
                         for entry in group_roster:
                             if not applies_to_track(entry,track["track_title"]): continue
