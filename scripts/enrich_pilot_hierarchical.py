@@ -472,14 +472,19 @@ def main():
                                 "locator":source_info.get("locator","Track/date mapping from cited source"),
                                 "date_source_id":source_info.get("date_source_id",source_info.get("source_id","time-out-booklet")),
                                 "date_source_url":source_info.get("date_source_url") or source_info.get("url"),
-                                "source_id":source_info.get("personnel_source_id") or source_info.get("source_id","wikipedia"),
-                                "source_url":source_info.get("personnel_source_url") or source_info.get("url") or page.get("canonicalurl") or album["source_page"],
+                                "source_id":(source_info.get("source_id","wikipedia") if mapped.get("personnel") else
+                                    source_info.get("personnel_source_id") or source_info.get("source_id","wikipedia")),
+                                "source_url":(source_info.get("url") if mapped.get("personnel") else
+                                    source_info.get("personnel_source_url") or source_info.get("url") or page.get("canonicalurl") or album["source_page"]),
                                 "date_source_confidence":source_info.get("date_source_confidence",source_info.get("confidence","medium")),
                                 "date_source_status":source_info.get("date_source_status",source_info.get("match_status","candidate")),
                                 "match_status":source_info.get("match_status","candidate"),
                                 "match_rationale":"Cited booklet or official source explicitly maps original-program track titles to session dates.",
                                 "confidence":source_info.get("confidence","medium"),
-                                "personnel_status":source_info.get("personnel_status",source_info.get("match_status","candidate")),
+                                "personnel_status":(source_info.get("match_status","candidate") if mapped.get("personnel") else
+                                    source_info.get("personnel_status",source_info.get("match_status","candidate"))),
+                                "personnel_confidence":(source_info.get("confidence","medium") if mapped.get("personnel") else
+                                    source_info.get("personnel_confidence",source_info.get("confidence","medium"))),
                                 "review_status":source_info.get("review_status",
                                     "verified" if source_info.get("match_status")=="verified" and
                                     source_info.get("personnel_status",source_info.get("match_status"))=="verified" else "candidate")})
