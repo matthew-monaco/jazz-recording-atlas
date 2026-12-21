@@ -12,6 +12,7 @@ from scripts.ingest_musicbrainz import (
     import_artist_work_relationships, import_recording_identifiers,
     spotify_track_ids_from_recording, import_recording_spotify_links,
     recording_personnel_relationship_entries, import_recording_personnel_relationships,
+    recording_session_relationship_entries, import_recording_session_relationships,
 )
 
 
@@ -47,6 +48,35 @@ class MusicBrainzIngestionTests(unittest.TestCase):
         self.assertEqual([entry["entityType"] for entry in entries], ["person", "group", "unknown", "person"])
         self.assertEqual(normalize_artist_type("Orchestra"), "group")
         self.assertEqual(normalize_artist_type("Person"), "person")
+
+    def test_musicbrainz_recorded_at_relationship_supplies_candidate_session_date(self):
+        recording_data = {"id": "recording-mbid", "relations": [
+            {"type": "recorded at", "target-type": "place", "begin": "1958-10-30",
+             "place": {"id": "place-mbid", "name": "Van Gelder Studio",
+                       "area": {"name": "Hackensack, New Jersey"}}},
+            {"type": "recording engineer", "target-type": "artist",
+             "artist": {"id": "rudy-mbid", "name": "Rudy van Gelder", "type": "Person"}},
+            {"type": "recorded at", "target-type": "place",
+             "place": {"id": "place-unknown", "name": "Unknown Studio"}},
+        ]}
+        entries = recording_session_relationship_entries(recording_data)
+        self.assertEqual(entries, [{
+            "date": "1958-10-30", "date_precision": "day", "relationship": "recorded at",
+            "target_type": "place", "venue": "Van Gelder Studio",
+            "location": "Hackensack, New Jersey", "target_id": "place-mbid",
+        }])
+        db = sqlite3.connect(":memory:")
+        db.executescript(open("data/schema.sql", encoding="utf-8").read())
+        register_source(db)
+        db.execute("INSERT INTO recording(id,canonical_title) VALUES(?,?)", ("rec", "Moanin'"))
+        self.assertEqual(import_recording_session_relationships(db, "rec", recording_data), 1)
+        self.assertEqual(db.execute(
+            "SELECT recording_date,recording_date_precision FROM recording WHERE id='rec'"
+        ).fetchone(), ("1958-10-30", "day"))
+        self.assertEqual(db.execute(
+            "SELECT COUNT(*) FROM source_assertion WHERE field_name='recording_date'"
+        ).fetchone()[0], 1)
+        db.close()
 
     def test_instrument_named_recording_relationships_become_track_personnel(self):
         recording_data = {"id": "recording-mbid", "relations": [
