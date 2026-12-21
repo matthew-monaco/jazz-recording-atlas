@@ -31,7 +31,8 @@
             },
             {
               "name": "Julian 'Cannonball' Adderley",
-              "instrument": "alto saxophone"
+              "instrument": "alto saxophone",
+              "applicability": "except on \"Blue in Green\""
             },
             {
               "name": "John Coltrane",
@@ -44,7 +45,8 @@
             },
             {
               "name": "Bill Evans",
-              "instrument": "piano"
+              "instrument": "piano",
+              "applicability": "except on \"Freddie Freeloader\""
             },
             {
               "name": "Paul Chambers",
@@ -69,7 +71,8 @@
             },
             {
               "name": "Julian 'Cannonball' Adderley",
-              "instrument": "alto saxophone"
+              "instrument": "alto saxophone",
+              "applicability": "except on \"Blue in Green\""
             },
             {
               "name": "John Coltrane",
@@ -93,9 +96,15 @@
       "track_session_source": {
         "source_id": "milesdavis_official",
         "url": "https://milesdavis.com/albums/kind-of-blue-legacy-edition/",
-        "locator": "Kind of Blue: Legacy Edition; original five-track program and key to recordings B/C; Musicians",
-        "personnel_source_id": "milesdavis_official",
-        "personnel_source_url": "https://milesdavis.com/albums/kind-of-blue-legacy-edition/"
+        "locator": "Legacy Edition; Key to recordings B/C and Musicians",
+        "match_status": "verified",
+        "date_source_status": "verified",
+        "date_source_confidence": "high",
+        "confidence": "high",
+        "personnel_source_id": "wikipedia",
+        "personnel_source_url": "https://en.wikipedia.org/wiki/Kind_of_Blue",
+        "personnel_status": "candidate",
+        "personnel_confidence": "medium"
       }
     },
     {
@@ -160,6 +169,7 @@
         "personnel_source_id": "wikipedia",
         "personnel_source_url": "https://en.wikipedia.org/wiki/Time_Out_(Dave_Brubeck_Quartet_album)",
         "personnel_status": "candidate",
+        "personnel_confidence": "medium",
         "match_status": "verified",
         "date_source_status": "verified",
         "date_source_confidence": "high",
