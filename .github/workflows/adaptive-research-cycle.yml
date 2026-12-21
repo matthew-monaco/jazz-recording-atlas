@@ -78,7 +78,7 @@ jobs:
                   f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}"
               )
               release = db.execute(
-                  "SELECT id,title,review_status FROM release WHERE id=?",
+                  "SELECT id,title,country,label,catalog_number,format,musicbrainz_release_id FROM release WHERE id=?",
                   (release_id,)
               ).fetchone()
               if not release:
@@ -94,7 +94,14 @@ jobs:
                   "expectedTracks": len(album["tracks"]),
                   "importedReleaseTracks": len(tracks),
                   "releaseTitle": release["title"],
-                  "releaseReviewStatus": release["review_status"],
+                  "releaseIdentitySourceStatus": original.get("status"),
+                  "releaseEditionMetadata": {
+                      "country": release["country"],
+                      "label": release["label"],
+                      "catalogNumber": release["catalog_number"],
+                      "format": release["format"],
+                      "musicbrainzReleaseId": release["musicbrainz_release_id"]
+                  },
                   "allTracksLinkedToRecording": not missing_recordings,
                   "missingRecordingLinks": missing_recordings,
                   "durationsPresent": sum(t["duration_ms"] is not None and t["duration_ms"] > 0 for t in tracks)
