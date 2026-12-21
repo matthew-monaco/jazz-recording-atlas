@@ -80,37 +80,86 @@ jobs:
           manifest = json.loads(Path("data/pilot-albums.json").read_text(encoding="utf-8"))
           headers = {"User-Agent": "JazzRecordingAtlas/0.3 (https://github.com/matthew-monaco/jazz-recording-atlas)", "Accept": "application/json"}
           session = requests.Session()
-          found, reports = {}, []
+          def get_json(url, params):
+              for attempt in range(7):
+                  try:
+                      response = session.get(url, params=params, headers=headers, timeout=45)
+                      if response.status_code in (429, 500, 502, 503, 504):
+                          if attempt == 6:
+                              response.raise_for_status()
+                          retry_after = response.headers.get("Retry-After", "")
+                          try:
+                              delay = max(1.1, float(retry_after)) if retry_after else min(60, 3 * (2 ** attempt))
+                          except ValueError:
+                              delay = min(60, 3 * (2 ** attempt))
+                          print(f"MusicBrainz HTTP {response.status_code}; retry {attempt+1}/6 in {delay:.1f}s")
+                          time.sleep(delay)
+                          continue
+                      response.raise_for_status()
+                      return response.json()
+                  except requests.RequestException:
+                      if attempt == 6:
+                          raise
+                      delay = min(60, 3 * (2 ** attempt))
+                      print(f"MusicBrainz request error; retry {attempt+1}/6 in {delay:.1f}s")
+                      time.sleep(delay)
+              raise RuntimeError("MusicBrainz retries exhausted")
+          found, reports, all_mbids = {}, [], []
           for album in manifest["albums"]:
               mbid = album["musicbrainz_release_id"]
-              response = session.get(f"https://musicbrainz.org/ws/2/release/{mbid}", params={"inc":"recordings+recording-level-rels+url-rels","fmt":"json"}, headers=headers, timeout=45)
-              response.raise_for_status()
-              payload = response.json()
+              payload = get_json(f"https://musicbrainz.org/ws/2/release/{mbid}", {"inc":"recordings+recording-level-rels+url-rels","fmt":"json"})
               links = []
               for medium in payload.get("media", []):
                   for track in medium.get("tracks", []):
                       recording = track.get("recording") or {}
                       rid = recording.get("id")
+                      if rid:
+                          all_mbids.append(rid)
                       for rel in recording.get("relations", []):
-                          resource = rel.get("url", {}).get("resource") or rel.get("target") or ""
+                          resource = (rel.get("url") or {}).get("resource") or rel.get("target") or ""
                           match = re.search(r"open\.spotify\.com/track/([A-Za-z0-9]{22})", resource)
                           if rid and match:
                               found[rid] = match.group(1)
                               links.append({"recordingMbid":rid,"trackId":match.group(1)})
               reports.append({"album":album["album"],"releaseMbid":mbid,"spotifyLinks":links})
               time.sleep(1.1)
+          # One URL-index batch query across every recording MBID in the four releases.
+          all_mbids = sorted(set(all_mbids))
+          batch_links = []
+          if all_mbids:
+              query = "targetid:(" + " OR ".join(all_mbids) + ") AND url:open.spotify.com/track"
+              urls = get_json("https://musicbrainz.org/ws/2/url", {"query":query,"fmt":"json","limit":100,"inc":"recording-rels"}).get("urls", [])
+              for entity in urls:
+                  resource = entity.get("resource", "")
+                  match = re.search(r"open\.spotify\.com/track/([A-Za-z0-9]{22})", resource)
+                  if not match:
+                      continue
+                  for relation in entity.get("relations", []):
+                      recording = relation.get("recording") or {}
+                      rid = recording.get("id")
+                      if not rid and relation.get("target-type") == "recording":
+                          target = relation.get("target", "")
+                          if re.fullmatch(r"[0-9a-fA-F-]{36}", target):
+                              rid = target
+                      if rid in all_mbids:
+                          found[rid] = match.group(1)
+                          batch_links.append({"recordingMbid":rid,"trackId":match.group(1)})
           db = sqlite3.connect("data/pilot-spotify.sqlite3")
+          cache_path = Path("data/spotify-matches.json")
+          cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {"schemaVersion":1,"matches":{}}
+          seeded = 0
           for mbid, track_id in found.items():
               row = db.execute("SELECT entity_id FROM external_identifier WHERE entity_type='recording' AND namespace='musicbrainz-recording' AND external_id=?", (mbid,)).fetchone()
-              if row:
-                  rid = row[0]
-                  cache_path = Path("data/spotify-matches.json")
-                  cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {"schemaVersion":1,"matches":{}}
-                  cache.setdefault("matches",{})[rid] = {"status":"matched","trackId":track_id,"uri":"spotify:track:"+track_id,"url":"https://open.spotify.com/track/"+track_id,"score":1.0,"matchedAt":datetime.now(timezone.utc).isoformat(),"query":"MusicBrainz recording-level Spotify URL relationship","notes":"Exact Spotify track URL linked to this MusicBrainz recording."}
-                  cache_path.write_text(json.dumps(cache,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+              if not row:
+                  continue
+              rid = row[0]
+              cache.setdefault("matches",{})[rid] = {"status":"matched","trackId":track_id,"uri":"spotify:track:"+track_id,"url":"https://open.spotify.com/track/"+track_id,"score":1.0,"matchedAt":datetime.now(timezone.utc).isoformat(),"query":"MusicBrainz recording-level Spotify URL relationship or URL-index batch lookup","notes":"Exact Spotify URL relationship attached to this MusicBrainz recording."}
+              seeded += 1
+          cache["updatedAt"] = datetime.now(timezone.utc).isoformat()
+          cache_path.write_text(json.dumps(cache,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           Path("artifacts").mkdir(exist_ok=True)
-          Path("artifacts/musicbrainz-spotify-relationships.json").write_text(json.dumps({"releaseLookups":len(reports),"linksFound":len(found),"releases":reports},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print(f"MusicBrainz supplied {len(found)} recording-level Spotify links.")
+          Path("artifacts/musicbrainz-spotify-relationships.json").write_text(json.dumps({"releaseLookups":len(reports),"releaseLinksFound":sum(len(x["spotifyLinks"]) for x in reports),"batchRecordingIdsQueried":len(all_mbids),"batchLinksFound":len(batch_links),"uniqueRecordingLinks":seeded,"releases":reports,"batchLinks":batch_links},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"MusicBrainz batch: {len(reports)} release lookups; {len(all_mbids)} recording IDs queried in one URL-index batch; {seeded} exact Spotify links.")
           db.close()
           PY
       - name: Match remaining tracks through Spotify public search
