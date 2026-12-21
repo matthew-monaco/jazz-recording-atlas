@@ -2140,7 +2140,86 @@
       "artist": "Ornette Coleman",
       "album": "At the Golden Circle, Stockholm: Volume 2",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "At the 'Golden Circle' Stockholm, Volume Two",
+          "artist": "The Ornette Coleman Trio",
+          "country": "United States",
+          "year": 1966,
+          "label": "Blue Note",
+          "catalog_number": "BLP 4225",
+          "stereo_catalog_number": "BST 84225",
+          "format": "12-inch LP",
+          "evidence": [
+            "https://www.jazzdisco.org/ornette-coleman/catalog/",
+            "https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/60s/1966/CB-1966-09-24.pdf#page=38",
+            "https://www.bluenote.com/spotlight/ornette-coleman-trio-at-the-golden-circle/"
+          ],
+          "note": "Original four-track LP BLP 4225 / stereo BST 84225, issued 1966. Recording sessions occurred December 3–4, 1965; distinguish recording date from commercial release year."
+        },
+        "original_programme": {
+          "count": 4,
+          "source": "https://www.jazzdisco.org/ornette-coleman/catalog/",
+          "corroborating_sources": [
+            "https://www.jazzmusicarchives.com/album/ornette-coleman/at-the-golden-circle-stockholm-vol2(live)",
+            "https://store.bluenote.com/products/ornette-coleman-live-at-golden-circle-vol-2-uhq-cd"
+          ],
+          "tracks": [
+            {
+              "title": "Snowflakes and Sunshine",
+              "composer": "Ornette Coleman"
+            },
+            {
+              "title": "Morning Song",
+              "composer": "Ornette Coleman"
+            },
+            {
+              "title": "The Riddle",
+              "composer": "Ornette Coleman"
+            },
+            {
+              "title": "Antiques",
+              "composer": "Ornette Coleman"
+            }
+          ],
+          "note": "Original LP programme only; exclude three alternate takes included on the 2002 RVG CD."
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/ornette-coleman/catalog/",
+          "recording_dates": [
+            "1965-12-03",
+            "1965-12-04"
+          ],
+          "recording_location": "Gyllene Cirkeln (Golden Circle), Stockholm, Sweden",
+          "members": [
+            {
+              "name": "Ornette Coleman",
+              "instrument": "alto saxophone, trumpet, violin"
+            },
+            {
+              "name": "David Izenzon",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Charles Moffett",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "album candidate found; four original track IDs require validation",
+          "album_id": "48SGjYTh92QLwPHngKf3Bs",
+          "album_url": "https://open.spotify.com/album/48SGjYTh92QLwPHngKf3Bs",
+          "evidence": "https://open.spotify.com/embed/album/48SGjYTh92QLwPHngKf3Bs",
+          "note": "Spotify album is the seven-track RVG Edition; first four are the original LP programme, remaining three are alternate takes. Map only the first four original performances and exclude the alternate takes."
+        },
+        "blockers": [
+          "Pin the exact original BLP 4225 MusicBrainz release and validate four unique Spotify track IDs for the original performances."
+        ],
+        "next_action": "Confirm MusicBrainz original release and verify first four Spotify track IDs; then create the original four-track manifest."
+      }
     },
     {
       "queue_position": 28,
