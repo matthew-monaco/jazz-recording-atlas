@@ -49,6 +49,15 @@ def life_dates(birth: str | None, death: str | None) -> str:
     return "(" + (birth or "????")[:4] + "–" + (death or "")[:4] + ")"
 
 
+def canonical_instrument_name(name: str) -> str:
+    key=re.sub(r"[^a-z0-9]+"," ",str(name or "").casefold()).strip()
+    if key in {"bass","double bass","upright bass","acoustic bass"}:
+        return "double bass"
+    if key in {"drums","drum set","drum kit","drums drum set"}:
+        return "drums (drum set)"
+    return str(name or "").strip()
+
+
 def release_labels_for(db: sqlite3.Connection, release_id: str, cache: dict) -> list[dict]:
     if release_id not in cache:
         cache[release_id] = [
@@ -349,7 +358,7 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                 "name": credit["canonical_name"],
                 "aliases": aliases_for(db, credit["person_id"]),
                 "lifeDates": life_dates(credit["birth_date"], credit["death_date"]),
-                "instruments": credit["instruments"].split("|") if credit["instruments"] else [],
+                "instruments": sorted({canonical_instrument_name(x) for x in credit["instruments"].split("|") if x}) if credit["instruments"] else [],
                 "creditType": credit["credit_type"],
                 "sourceStatus": credit["source_status"],
                 "sourceEvidence": credit_evidence_for(db, row["id"], credit["person_id"], credit["credited_as"], credit["role_note"]),
