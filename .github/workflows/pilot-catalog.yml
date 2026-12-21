@@ -47,6 +47,8 @@ jobs:
           mkdir -p artifacts
           python scripts/collect_wikipedia_album_metadata.py --input data/pilot-wikipedia-seeds.txt --delay 1 --output artifacts/pilot-wikipedia.jsonl
           python -m scripts.ingest_wikipedia_album_metadata --db data/pilot.sqlite3 --input artifacts/pilot-wikipedia.jsonl --output artifacts/pilot-wikipedia-review.json
+      - name: Inventory citation sources for tiered follow-up research
+        run: python scripts/audit_wikipedia_source_leads.py --input artifacts/pilot-wikipedia.jsonl --output artifacts/pilot-source-inventory.json
       - name: Hierarchically extract personnel and session evidence from article sections
         run: python scripts/enrich_pilot_hierarchical.py --manifest data/pilot-albums.json --db data/pilot.sqlite3 --report artifacts/pilot-hierarchical-research.json
       - name: Add other release appearances for pilot recording IDs
@@ -87,6 +89,7 @@ jobs:
             artifacts/pilot-recordings.json
             artifacts/pilot-wikipedia.jsonl
             artifacts/pilot-wikipedia-review.json
+            artifacts/pilot-source-inventory.json
             artifacts/pilot-hierarchical-research.json
             data/pilot.sqlite3
           if-no-files-found: error
