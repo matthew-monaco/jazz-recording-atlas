@@ -11,6 +11,11 @@ const fmtDate = (v: string | null, p: string) => !v ? "Date unknown" : p === "ye
 const fmtDuration = (s: number | null) => s == null ? "—" : Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 const hash = (v: string) => { let h = 0; for (const c of v) h = Math.imul(31, h) + c.charCodeAt(0) | 0; return Math.abs(h); };
 const normalize = (value: string) => value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+// Person display names may include MusicBrainz life-date and instrument annotations.
+const normalizePersonName = (value: string) => normalize(value
+  .replace(/\s*\(\s*\d{4}\s*[–—-][^)]*\)\s*/g, " ")
+  .replace(/\s*,\s*(?:trumpet|cornet|flugelhorn|saxophone|alto saxophone|tenor saxophone|baritone saxophone|clarinet|flute|piano|organ|guitar|bass|double bass|upright bass|drums|percussion|vibraphone|trombone|tuba|violin|cello|harmonica|vocals?|voice)\b.*$/i, " ")
+  .replace(/\s+/g, " ").trim());
 const titleSortKey = (value: string) => {
   const normalized = value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase();
   const significant = normalized.replace(/^[^\p{L}\p{N}]+/u, "");
@@ -32,12 +37,12 @@ const personSuggestions: SearchSuggestion[] = (() => {
     for (const artist of r.artistCredits ?? []) {
       if (artist.entityType === "group") add("group:" + (artist.groupId || normalize(artist.name)), artist.name, "Group", [artist.name]);
       else if (artist.entityType === "person") {
-        const credit = r.credits.find(x => x.creditType === "performer" && ((artist.personId && x.personId === artist.personId) || normalize(x.name) === normalize(artist.name)));
-        add("person:" + (artist.personId || credit?.personId || normalize(artist.name)), artist.name, [credit?.lifeDates, ...(credit?.instruments ?? [])].filter(Boolean).join(", "), [artist.name, ...(credit?.aliases ?? [])]);
+        const credit = r.credits.find(x => x.creditType === "performer" && ((artist.personId && x.personId === artist.personId) || normalizePersonName(x.name) === normalizePersonName(artist.name)));
+        add("person:" + (artist.personId || credit?.personId || normalizePersonName(artist.name)), artist.name, [credit?.lifeDates, ...(credit?.instruments ?? [])].filter(Boolean).join(", "), [artist.name, ...(credit?.aliases ?? [])]);
       } else add("artist:" + normalize(artist.name), artist.name, "Artist", [artist.name]);
     }
     for (const credit of r.credits.filter(x => x.creditType === "performer")) {
-      add("person:" + credit.personId, credit.name, [credit.lifeDates, ...credit.instruments].filter(Boolean).join(", "), [credit.name, ...credit.aliases]);
+      add("person:" + (credit.personId || normalizePersonName(credit.name)), credit.name, [credit.lifeDates, ...credit.instruments].filter(Boolean).join(", "), [credit.name, ...credit.aliases]);
     }
   }
   return [...map.values()].sort((x,y) => y.count - x.count || x.label.localeCompare(y.label));
@@ -322,13 +327,13 @@ export default function App() {
 
   const artistMatches = (r: Recording, selected: SearchSuggestion) => {
     const keys = new Set<string>();
-    for (const x of r.artistCredits ?? []) keys.add((x.entityType === "group" ? "group:" + (x.groupId || normalize(x.name)) : x.entityType === "person" ? "person:" + (x.personId || normalize(x.name)) : "artist:" + normalize(x.name)));
-    for (const x of r.credits.filter(x => x.creditType === "performer")) keys.add("person:" + x.personId);
-    return keys.has(selected.id) || selected.matchKeys.some(k => [...(r.artistCredits ?? []).map(x => x.name), ...r.credits.filter(x => x.creditType === "performer").flatMap(x => [x.name, ...x.aliases])].some(v => normalize(v) === normalize(k)));
+    for (const x of r.artistCredits ?? []) keys.add((x.entityType === "group" ? "group:" + (x.groupId || normalize(x.name)) : x.entityType === "person" ? "person:" + (x.personId || normalizePersonName(x.name)) : "artist:" + normalize(x.name)));
+    for (const x of r.credits.filter(x => x.creditType === "performer")) keys.add("person:" + (x.personId || normalizePersonName(x.name)));
+    return keys.has(selected.id) || selected.matchKeys.some(k => [...(r.artistCredits ?? []).map(x => x.name), ...r.credits.filter(x => x.creditType === "performer").flatMap(x => [x.name, ...x.aliases])].some(v => normalizePersonName(v) === normalizePersonName(k)));
   };
   const writerMatches = (r: Recording, selected: SearchSuggestion) => {
     const credits = [...(r.works ?? []).flatMap(w => w.credits.filter(x => x.role === "composer" || x.role === "lyricist")), ...r.credits.filter(x => x.creditType === "composer" || x.creditType === "lyricist")];
-    return credits.some(x => x.personId === selected.id || normalize(x.name) === normalize(selected.label) || (x.aliases ?? []).some(alias => selected.matchKeys.some(k => normalize(alias) === normalize(k))));
+    return credits.some(x => x.personId === selected.id || normalizePersonName(x.name) === normalizePersonName(selected.label) || (x.aliases ?? []).some(alias => selected.matchKeys.some(k => normalizePersonName(alias) === normalizePersonName(k))));
   };
   const artistOptions = rankedSuggestions(personSuggestions, artistInput).filter(x => !selectedArtists.some(s => s.id === x.id));
   const writerOptions = rankedSuggestions(writerSuggestions, writerInput).filter(x => !selectedWriters.some(s => s.id === x.id));

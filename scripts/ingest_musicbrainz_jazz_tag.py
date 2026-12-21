@@ -16,6 +16,7 @@ from typing import Any
 from scripts.ingest_musicbrainz import (
     SOURCE_ID, MusicBrainzClient, artist_credit_entries,
     import_recording_artist_credits, import_recording_identifiers,
+    import_recording_spotify_links,
     register_source, stable_id,
 )
 
@@ -107,6 +108,9 @@ def add_recording_items(db: sqlite3.Connection, items: list[dict[str, Any]], dis
             db, recording_id, artist_credit_entries(item.get("artist-credit"), {})
         )
         identifiers += import_recording_identifiers(db, recording_id, mbid, item.get("isrcs") or [])
+        # Search responses do not normally include relationships, but preserve any
+        # recording-level Spotify URL relations if supplied by an enriched result.
+        identifiers += import_recording_spotify_links(db, recording_id, mbid, item)
         source_url = f"https://musicbrainz.org/recording/{mbid}"
         fields = [("title", title), ("musicbrainz_discovery_query", discovery_query or genre_tag_query())]
         if duration_ms is not None:

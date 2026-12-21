@@ -110,6 +110,50 @@ def spotify_get(
     raise RuntimeError("Spotify request exhausted retries.")
 
 
+def fetch_tracks_by_ids(
+    session: requests.Session, headers: dict[str, str], track_ids: list[str],
+) -> dict[str, dict[str, Any] | None]:
+    """Fetch metadata for already-known Spotify IDs in batches of at most 100.
+
+    This validates known IDs; it is not a bulk search endpoint. Spotify's quota
+    accounting charges per catalog item, so batching reduces HTTP round trips
+    but does not bypass the per-item quota.
+    """
+    unique_ids = list(dict.fromkeys(
+        value.strip() for value in track_ids
+        if re.fullmatch(r"[A-Za-z0-9]{22}", value.strip())
+    ))
+    tracks: dict[str, dict[str, Any] | None] = {}
+    for offset in range(0, len(unique_ids), 100):
+        batch = unique_ids[offset:offset + 100]
+        response = spotify_get(
+            session, f"{API}/tracks", headers, {"ids": ",".join(batch)},
+        )
+        returned = response.json().get("tracks", []) or []
+        # Spotify preserves request order and uses null for unavailable IDs.
+        # Pad short/malformed responses so every requested ID is accounted for;
+        # otherwise zip() silently drops trailing IDs from the validation totals.
+        for index, requested_id in enumerate(batch):
+            track = returned[index] if index < len(returned) else None
+            tracks[requested_id] = track if isinstance(track, dict) else None
+    return tracks
+
+
+def validate_linked_tracks(
+    db: sqlite3.Connection, session: requests.Session, headers: dict[str, str],
+) -> tuple[int, int]:
+    """Batch-check MusicBrainz-sourced Spotify IDs already stored in the catalog."""
+    ids = [str(row[0]) for row in db.execute(
+        """SELECT DISTINCT external_id FROM recording_identifier_observation
+           WHERE namespace='spotify-track' ORDER BY external_id"""
+    )]
+    if not ids:
+        return 0, 0
+    tracks = fetch_tracks_by_ids(session, headers, ids)
+    valid = sum(track is not None for track in tracks.values())
+    return valid, len(tracks) - valid
+
+
 def load_cache(path: Path) -> dict[str, dict[str, Any]]:
     if not path.exists():
         return {}
@@ -367,6 +411,7 @@ def main() -> None:
     parser.add_argument("--cache", default=str(DEFAULT_CACHE))
     parser.add_argument("--limit", type=int, default=1000)
     parser.add_argument("--pause", type=float, default=0.25)
+    parser.add_argument("--validate-linked", action="store_true", help="Batch-check known MusicBrainz Spotify IDs (uses quota per ID).")
     args = parser.parse_args()
     client_id = os.getenv("SPOTIFY_CLIENT_ID")
     client_secret = os.getenv("SPOTIFY_CLIENT_SECRET")
@@ -376,6 +421,12 @@ def main() -> None:
     bearer = get_token(session, client_id, client_secret)
     with sqlite3.connect(args.db) as db:
         db.execute("PRAGMA foreign_keys=ON")
+        if args.validate_linked:
+            valid, missing = validate_linked_tracks(
+                db, session, {"Authorization": f"Bearer {bearer}"},
+            )
+            print(f"Spotify linked-ID validation: {valid} available, {missing} unavailable.")
+            return
         matched, reviewed, paused = run_matching(
             db, session, bearer, Path(args.cache), limit=args.limit, pause=args.pause,
         )
