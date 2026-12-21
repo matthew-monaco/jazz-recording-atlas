@@ -119,6 +119,46 @@ jobs:
               release_reports.append({"album": album["album"], "releaseMbid": mbid, "spotifyRecordingLinks": album_links})
               time.sleep(1.1)
           db = sqlite3.connect("data/pilot-spotify.sqlite3")
+          recording_mbids = [row[0] for row in db.execute("SELECT external_id FROM external_identifier WHERE entity_type='recording' AND namespace='musicbrainz-recording'").fetchall()]
+          batch_url_links = []
+          if recording_mbids:
+              query = "targetid:(" + " OR ".join(recording_mbids) + ") AND url:open.spotify.com/track"
+              for attempt in range(6):
+                  try:
+                      response = session.get("https://musicbrainz.org/ws/2/url", params={"query": query, "fmt": "json", "limit": 100, "inc": "recording-rels"}, headers=headers, timeout=45)
+                      if response.status_code in (429, 500, 502, 503, 504) and attempt < 5:
+                          retry_after = response.headers.get("Retry-After", "")
+                          try:
+                              delay = max(1.1, float(retry_after)) if retry_after else min(60, 5 * (2 ** attempt))
+                          except ValueError:
+                              delay = min(60, 5 * (2 ** attempt))
+                          print(f"MusicBrainz URL batch search returned {response.status_code}; retrying in {delay:.1f}s")
+                          time.sleep(delay)
+                          continue
+                      response.raise_for_status()
+                      url_payload = response.json()
+                      break
+                  except requests.RequestException:
+                      if attempt >= 5:
+                          raise
+                      delay = min(60, 5 * (2 ** attempt))
+                      print(f"MusicBrainz URL batch search failed; retrying in {delay:.1f}s")
+                      time.sleep(delay)
+              for url_entity in url_payload.get("urls", []):
+                  resource = url_entity.get("resource", "")
+                  match = re.search(r"open\\.spotify\\.com/track/([A-Za-z0-9]{22})", resource)
+                  if not match:
+                      continue
+                  for relation in url_entity.get("relations", []):
+                      recording = relation.get("recording") or {}
+                      rid = recording.get("id")
+                      if not rid and relation.get("target-type") == "recording":
+                          target = relation.get("target", "")
+                          if re.fullmatch(r"[0-9a-fA-F-]{36}", target):
+                              rid = target
+                      if rid in recording_mbids:
+                          found[rid] = {"trackId": match.group(1), "url": f"https://open.spotify.com/track/{match.group(1)}"}
+                          batch_url_links.append({"recordingMbid": rid, "url": resource})
           seeded = {}
           for mbid, link in found.items():
               row = db.execute(
@@ -142,7 +182,7 @@ jobs:
           cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           Path("artifacts").mkdir(exist_ok=True)
           Path("artifacts/musicbrainz-spotify-relationships.json").write_text(
-              json.dumps({"releaseLookups": len(release_reports), "recordingLinksFound": len(seeded), "releases": release_reports}, ensure_ascii=False, indent=2) + "\n",
+              json.dumps({"releaseLookups": len(release_reports), "recordingLinksFound": len(seeded), "batchUrlSearchLinks": batch_url_links, "releases": release_reports}, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8")
           print(f"MusicBrainz batch: {len(release_reports)} release lookups; {len(seeded)} recording-level Spotify links.")
           db.close()
