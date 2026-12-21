@@ -17,7 +17,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: next-four-albums-pilot
+  group: next-four-albums-pilot-v2
   cancel-in-progress: false
 jobs:
   metadata_then_spotify:
