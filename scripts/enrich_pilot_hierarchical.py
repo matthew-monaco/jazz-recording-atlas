@@ -449,7 +449,9 @@ def main():
                                 "track_titles":album["tracks"],"track_numbers":[],"personnel":roster,
                                 "locator":session_source.get("locator","Personnel section; album/session roster"),
                                 "date_source_id":session_source.get("source_id","wikipedia"),
-                                "date_source_url":session_source.get("url") or page.get("canonicalurl") or album["source_page"]})
+                                "date_source_url":session_source.get("url") or page.get("canonicalurl") or album["source_page"],
+                                "date_source_confidence":session_source.get("confidence","medium"),
+                                "date_source_status":session_source.get("match_status","candidate")})
                 linked_recording_ids=set()
                 for group_index,group in enumerate(groups,1):
                     group_roster=group.get("personnel") or roster
@@ -518,9 +520,11 @@ def main():
                             db.execute("""INSERT OR IGNORE INTO source_assertion
                                 (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,source_locator,
                                  confidence,assertion_status,notes)
-                                VALUES(?, 'recording', ?, 'recording_date', ?, ?, ?, ?, 'medium','candidate',?)""",
+                                VALUES(?, 'recording', ?, 'recording_date', ?, ?, ?, ?, ?, ?, ?)""",
                                 (stable_id("session-date-evidence",f"{rid}:{session_id}:{session_date}"),
                                  rid,session_date,date_source_id,date_source_url,group.get("locator","Session track/date mapping"),
+                                 group.get("date_source_confidence","medium"),
+                                 "accepted" if group.get("date_source_status")=="verified" else "candidate",
                                  "Recording date attached through an explicit session-to-track source mapping."))
                         for entry in group_roster:
                             if not applies_to_track(entry,track["track_title"]): continue
