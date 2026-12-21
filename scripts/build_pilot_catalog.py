@@ -464,10 +464,10 @@ def main() -> None:
             original_release_id = None
             if album.get("original_release"):
                 original = album["original_release"]
-                original_release_id = stable_id(
+                original_release_id = (reference_release_id if release_is_original else stable_id(
                     "pilot-original-release",
                     f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}",
-                )
+                ))
                 original_date=str(original.get("release_date") or original["release_year"])
                 original_precision="day" if len(original_date)==10 else "year"
                 original_source_id=original.get("source_id","wikipedia")
@@ -486,6 +486,18 @@ def main() -> None:
                      original_date,original_precision,original.get("country"),original.get("label"),
                      original.get("catalog_number"),original.get("format"),original_notes),
                 )
+                db.execute("""UPDATE release SET
+                    release_date=CASE WHEN substr(COALESCE(release_date,''),1,4)=? AND release_date_precision='year' AND ?='day'
+                        THEN ? ELSE COALESCE(release_date,?) END,
+                    release_date_precision=CASE WHEN substr(COALESCE(release_date,''),1,4)=? AND release_date_precision='year' AND ?='day'
+                        THEN 'day' ELSE COALESCE(release_date_precision,?) END,
+                    country=COALESCE(country,?),label=COALESCE(label,?),
+                    catalog_number=COALESCE(catalog_number,?),format=COALESCE(format,?)
+                    WHERE id=?""",
+                    (str(original["release_year"]),original_precision,original_date,original_date,
+                     str(original["release_year"]),original_precision,original_precision,
+                     original.get("country"),original.get("label"),original.get("catalog_number"),
+                     original.get("format"),original_release_id))
                 ref_credits=db.execute(
                     """SELECT artist_mbid,credited_name,artist_type,person_id,group_id,source_status,display_order
                        FROM release_artist_credit WHERE release_id=?""",(reference_release_id,)
