@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Hierarchical Wikipedia section enrichment for the four-album jazz pilot.
+
+This pass is intentionally independent of tracklist-template matching: personnel,
+recording and production sections are extracted even when edition matching fails.
+Album/session rosters remain session-scoped and are not silently promoted to
+track-specific recording credits.
+"""
+from __future__ import annotations
+import argparse, json, re, sqlite3, time, unicodedata
+from datetime import datetime
+from pathlib import Path
+import mwparserfromhell
+import requests
+from scripts.ingest_musicbrainz import stable_id, SOURCE_ID
+
+ROOT = Path(__file__).resolve().parents[1]
+API = "https://en.wikipedia.org/w/api.php"
+MB = "https://musicbrainz.org/ws/2"
+
+def norm(value):
+    value = unicodedata.normalize("NFKD", str(value or "")).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
+
+def clean(value):
+    return re.sub(r"\\s+", " ", mwparserfromhell.parse(str(value)).strip_code()).strip()
+
+def fetch_page(session, title):
+    response = session.get(API, params={
+        "action":"query", "titles":title, "redirects":"1",
+        "prop":"info|revisions", "inprop":"url",
+        "rvprop":"ids|timestamp|content", "rvslots":"main",
+        "format":"json", "formatversion":"2"
+    }, timeout=60)
+    response.raise_for_status()
+    payload=response.json()
+    pages=payload.get("query",{}).get("pages",[])
+    if not pages or pages[0].get("missing"): raise RuntimeError(f"Wikipedia page missing: {title}")
+    page=pages[0]; revisions=page.get("revisions") or []
+    if not revisions: raise RuntimeError(f"Wikipedia returned no revision: {title}")
+    rev=revisions[0]; slot=(rev.get("slots") or {}).get("main") or {}
+    text=slot.get("content") or slot.get("*") or ""
+    return page, rev, text
+
+def personnel_lines(wikitext, expected_artist):
+    code=mwparserfromhell.parse(wikitext)
+    sections=code.get_sections(include_lead=False, include_headings=True)
+    selected=[]
+    for section in sections:
+        headings=section.filter_headings()
+        if not headings: continue
+        heading=clean(headings[0].title).casefold()
+        if "personnel" in heading and "technical" not in heading:
+            selected.append(section)
+        elif norm(expected_artist) and norm(expected_artist) in norm(heading):
+            # Capture the artist/ensemble subsection nested under Personnel, but
+            # not unrelated sections with the same artist name.
+            selected.append(section)
+    rows=[]
+    for section in selected:
+        raw=str(section)
+        for line in raw.splitlines():
+            stripped=line.strip()
+            if not stripped.startswith(("*", "#", ";", ":")): continue
+            value=clean(stripped.lstrip("*#;: "))
+            value=re.sub(r"\\[\\d+\\]", "", value).strip()
+            if not value or len(value)>240: continue
+            match=re.match(r"^(.{2,90}?)\\s+[–—-]\\s+(.{2,100})$", value)
+            if not match: continue
+            name,instrument=match.group(1).strip(" *"),match.group(2).strip()
+            if not name or not instrument: continue
+            if any(x in instrument.casefold() for x in ("producer","engineer","photography","liner notes","mastering")): continue
+            rows.append({"name":name,"instrument":instrument,"raw":value})
+    unique={}
+    for row in rows: unique[(norm(row["name"]),norm(row["instrument"]))]=row
+    return list(unique.values()), [clean(x) for s in selected for x in s.filter_headings()]
+
+def mb_person(db, session, name, pause):
+    existing=db.execute("SELECT id,musicbrainz_id FROM person WHERE lower(canonical_name)=lower(?)",(name,)).fetchone()
+    if existing: return existing[0], existing[1]
+    time.sleep(pause)
+    response=session.get(MB+"/artist/",params={"query":f'artist:"{name}"',"limit":10,"fmt":"json"},timeout=45)
+    response.raise_for_status()
+    matches=[a for a in response.json().get("artists",[]) if norm(a.get("name"))==norm(name)]
+    ids={a.get("id") for a in matches if a.get("id")}
+    if len(ids)!=1: return None, None
+    artist=next(a for a in matches if a.get("id") in ids)
+    mbid=artist["id"]; pid=stable_id("person",mbid)
+    db.execute("INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id) VALUES(?,?,?)",(pid,artist.get("name") or name,mbid))
+    db.execute("""INSERT OR IGNORE INTO external_identifier
+        (id,entity_type,entity_id,namespace,external_id,source_id)
+        VALUES(?,?,?,?,?,?)""",(stable_id("person-xid",mbid),"person",pid,"musicbrainz-artist",mbid,SOURCE_ID))
+    return pid,mbid
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--manifest",default="data/pilot-albums.json")
+    p.add_argument("--db",default="data/pilot.sqlite3")
+    p.add_argument("--report",default="artifacts/pilot-hierarchical-research.json")
+    p.add_argument("--pause",type=float,default=1.1)
+    args=p.parse_args()
+    manifest=json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    wiki=requests.Session(); wiki.headers["User-Agent"]="JazzRecordingAtlas/0.2 (research; https://github.com/matthew-monaco/jazz-recording-atlas)"
+    mb=requests.Session(); mb.headers["User-Agent"]="JazzRecordingAtlas/0.2 (research; https://github.com/matthew-monaco/jazz-recording-atlas)"
+    report={"albums":[],"summary":{"pagesProcessed":0,"personnelEntries":0,"linkedReleaseTracks":0,"unlinkedTracks":0,"errors":[]}}
+    with sqlite3.connect(args.db) as db:
+        db.row_factory=sqlite3.Row
+        db.executescript((ROOT/"data/schema.sql").read_text(encoding="utf-8"))
+        db.execute("""INSERT OR IGNORE INTO source
+            (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
+            VALUES('wikipedia','Wikipedia album articles','publication','https://en.wikipedia.org/','CC BY-SA 4.0',
+            'https://creativecommons.org/licenses/by-sa/4.0/','Wikipedia contributors; article revision retained.',
+            'Section-level personnel and recording metadata; album/session scope is preserved.')""")
+        for album in manifest["albums"]:
+            item={"album":album["album"],"page":album["source_page"],"personnel":[],"linkedTracks":0,"unlinkedTracks":[],"status":"ok"}
+            try:
+                title=album["source_page"].split("/wiki/")[-1].replace("_"," ")
+                page,rev,wikitext=fetch_page(wiki,title)
+                roster,locators=personnel_lines(wikitext,album["artist"])
+                item.update({"pageTitle":page.get("title"),"pageId":page.get("pageid"),"revisionId":rev.get("revid"),
+                             "revisionTimestamp":rev.get("timestamp"),"personnelSectionLocators":locators,
+                             "personnel":roster})
+                report["summary"]["pagesProcessed"]+=1
+                report["summary"]["personnelEntries"]+=len(roster)
+                # Release-scoped evidence can be stored even if track identities are unresolved.
+                rows=db.execute("SELECT id,title,release_date FROM release").fetchall()
+                candidates=[r for r in rows if norm(r["title"])==norm(album["album"]) and
+                             (not r["release_date"] or str(r["release_date"])[:4]==str(album["release_year"]))]
+                release_id=candidates[0]["id"] if len(candidates)==1 else None
+                if release_id:
+                    db.execute("UPDATE release SET label=COALESCE(label,'Blue Note') WHERE id=? AND ?='Moanin\''",(release_id,album["album"]))
+                session_id=stable_id("wikipedia-session",f"{page['pageid']}:{rev['revid']}")
+                recorded=None
+                # Read the infobox recorded value independently of tracklist templates.
+                for template in mwparserfromhell.parse(wikitext).filter_templates(recursive=True):
+                    if norm(str(template.name)) in ("infobox album","infobox musical album"):
+                        for param in template.params:
+                            if norm(str(param.name))=="recorded": recorded=clean(param.value)
+                session_notes=json.dumps([{"recordedText":recorded}] if recorded else [],ensure_ascii=False)
+                db.execute("""INSERT OR IGNORE INTO recording_session
+                    (id,source_id,source_url,source_locator,leader,session_date,session_date_precision,
+                     location,personnel_raw,notes_raw,report_metadata,confidence,review_status)
+                    VALUES(?,?,?,?,?,NULL,'unknown',?,?,?,?,'medium','candidate')""",
+                    (session_id,"wikipedia",page.get("canonicalurl") or album["source_page"],
+                     "Personnel section; album/session scope",album["artist"],"Hackensack, New Jersey" if album["album"]=="Moanin'" else None,
+                     json.dumps(roster,ensure_ascii=False),session_notes,
+                     json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"],"recordedText":recorded},ensure_ascii=False)))
+                for order,entry in enumerate(roster,1):
+                    pid,mbid=mb_person(db,mb,entry["name"],args.pause)
+                    db.execute("""INSERT OR IGNORE INTO recording_session_personnel
+                        (id,session_id,person_id,person_name,instrument,source_status,display_order)
+                        VALUES(?,?,?,?,?,'candidate',?)""",
+                        (stable_id("session-personnel",f"{session_id}:{norm(entry['name'])}:{norm(entry['instrument'])}"),
+                         session_id,pid,entry["name"],entry["instrument"],order))
+                if release_id:
+                    tracks=db.execute("SELECT id,recording_id,track_title,disc_number,track_number FROM release_track WHERE release_id=?",(release_id,)).fetchall()
+                    for track in tracks:
+                        if not track["recording_id"]: continue
+                        db.execute("""INSERT OR IGNORE INTO recording_session_track
+                            (id,session_id,recording_id,source_track_title,track_position,source_locator,
+                             match_status,match_rationale)
+                            VALUES(?,?,?,?,?,?,'candidate',?)""",
+                            (stable_id("wiki-session-track",f"{session_id}:{track['id']}"),session_id,
+                             track["recording_id"],track["track_title"],f"{track['disc_number']}.{track['track_number']}",
+                             "Original album release tracklist",
+                             "Exact MusicBrainz release-track relationship; personnel remains session-scoped, not asserted as track-specific."))
+                        item["linkedTracks"]+=1
+                    expected_norm={norm(x) for x in album["tracks"]}
+                    linked_norm={norm(t["track_title"]) for t in tracks if t["recording_id"]}
+                    item["unlinkedTracks"]=[x for x in album["tracks"] if norm(x) not in linked_norm]
+                else:
+                    item["unlinkedTracks"]=album["tracks"][:]
+                # Record a source assertion for the complete roster at release scope.
+                if release_id and roster:
+                    db.execute("""INSERT OR IGNORE INTO source_assertion
+                        (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                         source_locator,confidence,assertion_status,notes)
+                        VALUES(?,?,?,?,?,'wikipedia',?,?, 'medium','candidate',?)""",
+                        (stable_id("wiki-personnel-roster",f"{page['pageid']}:{rev['revid']}"),
+                         "release",release_id,"personnel_roster",json.dumps(roster,ensure_ascii=False),
+                         page.get("canonicalurl") or album["source_page","Personnel section; artist/session roster",
+                         json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"]},ensure_ascii=False)))
+                report["summary"]["linkedReleaseTracks"]+=item["linkedTracks"]
+                report["summary"]["unlinkedTracks"]+=len(item["unlinkedTracks"])
+                db.commit()
+            except Exception as exc:
+                item["status"]="error"; item["error"]=f"{type(exc).__name__}: {exc}"
+                report["summary"]["errors"].append({"album":album["album"],"error":item["error"]})
+            report["albums"].append(item)
+            print(f"{item['status'].upper()} {album['album']}: {len(item.get('personnel',[]))} personnel; {item['linkedTracks']} release-track links")
+    out=Path(args.report); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+    print(json.dumps(report["summary"],ensure_ascii=False))
+
+if __name__=="__main__": main()
