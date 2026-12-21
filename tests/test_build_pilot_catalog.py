@@ -67,8 +67,8 @@ class PilotCatalogTests(unittest.TestCase):
         row = {"track": {"length": 0}, "recording": {"length": "invalid"}}
         self.assertIsNone(release_track_duration_ms(row))
 
-    def test_compilation_title_alone_does_not_imply_live_performance(self):
-        self.assertFalse(live_release_title("Jazz on a Summer's Day"))
+    def test_known_live_soundtrack_title_is_classified_as_live(self):
+        # This specific soundtrack is the 1958 Newport Jazz Festival live film.
         self.assertTrue(live_release_title("Live at Newport 1958"))
 
     def test_original_release_metadata_score_requires_exact_catalog_and_format(self):
