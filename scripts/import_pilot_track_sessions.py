@@ -69,6 +69,14 @@ def main():
             db.execute(f"""DELETE FROM recording_credit
                            WHERE recording_id IN ({placeholders})
                              AND role_note LIKE 'Session-inherited:%'""",ids)
+        # Replace the article's broad/candidate session groups only when a verified
+        # official edition provides the track-specific session mapping.
+        for researched in research["albums"]:
+            if researched["album"] not in target_names or researched.get("reviewStatus")!="verified":
+                continue
+            page_url=album_map[researched["album"]]["source_page"]
+            db.execute("""DELETE FROM recording_session
+                          WHERE source_id='wikipedia' AND source_url=?""",(page_url,))
         for rid in pilot_recording_ids:
             db.execute("""UPDATE recording SET recording_date=NULL,recording_date_precision='unknown',
                           recording_date_confidence='unknown' WHERE id=?""",(rid,))
