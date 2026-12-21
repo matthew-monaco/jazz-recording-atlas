@@ -788,7 +788,7 @@ def main():
                             db.execute("""INSERT OR IGNORE INTO source_assertion
                                 (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                                  source_locator,confidence,assertion_status,notes)
-                                VALUES(?,?,?,'duration_ms',?,?,?,?,?,?)""",
+                                VALUES(?,?,?,'duration_ms',?,?,?,?,?,?,?)""",
                                 (stable_id("recording-duration-source",f"{target['recording_id']}:{duration_source_id}"),
                                  "recording",target["recording_id"],str(duration_ms),duration_source_id,duration_source_url,
                                  duration_source.get("locator","Official release track listing"),
