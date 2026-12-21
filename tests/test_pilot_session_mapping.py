@@ -5,10 +5,16 @@ from scripts.enrich_pilot_hierarchical import (
     fetch_rvg_session,
     personnel_section_groups,
     recording_section_groups,
+    parse_recorded_period,
 )
 
 
 class TestPilotSessionMapping(unittest.TestCase):
+
+    def test_iso_session_date_keeps_day_precision(self):
+        self.assertEqual(parse_recorded_period("1958-10-30"), ("1958-10-30", "day"))
+        self.assertEqual(parse_recorded_period("1958-10"), ("1958-10", "month"))
+
     def test_kind_of_blue_recording_section_maps_tracks_to_both_dates(self):
         wikitext = """
 == Recording ==
