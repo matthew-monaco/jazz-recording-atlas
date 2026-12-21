@@ -213,7 +213,6 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
         pinned_title_ok = release_title_matches(detail, album)
         pinned_artist_ok = artist_credit_matches(detail.get("artist-credit") or [], artist)
         pinned_date = str(detail.get("date") or "")
-        pinned_year_ok = not pinned_date or pinned_date.startswith(str(album["release_year"]))
         expected = {norm(x) for x in album["tracks"]}
         aliases = album.get("track_title_aliases",{})
         pinned_rows = release_tracks(detail)
@@ -228,6 +227,13 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
             (not original.get("catalog_number") or "catalog number" in metadata_matches)
             and (not original.get("format") or "format" in metadata_matches)
         )
+        edition_identity_verified = bool(
+            original and metadata_ok and original.get("catalog_number")
+            and "catalog number" in metadata_matches and original.get("format")
+            and "format" in metadata_matches
+        )
+        pinned_year_ok = (not pinned_date or pinned_date.startswith(str(album["release_year"])
+                          ) or edition_identity_verified)
         if detail.get("id") == pinned_id and pinned_title_ok and pinned_artist_ok and pinned_year_ok and coverage == len(expected) and metadata_ok:
             print(f"Validated pinned MusicBrainz release {pinned_id} for {title}: {coverage}/{len(expected)} original-program tracks.")
             return detail
@@ -460,7 +466,13 @@ def main() -> None:
             if release_is_original and actual_release_date:
                 release_year = actual_release_date[:4]
                 if release_year != str(album["release_year"]):
-                    raise RuntimeError(f"{album['album']}: selected original release year {release_year} conflicts with approved original year.")
+                    original_meta=album.get("original_release") or {}
+                    _,meta_matches=original_release_metadata_score(release,original_meta)
+                    exact_edition=bool(original_meta.get("catalog_number") and "catalog number" in meta_matches
+                                       and original_meta.get("format") and "format" in meta_matches)
+                    if not exact_edition:
+                        raise RuntimeError(f"{album['album']}: selected original release year {release_year} conflicts with approved original year and no exact catalog/format evidence resolves the edition.")
+                    print(f"Preserving release-year conflict for {album['album']}: MusicBrainz={release_year}, archival catalogue={original_meta.get('release_date') or original_meta.get('release_year')}; exact catalog/format identify the original issue.")
             import_release_appearance(db, release)
             reference_release_id = stable_id("release", str(release["id"]))
             original_release_id = None
