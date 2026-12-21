@@ -57,6 +57,56 @@ def parse_recorded_period(recorded):
     return None, "unknown"
 
 
+def fetch_rvg_session(session, url, album):
+    response=session.get(url,timeout=45)
+    response.raise_for_status()
+    raw=response.text
+    raw=re.sub(r"(?is)<(script|style).*?>.*?</\\1>"," ",raw)
+    raw=re.sub(r"(?i)<br\\s*/?>|</(?:p|div|tr|td|th|li|h1|h2|h3|dt|dd)>","\\n",raw)
+    text=html.unescape(re.sub(r"<[^>]+>"," ",raw))
+    flat=re.sub(r"\\s+"," ",text)
+    def field(label,next_label):
+        match=re.search(re.escape(label)+r"\\s*\\|\\s*(.*?)\\s*"+re.escape(next_label),flat,re.I)
+        return match.group(1).strip() if match else None
+    date_text=field("Date:","Label/Number:")
+    label_number=field("Label/Number:","Personnel:")
+    personnel_text=field("Personnel:","Tracks:")
+    tracks_text=field("Tracks:","Location:")
+    location=field("Location:","Producer:")
+    producer=field("Producer:","Liner Notes:")
+    if not all((date_text,label_number,personnel_text,tracks_text,location,producer)):
+        raise RuntimeError("Rudy Van Gelder session page did not expose all expected labeled fields.")
+    date_match=re.search(r"([A-Z][a-z]+),\\s*([A-Z][a-z]+\\s+\\d{1,2},\\s*\\d{4})",date_text)
+    if not date_match:
+        date_match=re.search(r"([A-Z][a-z]+\\s+\\d{1,2},\\s*\\d{4})",date_text)
+    if not date_match: raise RuntimeError("Rudy Van Gelder session date could not be parsed.")
+    date_value=date_match.group(2) if date_match.lastindex and date_match.lastindex>=2 else date_match.group(1)
+    from datetime import datetime
+    session_date=datetime.strptime(date_value,"%B %d, %Y").date().isoformat()
+    instrument_map={"d":"drums","tp":"trumpet","ts":"tenor saxophone","p":"piano","b":"bass"}
+    personnel=[]
+    for name,code in re.findall(r"([A-Z][A-Za-z .’'-]+?)\\s+\\((d|tp|ts|p|b)\\)",personnel_text):
+        personnel.append({"name":name.strip(),"instrument":instrument_map[code],"applicability":None,"raw":name+" ("+code+")"})
+    if not personnel: raise RuntimeError("Rudy Van Gelder session personnel could not be parsed.")
+    aliases=album.get("track_title_aliases",{})
+    flat_tracks=norm(tracks_text)
+    canonical_tracks=[]
+    for canonical in album["tracks"]:
+        candidates=[canonical]+aliases.get(canonical,[])
+        if any(norm(candidate) in flat_tracks for candidate in candidates):
+            canonical_tracks.append(canonical)
+    if len(canonical_tracks)!=len(album["tracks"]):
+        missing=[x for x in album["tracks"] if x not in canonical_tracks]
+        raise RuntimeError("Rudy Van Gelder session tracklist did not confirm all pilot tracks: "+", ".join(missing))
+    return {"date":session_date,"date_precision":"day","personnel":personnel,
+            "track_titles":canonical_tracks,"location":location,
+            "label":label_number.split()[0],"catalog_number":" ".join(label_number.split()[1:]),
+            "producer":producer,"source_id":"rudyvangelder","source_url":url,
+            "locator":"Rudy Van Gelder Discography RVG0541; Date/Personnel/Tracks",
+            "match_status":"verified","personnel_status":"verified","confidence":"high",
+            "match_rationale":"Specialist sessionography explicitly lists this date, personnel and all original-program track titles."}
+
+
 def personnel_lines(wikitext):
     code=mwparserfromhell.parse(wikitext)
     sections=code.get_sections(include_lead=False, include_headings=True)
