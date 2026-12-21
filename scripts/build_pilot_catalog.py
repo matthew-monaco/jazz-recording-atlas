@@ -398,7 +398,7 @@ def main() -> None:
                     aliases = album.get("track_title_aliases", {}).get(expected_title, [])
                     row = next((matched.get(norm(alias)) for alias in aliases if matched.get(norm(alias))), None)
                 synthetic_track = row is None and not original_release_id
-                recording = row["recording"] if row else None
+                recording = row["recording"] if row and (row["recording"] or {}).get("id") else None
                 match_note = None
                 if album["album"] == "Moanin'" and norm(expected_title) == norm("Moanin'") and recording and recording.get("id"):
                     try:
@@ -440,7 +440,7 @@ def main() -> None:
                         VALUES(?,?,?,1,?,?,?)""",
                         (stable_id("original-release-track",f"{original_release_id}:1:{expected_index}"),
                          original_release_id,rid,expected_index,expected_title,
-                         (recording or {}).get("length")))
+                         (recording or {}).get("length") or ((row or {}).get("track") or {}).get("length")))
                     db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                          source_locator,confidence,assertion_status,notes)
@@ -502,9 +502,12 @@ def main() -> None:
                 if row is not None:
                     # Preserve the reissue track appearance, but point it at the pilot's
                     # local performance identity when MusicBrainz cannot safely identify it.
-                    source_track_id = stable_id("release-track", f"{release['id']}:{row['disc']}:{row['number']}")
-                    db.execute("UPDATE release_track SET recording_id=? WHERE id=?",
-                               (rid, source_track_id))
+                    reference_release_id = stable_id("release", str(release["id"]))
+                    db.execute("""UPDATE release_track SET recording_id=?,track_title=?,
+                        duration_ms=COALESCE(duration_ms,?)
+                        WHERE release_id=? AND disc_number=? AND track_number=? AND recording_id IS NULL""",
+                        (rid,expected_title,(row["track"] or {}).get("length"),
+                         reference_release_id,row["disc"],row["number"]))
                 if synthetic_track:
                     release_id = stable_id("release", str(release["id"]))
                     used = {x[0] for x in db.execute(
