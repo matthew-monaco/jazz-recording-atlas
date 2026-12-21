@@ -238,6 +238,8 @@ CREATE TABLE IF NOT EXISTS release_family_member (
    CHECK(edition_type IN('original','reissue','remaster','expanded','anniversary','compilation','other')),
  review_status TEXT NOT NULL DEFAULT 'candidate'
    CHECK(review_status IN('verified','candidate','disputed')),
+ tracklist_status TEXT NOT NULL DEFAULT 'candidate'
+   CHECK(tracklist_status IN('verified','candidate','incomplete','disputed')),
  source_id TEXT REFERENCES source(id),
  source_url TEXT,
  source_locator TEXT,
