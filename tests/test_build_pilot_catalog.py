@@ -52,12 +52,13 @@ class PilotCatalogTests(unittest.TestCase):
     def test_track_specific_composer_override_is_accepted_with_provenance(self):
         import sqlite3
         db = sqlite3.connect(":memory:")
+        db.execute("PRAGMA foreign_keys = ON")
         db.executescript("""
             CREATE TABLE source(id TEXT PRIMARY KEY,name TEXT,source_type TEXT,url TEXT,
                 attribution_text TEXT,notes TEXT);
             CREATE TABLE person(id TEXT PRIMARY KEY,canonical_name TEXT,musicbrainz_id TEXT);
             CREATE TABLE external_identifier(id TEXT PRIMARY KEY,entity_type TEXT,entity_id TEXT,
-                namespace TEXT,external_id TEXT,source_id TEXT);
+                namespace TEXT,external_id TEXT,source_id TEXT REFERENCES source(id));
             CREATE TABLE musical_work(id TEXT PRIMARY KEY,canonical_title TEXT,work_type TEXT,notes TEXT);
             CREATE TABLE recording_work(recording_id TEXT,work_id TEXT,work_order INTEGER,relationship TEXT);
             CREATE TABLE work_credit(id TEXT PRIMARY KEY,work_id TEXT,person_id TEXT,role TEXT,source_status TEXT);
@@ -77,8 +78,12 @@ class PilotCatalogTests(unittest.TestCase):
         import_manifest_composer_override(db, "recording-1", album, "Gerkin for Perkin", override)
         credit = db.execute("SELECT role,source_status FROM work_credit").fetchone()
         assertion = db.execute("SELECT source_id,assertion_status,source_locator FROM source_assertion").fetchone()
+        musicbrainz_source = db.execute("SELECT id,source_type FROM source WHERE id='musicbrainz-core'").fetchone()
+        external_id_source = db.execute("SELECT source_id FROM external_identifier").fetchone()
         self.assertEqual(tuple(credit), ("composer", "verified"))
         self.assertEqual(tuple(assertion), ("boxset-booklet", "accepted", "Disc 9, track 1"))
+        self.assertEqual(tuple(musicbrainz_source), ("musicbrainz-core", "database"))
+        self.assertEqual(tuple(external_id_source), ("musicbrainz-core",))
 
     def test_title_normalization_handles_accents_and_punctuation(self):
         self.assertEqual(norm("Blue Rondo à la Turk"), "blue rondo a la turk")
