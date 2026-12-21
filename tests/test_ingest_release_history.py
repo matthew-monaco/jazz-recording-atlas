@@ -6,7 +6,7 @@ from unittest.mock import Mock
 
 from scripts.ingest_musicbrainz import register_source
 from scripts.ingest_release_history import (
-    import_release_appearance, release_track_entries, browse_artist_releases,
+    import_release_appearance, release_track_entries, browse_recording_releases,
 )
 
 class ReleaseHistoryTests(unittest.TestCase):
@@ -115,18 +115,20 @@ class ReleaseHistoryTests(unittest.TestCase):
         self.assertEqual((entries[0]["discNumber"],entries[0]["trackNumber"]),(1,1))
         self.assertEqual(entries[0]["durationMs"],640000)
 
-    def test_browse_queries_release_and_track_artist_credits(self):
+    def test_browse_queries_releases_for_known_recording_identity(self):
         client=Mock()
         client.get.side_effect=[
-            {"releases":[{"id":"release-1"}]},
-            {"releases":[{"id":"release-1"},{"id":"release-2"}]},
+            {"releases":[{"id":"release-1"}],"release-count":2},
+            {"releases":[{"id":"release-2"}],"release-count":2},
         ]
-        result=browse_artist_releases(client,"artist-mbid",100)
+        result=browse_recording_releases(client,"recording-mbid",1)
         self.assertEqual({item["id"] for item in result},{"release-1","release-2"})
-        first_params=client.get.call_args_list[0].args[1]
-        second_params=client.get.call_args_list[1].args[1]
-        self.assertEqual(first_params["artist"],"artist-mbid")
-        self.assertEqual(second_params["track_artist"],"artist-mbid")
+        first_entity,first_params=client.get.call_args_list[0].args
+        second_entity,second_params=client.get.call_args_list[1].args
+        self.assertEqual(first_entity,"release")
+        self.assertEqual(first_params["recording"],"recording-mbid")
+        self.assertEqual(second_params["recording"],"recording-mbid")
+        self.assertEqual(second_params["offset"],1)
 
 if __name__=="__main__":
     unittest.main()
