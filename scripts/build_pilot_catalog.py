@@ -454,6 +454,23 @@ def pinned_reference_release_is_usable(
     )
 
 
+def map_release_tracks_to_manifest(
+    rows: list[dict[str, Any]], album: dict[str, Any],
+) -> dict[str, dict[str, Any]]:
+    """Map release rows to canonical manifest titles using only explicit aliases."""
+    expected_by_title = {norm(track): track for track in album.get("tracks") or []}
+    for canonical_title, variants in (album.get("track_title_aliases") or {}).items():
+        if canonical_title in (album.get("tracks") or []):
+            for variant in variants:
+                expected_by_title[norm(variant)] = canonical_title
+    mapped: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        canonical_title = expected_by_title.get(norm(row.get("title") or ""))
+        if canonical_title:
+            mapped[norm(canonical_title)] = row
+    return mapped
+
+
 def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str, Any]:
     title, artist = album["album"], album["artist"]
     pinned_id = album.get("musicbrainz_release_id")
@@ -575,22 +592,15 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
         str(x.get("id") or ""),
     ))
     expected = {norm(track) for track in album["tracks"]}
-    expected_by_title = {norm(track): track for track in album["tracks"]}
-    for canonical_title, variants in (album.get("track_title_aliases") or {}).items():
-        if canonical_title in album["tracks"]:
-            for variant in variants:
-                expected_by_title[norm(variant)] = canonical_title
     evaluated = []
     for hit in candidates[:40]:
         detail = lookup_entity(client, "release", str(hit["id"]), "recordings+media+labels+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels")
         if detail.get("id") != hit.get("id"):
             continue
         rows = release_tracks(detail)
-        mapping = {}
-        for row in rows:
-            canonical_title = expected_by_title.get(norm(row["title"]))
-            if canonical_title:
-                mapping[norm(canonical_title)] = str((row["recording"] or {}).get("id") or "")
+        matched_rows = map_release_tracks_to_manifest(rows, album)
+        mapping = {key: str((row.get("recording") or {}).get("id") or "")
+                   for key, row in matched_rows.items()}
         coverage = len(set(mapping) & expected)
         missing_titles = [track for track in album["tracks"] if norm(track) not in mapping]
         metadata_score,metadata_matches=original_release_metadata_score(
