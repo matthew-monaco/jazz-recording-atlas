@@ -2,7 +2,7 @@ import json
 import sqlite3
 import unittest
 
-from scripts.enrich_pilot_hierarchical import personnel_lines, parse_recorded_period, fetch_rvg_session, mb_person
+from scripts.enrich_pilot_hierarchical import personnel_lines, parse_recorded_period, fetch_rvg_session, mb_person, insert_track_credit, stable_id
 from scripts.build_pilot_catalog import ensure_provisional_recording
 
 
@@ -84,6 +84,28 @@ class HierarchicalPilotEnrichmentTests(unittest.TestCase):
             "person-existing",
         )
         self.assertEqual(db.execute("SELECT COUNT(*) FROM person").fetchone()[0], 1)
+        db.close()
+
+    def test_session_personnel_reuses_musicbrainz_credit_identity(self):
+        from pathlib import Path
+        db = sqlite3.connect(":memory:")
+        db.row_factory = sqlite3.Row
+        db.executescript((Path(__file__).resolve().parents[1] / "data" / "schema.sql").read_text())
+        db.execute("INSERT INTO source(id,name,source_type,url) VALUES('wikipedia','Wikipedia','publication','https://en.wikipedia.org/')")
+        db.execute("INSERT INTO recording(id,canonical_title) VALUES('rec','Kind of Blue')")
+        db.execute("INSERT INTO person(id,canonical_name,musicbrainz_id) VALUES('person-1','Bill Evans','artist-1')")
+        mb_credit_id = stable_id("recording-credit", "rec:artist-1:performer")
+        db.execute("""INSERT INTO recording_credit
+            (id,recording_id,person_id,credit_type,credited_as,role_note,source_status,display_order)
+            VALUES(?,?,?,'performer','Bill Evans','MusicBrainz recording-level relationship: piano','candidate',1)""",
+            (mb_credit_id, "rec", "person-1"))
+        self.assertTrue(insert_track_credit(
+            db, "rec", "person-1", "Bill Evans", "piano", "https://en.wikipedia.org/wiki/Kind_of_Blue",
+            "Personnel section", "session-1", "wikipedia", "verified", "high", "accepted"
+        ))
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM recording_credit").fetchone()[0], 1)
+        self.assertEqual(db.execute("SELECT source_status FROM recording_credit").fetchone()[0], "verified")
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM recording_credit_instrument").fetchone()[0], 1)
         db.close()
 
     def test_provisional_performance_has_no_fabricated_musicbrainz_id(self):
