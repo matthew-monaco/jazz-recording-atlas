@@ -1,0 +1,114 @@
+name: Build Adaptive Research Cycle
+on:
+  pull_request:
+    paths:
+      - "data/research-cycles/cycle-001-build-manifest.json"
+      - "scripts/build_pilot_catalog.py"
+      - "scripts/export_site.py"
+      - "scripts/missing_metadata.py"
+      - ".github/workflows/adaptive-research-cycle.yml"
+      - "requirements.txt"
+permissions:
+  contents: read
+concurrency:
+  group: adaptive-research-cycle-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Create isolated research artifacts directory
+        run: mkdir -p artifacts/adaptive-cycle-001
+      - name: Build isolated database from six pinned original releases
+        run: |
+          python scripts/build_pilot_catalog.py \
+            --manifest data/research-cycles/cycle-001-build-manifest.json \
+            --db artifacts/adaptive-cycle-001/cycle-001.sqlite3
+      - name: Export research records for review only
+        run: |
+          python scripts/export_site.py \
+            --db artifacts/adaptive-cycle-001/cycle-001.sqlite3 \
+            --out artifacts/adaptive-cycle-001/recordings-review-only.json \
+            --include-candidates
+      - name: Audit original tracklists and metadata coverage
+        run: |
+          python - <<'PY'
+          import json
+          import sqlite3
+          from pathlib import Path
+
+          manifest = json.loads(Path("data/research-cycles/cycle-001-build-manifest.json").read_text(encoding="utf-8"))
+          exported = json.loads(Path("artifacts/adaptive-cycle-001/recordings-review-only.json").read_text(encoding="utf-8"))
+          db = sqlite3.connect("artifacts/adaptive-cycle-001/cycle-001.sqlite3")
+          db.row_factory = sqlite3.Row
+          report = {
+              "pilotId": manifest["pilot_id"],
+              "expectedTracks": manifest["expected_track_count"],
+              "exportedRecordingRows": len(exported),
+              "albums": [],
+              "reviewStatusCounts": {},
+              "publicationStatus": "REVIEW_ONLY_NOT_PUBLISHED"
+          }
+          for row in exported:
+              status = row.get("reviewStatus") or "missing"
+              report["reviewStatusCounts"][status] = report["reviewStatusCounts"].get(status, 0) + 1
+          for album in manifest["albums"]:
+              release = db.execute(
+                  "SELECT id,title,review_status FROM release WHERE musicbrainz_release_id=?",
+                  (album["musicbrainz_release_id"],)
+              ).fetchone()
+              if not release:
+                  raise SystemExit(f"Missing pinned original release: {album['album']}")
+              tracks = db.execute(
+                  """SELECT track_number,track_title,recording_id,duration_ms
+                     FROM release_track WHERE release_id=? ORDER BY disc_number,track_number""",
+                  (release["id"],)
+              ).fetchall()
+              missing_recordings = [t["track_title"] for t in tracks if not t["recording_id"]]
+              report["albums"].append({
+                  "album": album["album"],
+                  "expectedTracks": len(album["tracks"]),
+                  "importedReleaseTracks": len(tracks),
+                  "releaseTitle": release["title"],
+                  "releaseReviewStatus": release["review_status"],
+                  "allTracksLinkedToRecording": not missing_recordings,
+                  "missingRecordingLinks": missing_recordings,
+                  "durationsPresent": sum(t["duration_ms"] is not None and t["duration_ms"] > 0 for t in tracks)
+              })
+              if len(tracks) != len(album["tracks"]) or missing_recordings:
+                  raise SystemExit(f"Original tracklist did not build cleanly for {album['album']}")
+          if len(exported) != manifest["expected_track_count"]:
+              raise SystemExit(f"Expected {manifest['expected_track_count']} recording rows; got {len(exported)}")
+          report["durationComplete"] = sum(bool(r.get("durationSeconds")) for r in exported)
+          report["verifiedPersonnelComplete"] = sum(
+              any(c.get("creditType") == "performer" and c.get("sourceStatus") == "verified"
+                  for c in (r.get("credits") or [])) for r in exported
+          )
+          report["recordingDatesPresent"] = sum(bool((r.get("recordingDate") or {}).get("value")) for r in exported)
+          Path("artifacts/adaptive-cycle-001/inventory.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(report, ensure_ascii=False, indent=2))
+          PY
+      - name: Build field-specific missing metadata queue
+        run: |
+          python scripts/missing_metadata.py \
+            --input artifacts/adaptive-cycle-001/recordings-review-only.json \
+            --out artifacts/adaptive-cycle-001/missing-metadata-queue.json \
+            --field-timeout 15 --track-timeout 45
+      - name: Upload isolated review artifacts
+        if: always() && hashFiles('artifacts/adaptive-cycle-001/*') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-cycle-001-review-only
+          path: artifacts/adaptive-cycle-001/
+          if-no-files-found: error
+          retention-days: 30
