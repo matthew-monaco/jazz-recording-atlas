@@ -52,7 +52,7 @@ export type WikipediaEvidence = {
   scopeNotes: string[];
 };
 
-export type SessionPersonnelEntry = { personId?: string | null; name: string; instrument: string; applicability?: string | null; sourceStatus: "verified" | "candidate" | "disputed" };
+export type SessionPersonnelEntry = { personId?: string | null; name: string; instrument: string; applicability?: string | null; appliesToTrack?: boolean; sourceStatus: "verified" | "candidate" | "disputed" };
 export type SessionEvidence = {
   sessionId: string;
   personnelEntries?: SessionPersonnelEntry[]; date: string | null; datePrecision: DatePrecision; location: string | null; venue: string | null;
