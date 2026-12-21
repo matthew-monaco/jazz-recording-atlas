@@ -6466,14 +6466,112 @@
       "artist": "Coleman Hawkins",
       "album": "The Stanley Dance Sessions",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "blockers": [
+          "The Stanley Dance Sessions is a multi-session Coleman Hawkins anthology spanning several dates and personnel configurations.",
+          "The exact intended compilation edition, disc count and complete programme must be pinned before any track mapping.",
+          "Session-level recording identities, composers and personnel need a dedicated historical-session workflow.",
+          "Spotify compilation identity and unique track mappings are not verified."
+        ],
+        "next_action": "Defer to a dedicated Coleman Hawkins multi-session project; do not create a partial manifest or assign a blanket personnel list."
+      }
     },
     {
       "queue_position": 63,
       "artist": "Julius Hemphill",
       "album": "Flat-Out Jump Suite",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_blocked_spotify_album_identity",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "country": "Italy",
+          "year": 1980,
+          "label": "Black Saint",
+          "catalog_number": "BSR 0040",
+          "format": "12-inch vinyl LP",
+          "evidence": [
+            "https://musicbrainz.org/release/e2776451-19cf-4307-ae2e-3fc8afb1cc0b/details",
+            "https://www.camjazz.com/labels/black-saint/olu-dara/8024709045423-flat-out-jump-suite-cd.html",
+            "https://www.cashboxmagazine.com/Archive-All-Music/Cash-Box/Cash-Box/80s/1980/CB-1980-12-06.pdf#page=34",
+            "https://eil.com/shop/moreinfo.asp?catalogid=710297"
+          ],
+          "note": "Original Italian Black Saint BSR0040 LP, not the 1993 CD or the 2013 multi-album remaster box."
+        },
+        "original_programme": {
+          "count": 5,
+          "tracks": [
+            {
+              "title": "Ear",
+              "durationSeconds": 534,
+              "composer": "Julius Hemphill"
+            },
+            {
+              "title": "Mind (1st Part)",
+              "durationSeconds": 745,
+              "composer": "Julius Hemphill"
+            },
+            {
+              "title": "Mind (2nd Part)",
+              "durationSeconds": 197,
+              "composer": "Julius Hemphill"
+            },
+            {
+              "title": "Heart",
+              "durationSeconds": 590,
+              "composer": "Julius Hemphill"
+            },
+            {
+              "title": "Body",
+              "durationSeconds": 418,
+              "composer": "Julius Hemphill"
+            }
+          ],
+          "totalDurationSeconds": 2484,
+          "sources": [
+            "https://www.allmusic.com/album/flat-out-jump-suite-r140533",
+            "https://eil.com/shop/moreinfo.asp?catalogid=710297",
+            "https://musicbrainz.org/release/e2776451-19cf-4307-ae2e-3fc8afb1cc0b/details"
+          ],
+          "note": "Original LP has five tracks; the suite's four named sections split 'Mind' into two separately indexed LP tracks. Original LP timings total 41:24."
+        },
+        "personnel": {
+          "lineup": [
+            "Julius Hemphill — flute, tenor saxophone",
+            "Olu Dara — trumpet",
+            "Abdul Wadud — cello",
+            "Warren Smith — percussion"
+          ],
+          "recording_dates": [
+            "1980-06-04",
+            "1980-06-05"
+          ],
+          "venue": "Barigozzi Studios, Milan, Italy",
+          "producer": "Giovanni Bonandrini",
+          "engineer": "Giancarlo Barigozzi",
+          "sources": [
+            "https://www.camjazz.com/labels/black-saint/olu-dara/8024709045423-flat-out-jump-suite-cd.html",
+            "https://www.allmusic.com/album/flat-out-jump-suite-r140533",
+            "https://black-saint.bandcamp.com/album/flat-out-jump-suite"
+          ]
+        },
+        "musicbrainz": {
+          "release_id": "e2776451-19cf-4307-ae2e-3fc8afb1cc0b",
+          "release_url": "https://musicbrainz.org/release/e2776451-19cf-4307-ae2e-3fc8afb1cc0b/details",
+          "note": "Exact Italian 1980 12-inch vinyl release is pinned: Black Saint BSR0040."
+        },
+        "spotify": {
+          "status": "unverified",
+          "album_id": null,
+          "note": "No exact Spotify album URI or five unique Spotify track IDs verified for the original five-track LP programme."
+        },
+        "blockers": [
+          "Exact Spotify album identity and all five unique track IDs remain unverified; do not substitute the later CAM Jazz box set or a different Hemphill release."
+        ],
+        "next_action": "Locate the exact Spotify representation and verify all five original LP track IDs, then build the manifest."
+      }
     },
     {
       "queue_position": 64,
@@ -7431,17 +7529,17 @@
   "researchStatusCounts": {
     "blocked_identity_validation": 4,
     "researched_blocked_spotify_identity": 3,
-    "researched_blocked_spotify_album_identity": 1,
+    "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 141,
+    "research_required": 139,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 4,
     "researched_blocked_release_scope_validation": 2,
     "researched_spotify_album_lookup": 31,
-    "deferred_bulk_research_strategy": 8,
+    "deferred_bulk_research_strategy": 9,
     "researched_blocked_duration_validation": 3
   },
-  "nextCandidatePosition": 62,
+  "nextCandidatePosition": 64,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
