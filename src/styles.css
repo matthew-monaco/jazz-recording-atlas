@@ -255,3 +255,50 @@ body{background:radial-gradient(ellipse at 50% 0%,#29221b 0%,#11100f 47rem)}
 .catalog-loading-mark{color:var(--acid);font-weight:700;letter-spacing:.16em}
 .catalog-loading p{color:#92948a;font-size:11px;letter-spacing:.04em}
 .catalog-load-error button{margin-top:8px;padding:10px 16px;border:1px solid var(--acid);background:transparent;color:var(--acid);font:11px 'DM Mono',monospace;cursor:pointer}
+
+/* Mobile recording rows: keep the metadata readable without hiding any fields. */
+@media(max-width:560px){
+  .record-row{
+    grid-template-columns:24px 34px minmax(0,1fr) auto;
+    grid-template-areas:
+      "index save play duration"
+      "main main main main";
+    gap:8px 10px;
+    align-items:center;
+    min-height:0;
+    padding:12px 0;
+  }
+  .row-index{grid-area:index;align-self:center}
+  .row-save-actions{grid-area:save;display:flex;align-items:center;gap:5px}
+  .row-play{grid-area:play;justify-self:start}
+  .record-main{grid-area:main;min-width:0;padding:0 2px 1px}
+  .record-duration{grid-area:duration;justify-self:end;align-self:center;font-size:11px}
+  .review-pill{display:none}
+  .record-main h3{font-size:16px;line-height:1.25;margin:0 0 7px}
+  .record-main .record-artist,
+  .record-main .record-personnel,
+  .record-main .record-first-appearance{
+    font-size:12px;
+    line-height:1.55;
+    margin:0 0 5px;
+    overflow-wrap:anywhere;
+  }
+  .record-main .credit-label{
+    min-width:88px;
+    margin-right:6px;
+    font-size:9px;
+  }
+  .record-main .record-composers,
+  .record-main .record-lyricists{font-size:12px;line-height:1.55}
+  .track-more-info{margin-top:9px;font-size:12px;line-height:1.6}
+  .track-more-info summary{
+    min-height:36px;
+    padding:8px 0;
+    font-size:10px;
+  }
+  .track-more-info section{padding:10px 12px}
+  .track-more-info h4{font-size:10px}
+  .track-more-info li{padding:5px 0;overflow-wrap:anywhere}
+  .track-more-info p{overflow-wrap:anywhere}
+}
+
