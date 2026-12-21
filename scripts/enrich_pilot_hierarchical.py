@@ -89,6 +89,16 @@ def fetch_jazzdisco_confirmation(session, url, album):
 
 
 
+def track_title_present(title, text):
+    title_norm=norm(title)
+    text_norm=norm(text)
+    if title_norm and title_norm in text_norm:
+        return True
+    compact_title=re.sub(r"[^a-z0-9]","",title_norm)
+    compact_text=re.sub(r"[^a-z0-9]","",text_norm)
+    return bool(compact_title and compact_title in compact_text)
+
+
 def fetch_jazzdisco_track_map(session,url,album,groups):
     """Verify track-to-session date mappings against the specialist Jazzdisco page."""
     response=session.get(url,timeout=45)
@@ -116,7 +126,7 @@ def fetch_jazzdisco_track_map(session,url,album,groups):
         end=ordered[index+1][1] if index+1<len(ordered) else min(len(flat),start+1800)
         block=flat[start:end]
         group=next(g for g in groups if g["date"]==session_date)
-        missing=[title for title in group["tracks"] if norm(title) not in block]
+        missing=[title for title in group["tracks"] if not track_title_present(title,block)]
         if missing:
             raise RuntimeError(f"Jazzdisco session {session_date} did not contain mapped tracks: {missing}")
     return {"source_id":"jazzdisco","url":url,
