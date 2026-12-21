@@ -2,6 +2,10 @@ name: Build Four-Album Pilot Catalogue
 on:
   pull_request:
     paths:
+      - "scripts/**"
+      - "tests/**"
+      - "data/**"
+      - "docs/metadata-source-hierarchy.md"
       - "data/pilot-albums.json"
       - "data/pilot-wikipedia-seeds.txt"
       - "scripts/build_pilot_catalog.py"
