@@ -283,8 +283,10 @@ def insert_track_credit(db, recording_id, person_id, person_name, instrument, so
         (id,recording_id,person_id,credit_type,credited_as,role_note,source_status,display_order)
         VALUES(?,?,?,'performer',?,?,?,100)""",
         (credit_id,recording_id,person_id,person_name,role_note,source_status))
-    instrument_id=stable_id("instrument",norm(instrument))
-    db.execute("INSERT OR IGNORE INTO instrument(id,name) VALUES(?,?)",(instrument_id,instrument))
+    existing_instrument=db.execute("SELECT id FROM instrument WHERE lower(name)=lower(?)",(instrument,)).fetchone()
+    instrument_id=existing_instrument["id"] if existing_instrument else stable_id("instrument",norm(instrument))
+    if not existing_instrument:
+        db.execute("INSERT OR IGNORE INTO instrument(id,name) VALUES(?,?)",(instrument_id,instrument))
     db.execute("INSERT OR IGNORE INTO recording_credit_instrument(credit_id,instrument_id) VALUES(?,?)",
                (credit_id,instrument_id))
     db.execute("""INSERT OR IGNORE INTO source_assertion
