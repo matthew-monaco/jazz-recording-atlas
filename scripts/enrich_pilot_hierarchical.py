@@ -133,6 +133,7 @@ def fetch_rvg_session(session, url, album):
         "recording_location":{"source_id":"rudyvangelder","url":url,"locator":"Location"},
     }
     venue=None
+    normalized_location="Hackensack, New Jersey" if norm(location)=="hackensack" else location
     if corroboration:
         venue="Van Gelder Studio"
         release_assertions.update({"recording_studio":venue,"recording_location":"Hackensack, NJ",
@@ -142,7 +143,7 @@ def fetch_rvg_session(session, url, album):
             "original_release_year":corroboration,
         })
     return {"date":session_date,"date_precision":"day","personnel":personnel,
-            "track_titles":canonical_tracks,"location":"Hackensack, NJ" if corroboration else location,
+            "track_titles":canonical_tracks,"location":"Hackensack, NJ" if corroboration else normalized_location,
             "venue":venue,"label":label_name,
             "catalog_number":catalog_number,"producer":producer,
             "source_id":"rudyvangelder","source_url":url,
