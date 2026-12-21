@@ -39,6 +39,30 @@ def person_applies_to_track(person: dict, title: str) -> bool:
 def split_instruments(value: str) -> list[str]:
     return [part.strip() for part in re.split(r"\s*(?:,|;|/|\band\b)\s*", str(value or ""), flags=re.I) if part.strip()]
 
+def resolve_original_release(db: sqlite3.Connection, album: dict):
+    if album.get("musicbrainz_release_is_original", True) and album.get("musicbrainz_release_id"):
+        release = db.execute(
+            "SELECT id FROM release WHERE musicbrainz_release_id=?",
+            (album["musicbrainz_release_id"],)
+        ).fetchone()
+        if release:
+            return release
+    original = album.get("original_release")
+    if original:
+        release_id = stable_id(
+            "pilot-original-release",
+            f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}"
+        )
+        release = db.execute("SELECT id FROM release WHERE id=?", (release_id,)).fetchone()
+        if release:
+            return release
+    if album.get("musicbrainz_release_id"):
+        return db.execute(
+            "SELECT id FROM release WHERE musicbrainz_release_id=?",
+            (album["musicbrainz_release_id"],)
+        ).fetchone()
+    return None
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--manifest",default=str(ROOT/"data/pilot-albums.json"))
@@ -60,12 +84,7 @@ def main():
         target_names={a["album"] for a in target_albums}
         pilot_recording_ids=set()
         for album in target_albums:
-            original=album.get("original_release")
-            if original:
-                rid=stable_id("pilot-original-release",f"{album['album']}:{original['release_year']}:{original.get('catalog_number') or ''}")
-                rel=db.execute("SELECT id FROM release WHERE id=?",(rid,)).fetchone()
-            else:
-                rel=db.execute("SELECT id FROM release WHERE musicbrainz_release_id=?",(album["musicbrainz_release_id"],)).fetchone()
+            rel=resolve_original_release(db,album)
             if not rel:
                 raise RuntimeError(f"{album['album']}: exact pilot release not found in isolated database")
             tracks=db.execute("SELECT id,recording_id,track_title,track_number FROM release_track WHERE release_id=? ORDER BY disc_number,track_number",(rel["id"],)).fetchall()
