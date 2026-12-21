@@ -134,6 +134,35 @@ def lookup_entity(client: MusicBrainzClient, entity: str, mbid: str, includes: s
     raise RuntimeError("MusicBrainz entity lookup retry loop exited unexpectedly")
 
 
+def verify_studio_recording_identity(
+    client: MusicBrainzClient, recording: dict[str, Any]
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Reject a MusicBrainz recording ID if its release history includes live performances.
+
+    A same-title live performance is a different recording from the studio-album
+    take. If release history cannot be checked, keep the album track provisional
+    rather than silently assigning an unverified external recording ID.
+    """
+    mbid = str(recording.get("id") or "")
+    if not mbid:
+        return None, "MusicBrainz recording candidate has no stable MBID."
+    detail = lookup_entity(client, "recording", mbid, "releases", optional=True)
+    if "releases" not in detail:
+        return None, "Could not validate the candidate recording's release history; retained a provisional original-album identity."
+    live_titles = [
+        str(release.get("title") or "")
+        for release in detail.get("releases", []) or []
+        if live_release_title(release.get("title") or "")
+    ]
+    if live_titles:
+        return None, (
+            "MusicBrainz recording ID is also attached to live release(s): "
+            + "; ".join(live_titles[:4])
+            + ". Kept a separate provisional studio-album performance identity."
+        )
+    return {**recording, **detail}, None
+
+
 def artist_credit_matches(credits: list[dict[str, Any]], expected_artist: str) -> bool:
     expected = set(norm(expected_artist).split()) - {"and", "the"}
     observed = set()
@@ -630,9 +659,10 @@ def main() -> None:
                 synthetic_track = row is None and not original_release_id
                 recording = row["recording"] if row and (row["recording"] or {}).get("id") else None
                 match_note = None
-                # The selected release is the identity anchor: a recording embedded
-                # in that release is already linked to this exact release by MusicBrainz.
-                # Do not spend another API request re-checking the same relationship.
+                if recording is not None:
+                    recording, identity_note = verify_studio_recording_identity(client, recording)
+                    if identity_note:
+                        match_note = identity_note
                 if recording is None and not match_note:
                     if not release_is_original:
                         match_note = ("MusicBrainz release is an expanded reissue used only as a tracklist reference; "
