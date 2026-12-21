@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hierarchical Wikipedia section enrichment for the four-album jazz pilot."""
 from __future__ import annotations
-import argparse, json, re, sqlite3, time, unicodedata, sys
+import argparse, json, re, sqlite3, time, unicodedata, sys, html
 from pathlib import Path
 from urllib.parse import unquote
 import mwparserfromhell
@@ -61,12 +61,12 @@ def fetch_rvg_session(session, url, album):
     response=session.get(url,timeout=45)
     response.raise_for_status()
     raw=response.text
-    raw=re.sub(r"(?is)<(script|style).*?>.*?</\\1>"," ",raw)
-    raw=re.sub(r"(?i)<br\\s*/?>|</(?:p|div|tr|td|th|li|h1|h2|h3|dt|dd)>","\\n",raw)
+    raw=re.sub(r"(?is)<(script|style).*?>.*?</\1>"," ",raw)
+    raw=re.sub(r"(?i)<br\s*/?>|</(?:p|div|tr|td|th|li|h1|h2|h3|dt|dd)>","\n",raw)
     text=html.unescape(re.sub(r"<[^>]+>"," ",raw))
-    flat=re.sub(r"\\s+"," ",text)
+    flat=re.sub(r"\s+"," ",text)
     def field(label,next_label):
-        match=re.search(re.escape(label)+r"\\s*\\|\\s*(.*?)\\s*"+re.escape(next_label),flat,re.I)
+        match=re.search(re.escape(label)+r"\s*\|\s*(.*?)\s*"+re.escape(next_label),flat,re.I)
         return match.group(1).strip() if match else None
     date_text=field("Date:","Label/Number:")
     label_number=field("Label/Number:","Personnel:")
@@ -76,16 +76,16 @@ def fetch_rvg_session(session, url, album):
     producer=field("Producer:","Liner Notes:")
     if not all((date_text,label_number,personnel_text,tracks_text,location,producer)):
         raise RuntimeError("Rudy Van Gelder session page did not expose all expected labeled fields.")
-    date_match=re.search(r"([A-Z][a-z]+),\\s*([A-Z][a-z]+\\s+\\d{1,2},\\s*\\d{4})",date_text)
+    date_match=re.search(r"([A-Z][a-z]+),\s*([A-Z][a-z]+\s+\d{1,2},\s*\d{4})",date_text)
     if not date_match:
-        date_match=re.search(r"([A-Z][a-z]+\\s+\\d{1,2},\\s*\\d{4})",date_text)
+        date_match=re.search(r"([A-Z][a-z]+\s+\d{1,2},\s*\d{4})",date_text)
     if not date_match: raise RuntimeError("Rudy Van Gelder session date could not be parsed.")
     date_value=date_match.group(2) if date_match.lastindex and date_match.lastindex>=2 else date_match.group(1)
     from datetime import datetime
     session_date=datetime.strptime(date_value,"%B %d, %Y").date().isoformat()
     instrument_map={"d":"drums","tp":"trumpet","ts":"tenor saxophone","p":"piano","b":"bass"}
     personnel=[]
-    for name,code in re.findall(r"([A-Z][A-Za-z .’'-]+?)\\s+\\((d|tp|ts|p|b)\\)",personnel_text):
+    for name,code in re.findall(r"([A-Z][A-Za-z .’'-]+?)\s+\((d|tp|ts|p|b)\)",personnel_text):
         personnel.append({"name":name.strip(),"instrument":instrument_map[code],"applicability":None,"raw":name+" ("+code+")"})
     if not personnel: raise RuntimeError("Rudy Van Gelder session personnel could not be parsed.")
     aliases=album.get("track_title_aliases",{})
