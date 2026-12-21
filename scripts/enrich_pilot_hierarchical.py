@@ -653,6 +653,11 @@ def main():
                         f"{page['pageid']}:{rev['revid']}:{session_date or 'undated'}:{group.get('locator','')}:{group_index}")
                     source_id=group.get("source_id","wikipedia")
                     source_url=group.get("source_url") or page.get("canonicalurl") or album["source_page"]
+                    base_locator=group.get("locator","Personnel section")
+                    scoped_tracks=group.get("track_titles") or []
+                    session_locator=(base_locator + "; " + (session_date or "undated") +
+                        ("; tracks: " + ", ".join(scoped_tracks) if scoped_tracks else
+                         "; track numbers: " + ", ".join(map(str,group.get("track_numbers") or []))))
                     session_notes={"recordedText":recorded,"studio":group.get("venue") or studio,
                                    "producer":group.get("producer") or producer,"scope":group.get("scope"),
                                    "trackTitles":group.get("track_titles"),"trackNumbers":group.get("track_numbers"),
@@ -661,7 +666,7 @@ def main():
                         (id,source_id,source_url,source_locator,leader,session_date,session_date_precision,
                          location,venue,label,personnel_raw,notes_raw,report_metadata,confidence,review_status)
                         VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                        (session_id,source_id,source_url,group.get("locator","Personnel section"),
+                        (session_id,source_id,source_url,session_locator,
                          album["artist"],session_date,date_precision,
                          group.get("location") or ("Hackensack, New Jersey" if album["album"]=="Moanin'" else "New York City"),
                          group.get("venue") or studio,group.get("label") or label,json.dumps(group_roster,ensure_ascii=False),
@@ -726,7 +731,7 @@ def main():
                             VALUES(?,?,?,?,?,?,?,?)""",
                             (stable_id("wiki-session-track",f"{session_id}:{track['id']}"),session_id,rid,
                              track["track_title"],f"{track['disc_number']}.{track['track_number']}",
-                             group.get("locator","Original album tracklist"),
+                             session_locator,
                              group.get("match_status","candidate"),
                              group.get("match_rationale") or rationale))
                         if session_date:
@@ -746,7 +751,7 @@ def main():
                                  confidence,assertion_status,notes)
                                 VALUES(?, 'recording', ?, 'recording_date', ?, ?, ?, ?, ?, ?, ?)""",
                                 (stable_id("session-date-evidence",f"{rid}:{session_id}:{session_date}"),
-                                 rid,session_date,date_source_id,date_source_url,group.get("locator","Session track/date mapping"),
+                                 rid,session_date,date_source_id,date_source_url,session_locator,
                                  date_source_confidence,
                                  "accepted" if date_source_status=="verified" else "candidate",
                                  "Recording date attached through an explicit session-to-track source mapping."))
