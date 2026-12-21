@@ -11453,21 +11453,229 @@
       "artist": "Charlie Parker",
       "album": "The Quintet - Jazz at Massey Hall",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Jazz at Massey Hall",
+          "artist": "The Quintet",
+          "country": "United States",
+          "year": 1990,
+          "label": "Original Jazz Classics / Debut",
+          "catalog_number": "OJC 20044-2",
+          "format": "2×CD",
+          "evidence": [
+            "https://www.jazzdisco.org/charlie-parker/catalog/",
+            "https://www.allmusic.com/album/jazz-at-massey-hall-mw0000194944",
+            "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+          ],
+          "note": "The Penguin candidate likely refers to the 1990 OJC two-CD reissue compiling the May 15, 1953 Massey Hall concert. The original Debut issue was split across three 10-inch LPs: DLP-2 (Vol. 1), DLP-3 (Vol. 2) and DLP-4 (Vol. 3). The OJC set combines quintet material and a separate piano trio set; it is not one original LP."
+        },
+        "scope": {
+          "track_count": 14,
+          "source": "https://www.allmusic.com/album/jazz-at-massey-hall-mw0000194944",
+          "note": "The expanded CD sequence includes the five-piece concert plus the Bud Powell/Charles Mingus/Max Roach trio performance. The original Debut 10-inch LP volumes have separate track scopes and must not be merged into one original-edition manifest."
+        },
+        "blockers": [
+          "Resolve whether the Penguin entry rates the 1990 OJC 14-track two-CD reissue or one of the three original Debut 10-inch volumes.",
+          "Map all 14 tracks to the original Debut LP volumes and the correct quintet/trio personnel."
+        ],
+        "next_action": "Resolve the Penguin edition and split original Debut album identities before manifest."
+      }
     },
     {
       "queue_position": 117,
       "artist": "Evan Parker",
       "album": "The Snake Decides",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "The Snake Decides",
+          "artist": "Evan Parker",
+          "country": "United Kingdom",
+          "year": 1986,
+          "label": "Incus",
+          "catalog_number": "INCUS 49",
+          "format": "12-inch LP",
+          "evidence": [
+            "https://www.allmusic.com/album/the-snake-decides-mw0000115730",
+            "https://www.artrockstore.com/evan-parker-the-snake-decides-incus-49-lp/",
+            "https://www.jazzdisco.org/evan-parker/catalog/"
+          ],
+          "note": "Original 1986 UK Incus INCUS 49 LP, four tracks, recorded January 30, 1986 at St Paul's Church, Oxford. All four performances are solo soprano saxophone by Evan Parker."
+        },
+        "original_programme": {
+          "count": 4,
+          "source": "https://www.allmusic.com/album/the-snake-decides-mw0000115730",
+          "tracks": [
+            {
+              "title": "The Snake Decides",
+              "duration": "15:32",
+              "composer": "Evan Parker"
+            },
+            {
+              "title": "The Wanderer",
+              "duration": "9:40",
+              "composer": "Evan Parker"
+            },
+            {
+              "title": "At the Seaside",
+              "duration": "8:27",
+              "composer": "Evan Parker"
+            },
+            {
+              "title": "The Ayes Have It",
+              "duration": "9:47",
+              "composer": "Evan Parker"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.artrockstore.com/evan-parker-the-snake-decides-incus-49-lp/",
+          "recording_date": "1986-01-30",
+          "recording_location": "St Paul's Church, Oxford, England",
+          "members": [
+            {
+              "name": "Evan Parker",
+              "instrument": "solo soprano saxophone"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "no exact Spotify album or four track IDs found",
+          "evidence": [
+            "https://open.spotify.com/search/Evan%20Parker%20The%20Snake%20Decides"
+          ],
+          "note": "Art Rock Store explicitly notes this release is not available on Spotify. Do not substitute later compilations."
+        },
+        "blockers": [
+          "No exact Spotify representation found; verify availability again before creating any manifest."
+        ],
+        "next_action": "Check for new Spotify availability later; otherwise retain research-only."
+      }
     },
     {
       "queue_position": 118,
       "artist": "Joe Pass",
       "album": "Virtuoso",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Giant Steps",
+          "artist": "John Coltrane",
+          "country": "United States",
+          "year": 1960,
+          "label": "Atlantic",
+          "catalog_number": "SD 1311",
+          "mono_catalog_number": "1311",
+          "format": "12-inch LP",
+          "evidence": [
+            "https://www.albumlinernotes.com/Giant_Steps.html",
+            "https://johncoltranediscography.org/release/giant-steps/",
+            "https://www.jazzdisco.org/atlantic-records/catalog-1300-series/"
+          ],
+          "note": "Original 1960 US Atlantic SD 1311 LP, seven tracks, all composed by John Coltrane. Recorded at Atlantic Studios, New York, May 4–5 and December 2, 1959. The 2020 Spotify remaster retains the original seven-track sequence."
+        },
+        "original_programme": {
+          "count": 7,
+          "source": "https://www.albumlinernotes.com/Giant_Steps.html",
+          "tracks": [
+            {
+              "title": "Giant Steps",
+              "duration": "4:43",
+              "composer": "John Coltrane"
+            },
+            {
+              "title": "Cousin Mary",
+              "duration": "5:45",
+              "composer": "John Coltrane"
+            },
+            {
+              "title": "Countdown",
+              "duration": "2:21",
+              "composer": "John Coltrane"
+            },
+            {
+              "title": "Spiral",
+              "duration": "5:56",
+              "composer": "John Coltrane"
+            },
+            {
+              "title": "Syeeda's Song Flute",
+              "duration": "7:00",
+              "composer": "John Coltrane"
+            },
+            {
+              "title": "Naima",
+              "duration": "4:21",
+              "composer": "John Coltrane"
+            },
+            {
+              "title": "Mr. P.C.",
+              "duration": "6:57",
+              "composer": "John Coltrane"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.albumlinernotes.com/Giant_Steps.html",
+          "recording_dates": {
+            "1959-05-04/1959-05-05": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "1959-12-02": [
+              6
+            ]
+          },
+          "recording_location": "Atlantic Studios, New York City, United States",
+          "members": [
+            {
+              "name": "John Coltrane",
+              "instrument": "tenor saxophone"
+            },
+            {
+              "name": "Tommy Flanagan",
+              "instrument": "piano (tracks 1-5, 7)"
+            },
+            {
+              "name": "Wynton Kelly",
+              "instrument": "piano (track 6)"
+            },
+            {
+              "name": "Paul Chambers",
+              "instrument": "bass"
+            },
+            {
+              "name": "Art Taylor",
+              "instrument": "drums (tracks 1-5, 7)"
+            },
+            {
+              "name": "Jimmy Cobb",
+              "instrument": "drums (track 6)"
+            }
+          ]
+        },
+        "spotify": {
+          "album_id": "6NkgPYCMAzttRIKDpuJrFp",
+          "album_url": "https://open.spotify.com/album/6NkgPYCMAzttRIKDpuJrFp",
+          "status": "matching 7-track Spotify 2020 remaster found; track IDs need validation",
+          "evidence": "https://open.spotify.com/embed/album/6NkgPYCMAzttRIKDpuJrFp",
+          "note": "Spotify has a seven-track 2020 remaster matching the original programme. Validate individual track IDs and confirm master/version against the 1960 Atlantic LP."
+        },
+        "blockers": [
+          "Verify seven unique Spotify track IDs and exact master equivalence for the 2020 remaster."
+        ],
+        "next_action": "Pin seven Spotify track IDs and create original seven-track manifest."
+      }
     },
     {
       "queue_position": 119,
@@ -12042,16 +12250,16 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 87,
+    "research_required": 84,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 5,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 60,
-    "deferred_bulk_research_strategy": 28,
+    "researched_spotify_album_lookup": 62,
+    "deferred_bulk_research_strategy": 29,
     "researched_blocked_duration_validation": 3,
     "researched_blocked_spotify_track_identity": 2
   },
-  "nextCandidatePosition": 116,
+  "nextCandidatePosition": 119,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
