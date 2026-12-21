@@ -155,6 +155,40 @@ def apply_cache(db: sqlite3.Connection, matches: dict[str, dict[str, Any]]) -> N
         )
 
 
+def invalidate_stale_isrc_matches(
+    db: sqlite3.Connection, matches: dict[str, dict[str, Any]],
+) -> int:
+    """Drop cached automatic matches that no longer agree with current MusicBrainz ISRCs.
+
+    Older matcher versions could automatically accept a title/artist match even when
+    MusicBrainz already had an ISRC. Once an ISRC is imported, that cached decision
+    must not mask a fresh exact-ISRC lookup.
+    """
+    invalidated = 0
+    for recording_id, match in list(matches.items()):
+        if match.get("status") != "matched":
+            continue
+        current_isrcs = {
+            re.sub(r"[^A-Z0-9]", "", str(row[0]).upper())
+            for row in db.execute(
+                """SELECT DISTINCT external_id
+                   FROM recording_identifier_observation
+                   WHERE recording_id=? AND namespace='isrc'""",
+                (recording_id,),
+            )
+        }
+        if not current_isrcs:
+            continue
+        query = str(match.get("query") or "")
+        cached_isrc = re.search(r"\\bisrc:([A-Z0-9]+)", query, re.IGNORECASE)
+        if cached_isrc and cached_isrc.group(1).upper() in current_isrcs:
+            continue
+        matches.pop(recording_id, None)
+        db.execute("DELETE FROM spotify_match WHERE recording_id=?", (recording_id,))
+        invalidated += 1
+    return invalidated
+
+
 def recording_rows(db: sqlite3.Connection, limit: int | None) -> list[sqlite3.Row]:
     db.row_factory = sqlite3.Row
     sql = """SELECT r.id,r.canonical_title,r.duration_ms,
@@ -285,6 +319,9 @@ def run_matching(
     cache_path: Path, *, limit: int | None = None, pause: float = 0.25,
 ) -> tuple[int, int]:
     matches = load_cache(cache_path)
+    invalidated = invalidate_stale_isrc_matches(db, matches)
+    if invalidated:
+        print(f"Spotify: invalidated {invalidated} cached match(es) after MusicBrainz ISRC updates")
     apply_cache(db, matches)
     headers = {"Authorization": f"Bearer {token}"}
     rows = recording_rows(db, limit)
