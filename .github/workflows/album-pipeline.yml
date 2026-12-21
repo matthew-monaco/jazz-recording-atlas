@@ -188,13 +188,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          git fetch origin main
+          git reset --hard origin/main
           mkdir -p data/album-pipeline/failures
-          echo "OUTCOME_TESTS=${{ steps.tests.outcome }}" >> "$GITHUB_ENV"
-          echo "OUTCOME_METADATA=${{ steps.metadata.outcome }}" >> "$GITHUB_ENV"
-          echo "OUTCOME_METADATA_VALIDATE=${{ steps.metadata_validate.outcome }}" >> "$GITHUB_ENV"
-          echo "OUTCOME_SPOTIFY=${{ steps.spotify.outcome }}" >> "$GITHUB_ENV"
-          echo "OUTCOME_VERIFY=${{ steps.verify.outcome }}" >> "$GITHUB_ENV"
-          echo "OUTCOME_PUBLISH=${{ steps.publish.outcome }}" >> "$GITHUB_ENV"
           python - <<'PY'
           import json,os
           from pathlib import Path
@@ -203,7 +199,14 @@ jobs:
           state_path=Path("data/album-pipeline/state.json")
           state=json.loads(state_path.read_text())
           batch=queue["batches"][index]
-          outcomes={name:os.environ.get("OUTCOME_"+name.upper(),"not_run") for name in ["tests","metadata","metadata_validate","spotify","verify","publish"]}
+          outcomes={
+            "tests":"${{ steps.tests.outcome }}",
+            "metadata":"${{ steps.metadata.outcome }}",
+            "metadata_validate":"${{ steps.metadata_validate.outcome }}",
+            "spotify":"${{ steps.spotify.outcome }}",
+            "verify":"${{ steps.verify.outcome }}",
+            "publish":"${{ steps.publish.outcome }}"
+          }
           report={
             "batch_id":batch["id"],"manifest":batch["manifest"],
             "run_id":int("${{ github.run_id }}"),
@@ -232,6 +235,8 @@ jobs:
           path: |
             artifacts/
             data/album-pipeline/failures/
+            data/album-pipeline/spotify-matches.json
+            data/album-pipeline/work.sqlite3
           if-no-files-found: ignore
           retention-days: 90
 
