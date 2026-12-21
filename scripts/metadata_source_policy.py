@@ -23,6 +23,7 @@ SOURCE_STATUS = {
     "qobuz-liner-notes": {"name": "Columbia liner notes reproduced by Qobuz", "status": "partial"},
     "time-out-booklet": {"name": "Alfred Music Time Out 50th Anniversary booklet", "status": "partial"},
     "blue-note-official": {"name": "Blue Note official album features and catalog", "status": "partial"},
+    "blue-note-catalog-pdf": {"name": "Blue Note Records archival 4000-series catalogue", "status": "partial"},
     "sony-music-official": {"name": "Sony Music Legacy Edition catalog", "status": "partial"},
     "editorial-review": {"name": "Editorially reviewed classification", "status": "planned"},
 }
@@ -38,12 +39,12 @@ FIELD_SOURCE_PRIORITY = {
     ],
     "compositionIdentity": [
         "musicbrainz-core", "wikipedia-article-sections",
-        "official-label-site", "rights-database", "original-liner-notes",
+        "official-label-site", "blue-note-catalog-pdf", "rights-database", "original-liner-notes",
     ],
     "recordingDate": [
         "musicbrainz-core", "wikipedia-article-sections",
         "official-artist-site", "milesdavis-official", "time-out-booklet",
-        "official-label-site", "jazzdisco-sessionography",
+        "official-label-site", "blue-note-catalog-pdf", "jazzdisco-sessionography",
         "rudy-van-gelder-discography", "original-liner-notes",
     ],
     "recordingLocation": [
