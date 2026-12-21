@@ -1,4 +1,5 @@
 name: Next Four Jazz Albums — Metadata Then Spotify
+# Explicitly isolated pilot; it never runs the broad catalogue refresh.
 on:
   push:
     branches: [feat/next-four-albums-pilot]
