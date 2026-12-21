@@ -712,6 +712,17 @@ def main() -> None:
                             VALUES(?,?,?,1,?,?,?)""",
                             (stable_id("original-release-track",f"{original_release_id}:1:{expected_index}"),
                              original_release_id,rid,expected_index,expected_title,original_track_duration))
+                    # Some MusicBrainz release imports already have the exact
+                    # release-track length even when the pinned lookup row does
+                    # not. Promote that same-release value onto the canonical
+                    # recording so the catalogue export does not lose it.
+                    exact_release_db_id = stable_id("release", str(original_release_id))
+                    db.execute("""UPDATE recording SET duration_ms=COALESCE(
+                        duration_ms,
+                        (SELECT duration_ms FROM release_track
+                         WHERE recording_id=? AND release_id=? AND duration_ms IS NOT NULL
+                         LIMIT 1))
+                        WHERE id=?""", (rid, exact_release_db_id, rid))
                     original_year=str(original["release_year"])
                     db.execute("""UPDATE recording SET
                         earliest_release_date=CASE WHEN earliest_release_date IS NULL OR substr(earliest_release_date,1,4)>?
