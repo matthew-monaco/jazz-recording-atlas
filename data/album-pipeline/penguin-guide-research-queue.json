@@ -6114,7 +6114,7 @@
           "evidence": [
             "https://musicbrainz.org/cdtoc/IGhHJR3SI62rtZeXgBnw2Ukeuaw-",
             "https://www.bullmoose.com/p/56943/hamilton-scott-plays-ballads",
-            "https://www.apple.com/us/itunes/"
+            "https://music.apple.com/us/album/scott-hamilton-plays-ballads/1443793710"
           ],
           "note": "The exact 11-track US Concord Jazz CCD 4386 disc is identified by its MusicBrainz CD TOC and barcode. Do not confuse it with the earlier eight-track LP CJ-386 or later digital repackaging."
         },
@@ -6224,14 +6224,150 @@
       "artist": "Lionel Hampton",
       "album": "Lionel Hampton 1937-1938",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "blockers": [
+          "Lionel Hampton 1937-1938 is a multi-session historical compilation rather than a single-session album.",
+          "The intended compilation edition, full disc/track sequence and recording dates must be established before any track can be tied to a specific performance.",
+          "Personnel and composer credits vary across numerous 1937-1938 sessions; a blanket band lineup would be inaccurate.",
+          "Exact MusicBrainz and Spotify release identities and track-level mappings remain unverified."
+        ],
+        "next_action": "Defer to a dedicated historical-compilation project with session-by-session identification; do not create a partial manifest."
+      }
     },
     {
       "queue_position": 60,
       "artist": "Tom Harrell",
       "album": "Labyrinth",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_blocked_spotify_track_validation",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "country": "US",
+          "year": 1996,
+          "label": "RCA Victor",
+          "catalog_number": "09026-68512-2",
+          "format": "CD",
+          "barcode": "090266851225",
+          "evidence": [
+            "https://www.prestomusic.com/jazz/products/8289179--labyrinth",
+            "https://ci.nii.ac.jp/ncid/BB02235560?l=en",
+            "https://www.worldradiohistory.com/UK/Music-and-Media/90s/1996/MM-1996-12-14.pdf#page=11",
+            "https://www.worldradiohistory.com/UK/Music-Week/1996/Music-Week-1996-08-24.pdf#page=39"
+          ],
+          "note": "The exact ten-track 1996 US RCA Victor CD is identified by catalogue number and barcode; don't use later catalog entries with a different catalogue number as the same release."
+        },
+        "original_programme": {
+          "count": 10,
+          "tracks": [
+            {
+              "title": "Samba Maté",
+              "durationSeconds": 262,
+              "composer": "Tom Harrell"
+            },
+            {
+              "title": "Marimba Song",
+              "durationSeconds": 357,
+              "composer": "Tom Harrell"
+            },
+            {
+              "title": "Cheetah",
+              "durationSeconds": 560,
+              "composer": "Tom Harrell"
+            },
+            {
+              "title": "Blue in One",
+              "durationSeconds": 499,
+              "composer": "Tom Harrell"
+            },
+            {
+              "title": "Hot Licks on the Sidewalk",
+              "durationSeconds": 450,
+              "composer": "Tom Harrell"
+            },
+            {
+              "title": "Majesty",
+              "durationSeconds": 483,
+              "composer": "Tom Harrell"
+            },
+            {
+              "title": "Sun Cycle",
+              "durationSeconds": 193,
+              "composer": "Tom Harrell"
+            },
+            {
+              "title": "Darn That Dream",
+              "durationSeconds": 410,
+              "composer": "Eddie DeLange; Jimmy Van Heusen"
+            },
+            {
+              "title": "Bear That in Mind",
+              "durationSeconds": 483,
+              "composer": "Tom Harrell"
+            },
+            {
+              "title": "Labyrinth",
+              "durationSeconds": 266,
+              "composer": "Tom Harrell"
+            }
+          ],
+          "source": "https://www.prestomusic.com/jazz/products/8289179--labyrinth",
+          "corroborating_sources": [
+            "https://www.supraphonline.cz/album/223000-labyrinth",
+            "https://squartet.com/en/albums/labyrinth-tom-harrell"
+          ],
+          "note": "The ten-track sequence and durations agree across Presto and the original-release catalog listing (66:03). All compositions are Harrell's except track 8, 'Darn That Dream'."
+        },
+        "personnel": {
+          "track_specific_evidence": "https://ci.nii.ac.jp/ncid/BB02235560?l=en",
+          "session_date": "1996-01",
+          "venue": "Clinton Studio A, New York City",
+          "lineup_by_track": {
+            "1,3,4,5,6,7,9,10": [
+              "Tom Harrell — trumpet",
+              "Don Braden — tenor saxophone",
+              "Kenny Werner — piano",
+              "Larry Grenadier — bass",
+              "Billy Hart — drums"
+            ],
+            "2,8": [
+              "Tom Harrell — flugelhorn",
+              "Kenny Werner — piano"
+            ],
+            "4,5,6,7,9": [
+              "Joe Lovano — tenor saxophone",
+              "Gary Smulyan — bass clarinet",
+              "Steve Turre — trombone"
+            ],
+            "4,6": [
+              "Rob Botti — oboe"
+            ],
+            "6,7,9": [
+              "Leon Parker — percussion"
+            ]
+          },
+          "sources": [
+            "https://ci.nii.ac.jp/ncid/BB02235560?l=en",
+            "https://www.prestomusic.com/jazz/products/8289179--labyrinth"
+          ],
+          "note": "The Japanese National Diet Library-linked catalogue provides track-indexed instrument credits; preserve those differences rather than applying the full ensemble to every track."
+        },
+        "musicbrainz": {
+          "note": "MusicBrainz label catalogue search surfaces a US 1996 Labyrinth entry but with a different catalogue number (09026-68507-2), so it is not accepted as the 09026-68512-2 release. Exact MusicBrainz release UUID for 09026-68512-2 remains unconfirmed."
+        },
+        "spotify": {
+          "status": "unverified",
+          "album_id": null,
+          "note": "No exact Spotify album URI or ten unique track IDs verified; Apple Music ID is not a Spotify identifier."
+        },
+        "blockers": [
+          "Pin exact MusicBrainz release UUID for the US RCA Victor 09026-68512-2 CD; do not substitute the different 09026-68507-2 MusicBrainz catalogue entry.",
+          "Verify exact Spotify album and all ten unique track IDs against the 1996 original CD programme."
+        ],
+        "next_action": "Resolve exact MusicBrainz release and Spotify track mappings; then create the ten-track manifest."
+      }
     },
     {
       "queue_position": 61,
@@ -7212,15 +7348,15 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 1,
     "blocked_release_scope_validation": 1,
-    "research_required": 144,
+    "research_required": 142,
     "researched_blocked_programme_reconciliation": 1,
-    "researched_blocked_spotify_track_validation": 5,
+    "researched_blocked_spotify_track_validation": 6,
     "researched_blocked_release_scope_validation": 2,
     "researched_spotify_album_lookup": 29,
-    "deferred_bulk_research_strategy": 7,
+    "deferred_bulk_research_strategy": 8,
     "researched_blocked_duration_validation": 2
   },
-  "nextCandidatePosition": 59,
+  "nextCandidatePosition": 61,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
