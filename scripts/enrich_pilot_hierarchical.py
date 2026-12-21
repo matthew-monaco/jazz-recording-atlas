@@ -406,7 +406,7 @@ def applies_to_track(entry, track_title):
     return True
 
 def session_locator_for_group(group):
-    base=group.get("locator","Personnel section")
+    base=group.get("date_source_locator") or group.get("locator","Personnel section")
     date=group.get("date") or "undated"
     tracks=group.get("track_titles") or []
     numbers=group.get("track_numbers") or []
@@ -594,6 +594,9 @@ def main():
                                 "locator":source_info.get("verification_locator") or source_info.get("locator","Track/date mapping from cited source"),
                                 "date_source_id":source_info.get("date_source_id",source_info.get("source_id","time-out-booklet")),
                                 "date_source_url":source_info.get("date_source_url") or source_info.get("url"),
+                                "date_source_locator":source_info.get("date_source_locator") or source_info.get("locator"),
+                                "verification_source_url":source_info.get("url") if source_info.get("verification_locator") else None,
+                                "verification_locator":source_info.get("verification_locator"),
                                 "source_id":(source_info.get("personnel_source_id") or source_info.get("source_id","wikipedia")),
                                 "source_url":(source_info.get("personnel_source_url") or source_info.get("url") or page.get("canonicalurl") or album["source_page"]),
                                 "date_source_confidence":source_info.get("date_source_confidence",source_info.get("confidence","medium")),
@@ -663,22 +666,27 @@ def main():
                         f"{page['pageid']}:{rev['revid']}:{session_date or 'undated'}:{group.get('locator','')}:{group_index}")
                     source_id=group.get("source_id","wikipedia")
                     source_url=group.get("source_url") or page.get("canonicalurl") or album["source_page"]
+                    session_source_id=group.get("date_source_id",source_id)
+                    session_source_url=group.get("date_source_url") or source_url
                     session_locator=session_locator_for_group(group)
                     session_notes={"recordedText":recorded,"studio":group.get("venue") or studio,
                                    "producer":group.get("producer") or producer,"scope":group.get("scope"),
                                    "trackTitles":group.get("track_titles"),"trackNumbers":group.get("track_numbers"),
-                                   "dateSource":group.get("date_source_url"),"specialistFields":group.get("release_assertions")}
+                                   "dateSource":session_source_url,"dateSourceLocator":session_locator,
+                                   "personnelSource":source_url,"specialistVerificationSource":group.get("verification_source_url"),
+                                   "specialistVerificationLocator":group.get("verification_locator"),
+                                   "specialistFields":group.get("release_assertions")}
                     db.execute("""INSERT OR IGNORE INTO recording_session
                         (id,source_id,source_url,source_locator,leader,session_date,session_date_precision,
                          location,venue,label,personnel_raw,notes_raw,report_metadata,confidence,review_status)
                         VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                        (session_id,source_id,source_url,session_locator,
+                        (session_id,session_source_id,session_source_url,session_locator,
                          album["artist"],session_date,date_precision,
                          group.get("location") or ("Hackensack, New Jersey" if album["album"]=="Moanin'" else "New York City"),
                          group.get("venue") or studio,group.get("label") or label,json.dumps(group_roster,ensure_ascii=False),
                          json.dumps([session_notes],ensure_ascii=False),
                          json.dumps({"pageId":page["pageid"],"revisionId":rev["revid"],
-                                     "scope":group.get("scope"),"sourceId":source_id},ensure_ascii=False),
+                                     "scope":group.get("scope"),"sourceId":session_source_id,"personnelSourceId":source_id},ensure_ascii=False),
                          group.get("confidence","medium"),group.get("review_status","verified" if group.get("match_status")=="verified" else "candidate")))
                     if release_id and group.get("release_assertions"):
                         if group.get("label"):
