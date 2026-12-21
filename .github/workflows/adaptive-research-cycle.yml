@@ -1,5 +1,6 @@
 name: Build Adaptive Research Cycle
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "data/research-cycles/cycle-001-build-manifest.json"
