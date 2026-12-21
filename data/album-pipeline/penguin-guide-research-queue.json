@@ -1779,7 +1779,109 @@
       "artist": "Gary Burton",
       "album": "Hotel Hello",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Hotel Hello",
+          "artist": "Gary Burton and Steve Swallow",
+          "country": "Germany",
+          "year": 1975,
+          "label": "ECM",
+          "catalog_number": "ECM 1055 ST",
+          "format": "12-inch LP",
+          "musicbrainz_search": "https://musicbrainz.org/search?query=Hotel+Hello+Gary+Burton&type=release&method=indexed",
+          "evidence": [
+            "https://ecmrecords.com/product/hotel-hello-gary-burton-steve-swallow/",
+            "https://www.jazzdisco.org/ecm-records/catalog-1000-series/",
+            "https://devinylhunter-records.de/en/products/gary-burton-steve-swallow-hotel-hello-vinyl-lp"
+          ],
+          "note": "Original LP released 1975; ECM's current product page lists a 1992 CD reissue date separately from the original release date. Original German LP is ECM 1055 ST."
+        },
+        "original_programme": {
+          "count": 9,
+          "source": "https://ecmrecords.com/product/hotel-hello-gary-burton-steve-swallow/",
+          "tracks": [
+            {
+              "title": "Chelsea Bells (For Hern)",
+              "duration": "4:24",
+              "composer": "Steve Swallow"
+            },
+            {
+              "title": "Hotel Overture & Vamp",
+              "duration": "3:39",
+              "composer": "Steve Swallow"
+            },
+            {
+              "title": "Hotel Hello",
+              "duration": "5:20",
+              "composer": "Steve Swallow"
+            },
+            {
+              "title": "Inside In",
+              "duration": "2:43",
+              "composer": "Michael Gibbs"
+            },
+            {
+              "title": "Domino Biscuit",
+              "duration": "1:56",
+              "composer": "Steve Swallow"
+            },
+            {
+              "title": "Vashkar",
+              "duration": "5:56",
+              "composer": "Carla Bley"
+            },
+            {
+              "title": "Sweet Henry",
+              "duration": "3:59",
+              "composer": "Jack Gregg; Steve Swallow"
+            },
+            {
+              "title": "Impromptu",
+              "duration": "2:29",
+              "composer": "Gary Burton; Steve Swallow"
+            },
+            {
+              "title": "Sweeping Up",
+              "duration": "5:25",
+              "composer": "Steve Swallow"
+            }
+          ],
+          "note": "ECM's official tracklist, durations and composer credits used. Some current digital versions show small runtime differences; original LP programme is nine tracks."
+        },
+        "personnel": {
+          "source": "https://ecmrecords.com/product/hotel-hello-gary-burton-steve-swallow/",
+          "recording_date": "1974-05-13/1974-05-14",
+          "recording_location": "Aengus Studio, Fayville, Massachusetts, United States",
+          "members": [
+            {
+              "name": "Gary Burton",
+              "instrument": "vibraphone, organ, marimba"
+            },
+            {
+              "name": "Steve Swallow",
+              "instrument": "bass, piano"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "partial track evidence; exact album URI and remaining IDs not verified",
+          "verified_track_example": {
+            "title": "Hotel Hello",
+            "track_id": "20sbeqlRBIMjqqhH2dYy9x",
+            "url": "https://open.spotify.com/track/20sbeqlRBIMjqqhH2dYy9x"
+          },
+          "evidence": [
+            "https://open.spotify.com/track/20sbeqlRBIMjqqhH2dYy9x"
+          ],
+          "note": "Spotify confirms the title track and links to other album tracks, but this pass did not verify the exact album URI and all nine unique track IDs. No manifest created."
+        },
+        "blockers": [
+          "Verify exact Spotify album URI and all nine unique Spotify track IDs against ECM 1055 original programme."
+        ],
+        "next_action": "Resolve all Spotify track mappings; then pin MusicBrainz original-release identity and build a manifest."
+      }
     },
     {
       "queue_position": 25,
