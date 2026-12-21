@@ -443,8 +443,8 @@ def main() -> None:
                          (recording or {}).get("length") or ((row or {}).get("track") or {}).get("length")))
                     original_year=str(original["release_year"])
                     db.execute("""UPDATE recording SET
-                        earliest_release_date=CASE WHEN earliest_release_date IS NULL OR earliest_release_date>? THEN ? ELSE earliest_release_date END,
-                        earliest_release_precision=CASE WHEN earliest_release_date IS NULL OR earliest_release_date>? THEN 'year' ELSE earliest_release_precision END
+                        earliest_release_date=CASE WHEN earliest_release_date IS NULL OR substr(earliest_release_date,1,4)>? THEN ? ELSE earliest_release_date END,
+                        earliest_release_precision=CASE WHEN earliest_release_date IS NULL OR substr(earliest_release_date,1,4)>? THEN 'year' ELSE earliest_release_precision END
                         WHERE id=?""",(original_year,original_year,original_year,rid))
                     db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
