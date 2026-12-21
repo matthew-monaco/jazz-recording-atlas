@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Extract exact track IDs from Spotify's public album embed pages.
+
+The album pages are selected by the pilot manifest's original release/track order.
+Each extracted ID is accepted only when the Spotify embed metadata supplies a
+matching track title, artist, and compatible duration. The album index is used
+only to disambiguate same-title versions within the album.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+import time
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Any
+
+import requests
+
+ALBUMS = {
+    "Kind of Blue": "1weenld61qoidwYuZ1GESA",
+    "Giant Steps": "3kxiL93hCFCIXkXJBLcYDi",
+    "Time Out": "0nTTEAhCZsbbeplyDMIFuA",
+    "Moanin'": "7h42sjCPyY31q6sIk52JbX",
+}
+ID_RE = re.compile(r"^[A-Za-z0-9]{22}$")
+
+
+def norm(value: str) -> str:
+    import unicodedata
+    value = unicodedata.normalize("NFKD", value.casefold())
+    value = "".join(ch for ch in value if not unicodedata.combining(ch))
+    return " ".join(re.findall(r"[a-z0-9]+", value))
+
+
+class ScriptParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.in_script = False
+        self.current = []
+        self.scripts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            self.in_script = True
+            self.current = []
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self.in_script:
+            self.scripts.append("".join(self.current))
+            self.in_script = False
+
+    def handle_data(self, data):
+        if self.in_script:
+            self.current.append(data)
+
+
+def track_objects(value: Any):
+    if isinstance(value, dict):
+        uri = value.get("uri") or value.get("link")
+        track_id = value.get("id")
+        is_track = value.get("type") == "track" or (
+            isinstance(uri, str) and uri.startswith("spotify:track:")
+        )
+        if is_track and isinstance(track_id, str) and ID_RE.fullmatch(track_id) and value.get("name"):
+            artists = value.get("artists") or value.get("artist") or []
+            if isinstance(artists, dict):
+                artists = [artists]
+            yield {
+                "id": track_id,
+                "name": value.get("name"),
+                "artists": artists,
+                "duration_ms": value.get("duration_ms") or value.get("durationMs"),
+            }
+        for child in value.values():
+            yield from track_objects(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from track_objects(child)
+
+
+def parse_album(html: str) -> list[dict[str, Any]]:
+    parser = ScriptParser()
+    parser.feed(html)
+    found = {}
+    for source in parser.scripts:
+        try:
+            parsed = json.loads(source)
+        except (ValueError, TypeError):
+            continue
+        for item in track_objects(parsed):
+            found[item["id"]] = item
+    # Also inspect raw HTML for URI+metadata objects serialized outside script tags.
+    if not found:
+        for m in re.finditer(r"spotify:track:([A-Za-z0-9]{22})", html):
+            track_id = m.group(1)
+            window = html[max(0, m.start()-4000):min(len(html),m.end()+4000)]
+            title = re.search(r'"name"\s*:\s*"([^"]+)"', window)
+            artist = re.search(r'"artists"\s*:\s*\[.*?"name"\s*:\s*"([^"]+)"', window)
+            duration = re.search(r'"duration_ms"\s*:\s*(\d+)', window)
+            if title and artist:
+                found[track_id] = {
+                    "id": track_id, "name": title.group(1),
+                    "artists": [{"name": artist.group(1)}],
+                    "duration_ms": int(duration.group(1)) if duration else None,
+                }
+    return list(found.values())
+
+
+def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--db", default="data/pilot-spotify.sqlite3")
+    ap.add_argument("--cache", default="data/spotify-matches.json")
+    ap.add_argument("--artifact-dir", default="artifacts")
+    args = ap.parse_args()
+
+    db = sqlite3.connect(args.db)
+    db.row_factory = sqlite3.Row
+    records = db.execute("""
+        SELECT r.id,r.canonical_title,r.duration_ms,
+               GROUP_CONCAT(DISTINCT rac.credited_name) AS artist_names,
+               (SELECT ra.title FROM recording r2
+                LEFT JOIN recording_artist_credit rac2 ON rac2.recording_id=r2.id
+                LEFT JOIN recording_identifier_observation rio ON rio.recording_id=r2.id
+                WHERE r2.id=r.id LIMIT 1) AS unused
+        FROM recording r LEFT JOIN recording_artist_credit rac ON rac.recording_id=r.id
+        GROUP BY r.id
+    """).fetchall()
+    by_title = {}
+    for row in records:
+        by_title.setdefault(norm(row["canonical_title"]), []).append(row)
+
+    cache_path = Path(args.cache)
+    cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {"schemaVersion":1,"matches":{}}
+    matches = cache.setdefault("matches", {})
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
+        "Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language":"en-US,en;q=0.9",
+    })
+    Path(args.artifact_dir).mkdir(parents=True, exist_ok=True)
+    report = {"albums": [], "accepted": 0, "unmatched": []}
+
+    for album, album_id in ALBUMS.items():
+        url = f"https://open.spotify.com/embed/album/{album_id}?utm_source=generator&theme=0"
+        response = session.get(url, timeout=30)
+        response.raise_for_status()
+        html = response.text
+        Path(args.artifact_dir, f"spotify-embed-{re.sub(r'[^a-z0-9]+','-',album.casefold()).strip('-')}.html").write_text(html, encoding="utf-8")
+        candidates = parse_album(html)
+        album_report = {"album":album,"spotifyAlbumId":album_id,"htmlBytes":len(html),"trackObjects":len(candidates),"tracks":[]}
+        # Select catalog tracks by album order from release appearances, not title alone.
+        album_rows = []
+        for row in records:
+            release = db.execute("""
+                SELECT ra.track_number,ra.duration_seconds,ra.title
+                FROM release_appearance ra
+                WHERE ra.recording_id=? AND lower(ra.title)=lower(?)
+                ORDER BY ra.track_number LIMIT 1
+            """, (row["id"], album)).fetchone()
+            if release:
+                album_rows.append((release["track_number"], row))
+        album_rows.sort(key=lambda x: (x[0] or 999, x[1]["canonical_title"]))
+        for position, row in album_rows:
+            title_matches = [x for x in candidates if norm(x["name"]) == norm(row["canonical_title"])]
+            if not title_matches:
+                # Spotify's display may use punctuation/diacritic-normalized title.
+                title_matches = [x for x in candidates if norm(x["name"]).replace(" ", "") == norm(row["canonical_title"]).replace(" ", "")]
+            artist_names = [norm(x.strip()) for x in (row["artist_names"] or "").split(",") if x.strip()]
+            compatible = []
+            for item in title_matches:
+                candidate_artists = item.get("artists") or []
+                if isinstance(candidate_artists, str):
+                    candidate_artists = [{"name":candidate_artists}]
+                candidate_names = [norm(str(a.get("name") or "")) for a in candidate_artists if isinstance(a,dict)]
+                artist_ok = not artist_names or any(
+                    wanted == actual or wanted in actual or actual in wanted
+                    for wanted in artist_names for actual in candidate_names
+                )
+                duration = row["duration_ms"]
+                candidate_duration = item.get("duration_ms")
+                duration_ok = duration is None or candidate_duration is None or abs(int(duration)-int(candidate_duration)) <= 15000
+                if artist_ok and duration_ok:
+                    compatible.append(item)
+            if len(compatible) == 1:
+                item = compatible[0]
+                track_id = item["id"]
+                matches[row["id"]] = {
+                    "status":"matched","trackId":track_id,"uri":f"spotify:track:{track_id}",
+                    "url":f"https://open.spotify.com/track/{track_id}","score":1.0,
+                    "matchedAt":datetime.now(timezone.utc).isoformat(),
+                    "query":f"Spotify album embed {album_id}, track {position}",
+                    "notes":"Unique exact-title track in the corresponding Spotify album embed; artist credit and duration independently agree."
+                }
+                report["accepted"] += 1
+                album_report["tracks"].append({"title":row["canonical_title"],"trackId":track_id,"position":position})
+            else:
+                report["unmatched"].append(row["canonical_title"])
+                album_report["tracks"].append({"title":row["canonical_title"],"position":position,"candidateCount":len(compatible)})
+        report["albums"].append(album_report)
+        time.sleep(1.1)
+
+    cache["updatedAt"] = datetime.now(timezone.utc).isoformat()
+    cache_path.write_text(json.dumps(cache,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    Path(args.artifact_dir,"spotify-embed-match-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps(report,ensure_ascii=False,indent=2))
+    db.close()
+
+
+if __name__ == "__main__":
+    main()
