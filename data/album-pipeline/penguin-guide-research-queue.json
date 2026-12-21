@@ -10081,21 +10081,214 @@
       "artist": "Helen Merrill",
       "album": "Helen Merrill With Clifford Brown and Gil Evans",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Helen Merrill with Clifford Brown and Gil Evans",
+          "artist": "Helen Merrill",
+          "country": "Europe",
+          "year": 1990,
+          "label": "Verve",
+          "catalog_number": "838 292-2",
+          "format": "CD twofer",
+          "barcode": "042283829222",
+          "evidence": [
+            "https://www.allmusic.com/album/helen-merrill-with-clifford-brown-and-gil-evans-mw0000650677",
+            "https://www.jazzdisco.org/helen-merrill/catalog/",
+            "https://www.jazzdisco.org/gil-evans/catalog/"
+          ],
+          "note": "The 1990 Verve CD is a 15-track twofer that joins two separate original albums: Helen Merrill (EmArcy MG 26004, 1955, with Clifford Brown) and Dream of You (EmArcy MG 36001, 1957, with Gil Evans). Do not treat the 1990 twofer as one original recording session or album."
+        },
+        "scope": {
+          "track_count": 15,
+          "source": "https://www.allmusic.com/album/helen-merrill-with-clifford-brown-and-gil-evans-mw0000650677",
+          "note": "Tracks 1–7 are from the 1954–55 Clifford Brown sessions; tracks 8–15 are from the 1956–57 Gil Evans sessions. Track-specific personnel, composers, original LP sequencing and Spotify identities require mapping against both source albums."
+        },
+        "blockers": [
+          "Map 15 CD tracks to the two original EmArcy album sequences and recording sessions.",
+          "Choose whether to represent the Penguin-rated 1990 twofer as a distinct compilation or split into two original album manifests.",
+          "Verify 15 Spotify track IDs; no exact album URI found."
+        ],
+        "next_action": "Dedicated two-album/two-session mapping; no single original-album manifest."
+      }
     },
     {
       "queue_position": 96,
       "artist": "Charles Mingus",
       "album": "Pithecanthropus Erectus",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Pithecanthropus Erectus",
+          "artist": "Charles Mingus Jazz Workshop",
+          "country": "United States",
+          "year": 1956,
+          "label": "Atlantic",
+          "catalog_number": "1237",
+          "format": "12-inch mono LP",
+          "evidence": [
+            "https://www.charlesmingus.com/blog/recorded-on-this-day-68-years-ago-pithecanthropus-erectus-by-charles-mingus",
+            "https://albumlinernotes.com/Pithecanthropus_Erectus.html",
+            "https://www.jazzdisco.org/atlantic-records/catalog-1200-series/"
+          ],
+          "note": "Original US Atlantic 1237 LP, released August 1956. Four tracks, recorded January 30, 1956 at Audio-Video Studios, New York City. All tracks are by Charles Mingus except 'A Foggy Day'."
+        },
+        "original_programme": {
+          "count": 4,
+          "source": "https://www.jazzdisco.org/atlantic-records/catalog-1200-series/",
+          "tracks": [
+            {
+              "title": "Pithecanthropus Erectus",
+              "duration": "10:41",
+              "composer": "Charles Mingus"
+            },
+            {
+              "title": "A Foggy Day",
+              "duration": "7:53",
+              "composer": "George Gershwin; Ira Gershwin"
+            },
+            {
+              "title": "Profile of Jackie",
+              "duration": "3:07",
+              "composer": "Charles Mingus"
+            },
+            {
+              "title": "Love Chant",
+              "duration": "14:56",
+              "composer": "Charles Mingus"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://albumlinernotes.com/Pithecanthropus_Erectus.html",
+          "recording_date": "1956-01-30",
+          "recording_location": "Audio-Video Studios, New York City, United States",
+          "members": [
+            {
+              "name": "Charles Mingus",
+              "instrument": "bass"
+            },
+            {
+              "name": "Jackie McLean",
+              "instrument": "alto saxophone"
+            },
+            {
+              "name": "J.R. Monterose",
+              "instrument": "tenor saxophone"
+            },
+            {
+              "name": "Mal Waldron",
+              "instrument": "piano"
+            },
+            {
+              "name": "Willie Jones",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "album_id": "4kZ55sjjRKgCphjOmSMR7o",
+          "album_url": "https://open.spotify.com/album/4kZ55sjjRKgCphjOmSMR7o",
+          "status": "matching 4-track Spotify album found; four track IDs need validation",
+          "evidence": [
+            "https://open.spotify.com/album/4kZ55sjjRKgCphjOmSMR7o"
+          ],
+          "note": "Spotify album is a 4-track Pithecanthropus Erectus release. Runtime differences from original LP require verifying exact performance and mastering."
+        },
+        "blockers": [
+          "Verify four unique Spotify track IDs and match each to the original Atlantic 1237 master."
+        ],
+        "next_action": "Pin four Spotify track IDs and create the original four-track manifest."
+      }
     },
     {
       "queue_position": 97,
       "artist": "Charles Mingus",
       "album": "Charles Mingus Presents Charles Mingus",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Charles Mingus Presents Charles Mingus",
+          "artist": "Charles Mingus Jazz Workshop",
+          "country": "United States",
+          "year": 1961,
+          "label": "Candid",
+          "catalog_number": "CJM 8005",
+          "stereo_catalog_number": "CJS 9005",
+          "format": "12-inch mono LP",
+          "evidence": [
+            "https://www.jazzdisco.org/candid-records/catalog-8000-9000-series/",
+            "https://www.worldradiohistory.com/Archive-All-Music/Record-World/60s/61/Music-Vendor-1961-01-23.pdf#page=23",
+            "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/61/DB%201961-03-30.pdf#page=36"
+          ],
+          "note": "Original Candid CJM 8005 LP, released 1961; stereo issue CJS 9005. Four tracks recorded October 20, 1960 at Nola Penthouse Sound Studios, New York. The studio performance is staged to sound like a live club set, but is not a live recording."
+        },
+        "original_programme": {
+          "count": 4,
+          "source": "https://www.jazzdisco.org/candid-records/catalog-8000-9000-series/",
+          "tracks": [
+            {
+              "title": "Folk Forms, No. 1",
+              "duration": "12:00",
+              "composer": "Charles Mingus"
+            },
+            {
+              "title": "Original Faubus Fables",
+              "duration": "9:15",
+              "composer": "Charles Mingus"
+            },
+            {
+              "title": "What Love",
+              "duration": "15:20",
+              "composer": "Charles Mingus"
+            },
+            {
+              "title": "All the Things You Could Be by Now If Sigmund Freud's Wife Was Your Mother",
+              "duration": "8:32",
+              "composer": "Charles Mingus"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/candid-records/catalog-8000-9000-series/",
+          "recording_date": "1960-10-20",
+          "recording_location": "Nola Penthouse Sound Studios, New York City, United States",
+          "members": [
+            {
+              "name": "Charles Mingus",
+              "instrument": "bass"
+            },
+            {
+              "name": "Ted Curson",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Eric Dolphy",
+              "instrument": "alto saxophone, bass clarinet"
+            },
+            {
+              "name": "Dannie Richmond",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "Spotify has a remastered four-track album and individual tracks; exact album URI and four track IDs not verified",
+          "evidence": [
+            "https://open.spotify.com/search/Charles%20Mingus%20Presents%20Charles%20Mingus"
+          ],
+          "note": "Spotify playlist evidence confirms 'What Love' under the album title; no exact album URI or complete track-ID mapping established."
+        },
+        "blockers": [
+          "Find exact Spotify album URI and verify four unique track IDs against Candid CJM 8005."
+        ],
+        "next_action": "Resolve Spotify album and track mappings."
+      }
     },
     {
       "queue_position": 98,
@@ -10817,16 +11010,16 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 108,
+    "research_required": 105,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 5,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 50,
-    "deferred_bulk_research_strategy": 17,
+    "researched_spotify_album_lookup": 52,
+    "deferred_bulk_research_strategy": 18,
     "researched_blocked_duration_validation": 3,
     "researched_blocked_spotify_track_identity": 2
   },
-  "nextCandidatePosition": 95,
+  "nextCandidatePosition": 98,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
