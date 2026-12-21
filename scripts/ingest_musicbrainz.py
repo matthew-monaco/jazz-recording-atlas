@@ -752,3 +752,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# Catalog refresh remains manual-only; see .github/workflows/data-refresh.yml.
