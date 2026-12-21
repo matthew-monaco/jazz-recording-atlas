@@ -12746,21 +12746,347 @@
       "artist": "Shorty Rogers",
       "album": "The Sweetheart of Sigmund Freud",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "The Sweetheart of Sigmund Freud",
+          "artist": "Shorty Rogers",
+          "country": "United States",
+          "year": 2003,
+          "label": "Giant Steps",
+          "format": "2×CD anthology",
+          "evidence": [
+            "https://www.theshfl.com/album/Sweetheart-of-Sigmund-Freud",
+            "https://music.apple.com/us/album/shorty-rogers-the-sweetheart-of-sigmund-freud/1646357296",
+            "https://music.amazon.in/albums/B0BG476NY7"
+          ],
+          "note": "The Penguin-recommended Sweetheart of Sigmund Freud is a retrospective Shorty Rogers anthology, not the 1953 RCA album Cool and Crazy that contains the title song. Apple/Amazon list a 44-track, 2h15 compilation issued in 2007; The Shfl lists a 2003 Giant Steps edition."
+        },
+        "scope": {
+          "track_count": 44,
+          "source": "https://music.amazon.in/albums/B0BG476NY7",
+          "note": "44 tracks spanning multiple groups and recording dates from the late 1940s through 1954, including Woody Herman, Red Norvo, Stan Kenton and Shorty Rogers-led sessions. Personnel changes throughout."
+        },
+        "blockers": [
+          "Pin exact Penguin-rated Giant Steps catalogue number and edition (2003 vs 2007 listings).",
+          "Map all 44 tracks to original sessions, ensembles and source albums.",
+          "Verify 44 Spotify track IDs; no exact album URI surfaced."
+        ],
+        "next_action": "Dedicated 44-track anthology audit; do not substitute 1953 Cool and Crazy."
+      }
     },
     {
       "queue_position": 130,
       "artist": "ROVA",
       "album": "Bingo",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Bingo",
+          "artist": "Rova Saxophone Quartet",
+          "country": "Canada",
+          "year": 1998,
+          "label": "Les Disques Victo",
+          "catalog_number": "VICTO CD 056",
+          "format": "CD",
+          "barcode": "777405005625",
+          "evidence": [
+            "https://www.squidco.com/miva/merchant.mvc?Category_Code=ROWE&Product_Code=00728&Screen=PROD&Store_Code=S",
+            "https://www.jazzmusicarchives.com/album/rova/bingo",
+            "https://www.bayimproviser.com/artist.aspx?a=2"
+          ],
+          "note": "Original 1998 Canadian Victo CD 056, six tracks. Recorded live in the studio at Studios Sharkbite, Oakland, April 1996."
+        },
+        "original_programme": {
+          "count": 6,
+          "source": "https://www.jazzmusicarchives.com/album/rova/bingo",
+          "tracks": [
+            {
+              "title": "Face in the Crowd",
+              "duration": "11:53",
+              "composer": "Lindsay Cooper"
+            },
+            {
+              "title": "Initials",
+              "duration": "13:52",
+              "composer": "Larry Ochs"
+            },
+            {
+              "title": "Witch Gong Game",
+              "duration": "4:43",
+              "composer": "Barry Guy"
+            },
+            {
+              "title": "Water Under the Bridge",
+              "duration": "5:44",
+              "composer": "Fred Frith"
+            },
+            {
+              "title": "Can of Worms",
+              "duration": "5:45",
+              "composer": "Lindsay Cooper"
+            },
+            {
+              "title": "Witch Gong Game",
+              "duration": "25:43",
+              "composer": "Barry Guy"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.squidco.com/miva/merchant.mvc?Category_Code=ROWE&Product_Code=00728&Screen=PROD&Store_Code=S",
+          "recording_date": "1996-04",
+          "recording_location": "Studios Sharkbite, Oakland, California, United States",
+          "members": [
+            {
+              "name": "Bruce Ackley",
+              "instrument": "soprano and tenor saxophones"
+            },
+            {
+              "name": "Steve Adams",
+              "instrument": "alto and sopranino saxophones"
+            },
+            {
+              "name": "Larry Ochs",
+              "instrument": "tenor and sopranino saxophones"
+            },
+            {
+              "name": "Jon Raskin",
+              "instrument": "baritone, alto and sopranino saxophones"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "no exact Spotify album URI or six track IDs found",
+          "evidence": [
+            "https://open.spotify.com/search/Rova%20Bingo%20Victo"
+          ]
+        },
+        "blockers": [
+          "Find exact Spotify album URI and verify six unique track IDs for Victo CD 056."
+        ],
+        "next_action": "Resolve Spotify album and track mappings."
+      }
     },
     {
       "queue_position": 131,
       "artist": "George Russell",
       "album": "Jazz Workshop",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "The Jazz Workshop",
+          "artist": "George Russell and His Smalltet",
+          "country": "United States",
+          "year": 1957,
+          "label": "RCA Victor",
+          "catalog_number": "LPM-1372",
+          "stereo_catalog_number": "LSP-2534",
+          "format": "12-inch mono LP",
+          "evidence": [
+            "https://jazzcodex.com/albums/george-russell-the-jazz-workshop/",
+            "https://thejazztome.info/george-russell-jazz-workshop/",
+            "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/57/Down-Beat-1957-06-20-23-25.pdf#page=29"
+          ],
+          "note": "Original 1957 US RCA Victor mono LP LPM-1372, 12 tracks. RCA later reissued the title as LPM-2534/LSP-2534 with alternate takes on some CD editions; original LP programme is 12 tracks."
+        },
+        "original_programme": {
+          "count": 12,
+          "source": "https://jazzcodex.com/albums/george-russell-the-jazz-workshop/",
+          "tracks": [
+            {
+              "title": "Ye Hypocrite, Ye Beelzebub",
+              "duration": "3:49",
+              "composer": "George Russell"
+            },
+            {
+              "title": "Jack's Blues",
+              "duration": "3:44",
+              "composer": "George Russell"
+            },
+            {
+              "title": "Livingstone I Presume",
+              "duration": "3:24",
+              "composer": "George Russell"
+            },
+            {
+              "title": "Ezz-Thetic",
+              "duration": "5:12",
+              "composer": "George Russell"
+            },
+            {
+              "title": "Night Sound",
+              "duration": "3:53",
+              "composer": "George Russell"
+            },
+            {
+              "title": "Round Johnny Rondo",
+              "duration": "3:28",
+              "composer": "George Russell"
+            },
+            {
+              "title": "Fellow Delegates",
+              "duration": "5:37",
+              "composer": "George Russell"
+            },
+            {
+              "title": "Witch Hunt",
+              "duration": "3:47",
+              "composer": "George Russell"
+            },
+            {
+              "title": "The Sad Sergeant",
+              "duration": "3:24",
+              "composer": "George Russell"
+            },
+            {
+              "title": "Knights of the Steamtable",
+              "duration": "2:34",
+              "composer": "George Russell"
+            },
+            {
+              "title": "Ballad of Hix Blewitt",
+              "duration": "3:15",
+              "composer": "George Russell"
+            },
+            {
+              "title": "Concerto for Billy the Kid",
+              "duration": "4:42",
+              "composer": "George Russell"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://thejazztome.info/george-russell-jazz-workshop/",
+          "sessions": [
+            {
+              "date": "1956-03-31",
+              "tracks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "members": [
+                {
+                  "name": "Art Farmer",
+                  "instrument": "trumpet"
+                },
+                {
+                  "name": "Hal McKusick",
+                  "instrument": "alto saxophone"
+                },
+                {
+                  "name": "Bill Evans",
+                  "instrument": "piano"
+                },
+                {
+                  "name": "Barry Galbraith",
+                  "instrument": "guitar"
+                },
+                {
+                  "name": "Milt Hinton",
+                  "instrument": "bass"
+                },
+                {
+                  "name": "Joe Harris",
+                  "instrument": "drums"
+                }
+              ]
+            },
+            {
+              "date": "1956-10-17",
+              "tracks": [
+                5,
+                6,
+                8,
+                12
+              ],
+              "members": [
+                {
+                  "name": "Art Farmer",
+                  "instrument": "trumpet"
+                },
+                {
+                  "name": "Hal McKusick",
+                  "instrument": "alto saxophone, flute"
+                },
+                {
+                  "name": "Bill Evans",
+                  "instrument": "piano"
+                },
+                {
+                  "name": "Barry Galbraith",
+                  "instrument": "guitar"
+                },
+                {
+                  "name": "Milt Hinton",
+                  "instrument": "bass"
+                },
+                {
+                  "name": "Paul Motian",
+                  "instrument": "drums"
+                }
+              ]
+            },
+            {
+              "date": "1956-10-21",
+              "tracks": [
+                7,
+                9,
+                10,
+                11
+              ],
+              "members": [
+                {
+                  "name": "Art Farmer",
+                  "instrument": "trumpet"
+                },
+                {
+                  "name": "Hal McKusick",
+                  "instrument": "alto saxophone, flute"
+                },
+                {
+                  "name": "Bill Evans",
+                  "instrument": "piano"
+                },
+                {
+                  "name": "Barry Galbraith",
+                  "instrument": "guitar"
+                },
+                {
+                  "name": "Teddy Kotick",
+                  "instrument": "bass"
+                },
+                {
+                  "name": "Osie Johnson",
+                  "instrument": "drums"
+                },
+                {
+                  "name": "George Russell",
+                  "instrument": "boobams (track 7)"
+                }
+              ]
+            }
+          ]
+        },
+        "spotify": {
+          "album_id": "0tPL0HzRLEObUKRRBPski0",
+          "album_url": "https://open.spotify.com/album/0tPL0HzRLEObUKRRBPski0",
+          "status": "Spotify 58-track Nine Classic Albums compilation found; original album's first 12 tracks appear in exact sequence, individual IDs need validation",
+          "evidence": "https://open.spotify.com/album/0tPL0HzRLEObUKRRBPski0",
+          "note": "This is a 2014 multi-album compilation, not a standalone Jazz Workshop release. Validate the first 12 tracks against the original LPM-1372 masters and exclude the remaining 46 tracks."
+        },
+        "blockers": [
+          "Verify 12 unique Spotify track IDs and exact master equivalence within the 58-track compilation."
+        ],
+        "next_action": "Pin the 12 original Jazz Workshop track IDs and create the LPM-1372 manifest."
+      }
     },
     {
       "queue_position": 132,
@@ -13244,16 +13570,16 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 2,
     "blocked_release_scope_validation": 1,
-    "research_required": 74,
+    "research_required": 71,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 5,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 69,
-    "deferred_bulk_research_strategy": 32,
+    "researched_spotify_album_lookup": 71,
+    "deferred_bulk_research_strategy": 33,
     "researched_blocked_duration_validation": 3,
     "researched_blocked_spotify_track_identity": 2
   },
-  "nextCandidatePosition": 129,
+  "nextCandidatePosition": 132,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
