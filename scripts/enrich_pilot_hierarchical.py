@@ -120,8 +120,11 @@ def fetch_rvg_session(session, url, album):
         if source.get("source_id")=="jazzdisco":
             corroboration=fetch_jazzdisco_confirmation(session,source["url"],album)
             break
-    release_assertions={"label":label_number.split()[0],
-                        "catalog_number":" ".join(label_number.split()[1:]),
+    label_parts=label_number.split()
+    catalog_number=label_parts[-1] if len(label_parts)>1 else None
+    label_name=" ".join(label_parts[:-1]) if len(label_parts)>1 else label_parts[0]
+    release_assertions={"label":label_name,
+                        "catalog_number":catalog_number,
                         "producer":producer,"recording_location":location}
     release_assertion_sources={
         "label":{"source_id":"rudyvangelder","url":url,"locator":"Label/Number"},
@@ -140,8 +143,8 @@ def fetch_rvg_session(session, url, album):
         })
     return {"date":session_date,"date_precision":"day","personnel":personnel,
             "track_titles":canonical_tracks,"location":"Hackensack, NJ" if corroboration else location,
-            "venue":venue,"label":label_number.split()[0],
-            "catalog_number":" ".join(label_number.split()[1:]),"producer":producer,
+            "venue":venue,"label":label_name,
+            "catalog_number":catalog_number,"producer":producer,
             "source_id":"rudyvangelder","source_url":url,
             "date_source_id":"rudyvangelder","date_source_url":url,
             "date_source_status":"verified","date_source_confidence":"high",
