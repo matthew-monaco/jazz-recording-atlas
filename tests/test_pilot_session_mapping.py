@@ -3,6 +3,7 @@ import unittest
 from scripts.enrich_pilot_hierarchical import (
     applies_to_track,
     fetch_rvg_session,
+    session_locator_for_group,
     personnel_section_groups,
     recording_section_groups,
     parse_recorded_period,
@@ -163,6 +164,21 @@ Wednesday, December 2, 1959 (Track 6)
         self.assertEqual(result["date"], "1958-10-30")
         self.assertIsNone(result["corroboration"])
         self.assertIn("temporarily unavailable", result["corroboration_error"])
+
+
+    def test_same_source_locator_is_scoped_per_session_group(self):
+        base = "Legacy Edition; Key to recordings B/C and Musicians"
+        march = session_locator_for_group({
+            "locator": base, "date": "1959-03-02",
+            "track_titles": ["So What", "Freddie Freeloader", "Blue in Green"],
+        })
+        april = session_locator_for_group({
+            "locator": base, "date": "1959-04-22",
+            "track_titles": ["All Blues", "Flamenco Sketches"],
+        })
+        self.assertNotEqual(march, april)
+        self.assertIn("1959-03-02", march)
+        self.assertIn("All Blues", april)
 
     def test_kind_of_blue_personnel_exceptions_apply_per_track(self):
         evans = {"applicability": 'except on "Freddie Freeloader" and live version of "So What"'}
