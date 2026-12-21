@@ -730,8 +730,9 @@ def main() -> None:
                     # release-track length even when the pinned lookup row does
                     # not. Promote that same-release value onto the canonical
                     # recording so the catalogue export does not lose it.
-                    exact_release_db_id = stable_id("release", str(original_release_id))
-                    promote_release_track_duration(db, rid, exact_release_db_id)
+                    # original_release_id is already a local release ID
+                    # when the selected MusicBrainz edition is the original.
+                    promote_release_track_duration(db, rid, original_release_id)
                     original_year=str(original["release_year"])
                     db.execute("""UPDATE recording SET
                         earliest_release_date=CASE WHEN earliest_release_date IS NULL OR substr(earliest_release_date,1,4)>?
