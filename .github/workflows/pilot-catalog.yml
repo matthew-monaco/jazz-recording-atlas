@@ -63,8 +63,13 @@ jobs:
           ids = [r["id"] for r in records]
           if len(ids) != len(set(ids)):
               raise SystemExit("Duplicate recording IDs in pilot export.")
-          titles = {r["title"].casefold() for r in records}
-          missing = [t for album in manifest["albums"] for t in album["tracks"] if t.casefold() not in titles]
+          import re, unicodedata
+          def norm(value):
+              value = unicodedata.normalize("NFKD", value)
+              value = "".join(ch for ch in value if not unicodedata.combining(ch))
+              return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
+          titles = {norm(r["title"]) for r in records}
+          missing = [t for album in manifest["albums"] for t in album["tracks"] if norm(t) not in titles]
           if missing:
               raise SystemExit(f"Expected pilot track titles missing from export: {missing}")
           print(f"Validated {len(records)} recording rows from the isolated pilot database.")
