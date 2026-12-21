@@ -141,7 +141,7 @@ jobs:
               for field, test in fields.items()
           }
           Path("artifacts/pilot-musicbrainz-inventory.json").write_text(
-              json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+              json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print(json.dumps(report, ensure_ascii=False, indent=2))
           PY
       - name: Build bounded, field-specific missing-metadata queue
