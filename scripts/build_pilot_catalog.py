@@ -20,7 +20,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.ingest_musicbrainz import (
     MusicBrainzClient, SOURCE_ID, stable_id,
-    import_recording_artist_credits, import_work_relationships, import_recording_personnel_relationships,
+    import_recording_artist_credits, import_work_relationships, import_recording_personnel_relationships, import_recording_session_relationships,
 )
 from scripts.ingest_release_history import import_release_appearance
 
@@ -532,6 +532,7 @@ def main() -> None:
                         "artist-credits+work-rels+work-level-rels+artist-rels+recording-level-rels+isrcs+url-rels",
                     )
                 if full_recording.get("relations"):
+                    import_recording_session_relationships(db, rid, full_recording)
                     import_recording_personnel_relationships(db, rid, full_recording)
                     import_work_relationships(db, rid, full_recording)
                 if full_recording.get("artist-credit"):
