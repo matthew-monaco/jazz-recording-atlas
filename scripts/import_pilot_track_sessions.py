@@ -73,6 +73,30 @@ def resolve_original_release(db: sqlite3.Connection, album: dict):
         ).fetchone()
     return None
 
+def merge_recording_date(db: sqlite3.Connection, recording_id: str, new_date: str,
+                         new_precision: str, confidence: str, review_status: str) -> str:
+    if review_status != "verified":
+        return "candidate"
+    current=db.execute(
+        "SELECT recording_date,recording_date_precision FROM recording WHERE id=?",
+        (recording_id,)
+    ).fetchone()
+    if not current or not current["recording_date"] or current["recording_date_precision"] in (None,"unknown"):
+        db.execute("""UPDATE recording SET recording_date=?,recording_date_precision=?,
+                      recording_date_confidence=? WHERE id=?""",
+                   (new_date,new_precision,confidence,recording_id))
+        return "accepted"
+    old_date=str(current["recording_date"])
+    old_precision=current["recording_date_precision"] or "unknown"
+    if old_date.startswith(str(new_date)) or str(new_date).startswith(old_date):
+        rank={"unknown":0,"year":1,"month":2,"day":3}
+        if rank.get(new_precision,0)>rank.get(old_precision,0):
+            db.execute("""UPDATE recording SET recording_date=?,recording_date_precision=?,
+                          recording_date_confidence=? WHERE id=?""",
+                       (new_date,new_precision,confidence,recording_id))
+        return "accepted"
+    return "disputed"
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--manifest",default=str(ROOT/"data/pilot-albums.json"))
@@ -109,31 +133,8 @@ def main():
                 if not found or not found["recording_id"]:
                     raise RuntimeError(f"{album['album']} / {title}: no safe original-program release-track identity")
                 pilot_recording_ids.add(found["recording_id"])
-        # The Wikipedia article's album-level date range/roster is retained as evidence,
-        # but its earlier broad track links are replaced by track-specific sourced mappings.
-        placeholders=",".join("?" for _ in pilot_recording_ids)
-        if pilot_recording_ids:
-            ids=tuple(pilot_recording_ids)
-            # Replace any incomplete/album-level Giant Steps mappings with the explicit
-            # track/date/line-up groups from the official Warner booklet source.
-            db.execute(f"DELETE FROM recording_session_track WHERE recording_id IN ({placeholders})",ids)
-            db.execute(f"""DELETE FROM source_assertion
-                           WHERE entity_type='recording' AND entity_id IN ({placeholders})
-                             AND field_name IN ('session_inherited_performer','recording_date')""",ids)
-            db.execute(f"""DELETE FROM recording_credit
-                           WHERE recording_id IN ({placeholders})
-                             AND role_note LIKE 'Session-inherited:%'""",ids)
-        # Replace the article's broad/candidate session groups only when a verified
-        # official edition provides the track-specific session mapping.
-        for researched in research["albums"]:
-            if researched["album"] not in target_names or researched.get("reviewStatus")!="verified":
-                continue
-            page_url=album_map[researched["album"]]["source_page"]
-            db.execute("""DELETE FROM recording_session
-                          WHERE source_id='wikipedia' AND source_url=?""",(page_url,))
-        for rid in pilot_recording_ids:
-            db.execute("""UPDATE recording SET recording_date=NULL,recording_date_precision='unknown',
-                          recording_date_confidence='unknown' WHERE id=?""",(rid,))
+        # Append-only: existing sessions, track links, source assertions, credits,
+        # and recording dates are never deleted or cleared by this pilot importer.
         source_cache={}
         for album_data in research["albums"]:
             if album_data["album"] not in target_names:
@@ -145,8 +146,7 @@ def main():
             source_cache[source_name]=source_id
             db.execute("""INSERT INTO source(id,name,source_type,url,notes)
                            VALUES(?,?,?,?,?)
-                           ON CONFLICT(id) DO UPDATE SET name=excluded.name,source_type=excluded.source_type,
-                             url=excluded.url,notes=excluded.notes""",
+                           ON CONFLICT(id) DO NOTHING""",
                         (source_id,source_name,album_data["sourceType"],album_data["url"],
                          "Field-specific source used for track-level session mapping in the four-album pilot."))
             release_row=resolve_original_release(db,album)
@@ -211,21 +211,19 @@ def main():
                          recording_id,title,track_pos,locator,review_status,
                          session.get("matchRationale","Track-to-session mapping is supported by the cited source.")))
                     date_precision=session.get("datePrecision","day")
-                    db.execute("""UPDATE recording SET recording_date=?,recording_date_precision=?,
-                                  recording_date_confidence='high' WHERE id=?""",
-                               (session["date"],date_precision,recording_id))
+                    date_assertion_status=merge_recording_date(
+                        db,recording_id,session["date"],date_precision,
+                        "high" if review_status=="verified" else "medium",review_status
+                    )
                     date_assertion_id=stable_id("track-session-date",f"{recording_id}:{session['date']}:{source_id}")
                     db.execute("""INSERT OR IGNORE INTO source_assertion
                         (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
                          source_locator,confidence,assertion_status,notes)
                         VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
                         (date_assertion_id,"recording",recording_id,"recording_date",session["date"],source_id,
-                         album_data["url"],locator,"high",
-                         "accepted" if review_status=="verified" else "candidate",
+                         album_data["url"],locator,"high" if review_status=="verified" else "medium",
+                         date_assertion_status,
                          session.get("matchRationale","Track-to-session mapping is supported by the cited source; distinct from album release date.")))
-                    if review_status=="verified":
-                        db.execute("UPDATE source_assertion SET assertion_status='accepted' WHERE id=? AND assertion_status='candidate'",
-                                   (date_assertion_id,))
                     for person in roster:
                         if not person_applies_to_track(person,title):
                             continue
