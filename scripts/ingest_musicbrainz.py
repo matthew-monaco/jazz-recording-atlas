@@ -8,6 +8,7 @@ imported here remains a candidate until independently reviewed.
 from __future__ import annotations
 
 import argparse
+import json
 import random
 import re
 import sqlite3
