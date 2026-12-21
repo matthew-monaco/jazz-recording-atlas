@@ -424,7 +424,55 @@
       "artist": "Bix Beiderbecke",
       "album": "Bix and Tram",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_blocked_spotify_identity",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "The Bix Beiderbecke Story, Vol. III: Bix and Tram",
+          "country": "US",
+          "year": 1952,
+          "label": "Columbia",
+          "catalog_number": "ML 4812",
+          "format": "12-inch mono LP",
+          "evidence": [
+            "https://llrc.stonybrook.edu/commcms/pkhouse/pdfs/pkhouse-record-collection.pdf#page=50",
+            "https://www.jazzcodex.com/albums/bix-beiderbecke-the-bix-beiderbecke-story-volume-2-bix-and-tram/"
+          ]
+        },
+        "original_programme": {
+          "count": 12,
+          "tracks": [
+            "Singin' the Blues",
+            "Clarinet Marmalade",
+            "Way Down Yonder in New Orleans",
+            "Mississippi Mud",
+            "For No Reason at All in C",
+            "There'll Come a Time (Wait and See)",
+            "I'm Comin' Virginia",
+            "Ostrich Walk",
+            "A Good Man Is Hard to Find",
+            "Wringin' and Twistin'",
+            "Crying All Day",
+            "Riverboat Shuffle"
+          ],
+          "source": "https://llrc.stonybrook.edu/commcms/pkhouse/pdfs/pkhouse-record-collection.pdf#page=50",
+          "note": "The library record identifies Columbia ML 4812 and supplies the two-sided 12-track programme. Other similarly titled Columbia volumes/pressings exist; do not confuse them with ML 4812."
+        },
+        "personnel_and_session_sources": {
+          "discography": "https://www.jazzdisco.org/bix-beiderbecke/catalog/",
+          "recording_history": "https://bixbeiderbecke.com/bix-beiderbecke-recordings-in-chronological-order/",
+          "note": "Track-specific personnel must be tied to the original 1920s recording sessions and not treated as a single 1952 session lineup."
+        },
+        "spotify": {
+          "status": "unverified",
+          "note": "No exact Spotify album URI or all 12 unique track IDs confirmed."
+        },
+        "blockers": [
+          "Exact Spotify album identity and 12 track IDs remain unverified.",
+          "Per-track personnel and recording/take identities must be checked against session discographies; multiple historic takes may exist."
+        ],
+        "next_action": "Verify Spotify tracks against the 12-track Columbia ML 4812 sequence and resolve recording/take identities."
+      }
     },
     {
       "queue_position": 12,
