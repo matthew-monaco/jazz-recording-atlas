@@ -86,6 +86,115 @@ def validate_batch_overlaps(preserve: list[dict], current: list[dict]) -> set[st
     return overlaps
 
 
+def recording_release_slots(record: dict) -> set[tuple[str, int, int, str]]:
+    slots = set()
+    for appearance in record.get("releaseAppearances", []):
+        release_id = str(appearance.get("releaseId") or "")
+        disc = appearance.get("discNumber")
+        track = appearance.get("trackNumber")
+        title = str(appearance.get("trackTitle") or "").strip().casefold()
+        if release_id and isinstance(disc, int) and isinstance(track, int) and title:
+            slots.add((release_id, disc, track, title))
+    return slots
+
+
+def recording_external_ids(record: dict, namespace: str) -> set[str]:
+    return {
+        str(item.get("value"))
+        for item in record.get("externalIdentifiers", [])
+        if item.get("namespace") == namespace and item.get("value")
+    }
+
+
+def _same_recording_identity(old: dict, fresh: dict) -> bool:
+    old_basis = recording_identity_basis(old)
+    fresh_basis = recording_identity_basis(fresh)
+    if old_basis and fresh_basis and old_basis == fresh_basis:
+        return True
+    old_mbids = recording_external_ids(old, "musicbrainz-recording")
+    fresh_mbids = recording_external_ids(fresh, "musicbrainz-recording")
+    if old_mbids and fresh_mbids:
+        return bool(old_mbids & fresh_mbids)
+    old_slots = recording_release_slots(old)
+    fresh_slots = recording_release_slots(fresh)
+    return bool(old_slots and old_slots == fresh_slots)
+
+
+def merge_batch_catalog(preserve: list[dict], current: list[dict]) -> tuple[list[dict], int, int, int]:
+    """Merge a verified batch, reconciling exact release-slot/Spotify identity overlaps."""
+    old_by_id = {item["id"]: item for item in preserve if item.get("id")}
+    old_spotify_to_id: dict[str, str] = {}
+    for item in preserve:
+        sid = (item.get("spotify") or {}).get("trackId")
+        if sid:
+            if sid in old_spotify_to_id:
+                raise ValueError(f"Existing Spotify track {sid} is assigned to multiple recordings.")
+            old_spotify_to_id[sid] = item["id"]
+
+    current_ids = [item.get("id") for item in current]
+    if None in current_ids or len(set(current_ids)) != len(current_ids):
+        raise ValueError("Batch recording IDs are missing or duplicated.")
+    current_spotify = [(item.get("spotify") or {}).get("trackId") for item in current]
+    if None in current_spotify or len(set(current_spotify)) != len(current_spotify):
+        raise ValueError("Batch Spotify IDs are missing or duplicated.")
+
+    normalized_current: list[dict] = []
+    overlap_ids: set[str] = set()
+    remapped = 0
+    for original in current:
+        item = json.loads(json.dumps(original))
+        recording_id = item["id"]
+        spotify_id = (item.get("spotify") or {}).get("trackId")
+        previous = old_by_id.get(recording_id)
+        if previous is not None:
+            if not _same_recording_identity(previous, item):
+                raise ValueError(
+                    f"Recording ID {recording_id} overlaps without matching identity evidence."
+                )
+            old_spotify = (previous.get("spotify") or {}).get("trackId")
+            if not old_spotify or old_spotify != spotify_id:
+                raise ValueError(
+                    f"Existing recording {recording_id} has a conflicting Spotify mapping."
+                )
+            overlap_ids.add(recording_id)
+        elif spotify_id in old_spotify_to_id:
+            survivor_id = old_spotify_to_id[spotify_id]
+            survivor = old_by_id[survivor_id]
+            old_mbids = recording_external_ids(survivor, "musicbrainz-recording")
+            fresh_mbids = recording_external_ids(item, "musicbrainz-recording")
+            if old_mbids and fresh_mbids and not (old_mbids & fresh_mbids):
+                raise ValueError(
+                    f"Spotify track {spotify_id} maps to conflicting MusicBrainz recording IDs."
+                )
+            old_slots = recording_release_slots(survivor)
+            fresh_slots = recording_release_slots(item)
+            if not old_slots or old_slots != fresh_slots:
+                raise ValueError(
+                    f"Spotify track {spotify_id} is already assigned to a different recording."
+                )
+            for evidence in item.get("fieldEvidence", []):
+                if evidence.get("field") in {"identity_basis", "tracklist_entry"}:
+                    try:
+                        value = json.loads(evidence.get("value") or "")
+                    except (TypeError, json.JSONDecodeError):
+                        continue
+                    if value.get("recordingId") == recording_id:
+                        value["recordingId"] = survivor_id
+                        evidence["value"] = json.dumps(value, ensure_ascii=False)
+            item["id"] = survivor_id
+            overlap_ids.add(survivor_id)
+            remapped += 1
+        normalized_current.append(item)
+
+    merged = merge_catalogs(preserve, normalized_current)
+    if len({item["id"] for item in merged}) != len(merged):
+        raise ValueError("Merged catalogue recording IDs are not unique.")
+    merged_spotify = [(item.get("spotify") or {}).get("trackId") for item in merged]
+    if None in merged_spotify or len(set(merged_spotify)) != len(merged_spotify):
+        raise ValueError("Merged catalogue Spotify IDs are missing or not unique.")
+    return merged, len(overlap_ids), len(current) - len(overlap_ids), remapped
+
+
 def merge_catalogs(preserve: list[dict], current: list[dict], drop_ids: set[str] | None = None) -> list[dict]:
     dropped = drop_ids or set()
     by_id = {item["id"]: item for item in preserve if item.get("id") and item["id"] not in dropped}
