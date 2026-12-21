@@ -6371,7 +6371,95 @@
       "artist": "Barry Harris",
       "album": "Magnificent!",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_blocked_duration_validation",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "country": "US",
+          "year": 1970,
+          "label": "Prestige",
+          "catalog_number": "PRST 7733",
+          "format": "12-inch stereo LP",
+          "evidence": [
+            "https://www.jazzcodex.com/albums/barry-harris-trio-magnificent/",
+            "https://www.jazzdisco.org/prestige-records/catalog-7700-series/",
+            "https://www.groovenutrecords.net/products/detail/19444"
+          ],
+          "note": "Original US Prestige PRST 7733, released 1970; recording session was 1969-11-25. Do not substitute the 1999 OJCCD-1026-2 CD identity."
+        },
+        "original_programme": {
+          "count": 8,
+          "tracks": [
+            "Bean and the Boys",
+            "You Sweet and Fancy Lady",
+            "Rouge",
+            "Ah-Leu-Cha",
+            "Just Open Your Heart",
+            "Sun Dance",
+            "These Foolish Things",
+            "Dexterity"
+          ],
+          "track_duration_evidence": {
+            "original_vinyl_listing": {
+              "source": "https://www.onamrecords.com/artists/barry-harris-trio/discography/canada/prestige-records/p-7733/magnificent",
+              "durations": [
+                "6:37",
+                "3:59",
+                "4:12",
+                "3:56",
+                "6:00",
+                "4:17",
+                "5:14",
+                "4:24"
+              ]
+            },
+            "conflicting_discography": {
+              "source": "https://www.jazzdiscography.com/Leaders/HarrisBarry-ldr.php",
+              "durations": [
+                "6:41",
+                "4:04",
+                "4:15",
+                "4:00",
+                "6:05",
+                "4:21",
+                "5:20",
+                "4:27"
+              ]
+            }
+          },
+          "note": "The 8-track original programme is clear, but available track-length sources disagree by several seconds. The Onam source is a vinyl listing but for a Canadian pressing; the Jazz Discography lists session timings. Do not choose one set as original US PRST 7733 LP timings until corroborated against an original US pressing or label documentation."
+        },
+        "personnel": {
+          "lineup": [
+            "Barry Harris — piano",
+            "Ron Carter — bass",
+            "Leroy Williams — drums"
+          ],
+          "recording_date": "1969-11-25",
+          "venue": "RCA Studios, New York City",
+          "producer": "Don Schlitten",
+          "engineer": "Paul Goodman",
+          "sources": [
+            "https://www.jazzdisco.org/prestige-records/catalog-7700-series/",
+            "https://www.jazzdiscography.com/Leaders/HarrisBarry-ldr.php",
+            "https://www.concord.com/concord-albums/magnificent/"
+          ]
+        },
+        "musicbrainz": {
+          "note": "The exact MusicBrainz release UUID for the original US Prestige PRST 7733 LP has not been pinned. The surfaced OJCCD-1026-2 release is a 1999 reissue and cannot be used as the original-edition identity."
+        },
+        "spotify": {
+          "status": "unverified",
+          "album_id": null,
+          "note": "No exact Spotify album URI or eight unique track IDs verified for the original eight-track programme."
+        },
+        "blockers": [
+          "Resolve conflicting track durations against an original US PRST 7733 LP source; do not use later OJC CD durations or generic session timings.",
+          "Pin exact MusicBrainz release UUID for the original US Prestige PRST 7733 LP.",
+          "Verify Spotify album identity and eight unique track IDs for the original programme."
+        ],
+        "next_action": "Find a trustworthy original US LP timing source, pin the MusicBrainz release, and map the eight Spotify recordings before creating a manifest."
+      }
     },
     {
       "queue_position": 62,
@@ -7345,15 +7433,15 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 1,
     "blocked_release_scope_validation": 1,
-    "research_required": 142,
+    "research_required": 141,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 4,
     "researched_blocked_release_scope_validation": 2,
     "researched_spotify_album_lookup": 31,
     "deferred_bulk_research_strategy": 8,
-    "researched_blocked_duration_validation": 2
+    "researched_blocked_duration_validation": 3
   },
-  "nextCandidatePosition": 61,
+  "nextCandidatePosition": 62,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
