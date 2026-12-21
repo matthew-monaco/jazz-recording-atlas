@@ -171,7 +171,7 @@ def build_gap_queue(
         tracks.append({
             "recordingId": recording_id,
             "title": record.get("title"),
-            "album": record.get("groupName"),
+            "album": record.get("groupName") or next((a.get("title") for a in record.get("releaseAppearances", []) or [] if a.get("title")), None),
             "status": status,
             "requiredMissingOrUnverified": required_missing,
             "optionalMissingOrUnverified": optional_missing,
