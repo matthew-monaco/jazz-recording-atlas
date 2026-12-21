@@ -65,7 +65,7 @@ def personnel_lines(wikitext):
             name,instrument=match.group(1).strip(" *"),match.group(2).strip()
             if not name or not instrument: continue
             if any(x in instrument.casefold() for x in ("producer","engineer","photography","liner notes","mastering")): continue
-            scope_match=re.search(r"\\s+(except on|on)\\s+(.+)$",instrument,re.I)
+            scope_match=re.search(r"\s+(except on|on)\s+(.+)$",instrument,re.I)
             applicability=(scope_match.group(1)+" "+scope_match.group(2)).strip() if scope_match else None
             clean_instrument=instrument[:scope_match.start()].strip() if scope_match else instrument
             rows.append({"name":name,"instrument":clean_instrument,"applicability":applicability,"raw":value})
