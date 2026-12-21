@@ -380,7 +380,37 @@
       "artist": "Sidney Bechet",
       "album": "Shake 'Em Up",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_blocked_release_scope_validation",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "identified_release": {
+          "title": "Shake 'Em Up",
+          "artist": "Sidney Bechet",
+          "year": 1999,
+          "label": "Avid",
+          "catalog_number": "AMSC694",
+          "format": "CD compilation",
+          "evidence": [
+            "https://www.koramusic.app/release/sidney-bechet/shake-em-up",
+            "https://www.musicmagpie.co.uk/store/products/shake-em-up-sidney-bechet/"
+          ]
+        },
+        "programme": {
+          "tracks_visible": 24,
+          "source": "https://www.koramusic.app/release/sidney-bechet/shake-em-up",
+          "note": "The surfaced Avid CD is a multi-artist, multi-session compilation containing tracks by Noble Sissle's Swingsters, Port of Harlem Jazzmen, Josh White Trio, Art Hodes's Blue Note Jazzmen, Joe Sullivan Jazz Quartet and Bechet units. It is not a single-session Sidney Bechet album."
+        },
+        "original_recording_context": {
+          "source": "https://www.encyclopedisque.fr/disque/65193.html",
+          "note": "'Shake 'Em Up' also names a 1949 French Columbia BF 278 78-rpm single (Love for Sale / Shake 'Em Up), which is a distinct original single, not the Penguin candidate compilation."
+        },
+        "blockers": [
+          "The candidate title is ambiguous between the 1999 Avid compilation and an unrelated 1949 78-rpm single title.",
+          "The 1999 compilation's exact disc-level sequence and all artist/recording identities must be normalized before any manifest.",
+          "No exact Spotify album URI or unique Spotify track IDs verified."
+        ],
+        "next_action": "Keep research-only; resolve the Penguin candidate's intended compilation identity before any manifest is considered."
+      }
     },
     {
       "queue_position": 10,
