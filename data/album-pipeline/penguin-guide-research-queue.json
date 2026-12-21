@@ -5508,14 +5508,123 @@
       "artist": "Benny Goodman",
       "album": "The Complete Small Group Sessions",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "deferred_bulk_research_strategy",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "blockers": [
+          "This is a multi-disc historical anthology spanning numerous small-group sessions and lineups; the exact intended edition, disc sequence and complete track scope must be established before track-level work.",
+          "Session-specific personnel and composer credits across the full programme require a dedicated multi-session research pass.",
+          "Exact MusicBrainz release and Spotify album/track identities are not yet verified."
+        ],
+        "next_action": "Return in a dedicated Benny Goodman small-group sessions project; do not create a partial runnable manifest or assign blanket personnel credits."
+      }
     },
     {
       "queue_position": 53,
       "artist": "Stéphane Grappelli",
       "album": "Tivoli Gardens, Copenhagen, Denmark",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "blocked_identity_validation",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition_evidence": {
+          "country": "US",
+          "year": 1980,
+          "label": "Pablo Live",
+          "catalog_number": "2308-220",
+          "format": "12-inch LP",
+          "evidence": [
+            "https://musicbase.net/cs/tivoli-gardens-copenhagen-denmark-0ww5zms",
+            "https://www.jazzdisco.org/pablo-records/catalog-pablo-live-2308-200-2620-100-2640-100-series/",
+            "https://www.worldradiohistory.com/Archive-All-Music/Billboard/80s/1980/BB-1980-soul.pdf#page=141",
+            "https://ibisrecords.com.au/product/stephane-grappelli-joe-pass-niels-henning-orsted-pedersen-tivoli-gardens-copenhagen-denmark-1980/"
+          ],
+          "note": "The original US Pablo Live LP is catalog 2308-220. Do not use the later OJC CD OJCCD-441-2 / MusicBrainz release 3406da19-32f2-4851-b30d-f60d6339671d as the original US LP MusicBrainz identity; that surfaced release is a later CD edition."
+        },
+        "original_programme": {
+          "count": 8,
+          "tracks": [
+            {
+              "title": "It's Only a Paper Moon",
+              "durationSeconds": 227,
+              "composer": "Harold Arlen; E.Y. Harburg; Billy Rose"
+            },
+            {
+              "title": "Time After Time",
+              "durationSeconds": 311,
+              "composer": "Sammy Cahn; Jule Styne"
+            },
+            {
+              "title": "Let's Fall in Love",
+              "durationSeconds": 260,
+              "composer": "Harold Arlen; Ted Koehler"
+            },
+            {
+              "title": "Crazy Rhythm",
+              "durationSeconds": 210,
+              "composer": "Irving Caesar; Joseph Meyer; Roger Wolfe Kahn"
+            },
+            {
+              "title": "How Deep Is the Ocean",
+              "durationSeconds": 367,
+              "composer": "Irving Berlin"
+            },
+            {
+              "title": "I'll Remember April",
+              "durationSeconds": 443,
+              "composer": "Gene de Paul; Patricia Johnston; Don Raye"
+            },
+            {
+              "title": "I Can't Get Started",
+              "durationSeconds": 420,
+              "composer": "Vernon Duke; Ira Gershwin"
+            },
+            {
+              "title": "I Get a Kick Out of You",
+              "durationSeconds": 343,
+              "composer": "Cole Porter"
+            }
+          ],
+          "source": "https://musicbase.net/cs/tivoli-gardens-copenhagen-denmark-0ww5zms",
+          "corroborating_sources": [
+            "https://www.jazzdisco.org/pablo-records/discography-1979-1982/",
+            "https://www.worldradiohistory.com/Archive-All-Music/CODA/1980/CODA%20AUG%201980%20ISS%20174.pdf#page=3",
+            "https://www.allmusic.com/album/tivoli-gardens-copenhagen-denmark-mw0000191918"
+          ],
+          "note": "The 8-track sequence is corroborated by contemporary 1980 catalogue/review sources. Durations are from the original-LP-specific Musicbase listing, totalling 43:01; later CD timings differ and are not substituted."
+        },
+        "personnel_evidence": {
+          "lineup": [
+            "Stéphane Grappelli — violin",
+            "Joe Pass — guitar",
+            "Niels-Henning Ørsted Pedersen — bass"
+          ],
+          "recording_date": "1979-07-06",
+          "venue": "Tivoli Concert Hall, Copenhagen, Denmark",
+          "producer": "Norman Granz",
+          "recording_engineer": "Stig Kreutzfeldt",
+          "sources": [
+            "https://musicbase.net/cs/tivoli-gardens-copenhagen-denmark-0ww5zms",
+            "https://www.allmusic.com/album/tivoli-gardens-copenhagen-denmark-mw0000191918",
+            "https://www.jazzdisco.org/pablo-records/discography-1979-1982/"
+          ]
+        },
+        "musicbrainz": {
+          "surfaced_later_cd_release": "3406da19-32f2-4851-b30d-f60d6339671d",
+          "surfaced_later_cd_url": "https://musicbrainz.org/release/3406da19-32f2-4851-b30d-f60d6339671d",
+          "note": "This UUID identifies a later CD edition, not the original 1980 US Pablo Live LP. Exact original-LP MusicBrainz release UUID remains unconfirmed."
+        },
+        "spotify": {
+          "status": "unverified",
+          "album_id": null,
+          "note": "Exact Spotify album URI and eight unique track IDs have not yet been verified against the original eight-track programme."
+        },
+        "blockers": [
+          "Exact MusicBrainz release UUID for the original 1980 US Pablo Live 2308-220 LP remains unconfirmed; the surfaced UUID is a later CD.",
+          "Spotify album ID and all eight unique Spotify track IDs remain unverified."
+        ],
+        "next_action": "Pin the original 1980 US Pablo Live MusicBrainz release, then verify Spotify's exact album and eight unique performance IDs. Keep all eight original LP durations; do not substitute later CD timings."
+      }
     },
     {
       "queue_position": 54,
@@ -6553,7 +6662,7 @@
     "deferred_bulk_research_strategy": 5,
     "researched_blocked_duration_validation": 2
   },
-  "nextCandidatePosition": 52,
+  "nextCandidatePosition": 54,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
