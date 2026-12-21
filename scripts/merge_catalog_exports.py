@@ -34,6 +34,58 @@ def merge_value(old: Any, fresh: Any) -> Any:
     return fresh
 
 
+def recording_identity_basis(record: dict) -> set[str]:
+    return {
+        str(item.get("value"))
+        for item in record.get("fieldEvidence", [])
+        if item.get("field") == "identity_basis" and item.get("value")
+    }
+
+
+def validate_batch_overlaps(preserve: list[dict], current: list[dict]) -> set[str]:
+    """Allow enrichment only when recording identity and Spotify mapping are unchanged."""
+    old_by_id = {item["id"]: item for item in preserve if item.get("id")}
+    old_spotify_to_id = {
+        item.get("spotify", {}).get("trackId"): item["id"]
+        for item in preserve
+        if item.get("id") and item.get("spotify", {}).get("trackId")
+    }
+    current_ids = [item.get("id") for item in current]
+    if None in current_ids or len(set(current_ids)) != len(current_ids):
+        raise ValueError("Batch recording IDs are missing or duplicated.")
+    current_spotify = [
+        item.get("spotify", {}).get("trackId")
+        for item in current
+    ]
+    if None in current_spotify or len(set(current_spotify)) != len(current_spotify):
+        raise ValueError("Batch Spotify IDs are missing or duplicated.")
+
+    overlaps: set[str] = set()
+    for item in current:
+        recording_id = item["id"]
+        spotify_id = item.get("spotify", {}).get("trackId")
+        previous = old_by_id.get(recording_id)
+        if previous is not None:
+            old_basis = recording_identity_basis(previous)
+            new_basis = recording_identity_basis(item)
+            if not old_basis or old_basis != new_basis:
+                raise ValueError(
+                    f"Recording ID {recording_id} overlaps without identical, evidenced identity basis."
+                )
+            old_spotify = (previous.get("spotify") or {}).get("trackId")
+            if not old_spotify or old_spotify != spotify_id:
+                raise ValueError(
+                    f"Existing recording {recording_id} has a conflicting Spotify mapping."
+                )
+            overlaps.add(recording_id)
+        elif spotify_id in old_spotify_to_id:
+            raise ValueError(
+                f"Spotify track {spotify_id} is already assigned to different recording "
+                f"{old_spotify_to_id[spotify_id]}."
+            )
+    return overlaps
+
+
 def merge_catalogs(preserve: list[dict], current: list[dict], drop_ids: set[str] | None = None) -> list[dict]:
     dropped = drop_ids or set()
     by_id = {item["id"]: item for item in preserve if item.get("id") and item["id"] not in dropped}
