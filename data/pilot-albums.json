@@ -205,11 +205,12 @@
         "date_source_url": "https://www.elargonauta.com/media/pdf/Muestra_86274_1.pdf#page=1",
         "date_source_confidence": "high",
         "date_source_status": "verified",
-        "personnel_source_id": "wikipedia",
-        "personnel_source_url": "https://en.wikipedia.org/wiki/Time_Out_(Dave_Brubeck_Quartet_album)",
-        "personnel_status": "candidate",
-        "personnel_confidence": "medium",
-        "date_source_locator": "Time Out 50th Anniversary booklet; track-by-track recorded-date headings"
+        "personnel_source_id": "notnowmusic_official",
+        "personnel_source_url": "https://www.notnowmusic.com/product/time-out-time-further-out/",
+        "personnel_status": "verified",
+        "personnel_confidence": "high",
+        "date_source_locator": "Time Out 50th Anniversary booklet; track-by-track recorded-date headings",
+        "personnel_locator": "Time Out product listing; Personnel"
       },
       "corroborating_sources": [
         {
@@ -217,7 +218,20 @@
           "url": "https://www.jazzdisco.org/paul-desmond/catalog/",
           "locator": "Paul Desmond sessionography; Time Out album sessions and track references"
         }
-      ]
+      ],
+      "track_composers": {
+        "Take Five": [
+          "Paul Desmond"
+        ]
+      },
+      "composer_source": {
+        "source_id": "notnowmusic_official",
+        "url": "https://www.notnowmusic.com/product/time-out-time-further-out/",
+        "locator": "Time Out product listing; Take Five composer attribution",
+        "status": "verified",
+        "confidence": "high",
+        "notes": "Not Now Music states Take Five is the only track on the album penned by Paul Desmond."
+      }
     },
     {
       "album": "Moanin'",
