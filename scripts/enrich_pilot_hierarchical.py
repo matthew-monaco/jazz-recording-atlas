@@ -65,7 +65,10 @@ def personnel_lines(wikitext):
             name,instrument=match.group(1).strip(" *"),match.group(2).strip()
             if not name or not instrument: continue
             if any(x in instrument.casefold() for x in ("producer","engineer","photography","liner notes","mastering")): continue
-            rows.append({"name":name,"instrument":instrument,"raw":value})
+            scope_match=re.search(r"\\s+(except on|on)\\s+(.+)$",instrument,re.I)
+            applicability=(scope_match.group(1)+" "+scope_match.group(2)).strip() if scope_match else None
+            clean_instrument=instrument[:scope_match.start()].strip() if scope_match else instrument
+            rows.append({"name":name,"instrument":clean_instrument,"applicability":applicability,"raw":value})
     unique={}
     for row in rows: unique[(norm(row["name"]),norm(row["instrument"]))]=row
     return list(unique.values()), locators
@@ -154,10 +157,10 @@ def main():
                 for order,entry in enumerate(roster,1):
                     pid,_=mb_person(db,mb,entry["name"],args.pause)
                     db.execute("""INSERT OR IGNORE INTO recording_session_personnel
-                        (id,session_id,person_id,person_name,instrument,source_status,display_order)
-                        VALUES(?,?,?,?,?,'candidate',?)""",
+                        (id,session_id,person_id,person_name,instrument,applicability_text,source_status,display_order)
+                        VALUES(?,?,?,?,?,?,'candidate',?)""",
                         (stable_id("session-personnel",f"{session_id}:{norm(entry['name'])}:{norm(entry['instrument'])}"),
-                         session_id,pid,entry["name"],entry["instrument"],order))
+                         session_id,pid,entry["name"],entry["instrument"],entry.get("applicability"),order))
                 if release_id:
                     tracks=db.execute("SELECT id,recording_id,track_title,disc_number,track_number FROM release_track WHERE release_id=?",(release_id,)).fetchall()
                     for track in tracks:
