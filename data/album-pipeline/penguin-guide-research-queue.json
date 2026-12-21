@@ -6939,7 +6939,7 @@
       "artist": "Dave Holland",
       "album": "Conference of the Birds",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "researched_spotify_album_lookup",
+      "status": "researched_blocked_spotify_track_identity",
       "research": {
         "reviewed_at": "2026-12-21",
         "edition": {
@@ -6953,9 +6953,12 @@
           "evidence": [
             "https://ecmrecords.com/product/conference-of-the-birds-david-holland-quartet/",
             "https://musicbrainz.org/artist/e0734f97-1523-498d-8a04-8b99a1619105/releases",
-            "https://www.allmusic.com/album/conference-of-the-birds-mw0000196973"
+            "https://www.allmusic.com/album/conference-of-the-birds-mw0000196973",
+            "https://musicbrainz.org/release/cf1d5378-de2f-4832-b3f9-e7eced18f52e"
           ],
-          "note": "Original German ECM 1027 LP, released June 20, 1973; recorded November 30, 1972 at Allegro Studio, New York. Six tracks, all composed by Dave Holland. A MusicBrainz US 2000 CD release exists (fffc2a35-7464-448b-afbd-8b1ea192308e) but is not the original German LP."
+          "note": "Original German ECM 1027 LP, released June 20, 1973; recorded November 30, 1972 at Allegro Studio, New York. Six tracks, all composed by Dave Holland. A MusicBrainz US 2000 CD release exists (fffc2a35-7464-448b-afbd-8b1ea192308e) but is not the original German LP.",
+          "musicbrainz_release_id": "cf1d5378-de2f-4832-b3f9-e7eced18f52e",
+          "musicbrainz_release_url": "https://musicbrainz.org/release/cf1d5378-de2f-4832-b3f9-e7eced18f52e"
         },
         "original_programme": {
           "count": 6,
@@ -6964,34 +6967,42 @@
             {
               "title": "Four Winds",
               "duration": "6:32",
-              "composer": "Dave Holland"
+              "composer": "Dave Holland",
+              "duration_seconds": 392
             },
             {
               "title": "Q & A",
               "duration": "8:34",
-              "composer": "Dave Holland"
+              "composer": "Dave Holland",
+              "duration_seconds": 514
             },
             {
               "title": "Conference of the Birds",
               "duration": "4:34",
-              "composer": "Dave Holland"
+              "composer": "Dave Holland",
+              "duration_seconds": 274
             },
             {
               "title": "Interception",
               "duration": "8:20",
-              "composer": "Dave Holland"
+              "composer": "Dave Holland",
+              "duration_seconds": 500
             },
             {
               "title": "Now Here (Nowhere)",
               "duration": "4:34",
-              "composer": "Dave Holland"
+              "composer": "Dave Holland",
+              "duration_seconds": 274
             },
             {
               "title": "See-Saw",
               "duration": "6:40",
-              "composer": "Dave Holland"
+              "composer": "Dave Holland",
+              "duration_seconds": 400
             }
-          ]
+          ],
+          "duration_source": "https://ecmrecords.com/product/conference-of-the-birds-david-holland-quartet/",
+          "duration_note": "Official ECM catalogue gives the original release date and all six original programme timings. Track titles are retained as printed by ECM."
         },
         "personnel": {
           "source": "https://ecmrecords.com/product/conference-of-the-birds-david-holland-quartet/",
@@ -7029,10 +7040,10 @@
           "note": "Spotify exposes the title track, but exact album URI and all six unique track IDs still need verification."
         },
         "blockers": [
-          "Pin exact MusicBrainz original German ECM 1027 release (the identified MB ID is a 2000 US CD).",
-          "Verify six unique Spotify track IDs against the original LP programme."
+          "Verify six unique Spotify track IDs against the original LP programme.",
+          "Verify all six unique Spotify track IDs against the original ECM 1027 programme; one title-track candidate alone is insufficient."
         ],
-        "next_action": "Locate exact Spotify album and remaining five track IDs; pin original German release."
+        "next_action": "Verify the six Spotify track IDs and ensure they belong to the original six-track album programme."
       }
     },
     {
