@@ -391,6 +391,12 @@ def main():
             ("https://milesdavis.com/albums/kind-of-blue-legacy-edition/",))
         db.execute("""INSERT OR IGNORE INTO source
             (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
+            VALUES('qobuz_liner_notes','Kind of Blue Columbia reissue liner notes via Qobuz','publication',?,NULL,NULL,
+            'Columbia Records liner notes reproduced with the Qobuz release listing.',
+            'Track-specific Kind of Blue piano and alto saxophone personnel credits.')""",
+            ("https://static.qobuz.com/goodies/28/000129082.pdf",))
+        db.execute("""INSERT OR IGNORE INTO source
+            (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
             VALUES('rudyvangelder','Rudy Van Gelder Discography','discography',?,NULL,NULL,
             'Rudy Van Gelder Discography, session RVG0541.',
             'Session date, personnel, tracklist, label/catalog number, location and producer.')""",
@@ -481,10 +487,8 @@ def main():
                                 "locator":source_info.get("locator","Track/date mapping from cited source"),
                                 "date_source_id":source_info.get("date_source_id",source_info.get("source_id","time-out-booklet")),
                                 "date_source_url":source_info.get("date_source_url") or source_info.get("url"),
-                                "source_id":(source_info.get("source_id","wikipedia") if mapped.get("personnel") else
-                                    source_info.get("personnel_source_id") or source_info.get("source_id","wikipedia")),
-                                "source_url":(source_info.get("url") if mapped.get("personnel") else
-                                    source_info.get("personnel_source_url") or source_info.get("url") or page.get("canonicalurl") or album["source_page"]),
+                                "source_id":(source_info.get("personnel_source_id") or source_info.get("source_id","wikipedia")),
+                                "source_url":(source_info.get("personnel_source_url") or source_info.get("url") or page.get("canonicalurl") or album["source_page"]),
                                 "date_source_confidence":source_info.get("date_source_confidence",source_info.get("confidence","medium")),
                                 "date_source_status":source_info.get("date_source_status",source_info.get("match_status","candidate")),
                                 "match_status":source_info.get("match_status","candidate"),
