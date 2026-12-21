@@ -614,8 +614,8 @@ class ExportSearchMetadataTests(unittest.TestCase):
             ("rt-expanded", "rel-expanded", "r-1", 1, "Blue Train"),
         )
         self.db.execute(
-            "INSERT INTO release_family(id,title,original_release_id,review_status) VALUES(?,?,?,?)",
-            ("family-blue-train", "Blue Train", "rel-original", "verified"),
+            "INSERT INTO release_family(id,title,original_release_id,review_status,original_tracklist_status) VALUES(?,?,?,?,?)",
+            ("family-blue-train", "Blue Train", "rel-original", "verified", "verified"),
         )
         self.db.executemany(
             """INSERT INTO release_family_member
@@ -645,7 +645,7 @@ class ExportSearchMetadataTests(unittest.TestCase):
         )
         self.db.execute(
             "INSERT INTO release_family(id,title,original_release_id,review_status) VALUES(?,?,?,?)",
-            ("family-blue-train", "Blue Train", "rel-original", "candidate"),
+            ("family-blue-train", "Blue Train", "rel-original", "candidate", "candidate"),
         )
         self.db.execute(
             """INSERT INTO release_family_member(family_id,release_id,edition_type,review_status)
