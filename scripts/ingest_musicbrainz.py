@@ -328,7 +328,7 @@ def work_relationship_entries(recording: dict[str, Any]) -> list[dict[str, Any]]
 def import_work_relationships(
     db: sqlite3.Connection, recording_id: str, recording_data: dict[str, Any]
 ) -> int:
-    """Persist MusicBrainz work links and composition credits as candidate evidence."""
+    """Persist MusicBrainz work links; explicit composer relationships are accepted credits."""
     imported = 0
     for work in work_relationship_entries(recording_data):
         work_id = stable_id("work", work["id"])
@@ -367,11 +367,17 @@ def import_work_relationships(
                 (stable_id("person-xid", credit["id"]), "person", person_id,
                  "musicbrainz-artist", credit["id"], SOURCE_ID),
             )
+            # MusicBrainz explicitly types this relationship. Preserve that
+            # assertion as the source's composer credit rather than demoting it
+            # to an unverified candidate. Other relationship roles retain the
+            # existing cautious status policy.
+            credit_status = "verified" if credit["role"] == "composer" else "candidate"
+            assertion_status = "accepted" if credit["role"] == "composer" else "candidate"
             db.execute(
                 """INSERT OR IGNORE INTO work_credit(id,work_id,person_id,role,source_status)
-                   VALUES(?,?,?,?, 'candidate')""",
+                   VALUES(?,?,?,?,?)""",
                 (stable_id("work-credit", f"{work['id']}:{credit['id']}:{credit['role']}"),
-                 work_id, person_id, credit["role"]),
+                 work_id, person_id, credit["role"], credit_status),
             )
             db.execute(
                 """INSERT OR IGNORE INTO source_assertion
@@ -379,7 +385,8 @@ def import_work_relationships(
                    VALUES(?,?,?,?,?,?,?,?,?)""",
                 (stable_id(f"assertion:work-credit:{credit['role']}", f"{work['id']}:{credit['id']}"),
                  "work", work_id, credit["role"], credit["name"], SOURCE_ID,
-                 f"https://musicbrainz.org/work/{work['id']}", "medium", "candidate"),
+                 f"https://musicbrainz.org/work/{work['id']}", "high" if credit["role"] == "composer" else "medium",
+                 assertion_status),
             )
         imported += 1
     return imported
