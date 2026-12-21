@@ -122,10 +122,6 @@ def main():
     records = db.execute("""
         SELECT r.id,r.canonical_title,r.duration_ms,
                GROUP_CONCAT(DISTINCT rac.credited_name) AS artist_names,
-               (SELECT ra.title FROM recording r2
-                LEFT JOIN recording_artist_credit rac2 ON rac2.recording_id=r2.id
-                LEFT JOIN recording_identifier_observation rio ON rio.recording_id=r2.id
-                WHERE r2.id=r.id LIMIT 1) AS unused
         FROM recording r LEFT JOIN recording_artist_credit rac ON rac.recording_id=r.id
         GROUP BY r.id
     """).fetchall()
