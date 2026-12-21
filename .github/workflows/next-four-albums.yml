@@ -59,7 +59,7 @@ jobs:
               "recordingDatePresent": len(rows) - len(date_missing),
               "missing": {"composer": composer_missing, "duration": duration_missing, "personnel": personnel_missing, "recordingDate": date_missing}
           }
-          Path("artifacts/next-pilot-metadata-report.json").write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+          Path("artifacts/next-pilot-metadata-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
           print(json.dumps(report, indent=2))
           blockers = composer_missing + duration_missing + personnel_missing
           if blockers:
@@ -86,7 +86,7 @@ jobs:
               else:
                   ids.append(track_id)
           if missing:
-              Path("artifacts/next-pilot-spotify-report.json").write_text(json.dumps({"tracks":25,"matched":25-len(missing),"missing":missing}, indent=2)+"\\n")
+              Path("artifacts/next-pilot-spotify-report.json").write_text(json.dumps({"tracks":25,"matched":25-len(missing),"missing":missing}, indent=2)+"\n")
               raise SystemExit("Spotify stage incomplete; refusing to publish: " + ", ".join(missing))
           if len(set(ids)) != 25:
               raise SystemExit("Spotify IDs are not one-to-one across the 25 new recordings; refusing to publish.")
@@ -102,8 +102,8 @@ jobs:
           Path("artifacts/next-pilot-spotify-report.json").write_text(json.dumps({
               "newTracks":25,"spotifyMatched":25,"newAlbumTracks":{a["album"]:len(a["tracks"]) for a in json.loads(Path("data/next-pilot-albums.json").read_text())["albums"]},
               "combinedSiteTracks":50,"spotifyIdsUnique":True
-          }, indent=2)+"\\n")
-          Path("artifacts/combined-recordings.json").write_text(json.dumps(combined, ensure_ascii=False, indent=2)+"\\n", encoding="utf-8")
+          }, indent=2)+"\n")
+          Path("artifacts/combined-recordings.json").write_text(json.dumps(combined, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
           print("All 25 new Spotify IDs verified; preparing a 50-track site catalogue.")
           PY
       - name: Upload metadata and matching evidence
