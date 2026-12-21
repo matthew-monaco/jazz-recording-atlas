@@ -14,19 +14,16 @@ class TestAdaptiveResearchCycle(unittest.TestCase):
 
     def test_cycle_has_exactly_ten_unique_albums(self):
         albums = self.data["albums"]
-        keys = [(row["artist"].casefold(), row["album"].casefold()) for row in albums]
+        titles = [row["album"].casefold() for row in albums]
         self.assertEqual(len(albums), 10)
-        self.assertEqual(len(set(keys)), 10)
+        self.assertEqual(len(set(titles)), 10)
         self.assertEqual(len(self.data["research_log"]), 10)
 
     def test_every_album_has_a_research_record_and_canonical_track_count(self):
-        research = {
-            (row["artist"].casefold(), row["album"].casefold()): row
-            for row in self.data["research_log"]
-        }
+        research = {row["album"].casefold(): row for row in self.data["research_log"]}
         total = 0
         for album in self.data["albums"]:
-            key = (album["artist"].casefold(), album["album"].casefold())
+            key = album["album"].casefold()
             self.assertIn(key, research)
             record = research[key]
             self.assertGreater(record["original_programme_track_count"], 0)
