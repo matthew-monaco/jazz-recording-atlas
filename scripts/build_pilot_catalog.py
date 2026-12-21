@@ -25,6 +25,14 @@ from scripts.ingest_musicbrainz import (
 from scripts.ingest_release_history import import_release_appearance
 
 
+def live_release_title(title):
+    value=norm(title)
+    markers=("live","jazz on a summer s day","at newport","newport jazz festival",
+             "at the village vanguard","village vanguard","at carnegie hall",
+             "at the lighthouse","at the half note")
+    return any(marker in value for marker in markers)
+
+
 def norm(value: str | None) -> str:
     if not value:
         return ""
@@ -410,18 +418,21 @@ def main() -> None:
                 synthetic_track = row is None and not original_release_id
                 recording = row["recording"] if row and (row["recording"] or {}).get("id") else None
                 match_note = None
-                if album["album"] == "Moanin'" and norm(expected_title) == norm("Moanin'") and recording and recording.get("id"):
+                if recording and recording.get("id"):
                     try:
                         identity_detail = lookup_entity(client, "recording", str(recording["id"]), "releases")
-                        release_titles = [norm(x.get("title")) for x in identity_detail.get("releases", []) or []]
-                        if any("jazz on a summer s day" in title for title in release_titles):
-                            match_note = ("MusicBrainz recording identity also appears on the live film/soundtrack "
-                                          "Jazz on a Summer's Day; refusing to conflate that live performance "
-                                          "with the original studio-album track.")
+                        live_titles = [str(x.get("title") or "") for x in identity_detail.get("releases", []) or []
+                                       if live_release_title(x.get("title") or "")]
+                        if live_titles:
+                            match_note = ("MusicBrainz recording identity is also attached to live release(s): "
+                                          + "; ".join(live_titles[:4])
+                                          + ". Refusing to conflate a live performance with this studio-album track; "
+                                          "a separate provisional recording identity is retained.")
                             recording = None
                     except requests.RequestException as exc:
-                        match_note = f"Could not validate MusicBrainz release history for this identity ({exc}); kept provisional."
-                        recording = None
+                        if album["album"] == "Moanin'" and norm(expected_title) == norm("Moanin'"):
+                            match_note = f"Could not validate MusicBrainz release history for the known Moanin' identity conflict ({exc}); kept provisional."
+                            recording = None
                 if recording is None and not match_note:
                     if not release_is_original:
                         match_note = ("MusicBrainz release is an expanded reissue used only as a tracklist reference; "
