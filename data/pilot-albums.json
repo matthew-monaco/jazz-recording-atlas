@@ -19,36 +19,81 @@
       "track_session_map": [
         {
           "date": "1959-03-02",
-          "tracks": ["So What", "Freddie Freeloader", "Blue in Green"],
+          "tracks": [
+            "So What",
+            "Freddie Freeloader",
+            "Blue in Green"
+          ],
           "personnel": [
-            {"name":"Miles Davis","instrument":"trumpet"},
-            {"name":"Julian ‘Cannonball’ Adderley","instrument":"alto saxophone","applicability":"except on \"Blue in Green\""},
-            {"name":"John Coltrane","instrument":"tenor saxophone"},
-            {"name":"Wynton Kelly","instrument":"piano","applicability":"on \"Freddie Freeloader\" only"},
-            {"name":"Bill Evans","instrument":"piano","applicability":"except on \"Freddie Freeloader\""},
-            {"name":"Paul Chambers","instrument":"double bass"},
-            {"name":"Jimmy Cobb","instrument":"drums"}
+            {
+              "name": "Miles Davis",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Julian 'Cannonball' Adderley",
+              "instrument": "alto saxophone"
+            },
+            {
+              "name": "John Coltrane",
+              "instrument": "tenor saxophone"
+            },
+            {
+              "name": "Wynton Kelly",
+              "instrument": "piano",
+              "applicability": "on \"Freddie Freeloader\""
+            },
+            {
+              "name": "Bill Evans",
+              "instrument": "piano"
+            },
+            {
+              "name": "Paul Chambers",
+              "instrument": "bass"
+            },
+            {
+              "name": "Jimmy Cobb",
+              "instrument": "drums"
+            }
           ]
         },
         {
           "date": "1959-04-22",
-          "tracks": ["All Blues", "Flamenco Sketches"],
+          "tracks": [
+            "All Blues",
+            "Flamenco Sketches"
+          ],
           "personnel": [
-            {"name":"Miles Davis","instrument":"trumpet"},
-            {"name":"Julian ‘Cannonball’ Adderley","instrument":"alto saxophone"},
-            {"name":"John Coltrane","instrument":"tenor saxophone"},
-            {"name":"Bill Evans","instrument":"piano"},
-            {"name":"Paul Chambers","instrument":"double bass"},
-            {"name":"Jimmy Cobb","instrument":"drums"}
+            {
+              "name": "Miles Davis",
+              "instrument": "trumpet"
+            },
+            {
+              "name": "Julian 'Cannonball' Adderley",
+              "instrument": "alto saxophone"
+            },
+            {
+              "name": "John Coltrane",
+              "instrument": "tenor saxophone"
+            },
+            {
+              "name": "Bill Evans",
+              "instrument": "piano"
+            },
+            {
+              "name": "Paul Chambers",
+              "instrument": "bass"
+            },
+            {
+              "name": "Jimmy Cobb",
+              "instrument": "drums"
+            }
           ]
         }
       ],
       "track_session_source": {
         "source_id": "milesdavis_official",
         "url": "https://milesdavis.com/albums/kind-of-blue-legacy-edition/",
-        "locator": "Legacy Edition liner notes; Disc One selections and Key to recordings",
-        "match_status": "verified",
-        "confidence": "high"
+        "locator": "Kind of Blue: Legacy Edition; original five-track program and key to recordings B/C; Musicians"
       }
     },
     {
@@ -128,7 +173,6 @@
       ],
       "track_title_aliases": {
         "The Drum Thunder Suite": [
-          "The Drum Thunder (Miniature) Suite",
           "The Drum Miniature Suite"
         ]
       },
@@ -146,9 +190,7 @@
       "session_source": {
         "source_id": "rudyvangelder",
         "url": "https://rudyvangelder.info/session/art-blakey-the-jazz-messengers-moanin-rudy-van-gelder-recording-session-rvg0541/",
-        "locator": "Rudy Van Gelder Discography RVG0541; Date/Personnel/Tracks",
-        "match_status": "verified",
-        "confidence": "high"
+        "locator": "RVG0541; Date, Label/Number, Personnel, Tracks, Location and Producer"
       }
     }
   ],
