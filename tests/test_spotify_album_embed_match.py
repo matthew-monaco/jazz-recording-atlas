@@ -9,6 +9,8 @@ class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
         self.assertEqual(normalized_track_title("So What (feat. John Coltrane & Bill Evans)"), "so what")
         self.assertEqual(normalized_track_title("Moanin' - Remastered 2013"), "moanin")
         self.assertEqual(normalized_track_title("Giant Steps - 2020 Remaster"), "giant steps")
+        self.assertEqual(normalized_track_title("Refuge - Rudy Van Gelder Edition/1999 Remaster"), "refuge")
+        self.assertEqual(normalized_track_title("The Natives Are Restless Tonight - Rudy Van Gelder Edition/1999 Digital Remaster"), "the natives are restless tonight")
         self.assertEqual(normalized_track_title("Maiden Voyage - Remastered 1999/Rudy Van Gelder Edition"), "maiden voyage")
         self.assertEqual(normalized_track_title("Something Sweet, Something Tender - Remastered 1998/Rudy Van Gelder Edition"), "something sweet something tender")
         self.assertEqual(normalized_track_title("Waltz for Debby (take 2)"), "waltz for debby")
