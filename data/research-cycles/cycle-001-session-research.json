@@ -1,0 +1,358 @@
+{
+  "version": "adaptive-cycle-001-track-session-research-v1",
+  "policy": "Only track-specific session assignments are imported. Month-level or date-range evidence is represented at month precision when the source does not assign exact days to tracks. Album-wide ensembles without track-level assignments are not copied to every recording.",
+  "albums": [
+    {
+      "album": "Time Will Tell",
+      "source": "ECM Records official catalogue",
+      "sourceType": "official_site",
+      "url": "https://ecmrecords.com/product/time-will-tell-paul-bley-evan-parker-barre-phillips/",
+      "reviewStatus": "verified",
+      "reviewStatusRationale": "ECM's official album page confirms the January 1994 recording period, Rainbow Studio, and the complete trio personnel. ECM specifies month but not an exact day, so the importer records month precision.",
+      "sessions": [
+        {
+          "date": "1994-01",
+          "datePrecision": "month",
+          "locator": "ECM 1537 official album details; original programme tracks 1–11",
+          "venue": "Rainbow Studio",
+          "location": "Oslo, Norway",
+          "leader": "Paul Bley",
+          "tracks": [
+            "Poetic Justice",
+            "Time Will Tell",
+            "Above The Tree Line",
+            "You Will, Oscar, You Will",
+            "Sprung",
+            "No Questions",
+            "Vine Laces",
+            "Clawback",
+            "Marsh Tides",
+            "Instance",
+            "Burlesque"
+          ],
+          "personnel": [
+            {
+              "name": "Paul Bley",
+              "instrument": "piano"
+            },
+            {
+              "name": "Evan Parker",
+              "instrument": "soprano saxophone, tenor saxophone"
+            },
+            {
+              "name": "Barre Phillips",
+              "instrument": "double bass"
+            }
+          ],
+          "notes": "ECM gives January 1994 only; no day is inferred."
+        }
+      ]
+    },
+    {
+      "album": "After Dark",
+      "source": "Criss Cross Jazz official album catalogue",
+      "sourceType": "label_catalog",
+      "url": "https://www.crisscrossjazz.com/album/1081.html",
+      "reviewStatus": "verified",
+      "reviewStatusRationale": "The label's original 1081 page gives the exact 1993-01-05 recording date, recording location, complete seven-member septet personnel, nine original tracks and their durations.",
+      "sessions": [
+        {
+          "date": "1993-01-05",
+          "datePrecision": "day",
+          "locator": "Criss Cross 1081 official album page; all nine original programme tracks",
+          "venue": "Sound on Sound Studios",
+          "location": "New York City, New York, USA",
+          "leader": "Don Braden Septet",
+          "tracks": [
+            "After Dark",
+            "Night",
+            "You And The Night And The Music",
+            "Creepin'",
+            "R.E.M.",
+            "Stars Fell On Alabama",
+            "Monk's Dream",
+            "Dawn",
+            "The Hang"
+          ],
+          "personnel": [
+            {
+              "name": "Don Braden",
+              "instrument": "tenor saxophone, flute"
+            },
+            {
+              "name": "Scott Wendholt",
+              "instrument": "trumpet, flugelhorn"
+            },
+            {
+              "name": "Steve Wilson",
+              "instrument": "alto saxophone"
+            },
+            {
+              "name": "Noah Bless",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Darrell Grant",
+              "instrument": "piano"
+            },
+            {
+              "name": "Christian McBride",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Carl Allen",
+              "instrument": "drums"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "album": "Calling Berlin, Vol. 1",
+      "source": "Jazzdisco Ruby Braff sessionography; original issue cross-checked against Arbors label discography",
+      "sourceType": "discography",
+      "url": "https://www.jazzdisco.org/ruby-braff/catalog/",
+      "corroboratingUrl": "https://musicbrainz.org/label/cab048d4-d45c-41e6-9296-6ef135200b82",
+      "reviewStatus": "verified",
+      "reviewStatusRationale": "The discography gives the recording period and location; the source identifies the Braff/Larkins duo and explicitly limits Bucky Pizzarelli to original programme tracks 1 and 9. The four-day period is retained at month precision because no per-track day mapping is asserted.",
+      "sessions": [
+        {
+          "date": "1994-06",
+          "datePrecision": "month",
+          "locator": "Jazzdisco Ruby Braff session listing for Calling Berlin, Vol. 1; original programme tracks 1–15",
+          "venue": "Clinton Studios",
+          "location": "New York, New York, USA",
+          "leader": "Ruby Braff and Ellis Larkins",
+          "tracks": [
+            "It's a Lovely Day Today",
+            "Blue Skies",
+            "Alexander's Ragtime Band",
+            "I'm Putting All My Eggs in One Basket",
+            "How Deep Is the Ocean?",
+            "Soft Lights and Sweet Music",
+            "Let's Face the Music and Dance",
+            "My Walking Stick",
+            "Russian Lullaby",
+            "You're Laughing at Me",
+            "This Year's Kisses",
+            "Top Hat, White Tie and Tails",
+            "They Say It's Wonderful",
+            "Steppin' Out With My Baby",
+            "Easter Parade"
+          ],
+          "personnel": [
+            {
+              "name": "Ruby Braff",
+              "instrument": "cornet"
+            },
+            {
+              "name": "Ellis Larkins",
+              "instrument": "piano"
+            },
+            {
+              "name": "Bucky Pizzarelli",
+              "instrument": "guitar",
+              "applicability": "Tracks 1 and 9 only",
+              "applies_to_tracks": [
+                "It's a Lovely Day Today",
+                "Russian Lullaby"
+              ]
+            }
+          ],
+          "notes": "Recording sessions span June 28 to July 1, 1994. The source does not provide reliable track-to-day assignments; month precision is used rather than assigning an invented day."
+        }
+      ]
+    },
+    {
+      "album": "Hotel Hello",
+      "source": "ECM Records official catalogue",
+      "sourceType": "official_site",
+      "url": "https://ecmrecords.com/product/hotel-hello-gary-burton-steve-swallow/",
+      "reviewStatus": "verified",
+      "reviewStatusRationale": "ECM confirms the recording period May 13–14, 1974, Aengus Studio and the two-person ensemble. Since no per-track day assignment is given, record month precision.",
+      "sessions": [
+        {
+          "date": "1974-05",
+          "datePrecision": "month",
+          "locator": "ECM 1055 official album details; original programme tracks 1–9",
+          "venue": "Aengus Studio",
+          "location": "Fayville, Massachusetts, USA",
+          "leader": "Gary Burton",
+          "tracks": [
+            "Chelsea Bells (For Hern)",
+            "Hotel Overture & Vamp",
+            "Hotel Hello",
+            "Inside In",
+            "Domino Biscuit",
+            "Vashkar",
+            "Sweet Henry",
+            "Impromptu",
+            "Sweeping Up"
+          ],
+          "personnel": [
+            {
+              "name": "Gary Burton",
+              "instrument": "vibraphone, organ, marimba"
+            },
+            {
+              "name": "Steve Swallow",
+              "instrument": "bass, piano"
+            }
+          ],
+          "notes": "ECM gives May 13–14, 1974; track-to-day assignments are not published, so the recording date remains month precision."
+        }
+      ]
+    },
+    {
+      "album": "After Midnight",
+      "source": "Jazzdisco Nat King Cole catalog; original W-782 release and Capitol label issue cross-checked",
+      "sourceType": "discography",
+      "url": "https://www.jazzdisco.org/nat-king-cole/catalog/",
+      "corroboratingUrl": "https://musicbrainz.org/release/d0bb4132-3bee-4f68-8fb5-18419a27ef87",
+      "reviewStatus": "verified",
+      "reviewStatusRationale": "Jazzdisco explicitly assigns the twelve original W-782 tracks to four dated Capitol Tower sessions and lists the session-specific guest musicians plus the core trio. Recording year 1956 is kept separate from the 1957 LP issue.",
+      "sessions": [
+        {
+          "date": "1956-08-15",
+          "datePrecision": "day",
+          "locator": "Jazzdisco After Midnight entry; matrix 15790–15792; original tracks 2, 5 and 12",
+          "venue": "Capitol Tower",
+          "location": "Los Angeles, California, USA",
+          "leader": "Nat King Cole Trio",
+          "tracks": [
+            "Sweet Lorraine",
+            "It's Only a Paper Moon",
+            "(Get Your Kicks on) Route 66"
+          ],
+          "personnel": [
+            {
+              "name": "Nat King Cole",
+              "instrument": "piano, vocals"
+            },
+            {
+              "name": "John Collins",
+              "instrument": "guitar"
+            },
+            {
+              "name": "Charlie Harris",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Lee Young",
+              "instrument": "drums"
+            },
+            {
+              "name": "Harry 'Sweets' Edison",
+              "instrument": "trumpet"
+            }
+          ]
+        },
+        {
+          "date": "1956-09-14",
+          "datePrecision": "day",
+          "locator": "Jazzdisco After Midnight entry; matrix 15895–15897; original tracks 1, 6 and 8",
+          "venue": "Capitol Tower",
+          "location": "Los Angeles, California, USA",
+          "leader": "Nat King Cole Trio",
+          "tracks": [
+            "Don't Let It Go to Your Head",
+            "You're Looking at Me",
+            "Just You, Just Me"
+          ],
+          "personnel": [
+            {
+              "name": "Nat King Cole",
+              "instrument": "piano, vocals"
+            },
+            {
+              "name": "John Collins",
+              "instrument": "guitar"
+            },
+            {
+              "name": "Charlie Harris",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Lee Young",
+              "instrument": "drums"
+            },
+            {
+              "name": "Willie Smith",
+              "instrument": "alto saxophone"
+            }
+          ]
+        },
+        {
+          "date": "1956-09-21",
+          "datePrecision": "day",
+          "locator": "Jazzdisco After Midnight entry; matrix 15920–15922; original tracks 4, 7 and 10",
+          "venue": "Capitol Tower",
+          "location": "Los Angeles, California, USA",
+          "leader": "Nat King Cole Trio",
+          "tracks": [
+            "Caravan",
+            "Lonely One",
+            "Blame It on My Youth"
+          ],
+          "personnel": [
+            {
+              "name": "Nat King Cole",
+              "instrument": "piano, vocals"
+            },
+            {
+              "name": "John Collins",
+              "instrument": "guitar"
+            },
+            {
+              "name": "Charlie Harris",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Lee Young",
+              "instrument": "drums"
+            },
+            {
+              "name": "Juan Tizol",
+              "instrument": "valve trombone"
+            }
+          ]
+        },
+        {
+          "date": "1956-09-24",
+          "datePrecision": "day",
+          "locator": "Jazzdisco After Midnight entry; matrix 15936–15938; original tracks 3, 9 and 11",
+          "venue": "Capitol Tower",
+          "location": "Los Angeles, California, USA",
+          "leader": "Nat King Cole Trio",
+          "tracks": [
+            "Sometimes I'm Happy",
+            "I Know That You Know",
+            "When I Grow Too Old to Dream"
+          ],
+          "personnel": [
+            {
+              "name": "Nat King Cole",
+              "instrument": "piano, vocals"
+            },
+            {
+              "name": "John Collins",
+              "instrument": "guitar"
+            },
+            {
+              "name": "Charlie Harris",
+              "instrument": "double bass"
+            },
+            {
+              "name": "Lee Young",
+              "instrument": "drums"
+            },
+            {
+              "name": "Stuff Smith",
+              "instrument": "violin"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
