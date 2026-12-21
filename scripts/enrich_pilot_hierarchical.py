@@ -340,7 +340,7 @@ def main():
             ("https://milesdavis.com/albums/kind-of-blue-legacy-edition/",))
         db.execute("""INSERT OR IGNORE INTO source
             (id,name,source_type,url,license_name,terms_url,attribution_text,notes)
-            VALUES('rudyvangelder','Rudy Van Gelder Discography','specialist_discography',?,NULL,NULL,
+            VALUES('rudyvangelder','Rudy Van Gelder Discography','discography',?,NULL,NULL,
             'Rudy Van Gelder Discography, session RVG0541.',
             'Session date, personnel, tracklist, label/catalog number, location and producer.')""",
             ("https://rudyvangelder.info/session/art-blakey-the-jazz-messengers-moanin-rudy-van-gelder-recording-session-rvg0541/",))
