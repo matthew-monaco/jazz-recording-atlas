@@ -1606,15 +1606,15 @@
       "finding": "Spotify track page for Burlesque exposes the complete 11-track album sequence and durations, matching the ECM original programme. The page confirms the 1995 ECM recording/album identity. This is track-level confirmation, not yet an exact album URI or all 11 track IDs.",
       "source": "https://open.spotify.com/track/2W4LBShR6evQnA921NIHHp",
       "status": "partial_verified",
-      "remaining": "Resolve exact Spotify album URI and each track ID; compare later editions for additions."
+      "remaining": "Spotify track page confirms the 11-track sequence but exposes only the page's own track ID, not all 11 individual IDs. Resolve exact Spotify album URI and each track ID; compare other ECM editions."
     },
     {
       "album": "After Midnight",
       "artist": "Nat King Cole",
-      "finding": "A 1999 Capitol CD expands the original 12-track W-782 programme to 18 tracks: five additional master performances from the same four 1956 sessions, plus an alternate take of 'You're Looking at Me'. A separate 2018/2020-era complete-session edition has 22 tracks: 17 masters from the four After Midnight sessions plus four tracks from a separate quartet session (the title/track count as listed by the retailer appears 22, so the edition's sequence must be checked before modelling). These are not all interchangeable: same-session additions and separate-session bonus recordings must be distinguished. Spotify candidate 30S26T1LJHuWoMl8xb6Wl4 is the original 12-track programme only.",
+      "finding": "The original Capitol W-782 programme is 12 tracks. Capitol's 1999 Complete Session adds six recordings from the same 1956 sessions: five previously unreleased master performances ('I Was a Little Too Lonely', 'You Can Depend on Me', 'What Is There to Say', 'Two Loves Have I', 'Candy') plus an alternate take of 'You're Looking at Me'. A later 22-track Complete After Midnight Sessions edition includes the 17 recordings from those four sessions plus four separate quartet-session bonus performances ('Don't Blame Me', 'It Could Happen to You', 'I Surrender Dear', 'Little Girl'). These four are extra recordings on that edition but are not part of the original album sessions. Spotify candidate 30S26T1LJHuWoMl8xb6Wl4 matches the 12-track original programme only.",
       "source": "https://open.spotify.com/embed/album/30S26T1LJHuWoMl8xb6Wl4",
-      "status": "original_programme_and_reissue_expansion_verified",
-      "remaining": "Reconcile precise 18-track Capitol CD vs 22-track complete-session edition tracklist, identify Spotify IDs for later edition tracks if available, and ensure separate quartet-session bonus recordings are not misrepresented as original After Midnight session tracks.",
+      "status": "original_and_expanded_editions_verified",
+      "remaining": "Capture Spotify's exact 12 track IDs and search for exact Spotify mappings for the later-edition six same-session additions; retain the four separate-session bonus recordings with their distinct session provenance.",
       "sources": [
         "https://www.allmusic.com/album/release/after-midnight-mr0001355539",
         "https://www.elusivedisc.com/nat-king-cole-after-midnight-the-complete-session-cd/",
@@ -1625,10 +1625,15 @@
     {
       "album": "Eugene (1989)",
       "artist": "Anthony Braxton",
-      "finding": "Spotify track page for Composition No. 59 identifies the album Eugene (1989), 1991, and the Northwest Creative Orchestra. This supports the Spotify album identity but does not establish the complete eight-track set.",
+      "finding": "Spotify track page for Composition No. 59 identifies the album Eugene (1989), 1991, and the Northwest Creative Orchestra. This supports the Spotify album identity but does not establish the complete eight-track set. Spotify track page for 'Composition No. 59' shows Eugene (1989), 1991, and the Northwest Creative Orchestra, corroborating the release identity but not the complete track ID mapping.",
       "source": "https://open.spotify.com/track/5rxyJfnXUvuGpsyGK2iYq5",
-      "status": "partial_verified",
-      "remaining": "Resolve album URI and all eight track IDs; compare the 1991 Black Saint edition with later releases."
+      "status": "original_programme_verified_spotify_identity_partial",
+      "remaining": "Resolve album URI and all eight track IDs; compare the 1991 Black Saint edition with later releases.",
+      "sources": [
+        "https://black-saint.bandcamp.com/album/eugene-1989",
+        "https://www.prestomusic.com/jazz/products/9593972--eugene-1989",
+        "https://open.spotify.com/track/5rxyJfnXUvuGpsyGK2iYq5"
+      ]
     },
     {
       "album": "New Works/Celebration",
@@ -1636,12 +1641,12 @@
       "finding": "Spotify embed for album 670JAn7MdqF3RhlK4hkNL7 exposes eight tracks and durations. Track 6 is displayed as 'Dueta'; prior sources/title variants require checking against label or discographic evidence before normalizing the title.",
       "source": "https://open.spotify.com/embed/album/670JAn7MdqF3RhlK4hkNL7",
       "status": "partial_verified",
-      "remaining": "Confirm exact edition identity and title spelling; verify all eight track IDs and reissue extras."
+      "remaining": "The Spotify embed exposes the eight-track album but this pass's search results only surfaced the first four track titles; obtain complete embed/track IDs and reconcile the 'Dueta' display against label/catalogue evidence."
     },
     {
       "album": "Hotel Hello",
       "artist": "Gary Burton, Steve Swallow",
-      "finding": "Spotify track page for Hotel Hello lists the original nine-track programme, with original 1975 ℗/© attribution. ECM separately identifies the later 1992 CD issue; no additional recordings are verified yet.",
+      "finding": "Spotify track page for Hotel Hello lists the original nine-track programme, with original 1975 ℗/© attribution. ECM separately identifies the later 1992 CD issue; no additional recordings are verified yet. Spotify's track page exposes the same nine-track album with 1975 ECM ℗ attribution; small duration differences from ECM are present and should not be used to infer alternate performances.",
       "source": "https://open.spotify.com/track/20sbeqlRBIMjqqhH2dYy9x",
       "status": "partial_verified",
       "remaining": "Pin exact Spotify album URI and all nine track IDs; compare the 1992 CD and later digital editions for bonus tracks."
@@ -1682,10 +1687,13 @@
     {
       "album": "Club Session With Colyer",
       "artist": "Ken Colyer",
-      "finding": "The SHFL confirms the Decca album and 1956 release; existing backlog research has the contemporary Melody Maker 1957 advert and original 11-track programme. Spotify searches surfaced other Ken Colyer releases but no exact original album or track sequence.",
+      "finding": "The SHFL confirms the Decca album and 1956 release; existing backlog research has the contemporary Melody Maker 1957 advert and original 11-track programme. Spotify searches surfaced other Ken Colyer releases but no exact original album or track sequence. Spotify artist discography search did not surface Club Session With Colyer; results included unrelated Ken Colyer albums. No substitute mapping is acceptable.",
       "source": "https://www.theshfl.com/album/Club-Session-with-Colyer",
-      "status": "metadata_verified_spotify_unresolved",
-      "remaining": "Verify contemporary Decca LK 4178 issue, original 11-track sequence, and whether Spotify has any correct edition mapping; do not merge the final two tracks as some CD issues do."
+      "status": "original_programme_verified_spotify_unresolved",
+      "remaining": "Verify contemporary Decca LK 4178 issue, original 11-track sequence, and whether Spotify has any correct edition mapping; do not merge the final two tracks as some CD issues do.",
+      "sources": [
+        "https://open.spotify.com/intl-de/track/4LonXSaIRem5cfvXYRwtKq"
+      ]
     },
     {
       "album": "Hotel Hello",
