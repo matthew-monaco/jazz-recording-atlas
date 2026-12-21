@@ -179,6 +179,34 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertEqual(result, {"id": "rec-1"})
         self.assertEqual(client.session.calls, 2)
 
+    def test_required_release_lookup_retries_transient_503(self):
+        from unittest.mock import patch
+        import requests
+        class Response:
+            def __init__(self, status):
+                self.status_code = status
+            def raise_for_status(self):
+                if self.status_code >= 400:
+                    raise requests.HTTPError(f"{self.status_code} unavailable")
+            def json(self):
+                return {"id": "release-1"}
+        class Session:
+            calls = 0
+            def get(self, *args, **kwargs):
+                self.calls += 1
+                return Response(503 if self.calls < 3 else 200)
+        class Client:
+            max_retries = 8
+            pause = 0
+            last_request = 0
+            session = Session()
+            def _retry_after(self, response): return None
+        client = Client()
+        with patch("scripts.build_pilot_catalog.time.sleep"):
+            result = lookup_entity(client, "release", "release-1", "recordings+media")
+        self.assertEqual(result, {"id": "release-1"})
+        self.assertEqual(client.session.calls, 3)
+
     def test_recording_fallback_requires_exact_title_artist_and_year(self):
         payload = {"recordings": [
             {"id": "wrong-year", "title": "Freddie Freeloader", "first-release-date": "1960",
