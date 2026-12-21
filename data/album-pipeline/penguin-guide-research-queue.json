@@ -71,7 +71,44 @@
       "artist": "Henry 'Red' Allen",
       "album": "Henry 'Red' Allen & His Orchestra 1929-1933",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_blocked_spotify_identity",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "identified_release": {
+          "title": "The Chronological Classics: Henry \"Red\" Allen and His Orchestra 1929-1933",
+          "country": "France",
+          "year": 1990,
+          "label": "Classics",
+          "catalog_number": "540",
+          "format": "CD",
+          "musicbrainz_release_id": "8f4342e1-afd6-4c0e-9cac-83475d3f0d8b",
+          "musicbrainz_url": "https://musicbrainz.org/release/8f4342e1-afd6-4c0e-9cac-83475d3f0d8b",
+          "evidence_note": "This is a 1990 archival compilation, not an original-era 1929-1933 commercial LP. Preserve it as a 1990 Classics CD identity and do not claim the performances were recorded in 1990."
+        },
+        "track_programme": {
+          "count": 23,
+          "source": "https://www.allmusic.com/album/1929-1933-r219831",
+          "corroborating_sources": [
+            "https://www.musicmagpie.co.uk/store/products/1929-1933/",
+            "https://musicbrainz.org/release/8f4342e1-afd6-4c0e-9cac-83475d3f0d8b"
+          ],
+          "note": "23-track sequence corresponds to the 1990 Classics 540 compilation. Track titles and running times have been cross-checked across AllMusic and MusicBrainz; use the pinned MusicBrainz release for machine-readable track metadata."
+        },
+        "personnel": {
+          "source": "https://www.allmusic.com/album/1929-1933-r219831",
+          "additional_session_discography": "https://www.graphonogram.com/index.php?menu=6&page=48",
+          "note": "The compilation spans multiple sessions and lineups. Do not apply one ensemble lineup to all 23 tracks; use track-level MusicBrainz credits and session-specific corroboration."
+        },
+        "spotify": {
+          "status": "unverified",
+          "note": "Search results did not establish a Spotify album URI for the exact 23-track Classics 540 sequence. No manifest created; do not substitute the 1929-1930 JSP set or other Red Allen compilations."
+        },
+        "blockers": [
+          "Exact Spotify album ID and all 23 unique Spotify track IDs are not verified.",
+          "Track-specific personnel and composer data must be checked against the separate recording sessions; no blanket album-wide credit assignment."
+        ],
+        "next_action": "Resolve exact Spotify release and per-track recording matches. Only then build the runnable manifest."
+      }
     },
     {
       "queue_position": 3,
