@@ -5038,7 +5038,123 @@
       "artist": "Erroll Garner",
       "album": "Concert by the Sea",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Concert by the Sea",
+          "artist": "Erroll Garner",
+          "country": "United States",
+          "year": 1956,
+          "label": "Columbia",
+          "catalog_number": "CL 883",
+          "format": "12-inch mono LP",
+          "musicbrainz_release_group_id": "72641bf6-4da9-3cbc-8a11-2e4f03b571ec",
+          "musicbrainz_release_group_url": "https://musicbrainz.org/release-group/72641bf6-4da9-3cbc-8a11-2e4f03b571ec",
+          "evidence": [
+            "https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/50s/1956/CB-1956-08-18.pdf#page=25",
+            "https://www.jazzdisco.org/erroll-garner/catalog/",
+            "https://squartet.com/en/albums/concert-by-the-sea-erroll-garner"
+          ],
+          "note": "Original 1956 US mono Columbia CL 883; 11-track LP programme. Recorded live at Sunset School, Carmel, California, September 19, 1955. Exclude later bonus track 'Misty' and the 22-performance complete concert expansion."
+        },
+        "original_programme": {
+          "count": 11,
+          "source": "https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/50s/1956/CB-1956-08-18.pdf#page=25",
+          "corroborating_sources": [
+            "https://www.jazzdisco.org/erroll-garner/catalog/",
+            "https://squartet.com/en/albums/concert-by-the-sea-erroll-garner"
+          ],
+          "tracks": [
+            {
+              "title": "I'll Remember April",
+              "duration": "4:19",
+              "composer": "Gene de Paul; Patricia Johnston; Don Raye"
+            },
+            {
+              "title": "Teach Me Tonight",
+              "duration": "3:42",
+              "composer": "Sammy Cahn; Gene de Paul"
+            },
+            {
+              "title": "Mambo Carmel",
+              "duration": "3:53",
+              "composer": "Erroll Garner"
+            },
+            {
+              "title": "Autumn Leaves",
+              "duration": "6:31",
+              "composer": "Joseph Kosma; Jacques Prévert; Johnny Mercer"
+            },
+            {
+              "title": "It's All Right with Me",
+              "duration": "3:30",
+              "composer": "Cole Porter"
+            },
+            {
+              "title": "Red Top",
+              "duration": "3:22",
+              "composer": "Lionel Hampton; Ben Kynard"
+            },
+            {
+              "title": "April in Paris",
+              "duration": "4:55",
+              "composer": "Vernon Duke; E. Y. Harburg"
+            },
+            {
+              "title": "They Can't Take That Away from Me",
+              "duration": "4:14",
+              "composer": "George Gershwin; Ira Gershwin"
+            },
+            {
+              "title": "How Could You Do a Thing Like That to Me",
+              "duration": "4:13",
+              "composer": "Joe Greene"
+            },
+            {
+              "title": "Where or When",
+              "duration": "3:11",
+              "composer": "Richard Rodgers; Lorenz Hart"
+            },
+            {
+              "title": "Erroll's Theme",
+              "duration": "1:46",
+              "composer": "Erroll Garner"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/erroll-garner/catalog/",
+          "recording_date": "1955-09-19",
+          "recording_location": "Sunset School, Carmel-by-the-Sea, California, United States",
+          "members": [
+            {
+              "name": "Erroll Garner",
+              "instrument": "piano"
+            },
+            {
+              "name": "Eddie Calhoun",
+              "instrument": "bass"
+            },
+            {
+              "name": "Denzil Best",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "album_id": "421FyfxzNpUz0ar7ujK1H1",
+          "album_url": "https://open.spotify.com/album/421FyfxzNpUz0ar7ujK1H1",
+          "status": "matching 11-track Spotify album found; individual track IDs need validation",
+          "evidence": "https://open.spotify.com/embed/album/421FyfxzNpUz0ar7ujK1H1",
+          "note": "Spotify album lists exactly the original 11 titles. Confirm track IDs and match the original Columbia recordings, not the later expanded 22-performance edition."
+        },
+        "blockers": [
+          "Pin exact MusicBrainz original US CL 883 release (release group is identified, exact release ID not yet).",
+          "Verify all 11 unique Spotify track IDs against the original 1956 album."
+        ],
+        "next_action": "Pin original MusicBrainz release and validate Spotify track IDs."
+      }
     },
     {
       "queue_position": 49,
@@ -6103,15 +6219,15 @@
     "researched_blocked_spotify_identity": 3,
     "researched_blocked_spotify_album_identity": 1,
     "blocked_release_scope_validation": 1,
-    "research_required": 157,
+    "research_required": 154,
     "researched_blocked_programme_reconciliation": 1,
     "researched_blocked_spotify_track_validation": 3,
     "researched_blocked_release_scope_validation": 2,
-    "researched_spotify_album_lookup": 22,
+    "researched_spotify_album_lookup": 25,
     "deferred_bulk_research_strategy": 4,
     "researched_blocked_duration_validation": 2
   },
-  "nextCandidatePosition": 46,
+  "nextCandidatePosition": 49,
   "processingPolicy": [
     "Research candidates in queue_position order, skipping already_catalogued, published, and exception_bookmarked records.",
     "Create a runnable manifest only after the exact original edition, original programme, track-specific personnel and durations, MusicBrainz identity, and unique Spotify track mappings are evidenced.",
