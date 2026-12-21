@@ -163,10 +163,24 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
     title, artist = album["album"], album["artist"]
     pinned_id = album.get("musicbrainz_release_id")
     if pinned_id:
-        detail = lookup_entity(client, "release", str(pinned_id), "recordings+media+labels+artist-credits")
-        if detail.get("id") != pinned_id:
-            raise RuntimeError(f"{title}: pinned MusicBrainz release lookup returned an unexpected ID.")
-        return detail
+        detail = lookup_entity(client, "release", str(pinned_id),
+            "recordings+media+labels+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels")
+        pinned_title_ok = norm(detail.get("title")) == norm(title)
+        pinned_artist_ok = artist_credit_matches(detail.get("artist-credit") or [], artist)
+        pinned_date = str(detail.get("date") or "")
+        pinned_year_ok = not pinned_date or pinned_date.startswith(str(album["release_year"]))
+        expected = {norm(x) for x in album["tracks"]}
+        aliases = album.get("track_title_aliases",{})
+        pinned_rows = release_tracks(detail)
+        pinned_titles = {norm(row["title"]) for row in pinned_rows}
+        for canonical, variants in aliases.items():
+            if any(norm(v) in pinned_titles for v in variants):
+                pinned_titles.add(norm(canonical))
+        coverage = len(expected & pinned_titles)
+        if detail.get("id") == pinned_id and pinned_title_ok and pinned_artist_ok and pinned_year_ok and coverage == len(expected):
+            print(f"Validated pinned MusicBrainz release {pinned_id} for {title}: {coverage}/{len(expected)} original-program tracks.")
+            return detail
+        print(f"Rejecting pinned MusicBrainz release {pinned_id} for {title}: title={pinned_title_ok}, artist={pinned_artist_ok}, year={pinned_year_ok}, track coverage={coverage}/{len(expected)}; searching for a complete original-program release instead.")
     result = client.get("release", {
         "query": f'release:"{title}"',
         "limit": 100,
@@ -214,8 +228,8 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
         raise RuntimeError(f"No readable MusicBrainz release tracklist for {title}.")
     best_coverage = max(item[0] for item in evaluated)
     best = [item for item in evaluated if item[0] == best_coverage]
-    if best_coverage == 0:
-        raise RuntimeError(f"No MusicBrainz release candidate contains any expected original-program tracks for {title}.")
+    if best_coverage < len(expected):
+        raise RuntimeError(f"No MusicBrainz release candidate contains the complete expected original-program tracklist for {title}: best coverage {best_coverage}/{len(expected)}. Refusing a partial or potentially wrong release.")
     # Multiple editions are safe only when their matched title->recording-ID
     # map is identical. Otherwise the release identity is genuinely ambiguous.
     maps = {tuple(sorted(item[1].items())) for item in best}
