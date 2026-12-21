@@ -2,6 +2,7 @@ import unittest
 
 from scripts.build_pilot_catalog import (
     artist_credit_matches,
+    choose_release,
     import_manifest_composer_override,
     import_manifest_duration_override,
     import_manifest_session_personnel,
@@ -99,6 +100,33 @@ class PilotCatalogTests(unittest.TestCase):
         }}
         self.assertFalse(musicbrainz_unlisted_track_overrides_are_valid(wrong_position, ["Mister Walker"]))
         self.assertFalse(musicbrainz_unlisted_track_overrides_are_valid(album, ["A", "Mister Walker"]))
+
+    def test_choose_release_checks_year_before_evidence_gated_original_gap(self):
+        album = {
+            "album": "Outward Bound", "artist": "Eric Dolphy", "release_year": 1960,
+            "musicbrainz_release_id": "pinned", "musicbrainz_release_is_original": True,
+            "original_release": {"release_year": 1960, "country": "US", "label": "New Jazz",
+                "catalog_number": "NJLP 8236", "format": '12" Vinyl'},
+            "tracks": ["G.W.", "On Green Dolphin Street", "Les", "245", "Glad to Be Unhappy", "Miss Toni"],
+            "duration_overrides": {"On Green Dolphin Street": {"duration_ms": 344000}},
+            "composer_overrides": {"On Green Dolphin Street": [
+                {"composer": "Bronislaw Kaper", "source_id": "credits", "source_name": "Credits",
+                 "source_url": "https://example.org/credits", "source_locator": "Composer"}]},
+            "session_personnel_by_track": {"On Green Dolphin Street": {"personnel": [{"name": "Eric Dolphy", "instrument": "bass clarinet"}]}},
+            "musicbrainz_unlisted_track_overrides": {"On Green Dolphin Street": {
+                "source_id": "official", "source_url": "https://example.org/official",
+                "source_locator": "track 2", "track_number": 2, "duration_ms": 344000}},
+        }
+        detail = {
+            "id": "pinned", "title": "Outward Bound", "date": "1960", "country": "US",
+            "artist-credit": [{"name": "Eric Dolphy"}],
+            "label-info": [{"label": {"name": "New Jazz"}, "catalog-number": "NJLP 8236"}],
+            "media": [{"format": '12" Vinyl', "tracks": [
+                {"position": 1, "title": "G.W."}, {"position": 3, "title": "Les"},
+                {"position": 4, "title": "245"}, {"position": 5, "title": "Glad to Be Unhappy"},
+                {"position": 6, "title": "Miss Toni"}]}],
+        }
+        self.assertEqual(choose_release(FakeClient(detail), album)["id"], "pinned")
 
     def test_original_edition_gap_requires_exact_edition_and_complete_independent_evidence(self):
         album = {
