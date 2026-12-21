@@ -83,7 +83,7 @@ def fetch_rvg_session(session, url, album):
     text=html.unescape(re.sub(r"<[^>]+>"," ",raw))
     flat=re.sub(r"\s+"," ",text)
     def field(label,next_label):
-        match=re.search(re.escape(label)+r"\s*\|\s*(.*?)\s*"+re.escape(next_label),flat,re.I)
+        match=re.search(re.escape(label)+r"\s*\|?\s*(.*?)\s*"+re.escape(next_label),flat,re.I)
         return match.group(1).strip() if match else None
     date_text=field("Date:","Label/Number:")
     label_number=field("Label/Number:","Personnel:")
