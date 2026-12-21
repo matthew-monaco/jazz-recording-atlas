@@ -181,7 +181,7 @@ def main():
                          match_rationale=excluded.match_rationale""",
                         (stable_id("curated-session-track",f"{session_id}:{recording_id}"),session_id,
                          recording_id,title,track_pos,locator,review_status,
-                         "Track-to-session assignment is explicitly stated in the cited official edition/discography notes."))
+                         session.get("matchRationale","Track-to-session mapping is supported by the cited source."))
                     date_precision=session.get("datePrecision","day")
                     db.execute("""UPDATE recording SET recording_date=?,recording_date_precision=?,
                                   recording_date_confidence='high' WHERE id=?""",
@@ -194,7 +194,7 @@ def main():
                         (date_assertion_id,"recording",recording_id,"recording_date",session["date"],source_id,
                          album_data["url"],locator,"high",
                          "accepted" if review_status=="verified" else "candidate",
-                         "Track-specific session assignment from the cited source; distinct from album release date."))
+                         session.get("matchRationale","Track-to-session mapping is supported by the cited source; distinct from album release date.")))
                     if review_status=="verified":
                         db.execute("UPDATE source_assertion SET assertion_status='accepted' WHERE id=? AND assertion_status='candidate'",
                                    (date_assertion_id,))
