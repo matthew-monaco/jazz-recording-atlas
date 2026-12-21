@@ -565,12 +565,13 @@ def main() -> None:
     parser.add_argument("--manifest", default="data/pilot-albums.json")
     parser.add_argument("--db", default="data/pilot.sqlite3")
     parser.add_argument("--pause", type=float, default=1.1)
+    parser.add_argument("--max-retries", type=int, default=8)
     args = parser.parse_args()
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
     expected = int(manifest["expected_track_count"])
     db_path = Path(args.db)
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    client = MusicBrainzClient(pause=args.pause)
+    client = MusicBrainzClient(pause=args.pause, max_retries=args.max_retries)
     total = 0
     with sqlite3.connect(db_path) as db:
         db.row_factory = sqlite3.Row
