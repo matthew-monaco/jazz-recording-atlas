@@ -372,6 +372,31 @@ def original_release_metadata_score(release: dict[str, Any], original: dict[str,
 
 
 
+def non_original_reference_has_documented_original(album: dict[str, Any]) -> bool:
+    original = album.get("original_release") or {}
+    return bool(
+        original.get("release_year")
+        and original.get("catalog_number")
+        and original.get("label")
+        and original.get("format")
+        and album.get("source_page")
+    )
+
+
+def pinned_reference_release_is_usable(
+    detail: dict[str, Any], album: dict[str, Any], pinned_id: str,
+    title_ok: bool, artist_ok: bool, coverage: int,
+) -> bool:
+    """A pinned reissue may supply track IDs, never the canonical original-edition identity."""
+    return bool(
+        detail.get("id") == pinned_id
+        and not album.get("musicbrainz_release_is_original", True)
+        and non_original_reference_has_documented_original(album)
+        and title_ok and artist_ok
+        and coverage == len(album.get("tracks") or [])
+    )
+
+
 def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str, Any]:
     title, artist = album["album"], album["artist"]
     pinned_id = album.get("musicbrainz_release_id")
@@ -389,6 +414,15 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
             if any(norm(v) in pinned_titles for v in variants):
                 pinned_titles.add(norm(canonical))
         coverage = len(expected & pinned_titles)
+        if pinned_reference_release_is_usable(
+            detail, album, str(pinned_id), pinned_title_ok, pinned_artist_ok, coverage
+        ):
+            print(
+                f"Validated pinned MusicBrainz release {pinned_id} for {title} as a tracklist reference only: "
+                f"{coverage}/{len(expected)} original-program tracks; canonical original LP is represented "
+                "separately from source-backed manifest metadata."
+            )
+            return detail
         original = album.get("original_release") if album.get("musicbrainz_release_is_original") else None
         metadata_score,metadata_matches = original_release_metadata_score(detail,original or {})
         metadata_ok = not original or (
