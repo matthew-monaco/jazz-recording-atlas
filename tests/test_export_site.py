@@ -442,5 +442,68 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.assertEqual(recording["spotify"]["status"], "matched")
         self.assertEqual(recording["spotify"]["trackId"], confirmed_track_id)
 
+    def test_export_does_not_preserve_title_match_when_musicbrainz_links_are_ambiguous(self):
+        self.db.execute(
+            "INSERT INTO source(id,name,source_type) VALUES(?,?,?)",
+            ("musicbrainz-core", "MusicBrainz Core", "database"),
+        )
+        for index, track_id in enumerate((
+            "4iV5W9uYEdYUVa79Axb7Rh",
+            "6rqhFgbbKAM0q08w2f6l5q",
+        )):
+            self.db.execute(
+                """INSERT INTO recording_identifier_observation
+                   (id,recording_id,namespace,external_id,source_id,source_url)
+                   VALUES(?,?,?,?,?,?)""",
+                (f"ambiguous-{index}", "r-1", "spotify-track", track_id,
+                 "musicbrainz-core", "https://musicbrainz.org/recording/example"),
+            )
+        self.db.execute(
+            """INSERT INTO spotify_match
+               (recording_id,spotify_track_id,spotify_url,match_status,match_score,query_used)
+               VALUES(?,?,?,?,?,?)""",
+            ("r-1", "4iV5W9uYEdYUVa79Axb7Rh",
+             "https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh",
+             "matched", 1.0, 'track:"\'Round Midnight" artist:"Miles Davis"'),
+        )
+        recording = export_catalog(self.db)[0]
+        self.assertEqual(recording["spotify"]["status"], "needs_review")
+        self.assertIsNone(recording["spotify"]["trackId"])
+
+    def test_export_preserves_exact_current_isrc_match_with_multiple_musicbrainz_links(self):
+        self.db.execute(
+            "INSERT INTO source(id,name,source_type) VALUES(?,?,?)",
+            ("musicbrainz-core", "MusicBrainz Core", "database"),
+        )
+        for index, track_id in enumerate((
+            "4iV5W9uYEdYUVa79Axb7Rh",
+            "6rqhFgbbKAM0q08w2f6l5q",
+        )):
+            self.db.execute(
+                """INSERT INTO recording_identifier_observation
+                   (id,recording_id,namespace,external_id,source_id,source_url)
+                   VALUES(?,?,?,?,?,?)""",
+                (f"ambiguous-{index}", "r-1", "spotify-track", track_id,
+                 "musicbrainz-core", "https://musicbrainz.org/recording/example"),
+            )
+        self.db.execute(
+            """INSERT INTO recording_identifier_observation
+               (id,recording_id,namespace,external_id,source_id,source_url)
+               VALUES(?,?,?,?,?,?)""",
+            ("isrc-current", "r-1", "isrc", "USABC1234567",
+             "musicbrainz-core", "https://musicbrainz.org/recording/example"),
+        )
+        self.db.execute(
+            """INSERT INTO spotify_match
+               (recording_id,spotify_track_id,spotify_url,match_status,match_score,query_used)
+               VALUES(?,?,?,?,?,?)""",
+            ("r-1", "6rqhFgbbKAM0q08w2f6l5q",
+             "https://open.spotify.com/track/6rqhFgbbKAM0q08w2f6l5q",
+             "matched", 1.0, "isrc:USABC1234567"),
+        )
+        recording = export_catalog(self.db)[0]
+        self.assertEqual(recording["spotify"]["status"], "matched")
+        self.assertEqual(recording["spotify"]["trackId"], "6rqhFgbbKAM0q08w2f6l5q")
+
 if __name__ == "__main__":
     unittest.main()
