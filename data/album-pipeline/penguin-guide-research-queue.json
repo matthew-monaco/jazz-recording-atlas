@@ -3535,7 +3535,120 @@
       "artist": "Kenny Dorham",
       "album": "'Round About Midnight at the Café Bohemia",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "'Round About Midnight at the Cafe Bohemia",
+          "artist": "Kenny Dorham",
+          "country": "United States",
+          "year": 1956,
+          "label": "Blue Note",
+          "catalog_number": "BLP 1524",
+          "format": "12-inch mono LP",
+          "musicbrainz_release_id": "426f61ac-11b6-4c6f-ba9f-49c4ec6a9f98",
+          "musicbrainz_release_url": "https://musicbrainz.org/release/426f61ac-11b6-4c6f-ba9f-49c4ec6a9f98",
+          "evidence": [
+            "https://www.jazzdisco.org/blue-note-records/catalog-1500-series/",
+            "https://www.squartet.com/en/albums/round-about-midnight-at-the-cafe-bohemia-kenny-dorham",
+            "https://www.allaboutjazz.com/album/round-about-midnight-at-the-cafe-bohemia-kenny-dorham"
+          ],
+          "note": "Original US mono Blue Note BLP 1524, six-track programme. The 1987 CD split into Vol. 1/Vol. 2, and 1995/2002 complete editions add alternate takes and other sets; none should replace the original six-track LP."
+        },
+        "original_programme": {
+          "count": 6,
+          "source": "https://www.squartet.com/en/albums/round-about-midnight-at-the-cafe-bohemia-kenny-dorham",
+          "corroborating_sources": [
+            "https://www.jazzdisco.org/blue-note-records/catalog-1500-series/",
+            "https://www.allmusic.com/album/round-about-midnight-at-the-cafe-bohemia-mw0000191759"
+          ],
+          "tracks": [
+            {
+              "title": "Monaco",
+              "duration": "6:32",
+              "composer": "Kenny Dorham",
+              "session": "1956-05-31, third set"
+            },
+            {
+              "title": "'Round About Midnight",
+              "duration": "5:33",
+              "composer": "Thelonious Monk",
+              "session": "1956-05-31, third set"
+            },
+            {
+              "title": "Mexico City",
+              "duration": "5:56",
+              "composer": "Kenny Dorham",
+              "session": "1956-05-31, third set"
+            },
+            {
+              "title": "A Night in Tunisia",
+              "duration": "9:26",
+              "composer": "Dizzy Gillespie; Frank Paparelli",
+              "session": "1956-05-31, second set"
+            },
+            {
+              "title": "Autumn in New York",
+              "duration": "4:28",
+              "composer": "Vernon Duke",
+              "session": "1956-05-31, first set"
+            },
+            {
+              "title": "Hill's Edge",
+              "duration": "8:13",
+              "composer": "Kenny Dorham",
+              "session": "1956-05-31, second set"
+            }
+          ]
+        },
+        "personnel": {
+          "source": "https://www.jazzdisco.org/blue-note-records/catalog-1500-series/",
+          "recording_date": "1956-05-31",
+          "recording_location": "Café Bohemia, Greenwich Village, New York City, United States",
+          "members": [
+            {
+              "name": "Kenny Dorham",
+              "instrument": "trumpet (all tracks)"
+            },
+            {
+              "name": "Bobby Timmons",
+              "instrument": "piano (all tracks)"
+            },
+            {
+              "name": "Sam Jones",
+              "instrument": "bass (all tracks)"
+            },
+            {
+              "name": "Arthur Edgehill",
+              "instrument": "drums (all tracks)"
+            },
+            {
+              "name": "J.R. Monterose",
+              "instrument": "tenor saxophone (tracks 1-4, 6)"
+            },
+            {
+              "name": "Kenny Burrell",
+              "instrument": "guitar (tracks 1, 3, 4, 6)"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "partial original-album match found; full album URI and six unique track IDs not verified",
+          "verified_track_example": {
+            "title": "Mexico City",
+            "track_id": "0lf3jdvHSTMdUhofwwX47Y",
+            "url": "https://open.spotify.com/track/0lf3jdvHSTMdUhofwwX47Y"
+          },
+          "evidence": [
+            "https://open.spotify.com/track/0lf3jdvHSTMdUhofwwX47Y"
+          ],
+          "note": "Spotify track result identifies 'Mexico City' on a 1956 'Round About Midnight At The Cafe Bohemia' release (Hallmark copyright 2009). Exact album URI and the five remaining track IDs are not yet verified."
+        },
+        "blockers": [
+          "Verify exact Spotify album URI and all six unique track IDs against original BLP 1524; do not map longer complete-edition performances as the LP edits."
+        ],
+        "next_action": "Resolve Spotify album/track IDs for the six original LP edits."
+      }
     },
     {
       "queue_position": 38,
