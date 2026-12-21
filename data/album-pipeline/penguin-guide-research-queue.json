@@ -281,14 +281,99 @@
       "artist": "Chris Barber",
       "album": "The Complete Decca Sessions 1954/55",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_blocked_programme_reconciliation",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "identified_release": {
+          "title": "The Complete Decca Sessions 1954/55",
+          "artist": "Chris Barber's Jazz Band",
+          "country": "UK",
+          "year": 2000,
+          "label": "Lake Records",
+          "catalog_number": "LACD 141/142",
+          "format": "2-CD compilation",
+          "evidence": [
+            "https://chrisbarber.net/covers-3/cover-053.htm",
+            "https://www.prestomusic.com/jazz/products/8641073--the-complete-decca-sessions-1954-1955",
+            "https://www.birdland.com.au/chris-barbers-jazz-band-the-complete-decca-session"
+          ]
+        },
+        "programme": {
+          "expected_tracks": 27,
+          "source": "https://chrisbarber.net/covers-3/cover-053.htm",
+          "alternate_listing": "https://www.prestomusic.com/jazz/products/8543719--the-complete-decca-session-1954-55",
+          "note": "The artist's discography page describes 27 tracks; another retailer listing exposes a 29-track programme. Do not create a manifest until the exact LACD 141/142 track sequence and disc boundaries are reconciled."
+        },
+        "scope": {
+          "note": "This is a later 2000 archival compilation of Decca sessions recorded 1954-1955, not a single original-era LP. The compilation scope includes the 1954 New Orleans Joys session and later studio/live sessions."
+        },
+        "personnel": {
+          "source": "https://chrisbarber.net/discog.htm",
+          "note": "Use session-specific band lineups and track-level credits; the personnel changes across the included 1954-1955 sessions."
+        },
+        "spotify": {
+          "status": "unverified",
+          "note": "No exact Spotify album URI and full unique track-ID sequence verified."
+        },
+        "blockers": [
+          "27-versus-29-track discrepancy must be resolved against the exact Lake LACD 141/142 edition.",
+          "Exact Spotify album and track IDs remain unverified.",
+          "Track-specific personnel must follow individual sessions."
+        ],
+        "next_action": "Reconcile the exact 27-track Lake CD programme, then verify Spotify identity and track IDs."
+      }
     },
     {
       "queue_position": 8,
       "artist": "Count Basie",
       "album": "The Complete Atomic Mr Basie",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_blocked_spotify_track_validation",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "The Atomic Mr. Basie (originally issued as Basie)",
+          "country": "US",
+          "year": 1958,
+          "label": "Roulette",
+          "catalog_number": "R-52003",
+          "format": "12-inch LP",
+          "musicbrainz_release_id": "835490a5-7bb2-4cba-830d-b79d1ffc4222",
+          "evidence": [
+            "https://musicbrainz.org/release/835490a5-7bb2-4cba-830d-b79d1ffc4222",
+            "https://www.lescharts.com/showitem.asp?cat=a&interpret=Count+Basie&titel=The+Atomic+Mr.+Basie"
+          ]
+        },
+        "original_programme": {
+          "count": 11,
+          "tracks": [
+            "The Kid from Red Bank",
+            "Duet",
+            "After Supper",
+            "Flight of the Foo Birds",
+            "Double-O",
+            "Teddy the Toad",
+            "Whirly-Bird",
+            "Midnite Blue",
+            "Splanky",
+            "Fantail",
+            "Lil' Darlin'"
+          ],
+          "source": "https://www.lescharts.com/showitem.asp?cat=a&interpret=Count+Basie&titel=The+Atomic+Mr.+Basie"
+        },
+        "spotify": {
+          "candidate_album_id": "03M3VID0s2wANlxJIJBWKb",
+          "url": "https://open.spotify.com/album/03M3VID0s2wANlxJIJBWKb",
+          "status": "album_candidate_found_track_validation_incomplete",
+          "evidence": "https://open.spotify.com/embed/album/03M3VID0s2wANlxJIJBWKb",
+          "note": "Spotify album candidate found and several visible tracks align, but all 11 Spotify track IDs and original-programme runtime/variant equivalence have not been verified."
+        },
+        "blockers": [
+          "Verify all 11 Spotify track IDs against the original Roulette R-52003 programme and ensure they are unique.",
+          "Confirm per-track credits and durations from pinned MusicBrainz release."
+        ],
+        "next_action": "Complete Spotify track-ID and metadata validation; then build the runnable manifest."
+      }
     },
     {
       "queue_position": 9,
