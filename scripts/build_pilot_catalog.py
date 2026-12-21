@@ -661,7 +661,12 @@ def main() -> None:
                     aliases = album.get("track_title_aliases", {}).get(expected_title, [])
                     row = next((matched.get(norm(alias)) for alias in aliases if matched.get(norm(alias))), None)
                 synthetic_track = row is None and not original_release_id
-                recording = row["recording"] if row and (row["recording"] or {}).get("id") else None
+                # Keep the release-track's embedded recording payload separately from
+                # its identity decision. A recording may have no usable MBID (or may
+                # fail studio-identity validation) while still carrying MusicBrainz
+                # work/composer relationships and an exact track duration.
+                track_recording = (row or {}).get("recording") or {}
+                recording = track_recording if track_recording.get("id") else None
                 match_note = None
                 if recording is not None:
                     recording, identity_note = verify_studio_recording_identity(client, recording)
@@ -755,7 +760,7 @@ def main() -> None:
                 # under each track's recording object, so import them directly.
                 # This avoids another 25 serial lookups and keeps all track metadata
                 # from one consistent MusicBrainz snapshot.
-                full_recording = recording or {}
+                full_recording = track_recording
                 if full_recording.get("relations"):
                     import_recording_session_relationships(db, rid, full_recording)
                     import_recording_personnel_relationships(db, rid, full_recording)
