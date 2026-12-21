@@ -1,7 +1,8 @@
 import sqlite3
 import unittest
 
-from scripts.import_pilot_track_sessions import person_applies_to_track, resolve_person, split_instruments
+from scripts.import_pilot_track_sessions import person_applies_to_track, resolve_original_release, resolve_person, split_instruments
+from scripts.ingest_musicbrainz import stable_id
 
 
 class TestPilotTrackSessionHelpers(unittest.TestCase):
@@ -18,10 +19,35 @@ class TestPilotTrackSessionHelpers(unittest.TestCase):
                 person_id TEXT NOT NULL,
                 alias TEXT NOT NULL
             );
+            CREATE TABLE release (
+                id TEXT PRIMARY KEY,
+                musicbrainz_release_id TEXT
+            );
         """)
 
     def tearDown(self):
         self.db.close()
+
+    def test_resolve_original_release_uses_musicbrainz_id_for_original_release(self):
+        self.db.execute("INSERT INTO release(id,musicbrainz_release_id) VALUES('r1','mbid-1')")
+        album = {
+            "album": "Time Will Tell",
+            "musicbrainz_release_is_original": True,
+            "musicbrainz_release_id": "mbid-1",
+            "original_release": {"release_year": 1995, "catalog_number": "ECM 1537"},
+        }
+        self.assertEqual(resolve_original_release(self.db, album)["id"], "r1")
+
+    def test_resolve_original_release_uses_source_backed_release_for_reference_only(self):
+        release_id = stable_id("pilot-original-release", "Calling Berlin, Vol. 1:1995:ARCD 19137")
+        self.db.execute("INSERT INTO release(id,musicbrainz_release_id) VALUES(?,NULL)", (release_id,))
+        album = {
+            "album": "Calling Berlin, Vol. 1",
+            "musicbrainz_release_is_original": False,
+            "musicbrainz_release_id": "mbid-reference",
+            "original_release": {"release_year": 1995, "catalog_number": "ARCD 19137"},
+        }
+        self.assertEqual(resolve_original_release(self.db, album)["id"], release_id)
 
     def test_resolve_person_reuses_existing_and_creates_missing(self):
         self.db.execute("INSERT INTO person(id,canonical_name) VALUES('p1','Gary Burton')")
