@@ -2,7 +2,7 @@ import json
 import sqlite3
 import unittest
 
-from scripts.enrich_pilot_hierarchical import personnel_lines, parse_recorded_period
+from scripts.enrich_pilot_hierarchical import personnel_lines, parse_recorded_period, fetch_rvg_session
 from scripts.build_pilot_catalog import ensure_provisional_recording
 
 
@@ -23,8 +23,9 @@ class HierarchicalPilotEnrichmentTests(unittest.TestCase):
 
     def test_extracts_ensemble_subsection_personnel(self):
         text = """== Art Blakey and the Jazz Messengers ==
-* Art Blakey – drums
-* Bobby Timmons – piano
+* Art Blakey—drums
+* Bobby Timmons—piano
+* S. Neil Fujita—cover artwork
 """
         rows, _ = personnel_lines(text)
         self.assertEqual([row["name"] for row in rows], ["Art Blakey", "Bobby Timmons"])
@@ -34,6 +35,31 @@ class HierarchicalPilotEnrichmentTests(unittest.TestCase):
         self.assertEqual(parse_recorded_period("June 25, July 1, and August 18, 1959"), ("1959", "year"))
         self.assertEqual(parse_recorded_period("May 4–5, 1959 December 2, 1959"), ("1959", "year"))
         self.assertEqual(parse_recorded_period("October 30, 1958"), ("1958-10-30", "day"))
+
+    def test_rudy_van_gelder_session_parser_extracts_date_personnel_and_original_tracks(self):
+        class Response:
+            text = """<table>
+            <tr><td>Date:</td><td>Thursday, October 30, 1958</td></tr>
+            <tr><td>Label/Number:</td><td>Blue Note 4003</td></tr>
+            <tr><td>Personnel:</td><td>Art Blakey (d) Lee Morgan (tp) Benny Golson (ts) Bobby Timmons (p) Jymie Merritt (b)</td></tr>
+            <tr><td>Tracks:</td><td>Are You Real / Moanin' / The Drum Miniature Suite: (Drum Thunder / Cry A Blue Tear / Harlem's Disciples) / Along Came Betty / Blues March / Come Rain Or Come Shine</td></tr>
+            <tr><td>Location:</td><td>Hackensack</td></tr>
+            <tr><td>Producer:</td><td>Alfred Lion</td></tr>
+            <tr><td>Liner Notes:</td><td>Original session details.</td></tr>
+            </table>"""
+            def raise_for_status(self): pass
+        class Session:
+            def get(self, url, timeout=45): return Response()
+        album = {
+            "tracks": ["Moanin'", "Are You Real", "Along Came Betty", "The Drum Thunder Suite",
+                       "Blues March", "Come Rain or Come Shine"],
+            "track_title_aliases": {"The Drum Thunder Suite": ["The Drum Miniature Suite"]}
+        }
+        result = fetch_rvg_session(Session(), "https://example.test/rvg0541", album)
+        self.assertEqual(result["date"], "1958-10-30")
+        self.assertEqual(len(result["personnel"]), 5)
+        self.assertEqual(len(result["track_titles"]), 6)
+        self.assertEqual(result["match_status"], "verified")
 
     def test_provisional_performance_has_no_fabricated_musicbrainz_id(self):
         db = sqlite3.connect(":memory:")
