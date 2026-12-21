@@ -147,15 +147,19 @@ jobs:
               old_spotify.append(sid)
           if len(set(old_spotify))!=len(old_spotify):
               raise SystemExit("Existing catalogue already contains duplicate Spotify IDs.")
-          if any(r["id"] in old_recording_ids for r in rows):
-              raise SystemExit("Batch contains a recording already published.")
-          if set(old_spotify)&set(new_ids):
-              raise SystemExit("Batch reuses a Spotify track ID already published.")
-          combined=old+rows
+          from scripts.merge_catalog_exports import merge_catalogs, validate_batch_overlaps
+          try:
+              overlaps=validate_batch_overlaps(old,rows)
+          except ValueError as exc:
+              raise SystemExit(str(exc))
+          combined=merge_catalogs(old,rows)
           if len({r["id"] for r in combined})!=len(combined):
               raise SystemExit("Combined catalogue recording IDs are not unique.")
+          combined_spotify=[(r.get("spotify") or {}).get("trackId") for r in combined]
+          if len(set(combined_spotify))!=len(combined_spotify):
+              raise SystemExit("Combined catalogue Spotify IDs are not unique.")
           Path("artifacts/combined-recordings.json").write_text(json.dumps(combined,ensure_ascii=False,indent=2)+"\n")
-          report={"batch":manifest["pilot_id"],"newTracks":len(rows),"existingTracks":len(old),"combinedTracks":len(combined),"spotifyIdsUnique":True,"albums":{a["album"]:len(a["tracks"]) for a in manifest["albums"]}}
+          report={"batch":manifest["pilot_id"],"newTracks":len(rows)-len(overlaps),"enrichedExistingTracks":len(overlaps),"existingTracks":len(old),"combinedTracks":len(combined),"spotifyIdsUnique":True,"albums":{a["album"]:len(a["tracks"]) for a in manifest["albums"]}}
           Path("artifacts/publish-report.json").write_text(json.dumps(report,indent=2)+"\n")
           print(json.dumps(report,indent=2))
           PY
