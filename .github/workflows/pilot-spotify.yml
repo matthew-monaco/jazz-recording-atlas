@@ -60,7 +60,7 @@ jobs:
                       rid = node.get("id") if node.get("relations") and node.get("title") else recording_mbid
                       for key, value in node.items():
                           if key in ("target", "resource") and isinstance(value, str) and "open.spotify.com/track/" in value:
-                              match = re.search(r"open\\.spotify\\.com/track/([A-Za-z0-9]{22})", value)
+                              match = re.search(r"open\.spotify\.com/track/([A-Za-z0-9]{22})", value)
                               if match and rid:
                                   found[rid] = {"trackId": match.group(1), "url": f"https://open.spotify.com/track/{match.group(1)}"}
                                   album_links.append({"recordingMbid": rid, "url": value})
