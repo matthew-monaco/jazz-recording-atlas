@@ -2395,7 +2395,126 @@
       "artist": "Ken Colyer",
       "album": "Club Session With Colyer",
       "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
-      "status": "research_required"
+      "status": "researched_spotify_album_lookup",
+      "research": {
+        "reviewed_at": "2026-12-21",
+        "edition": {
+          "title": "Club Session With Colyer",
+          "artist": "Ken Colyer's Jazzmen",
+          "country": "United Kingdom",
+          "year": 1957,
+          "label": "Decca",
+          "catalog_number": "LK 4178",
+          "format": "12-inch mono LP",
+          "evidence": [
+            "https://worldradiohistory.com/UK/Melody-Maker/50s/Melody-Maker-1957-04.pdf#page=32",
+            "https://www.eil.com/shop/ExtSearch.asp?DiscArtist=Ken-Colyer",
+            "https://www.theshfl.com/album/Club-Session-with-Colyer",
+            "https://www.discrepancy-records.com.au/ken-colyer-s-jazzmen-club-session-with-colyer-vinyl-lp-WZ-2701499995"
+          ],
+          "note": "Contemporary Decca advertisement in Melody Maker (April 27, 1957) confirms LK 4178 and the eleven-track programme; later catalog listings support UK 1957 issue. Recorded live at Railway Hotel, Hampstead, in two sessions on October 4 and November 16, 1956."
+        },
+        "original_programme": {
+          "count": 11,
+          "source": "https://worldradiohistory.com/UK/Melody-Maker/50s/Melody-Maker-1957-04.pdf#page=32",
+          "corroborating_sources": [
+            "https://www.discrepancy-records.com.au/ken-colyer-s-jazzmen-club-session-with-colyer-vinyl-lp-WZ-2701499995",
+            "https://www.uvmdistribution.com/jazz-instrumental/3770-milestones-of-a-legends-trad-jazz-label-membran-ean-4053796003669-annee-edition-2017-genre-jazz-format-10-cd-code-prix-uvm008-da-4053796003669.html"
+          ],
+          "tracks": [
+            {
+              "title": "Uptown Bumps",
+              "duration": "1:51"
+            },
+            {
+              "title": "Blame It on the Blues",
+              "duration": "5:56"
+            },
+            {
+              "title": "Creole Song",
+              "duration": "3:19"
+            },
+            {
+              "title": "Chrysanthemum Rag",
+              "duration": "4:09"
+            },
+            {
+              "title": "Snag It",
+              "duration": "6:30"
+            },
+            {
+              "title": "The Thriller Rag",
+              "duration": "4:02"
+            },
+            {
+              "title": "Black Cat on the Fence",
+              "duration": "4:27"
+            },
+            {
+              "title": "The Old Rugged Cross",
+              "duration": "7:38"
+            },
+            {
+              "title": "Walking with the King",
+              "duration": "4:17"
+            },
+            {
+              "title": "Home Sweet Home",
+              "duration": "2:06"
+            },
+            {
+              "title": "Auf Wiederseh'n, Sweetheart",
+              "duration": "3:21"
+            }
+          ],
+          "note": "Original LP has 11 tracks. Several CD reissues collapse the final two songs into a single track, so keep them split as on the contemporary LP advertisement. Separate durations for the two final songs are from the Membran multi-disc reissue track listing."
+        },
+        "personnel": {
+          "source": "https://enciclopediadeljazz.wordpress.com/2015/01/12/colyer-ken/",
+          "recording_dates": [
+            "1956-10-04",
+            "1956-11-16"
+          ],
+          "recording_location": "Railway Hotel, Hampstead, London, England",
+          "members": [
+            {
+              "name": "Ken Colyer",
+              "instrument": "trumpet, vocals"
+            },
+            {
+              "name": "Mac Duncan",
+              "instrument": "trombone"
+            },
+            {
+              "name": "Ian Wheeler",
+              "instrument": "clarinet"
+            },
+            {
+              "name": "Johnny Bastable",
+              "instrument": "banjo"
+            },
+            {
+              "name": "Ron Ward",
+              "instrument": "bass"
+            },
+            {
+              "name": "Colin Bowden",
+              "instrument": "drums"
+            }
+          ]
+        },
+        "spotify": {
+          "status": "exact Spotify album URI and eleven track IDs not verified",
+          "evidence": [
+            "https://open.spotify.com/search/Ken%20Colyer%20Club%20Session%20With%20Colyer"
+          ],
+          "note": "No exact Spotify album URI or complete set of unique track IDs found in this pass. Do not substitute Lake's later ten-track CD mapping, which combines the final two LP tracks."
+        },
+        "blockers": [
+          "Verify Spotify album identity and eleven unique track IDs against the Decca LK 4178 sequence."
+        ],
+        "next_action": "Resolve the original 11-track programme on Spotify and pin unique IDs before creating a manifest."
+      }
     },
     {
       "queue_position": 30,
