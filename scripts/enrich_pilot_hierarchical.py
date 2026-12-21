@@ -174,6 +174,12 @@ def main():
                              "Original album release tracklist",
                              "Exact MusicBrainz release-track relationship; personnel remains session-scoped, not asserted as track-specific."))
                         item["linkedTracks"]+=1
+                        if session_date:
+                            db.execute("""UPDATE recording SET
+                                recording_date=COALESCE(recording_date,?),
+                                recording_date_precision=CASE WHEN recording_date IS NULL THEN ? ELSE recording_date_precision END,
+                                recording_date_confidence=CASE WHEN recording_date IS NULL THEN 'medium' ELSE recording_date_confidence END
+                                WHERE id=?""",(session_date,date_precision,track["recording_id"]))
                     linked_norm={norm(t["track_title"]) for t in tracks if t["recording_id"]}
                     item["unlinkedTracks"]=[x for x in album["tracks"] if norm(x) not in linked_norm]
                 else:
