@@ -180,6 +180,76 @@ def recording_personnel_relationship_entries(recording: dict[str, Any]) -> list[
     return entries
 
 
+def recording_session_relationship_entries(recording: dict[str, Any]) -> list[dict[str, Any]]:
+    """Extract explicit MusicBrainz recording-date and venue relationships."""
+    entries=[]
+    accepted={"recorded at","recorded in","recorded during"}
+    for relation in recording.get("relations",[]) or []:
+        role=str(relation.get("type") or "").casefold().strip()
+        if role not in accepted:
+            continue
+        date_text=str(relation.get("begin") or relation.get("date") or "").strip()
+        if not date_text:
+            continue
+        match=re.fullmatch(r"(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?",date_text)
+        if not match:
+            continue
+        precision="day" if match.group(3) else "month" if match.group(2) else "year"
+        target_type=relation.get("target-type")
+        target=relation.get("place") if target_type=="place" else relation.get("event") if target_type=="event" else {}
+        target=target or {}
+        area=target.get("area") or {}
+        if isinstance(area,dict):
+            area_name=area.get("name")
+        else:
+            area_name=str(area) if area else None
+        entries.append({
+            "date":date_text,"date_precision":precision,"relationship":role,
+            "target_type":target_type,"venue":target.get("name"),
+            "location":area_name,"target_id":target.get("id"),
+        })
+    return entries
+
+
+def import_recording_session_relationships(db: sqlite3.Connection, recording_id: str,
+                                           recording_data: dict[str, Any]) -> int:
+    """Store explicit MusicBrainz recording dates and venue assertions as candidates."""
+    imported=0
+    for order,entry in enumerate(recording_session_relationship_entries(recording_data),start=1):
+        existing=db.execute("SELECT recording_date,recording_date_precision FROM recording WHERE id=?",
+                            (recording_id,)).fetchone()
+        current_date=existing[0] if existing else None
+        current_precision=existing[1] if existing else "unknown"
+        precision_rank={"unknown":0,"year":1,"month":2,"day":3}
+        if not current_date or precision_rank.get(entry["date_precision"],0)>precision_rank.get(current_precision,0):
+            db.execute("""UPDATE recording SET recording_date=?,recording_date_precision=?,
+                recording_date_confidence='medium' WHERE id=?""",
+                (entry["date"],entry["date_precision"],recording_id))
+        assertion_value={"date":entry["date"],"venue":entry["venue"],"location":entry["location"],
+                         "relationship":entry["relationship"],"targetId":entry["target_id"]}
+        db.execute("""INSERT OR IGNORE INTO source_assertion
+            (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+             source_locator,confidence,assertion_status,notes)
+            VALUES(?,?,?,'recording_date',?,?,?,?, 'medium','candidate',?)""",
+            (stable_id("musicbrainz-recording-date",f"{recording_id}:{order}:{entry['date']}"),
+             "recording",recording_id,json.dumps(assertion_value,ensure_ascii=False),SOURCE_ID,
+             f"https://musicbrainz.org/recording/{recording_data.get('id','')}",
+             f"Recording-level relationship: {entry['relationship']}",
+             "Explicit MusicBrainz recording relationship; candidate until corroborated by sessionography or release documentation."))
+        if entry["venue"] or entry["location"]:
+            db.execute("""INSERT OR IGNORE INTO source_assertion
+                (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                 source_locator,confidence,assertion_status,notes)
+                VALUES(?,?,?,'recording_location',?,?,?,?, 'medium','candidate',?)""",
+                (stable_id("musicbrainz-recording-location",f"{recording_id}:{order}"),
+                 "recording",recording_id,json.dumps({"venue":entry["venue"],"location":entry["location"]},ensure_ascii=False),
+                 SOURCE_ID,f"https://musicbrainz.org/recording/{recording_data.get('id','')}",
+                 f"Recording-level relationship: {entry['relationship']}",
+                 "Explicit MusicBrainz venue/place relationship; candidate pending independent review."))
+        imported+=1
+    return imported
+
+
 def import_recording_personnel_relationships(db: sqlite3.Connection, recording_id: str,
                                              recording_data: dict[str, Any]) -> int:
     """Persist explicit MusicBrainz recording-level performer/instrument relationships as candidates."""
