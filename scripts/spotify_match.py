@@ -180,7 +180,7 @@ def invalidate_stale_isrc_matches(
         if not current_isrcs:
             continue
         query = str(match.get("query") or "")
-        cached_isrc = re.search(r"\bisrc:([A-Z0-9]+)", query, re.IGNORECASE)
+        cached_isrc = re.fullmatch(r"isrc:([A-Z0-9]+)", query, re.IGNORECASE)
         if cached_isrc and cached_isrc.group(1).upper() in current_isrcs:
             continue
         matches.pop(recording_id, None)
