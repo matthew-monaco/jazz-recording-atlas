@@ -188,8 +188,8 @@ def main():
                 artist_ok = not artist_names or any(
                     wanted == actual or wanted in actual or actual in wanted
                     or (
-                        len(re.sub(r"\\s+(?:quintet|quartet|trio|orchestra)$", "", wanted).split()) >= 2
-                        and re.sub(r"\\s+(?:quintet|quartet|trio|orchestra)$", "", wanted) in actual
+                        len(re.sub(r"\s+(?:quintet|quartet|trio|orchestra)$", "", wanted).split()) >= 2
+                        and re.sub(r"\s+(?:quintet|quartet|trio|orchestra)$", "", wanted) in actual
                     )
                     for wanted in artist_names for actual in candidate_names
                 )
