@@ -264,6 +264,21 @@ def import_release_appearance(db: sqlite3.Connection, release: dict[str, Any]) -
                 )
     return (1, inserted)
 
+def browse_artist_releases(client: MusicBrainzClient, artist_mbid: str, release_limit: int = 100) -> list[dict[str, Any]]:
+    """Legacy broad artist browse retained for compatibility; not used by the pilot."""
+    releases: dict[str, dict[str, Any]] = {}
+    for relation in ("artist", "track_artist"):
+        result = client.get("release", {
+            relation: artist_mbid,
+            "limit": release_limit,
+            "inc": "recordings+media+labels+artist-credits",
+        })
+        for release in result.get("releases", []) or []:
+            if release.get("id"):
+                releases[str(release["id"])] = release
+    return list(releases.values())
+
+
 def browse_recording_releases(
     client: MusicBrainzClient,
     recording_mbid: str,
