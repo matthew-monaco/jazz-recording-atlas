@@ -8,6 +8,7 @@ from scripts.build_pilot_catalog import (
     ensure_provisional_recording,
     import_original_release_track,
     musicbrainz_unlisted_track_overrides_are_valid,
+    map_release_tracks_to_manifest,
     find_recording,
     live_release_title,
     lookup_entity,
@@ -61,6 +62,17 @@ class PilotCatalogTests(unittest.TestCase):
             detail, incomplete, "reissue-id", True, True, 3, []
         ))
 
+
+
+    def test_release_track_mapping_uses_only_explicit_manifest_aliases(self):
+        album = {"tracks": ["Mister Walker"], "track_title_aliases": {"Mister Walker": ["Mr. Walker"]}}
+        rows = [{"title": "Mr. Walker", "recording": {"id": "recording-mr-walker"}}]
+        mapped = map_release_tracks_to_manifest(rows, album)
+        self.assertEqual(mapped["mister walker"]["recording"]["id"], "recording-mr-walker")
+        unrelated = map_release_tracks_to_manifest(
+            [{"title": "Mr. Walker (Live)", "recording": {"id": "unrelated"}}], album
+        )
+        self.assertEqual(unrelated, {})
 
     def test_unlisted_musicbrainz_track_requires_complete_independent_evidence(self):
         album = {
