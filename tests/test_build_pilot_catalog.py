@@ -38,6 +38,16 @@ class PilotCatalogTests(unittest.TestCase):
         ]
         self.assertTrue(artist_credit_matches(credits, "Art Blakey and the Jazz Messengers"))
 
+    def test_artist_credit_matches_linked_canonical_name_when_credit_uses_alias(self):
+        credits = [
+            {"name": "Duke Ellington", "artist": {"name": "Duke Ellington"}},
+            {"name": "Charlie Mingus", "artist": {"name": "Charles Mingus"}},
+            {"name": "Max Roach", "artist": {"name": "Max Roach"}},
+        ]
+        self.assertTrue(
+            artist_credit_matches(credits, "Duke Ellington, Charles Mingus, Max Roach")
+        )
+
     def test_title_normalization_handles_accents_and_punctuation(self):
         self.assertEqual(norm("Blue Rondo à la Turk"), "blue rondo a la turk")
         self.assertEqual(norm("Syeeda's Song Flute"), "syeeda s song flute")
