@@ -3,6 +3,7 @@ import unittest
 from scripts.build_pilot_catalog import (
     artist_credit_matches,
     import_manifest_composer_override,
+    import_manifest_duration_override,
     import_manifest_session_personnel,
     find_recording,
     live_release_title,
@@ -121,6 +122,34 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertEqual(tuple(external_id_source), ("musicbrainz-core",))
 
 
+
+
+    def test_duration_override_preserves_publication_source_type_and_provenance(self):
+        import sqlite3
+        db = sqlite3.connect(":memory:")
+        db.execute("PRAGMA foreign_keys = ON")
+        db.executescript("""
+            CREATE TABLE source(id TEXT PRIMARY KEY,name TEXT,
+                source_type TEXT CHECK(source_type IN('database','discography','publication','label_catalog','official_site','other')),
+                url TEXT,attribution_text TEXT,notes TEXT);
+            CREATE TABLE recording(id TEXT PRIMARY KEY,duration_ms INTEGER);
+            CREATE TABLE source_assertion(id TEXT PRIMARY KEY,entity_type TEXT,entity_id TEXT,
+                field_name TEXT,asserted_value TEXT,source_id TEXT REFERENCES source(id),source_url TEXT,
+                source_locator TEXT,confidence TEXT,assertion_status TEXT,notes TEXT);
+        """)
+        db.execute("INSERT INTO recording(id,duration_ms) VALUES('recording-1',0)")
+        import_manifest_duration_override(db, "recording-1", {"album":"The All Seeing Eye"},
+            "The All Seeing Eye", {
+                "duration_ms": 632000,
+                "source_id": "allmusic-all-seeing-eye",
+                "source_name": "AllMusic — The All Seeing Eye track listing",
+                "source_type": "publication",
+                "source_url": "https://www.allmusic.com/album/the-all-seeing-eye-mw0000097755",
+                "source_locator": "Track 1 — The All Seeing Eye",
+            })
+        self.assertEqual(db.execute("SELECT duration_ms FROM recording WHERE id='recording-1'").fetchone()[0], 632000)
+        self.assertEqual(db.execute("SELECT source_type FROM source WHERE id='allmusic-all-seeing-eye'").fetchone()[0], "publication")
+        self.assertEqual(db.execute("SELECT assertion_status FROM source_assertion").fetchone()[0], "accepted")
 
     def test_composer_override_imports_multiple_composer_and_lyricist_credits(self):
         import sqlite3
