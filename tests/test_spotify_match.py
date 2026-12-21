@@ -194,19 +194,21 @@ class SpotifyMatchingTests(unittest.TestCase):
             INSERT INTO recording_identifier_observation VALUES
                 ('title-only', 'isrc', 'USABC1234567'),
                 ('old-isrc', 'isrc', 'USDEF1234567'),
+                ('fallback', 'isrc', 'USJKL1234567'),
                 ('exact-isrc', 'isrc', 'USGHI1234567');
             INSERT INTO spotify_match VALUES
-                ('title-only'), ('old-isrc'), ('exact-isrc');
+                ('title-only'), ('old-isrc'), ('fallback'), ('exact-isrc');
         """)
         matches = {
             "title-only": {"status": "matched", "query": 'track:"Blue Train" artist:"John Coltrane"'},
             "old-isrc": {"status": "matched", "query": "isrc:USOLD1234567"},
+            "fallback": {"status": "matched", "query": 'isrc:USJKL1234567 -> track:"Blue Train" artist:"John Coltrane"'},
             "exact-isrc": {"status": "matched", "query": "isrc:USGHI1234567"},
         }
 
         invalidated = invalidate_stale_isrc_matches(db, matches)
 
-        self.assertEqual(invalidated, 2)
+        self.assertEqual(invalidated, 3)
         self.assertEqual(set(matches), {"exact-isrc"})
         self.assertEqual(
             {row[0] for row in db.execute("SELECT recording_id FROM spotify_match")},
