@@ -1,0 +1,207 @@
+import unittest
+
+from scripts.build_pilot_catalog import (
+    artist_credit_matches,
+    find_recording,
+    live_release_title,
+    lookup_entity,
+    norm,
+    original_release_metadata_score,
+    release_tracks,
+    release_track_duration_ms,
+    release_title_matches,
+    release_title_matches,
+)
+
+
+class FakeClient:
+    def __init__(self, payload):
+        self.payload = payload
+        self.query = None
+
+    def get(self, entity, params):
+        self.query = (entity, params)
+        return self.payload
+
+
+class PilotCatalogTests(unittest.TestCase):
+    def test_musicbrainz_release_entity_title_alias_is_explicitly_supported(self):
+        self.assertTrue(release_title_matches(
+            {"title": "Art Blakey and The Jazz Messengers"},
+            {"album": "Moanin'", "musicbrainz_release_title_aliases": ["Art Blakey and The Jazz Messengers"]},
+        ))
+
+    def test_composite_artist_credit_matches_across_separate_credit_entries(self):
+        credits = [
+            {"name": "Art Blakey", "artist": {"name": "Art Blakey"}},
+            {"name": "The Jazz Messengers", "artist": {"name": "The Jazz Messengers"}},
+        ]
+        self.assertTrue(artist_credit_matches(credits, "Art Blakey and the Jazz Messengers"))
+
+    def test_title_normalization_handles_accents_and_punctuation(self):
+        self.assertEqual(norm("Blue Rondo à la Turk"), "blue rondo a la turk")
+        self.assertEqual(norm("Syeeda's Song Flute"), "syeeda s song flute")
+
+    def test_ensemble_credit_matches_article_and_ampersand_variants(self):
+        credits = [{"name": "Art Blakey & The Jazz Messengers", "artist": {"name": "Art Blakey & The Jazz Messengers"}}]
+        self.assertTrue(artist_credit_matches(credits, "Art Blakey and the Jazz Messengers"))
+
+    def test_release_tracks_keep_disc_and_track_positions(self):
+        release = {"media": [{"position": 1, "tracks": [
+            {"position": 1, "title": "So What", "recording": {"id": "rec-1", "title": "So What"}},
+            {"position": 2, "title": "Freddie Freeloader", "recording": {"id": "rec-2", "title": "Freddie Freeloader"}},
+        ]}]}
+        rows = release_tracks(release)
+        self.assertEqual([(r["title"], r["disc"], r["number"]) for r in rows],
+                         [("So What", 1, 1), ("Freddie Freeloader", 1, 2)])
+
+    def test_release_track_duration_preferred_when_recording_length_missing(self):
+        row = {"track": {"length": 572000}, "recording": {"id": "rec-1"}}
+        self.assertEqual(release_track_duration_ms(row), 572000)
+
+    def test_release_track_duration_falls_back_to_recording_length(self):
+        row = {"track": {"length": None}, "recording": {"length": 571000}}
+        self.assertEqual(release_track_duration_ms(row), 571000)
+
+    def test_release_track_duration_ignores_invalid_or_nonpositive_lengths(self):
+        row = {"track": {"length": 0}, "recording": {"length": "invalid"}}
+        self.assertIsNone(release_track_duration_ms(row))
+
+    def test_known_live_soundtrack_title_is_classified_as_live(self):
+        # This specific soundtrack is the 1958 Newport Jazz Festival live film.
+        self.assertTrue(live_release_title("Jazz on a Summer's Day"))
+        self.assertTrue(live_release_title("Live at Newport 1958"))
+
+
+    def test_time_out_uses_original_stereo_lp_not_reel_to_reel_reference(self):
+        from pathlib import Path
+        import json
+        manifest=json.loads((Path(__file__).resolve().parents[1]/"data/pilot-albums.json").read_text(encoding="utf-8"))
+        album=next(item for item in manifest["albums"] if item["album"]=="Time Out")
+        self.assertEqual(album["musicbrainz_release_id"],"fdc00f1e-7d3b-4f5b-bf87-7da137060921")
+        self.assertIn("CS 8192",album["musicbrainz_release_note"])
+        self.assertTrue(album["musicbrainz_release_is_original"])
+
+    def test_original_release_metadata_score_requires_exact_catalog_and_format(self):
+        original = {
+            "release_year": 1959, "release_date": "1959-08-17",
+            "country": "US", "label": "Columbia",
+            "catalog_number": "CS 8163", "format": "Vinyl",
+        }
+        correct = {
+            "date": "1959-08-17", "country": "US",
+            "label-info": [{"catalog-number": "CS 8163", "label": {"name": "Columbia"}}],
+            "media": [{"format": '12" Vinyl'}],
+        }
+        score, matches = original_release_metadata_score(correct, original)
+        self.assertIn("catalog number", matches)
+        self.assertIn("format", matches)
+        wrong = {**correct, "label-info": [{"catalog-number": "CT 8163", "label": {"name": "Columbia"}}]}
+        _, wrong_matches = original_release_metadata_score(wrong, original)
+        self.assertNotIn("catalog number", wrong_matches)
+
+
+    def test_moanin_musicbrainz_original_title_alias_is_accepted(self):
+        album = {
+            "album": "Moanin'",
+            "musicbrainz_title_aliases": ["Art Blakey and The Jazz Messengers"],
+        }
+        release = {"title": "Art Blakey and The Jazz Messengers"}
+        self.assertTrue(release_title_matches(release, album))
+        self.assertFalse(release_title_matches({"title": "Jazz on a Summer's Day"}, album))
+
+    def test_kind_of_blue_uses_five_track_original_stereo_lp_release(self):
+        import json
+        from pathlib import Path
+        manifest = json.loads((Path(__file__).resolve().parents[1] / "data" / "pilot-albums.json").read_text())
+        album = next(a for a in manifest["albums"] if a["album"] == "Kind of Blue")
+        self.assertEqual(album["musicbrainz_release_id"], "bee5e0cd-1767-4a8e-9578-6455e87ba60b")
+        self.assertIn("five", album["musicbrainz_release_note"].casefold())
+        self.assertEqual(len(album["tracks"]), 5)
+
+    def test_moanin_uses_original_six_track_blp4003_musicbrainz_release(self):
+        import json
+        from pathlib import Path
+        manifest = json.loads((Path(__file__).resolve().parents[1] / "data" / "pilot-albums.json").read_text())
+        album = next(a for a in manifest["albums"] if a["album"] == "Moanin'")
+        self.assertEqual(album["musicbrainz_release_id"], "68cf83c9-3f68-4af2-9edd-37f22d5da600")
+        self.assertTrue(album.get("musicbrainz_release_is_original", False))
+        self.assertEqual(album["original_release"]["catalog_number"], "BLP 4003")
+        self.assertEqual(album["original_release"]["source_id"], "blue-note-catalog-pdf")
+        self.assertEqual(album["original_release"]["release_date"], "1959-01")
+        self.assertEqual(album["release_year"], 1958)
+        self.assertIn("Art Blakey and The Jazz Messengers", album["musicbrainz_title_aliases"])
+        self.assertEqual(len(album["tracks"]), 6)
+
+    def test_musicbrainz_lookup_encodes_include_list_as_separated_parameters(self):
+        class Response:
+            status_code = 200
+            def raise_for_status(self): pass
+            def json(self): return {"id": "rec-1"}
+        class Session:
+            def get(self, url, params, timeout):
+                self.params = params
+                return Response()
+        class Client:
+            max_retries = 0
+            pause = 0
+            last_request = 0
+            session = Session()
+            def _retry_after(self, response): return None
+        client = Client()
+        lookup_entity(client, "recording", "rec-1",
+                      "artist-credits+work-rels+work-level-rels+artist-rels")
+        self.assertEqual(client.session.params["inc"],
+                         "artist-credits work-rels work-level-rels artist-rels")
+
+    def test_optional_recording_relationship_lookup_falls_back_after_transient_503(self):
+        from unittest.mock import patch
+        class Response:
+            status_code = 503
+            def raise_for_status(self):
+                import requests
+                raise requests.HTTPError("503 unavailable")
+        class Session:
+            calls = 0
+            def get(self, *args, **kwargs):
+                self.calls += 1
+                return Response()
+        class Client:
+            max_retries = 5
+            pause = 0
+            last_request = 0
+            session = Session()
+            def _retry_after(self, response): return None
+        client = Client()
+        with patch("scripts.build_pilot_catalog.time.sleep"):
+            result = lookup_entity(client, "recording", "rec-1",
+                                   "artist-credits+work-rels", optional=True)
+        self.assertEqual(result, {"id": "rec-1"})
+        self.assertEqual(client.session.calls, 2)
+
+    def test_recording_fallback_requires_exact_title_artist_and_year(self):
+        payload = {"recordings": [
+            {"id": "wrong-year", "title": "Freddie Freeloader", "first-release-date": "1960",
+             "artist-credit": [{"name": "Miles Davis", "artist": {"name": "Miles Davis"}}]},
+            {"id": "correct", "title": "Freddie Freeloader", "first-release-date": "1959",
+             "artist-credit": [{"name": "Miles Davis", "artist": {"name": "Miles Davis"}}]},
+            {"id": "wrong-artist", "title": "Freddie Freeloader", "first-release-date": "1959",
+             "artist-credit": [{"name": "Other Artist", "artist": {"name": "Other Artist"}}]},
+        ]}
+        client = FakeClient(payload)
+        album = {"album": "Kind of Blue", "artist": "Miles Davis", "release_year": 1959}
+        result = find_recording(client, album, "Freddie Freeloader")
+        self.assertEqual(result["id"], "correct")
+        self.assertEqual(client.query[0], "recording")
+
+    def test_recording_fallback_refuses_ambiguous_matches(self):
+        candidate = {"title": "Naima", "first-release-date": "1960",
+                     "artist-credit": [{"name": "John Coltrane", "artist": {"name": "John Coltrane"}}]}
+        client = FakeClient({"recordings": [{**candidate, "id": "one"}, {**candidate, "id": "two"}]})
+        album = {"album": "Giant Steps", "artist": "John Coltrane", "release_year": 1960}
+        with self.assertRaisesRegex(RuntimeError, "Ambiguous"):
+            find_recording(client, album, "Naima")
+
+
+if __name__ == "__main__":
+    unittest.main()

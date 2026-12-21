@@ -55,6 +55,19 @@ def duration_to_ms(value: str | None) -> int | None:
     return (hours * 3600 + minutes * 60 + seconds) * 1000
 
 
+def fill_missing_release_track_duration(
+    db: sqlite3.Connection, release_track_id: str, duration_ms: int | None
+) -> bool:
+    """Fill a matched release-track duration without overwriting existing source data."""
+    if not release_track_id or not duration_ms or duration_ms <= 0:
+        return False
+    cursor = db.execute(
+        "UPDATE release_track SET duration_ms=? WHERE id=? AND duration_ms IS NULL",
+        (int(duration_ms), release_track_id),
+    )
+    return cursor.rowcount == 1
+
+
 def ensure_wikipedia_source(db: sqlite3.Connection) -> None:
     db.execute(
         """INSERT INTO source
@@ -293,6 +306,10 @@ def ingest_record(db: sqlite3.Connection, record: dict) -> dict:
                     db, "release_track", track_id, "duration_ms", duration_ms, source_url,
                     locator + ":length", int(page_id), int(revision_id), track_citations,
                 )
+                # The exact title+position match ties this Wikipedia length to a
+                # specific release track. Preserve existing MusicBrainz/other
+                # durations, but fill a missing value so the site can display it.
+                fill_missing_release_track_duration(db, track_id, duration_ms)
                 track_assertions += 1
             for field, assertion_field in (
                 ("writer", "writer_text"),

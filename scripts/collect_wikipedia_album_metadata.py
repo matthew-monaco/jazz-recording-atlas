@@ -5,6 +5,7 @@ import argparse, json, re, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 import mwparserfromhell
 import requests
 
@@ -43,6 +44,7 @@ def citations_by_section(wikitext: str) -> dict[str, list[str]]:
     return {key: list(dict.fromkeys(value)) for key, value in grouped.items()}
 
 def extract_page(title: str, session: requests.Session) -> dict:
+    title = unquote(title)
     # One query response returns page identity, revision identity/timestamp, and
     # the full wikitext needed for infobox, tracklist, and citation extraction.
     response = session.get(
@@ -50,6 +52,7 @@ def extract_page(title: str, session: requests.Session) -> dict:
         params={
             "action": "query",
             "titles": title,
+            "redirects": "1",
             "prop": "info|revisions",
             "inprop": "url",
             "rvprop": "ids|timestamp|content",
@@ -68,11 +71,29 @@ def extract_page(title: str, session: requests.Session) -> dict:
         raise RuntimeError(f"{title}: Wikipedia page not found")
     page = pages[0]
     revisions = page.get("revisions") or []
-    if not revisions:
-        raise RuntimeError(f"{title}: Wikipedia returned no readable revision")
-    revision = revisions[0]
-    slot = (revision.get("slots") or {}).get("main") or {}
-    wikitext = slot.get("content") or slot.get("*") or ""
+    if revisions:
+        revision = revisions[0]
+        slot = (revision.get("slots") or {}).get("main") or {}
+        wikitext = slot.get("content") or slot.get("*") or ""
+    else:
+        # Some article endpoints/revisions intermittently omit the revision
+        # slot while the public article remains readable. Fall back to the
+        # MediaWiki parse endpoint instead of recording a false source failure.
+        parsed = session.get(API_URL, params={
+            "action": "parse", "page": page.get("title", title),
+            "prop": "wikitext|revid", "format": "json",
+        }, timeout=(15, 60))
+        parsed.raise_for_status()
+        parse_payload = parsed.json().get("parse") or {}
+        wiki_value = parse_payload.get("wikitext") or ""
+        wikitext = wiki_value.get("*", "") if isinstance(wiki_value, dict) else wiki_value
+        if not wikitext:
+            raise RuntimeError(f"{title}: Wikipedia query and parse endpoints returned no readable wikitext")
+        revision = {
+            "revid": parse_payload.get("revid"),
+            "timestamp": None,
+            "slots": {"main": {"content": wikitext}},
+        }
     code = mwparserfromhell.parse(wikitext)
     album, tracks, templates = {}, [], []
     tracklist_index = 0

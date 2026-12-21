@@ -59,6 +59,92 @@ class ExportSearchMetadataTests(unittest.TestCase):
         self.db.close()
 
 
+
+    def test_export_deduplicates_common_bass_and_drum_synonyms(self):
+        instruments = [
+            ("i-bass", "bass"), ("i-double-bass", "double bass"),
+            ("i-drums", "drums"), ("i-drum-set", "drums (drum set)"),
+        ]
+        self.db.executemany("INSERT INTO instrument(id,name) VALUES(?,?)", instruments)
+        self.db.executemany(
+            "INSERT INTO recording_credit_instrument(credit_id,instrument_id) VALUES(?,?)",
+            [("rc-1", instrument_id) for instrument_id, _ in instruments],
+        )
+        recording = export_catalog(self.db)[0]
+        self.assertEqual(recording["credits"][0]["instruments"], ["double bass", "drums (drum set)"])
+
+
+
+    def test_recording_label_falls_back_to_earliest_release_appearance(self):
+        self.db.execute(
+            """INSERT INTO release(id,title,release_date,release_date_precision,label,catalog_number,format)
+               VALUES(?,?,?,?,?,?,?)""",
+            ("rel-1","Kind of Blue","1959","year","Columbia","CS 8163","12 inch Vinyl"),
+        )
+        self.db.execute(
+            """INSERT INTO release_track(id,release_id,recording_id,track_number,track_title)
+               VALUES(?,?,?,?,?)""",
+            ("rt-1","rel-1","r-1",1,"'Round Midnight"),
+        )
+        recording=export_catalog(self.db)[0]
+        self.assertEqual(recording["label"],"Columbia")
+        self.assertEqual(recording["releaseAppearances"][0]["label"],"Columbia")
+
+    def test_earliest_release_confidence_uses_matching_accepted_evidence(self):
+        self.db.execute("INSERT INTO source(id,name,source_type,url) VALUES(?,?,?,?)",
+                        ("s-official","Artist Official Site","official_site","https://example.test/"))
+        self.db.execute("UPDATE recording SET earliest_release_date=?,earliest_release_precision=? WHERE id=?",
+                        ("1959-08-17","day","r-1"))
+        self.db.execute("""INSERT INTO source_assertion
+            (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+             source_locator,confidence,assertion_status,notes)
+            VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+            ("sa-earliest","recording","r-1","earliest_release_date","1959-08-17",
+             "s-official","https://example.test/","Original issue date","high","accepted",
+             "Official original issue date."))
+        recording = export_catalog(self.db)[0]
+        self.assertEqual(recording["earliestReleaseDate"]["confidence"], "high")
+
+
+    def test_conflicting_unaccepted_earliest_release_years_export_as_unresolved(self):
+        self.db.execute("INSERT INTO source(id,name,source_type,url) VALUES(?,?,?,?)",
+                        ("s-mb","MusicBrainz","database","https://musicbrainz.org/"))
+        self.db.execute("INSERT INTO source(id,name,source_type,url) VALUES(?,?,?,?)",
+                        ("s-archive","Blue Note archive","publication","https://example.test/archive.pdf"))
+        self.db.execute("UPDATE recording SET earliest_release_date=?,earliest_release_precision=? WHERE id=?",
+                        ("1958","year","r-1"))
+        for sid,value,locator in (("s-mb","1958","release-track:1:1"),
+                                  ("s-archive","1959-01","Original issue catalogue")):
+            self.db.execute("""INSERT INTO source_assertion
+                (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                 source_locator,confidence,assertion_status,notes)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                ("sa-"+sid,"recording","r-1","earliest_release_date",value,sid,
+                 "https://example.test/",locator,"medium","candidate",
+                 "Unresolved original issue date."))
+        recording=export_catalog(self.db)[0]
+        self.assertIsNone(recording["earliestReleaseDate"]["value"])
+        self.assertEqual(recording["earliestReleaseDate"]["precision"],"unknown")
+        self.assertEqual(len([e for e in recording["fieldEvidence"] if e["field"]=="earliest_release_date"]),2)
+
+
+    def test_later_reissues_do_not_make_earliest_release_date_ambiguous(self):
+        self.db.execute("INSERT INTO source(id,name,source_type,url) VALUES(?,?,?,?)",
+                        ("s-mb","MusicBrainz","database","https://musicbrainz.org/"))
+        self.db.execute("UPDATE recording SET earliest_release_date=?,earliest_release_precision=? WHERE id=?",
+                        ("1959","year","r-1"))
+        for sid,value in (("1959","1959"),("1961","1961"),("1993","1993")):
+            self.db.execute("""INSERT INTO source_assertion
+                (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                 source_locator,confidence,assertion_status,notes)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                ("sa-"+sid,"recording","r-1","earliest_release_date",value,"s-mb",
+                 "https://musicbrainz.org/","release-track:1:1","medium","candidate",
+                 "Release appearance date."))
+        recording=export_catalog(self.db)[0]
+        self.assertEqual(recording["earliestReleaseDate"]["value"],"1959")
+        self.assertEqual(recording["earliestReleaseDate"]["precision"],"year")
+
     def test_group_artist_credit_exports_as_group_not_personnel(self):
         self.db.execute(
             "INSERT INTO musical_group(id,name) VALUES(?,?)",

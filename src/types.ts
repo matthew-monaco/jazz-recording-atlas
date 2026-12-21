@@ -28,6 +28,7 @@ export type ReleaseAppearance = {
   releaseId: string; title: string; date: string | null; datePrecision: DatePrecision;
   label?: string | null; catalogNumber?: string | null; format?: string | null; country?: string | null;
   artistCredits?: ArtistCredit[];
+  fieldEvidence?: { field: string; value: string; source: string; url?: string | null; locator?: string | null; confidence: string; status: string; notes?: string | null }[];
   labels?: { name: string; catalogNumber?: string | null; discogsLabelId?: string | null; source?: string | null }[];
   identifiers?: { type: string; value: string; description?: string | null; source?: string | null }[];
   genres?: string[]; styles?: string[];
@@ -52,9 +53,12 @@ export type WikipediaEvidence = {
   scopeNotes: string[];
 };
 
+export type SessionPersonnelEntry = { personId?: string | null; name: string; instrument: string; applicability?: string | null; appliesToTrack?: boolean; sourceStatus: "verified" | "candidate" | "disputed" };
 export type SessionEvidence = {
-  sessionId: string; date: string | null; datePrecision: DatePrecision; location: string | null; venue: string | null;
-  label: string | null; leader: string | null; personnelRoster: string | null; sessionNotes: string[];
+  sessionId: string;
+  personnelEntries?: SessionPersonnelEntry[]; date: string | null; datePrecision: DatePrecision; location: string | null; venue: string | null;
+  label: string | null; leader: string | null; personnelRoster: string | null;
+  sessionNotes: (string | { recordedText?: string | null; studio?: string | null; producer?: string | null })[];
   reportMetadata: Record<string, unknown>; source: string; sourceUrl: string | null; sourceLocator: string | null;
   trackTitle: string; trackPosition: string | null; trackLocator: string | null; matrixText: string | null;
   issueReferences: string[]; sourceDurationSeconds: number | null; composerText: string | null; performanceNotes: string[];

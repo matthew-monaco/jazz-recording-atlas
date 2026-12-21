@@ -43,10 +43,29 @@ def field_evidence_for(db: sqlite3.Connection, entity_type: str, entity_id: str,
     return result
 
 
+def evidence_confidence(evidence: list[dict], field: str, value: str | None) -> str:
+    if not value:
+        return "unknown"
+    matching=[item for item in evidence if item.get("field")==field and item.get("value")==value]
+    accepted=[item for item in matching if item.get("status")=="accepted"]
+    pool=accepted or matching
+    rank={"unknown":0,"low":1,"medium":2,"high":3}
+    return max((item.get("confidence","unknown") for item in pool),key=lambda x:rank.get(x,0),default="unknown")
+
+
 def life_dates(birth: str | None, death: str | None) -> str:
     if not birth and not death:
         return ""
     return "(" + (birth or "????")[:4] + "–" + (death or "")[:4] + ")"
+
+
+def canonical_instrument_name(name: str) -> str:
+    key=re.sub(r"[^a-z0-9]+"," ",str(name or "").casefold()).strip()
+    if key in {"bass","double bass","upright bass","acoustic bass"}:
+        return "double bass"
+    if key in {"drums","drum set","drum kit","drums drum set"}:
+        return "drums (drum set)"
+    return str(name or "").strip()
 
 
 def release_labels_for(db: sqlite3.Connection, release_id: str, cache: dict) -> list[dict]:
@@ -160,6 +179,22 @@ def credit_evidence_for(db: sqlite3.Connection, recording_id: str, person_id: st
     return evidence
 
 
+def personnel_applies_to_track(applicability: str | None, track_title: str) -> bool:
+    """Interpret explicit track-only / except-on notes without applying live-version exceptions to studio tracks."""
+    if not applicability:
+        return True
+    text = applicability.strip().casefold()
+    def n(value: str) -> str:
+        return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
+    if text.startswith("on "):
+        names = [part.strip() for part in re.split(r"\s+and\s+", text[3:].removesuffix(" only"))]
+        return n(track_title) in {n(name) for name in names}
+    if text.startswith("except on "):
+        names = [part.strip() for part in re.split(r"\\s+and\\s+", text[len("except on "):])]
+        return n(track_title) not in {n(name) for name in names}
+    return True
+
+
 def session_evidence_for(db: sqlite3.Connection, recording_id: str) -> list[dict]:
     """Export session-level source leads without converting rosters into track credits."""
     rows = db.execute(
@@ -187,8 +222,22 @@ def session_evidence_for(db: sqlite3.Connection, recording_id: str) -> list[dict
             performance_notes = json.loads(item["performance_notes"] or "[]")
         except (TypeError, json.JSONDecodeError):
             performance_notes = []
+        personnel_rows = db.execute(
+            """SELECT person_id,person_name,instrument,applicability_text,source_status,display_order
+               FROM recording_session_personnel WHERE session_id=?
+               ORDER BY display_order,person_name""",
+            (item["session_id"],),
+        ).fetchall()
+        personnel_entries = [
+            {"personId": p["person_id"], "name": p["person_name"],
+             "instrument": p["instrument"], "applicability": p["applicability_text"],
+             "appliesToTrack": personnel_applies_to_track(p["applicability_text"], item["source_track_title"]),
+             "sourceStatus": p["source_status"]}
+            for p in personnel_rows
+        ]
         evidence.append({
             "sessionId": item["session_id"],
+            "personnelEntries": personnel_entries,
             "date": item["session_date"],
             "datePrecision": item["session_date_precision"],
             "location": item["location"],
@@ -319,7 +368,7 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                 "name": credit["canonical_name"],
                 "aliases": aliases_for(db, credit["person_id"]),
                 "lifeDates": life_dates(credit["birth_date"], credit["death_date"]),
-                "instruments": credit["instruments"].split("|") if credit["instruments"] else [],
+                "instruments": sorted({canonical_instrument_name(x) for x in credit["instruments"].split("|") if x}) if credit["instruments"] else [],
                 "creditType": credit["credit_type"],
                 "sourceStatus": credit["source_status"],
                 "sourceEvidence": credit_evidence_for(db, row["id"], credit["person_id"], credit["credited_as"], credit["role_note"]),
@@ -473,9 +522,34 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
             )
         ]
 
+        recording_field_evidence=field_evidence_for(db, "recording", row["id"])
+        earliest_value=row["earliest_release_date"]
+        earliest_precision=row["earliest_release_precision"]
+        earliest_assertions=[e for e in recording_field_evidence
+                             if e.get("field")=="earliest_release_date" and e.get("value")]
+        accepted_years={str(e["value"])[:4] for e in earliest_assertions
+                        if e.get("status") in ("accepted","verified")}
+        explicit_issue_years={str(e["value"])[:4] for e in earliest_assertions
+                              if not str(e.get("locator") or "").startswith("release-track:")}
+        release_track_years={str(e["value"])[:4] for e in earliest_assertions
+                             if str(e.get("locator") or "").startswith("release-track:")}
+        # Later reissues naturally have later years and are not evidence of a
+        # conflict. Suppress the canonical earliest date only when a source
+        # explicitly describing the original issue disagrees with a release-track
+        # date (as with the disputed BLP 4003 date for Moanin').
+        if not accepted_years and explicit_issue_years and any(
+            year not in explicit_issue_years for year in release_track_years
+        ):
+            earliest_value=None
+            earliest_precision="unknown"
+        # The recording's label is commonly inherited from its original issue,
+        # not stored as a property of the performance itself. Prefer the earliest
+        # release appearance with an explicit label; retain the per-release labels
+        # in releaseAppearances so later reissues remain distinct.
+        primary_label=next((item["label"] for item in release_appearances if item.get("label")),None)
         output.append({
             "id": row["id"],
-            "fieldEvidence": field_evidence_for(db, "recording", row["id"]),
+            "fieldEvidence": recording_field_evidence,
             "releaseAppearances": release_appearances,
             "externalIdentifiers": external_identifiers,
             "title": row["canonical_title"],
@@ -485,11 +559,11 @@ def export_catalog(db: sqlite3.Connection, include_candidates: bool = False) -> 
                 "confidence": row["recording_date_confidence"],
             },
             "earliestReleaseDate": {
-                "value": row["earliest_release_date"], "precision": row["earliest_release_precision"],
-                "confidence": "unknown",
+                "value": earliest_value, "precision": earliest_precision,
+                "confidence": ("low" if earliest_value is None else evidence_confidence(recording_field_evidence,"earliest_release_date",earliest_value)),
             },
             "groupName": " · ".join(dict.fromkeys(group_names)) or None,
-            "artistCredits": artist_credits, "label": row["label"],
+            "artistCredits": artist_credits, "label": row["label"] or primary_label,
             "credits": credits, "works": works, "genres": genres, "provenance": provenance,
             "sessionEvidence": session_evidence_for(db, row["id"]),
             "wikipediaEvidence": wikipedia_evidence_for_recording(db, row["id"]),

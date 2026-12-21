@@ -265,7 +265,7 @@ def import_release_appearance(db: sqlite3.Connection, release: dict[str, Any]) -
     return (1, inserted)
 
 def browse_artist_releases(client: MusicBrainzClient, artist_mbid: str, release_limit: int = 100) -> list[dict[str, Any]]:
-    """Browse both release-level and track-level artist credits."""
+    """Legacy broad artist browse retained for compatibility; not used by the pilot."""
     releases: dict[str, dict[str, Any]] = {}
     for relation in ("artist", "track_artist"):
         result = client.get("release", {
@@ -278,58 +278,99 @@ def browse_artist_releases(client: MusicBrainzClient, artist_mbid: str, release_
                 releases[str(release["id"])] = release
     return list(releases.values())
 
+
+def browse_recording_releases(
+    client: MusicBrainzClient,
+    recording_mbid: str,
+    release_limit: int = 100,
+) -> list[dict[str, Any]]:
+    """Fetch releases containing one known recording MBID (no artist-wide crawl)."""
+    releases: dict[str, dict[str, Any]] = {}
+    offset = 0
+    while True:
+        page = client.get("release", {
+            "recording": recording_mbid,
+            "limit": release_limit,
+            "offset": offset,
+            "inc": "recordings+media+labels+artist-credits",
+        })
+        rows = page.get("releases", []) or []
+        for release in rows:
+            if release.get("id"):
+                releases[str(release["id"])] = release
+        offset += len(rows)
+        total = page.get("release-count")
+        if not rows or len(rows) < release_limit or (total is not None and offset >= int(total)):
+            break
+    return list(releases.values())
+
+
 def import_catalog_release_history(
     db: sqlite3.Connection,
     client: MusicBrainzClient,
-    artist_limit: int = 100,
+    recording_limit: int = 100,
     release_limit: int = 100,
 ) -> tuple[int, int, int]:
-    artists = db.execute(
-        """SELECT artist_mbid,MAX(credited_name) AS credited_name,COUNT(*) AS credit_count
-           FROM recording_artist_credit
-           WHERE artist_type IN ('person','group')
-           GROUP BY artist_mbid
-           ORDER BY credit_count DESC,credited_name COLLATE NOCASE
+    """Import only release appearances for recording identities already in the catalogue.
+
+    The former artist-wide browse expanded each credited performer into as many
+    as 200 full release payloads, most of which were irrelevant to the pilot.
+    Browsing releases by the known recording MBID is a direct relationship
+    lookup and imports only the appearances that can attach to our recordings.
+    """
+    recordings = db.execute(
+        """SELECT DISTINCT ei.external_id,r.canonical_title
+           FROM recording r
+           JOIN external_identifier ei
+             ON ei.entity_id=r.id
+            AND ei.entity_type='recording'
+            AND ei.namespace='musicbrainz-recording'
+           ORDER BY r.canonical_title COLLATE NOCASE
            LIMIT ?""",
-        (artist_limit,),
+        (recording_limit,),
     ).fetchall()
-    artist_count = release_count = track_count = 0
-    for artist_mbid, artist_name, _ in artists:
+    recording_count = release_count = track_count = 0
+    imported_release_ids: set[str] = set()
+    for recording_mbid, recording_title in recordings:
         try:
-            releases = browse_artist_releases(client, artist_mbid, release_limit)
+            releases = browse_recording_releases(client, str(recording_mbid), release_limit)
             local_releases = local_tracks = 0
             for release in releases:
-                added_releases, added_tracks = import_release_appearance(db, release)
-                local_releases += added_releases
-                local_tracks += added_tracks
+                release_mbid = str(release.get("id") or "")
+                if release_mbid and release_mbid not in imported_release_ids:
+                    added_releases, added_tracks = import_release_appearance(db, release)
+                    local_releases += added_releases
+                    local_tracks += added_tracks
+                    imported_release_ids.add(release_mbid)
             db.commit()
-            artist_count += 1
+            recording_count += 1
             release_count += local_releases
             track_count += local_tracks
-            print(f"OK {artist_name}: {local_releases} releases, {local_tracks} release tracks")
+            print(f"OK {recording_title} ({recording_mbid}): {len(releases)} linked releases; {local_releases} new releases, {local_tracks} catalogue appearances")
         except Exception as exc:
             db.rollback()
-            print(f"WARN {artist_name} ({artist_mbid}): release-history import failed: {exc}")
-    return artist_count, release_count, track_count
+            print(f"WARN {recording_title} ({recording_mbid}): release-history import failed: {exc}")
+    return recording_count, release_count, track_count
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", default="data/atlas.sqlite3")
-    parser.add_argument("--artist-limit", type=int, default=100)
+    parser.add_argument("--recording-limit", "--artist-limit", dest="recording_limit", type=int, default=100,
+                        help="Maximum known MusicBrainz recording IDs to enrich (legacy --artist-limit alias retained).")
     parser.add_argument("--release-limit", type=int, default=100)
     parser.add_argument("--pause", type=float, default=1.1)
     parser.add_argument("--max-retries", type=int, default=5)
     args = parser.parse_args()
-    if args.artist_limit < 1 or not 1 <= args.release_limit <= 100:
-        raise SystemExit("--artist-limit must be positive and --release-limit must be 1..100")
+    if args.recording_limit < 1 or not 1 <= args.release_limit <= 100:
+        raise SystemExit("--recording-limit must be positive and --release-limit must be 1..100")
     with sqlite3.connect(args.db) as db:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript((Path(__file__).resolve().parents[1] / "data" / "schema.sql").read_text(encoding="utf-8"))
-        artists, releases, tracks = import_catalog_release_history(
+        recordings, releases, tracks = import_catalog_release_history(
             db, MusicBrainzClient(args.pause, args.max_retries),
-            args.artist_limit, args.release_limit,
+            args.recording_limit, args.release_limit,
         )
-    print(f"Imported release history for {artists} artists: {releases} releases, {tracks} tracks.")
+    print(f"Imported release history for {recordings} recordings: {releases} releases, {tracks} catalogue appearances.")
 
 if __name__ == "__main__":
     main()

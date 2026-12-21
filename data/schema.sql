@@ -198,3 +198,21 @@ CREATE TABLE IF NOT EXISTS wikipedia_track_evidence (
  UNIQUE(album_evidence_id,tracklist_index,track_number,track_title)
 );
 CREATE INDEX IF NOT EXISTS idx_wikipedia_track_release_track ON wikipedia_track_evidence(release_track_id);
+
+
+-- Structured session-scoped personnel. These are not recording credits unless
+-- a separate source explicitly ties the musician to a particular performance.
+CREATE TABLE IF NOT EXISTS recording_session_personnel (
+ id TEXT PRIMARY KEY,
+ session_id TEXT NOT NULL REFERENCES recording_session(id) ON DELETE CASCADE,
+ person_id TEXT REFERENCES person(id),
+ person_name TEXT NOT NULL,
+ instrument TEXT NOT NULL,
+ applicability_text TEXT,
+ source_status TEXT NOT NULL DEFAULT 'candidate'
+   CHECK(source_status IN('verified','candidate','disputed')),
+ display_order INTEGER NOT NULL DEFAULT 100,
+ UNIQUE(session_id,person_name,instrument)
+);
+CREATE INDEX IF NOT EXISTS idx_session_personnel_session
+ ON recording_session_personnel(session_id,display_order);

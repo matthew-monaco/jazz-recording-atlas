@@ -8,6 +8,7 @@ imported here remains a candidate until independently reviewed.
 from __future__ import annotations
 
 import argparse
+import json
 import random
 import re
 import sqlite3
@@ -124,6 +125,178 @@ def import_recording_artist_credits(db: sqlite3.Connection, recording_id: str, c
     return imported
 
 
+
+def recording_personnel_relationship_entries(recording: dict[str, Any]) -> list[dict[str, Any]]:
+    """Extract explicit performer and instrument relationships from MusicBrainz recording entities."""
+    entries=[]
+    generic_roles={"performer","vocal","instrument","instrumental","guest performer","vocals","singing"}
+    instrument_tokens=(
+        "saxophone","trumpet","trombone","cornet","flugelhorn","tuba","horn","french horn",
+        "piano","organ","keyboard","synthesizer","guitar","bass","contrabass","double bass",
+        "drum","percussion","vibraphone","marimba","xylophone","celesta","clarinet","flute",
+        "piccolo","oboe","bassoon","recorder","violin","viola","cello","string","harp",
+        "harmonica","accordion","banjo","mandolin","oud","sitar","koto","shamisen","voice",
+        "vocal","singing","steel guitar","slide guitar","ukulele","timpani","conga","bongo",
+        "tambourine","triangle","melodica","lute","fiddle","bagpipe","accordion",
+    )
+    for relation in recording.get("relations",[]) or []:
+        if relation.get("target-type")!="artist":
+            continue
+        artist=relation.get("artist") or {}
+        if not artist.get("id") or not artist.get("name"):
+            continue
+        role=str(relation.get("type") or "").casefold().strip()
+        is_instrument_role=any(token in role for token in instrument_tokens)
+        if role not in generic_roles and not is_instrument_role:
+            continue
+        attributes=relation.get("attributes") or []
+        if isinstance(attributes,dict):
+            attributes=list(attributes.values())
+        instruments=[]
+        if is_instrument_role:
+            instruments.append(role)
+        if role in {"vocal","vocals","singing"}:
+            instruments.append("voice")
+        for attribute in attributes:
+            if isinstance(attribute,str):
+                instruments.append(attribute)
+            elif isinstance(attribute,dict):
+                name=attribute.get("type") or attribute.get("name") or attribute.get("value")
+                if name: instruments.append(str(name))
+        for key in ("attribute-values","attribute-credits"):
+            values=relation.get(key) or {}
+            if isinstance(values,dict):
+                for value in values.values():
+                    if isinstance(value,str): instruments.append(value)
+                    elif isinstance(value,list): instruments.extend(str(v) for v in value if isinstance(v,str))
+        entries.append({
+            "artist_mbid":str(artist["id"]),
+            "name":str(artist["name"]),
+            "artist_type":str(artist.get("type") or "").casefold(),
+            "role":role,
+            "instruments":list(dict.fromkeys(x.strip() for x in instruments if x and x.strip())),
+            "credited_as":relation.get("credited-as"),
+        })
+    return entries
+
+
+def recording_session_relationship_entries(recording: dict[str, Any]) -> list[dict[str, Any]]:
+    """Extract explicit MusicBrainz recording-date and venue relationships."""
+    entries=[]
+    accepted={"recorded at","recorded in","recorded during"}
+    for relation in recording.get("relations",[]) or []:
+        role=str(relation.get("type") or "").casefold().strip()
+        if role not in accepted:
+            continue
+        date_text=str(relation.get("begin") or relation.get("date") or "").strip()
+        if not date_text:
+            continue
+        match=re.fullmatch(r"(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?",date_text)
+        if not match:
+            continue
+        precision="day" if match.group(3) else "month" if match.group(2) else "year"
+        target_type=relation.get("target-type")
+        target=relation.get("place") if target_type=="place" else relation.get("event") if target_type=="event" else {}
+        target=target or {}
+        area=target.get("area") or {}
+        if isinstance(area,dict):
+            area_name=area.get("name")
+        else:
+            area_name=str(area) if area else None
+        entries.append({
+            "date":date_text,"date_precision":precision,"relationship":role,
+            "target_type":target_type,"venue":target.get("name"),
+            "location":area_name,"target_id":target.get("id"),
+        })
+    return entries
+
+
+def import_recording_session_relationships(db: sqlite3.Connection, recording_id: str,
+                                           recording_data: dict[str, Any]) -> int:
+    """Store explicit MusicBrainz recording dates and venue assertions as candidates."""
+    imported=0
+    for order,entry in enumerate(recording_session_relationship_entries(recording_data),start=1):
+        existing=db.execute("SELECT recording_date,recording_date_precision FROM recording WHERE id=?",
+                            (recording_id,)).fetchone()
+        current_date=existing[0] if existing else None
+        current_precision=existing[1] if existing else "unknown"
+        precision_rank={"unknown":0,"year":1,"month":2,"day":3}
+        if not current_date or precision_rank.get(entry["date_precision"],0)>precision_rank.get(current_precision,0):
+            db.execute("""UPDATE recording SET recording_date=?,recording_date_precision=?,
+                recording_date_confidence='medium' WHERE id=?""",
+                (entry["date"],entry["date_precision"],recording_id))
+        assertion_value={"date":entry["date"],"venue":entry["venue"],"location":entry["location"],
+                         "relationship":entry["relationship"],"targetId":entry["target_id"]}
+        db.execute("""INSERT OR IGNORE INTO source_assertion
+            (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+             source_locator,confidence,assertion_status,notes)
+            VALUES(?,?,?,'recording_date',?,?,?,?, 'medium','candidate',?)""",
+            (stable_id("musicbrainz-recording-date",f"{recording_id}:{order}:{entry['date']}"),
+             "recording",recording_id,json.dumps(assertion_value,ensure_ascii=False),SOURCE_ID,
+             f"https://musicbrainz.org/recording/{recording_data.get('id','')}",
+             f"Recording-level relationship: {entry['relationship']}",
+             "Explicit MusicBrainz recording relationship; candidate until corroborated by sessionography or release documentation."))
+        if entry["venue"] or entry["location"]:
+            db.execute("""INSERT OR IGNORE INTO source_assertion
+                (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                 source_locator,confidence,assertion_status,notes)
+                VALUES(?,?,?,'recording_location',?,?,?,?, 'medium','candidate',?)""",
+                (stable_id("musicbrainz-recording-location",f"{recording_id}:{order}"),
+                 "recording",recording_id,json.dumps({"venue":entry["venue"],"location":entry["location"]},ensure_ascii=False),
+                 SOURCE_ID,f"https://musicbrainz.org/recording/{recording_data.get('id','')}",
+                 f"Recording-level relationship: {entry['relationship']}",
+                 "Explicit MusicBrainz venue/place relationship; candidate pending independent review."))
+        imported+=1
+    return imported
+
+
+def import_recording_personnel_relationships(db: sqlite3.Connection, recording_id: str,
+                                             recording_data: dict[str, Any]) -> int:
+    """Persist explicit MusicBrainz recording-level performer/instrument relationships as candidates."""
+    imported=0
+    for order,entry in enumerate(recording_personnel_relationship_entries(recording_data),start=1):
+        if entry["artist_type"]!="person":
+            continue
+        person_id=stable_id("person",entry["artist_mbid"])
+        db.execute("""INSERT OR IGNORE INTO person(id,canonical_name,musicbrainz_id)
+                      VALUES(?,?,?)""",(person_id,entry["name"],entry["artist_mbid"]))
+        db.execute("""INSERT OR IGNORE INTO external_identifier
+                      (id,entity_type,entity_id,namespace,external_id,source_id)
+                      VALUES(?,?,?,?,?,?)""",
+                   (stable_id("person-xid",entry["artist_mbid"]),"person",person_id,
+                    "musicbrainz-artist",entry["artist_mbid"],SOURCE_ID))
+        role_note="MusicBrainz recording-level relationship: "+entry["role"]
+        if entry["instruments"]:
+            role_note+="; attributes: "+", ".join(entry["instruments"])
+        credit_id=stable_id("recording-credit",f"{recording_id}:{entry['artist_mbid']}:performer")
+        db.execute("""INSERT OR IGNORE INTO recording_credit
+                      (id,recording_id,person_id,credit_type,credited_as,role_note,source_status,display_order)
+                      VALUES(?,?,?,'performer',?,?,'candidate',?)""",
+                   (credit_id,recording_id,person_id,entry.get("credited_as"),role_note,order))
+        for instrument_name in entry["instruments"]:
+            instrument_id=stable_id("instrument",norm_instrument(instrument_name))
+            db.execute("""INSERT OR IGNORE INTO instrument(id,name,family) VALUES(?,?,NULL)""",
+                       (instrument_id,instrument_name))
+            db.execute("""INSERT OR IGNORE INTO recording_credit_instrument(credit_id,instrument_id)
+                          VALUES(?,?)""",(credit_id,instrument_id))
+        db.execute("""INSERT OR IGNORE INTO source_assertion
+                      (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,
+                       source_locator,confidence,assertion_status,notes)
+                      VALUES(?,?,?,?,?,?,?,?, 'medium','candidate',?)""",
+                   (stable_id("musicbrainz-personnel-assertion",f"{recording_id}:{entry['artist_mbid']}:{order}"),
+                    "recording",recording_id,"personnel",
+                    json.dumps(entry,ensure_ascii=False),SOURCE_ID,
+                    f"https://musicbrainz.org/recording/{recording_data.get('id','')}",
+                    f"Recording-level relationship {order}",
+                    "Explicit MusicBrainz recording-level performer relationship; candidate pending source review."))
+        imported+=1
+    return imported
+
+
+def norm_instrument(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+"," ",value.casefold()).strip()
+
+
 def work_relationship_entries(recording: dict[str, Any]) -> list[dict[str, Any]]:
     """Extract linked compositions and their writer relationships from a recording browse result."""
     entries: list[dict[str, Any]] = []
@@ -155,7 +328,7 @@ def work_relationship_entries(recording: dict[str, Any]) -> list[dict[str, Any]]
 def import_work_relationships(
     db: sqlite3.Connection, recording_id: str, recording_data: dict[str, Any]
 ) -> int:
-    """Persist MusicBrainz work links and composition credits as candidate evidence."""
+    """Persist MusicBrainz work links; explicit composer relationships are accepted credits."""
     imported = 0
     for work in work_relationship_entries(recording_data):
         work_id = stable_id("work", work["id"])
@@ -194,11 +367,17 @@ def import_work_relationships(
                 (stable_id("person-xid", credit["id"]), "person", person_id,
                  "musicbrainz-artist", credit["id"], SOURCE_ID),
             )
+            # MusicBrainz explicitly types this relationship. Preserve that
+            # assertion as the source's composer credit rather than demoting it
+            # to an unverified candidate. Other relationship roles retain the
+            # existing cautious status policy.
+            credit_status = "verified" if credit["role"] == "composer" else "candidate"
+            assertion_status = "accepted" if credit["role"] == "composer" else "candidate"
             db.execute(
                 """INSERT OR IGNORE INTO work_credit(id,work_id,person_id,role,source_status)
-                   VALUES(?,?,?,?, 'candidate')""",
+                   VALUES(?,?,?,?,?)""",
                 (stable_id("work-credit", f"{work['id']}:{credit['id']}:{credit['role']}"),
-                 work_id, person_id, credit["role"]),
+                 work_id, person_id, credit["role"], credit_status),
             )
             db.execute(
                 """INSERT OR IGNORE INTO source_assertion
@@ -206,7 +385,8 @@ def import_work_relationships(
                    VALUES(?,?,?,?,?,?,?,?,?)""",
                 (stable_id(f"assertion:work-credit:{credit['role']}", f"{work['id']}:{credit['id']}"),
                  "work", work_id, credit["role"], credit["name"], SOURCE_ID,
-                 f"https://musicbrainz.org/work/{work['id']}", "medium", "candidate"),
+                 f"https://musicbrainz.org/work/{work['id']}", "high" if credit["role"] == "composer" else "medium",
+                 assertion_status),
             )
         imported += 1
     return imported
@@ -529,6 +709,7 @@ def ingest(db: sqlite3.Connection, client: MusicBrainzClient, names: list[str], 
                 import_recording_artist_credits(db, rid, credits)
                 related_recording = recording_relations.get(str(recording_mbid))
                 if related_recording:
+                    import_recording_personnel_relationships(db, rid, related_recording)
                     import_work_relationships(db, rid, related_recording)
                 recording_count += 1
             # MusicBrainz stores writer credits on Work entities. Browse works
