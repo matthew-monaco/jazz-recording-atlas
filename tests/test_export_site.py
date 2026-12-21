@@ -644,7 +644,7 @@ class ExportSearchMetadataTests(unittest.TestCase):
             ("rt-original", "rel-original", "r-1", 1, "Blue Train"),
         )
         self.db.execute(
-            "INSERT INTO release_family(id,title,original_release_id,review_status) VALUES(?,?,?,?)",
+            "INSERT INTO release_family(id,title,original_release_id,review_status,original_tracklist_status) VALUES(?,?,?,?,?)",
             ("family-blue-train", "Blue Train", "rel-original", "candidate", "candidate"),
         )
         self.db.execute(
