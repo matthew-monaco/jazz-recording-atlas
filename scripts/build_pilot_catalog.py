@@ -354,7 +354,7 @@ def find_recording(client: MusicBrainzClient, album: dict[str, Any], title: str,
         for rank, item in candidates[:12]:
             detail = lookup_entity(
                 client, "recording", str(item["id"]),
-                "releases+artists+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels",
+                "releases+artist-credits+work-rels+work-level-rels+artist-rels",
             )
             releases = detail.get("releases") or detail.get("release-list") or []
             if any(str(release.get("id") or "") == expected_release_id for release in releases):
