@@ -1119,9 +1119,9 @@ def main() -> None:
                 if recording is None and release_is_original:
                     try:
                         # Search MusicBrainz only for this missing track identity.
-                        # find_recording requires exact title, credited artist, release
-                        # year, and membership in this pinned original release; it
-                        # refuses ambiguous or title-only matches.
+                        # find_recording requires an exact title or explicit manifest
+                        # alias, credited artist, release year, and membership in this
+                        # pinned original release; it refuses ambiguous or title-only matches.
                         recording = find_recording(client, album, expected_title, str(release.get("id") or ""))
                     except RuntimeError as exc:
                         match_note = str(exc)
