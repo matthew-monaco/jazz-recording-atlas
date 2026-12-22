@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from scripts.build_pilot_catalog import (
     artist_credit_matches,
