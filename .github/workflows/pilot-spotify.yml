@@ -19,7 +19,6 @@ on:
       - "scripts/spotify_public_match.py"
       - "scripts/spotify_album_embed_match.py"
       - "tests/test_spotify_album_embed_match.py"
-      - "scripts/build_pilot_catalog.py"
 permissions:
   contents: write
 concurrency:
