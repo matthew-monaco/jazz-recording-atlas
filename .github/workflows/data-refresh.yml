@@ -96,10 +96,25 @@ jobs:
         env:
           DISCOGS_LIMIT: ${{ inputs.discogs_limit }}
         run: |
+          mkdir -p artifacts
           if [ -f scripts/full-discogs-import.trigger ] || [ "$DISCOGS_LIMIT" = "0" ]; then
-            python scripts/ingest_discogs.py --db data/atlas.sqlite3
+            discogs_command=(python scripts/ingest_discogs.py --db data/atlas.sqlite3)
           else
-            python scripts/ingest_discogs.py --db data/atlas.sqlite3 --limit "$DISCOGS_LIMIT"
+            discogs_command=(python scripts/ingest_discogs.py --db data/atlas.sqlite3 --limit "$DISCOGS_LIMIT")
+          fi
+
+          if "${discogs_command[@]}" > artifacts/discogs-import.log 2>&1; then
+            cat artifacts/discogs-import.log
+            printf '{"status":"completed","reason":null}\n' > artifacts/discogs-import-status.json
+          else
+            status=$?
+            cat artifacts/discogs-import.log
+            if grep -Eq 'HTTP (403|404)' artifacts/discogs-import.log; then
+              printf '{"status":"unavailable","reason":"Discogs monthly dump returned HTTP 403/404; no Discogs data was imported."}\n' > artifacts/discogs-import-status.json
+              echo "::warning::Discogs monthly dump is unavailable to this runner (HTTP 403/404). Continuing independent enrichment, audits, and publication; Discogs import remains incomplete."
+            else
+              exit "$status"
+            fi
           fi
       - name: Collect and match Wikipedia album track evidence
         run: |
@@ -151,6 +166,8 @@ jobs:
             duplicate-candidates.json
             artifacts/wikipedia-album-metadata.jsonl
             artifacts/wikipedia-metadata-review.json
+            artifacts/discogs-import.log
+            artifacts/discogs-import-status.json
           if-no-files-found: error
           retention-days: 30
       - name: Split the audited catalogue into GitHub-safe shards
