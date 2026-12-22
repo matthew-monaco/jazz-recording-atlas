@@ -54,7 +54,8 @@ class ValidateAlbumPipelineMetadataTests(unittest.TestCase):
             "expected_track_count": 2,
             "albums": [{"tracks": ["Track A", "Track B"]}],
         }
-        report = validate_metadata(manifest, [self.row])
+        row = {**self.row, "title": "Track A"}
+        report = validate_metadata(manifest, [row])
         self.assertEqual(report["tracks"], 1)
         self.assertEqual(report["durationComplete"], 1)
         self.assertEqual(report["personnelComplete"], 1)
