@@ -657,6 +657,39 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertEqual(status, "verified")
         db.close()
 
+    def test_recording_fallback_searches_explicit_musicbrainz_title_aliases(self):
+        candidate = {
+            "id": "04f56c42-ea9e-4d9a-8205-b7b624133219",
+            "title": "Mr. Walker (Renie)",
+            "first-release-date": "1960",
+            "artist-credit": [{"name": "Wes Montgomery", "artist": {"name": "Wes Montgomery"}}],
+        }
+
+        class AliasOnlyClient:
+            def __init__(self):
+                self.queries = []
+
+            def get(self, entity, params):
+                self.queries.append(params["query"])
+                if "Mr. Walker (Renie)" in params["query"]:
+                    return {"recordings": [candidate]}
+                return {"recordings": []}
+
+        client = AliasOnlyClient()
+        album = {
+            "album": "The Incredible Jazz Guitar of Wes Montgomery",
+            "artist": "Wes Montgomery",
+            "release_year": 1960,
+            "track_title_aliases": {"Mister Walker": ["Mr. Walker (Renie)"]},
+        }
+        with patch("scripts.build_pilot_catalog.lookup_entity", return_value={
+            "id": candidate["id"],
+            "releases": [{"id": "pinned-release", "title": album["album"]}],
+        }):
+            result = find_recording(client, album, "Mister Walker", "pinned-release")
+        self.assertEqual(result["id"], candidate["id"])
+        self.assertIn('recording:"Mr. Walker (Renie)"', client.queries)
+
     def test_recording_fallback_requires_exact_title_artist_and_year(self):
         payload = {"recordings": [
             {"id": "wrong-year", "title": "Freddie Freeloader", "first-release-date": "1960",
