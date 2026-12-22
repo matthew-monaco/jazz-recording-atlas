@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Validate a curated album batch without inventing missing composer credits.
+"""Validate a curated album batch without publishing incomplete work metadata.
 
-Track count, durations, and verified personnel remain hard requirements.
-Composer credits are optional when sources do not establish them; any composer
-credit that is present must already be marked verified by the importer.
+Track count, durations, verified personnel, and at least one verified composer
+credit per track are hard requirements. Any supplied composer credit must be verified.
 """
 from __future__ import annotations
 
@@ -34,6 +33,7 @@ def validate_metadata(manifest: dict[str, Any], rows: list[dict[str, Any]]) -> d
             row.get("title", "") for row in rows
             if not any(
                 credit.get("role") == "composer"
+                and credit.get("sourceStatus") == "verified"
                 for work in (row.get("works") or [])
                 for credit in (work.get("credits") or [])
             )
@@ -59,8 +59,9 @@ def validate_metadata(manifest: dict[str, Any], rows: list[dict[str, Any]]) -> d
         "missing": {
             "duration": missing["duration"],
             "verifiedPersonnel": missing["verifiedPersonnel"],
+            "verifiedComposer": missing["composer"],
         },
-        "policy": "Composer credits may remain unknown; every supplied composer credit must be verified.",
+        "policy": "Every track requires at least one verified composer credit; any supplied composer credit must be verified.",
     }
     blockers = []
     if len(rows) != expected:
@@ -69,6 +70,8 @@ def validate_metadata(manifest: dict[str, Any], rows: list[dict[str, Any]]) -> d
         blockers.append("Missing durations: " + ", ".join(missing["duration"]))
     if missing["verifiedPersonnel"]:
         blockers.append("Missing verified personnel: " + ", ".join(missing["verifiedPersonnel"]))
+    if missing["composer"]:
+        blockers.append("Missing verified composer credits: " + ", ".join(missing["composer"]))
     if unverified_composers:
         blockers.append("Unverified composer credits are present.")
     report["blockers"] = blockers
