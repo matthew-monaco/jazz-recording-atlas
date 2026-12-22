@@ -154,6 +154,39 @@ class PilotCatalogTests(unittest.TestCase):
         }
         self.assertEqual(choose_release(FakeClient(detail), album)["id"], "pinned")
 
+    def test_choose_release_requests_release_events_for_original_edition_metadata(self):
+        album = {
+            "album": "Art Pepper Meets the Rhythm Section",
+            "artist": "Art Pepper",
+            "release_year": 1957,
+            "musicbrainz_release_id": "pinned",
+            "musicbrainz_release_is_original": True,
+            "musicbrainz_release_title_aliases": ["Meets The Rhythm Section (mono)"],
+            "original_release": {
+                "release_year": 1957, "country": "US", "label": "Contemporary",
+                "catalog_number": "C3531", "format": '12" Vinyl',
+            },
+            "tracks": [
+                "You'd Be So Nice to Come Home To", "Red Pepper Blues", "Imagination",
+                "Waltz Me Blues", "Straight Life", "Jazz Me Blues", "Tin Tin Deo",
+                "Star Eyes", "Birks Works",
+            ],
+        }
+        detail = {
+            "id": "pinned",
+            "title": "Meets The Rhythm Section (mono)",
+            "date": "1957",
+            "country": "US",
+            "artist-credit": [{"name": "Art Pepper"}],
+            "label-info": [{"label": {"name": "Contemporary"}, "catalog-number": "C3531"}],
+            "media": [{"format": '12" Vinyl', "tracks": [
+                {"position": i + 1, "title": title} for i, title in enumerate(album["tracks"])
+            ]}],
+        }
+        with patch("scripts.build_pilot_catalog.lookup_entity", return_value=detail) as lookup:
+            self.assertEqual(choose_release(FakeClient(detail), album)["id"], "pinned")
+        self.assertIn("release-events", lookup.call_args.args[3])
+
     def test_original_edition_gap_requires_exact_edition_and_complete_independent_evidence(self):
         album = {
             "album": "Outward Bound",
