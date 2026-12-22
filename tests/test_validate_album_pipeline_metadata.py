@@ -10,13 +10,16 @@ class ValidateAlbumPipelineMetadataTests(unittest.TestCase):
             "title": "Test Track",
             "durationSeconds": 180,
             "credits": [{"creditType": "performer", "sourceStatus": "verified"}],
-            "works": [],
+            "works": [{"credits": [
+                {"role": "composer", "name": "A Composer", "sourceStatus": "verified"}
+            ]}],
         }
 
-    def test_missing_composer_is_reported_but_does_not_block(self):
-        report = validate_metadata(self.manifest, [self.row])
+    def test_missing_composer_blocks_publication(self):
+        row = {**self.row, "works": []}
+        report = validate_metadata(self.manifest, [row])
         self.assertEqual(report["composerCreditsMissing"], ["Test Track"])
-        self.assertEqual(report["blockers"], [])
+        self.assertTrue(any("Missing verified composer credits" in item for item in report["blockers"]))
 
     def test_verified_composer_is_allowed(self):
         row = {**self.row, "works": [{"credits": [
