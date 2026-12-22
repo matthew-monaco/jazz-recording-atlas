@@ -691,7 +691,11 @@ class PilotCatalogTests(unittest.TestCase):
             result = find_recording(client, album, "Mister Walker", "pinned-release")
         self.assertEqual(result["id"], candidate["id"])
         self.assertEqual(result["relations"][0]["artist"]["name"], "Wes Montgomery")
-        self.assertIn("work-rels", lookup.call_args.args[3])
+        includes = lookup.call_args.args[3]
+        self.assertIn("work-rels", includes)
+        self.assertIn("work-level-rels", includes)
+        self.assertNotIn("recording-level-rels", includes)
+        self.assertNotIn("artists+", includes)
 
     def test_recording_fallback_requires_membership_in_the_exact_pinned_release(self):
         candidate = {"id": "recording-mbid", "title": "Poinciana", "first-release-date": "1958",
