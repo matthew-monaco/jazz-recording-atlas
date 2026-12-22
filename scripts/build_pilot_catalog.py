@@ -277,16 +277,13 @@ def lookup_entity(client: MusicBrainzClient, entity: str, mbid: str, includes: s
 
 
 def verify_studio_recording_identity(
-    client: MusicBrainzClient, recording: dict[str, Any],
-    expected_release_id: str | None = None,
+    client: MusicBrainzClient, recording: dict[str, Any]
 ) -> tuple[dict[str, Any] | None, str | None]:
-    """Verify a recording against release history without rejecting its pinned live LP.
+    """Reject a MusicBrainz recording ID if its release history includes live performances.
 
-    A same-title live performance must not be confused with a studio take. However,
-    when this recording is embedded in the exact pinned release track being imported,
-    that release is direct MusicBrainz evidence for the intended performance—even
-    when the pinned album itself is live. Without that exact release link, the
-    existing live-release guard remains in force.
+    A same-title live performance is a different recording from the studio-album
+    take. If release history cannot be checked, keep the album track provisional
+    rather than silently assigning an unverified external recording ID.
     """
     mbid = str(recording.get("id") or "")
     if not mbid:
@@ -294,21 +291,16 @@ def verify_studio_recording_identity(
     detail = lookup_entity(client, "recording", mbid, "releases", optional=True)
     if "releases" not in detail:
         return None, "Could not validate the candidate recording's release history; retained a provisional original-album identity."
-    releases = detail.get("releases", []) or []
-    pinned_release_present = bool(expected_release_id) and any(
-        str(release.get("id") or "") == str(expected_release_id)
-        for release in releases
-    )
     live_titles = [
         str(release.get("title") or "")
-        for release in releases
+        for release in detail.get("releases", []) or []
         if live_release_title(release.get("title") or "")
     ]
-    if live_titles and not pinned_release_present:
+    if live_titles:
         return None, (
-            "MusicBrainz recording ID is also attached to live release(s), but not the pinned target release: "
+            "MusicBrainz recording ID is also attached to live release(s): "
             + "; ".join(live_titles[:4])
-            + ". Kept a separate provisional performance identity."
+            + ". Kept a separate provisional studio-album performance identity."
         )
     return {**recording, **detail}, None
 
@@ -1108,17 +1100,22 @@ def main() -> None:
                 track_recording = (row or {}).get("recording") or {}
                 recording = track_recording if track_recording.get("id") else None
                 match_note = None
-                if recording is not None:
-                    recording, identity_note = verify_studio_recording_identity(client, recording, str(release.get("id") or ""))
-                    if identity_note:
-                        match_note = identity_note
+                if recording is None and release_is_original:
+                    try:
+                        # Search MusicBrainz only for this missing track identity.
+                        # find_recording requires exact title, credited artist, release
+                        # year, and membership in this pinned original release; it
+                        # refuses ambiguous or title-only matches.
+                        recording = find_recording(client, album, expected_title, str(release.get("id") or ""))
+                    except RuntimeError as exc:
+                        match_note = str(exc)
                 if recording is None and not match_note:
                     if not release_is_original:
                         match_note = ("MusicBrainz release is an expanded reissue used only as a tracklist reference; "
                                       "no external recording ID was established for the original LP performance.")
                     else:
-                        match_note = ("The pinned MusicBrainz release track has no embedded recording MBID; "
-                                      "kept a provisional recording rather than making a title-only search.")
+                        match_note = ("No MusicBrainz recording ID was found that is linked to the exact pinned original release; "
+                                      "kept the track unpublished pending a verified identity.")
                 provisional = recording is None
                 if provisional:
                     rid = ensure_provisional_recording(
