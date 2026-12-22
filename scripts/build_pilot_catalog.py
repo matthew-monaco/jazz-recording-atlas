@@ -734,11 +734,17 @@ def ensure_recording(db: sqlite3.Connection, recording: dict[str, Any]) -> str:
         duration = int(duration) if duration and int(duration) > 0 else None
     except (TypeError, ValueError):
         duration = None
+    # This function is called only after the recording MBID is established
+    # by the pinned MusicBrainz release track or an exact pinned-release match.
+    # Verify the identity here; required metadata completeness is still checked
+    # separately before the album batch can be published.
     db.execute(
         """INSERT INTO recording(id,canonical_title,duration_ms,review_status)
-           VALUES(?,?,?,'candidate')
+           VALUES(?,?,?,'verified')
            ON CONFLICT(id) DO UPDATE SET
-             duration_ms=COALESCE(recording.duration_ms,excluded.duration_ms)""",
+             duration_ms=COALESCE(recording.duration_ms,excluded.duration_ms),
+             review_status=CASE WHEN recording.review_status='candidate'
+                                THEN 'verified' ELSE recording.review_status END""",
         (rid, title, duration),
     )
     db.execute(
