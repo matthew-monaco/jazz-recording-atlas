@@ -77,7 +77,8 @@ jobs:
         run: |
           mkdir -p artifacts
           python scripts/build_pilot_catalog.py --manifest "${{ steps.select.outputs.manifest }}" --db data/album-pipeline/work.sqlite3 --pause 1.1 --max-retries 8
-          python scripts/export_site.py --db data/album-pipeline/work.sqlite3 --out artifacts/new-recordings.json
+          # Include provisional original-album recording identities in this isolated batch export. The metadata validator below remains the publication gate: all expected tracks, positive durations, verified personnel, and no unverified supplied composer credits are still mandatory.
+          python scripts/export_site.py --db data/album-pipeline/work.sqlite3 --include-candidates --out artifacts/new-recordings.json
 
       - name: Validate required metadata before Spotify matching
         id: metadata_validate
