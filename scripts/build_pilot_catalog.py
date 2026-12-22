@@ -320,24 +320,34 @@ def artist_credit_matches(credits: list[dict[str, Any]], expected_artist: str) -
 
 
 def find_recording(client: MusicBrainzClient, album: dict[str, Any], title: str, expected_release_id: str | None = None) -> dict[str, Any]:
-    result = client.get("recording", {
-        "query": f'recording:"{title}"',
-        "limit": 50,
-    })
-    candidates = []
-    for item in result.get("recordings", []) or []:
-        if norm(item.get("title")) != norm(title):
-            continue
-        if not artist_credit_matches(item.get("artist-credit") or [], album["artist"]):
-            continue
-        first_date = str(item.get("first-release-date") or "")
-        if first_date and not first_date.startswith(str(album["release_year"])):
-            continue
-        releases = item.get("releases") or item.get("release-list") or []
-        release_match = any(norm(r.get("title")) == norm(album["album"]) for r in releases)
-        candidates.append((0 if release_match else 1, item))
+    """Resolve a missing track MBID using only explicit title aliases and exact release membership."""
+    aliases = (album.get("track_title_aliases") or {}).get(title, [])
+    search_titles = list(dict.fromkeys([title, *aliases]))
+    candidates_by_id: dict[str, tuple[int, dict[str, Any]]] = {}
+    for search_title in search_titles:
+        result = client.get("recording", {
+            "query": f'recording:"{search_title}"',
+            "limit": 50,
+        })
+        for item in result.get("recordings", []) or []:
+            if norm(item.get("title")) != norm(search_title):
+                continue
+            if not artist_credit_matches(item.get("artist-credit") or [], album["artist"]):
+                continue
+            first_date = str(item.get("first-release-date") or "")
+            if first_date and not first_date.startswith(str(album["release_year"])):
+                continue
+            releases = item.get("releases") or item.get("release-list") or []
+            release_match = any(norm(r.get("title")) == norm(album["album"]) for r in releases)
+            item_id = str(item.get("id") or "")
+            if item_id:
+                previous = candidates_by_id.get(item_id)
+                candidate = (0 if release_match else 1, item)
+                if previous is None or candidate[0] < previous[0]:
+                    candidates_by_id[item_id] = candidate
+    candidates = list(candidates_by_id.values())
     if not candidates:
-        raise RuntimeError(f"No exact MusicBrainz recording candidate for {title} by {album['artist']}.")
+        raise RuntimeError(f"No exact MusicBrainz recording candidate for {title} by {album['artist']} (including explicit aliases).")
     if expected_release_id:
         release_verified = []
         candidates.sort(key=lambda pair: pair[0])
@@ -1109,9 +1119,9 @@ def main() -> None:
                 if recording is None and release_is_original:
                     try:
                         # Search MusicBrainz only for this missing track identity.
-                        # find_recording requires exact title, credited artist, release
-                        # year, and membership in this pinned original release; it
-                        # refuses ambiguous or title-only matches.
+                        # find_recording requires an exact title or explicit manifest
+                        # alias, credited artist, release year, and membership in this
+                        # pinned original release; it refuses ambiguous or title-only matches.
                         recording = find_recording(client, album, expected_title, str(release.get("id") or ""))
                     except RuntimeError as exc:
                         match_note = str(exc)
