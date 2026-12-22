@@ -352,10 +352,15 @@ def find_recording(client: MusicBrainzClient, album: dict[str, Any], title: str,
         release_verified = []
         candidates.sort(key=lambda pair: pair[0])
         for rank, item in candidates[:12]:
-            detail = lookup_entity(client, "recording", str(item["id"]), "releases")
+            detail = lookup_entity(
+                client, "recording", str(item["id"]),
+                "releases+artists+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels",
+            )
             releases = detail.get("releases") or detail.get("release-list") or []
             if any(str(release.get("id") or "") == expected_release_id for release in releases):
-                release_verified.append((rank, item))
+                # Return the recording-level relationships as well as the search
+                # result so composer/work and session-personnel evidence is imported.
+                release_verified.append((rank, {**item, **detail}))
         candidates = release_verified
         if not candidates:
             raise RuntimeError(f"No MusicBrainz recording candidate for {title} is linked to selected original release {expected_release_id}; refusing title-only match.")
@@ -1234,7 +1239,7 @@ def main() -> None:
                 # under each track's recording object, so import them directly.
                 # This avoids another 25 serial lookups and keeps all track metadata
                 # from one consistent MusicBrainz snapshot.
-                full_recording = track_recording
+                full_recording = track_recording if track_recording.get("relations") else (recording or track_recording)
                 import_manifest_session_personnel(db, rid, album, expected_title)
                 if full_recording.get("relations"):
                     import_recording_session_relationships(db, rid, full_recording)
