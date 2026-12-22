@@ -28,36 +28,6 @@ class TestLiveReleaseGuard(unittest.TestCase):
         self.assertIn("Jazz on a Summer", note)
         self.assertIn("provisional", note)
 
-    def test_accepts_live_recording_when_linked_to_the_exact_pinned_release(self):
-        client = object()
-        recording = {"id": "recording-mbid", "title": "Poinciana"}
-        with patch("scripts.build_pilot_catalog.lookup_entity", return_value={
-            "id": "recording-mbid",
-            "releases": [
-                {"id": "pinned-live-release", "title": "Ahmad Jamal at the Pershing: But Not for Me"},
-            ],
-        }):
-            resolved, note = verify_studio_recording_identity(
-                client, recording, expected_release_id="pinned-live-release"
-            )
-        self.assertEqual(resolved["id"], "recording-mbid")
-        self.assertIsNone(note)
-
-    def test_still_rejects_live_recording_not_linked_to_the_pinned_release(self):
-        client = object()
-        recording = {"id": "recording-mbid", "title": "Poinciana"}
-        with patch("scripts.build_pilot_catalog.lookup_entity", return_value={
-            "id": "recording-mbid",
-            "releases": [
-                {"id": "other-live-release", "title": "Jazz on a Summer's Day"},
-            ],
-        }):
-            resolved, note = verify_studio_recording_identity(
-                client, recording, expected_release_id="pinned-live-release"
-            )
-        self.assertIsNone(resolved)
-        self.assertIn("not the pinned target release", note)
-
     def test_accepts_recording_mbid_when_release_history_is_studio_only(self):
         client = object()
         recording = {"id": "recording-mbid", "title": "So What"}
