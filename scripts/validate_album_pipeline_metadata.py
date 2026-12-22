@@ -19,6 +19,44 @@ def has_valid_duration(value: Any) -> bool:
 
 def validate_metadata(manifest: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
     expected = int(manifest["expected_track_count"])
+    expected_titles = [
+        str(title)
+        for album in (manifest.get("albums") or [])
+        for title in (album.get("tracks") or [])
+    ]
+    row_titles = [str(row.get("title") or "") for row in rows]
+    normalized_rows = [title.strip().casefold() for title in row_titles]
+    normalized_expected = [title.strip().casefold() for title in expected_titles]
+    present_titles = set(normalized_rows)
+    missing_track_titles = [
+        title for title, normalized in zip(expected_titles, normalized_expected)
+        if normalized not in present_titles
+    ]
+    seen: set[str] = set()
+    duplicate_track_titles: list[str] = []
+    for title, normalized in zip(row_titles, normalized_rows):
+        if normalized in seen and title not in duplicate_track_titles:
+            duplicate_track_titles.append(title)
+        seen.add(normalized)
+
+    duration_complete = sum(1 for row in rows if has_valid_duration(row.get("durationSeconds")))
+    personnel_complete = sum(
+        1 for row in rows
+        if any(
+            credit.get("creditType") == "performer"
+            and credit.get("sourceStatus") == "verified"
+            for credit in (row.get("credits") or [])
+        )
+    )
+    composer_complete = sum(
+        1 for row in rows
+        if any(
+            credit.get("role") == "composer"
+            and credit.get("sourceStatus") == "verified"
+            for work in (row.get("works") or [])
+            for credit in (work.get("credits") or [])
+        )
+    )
     missing = {
         "duration": [row.get("title", "") for row in rows if not has_valid_duration(row.get("durationSeconds"))],
         "verifiedPersonnel": [
@@ -39,6 +77,7 @@ def validate_metadata(manifest: dict[str, Any], rows: list[dict[str, Any]]) -> d
             )
         ],
     }
+    missing_composers = list(dict.fromkeys([*missing["composer"], *missing_track_titles]))
     unverified_composers = [
         {"track": row.get("title", ""), "composer": credit.get("name", ""),
          "status": credit.get("sourceStatus")}
@@ -51,31 +90,38 @@ def validate_metadata(manifest: dict[str, Any], rows: list[dict[str, Any]]) -> d
         "batch": manifest.get("pilot_id"),
         "tracks": len(rows),
         "expectedTracks": expected,
-        "durationComplete": expected - len(missing["duration"]),
-        "personnelComplete": expected - len(missing["verifiedPersonnel"]),
-        "composerCreditsPresent": expected - len(missing["composer"]),
-        "composerCreditsMissing": missing["composer"],
+        "durationComplete": duration_complete,
+        "personnelComplete": personnel_complete,
+        "composerCreditsPresent": composer_complete,
+        "composerCreditsMissing": missing_composers,
+        "trackTitlesMissing": missing_track_titles,
+        "duplicateTrackTitles": duplicate_track_titles,
         "unverifiedComposerCredits": unverified_composers,
         "missing": {
             "duration": missing["duration"],
             "verifiedPersonnel": missing["verifiedPersonnel"],
-            "verifiedComposer": missing["composer"],
+            "verifiedComposer": missing_composers,
         },
-        "policy": "Every track requires at least one verified composer credit; any supplied composer credit must be verified.",
+        "policy": "Every expected track requires a verified recording identity, duration, verified personnel, and at least one verified composer credit; any supplied composer credit must be verified.",
     }
     blockers = []
     if len(rows) != expected:
         blockers.append(f"Expected {expected} tracks, got {len(rows)}")
+    if missing_track_titles:
+        blockers.append("Missing expected tracks: " + ", ".join(missing_track_titles))
+    if duplicate_track_titles:
+        blockers.append("Duplicate track titles: " + ", ".join(duplicate_track_titles))
     if missing["duration"]:
         blockers.append("Missing durations: " + ", ".join(missing["duration"]))
     if missing["verifiedPersonnel"]:
         blockers.append("Missing verified personnel: " + ", ".join(missing["verifiedPersonnel"]))
-    if missing["composer"]:
-        blockers.append("Missing verified composer credits: " + ", ".join(missing["composer"]))
+    if missing_composers:
+        blockers.append("Missing verified composer credits: " + ", ".join(missing_composers))
     if unverified_composers:
         blockers.append("Unverified composer credits are present.")
     report["blockers"] = blockers
     return report
+
 
 
 def main() -> None:
