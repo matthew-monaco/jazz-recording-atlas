@@ -672,6 +672,24 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertEqual(result["id"], "correct")
         self.assertEqual(client.query[0], "recording")
 
+    def test_recording_fallback_uses_explicit_title_alias_and_exact_release(self):
+        candidate = {"id": "04f56c42-ea9e-4d9a-8205-b7b624133219",
+                     "title": "Mr. Walker (Renie)", "first-release-date": "1960",
+                     "artist-credit": [{"name": "Wes Montgomery", "artist": {"name": "Wes Montgomery"}}]}
+        client = FakeClient({"recordings": [candidate]})
+        album = {
+            "album": "The Incredible Jazz Guitar of Wes Montgomery",
+            "artist": "Wes Montgomery",
+            "release_year": 1960,
+            "track_title_aliases": {"Mister Walker": ["Mr. Walker", "Mr. Walker (Renie)"]},
+        }
+        with patch("scripts.build_pilot_catalog.lookup_entity", return_value={
+            "id": candidate["id"],
+            "releases": [{"id": "pinned-release", "title": album["album"]}],
+        }):
+            result = find_recording(client, album, "Mister Walker", "pinned-release")
+        self.assertEqual(result["id"], candidate["id"])
+
     def test_recording_fallback_requires_membership_in_the_exact_pinned_release(self):
         candidate = {"id": "recording-mbid", "title": "Poinciana", "first-release-date": "1958",
                      "artist-credit": [{"name": "Ahmad Jamal Trio", "artist": {"name": "Ahmad Jamal Trio"}}]}
