@@ -686,9 +686,12 @@ class PilotCatalogTests(unittest.TestCase):
         with patch("scripts.build_pilot_catalog.lookup_entity", return_value={
             "id": candidate["id"],
             "releases": [{"id": "pinned-release", "title": album["album"]}],
-        }):
+            "relations": [{"type": "composer", "artist": {"name": "Wes Montgomery"}}],
+        }) as lookup:
             result = find_recording(client, album, "Mister Walker", "pinned-release")
         self.assertEqual(result["id"], candidate["id"])
+        self.assertEqual(result["relations"][0]["artist"]["name"], "Wes Montgomery")
+        self.assertIn("work-rels", lookup.call_args.args[3])
 
     def test_recording_fallback_requires_membership_in_the_exact_pinned_release(self):
         candidate = {"id": "recording-mbid", "title": "Poinciana", "first-release-date": "1958",
