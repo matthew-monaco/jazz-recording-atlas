@@ -320,22 +320,39 @@ def artist_credit_matches(credits: list[dict[str, Any]], expected_artist: str) -
 
 
 def find_recording(client: MusicBrainzClient, album: dict[str, Any], title: str, expected_release_id: str | None = None) -> dict[str, Any]:
-    result = client.get("recording", {
-        "query": f'recording:"{title}"',
-        "limit": 50,
-    })
-    candidates = []
-    for item in result.get("recordings", []) or []:
-        if norm(item.get("title")) != norm(title):
-            continue
-        if not artist_credit_matches(item.get("artist-credit") or [], album["artist"]):
-            continue
-        first_date = str(item.get("first-release-date") or "")
-        if first_date and not first_date.startswith(str(album["release_year"])):
-            continue
-        releases = item.get("releases") or item.get("release-list") or []
-        release_match = any(norm(r.get("title")) == norm(album["album"]) for r in releases)
-        candidates.append((0 if release_match else 1, item))
+    # Search the canonical original-LP title and only the explicit MusicBrainz
+    # title variants curated for this track. This lets a known reissue spelling
+    # locate the recording entity while the exact pinned-release membership,
+    # artist, and first-release-year checks below still decide identity.
+    aliases = (album.get("track_title_aliases") or {}).get(title, []) or []
+    search_titles = []
+    seen_titles = set()
+    for candidate_title in [title, *aliases]:
+        key = norm(candidate_title)
+        if key and key not in seen_titles:
+            search_titles.append(candidate_title)
+            seen_titles.add(key)
+    allowed_titles = {norm(candidate_title) for candidate_title in search_titles}
+    candidates_by_id = {}
+    for search_title in search_titles:
+        result = client.get("recording", {
+            "query": f'recording:"{search_title}"',
+            "limit": 50,
+        })
+        for item in result.get("recordings", []) or []:
+            if norm(item.get("title")) not in allowed_titles:
+                continue
+            if not artist_credit_matches(item.get("artist-credit") or [], album["artist"]):
+                continue
+            first_date = str(item.get("first-release-date") or "")
+            if first_date and not first_date.startswith(str(album["release_year"])):
+                continue
+            releases = item.get("releases") or item.get("release-list") or []
+            release_match = any(norm(r.get("title")) == norm(album["album"]) for r in releases)
+            item_id = str(item.get("id") or "")
+            if item_id:
+                candidates_by_id[item_id] = (0 if release_match else 1, item)
+    candidates = list(candidates_by_id.values())
     if not candidates:
         raise RuntimeError(f"No exact MusicBrainz recording candidate for {title} by {album['artist']}.")
     if expected_release_id:
