@@ -632,6 +632,32 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertEqual(result["id"], "correct")
         self.assertEqual(client.query[0], "recording")
 
+    def test_recording_fallback_requires_membership_in_the_exact_pinned_release(self):
+        candidate = {"id": "recording-mbid", "title": "Poinciana", "first-release-date": "1958",
+                     "artist-credit": [{"name": "Ahmad Jamal Trio", "artist": {"name": "Ahmad Jamal Trio"}}]}
+        client = FakeClient({"recordings": [candidate]})
+        album = {"album": "Ahmad Jamal at the Pershing: But Not for Me",
+                 "artist": "Ahmad Jamal Trio", "release_year": 1958}
+        with patch("scripts.build_pilot_catalog.lookup_entity", return_value={
+            "id": "recording-mbid",
+            "releases": [{"id": "pinned-release", "title": album["album"]}],
+        }):
+            result = find_recording(client, album, "Poinciana", "pinned-release")
+        self.assertEqual(result["id"], "recording-mbid")
+
+    def test_recording_fallback_rejects_candidates_not_on_the_pinned_release(self):
+        candidate = {"id": "recording-mbid", "title": "Poinciana", "first-release-date": "1958",
+                     "artist-credit": [{"name": "Ahmad Jamal Trio", "artist": {"name": "Ahmad Jamal Trio"}}]}
+        client = FakeClient({"recordings": [candidate]})
+        album = {"album": "Ahmad Jamal at the Pershing: But Not for Me",
+                 "artist": "Ahmad Jamal Trio", "release_year": 1958}
+        with patch("scripts.build_pilot_catalog.lookup_entity", return_value={
+            "id": "recording-mbid",
+            "releases": [{"id": "different-release", "title": "Other live album"}],
+        }):
+            with self.assertRaisesRegex(RuntimeError, "linked to selected original release"):
+                find_recording(client, album, "Poinciana", "pinned-release")
+
     def test_recording_fallback_refuses_ambiguous_matches(self):
         candidate = {"title": "Naima", "first-release-date": "1960",
                      "artist-credit": [{"name": "John Coltrane", "artist": {"name": "John Coltrane"}}]}
