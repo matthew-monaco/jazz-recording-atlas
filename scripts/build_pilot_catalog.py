@@ -204,7 +204,7 @@ def lookup_release(client: MusicBrainzClient, mbid: str) -> dict[str, Any]:
         try:
             response = client.session.get(
                 "https://musicbrainz.org/ws/2/release/" + mbid,
-                params={"inc": "recordings+media+labels+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels", "fmt": "json"},
+                params={"inc": "recordings+media+labels+release-events+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels", "fmt": "json"},
                 timeout=45,
             )
             client.last_request = time.monotonic()
@@ -522,7 +522,7 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
     pinned_id = album.get("musicbrainz_release_id")
     if pinned_id:
         detail = lookup_entity(client, "release", str(pinned_id),
-            "recordings+media+labels+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels")
+            "recordings+media+labels+release-events+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels")
         pinned_title_ok = release_title_matches(detail, album)
         pinned_artist_ok = artist_credit_matches(detail.get("artist-credit") or [], artist)
         pinned_date = str(detail.get("date") or "")
@@ -600,7 +600,7 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
                 "release-group": str(group["id"]),
                 "limit": 100,
                 "offset": offset,
-                "inc": "artist-credits",
+                "inc": "artist-credits+release-events",
             })
             releases = page.get("releases") or []
             if not releases:
@@ -624,6 +624,7 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
         result = client.get("release", {
             "query": f'release:"{title}" AND artist:"{artist}"',
             "limit": 100,
+            "inc": "artist-credits+release-events",
         })
         candidates = []
         for hit in result.get("releases", []) or []:
@@ -650,7 +651,7 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
     expected = {norm(track) for track in album["tracks"]}
     evaluated = []
     for hit in candidates[:40]:
-        detail = lookup_entity(client, "release", str(hit["id"]), "recordings+media+labels+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels")
+        detail = lookup_entity(client, "release", str(hit["id"]), "recordings+media+labels+release-events+artist-credits+recording-level-rels+work-rels+work-level-rels+artist-rels")
         if detail.get("id") != hit.get("id"):
             continue
         rows = release_tracks(detail)
