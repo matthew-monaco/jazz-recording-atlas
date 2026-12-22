@@ -1,3 +1,4 @@
+import sqlite3
 import unittest
 from unittest.mock import patch
 
@@ -8,6 +9,7 @@ from scripts.build_pilot_catalog import (
     import_manifest_duration_override,
     import_manifest_session_personnel,
     ensure_provisional_recording,
+    ensure_recording,
     import_original_release_track,
     musicbrainz_unlisted_track_overrides_are_valid,
     pinned_original_release_with_verified_gap_is_usable,
@@ -617,6 +619,43 @@ class PilotCatalogTests(unittest.TestCase):
             result = lookup_entity(client, "release", "release-1", "recordings+media")
         self.assertEqual(result, {"id": "release-1"})
         self.assertEqual(client.session.calls, 3)
+
+    def test_ensure_recording_verifies_only_an_established_musicbrainz_identity(self):
+        db = sqlite3.connect(":memory:")
+        db.executescript("""
+            CREATE TABLE recording (
+                id TEXT PRIMARY KEY,
+                canonical_title TEXT NOT NULL,
+                duration_ms INTEGER,
+                review_status TEXT NOT NULL
+            );
+            CREATE TABLE external_identifier (
+                id TEXT PRIMARY KEY,
+                entity_type TEXT NOT NULL,
+                entity_id TEXT NOT NULL,
+                namespace TEXT NOT NULL,
+                external_id TEXT NOT NULL,
+                source_id TEXT
+            );
+        """)
+        recording = {"id": "recording-mbid", "title": "Woody’n You", "length": 220000}
+        recording_id = ensure_recording(db, recording)
+        row = db.execute(
+            "SELECT review_status,duration_ms FROM recording WHERE id=?",
+            (recording_id,),
+        ).fetchone()
+        self.assertEqual(row, ("verified", 220000))
+        db.execute(
+            "UPDATE recording SET review_status='candidate' WHERE id=?",
+            (recording_id,),
+        )
+        ensure_recording(db, recording)
+        status = db.execute(
+            "SELECT review_status FROM recording WHERE id=?",
+            (recording_id,),
+        ).fetchone()[0]
+        self.assertEqual(status, "verified")
+        db.close()
 
     def test_recording_fallback_requires_exact_title_artist_and_year(self):
         payload = {"recordings": [
