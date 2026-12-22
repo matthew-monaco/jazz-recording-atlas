@@ -102,7 +102,7 @@ def validate_metadata(manifest: dict[str, Any], rows: list[dict[str, Any]]) -> d
             "verifiedPersonnel": missing["verifiedPersonnel"],
             "verifiedComposer": missing_composers,
         },
-        "policy": "Every expected track requires a verified recording identity, duration, verified personnel, and at least one verified composer credit; any supplied composer credit must be verified.",
+        "policy": "Every expected track in the verified-only export requires a positive duration, verified personnel, and at least one verified composer credit; any supplied composer credit must be verified.",
     }
     blockers = []
     if len(rows) != expected:
