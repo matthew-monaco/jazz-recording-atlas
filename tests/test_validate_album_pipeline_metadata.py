@@ -48,6 +48,21 @@ class ValidateAlbumPipelineMetadataTests(unittest.TestCase):
                 self.assertIn("Test Track", report["missing"]["duration"])
                 self.assertTrue(any("Missing durations" in item for item in report["blockers"]))
 
+    def test_coverage_counts_never_exceed_rows_and_missing_titles_are_reported(self):
+        manifest = {
+            "pilot_id": "two-track-batch",
+            "expected_track_count": 2,
+            "albums": [{"tracks": ["Track A", "Track B"]}],
+        }
+        report = validate_metadata(manifest, [self.row])
+        self.assertEqual(report["tracks"], 1)
+        self.assertEqual(report["durationComplete"], 1)
+        self.assertEqual(report["personnelComplete"], 1)
+        self.assertEqual(report["composerCreditsPresent"], 1)
+        self.assertEqual(report["composerCreditsMissing"], ["Track B"])
+        self.assertEqual(report["trackTitlesMissing"], ["Track B"])
+        self.assertTrue(any("Missing expected tracks" in item for item in report["blockers"]))
+
     def test_track_count_remains_a_hard_requirement(self):
         report = validate_metadata(self.manifest, [])
         self.assertTrue(any("Expected 1 tracks" in item for item in report["blockers"]))
