@@ -90,6 +90,22 @@ class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
             ["charlie mingus", "charles mingus"],
         )
 
+    def test_manifest_alias_lookup_accepts_single_string_alias_values(self):
+        manifest = {
+            "spotify_title_aliases": {
+                "The Cape Verdean Blues": "The Cape Verdean Blues - Rudy Van Gelder Edition / 2003 Remastered",
+            }
+        }
+        aliases = manifest_title_aliases(manifest, "The Cape Verdean Blues")
+        self.assertEqual(
+            aliases,
+            ["The Cape Verdean Blues - Rudy Van Gelder Edition / 2003 Remastered"],
+        )
+        self.assertIn(
+            normalized_track_title(aliases[0]),
+            title_match_set("The Cape Verdean Blues", aliases),
+        )
+
     def test_manifest_alias_lookup_ignores_musicbrainz_punctuation_variants(self):
         manifest = {
             "spotify_title_aliases": {
