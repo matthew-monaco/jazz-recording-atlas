@@ -872,6 +872,10 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                     "locator":override.get("source_locator") or "Track identity matched against title, artist, duration and recording metadata"})
                 report["attempts"].append(source_record("Spotify track page","spotify_track_id","matched by source-backed fallback",
                     override.get("source_url") or f"https://open.spotify.com/track/{spotify_id}",override.get("source_locator")))
+    valid_spotify_titles={norm(track.get("title","")) for track in report["tracks"]
+        if SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id") or ""))}
+    report["missing"]=[item for item in report.get("missing",[]) if not (
+        item.get("field")=="spotify_track_id" and norm(item.get("track","")) in valid_spotify_titles)]
     for track in report["tracks"]:
         if not track.get("spotify_track_id") or not SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id"))):
             report["missing"].append({"track":track.get("title"),"field":"spotify_track_id","reason":"not found in the album-level Spotify lookup"})
