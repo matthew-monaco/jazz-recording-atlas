@@ -13,6 +13,7 @@ import os
 import re
 import sys
 import time
+from html.parser import HTMLParser
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -131,7 +132,7 @@ class MusicBrainz:
 
     def release(self, mbid: str) -> dict[str, Any]:
         return self.get(f"/release/{mbid}", {
-            "inc": "recordings+artist-credits+labels+release-groups+recording-level-rels+work-level-rels"
+            "inc": "recordings+artist-credits+labels+release-groups+url-rels+recording-level-rels+work-level-rels"
         })
 
     def recording(self, mbid: str) -> dict[str, Any]:
@@ -278,6 +279,96 @@ def spotify_match(track: dict[str, Any], token: str) -> str | None:
     return matches[0].get("id") if SPOTIFY_ID_RE.fullmatch(matches[0].get("id","")) else None
 
 
+
+class ScriptParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.inside = False
+        self.current = []
+        self.scripts = []
+    def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            self.inside, self.current = True, []
+    def handle_endtag(self, tag):
+        if tag == "script" and self.inside:
+            self.scripts.append("".join(self.current))
+            self.inside = False
+    def handle_data(self, data):
+        if self.inside:
+            self.current.append(data)
+
+
+def spotify_track_objects(value: Any):
+    if isinstance(value, dict):
+        uri = value.get("uri")
+        track_id = value.get("id")
+        if isinstance(uri, str) and uri.startswith("spotify:track:"):
+            track_id = uri.rsplit(":", 1)[-1]
+        name = value.get("name") or value.get("title")
+        if (value.get("type") == "track" or (isinstance(uri, str) and uri.startswith("spotify:track:"))) and isinstance(track_id, str) and SPOTIFY_ID_RE.fullmatch(track_id) and isinstance(name, str):
+            artists = value.get("artists") or value.get("artist") or value.get("subtitle") or []
+            if isinstance(artists, str):
+                artists = [{"name": artists}]
+            elif isinstance(artists, dict):
+                artists = [artists]
+            yield {"id":track_id,"name":name,"artists":artists,
+                   "duration_ms":value.get("duration_ms") or value.get("durationMs") or value.get("duration")}
+        for child in value.values():
+            yield from spotify_track_objects(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from spotify_track_objects(child)
+
+
+def spotify_album_id(release: dict[str, Any]) -> str | None:
+    for rel in release.get("relations", []) or []:
+        resource = (rel.get("url") or {}).get("resource", "")
+        match = re.search(r"open\\.spotify\\.com/(?:intl-[^/]+/)?album/([A-Za-z0-9]{22})", resource)
+        if match:
+            return match.group(1)
+    return None
+
+
+def fetch_spotify_album(album_id: str) -> list[dict[str, Any]]:
+    url = f"https://open.spotify.com/embed/album/{album_id}?utm_source=generator&theme=0"
+    response = requests.get(url, headers={
+        "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
+        "Accept":"text/html,application/xhtml+xml,*/*",
+    }, timeout=35)
+    response.raise_for_status()
+    parser = ScriptParser()
+    parser.feed(response.text)
+    found = {}
+    for script in parser.scripts:
+        try:
+            payload = json.loads(script)
+        except (ValueError, TypeError):
+            continue
+        for item in spotify_track_objects(payload):
+            found[item["id"]] = item
+    return list(found.values())
+
+
+def match_spotify_album_track(track: dict[str, Any], candidates: list[dict[str, Any]], position: int) -> str | None:
+    exact = []
+    for index, candidate in enumerate(candidates, start=1):
+        candidate_title = norm(candidate.get("name", ""))
+        target_title = norm(track.get("title", ""))
+        candidate_artists = [norm(x.get("name", "")) for x in candidate.get("artists", []) if isinstance(x, dict)]
+        wanted_artists = [norm(x.get("name", "")) for x in track.get("artist_credits", [])]
+        artist_ok = not wanted_artists or any(w == a or w in a or a in w for w in wanted_artists for a in candidate_artists)
+        duration_ok = duration_compatible(track.get("duration_ms"), candidate.get("duration_ms"), 2000)
+        if candidate_title == target_title and artist_ok and duration_ok:
+            exact.append((index, candidate))
+    if len(exact) == 1:
+        return exact[0][1]["id"]
+    if len(exact) > 1:
+        at_position = [x for x in exact if x[0] == position]
+        if len(at_position) == 1:
+            return at_position[0][1]["id"]
+    return None
+
+
 def source_record(source: str, field: str, outcome: str, url: str | None = None, note: str | None = None) -> dict[str, Any]:
     return {"source":source,"field":field,"outcome":outcome,"url":url,"note":note,
             "checked_at":datetime.now(timezone.utc).isoformat()}
@@ -294,11 +385,16 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
     album_artist = flatten_credit(release_artist)
     report = {"album":album,"musicbrainz_release_id":release.get("id"),"research_started":datetime.now(timezone.utc).isoformat(),
               "tracks":[],"attempts":[],"missing":[],"sources":{"musicbrainz_release":release.get("id")}}
-    spotify_access = None
-    try:
-        spotify_access = spotify_token()
-    except Exception as exc:
-        report["attempts"].append(source_record("Spotify","spotify_track_id","unavailable",note=str(exc)))
+    spotify_album = spotify_album_id(release)
+    spotify_candidates = []
+    if spotify_album:
+        try:
+            spotify_candidates = fetch_spotify_album(spotify_album)
+            report["attempts"].append(source_record("Spotify album embed","spotify_track_id","album embed retrieved",f"https://open.spotify.com/album/{spotify_album}",f"{len(spotify_candidates)} embedded tracks"))
+        except Exception as exc:
+            report["attempts"].append(source_record("Spotify album embed","spotify_track_id","unavailable",note=str(exc)))
+    else:
+        report["attempts"].append(source_record("MusicBrainz URL relationships","spotify_track_id","no Spotify album URL relationship"))
     media = release.get("media",[]) or []
     for disc_no, medium in enumerate(media,1):
         for pos, track_entry in enumerate(medium.get("tracks",[]) or [],1):
@@ -318,20 +414,19 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                 # A release track may carry its own work relationships in the embedded object.
                 performers, composers, lyricists = relation_people(rec)
             isrcs = [x.get("id") for x in (recording.get("isrcs") or []) if x.get("id")]
-            spotify_id = spotify_id_from_relations(recording) or (spotify_match({
+            spotify_id = spotify_id_from_relations(recording) or match_spotify_album_track({
                 "title":title,"artist":artist,"artist_credits":artist_credits,
                 "duration_ms":int(duration) if duration else None,
-                "album_title":album["title"]
-            },spotify_access) if spotify_access else None)
+            },spotify_candidates,pos)
             composition_key, variant = normalize_song_title(title)
             track = {
                 "title":title,"composition_key":composition_key,"variant":variant,
                 "artist":artist,"artist_credits":artist_credits,
                 "recording_mbid":rec.get("id"),"duration_ms":int(duration) if duration else None,
-                "earliest_release_year":(first_album_date or "")[:4] or None,
+                "earliest_release_year":(min([d for d in [first_album_date] + [x.get("date") for x in (recording.get("releases") or []) if x.get("date")] if d])[:4] if (first_album_date or (recording.get("releases") or [])) else None),
                 "recording_date":None,"composer":composers,"lyricist":lyricists,
                 "personnel":performers,"isrcs":isrcs,"spotify_track_id":spotify_id,
-                "release_appearances":[{"title":release.get("title"),"date":release_date,"edition_type":"original","release_mbid":release.get("id")}],
+                "release_appearances":[{"title":x.get("title"),"date":x.get("date"),"release_mbid":x.get("id")} for x in (recording.get("releases") or []) if x.get("title")] or [{"title":release.get("title"),"date":release_date,"release_mbid":release.get("id")}],
                 "sources":[{"field":"title","source":"MusicBrainz","url":f'https://musicbrainz.org/recording/{rec.get("id")}'}]
             }
             if rec.get("id"):
