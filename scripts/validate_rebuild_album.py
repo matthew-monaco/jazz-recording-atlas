@@ -11,6 +11,9 @@ def validate(report):
     errors=[]
     tracks=report.get("tracks",[])
     if not tracks: errors.append("Album has no tracks.")
+    bonus=(report.get("release_history") or {}).get("bonus_track_candidates",[])
+    if bonus:
+        errors.append(f"{len(bonus)} later-edition track(s) were discovered but have not yet been enriched and validated.")
     seen=[]
     for i,t in enumerate(tracks,1):
         for field in REQUIRED:

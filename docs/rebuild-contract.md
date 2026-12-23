@@ -21,7 +21,7 @@ The user described fields 1-6 and 8 as publication requirements. Recording date 
 - Preserve the exact original release track order.
 - Determine each recording's earliest sourced release date, not merely the album currently being researched.
 - Record every known release appearance with release date, edition type, source, and track position.
-- Expanded/later-edition tracks are appended after the original programme and carry a yellow label such as `from 1998 rerelease`.
+- Expanded/later-edition tracks are appended after the original programme and carry a yellow label such as `from 1998 rerelease`. Release-group browsing discovers these additional recording IDs; until each candidate has completed the same metadata and Spotify requirements, the publication validator blocks the entire album.
 - A recording repeated on an edition remains one recording with another release appearance.
 - Alternate takes are distinct recordings even when the title and work are the same.
 - A reissue's later date never overwrites the recording's earliest release date.
