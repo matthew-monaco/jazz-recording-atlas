@@ -19,6 +19,7 @@ from scripts.build_pilot_catalog import (
     lookup_entity,
     norm,
     original_release_metadata_score,
+    original_release_external_metadata_is_documented,
     pinned_reference_release_is_usable,
     release_tracks,
     release_track_duration_ms,
