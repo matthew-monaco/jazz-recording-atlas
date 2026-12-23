@@ -47,9 +47,11 @@ def tracks_in_release(release):
             rec=item.get("recording") or {}
             if not isinstance(rec,dict) or not rec.get("id"): continue
             artist=credit_text(rec.get("artist-credit") or item.get("artist-credit"))
+            relations=rec.get("relations",[]) or []
+            is_live=any("live" in (rel.get("type") or "").casefold() for rel in relations if isinstance(rel,dict))
             rows.append({"recording_mbid":rec["id"],"title":item.get("title") or rec.get("title") or "",
                 "duration_ms":rec.get("length") or item.get("length"),"disc_number":disc_no,
-                "track_number":position,"spotify_position":global_offset+position,"artist":artist})
+                "track_number":position,"spotify_position":global_offset+position,"artist":artist,"is_live":is_live})
         global_offset+=len(medium_tracks)
     return rows
 
@@ -136,6 +138,8 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
                 appearance_map.setdefault(canonical_id,[]).append(track_appearance)
                 continue
             key,variant=title_parts(row["title"])
+            if row.get("is_live") and not variant:
+                variant="live"
             # A different mix/master is another appearance of the original performance,
             # never a new performance. Prefer exact title-to-original mapping.
             if is_mix_title(row["title"]):
@@ -149,6 +153,10 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
                 continue
             # Only material after the complete original programme can be an addition.
             if index<=last_original_index:
+                continue
+            # Unreviewed release editions may document appearances of original MBIDs,
+            # but cannot introduce new recordings into this album's programme.
+            if release.get("id") not in curated_ids:
                 continue
             # Same song title without an explicit take marker may be a new MB recording
             # ID for the same performance; reconcile independently before creating a track.
@@ -169,7 +177,7 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
                 current={"recording_mbid":rid,"title":row["title"],"duration_ms":row["duration_ms"],
                     "first_appearance_year":year,"first_appearance_label":f"from {year} {edition}",
                     "first_release_id":release.get("id"),"first_release_title":release.get("title"),
-                    "first_release_date":date,"release_appearances":[],"artist":row["artist"],
+                    "first_release_date":date,"release_appearances":[],"artist":row["artist"],"variant":variant,
                     "disc_number":row["disc_number"],"track_number":row["track_number"],
                     "spotify_position":row["spotify_position"]}
                 bonus_map[rid]=current
