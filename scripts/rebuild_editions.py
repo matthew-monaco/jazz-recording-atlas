@@ -68,7 +68,34 @@ def browse_release_group(mb,group_id):
         if offset>=int(payload.get("release-count",offset)): break
     return all_releases
 
+def is_mix_title(title):
+    return bool(re.search(r"(?:5\.[01]\s*mix|stereo\s+mix|mono\s+mix|alternate\s+mix|different\s+mix|pitch[- ]corrected|remaster(?:ed)?)",str(title or ""),re.I))
+
+def match_original_programme(rows, original_tracks):
+    """Find the original programme as an ordered subsequence of a later edition."""
+    matches={}
+    cursor=0
+    for original in original_tracks:
+        original_id=original.get("recording_mbid")
+        original_key,original_variant=title_parts(original.get("title",""))
+        found=None
+        for index in range(cursor,len(rows)):
+            row=rows[index]
+            row_key,row_variant=title_parts(row.get("title",""))
+            same_id=bool(original_id and row.get("recording_mbid")==original_id)
+            same_title=bool(original_key and row_key==original_key and not row_variant)
+            if same_id or same_title:
+                found=index
+                break
+        if found is None:
+            return None
+        matches[found]=original_id
+        cursor=found+1
+    return matches
+
 def discover_release_history(mb,group_id,original_release_id,original_tracks,original_release_date,album_title,album_artist,edition_release_ids=None):
+    # A release-group is the album family. Editions are discovered from that family,
+    # not restricted to a hand-maintained list of known reissue IDs.
     releases=browse_release_group(mb,group_id)
     curated_ids=set(edition_release_ids or [])
     original_ids={x.get("recording_mbid") for x in original_tracks if x.get("recording_mbid")}
@@ -89,51 +116,63 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
         if norm(album_title) not in release_title or norm(album_artist) not in release_artist:
             continue
         rows=tracks_in_release(release)
-        row_ids={x["recording_mbid"] for x in rows}
-        row_keys={title_parts(x["title"])[0] for x in rows}
-        coverage_ids=len(original_ids & row_ids)
-        coverage_titles=len(original_keys & row_keys)
-        required=max(1,math.ceil(len(original_ids)*0.8))
-        if max(coverage_ids,coverage_titles)<required:
+        if not rows:
+            continue
+        programme_matches=match_original_programme(rows,original_tracks)
+        if programme_matches is None:
             continue
         qualifying+=1
         edition=edition_label(release)
         appearance={"release_id":release.get("id"),"title":release.get("title"),"date":date,
                     "year":year,"edition_type":edition}
-        for row in rows:
+        matched_indices=set(programme_matches)
+        last_original_index=max(matched_indices)
+        for index,row in enumerate(rows):
             rid=row["recording_mbid"]
-            if rid in original_ids:
-                appearance_map.setdefault(rid,[]).append(appearance)
-                continue
-            if release.get("id") not in curated_ids:
+            track_appearance={**appearance,"disc_number":row["disc_number"],
+                "track_number":row["track_number"],"spotify_position":row["spotify_position"]}
+            canonical_id=programme_matches.get(index)
+            if canonical_id:
+                appearance_map.setdefault(canonical_id,[]).append(track_appearance)
                 continue
             key,variant=title_parts(row["title"])
+            # A different mix/master is another appearance of the original performance,
+            # never a new performance. Prefer exact title-to-original mapping.
+            if is_mix_title(row["title"]):
+                target_id=original_by_key.get(key)
+                if target_id:
+                    appearance_map.setdefault(target_id,[]).append(track_appearance)
+                else:
+                    duplicate_map.setdefault(rid,{"recording_mbid":rid,"title":row["title"],
+                        "reason":"mix/master variant could not be mapped unambiguously to an original track",
+                        "release_appearances":[]})["release_appearances"].append(track_appearance)
+                continue
+            # Only material after the complete original programme can be an addition.
+            if index<=last_original_index:
+                continue
+            # Same song title without an explicit take marker may be a new MB recording
+            # ID for the same performance; reconcile independently before creating a track.
+            if key in original_keys and not variant:
+                duplicate_map.setdefault(rid,{"recording_mbid":rid,"title":row["title"],
+                    "reason":"same composition title as original programme; reconcile recording identity",
+                    "release_appearances":[]})["release_appearances"].append(track_appearance)
+                continue
+            # Alternate takes, intros, outtakes and genuinely new songs are distinct tracks.
             if not row["artist"] or norm(album_artist) not in norm(row["artist"]):
                 continue
             title_l=norm(row["title"])
-            if any(x in title_l for x in ("making of","interview","commentary","documentary","the miles davis story","recording session")):
-                continue
-            if any(x in title_l for x in ("5.0 mix","5.1 mix","stereo mix","mono mix","pitch corrected","remaster")):
-                target_id=original_by_key.get(key)
-                if target_id:
-                    appearance_map.setdefault(target_id,[]).append(appearance)
-                else:
-                    duplicate_map.setdefault(rid,{"recording_mbid":rid,"title":row["title"],"reason":"mix/remaster variant without a matching original composition","release_appearances":[]})["release_appearances"].append(appearance)
-                continue
-            if key in original_keys and not variant:
-                duplicate_map.setdefault(rid,{"recording_mbid":rid,"title":row["title"],"reason":"same composition title as original programme; recording identity must be reconciled","release_appearances":[]})["release_appearances"].append(appearance)
-                continue
-            if key not in original_keys and row["track_number"]<=len(original_tracks) and row["disc_number"]==1:
+            if any(x in title_l for x in ("making of","interview","commentary","documentary",
+                "the miles davis story","recording session")):
                 continue
             current=bonus_map.get(rid)
             if current is None:
                 current={"recording_mbid":rid,"title":row["title"],"duration_ms":row["duration_ms"],
                     "first_appearance_year":year,"first_appearance_label":f"from {year} {edition}",
                     "first_release_id":release.get("id"),"first_release_title":release.get("title"),
-                    "release_appearances":[],"artist":row["artist"],
-                    "disc_number":row["disc_number"],"track_number":row["track_number"],"spotify_position":row["spotify_position"]}
+                    "first_release_date":date,"release_appearances":[],"artist":row["artist"],
+                    "disc_number":row["disc_number"],"track_number":row["track_number"],
+                    "spotify_position":row["spotify_position"]}
                 bonus_map[rid]=current
-            track_appearance={**appearance,"disc_number":row["disc_number"],"track_number":row["track_number"],"spotify_position":row["spotify_position"]}
             current["release_appearances"].append(track_appearance)
             if date and date<(current.get("first_release_date") or "9999"):
                 current["first_release_date"]=date
@@ -144,6 +183,19 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
                 current["disc_number"]=row["disc_number"]
                 current["track_number"]=row["track_number"]
                 current["spotify_position"]=row["spotify_position"]
+    for track in bonus_map.values():
+        unique={}
+        for appearance in track["release_appearances"]:
+            key=appearance.get("release_id")
+            if key not in unique: unique[key]=appearance
+        track["release_appearances"]=sorted(unique.values(),key=lambda x:x.get("date") or "9999")
+    for appearances in appearance_map.values():
+        unique={}
+        for appearance in appearances:
+            key=appearance.get("release_id")
+            if key not in unique: unique[key]=appearance
+        appearances[:]=sorted(unique.values(),key=lambda x:x.get("date") or "9999")
     return {"release_count":len(releases),"qualifying_release_count":qualifying,
         "curated_edition_ids":sorted(curated_ids),"appearances":appearance_map,
         "bonus_track_candidates":list(bonus_map.values()),"duplicate_candidates":list(duplicate_map.values())}
+
