@@ -29,7 +29,7 @@ if str(ROOT) not in sys.path:
 MB_API = "https://musicbrainz.org/ws/2"
 UA = "JazzRecordingAtlas/1.0 (https://github.com/matthew-monaco/jazz-recording-atlas)"
 TAKE_RE = re.compile(r"\s*(?:\(|\[)?\s*(?:take|tk\.?|alternate take|alt\.? take)\s*#?\s*\d*[a-z]?\s*(?:\)|\])?\s*$", re.I)
-VARIANT_RE = re.compile(r"\s*(?:[,–—-]|\(|\[)\s*(piano intro|intro|alternate version|false start|studio sequence(?:\s+\d+)?|live(?: version)?|outtake)\s*(?:\)|\])?\s*$", re.I)
+VARIANT_RE = re.compile(r"\s*(?:[,–—-]|\(|\[)\s*(piano intro|intro|alternate version|false start|studio sequence(?:\s+\d+)?|live(?:\\s+at\\s+[^)\\]]+|\\s+version)?|outtake)\s*(?:\)|\])?\s*$", re.I)
 SPOTIFY_ID_RE = re.compile(r"^[A-Za-z0-9]{22}$")
 REQUIRED_METADATA = ("title", "artist", "primary_release_title", "earliest_release_year", "composer", "duration_ms", "personnel")
 REQUIRED = REQUIRED_METADATA + ("spotify_track_id",)
@@ -463,6 +463,9 @@ def research_bonus_track(candidate, album, mb, people_cache):
         "title":candidate.get("first_release_title"),"date":candidate.get("first_release_date")}
     earliest_date=primary.get("date") or candidate.get("first_release_date") or candidate.get("first_appearance_year")
     composition_key,variant=normalize_song_title(title)
+    variant=candidate.get("variant") or variant
+    if variant=="live" and "live" not in title.casefold():
+        title=title+" (Live)"
     track={
         "title":title,"position":candidate.get("spotify_position") or candidate.get("track_number") or 1,
         "disc_number":candidate.get("disc_number") or 1,"composition_key":composition_key,"variant":variant,
