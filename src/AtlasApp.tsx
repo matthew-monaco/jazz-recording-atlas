@@ -30,18 +30,19 @@ function peopleList(value: Person[] | string | undefined): Person[] {
   return [];
 }
 function instrumentNames(value: unknown): string[] {
-  if (typeof value === "string") return value.trim() ? [value.trim()] : [];
-  const values = Array.isArray(value) ? value : value && typeof value === "object" ? [value] : [];
-  return values.flatMap((item) => {
+  const extract = (item: unknown, depth = 0): string[] => {
+    if (depth > 5 || item == null) return [];
     if (typeof item === "string") return item.trim() ? [item.trim()] : [];
-    if (!item || typeof item !== "object") return [];
+    if (Array.isArray(item)) return item.flatMap((entry) => extract(entry, depth + 1));
+    if (typeof item !== "object") return [];
     const candidate = item as Record<string, unknown>;
-    const nested = candidate.instrument && typeof candidate.instrument === "object"
-      ? candidate.instrument as Record<string, unknown> : {};
-    const name = [candidate.name, candidate.instrument, candidate.label, candidate.type, nested.name, nested.label]
-      .find((part) => typeof part === "string" && part.trim());
-    return typeof name === "string" ? [name.trim()] : [];
-  });
+    // MusicBrainz and some upstream sources represent instruments as nested
+    // entities (or arrays of relationship objects), not plain strings.
+    const names = ["name", "label", "title", "display_name", "instrument", "instrument_name", "type"]
+      .flatMap((key) => extract(candidate[key], depth + 1));
+    return names;
+  };
+  return [...new Set(extract(value).map((name) => name.trim()).filter(Boolean))];
 }
 function flagLabel(flag: RecordingFlag): string {
   return flag === "false_start" ? "False start" : flag === "spoken_intro" ? "Spoken-only introduction" : flag === "spoken_only" ? "Spoken-only material" : "Incomplete";
