@@ -8,6 +8,11 @@ class RebuildValidationTests(unittest.TestCase):
              "spotify_track_id":"1234567890123456789012","recording_date":"not found yet"}
         report={"album":{"expected_original_tracks":1},"tracks":[row]}
         self.assertEqual(validate(report),[])
+    def test_recording_date_required_when_album_requests_it(self):
+        report={"album":{"expected_original_tracks":1,"require_recording_date":True},
+                "tracks":[{"title":"A","recording_date":"not found yet"}]}
+        self.assertTrue(any("missing recording_date" in error for error in validate(report)))
+
     def test_bonus_tracks_do_not_change_original_programme_count(self):
         base={"title":"A","artist":"B","primary_release_title":"Kind of Blue","earliest_release_year":"1959",
               "composer":[{"name":"C","life_dates":"1900-1980"}],"duration_ms":100000,
