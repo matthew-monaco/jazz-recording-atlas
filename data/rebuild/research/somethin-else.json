@@ -20,7 +20,7 @@
     "artist": "Cannonball Adderley",
     "release_group_id": "495c22f5-90b3-3e87-8be1-2c55aef3ed82"
   },
-  "research_started": "2026-12-23T16:38:59.196992+00:00",
+  "research_started": "2026-12-23T17:07:15.163489+00:00",
   "tracks": [
     {
       "title": "Autumn Leaves",
@@ -479,7 +479,12 @@
           "source": "MusicBrainz",
           "id": "18bf6f3f-6f40-44c9-9973-c2cc878ca394"
         }
-      ]
+      ],
+      "spotify_search": {
+        "strategy": "hierarchical",
+        "status": "search_error",
+        "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.spotify.com/v1/search?q=track%3A%22Autumn+Leaves%22+artist%3A%22Cannonball+Adderley%22&type=track&limit=10"
+      }
     },
     {
       "title": "Love for Sale",
@@ -2292,7 +2297,15 @@
       "outcome": "no Spotify album URL relationship",
       "url": "https://musicbrainz.org/release/12c3ef02-0b5d-3350-968c-0af67a329ae0",
       "note": null,
-      "checked_at": "2026-12-23T16:39:24.307889+00:00"
+      "checked_at": "2026-12-23T17:07:29.577043+00:00"
+    },
+    {
+      "source": "Spotify Web API search",
+      "field": "spotify_track_id",
+      "outcome": "unavailable",
+      "url": "https://api.spotify.com/v1/search",
+      "note": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.spotify.com/v1/search?q=track%3A%22Autumn+Leaves%22+artist%3A%22Cannonball+Adderley%22&type=track&limit=10",
+      "checked_at": "2026-12-23T17:09:00.246378+00:00"
     }
   ],
   "missing": [
@@ -2337,5 +2350,5 @@
   },
   "google_leads": [],
   "publication_ready": false,
-  "research_finished": "2026-12-23T16:39:24.307940+00:00"
+  "research_finished": "2026-12-23T17:09:00.246996+00:00"
 }
