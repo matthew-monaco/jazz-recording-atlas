@@ -64,6 +64,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_rebuild*.py' -v
           python -m unittest discover -s tests -p 'test_export_rebuild_catalog.py' -v
           python -m unittest discover -s tests -p 'test_research_checkpoint.py' -v
+          python -m unittest discover -s tests -p 'test_research_resume_integration.py' -v
       - name: Research one album from MusicBrainz
         if: steps.request.outputs.skip != 'true'
         env:
