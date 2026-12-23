@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       album_id:
-        description: Album queue ID (e.g. kind-of-blue)
+        description: Album queue ID (e.g. kind-of-blue or time-out)
         required: true
         type: string
         default: kind-of-blue
@@ -14,9 +14,10 @@ on:
         type: boolean
         default: true
   push:
-    branches: [reset/recording-first-rebuild]
+    branches: [main, reset/recording-first-rebuild]
     paths:
       - "data/rebuild/queue.json"
+      - "data/rebuild/dispatch.json"
 
 permissions:
   contents: write
@@ -37,6 +38,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Resolve album request
+        id: request
+        env:
+          INPUT_ALBUM_ID: ${{ inputs.album_id || '' }}
+          INPUT_PUBLISH_TO_SITE: ${{ inputs.publish_to_site || 'false' }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "album_id=$INPUT_ALBUM_ID" >> "$GITHUB_OUTPUT"
+            echo "publish_to_site=$INPUT_PUBLISH_TO_SITE" >> "$GITHUB_OUTPUT"
+          elif [ -f data/rebuild/dispatch.json ]; then
+            python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          request = json.loads(Path("data/rebuild/dispatch.json").read_text(encoding="utf-8"))
+          album_id = str(request.get("album_id", "")).strip()
+          if not album_id:
+              raise SystemExit("data/rebuild/dispatch.json must contain a non-empty album_id")
+          print(f"album_id={album_id}")
+          print(f"publish_to_site={str(request.get('publish_to_site', False)).lower()}")
+          PY
+          else
+            echo "album_id=kind-of-blue" >> "$GITHUB_OUTPUT"
+            echo "publish_to_site=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Install research dependencies
         run: python -m pip install -r requirements.txt
       - name: Test the new research engine and site exporter
@@ -45,25 +70,25 @@ jobs:
           python -m unittest discover -s tests -p 'test_export_rebuild_catalog.py' -v
       - name: Research one album from MusicBrainz
         env:
-          ALBUM_ID: ${{ inputs.album_id || 'kind-of-blue' }}
+          ALBUM_ID: ${{ steps.request.outputs.album_id }}
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
         run: python scripts/rebuild_album.py --album-id "$ALBUM_ID"
       - name: Enforce complete album publication requirements
         id: validate
         if: success()
         env:
-          ALBUM_ID: ${{ inputs.album_id || 'kind-of-blue' }}
+          ALBUM_ID: ${{ steps.request.outputs.album_id }}
         run: python scripts/validate_rebuild_album.py "data/rebuild/research/$ALBUM_ID.json"
       - name: Export complete album to the site catalogue
-        if: steps.validate.outcome == 'success' && (github.event_name == 'push' || inputs.publish_to_site)
+        if: steps.validate.outcome == 'success' && steps.request.outputs.publish_to_site == 'true'
         env:
-          ALBUM_ID: ${{ inputs.album_id || 'kind-of-blue' }}
+          ALBUM_ID: ${{ steps.request.outputs.album_id }}
         run: python scripts/export_rebuild_catalog.py --report "data/rebuild/research/$ALBUM_ID.json"
       - name: Upload research evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: album-research-${{ inputs.album_id || 'kind-of-blue' }}-${{ github.run_id }}
+          name: album-research-${{ steps.request.outputs.album_id || 'unknown' }}-${{ github.run_id }}
           path: |
             data/rebuild/research/
             data/rebuild/people.json
@@ -75,11 +100,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data/rebuild src/atlas-catalog.json
-          git diff --cached --quiet || git commit -m "Record clean research and publish complete album ${{ inputs.album_id || 'kind-of-blue' }}"
+          git diff --cached --quiet || git commit -m "Record clean research for album ${{ steps.request.outputs.album_id || 'unknown' }}"
           for attempt in 1 2 3 4 5; do
-            git fetch origin "${GITHUB_REF_NAME}"
-            git rebase "origin/${GITHUB_REF_NAME}"
-            if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then
               exit 0
             fi
             sleep $((attempt * 2))
@@ -87,5 +112,5 @@ jobs:
           echo "Could not publish research log after five fetch/rebase/push attempts."
           exit 1
       - name: Explain research-only run
-        if: success() && github.event_name == 'workflow_dispatch' && !inputs.publish_to_site
+        if: success() && steps.request.outputs.publish_to_site != 'true'
         run: echo "Research and validation completed; site catalogue export was intentionally skipped."
