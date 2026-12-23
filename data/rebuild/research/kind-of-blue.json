@@ -15,5 +15,6 @@
       "reason": "'str' object has no attribute 'get'"
     }
   ],
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/jazz-recording-atlas/jazz-recording-atlas/scripts/rebuild_album.py\", line 491, in main\n    report=research_album(album,cache.setdefault(\"people\",{}))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/jazz-recording-atlas/jazz-recording-atlas/scripts/rebuild_album.py\", line 421, in research_album\n    isrcs = [x.get(\"id\") for x in (recording.get(\"isrcs\") or rec.get(\"isrcs\") or []) if x.get(\"id\")]\n                                                                                        ^^^^^\nAttributeError: 'str' object has no attribute 'get'\n",
   "publication_ready_musicbrainz_only": false
 }
