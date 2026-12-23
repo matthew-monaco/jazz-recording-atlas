@@ -74,6 +74,7 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
     original_ids={x.get("recording_mbid") for x in original_tracks if x.get("recording_mbid")}
     original_keys={title_parts(x.get("title",""))[0] for x in original_tracks}
     original_keys.discard("")
+    original_by_key={title_parts(x.get("title",""))[0]:x.get("recording_mbid") for x in original_tracks if x.get("recording_mbid") and not title_parts(x.get("title",""))[1]}
     appearance_map={}
     bonus_map={}
     duplicate_map={}
@@ -113,7 +114,11 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
             if any(x in title_l for x in ("making of","interview","commentary","documentary","the miles davis story","recording session")):
                 continue
             if any(x in title_l for x in ("5.0 mix","5.1 mix","stereo mix","mono mix","pitch corrected","remaster")):
-                duplicate_map.setdefault(rid,{"recording_mbid":rid,"title":row["title"],"reason":"mix/remaster variant, not a new performance","release_appearances":[]})["release_appearances"].append(appearance)
+                target_id=original_by_key.get(key)
+                if target_id:
+                    appearance_map.setdefault(target_id,[]).append(appearance)
+                else:
+                    duplicate_map.setdefault(rid,{"recording_mbid":rid,"title":row["title"],"reason":"mix/remaster variant without a matching original composition","release_appearances":[]})["release_appearances"].append(appearance)
                 continue
             if key in original_keys and not variant:
                 duplicate_map.setdefault(rid,{"recording_mbid":rid,"title":row["title"],"reason":"same composition title as original programme; recording identity must be reconciled","release_appearances":[]})["release_appearances"].append(appearance)
