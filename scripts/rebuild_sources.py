@@ -105,7 +105,7 @@ def google_search_leads(album,track,field):
         return []
 
 def enrich_missing(album,report):
-    required=("title","artist","earliest_release_year","composer","duration_ms","personnel","spotify_track_id")
+    required=("title","artist","earliest_release_year","composer","duration_ms","personnel")
     def missing(track):
         return [f for f in required if not track.get(f)]
     if any(missing(t) for t in report["tracks"]):
