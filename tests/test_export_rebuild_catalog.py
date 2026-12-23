@@ -69,10 +69,14 @@ class ExportRebuildCatalogTests(unittest.TestCase):
             {"name":"Miles Davis","life_dates":"1926-1991","instruments":[
                 {"instrument":{"id":"x","name":"trumpet"}},
                 {"name":{"name":"flugelhorn"}},
-                {"label":"trumpet"}]}
+                {"label":"trumpet"},
+                {"value":"cornet"},
+                {"displayName":"soprano saxophone"},
+                {"instrument":{"text":"bass clarinet"}},
+                {"name":"[object Object]"}]}
         ]
         catalog=build_catalog([data])
-        self.assertEqual(catalog["recordings"][0]["personnel"][0]["instruments"],["trumpet","flugelhorn"])
+        self.assertEqual(catalog["recordings"][0]["personnel"][0]["instruments"],["trumpet","flugelhorn","cornet","soprano saxophone","bass clarinet"])
 
     def test_rejects_people_without_life_dates(self):
         data=report()
