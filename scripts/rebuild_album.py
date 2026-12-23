@@ -444,6 +444,17 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                 good = bool(value) and (field != "duration_ms" or int(value)>0) and (field != "spotify_track_id" or bool(SPOTIFY_ID_RE.fullmatch(str(value))))
                 if not good:
                     report["missing"].append({"track":title,"field":field,"reason":"not found in MusicBrainz first pass"})
+    group_id=(release.get("release-group") or {}).get("id") or album.get("musicbrainz_release_group_id")
+    if group_id:
+        from scripts.rebuild_editions import discover_release_history
+        original_ids={t.get("recording_mbid") for t in report["tracks"] if t.get("recording_mbid")}
+        history=discover_release_history(mb,group_id,release.get("id"),original_ids,release_date)
+        report["release_history"]={"release_count":history["release_count"],"bonus_track_candidates":history["bonus_track_candidates"]}
+        for track in report["tracks"]:
+            track["release_appearances"].extend(history["appearances"].get(track.get("recording_mbid"),[]))
+            track["release_appearances"].sort(key=lambda x:x.get("date") or "9999")
+    else:
+        report["release_history"]={"release_count":0,"bonus_track_candidates":[]}
     from scripts.rebuild_sources import enrich_missing
     report = enrich_missing(album, report)
     for track in report["tracks"]:
