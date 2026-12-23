@@ -20,7 +20,7 @@ on:
       - "scripts/rebuild_album.py"
       - "scripts/rebuild_sources.py"
       - "scripts/rebuild_identity.py"
-      - "tests/test_rebuild_album.py"
+      - "tests/test_rebuild*.py"
       - "data/rebuild/queue.json"
 
 permissions:
