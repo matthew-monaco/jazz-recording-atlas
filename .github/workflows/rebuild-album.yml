@@ -52,6 +52,11 @@ jobs:
         env:
           ALBUM_ID: ${{ inputs.album_id || 'kind-of-blue' }}
         run: python scripts/rebuild_album.py --album-id "$ALBUM_ID"
+      - name: Enforce complete album publication requirements
+        if: success()
+        env:
+          ALBUM_ID: ${{ inputs.album_id || 'kind-of-blue' }}
+        run: python scripts/validate_rebuild_album.py "data/rebuild/research/$ALBUM_ID.json"
       - name: Upload research evidence
         if: always()
         uses: actions/upload-artifact@v4
