@@ -4,6 +4,13 @@ from scripts.rebuild_album import normalize_song_title, duration_compatible, nor
 
 
 class RebuildAlbumTests(unittest.TestCase):
+    def test_live_spotify_embed_can_omit_live_suffix_at_curated_position(self):
+        track={"title":"St. Louis Blues (live)","duration_ms":475000,"artist_credits":[]}
+        candidates=[{"id":"spotify-live-track-id-0000001","name":"St. Louis Blues",
+                     "duration_ms":475000,"artists":[{"name":"Dave Brubeck"}]}]
+        self.assertEqual(match_spotify_album_track(track,candidates,1,"The Dave Brubeck Quartet"),
+                         "spotify-live-track-id-0000001")
+
     def test_take_suffix_maps_to_composition(self):
         key, variant = normalize_song_title("Autumn Leaves (Take 3)")
         self.assertEqual(key, "autumn leaves")
