@@ -1,0 +1,76 @@
+name: Research one jazz album (clean rebuild)
+
+on:
+  workflow_dispatch:
+    inputs:
+      album_id:
+        description: Album queue ID (e.g. kind-of-blue)
+        required: true
+        type: string
+        default: kind-of-blue
+      publish_to_site:
+        description: Publish this complete album to the live site (leave false during testing)
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clean-album-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install research dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Research one album from MusicBrainz
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+        run: python scripts/rebuild_album.py --album-id "${{ inputs.album_id }}"
+      - name: Validate the first-pass research report
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path("data/rebuild/research") / (os.environ.get("ALBUM_ID","kind-of-blue") + ".json")
+          report=json.loads(p.read_text())
+          print(json.dumps({"album":report.get("album"),"tracks":len(report.get("tracks",[])),"missing":report.get("missing",[])},indent=2))
+          PY
+        env:
+          ALBUM_ID: ${{ inputs.album_id }}
+      - name: Upload research evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: album-research-${{ inputs.album_id }}-${{ github.run_id }}
+          path: |
+            data/rebuild/research/${{ inputs.album_id }}.json
+            data/rebuild/people.json
+          if-no-files-found: ignore
+          retention-days: 90
+      - name: Commit research log and person cache (not public catalog)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rebuild/research data/rebuild/people.json
+          git diff --cached --quiet || git commit -m "Record clean research results for ${{ inputs.album_id }}"
+          git push
+      # Publication is intentionally not wired yet: the new frontend schema and
+      # source-completeness gate must be exercised on the sample before go-live.
+      - name: Explain publication gate
+        if: inputs.publish_to_site
+        run: echo "Publication requested, but clean-catalog export is not enabled until the sample metadata and frontend are approved."
