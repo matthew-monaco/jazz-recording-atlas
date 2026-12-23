@@ -207,9 +207,9 @@ export default function AtlasApp() {
                     {peopleList(recording.personnel).length ? peopleList(recording.personnel).map((person, i) =>
                       <span key={person.name + "-" + i}>{i > 0 && "; "}
                         <FilterLink label={formatPerson(person)} kind="person" value={person.name} onFilter={setFilter} />
-                        {instrumentNames(person.instruments).length ? ", " + instrumentNames(person.instruments).map((instrument, j) =>
+                        {instrumentNames(person.instruments).length ? <>{", "}{instrumentNames(person.instruments).map((instrument, j) =>
                           <span key={instrument + "-" + j}>{j > 0 && ", "}
-                            <FilterLink label={instrument} kind="instrument" value={instrument} onFilter={setFilter} /></span>) : null}
+                            <FilterLink label={instrument} kind="instrument" value={instrument} onFilter={setFilter} /></span>)}</> : null}
                       </span>)
                       : <span className="atlas-muted">not found yet</span>}
                   </div></div>
