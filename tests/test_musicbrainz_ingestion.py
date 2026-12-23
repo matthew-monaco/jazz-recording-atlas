@@ -11,12 +11,25 @@ from scripts.ingest_musicbrainz import (
     register_source, stable_id, work_relationship_entries, import_work_relationships,
     import_artist_work_relationships, import_recording_identifiers,
     spotify_track_ids_from_recording, import_recording_spotify_links,
+    select_artist_batch,
     recording_personnel_relationship_entries, import_recording_personnel_relationships,
     recording_session_relationship_entries, import_recording_session_relationships,
 )
 
 
 class MusicBrainzIngestionTests(unittest.TestCase):
+    def test_seed_artist_batches_are_stable_and_non_overlapping(self):
+        names = ["A", "B", "C", "D", "E"]
+        first = select_artist_batch(names, 0, 2)
+        second = select_artist_batch(names, 2, 2)
+        final = select_artist_batch(names, 4, 2)
+        self.assertEqual(first, ["A", "B"])
+        self.assertEqual(second, ["C", "D"])
+        self.assertEqual(final, ["E"])
+        self.assertEqual(select_artist_batch(names, 2), ["C", "D", "E"])
+        with self.assertRaises(ValueError):
+            select_artist_batch(names, -1, 2)
+
     def test_recording_browse_requests_work_level_relationships_in_one_pass(self):
         includes = set(RECORDING_BROWSE_INCLUDES.split("+"))
         self.assertTrue({"work-rels", "work-level-rels", "artist-rels", "url-rels", "isrcs", "artist-credits"}.issubset(includes))

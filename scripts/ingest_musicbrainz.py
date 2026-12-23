@@ -65,6 +65,13 @@ SEED_ARTISTS = [
 ]
 
 
+def select_artist_batch(names: list[str], offset: int = 0, batch_size: int = 0) -> list[str]:
+    """Select a deterministic, non-overlapping seed-artist batch."""
+    if offset < 0 or batch_size < 0:
+        raise ValueError("artist offset and batch size must be zero or greater")
+    return names[offset:] if batch_size == 0 else names[offset:offset + batch_size]
+
+
 def stable_id(kind: str, value: str) -> str:
     return str(uuid.uuid5(NAMESPACE, f"{kind}:{value}"))
 
@@ -735,6 +742,10 @@ def main() -> None:
     parser.add_argument("--work-limit", type=int, default=200,
                         help="Maximum MusicBrainz works browsed per seed artist (0 disables work browsing).")
     parser.add_argument("--artists", nargs="*", default=SEED_ARTISTS)
+    parser.add_argument("--artist-offset", type=int, default=0,
+                        help="Zero-based offset into the seed artist list.")
+    parser.add_argument("--artist-batch-size", type=int, default=0,
+                        help="Number of seed artists to process; 0 processes the remainder.")
     parser.add_argument("--pause", type=float, default=1.1)
     parser.add_argument("--max-retries", type=int, default=5)
     args = parser.parse_args()
@@ -742,12 +753,17 @@ def main() -> None:
         raise SystemExit("--per-artist-limit must be between 1 and 100")
     if args.work_limit < 0:
         raise SystemExit("--work-limit must be zero or greater")
+    if args.artist_offset < 0 or args.artist_batch_size < 0:
+        raise SystemExit("--artist-offset and --artist-batch-size must be zero or greater")
+    selected_artists = select_artist_batch(args.artists, args.artist_offset, args.artist_batch_size)
+    if not selected_artists:
+        raise SystemExit("The requested seed-artist batch is empty.")
     path = Path(args.db)
     path.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(path) as db:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
-        artists, recordings = ingest(db, MusicBrainzClient(args.pause, args.max_retries), args.artists, args.per_artist_limit, args.work_limit)
+        artists, recordings = ingest(db, MusicBrainzClient(args.pause, args.max_retries), selected_artists, args.per_artist_limit, args.work_limit)
     print(f"Resolved {artists} seed artists; imported {recordings} recording candidates.")
 
 
