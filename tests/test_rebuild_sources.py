@@ -13,7 +13,8 @@ class SecondarySourceTests(unittest.TestCase):
         track={"title":"So What","position":1,"personnel":[],"recording_date":None,"sources":[]}
         extract="Kind of Blue\nRecorded March 2, 1959 at Columbia 30th Street Studio.\n"
         apply_wikipedia(track,extract,"https://en.wikipedia.org/wiki/Kind_of_Blue")
-        self.assertEqual(track["recording_date"],"March 2, 1959")
+        self.assertIsNone(track["recording_date"])
+        self.assertEqual(track["album_recording_date_lead"],"March 2, 1959")
 
     def test_discogs_credits_only_use_track_specific_entries(self):
         track={"title":"So What","composition_key":"so what","composer":[],"lyricist":[],"personnel":[],"sources":[]}
