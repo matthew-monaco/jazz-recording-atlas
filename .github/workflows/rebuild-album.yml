@@ -27,10 +27,6 @@ on:
     # GITHUB_TOKEN pushes do not trigger another workflow run. Poll the durable
     # dispatch file as a fallback for handoffs.
     - cron: "*/5 * * * *"
-  workflow_run:
-    workflows: ["Deploy Jazz Recording Atlas"]
-    types: [completed]
-    branches: [main]
 
 permissions:
   contents: write
@@ -41,9 +37,6 @@ concurrency:
 
 jobs:
   research:
-    # Continue the queue only after the deploy workflow itself has succeeded.
-    # Ignore deploy runs caused by ordinary pushes to avoid duplicate album runs.
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_run')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
