@@ -56,3 +56,20 @@ First inspect MusicBrainz URL relationships for a Spotify track URL and use Musi
 
 ## Pilot and automation
 The initial queue is Kind of Blue, Time Out, and Blue Train (roughly 21 original-program tracks). Each album is researched, validated, and reported separately. The first workflow runs manually and uploads evidence only; publication requires an explicit opt-in. After the user approves the metadata and frontend presentation, schedule one album per run and publish each complete album before starting the next. The Penguin 1001 guide queue is a later expansion, not part of this first test.
+
+## Cross-catalogue release-history rule
+
+A recording appearing on an expanded edition is not automatically a new addition
+to that album. For each candidate bonus recording, the collector checks the
+MusicBrainz recording's release list and excludes it from the album if the exact
+recording was issued earlier outside the album's release group. This catches tracks
+imported onto later reissues despite having an earlier home on another album or
+compilation (for example, *Jazz Track* material appearing on later *Kind of Blue*
+editions).
+
+The check is cached by recording MBID within an album run, so repeated appearances
+of the same recording incur only one MusicBrainz request. Exclusions, earlier-release
+evidence, and lookup failures are retained in `release_history.excluded_candidates`.
+If the lookup fails, the candidate is withheld rather than guessed into the album.
+Alternate takes remain distinct recordings; alternate mixes remain appearances of
+their corresponding performance.

@@ -677,7 +677,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
         from scripts.rebuild_editions import discover_release_history
         history=discover_release_history(mb,group_id,release.get("id"),report["tracks"],release_date,album["title"],album_artist,album.get("edition_release_ids",[]))
         report["release_history"]={"release_count":history["release_count"],"qualifying_release_count":history["qualifying_release_count"],
-            "curated_edition_ids":history["curated_edition_ids"],"bonus_track_candidates":history["bonus_track_candidates"],"duplicate_candidates":history["duplicate_candidates"]}
+            "curated_edition_ids":history["curated_edition_ids"],"bonus_track_candidates":history["bonus_track_candidates"],"duplicate_candidates":history["duplicate_candidates"],"excluded_candidates":history["excluded_candidates"]}
         for track in report["tracks"]:
             appearances=track["release_appearances"]+history["appearances"].get(track.get("recording_mbid"),[])
             unique_appearances={}
