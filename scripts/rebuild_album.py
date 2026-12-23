@@ -132,12 +132,12 @@ class MusicBrainz:
 
     def release(self, mbid: str) -> dict[str, Any]:
         return self.get(f"/release/{mbid}", {
-            "inc": "recordings+artist-credits+labels+release-groups+url-rels+recording-level-rels+work-level-rels"
+            "inc": "recordings+artist-credits+labels+release-groups+url-rels+recording-level-rels+work-level-rels+isrcs"
         })
 
     def recording(self, mbid: str) -> dict[str, Any]:
         return self.get(f"/recording/{mbid}", {
-            "inc": "artist-credits+releases+isrcs+url-rels+work-rels+work-level-rels+recording-level-rels"
+            "inc": "artist-credits+releases+isrcs+url-rels+work-rels+work-level-rels"
         })
 
     def artist(self, mbid: str) -> dict[str, Any]:
@@ -411,12 +411,13 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                     recording = mb.recording(rec["id"])
                 except Exception as exc:
                     report["attempts"].append(source_record("MusicBrainz","recording_relationships","unavailable",note=str(exc)))
-            performers, composers, lyricists = relation_people(recording)
-            if not composers:
-                # A release track may carry its own work relationships in the embedded object.
-                performers, composers, lyricists = relation_people(rec)
-            isrcs = [x.get("id") for x in (recording.get("isrcs") or []) if x.get("id")]
-            spotify_id = spotify_id_from_relations(recording) or match_spotify_album_track({
+            # Release-level recording-level-rels and work-level-rels embed
+            # track-specific personnel/work relationships on each recording.
+            performers, composers, lyricists = relation_people(rec)
+            if not performers and not composers and not lyricists:
+                performers, composers, lyricists = relation_people(recording)
+            isrcs = [x.get("id") for x in (recording.get("isrcs") or rec.get("isrcs") or []) if x.get("id")]
+            spotify_id = spotify_id_from_relations(rec) or spotify_id_from_relations(recording) or match_spotify_album_track({
                 "title":title,"artist":artist,"artist_credits":artist_credits,
                 "duration_ms":int(duration) if duration else None,
             },spotify_candidates,pos)
