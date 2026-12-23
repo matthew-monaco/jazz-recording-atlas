@@ -9,6 +9,13 @@ def as_bool(value: Any, default: bool = False) -> bool:
     if isinstance(value, bool): return value
     return str(value).strip().casefold() in {"1", "true", "yes", "on"}
 
+def album_is_configured(album: dict[str, Any]) -> bool:
+    return bool(
+        album.get("musicbrainz_release_group_id")
+        and album.get("musicbrainz_release_id")
+        and int(album.get("expected_original_tracks", 0) or 0) > 0
+    )
+
 def next_pending_album(queue: dict[str, Any], state: dict[str, Any]) -> str | None:
     albums = queue.get("albums", []) or []
     completed = set(state.get("completed", []) or [])
@@ -31,6 +38,12 @@ def resolve_request(queue, state, dispatch=None, event_name="push", inputs=None)
         album_id, publish, auto = next_pending_album(queue, state), True, False
     if not album_id: return {"album_id":"", "publish_to_site":publish, "auto_advance":False, "skip":True}
     if album_id not in ids: raise ValueError(f"Album id {album_id!r} is not in data/rebuild/queue.json")
+    album = next(a for a in queue.get("albums", []) if a.get("id") == album_id)
+    if not album_is_configured(album):
+        raise ValueError(
+            f"Album {album_id!r} is queued but not configured: add MusicBrainz release-group "
+            "and release IDs plus expected_original_tracks before running the research pipeline."
+        )
     return {"album_id":album_id, "publish_to_site":publish, "auto_advance":auto, "skip":False}
 
 def main():
