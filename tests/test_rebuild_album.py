@@ -54,6 +54,11 @@ class RebuildAlbumTests(unittest.TestCase):
                     {"name":"Freddie Freeloader","artists":[{"name":"Miles Davis"}],"duration_ms":583000,"id":"2222222222222222222222"}]
         self.assertEqual(match_spotify_album_track(track,candidates,2,"Miles Davis"),"2222222222222222222222")
 
+    def test_spotify_album_embed_can_match_unique_near_duration_track_outside_position(self):
+        track={"title":"Blue in Green","artist_credits":[{"name":"Miles Davis"}],"duration_ms":328666}
+        candidates=[{"name":"Blue in Green","artists":[{"name":"Bill Evans"}],"duration_ms":337000,"id":"3333333333333333333333"}]
+        self.assertEqual(match_spotify_album_track(track,candidates,3,"Miles Davis"),"3333333333333333333333")
+
     def test_plain_title_has_no_variant(self):
         self.assertEqual(normalize_song_title("So What"), ("so what", None))
 

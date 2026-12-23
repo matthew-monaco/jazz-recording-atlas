@@ -393,6 +393,7 @@ def fetch_spotify_album(album_id: str) -> list[dict[str, Any]]:
 def match_spotify_album_track(track: dict[str, Any], candidates: list[dict[str, Any]], position: int, album_artist: str | None = None) -> str | None:
     exact=[]
     at_position=[]
+    near=[]
     target_key,target_variant=normalize_song_title(track.get("title",""))
     for index,candidate in enumerate(candidates,start=1):
         candidate_key,candidate_variant=normalize_song_title(candidate.get("name",""))
@@ -411,17 +412,23 @@ def match_spotify_album_track(track: dict[str, Any], candidates: list[dict[str, 
         if artist_ok:
             if difference is not None and difference<=2000:
                 exact.append((index,candidate))
+            if difference is not None and difference<=60000:
+                near.append((index,candidate))
             if position_match:
                 at_position.append((index,candidate))
-        elif album_artist and position_match and candidate.get("id"):
-            # The album embed itself is linked to a verified MusicBrainz release.
-            # At the exact original programme position, title+duration are stronger
-            # than Spotify's sometimes inconsistent per-track artist credit.
-            at_position.append((index,candidate))
+        elif album_artist and candidate.get("id"):
+            # A verified album embed can override inconsistent track-level artist
+            # credits when the normalized title and near duration identify one track.
+            if difference is not None and difference<=60000:
+                near.append((index,candidate))
+            if position_match:
+                at_position.append((index,candidate))
     if len(at_position)==1:
         return at_position[0][1]["id"]
     if len(exact)==1:
         return exact[0][1]["id"]
+    if len(near)==1:
+        return near[0][1]["id"]
     return None
 
 
