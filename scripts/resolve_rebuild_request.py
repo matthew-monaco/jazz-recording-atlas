@@ -30,6 +30,10 @@ def resolve_request(queue, state, dispatch=None, event_name="push", inputs=None)
         album_id = str(inputs.get("album_id") or "").strip() or next_pending_album(queue, state)
         publish = as_bool(inputs.get("publish_to_site"), True)
         auto = as_bool(inputs.get("auto_advance"), False)
+    elif event_name == "schedule" and dispatch is None:
+        # Scheduled polls are only a safety net for a durable handoff request.
+        # Never start arbitrary queue entries merely because the timer fired.
+        return {"album_id":"", "publish_to_site":True, "auto_advance":False, "skip":True}
     elif dispatch is not None:
         album_id = str(dispatch.get("album_id") or "").strip() or next_pending_album(queue, state)
         publish = as_bool(dispatch.get("publish_to_site"), True)
