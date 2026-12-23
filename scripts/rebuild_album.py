@@ -390,7 +390,7 @@ def fetch_spotify_album(album_id: str) -> list[dict[str, Any]]:
     return list(found.values())
 
 
-def match_spotify_album_track(track: dict[str, Any], candidates: list[dict[str, Any]], position: int) -> str | None:
+def match_spotify_album_track(track: dict[str, Any], candidates: list[dict[str, Any]], position: int, album_artist: str | None = None) -> str | None:
     exact=[]
     at_position=[]
     target_key,target_variant=normalize_song_title(track.get("title",""))
@@ -398,16 +398,25 @@ def match_spotify_album_track(track: dict[str, Any], candidates: list[dict[str, 
         candidate_key,candidate_variant=normalize_song_title(candidate.get("name",""))
         candidate_artists=[norm(x.get("name","")) for x in candidate.get("artists",[]) if isinstance(x,dict)]
         wanted_artists=[norm(x.get("name","")) for x in track.get("artist_credits",[])]
+        if album_artist:
+            wanted_artists.append(norm(album_artist))
         artist_ok=not wanted_artists or not candidate_artists or any(w==a or w in a or a in w for w in wanted_artists for a in candidate_artists)
         title_ok=candidate_key==target_key and norm(candidate_variant or "")==norm(target_variant or "")
-        if not title_ok or not artist_ok:
+        if not title_ok:
             continue
         duration_a=track.get("duration_ms")
         duration_b=candidate.get("duration_ms")
         difference=abs(int(duration_a)-int(duration_b)) if duration_a is not None and duration_b is not None else None
-        if difference is not None and difference<=2000:
-            exact.append((index,candidate))
-        if index==position and (difference is None or difference<=60000):
+        position_match=index==position and (difference is None or difference<=60000)
+        if artist_ok:
+            if difference is not None and difference<=2000:
+                exact.append((index,candidate))
+            if position_match:
+                at_position.append((index,candidate))
+        elif album_artist and position_match and candidate.get("id"):
+            # The album embed itself is linked to a verified MusicBrainz release.
+            # At the exact original programme position, title+duration are stronger
+            # than Spotify's sometimes inconsistent per-track artist credit.
             at_position.append((index,candidate))
     if len(at_position)==1:
         return at_position[0][1]["id"]
@@ -735,7 +744,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                     embed=spotify_embeds.get(appearance.get("release_id"))
                     if not embed:
                         continue
-                    track["spotify_track_id"]=match_spotify_album_track(track,embed,int(appearance.get("spotify_position") or track.get("position") or 1))
+                    track["spotify_track_id"]=match_spotify_album_track(track,embed,int(appearance.get("spotify_position") or track.get("position") or 1),album.get("artist"))
                     if track.get("spotify_track_id"):
                         track.setdefault("sources",[]).append({"field":"spotify_track_id","source":"Spotify album embed","url":f'https://open.spotify.com/track/{track["spotify_track_id"]}',"locator":f'edition release {appearance.get("release_id")}, position {appearance.get("spotify_position")}'})
                         break
