@@ -397,18 +397,25 @@ def match_spotify_album_track(track: dict[str, Any], candidates: list[dict[str, 
     target_key,target_variant=normalize_song_title(track.get("title",""))
     for index,candidate in enumerate(candidates,start=1):
         candidate_key,candidate_variant=normalize_song_title(candidate.get("name",""))
+        duration_a=track.get("duration_ms")
+        duration_b=candidate.get("duration_ms")
+        difference=abs(int(duration_a)-int(duration_b)) if duration_a is not None and duration_b is not None else None
+        position_match=index==position and (difference is None or difference<=60000)
+        same_variant=norm(candidate_variant or "")==norm(target_variant or "")
+        # Spotify album embeds sometimes omit "(Live)" from the track title.
+        # The curated release position plus a near-exact duration safely
+        # identifies that live performance without conflating alternate takes.
+        live_position_variant_match=(target_variant=="live" and
+            (candidate_variant is None or norm(candidate_variant).startswith("live")) and
+            index==position and difference is not None and difference<=2000)
+        title_ok=candidate_key==target_key and (same_variant or live_position_variant_match)
+        if not title_ok:
+            continue
         candidate_artists=[norm(x.get("name","")) for x in candidate.get("artists",[]) if isinstance(x,dict)]
         wanted_artists=[norm(x.get("name","")) for x in track.get("artist_credits",[])]
         if album_artist:
             wanted_artists.append(norm(album_artist))
         artist_ok=not wanted_artists or not candidate_artists or any(w==a or w in a or a in w for w in wanted_artists for a in candidate_artists)
-        title_ok=candidate_key==target_key and norm(candidate_variant or "")==norm(target_variant or "")
-        if not title_ok:
-            continue
-        duration_a=track.get("duration_ms")
-        duration_b=candidate.get("duration_ms")
-        difference=abs(int(duration_a)-int(duration_b)) if duration_a is not None and duration_b is not None else None
-        position_match=index==position and (difference is None or difference<=60000)
         if artist_ok:
             if difference is not None and difference<=2000:
                 exact.append((index,candidate))
@@ -430,7 +437,6 @@ def match_spotify_album_track(track: dict[str, Any], candidates: list[dict[str, 
     if len(near)==1:
         return near[0][1]["id"]
     return None
-
 
 def recording_date_from_relations(recording):
     if not isinstance(recording,dict):
