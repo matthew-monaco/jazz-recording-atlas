@@ -316,12 +316,12 @@ def spotify_api_get(url: str, token: str, params: dict[str, Any] | None = None) 
     """Authenticated Spotify GET with bounded retries and full Retry-After handling."""
     headers = {"Authorization": "Bearer " + token, "User-Agent": UA}
     response = None
-    for attempt in range(4):
-        response = requests.get(url, params=params, headers=headers, timeout=25)
+    for attempt in range(3):
+        response = requests.get(url, params=params, headers=headers, timeout=15)
         if response.status_code == 429 or response.status_code in (500, 502, 503, 504):
-            if attempt == 3:
+            if attempt == 2:
                 response.raise_for_status()
-            time.sleep(spotify_retry_after(response, 2 ** attempt))
+            time.sleep(min(5.0, spotify_retry_after(response, 2 ** attempt)))
             continue
         response.raise_for_status()
         return response.json()
@@ -410,14 +410,13 @@ def spotify_token() -> str:
     if not client_id or not secret:
         raise RuntimeError("SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET are not configured")
     response = None
-    for attempt in range(4):
+    for attempt in range(3):
         response = requests.post("https://accounts.spotify.com/api/token",
-            data={"grant_type":"client_credentials"}, auth=(client_id,secret), timeout=25)
+            data={"grant_type":"client_credentials"}, auth=(client_id,secret), timeout=15)
         if response.status_code in (429, 500, 502, 503, 504):
-            if attempt == 3:
+            if attempt == 2:
                 response.raise_for_status()
-            retry_after = response.headers.get("Retry-After")
-            delay = spotify_retry_after(response, 2 ** attempt)
+            delay = min(5.0, spotify_retry_after(response, 2 ** attempt))
             time.sleep(delay)
             continue
         response.raise_for_status()
@@ -1069,6 +1068,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                 release_ids.extend(x.get("release_id") for x in track.get("release_appearances",[])[:1])
             for release_id in dict.fromkeys(x for x in release_ids if x):
                 try:
+                    print(f"[stage:spotify_matching] Checking MusicBrainz release embed {release_id}",flush=True)
                     release_obj=release if release_id==release.get("id") else mb.release(release_id)
                     album_spotify_id=spotify_album_id(release_obj) or (album.get("spotify_album_id") if release_id==release.get("id") else None) or (album.get("edition_spotify_album_ids") or {}).get(release_id)
                     if not album_spotify_id:
