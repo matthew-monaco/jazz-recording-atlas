@@ -2,7 +2,7 @@
 from __future__ import annotations
 import os, re, time
 from html.parser import HTMLParser
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 import requests
 
 UA="JazzRecordingAtlas/1.0 (https://github.com/matthew-monaco/jazz-recording-atlas)"
@@ -278,13 +278,15 @@ def enrich_missing(album,report):
     wikipedia_url=album.get("wikipedia_url")
     if wikipedia_url:
         try:
-            response=requests.get(wikipedia_url,headers={"User-Agent":UA},timeout=20)
+            page_title=unquote(wikipedia_url.split("/wiki/",1)[-1]).replace("_"," ")
+            response=requests.get("https://en.wikipedia.org/w/api.php",params={
+                "action":"query","prop":"extracts","explaintext":1,"titles":page_title,"format":"json"
+            },headers={"User-Agent":UA},timeout=20)
             response.raise_for_status()
-            parser=_PageText()
-            parser.feed(response.text)
-            extract="\n".join(parser.parts)
+            pages=response.json().get("query",{}).get("pages",{})
+            extract=next(iter(pages.values())).get("extract","") if pages else ""
             url=wikipedia_url
-            title=album.get("title")
+            title=page_title
         except Exception as exc:
             report["attempts"].append({"source":"Wikipedia","field":"metadata cross-check","outcome":"unavailable","url":wikipedia_url,"note":str(exc)})
     else:
