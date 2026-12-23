@@ -581,8 +581,13 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
         report["release_history"]={"release_count":history["release_count"],"qualifying_release_count":history["qualifying_release_count"],
             "curated_edition_ids":history["curated_edition_ids"],"bonus_track_candidates":history["bonus_track_candidates"],"duplicate_candidates":history["duplicate_candidates"]}
         for track in report["tracks"]:
-            track["release_appearances"].extend(history["appearances"].get(track.get("recording_mbid"),[]))
-            track["release_appearances"].sort(key=lambda x:x.get("date") or "9999")
+            appearances=track["release_appearances"]+history["appearances"].get(track.get("recording_mbid"),[])
+            unique_appearances={}
+            for appearance in appearances:
+                key=appearance.get("release_mbid") or appearance.get("release_id") or (appearance.get("title"),appearance.get("date"))
+                if key not in unique_appearances:
+                    unique_appearances[key]=appearance
+            track["release_appearances"]=sorted(unique_appearances.values(),key=lambda x:x.get("date") or "9999")
         for candidate in history["bonus_track_candidates"]:
             try:
                 report["tracks"].append(research_bonus_track(candidate,album,mb,people_cache))
