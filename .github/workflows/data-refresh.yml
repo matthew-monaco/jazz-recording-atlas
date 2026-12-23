@@ -203,7 +203,7 @@ jobs:
             data/atlas.sqlite3
             data/musicbrainz-jazz-tag-checkpoint.json
           key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-12
-      - name: Ingest MusicBrainz starter catalog batch 13 (artists 121-130)
+      - name: Ingest MusicBrainz starter catalog batch 13 (artists 121-122)
         run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 120 --artist-batch-size 10
       - name: Persist recovery checkpoint after starter batch 13
         if: always()
