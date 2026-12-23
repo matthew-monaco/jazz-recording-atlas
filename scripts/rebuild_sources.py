@@ -70,20 +70,21 @@ def wikipedia_lookup(album):
         return None,None,None
 
 def apply_wikipedia(track,extract,url):
-    # Album personnel lists are useful evidence, but are accepted only where
-    # explicitly under a Personnel heading and retain the album-level locator.
-    if not track["personnel"]:
-        m=re.search(r"(?is)(?:^|\\n)Personnel\\s*\\n(.*?)(?=\\n[A-Z][^\\n]{1,70}\\n|\\Z)",extract)
-        if m:
-            for line in m.group(1).splitlines():
-                line=line.strip(" *•\\t")
-                credit=re.match(r"^(.{2,70}?)\\s+[–—-]\\s+(.{2,60})$",line)
-                if credit:
-                    track["personnel"].append({"name":credit.group(1).strip(),"mbid":None,"source":"Wikipedia","instruments":[credit.group(2).strip()]})
-            if track["personnel"]:
-                track["sources"].append({"field":"personnel","source":"Wikipedia album personnel section","url":url,"locator":"Personnel"})
+    # Keep an album-level roster as a lead, but do not silently copy it to
+    # every recording: session lineups and substitutions can vary by track.
+    m=re.search(r"(?is)(?:^|\n)Personnel\s*\n(.*?)(?=\n[A-Z][^\n]{1,70}\n|\Z)",extract)
+    if m:
+        leads=[]
+        for line in m.group(1).splitlines():
+            line=line.strip(" *•\t")
+            credit=re.match(r"^(.{2,70}?)\s+[–—-]\s+(.{2,60})$",line)
+            if credit:
+                leads.append({"name":credit.group(1).strip(),"instrument":credit.group(2).strip()})
+        if leads:
+            track["album_personnel_leads"]=leads
+            track["sources"].append({"field":"album_personnel_lead","source":"Wikipedia album personnel section","url":url,"locator":"Personnel; retained as lead, not assigned to track"})
     if not track.get("recording_date") or track.get("recording_date")=="not found yet":
-        m=re.search(r"(?i)recorded(?: at [^\\n,;]+)?(?:,?\\s+)?(?:on\\s+)?((?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},?\\s+\\d{4}|\\d{4})",extract)
+        m=re.search(r"(?i)recorded(?: at [^\n,;]+)?(?:,?\s+)?(?:on\s+)?((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4}|\d{4})",extract)
         if m:
             track["recording_date"]=m.group(1)
             track["sources"].append({"field":"recording_date","source":"Wikipedia","url":url})
@@ -118,6 +119,8 @@ def enrich_missing(album,report):
         if extract:
             for track in report["tracks"]: apply_wikipedia(track,extract,url)
     report["google_leads"]=[]
+    if not os.getenv("GOOGLE_CSE_API_KEY") or not os.getenv("GOOGLE_CSE_CX"):
+        report["attempts"].append({"source":"Google Custom Search","field":"last-resort missing fields","outcome":"not configured","note":"Set GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX to enable one 60-second query per missing field."})
     for track in report["tracks"]:
         for field in missing(track):
             report["google_leads"].append({"track":track.get("title"),"field":field,"time_limit_seconds":60,

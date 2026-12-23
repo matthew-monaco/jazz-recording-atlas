@@ -420,7 +420,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
             },spotify_candidates,pos)
             composition_key, variant = normalize_song_title(title)
             track = {
-                "title":title,"composition_key":composition_key,"variant":variant,
+                "title":title,"position":pos,"disc_number":disc_no,"composition_key":composition_key,"variant":variant,
                 "artist":artist,"artist_credits":artist_credits,
                 "recording_mbid":rec.get("id"),"duration_ms":int(duration) if duration else None,
                 "earliest_release_year":(min([d for d in [first_album_date] + [x.get("date") for x in (recording.get("releases") or []) if x.get("date")] if d])[:4] if (first_album_date or (recording.get("releases") or [])) else None),
@@ -443,7 +443,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
     from scripts.rebuild_sources import enrich_missing
     report = enrich_missing(album, report)
     report["research_finished"] = datetime.now(timezone.utc).isoformat()
-    report["publication_ready_musicbrainz_only"] = report["publication_ready"]
+    report["publication_ready"] = report["publication_ready"]
     return report
 
 
