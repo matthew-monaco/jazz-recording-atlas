@@ -9,7 +9,7 @@ def norm(value: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+",value))
 
 def take_marker(title: str) -> str | None:
-    m=re.search(r"(?:take|tk\.?|alternate take|alt\.? take)\s*#?\s*\d+[a-z]?",title or "",re.I)
+    m=re.search(r"(?:take|tk\.?|alternate take|alt\.? take)\s*#?\s*\d*[a-z]?",title or "",re.I)
     return norm(m.group(0)) if m else None
 
 def people_signature(rows):
@@ -34,7 +34,8 @@ def same_recording(a: dict, b: dict) -> tuple[bool,str]:
         return False,"artist credits differ"
     if people_signature(a.get("personnel")) != people_signature(b.get("personnel")):
         return False,"performer/instrument sets differ"
-    if not a.get("recording_date") or not b.get("recording_date") or a.get("recording_date") != b.get("recording_date"):
+    date_a,date_b=a.get("recording_date"),b.get("recording_date")
+    if not date_a or not date_b or norm(date_a)=="not found yet" or norm(date_b)=="not found yet" or date_a!=date_b:
         return False,"recording dates do not independently agree"
     da,db=a.get("duration_ms"),b.get("duration_ms")
     if da is None or db is None or abs(int(da)-int(db))>2000:
