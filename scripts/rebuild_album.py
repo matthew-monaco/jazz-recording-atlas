@@ -624,6 +624,44 @@ def apply_recording_date_overrides(album, report):
         ))
 
 
+def apply_credit_overrides(album, report):
+    missing=report.setdefault("missing",[])
+    def add_people(track, role, values, default_source, default_url):
+        if not values:
+            return
+        if isinstance(values,dict):
+            values=[values]
+        existing={norm(person.get("name","")) for person in track.get(role,[]) if person.get("name")}
+        added=[]
+        for value in values:
+            person={"name":value} if isinstance(value,str) else dict(value)
+            name=str(person.get("name") or "").strip()
+            if not name or norm(name) in existing:
+                continue
+            person["source"]=person.get("source") or default_source
+            if role=="personnel":
+                person["instruments"]=person.get("instruments") or []
+            track.setdefault(role,[]).append(person)
+            existing.add(norm(name))
+            added.append(name)
+        if added:
+            url=next((x.get("source_url") for x in values if isinstance(x,dict) and x.get("source_url")),None) or default_url
+            track.setdefault("sources",[]).append({"field":role,"source":default_source,"url":url,"locator":"source-backed album-specific credit override"})
+            report.setdefault("attempts",[]).append(source_record(default_source,role,"filled missing track credits",url,", ".join(added)))
+            missing[:]=[item for item in missing if not (norm(item.get("track",""))==norm(track.get("title","")) and item.get("field")==role)]
+    live_personnel=album.get("live_personnel") or []
+    composer_overrides={norm(title):value for title,value in (album.get("composer_overrides") or {}).items()}
+    lyricist_overrides={norm(title):value for title,value in (album.get("lyricist_overrides") or {}).items()}
+    personnel_source=album.get("live_personnel_source") or "Curated live ensemble credits"
+    personnel_url=album.get("live_personnel_source_url")
+    for track in report.get("tracks",[]):
+        if track.get("is_bonus") and (track.get("variant")=="live" or "live" in norm(track.get("title",""))):
+            add_people(track,"personnel",live_personnel,personnel_source,personnel_url)
+        key=norm(track.get("title",""))
+        add_people(track,"composer",composer_overrides.get(key), "Curated composer credits", album.get("composer_source_url"))
+        add_people(track,"lyricist",lyricist_overrides.get(key), "Curated lyricist credits", album.get("lyricist_source_url"))
+
+
 def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[str, Any]:
     mb = MusicBrainz()
     searched = {"id": album["musicbrainz_release_id"]} if album.get("musicbrainz_release_id") else mb.find_release(album["title"], album["artist"])
@@ -750,6 +788,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
     from scripts.rebuild_sources import enrich_missing
     report = enrich_missing(album, report)
     apply_recording_date_overrides(album, report)
+    apply_credit_overrides(album, report)
     for track in report["tracks"]:
         for person in track.get("personnel",[]) + track.get("composer",[]) + track.get("lyricist",[]):
             if norm(person.get("name","")) in {"traditional","anonymous","unknown"}:
@@ -774,7 +813,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
         for release_id in dict.fromkeys(x for x in release_ids if x):
             try:
                 release_obj=release if release_id==release.get("id") else mb.release(release_id)
-                album_spotify_id=spotify_album_id(release_obj) or (album.get('spotify_album_id') if release_id==release.get('id') else None)
+                album_spotify_id=spotify_album_id(release_obj) or (album.get("spotify_album_id") if release_id==release.get("id") else None) or (album.get("edition_spotify_album_ids") or {}).get(release_id)
                 if not album_spotify_id:
                     report["attempts"].append(source_record("MusicBrainz URL relationships","spotify_track_id","no Spotify album URL relationship",f"https://musicbrainz.org/release/{release_id}"))
                     continue
