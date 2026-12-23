@@ -3,6 +3,9 @@
 # Outputs are validated catalog artifacts and audit reports; publishing is handled by the deploy workflow.
 name: Refresh Jazz Recording Catalog
 on:
+  schedule:
+    # Monthly MusicBrainz refresh; full Discogs imports remain explicitly opt-in.
+    - cron: "17 6 1 * *"
   workflow_dispatch:
     inputs:
       import_discogs:
@@ -51,7 +54,7 @@ jobs:
   refresh:
     # Refresh runs on manual dispatch, or an explicitly tagged full-import push.
     # Ordinary pushes remain inert so unrelated catalogue changes cannot start a refresh.
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-discogs-import]'))
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-discogs-import]'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
