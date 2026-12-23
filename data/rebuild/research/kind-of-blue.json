@@ -9,7 +9,7 @@
     "musicbrainz_release_id": "bee5e0cd-1767-4a8e-9578-6455e87ba60b"
   },
   "musicbrainz_release_id": "bee5e0cd-1767-4a8e-9578-6455e87ba60b",
-  "research_started": "2026-12-23T05:34:49.831139+00:00",
+  "research_started": "2026-12-23T05:36:27.293708+00:00",
   "tracks": [
     {
       "title": "So What",
@@ -811,15 +811,8 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "60f750f4-d222-46b7-ad5c-905334c9a48a"
-        },
-        {
-          "field": "album_recording_date_lead",
-          "source": "Wikipedia album-level recording note",
-          "url": "https://en.wikipedia.org/wiki/Kind_of_Blue",
-          "note": "Not assigned as a track date because the page does not map the date to this individual recording."
         }
-      ],
-      "album_recording_date_lead": "1959"
+      ]
     },
     {
       "title": "Freddie Freeloader",
@@ -1649,15 +1642,8 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "852bf62a-29f9-4026-abc5-86d6e973196f"
-        },
-        {
-          "field": "album_recording_date_lead",
-          "source": "Wikipedia album-level recording note",
-          "url": "https://en.wikipedia.org/wiki/Kind_of_Blue",
-          "note": "Not assigned as a track date because the page does not map the date to this individual recording."
         }
-      ],
-      "album_recording_date_lead": "1959"
+      ]
     },
     {
       "title": "Blue in Green",
@@ -2498,15 +2484,8 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "67a9794c-153a-4a24-82ec-9eace7e208f2"
-        },
-        {
-          "field": "album_recording_date_lead",
-          "source": "Wikipedia album-level recording note",
-          "url": "https://en.wikipedia.org/wiki/Kind_of_Blue",
-          "note": "Not assigned as a track date because the page does not map the date to this individual recording."
         }
-      ],
-      "album_recording_date_lead": "1959"
+      ]
     },
     {
       "title": "All Blues",
@@ -3594,15 +3573,8 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "b7ebe185-21e9-4400-a17a-3d0cee232925"
-        },
-        {
-          "field": "album_recording_date_lead",
-          "source": "Wikipedia album-level recording note",
-          "url": "https://en.wikipedia.org/wiki/Kind_of_Blue",
-          "note": "Not assigned as a track date because the page does not map the date to this individual recording."
         }
-      ],
-      "album_recording_date_lead": "1959"
+      ]
     },
     {
       "title": "Flamenco Sketches",
@@ -4699,57 +4671,36 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "250b3f1d-7620-42a9-87b3-5d1a166e0f2f"
-        },
-        {
-          "field": "album_recording_date_lead",
-          "source": "Wikipedia album-level recording note",
-          "url": "https://en.wikipedia.org/wiki/Kind_of_Blue",
-          "note": "Not assigned as a track date because the page does not map the date to this individual recording."
         }
-      ],
-      "album_recording_date_lead": "1959"
+      ]
     }
   ],
   "attempts": [
+    {
+      "source": "Google Custom Search",
+      "field": "last-resort missing fields",
+      "outcome": "not configured",
+      "note": "Set GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX to enable one 60-second query per missing field."
+    },
     {
       "source": "Spotify album embed",
       "field": "spotify_track_id",
       "outcome": "album embed retrieved",
       "url": "https://open.spotify.com/album/1weenld61qoidwYuZ1GESA",
       "note": "5 embedded tracks",
-      "checked_at": "2026-12-23T05:34:49.960493+00:00"
-    },
-    {
-      "source": "Discogs",
-      "field": "required metadata",
-      "outcome": "unavailable",
-      "url": null,
-      "note": "401 Client Error: Unauthorized for url: https://api.discogs.com/database/search?type=release&release_title=Kind+of+Blue&artist=Miles+Davis&per_page=5"
-    },
-    {
-      "source": "Wikipedia",
-      "field": "required metadata",
-      "outcome": "checked",
-      "url": "https://en.wikipedia.org/wiki/Kind_of_Blue",
-      "note": "Kind of Blue"
-    },
-    {
-      "source": "Google Custom Search",
-      "field": "last-resort missing fields",
-      "outcome": "not configured",
-      "note": "Set GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX to enable one 60-second query per missing field."
+      "checked_at": "2026-12-23T05:36:45.755234+00:00"
     }
   ],
   "missing": [
     {
       "track": "Freddie Freeloader",
       "field": "spotify_track_id",
-      "reason": "not found after source waterfall"
+      "reason": "not found in the album-level Spotify lookup"
     },
     {
       "track": "Blue in Green",
       "field": "spotify_track_id",
-      "reason": "not found after source waterfall"
+      "reason": "not found in the album-level Spotify lookup"
     }
   ],
   "sources": {
@@ -8158,20 +8109,7 @@
       }
     ]
   },
-  "google_leads": [
-    {
-      "track": "Freddie Freeloader",
-      "field": "spotify_track_id",
-      "time_limit_seconds": 60,
-      "results": []
-    },
-    {
-      "track": "Blue in Green",
-      "field": "spotify_track_id",
-      "time_limit_seconds": 60,
-      "results": []
-    }
-  ],
+  "google_leads": [],
   "publication_ready": false,
-  "research_finished": "2026-12-23T05:35:07.733413+00:00"
+  "research_finished": "2026-12-23T05:36:45.755714+00:00"
 }
