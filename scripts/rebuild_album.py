@@ -488,6 +488,49 @@ def research_bonus_track(candidate, album, mb, people_cache):
     return track
 
 
+def resolve_duplicate_candidates(candidates, original_tracks, mb):
+    from scripts.rebuild_identity import same_recording
+    merged=[]
+    unresolved=[]
+    for candidate in candidates:
+        try:
+            recording=mb.recording(candidate["recording_mbid"])
+            performers,_,_=relation_people(recording)
+            artist_credits=safe_artist_credit(recording.get("artist-credit"))
+            title=candidate.get("title") or recording.get("title") or ""
+            raw_isrcs=recording.get("isrcs") or []
+            isrcs=[x if isinstance(x,str) else x.get("id") for x in raw_isrcs if isinstance(x,str) or isinstance(x,dict)]
+            candidate_meta={
+                "recording_mbid":candidate["recording_mbid"],"title":title,
+                "composition_key":normalize_song_title(title)[0],"variant":normalize_song_title(title)[1],
+                "artist":flatten_credit(artist_credits),"personnel":performers,
+                "recording_date":recording_date_from_relations(recording) or "not found yet",
+                "duration_ms":recording.get("length"),"isrcs":isrcs
+            }
+            reason="no original recording met the conservative identity rules"
+            for original in original_tracks:
+                if original.get("composition_key")!=candidate_meta["composition_key"]:
+                    continue
+                same,why=same_recording(candidate_meta,original)
+                if same:
+                    appearances=original.get("release_appearances",[])+candidate.get("release_appearances",[])
+                    unique={}
+                    for appearance in appearances:
+                        key=appearance.get("release_mbid") or appearance.get("release_id") or (appearance.get("title"),appearance.get("date"))
+                        if key not in unique: unique[key]=appearance
+                    original["release_appearances"]=sorted(unique.values(),key=lambda x:x.get("date") or "9999")
+                    merged.append({"recording_mbid":candidate["recording_mbid"],"merged_into":original.get("recording_mbid"),"reason":why})
+                    break
+                reason=why
+            else:
+                candidate["reason"]=reason
+                unresolved.append(candidate)
+        except Exception as exc:
+            candidate["reason"]="could not retrieve identity evidence: "+str(exc)
+            unresolved.append(candidate)
+    return merged,unresolved
+
+
 def source_record(source: str, field: str, outcome: str, url: str | None = None, note: str | None = None) -> dict[str, Any]:
     return {"source":source,"field":field,"outcome":outcome,"url":url,"note":note,
             "checked_at":datetime.now(timezone.utc).isoformat()}
@@ -600,6 +643,9 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                 if key not in unique_appearances:
                     unique_appearances[key]=appearance
             track["release_appearances"]=sorted(unique_appearances.values(),key=lambda x:x.get("date") or "9999")
+        merged_duplicates,unresolved_duplicates=resolve_duplicate_candidates(history["duplicate_candidates"],report["tracks"],mb)
+        report["release_history"]["merged_duplicate_candidates"]=merged_duplicates
+        report["release_history"]["duplicate_candidates"]=unresolved_duplicates
         for candidate in history["bonus_track_candidates"]:
             try:
                 report["tracks"].append(research_bonus_track(candidate,album,mb,people_cache))
