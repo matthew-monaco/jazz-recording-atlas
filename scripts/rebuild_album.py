@@ -13,6 +13,7 @@ import os
 import re
 import sys
 import time
+import traceback
 from html.parser import HTMLParser
 import unicodedata
 from datetime import datetime, timezone
@@ -489,7 +490,7 @@ def main() -> int:
     try:
         report=research_album(album,cache.setdefault("people",{}))
     except Exception as exc:
-        report={"album":album,"tracks":[],"missing":[{"field":"album_lookup","reason":str(exc)}],"publication_ready_musicbrainz_only":False}
+        report={"album":album,"tracks":[],"missing":[{"field":"album_lookup","reason":str(exc)}],"traceback":traceback.format_exc(),"publication_ready_musicbrainz_only":False}
     out=ROOT/args.output_dir
     out.mkdir(parents=True,exist_ok=True)
     (out/f'{args.album_id}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
