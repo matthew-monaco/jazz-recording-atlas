@@ -779,6 +779,17 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                         break
     elif metadata_gaps:
         report["attempts"].append(source_record("Spotify album embed","spotify_track_id","not searched because required metadata is incomplete"))
+    if not metadata_gaps:
+        for override in album.get("spotify_track_id_overrides",[]):
+            track=next((x for x in report["tracks"] if x.get("recording_mbid")==override.get("recording_mbid")),None)
+            spotify_id=str(override.get("spotify_track_id") or "")
+            if track and not track.get("spotify_track_id") and SPOTIFY_ID_RE.fullmatch(spotify_id):
+                track["spotify_track_id"]=spotify_id
+                track.setdefault("sources",[]).append({"field":"spotify_track_id","source":"Spotify track page",
+                    "url":override.get("source_url") or f"https://open.spotify.com/track/{spotify_id}",
+                    "locator":override.get("source_locator") or "Track identity matched against title, artist, duration and recording metadata"})
+                report["attempts"].append(source_record("Spotify track page","spotify_track_id","matched by source-backed fallback",
+                    override.get("source_url") or f"https://open.spotify.com/track/{spotify_id}",override.get("source_locator")))
     for track in report["tracks"]:
         if not track.get("spotify_track_id") or not SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id"))):
             report["missing"].append({"track":track.get("title"),"field":"spotify_track_id","reason":"not found in the album-level Spotify lookup"})
