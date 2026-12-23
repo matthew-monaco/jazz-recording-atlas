@@ -1,19 +1,7 @@
 name: Build Four-Album Pilot Catalogue
 on:
-  pull_request:
-    paths:
-      - "scripts/**"
-      - "tests/**"
-      - "data/**"
-      - "docs/metadata-source-hierarchy.md"
-      - ".github/workflows/pilot-catalog.yml"
   workflow_dispatch:
-    inputs:
-      publish_to_branch:
-        description: "Archive the existing shards and replace the branch's site catalogue with the audited 25-track pilot"
-        required: true
-        type: boolean
-        default: false
+
 permissions:
   contents: write
 concurrency:
@@ -21,6 +9,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -147,7 +136,7 @@ jobs:
       - name: Build bounded, field-specific missing-metadata queue
         run: python scripts/missing_metadata.py --input artifacts/pilot-recordings.json --out artifacts/missing-metadata-queue.json --field-timeout 15 --track-timeout 45
       - name: Publish review evidence as workflow artifacts
-        if: always() && hashFiles('artifacts/pilot-recordings.json') != ''
+        if: false
         uses: actions/upload-artifact@v4
         with:
           name: four-album-pilot-review

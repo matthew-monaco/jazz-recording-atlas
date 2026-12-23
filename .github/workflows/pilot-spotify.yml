@@ -1,24 +1,7 @@
 name: Match Spotify IDs for Four-Album Pilot
 on:
-  push:
-    branches: [feat/spotify-playback-four-album-pilot]
-    paths:
-      - ".github/workflows/pilot-spotify.yml"
-      - "scripts/spotify_public_match.py"
-      - "scripts/spotify_album_embed_match.py"
-      - "tests/test_spotify_album_embed_match.py"
-      - "scripts/spotify_match.py"
-      - "src/catalog-shards/recordings-000.json"
-  pull_request:
-    branches: [main]
-    # This matcher is tied to the archived 25-track pilot, not the expanded public
-    # catalogue. Site-export changes are covered by the general test/build workflow.
-    paths:
-      - "data/pilot-albums.json"
-      - "scripts/spotify_match.py"
-      - "scripts/spotify_public_match.py"
-      - "scripts/spotify_album_embed_match.py"
-      - "tests/test_spotify_album_embed_match.py"
+  workflow_dispatch:
+
 permissions:
   contents: write
 concurrency:
@@ -26,7 +9,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   match:
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/feat/spotify-playback-four-album-pilot') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

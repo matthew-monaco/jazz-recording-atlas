@@ -1,17 +1,8 @@
 name: Third Four Jazz Albums — Metadata Then Spotify
 # Isolated third pilot. Publishes only after all metadata and playback checks pass.
 on:
-  push:
-    branches: [feat/third-four-albums-pilot]
-    paths:
-      - ".github/workflows/third-four-albums.yml"
-      - "data/third-pilot-albums.json"
-      - "scripts/build_pilot_catalog.py"
-      - "scripts/ingest_musicbrainz.py"
-      - "scripts/export_site.py"
-      - "scripts/spotify_album_embed_match.py"
-      - "tests/test_spotify_album_embed_match.py"
-      - "scripts/split_site_catalog.py"
+  workflow_dispatch:
+
 permissions:
   contents: write
 concurrency:
@@ -19,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   metadata_then_spotify:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feat/third-four-albums-pilot'
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

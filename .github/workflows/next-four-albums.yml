@@ -1,19 +1,8 @@
 name: Next Four Jazz Albums — Metadata Then Spotify
 # Explicitly isolated pilot; it never runs the broad catalogue refresh.
 on:
-  push:
-    branches: [feat/next-four-albums-pilot]
-    paths:
-      - ".github/workflows/next-four-albums.yml"
-      - "data/next-pilot-albums.json"
-      - "scripts/build_pilot_catalog.py"
-      - "scripts/ingest_musicbrainz.py"
-      - "scripts/export_site.py"
-      - "scripts/spotify_public_match.py"
-      - "scripts/spotify_album_embed_match.py"
-      - "tests/test_spotify_album_embed_match.py"
-      - "scripts/split_site_catalog.py"
-      - "src/catalog-shards/recordings-000.json"
+  workflow_dispatch:
+
 permissions:
   contents: write
 concurrency:
@@ -21,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   metadata_then_spotify:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feat/next-four-albums-pilot'
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
