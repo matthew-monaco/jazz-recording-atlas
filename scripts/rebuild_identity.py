@@ -25,8 +25,11 @@ def same_recording(a: dict, b: dict) -> tuple[bool,str]:
         return True,"shared ISRC"
     if norm(a.get("composition_key") or a.get("title","")) != norm(b.get("composition_key") or b.get("title","")):
         return False,"different normalized composition title"
-    if take_marker(a.get("title","")) != take_marker(b.get("title","")):
-        return False,"take/alternate-version markers differ"
+    take_a,take_b=take_marker(a.get("title","")),take_marker(b.get("title",""))
+    if take_a or take_b:
+        return False,"explicit take/alternate-version titles are kept as separate recordings"
+    if norm(a.get("variant","")) != norm(b.get("variant","")):
+        return False,"arrangement/version qualifiers differ"
     if norm(a.get("artist","")) != norm(b.get("artist","")):
         return False,"artist credits differ"
     if people_signature(a.get("personnel")) != people_signature(b.get("personnel")):
