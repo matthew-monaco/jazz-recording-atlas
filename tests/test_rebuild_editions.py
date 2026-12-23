@@ -16,7 +16,8 @@ class FakeMusicBrainz:
              "media":[{"tracks":[track("so-what","So What",1),track("blue-green","Blue in Green",2),
                  track("alt-take","Flamenco Sketches (alternate take)",3)]}]},
             {"id":"later","title":"Kind of Blue Remaster","date":"2008-01-01","artist-credit":artist_credit("Miles Davis"),
-             "media":[{"tracks":[track("alt-take","Flamenco Sketches (alternate take)",1)]}]}
+             "media":[{"tracks":[track("so-what","So What",1),track("blue-green","Blue in Green",2),
+                 track("alt-take","Flamenco Sketches (alternate take)",3)]}]}
         ]}
 
 class EditionHistoryTests(unittest.TestCase):
