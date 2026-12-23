@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 
+ALLOWED_TRACK_FLAGS={"incomplete","false_start","spoken_intro","spoken_only"}
 SPOTIFY_ID_RE = re.compile(r"^[A-Za-z0-9]{22}$")
 YEAR_RE = re.compile(r"^\d{4}$")
 
@@ -102,8 +103,15 @@ def validate_report(report: dict[str, Any]) -> list[str]:
     tracks = report.get("tracks") or []
     if expected is not None and len(tracks) != int(expected):
         errors.append(f"expected {expected} album tracks, found {len(tracks)}")
+    flag_overrides=album.get("track_flag_overrides") or {}
     for index, track in enumerate(tracks, 1):
         prefix = f"track {index} ({track.get('title') or 'untitled'})"
+        flags=track.get("flags") or flag_overrides.get(track.get("title")) or flag_overrides.get(track.get("recording_mbid")) or []
+        if isinstance(flags,str):
+            flags=[flags]
+        invalid_flags=set(flags)-ALLOWED_TRACK_FLAGS
+        if invalid_flags:
+            errors.append(f"{prefix}: invalid track flags {sorted(invalid_flags)}")
         if not text(track.get("recording_mbid")):
             errors.append(f"{prefix}: missing recording MBID")
         if not text(track.get("title")):
@@ -256,8 +264,10 @@ def build_catalog(reports: list[dict[str, Any]], existing: dict[str, Any] | None
             }
             flag_overrides=album_info.get("track_flag_overrides") or {}
             flags=track.get("flags") or flag_overrides.get(track.get("title")) or flag_overrides.get(recording["id"]) or []
+            if isinstance(flags,str):
+                flags=[flags]
             if flags:
-                entry["flags"]=sorted(set(flags))
+                entry["flags"]=sorted(set(str(flag) for flag in flags))
             album["tracklist"].append(entry)
         albums[album_id] = album
     return {
