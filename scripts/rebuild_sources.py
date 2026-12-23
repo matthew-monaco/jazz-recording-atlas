@@ -75,8 +75,10 @@ def _wikipedia_personnel_by_track(extract):
     match=re.search(r"(?ims)^\s*Personnel\s*\n(.*?)(?=^\s*(?:Certifications|Charts|References|Track listing|Reception|Notes)\s*$|\Z)",extract)
     if not match:
         return {}
+    section=match.group(1)
+    has_track_numbers=bool(re.search(r"\([^)]*\d+[^)]*\)",section))
     result={}
-    for raw in match.group(1).splitlines():
+    for raw in section.splitlines():
         line=re.sub(r"\[\d+\]","",raw).strip(" *•\t")
         credit=re.match(r"^(.{2,70}?)\s+[–—-]\s+(.+)$",line)
         if not credit:
@@ -88,7 +90,7 @@ def _wikipedia_personnel_by_track(extract):
             if not instrument:
                 continue
             indices=[int(x) for x in re.findall(r"\d+",numbers or "")]
-            for position in (indices or list(range(1,100))):
+            for position in (indices if indices else (list(range(1,100)) if has_track_numbers else [0])):
                 row=result.setdefault(position,{}).setdefault(norm(name),{"name":name,"instruments":[],"source":"Wikipedia"})
                 if instrument not in row["instruments"]:
                     row["instruments"].append(instrument)
@@ -116,7 +118,8 @@ def _wikipedia_track_dates(extract):
 def apply_wikipedia(track,extract,url):
     """Apply track-indexed article credits and session dates with provenance."""
     position=int(track.get("position") or 0)
-    leads=_wikipedia_personnel_by_track(extract).get(position,{})
+    by_track=_wikipedia_personnel_by_track(extract)
+    leads=by_track.get(position,{})
     if leads:
         existing={norm(x.get("name","")):x for x in track.setdefault("personnel",[])}
         for key,lead in leads.items():
@@ -127,10 +130,16 @@ def apply_wikipedia(track,extract,url):
             else:
                 track["personnel"].append({**lead,"mbid":None})
         track.setdefault("sources",[]).append({"field":"personnel","source":"Wikipedia track-indexed personnel section","url":url,"locator":f"Personnel; track {position}"})
+    elif by_track.get(0):
+        track["album_personnel_leads"]=[{"name":row["name"],"instrument":", ".join(row["instruments"])} for row in by_track[0].values()]
     date=_wikipedia_track_dates(extract).get(position)
     if date and (not track.get("recording_date") or track.get("recording_date")=="not found yet"):
         track["recording_date"]=date
         track.setdefault("sources",[]).append({"field":"recording_date","source":"Wikipedia track-indexed recording note","url":url,"locator":f"track {position}"})
+    if not date and (not track.get("recording_date") or track.get("recording_date")=="not found yet"):
+        album_date=re.search(r"(?i)recorded(?: at [^\n,;]+)?(?:,?\s+)?(?:on\s+)?((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4}|\d{4})",extract)
+        if album_date:
+            track["album_recording_date_lead"]=album_date.group(1)
     return track
 
 class _PageText(HTMLParser):
