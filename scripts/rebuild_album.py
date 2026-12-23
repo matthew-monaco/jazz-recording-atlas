@@ -458,6 +458,7 @@ def research_bonus_track(candidate, album, mb, people_cache):
         if key not in unique:
             unique[key]=appearance
     appearances=sorted(unique.values(),key=lambda x:x.get("date") or "9999")
+    candidate["release_appearances"]=appearances
     dated=[x for x in appearances if x.get("date")]
     primary=min(dated,key=lambda x:x["date"]) if dated else {
         "title":candidate.get("first_release_title"),"date":candidate.get("first_release_date")}
