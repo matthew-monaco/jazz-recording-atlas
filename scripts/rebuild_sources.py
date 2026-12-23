@@ -154,6 +154,11 @@ def apply_official_session_guide(album,report):
             "C":["MD","CA","JC","BE","PC","JCB"],
             "D":["MD","CA","JC","WK","PC","JCB"],
         }
+        existing_people={}
+        for existing_track in report.get("tracks",[]):
+            for person in existing_track.get("personnel",[])+existing_track.get("composer",[])+existing_track.get("lyricist",[]):
+                if person.get("name"):
+                    existing_people[norm(person["name"])]=person
         changed_dates=0
         changed_personnel=0
         for track in report.get("tracks",[]):
@@ -183,7 +188,15 @@ def apply_official_session_guide(album,report):
                 if code=="B" and key=="freddie freeloader":
                     codes=[x for x in codes if x!="BE"]
                     codes.insert(3,"WK")
-                track["personnel"]=[{"name":roster[c]["name"],"mbid":None,"instruments":[roster[c]["instrument"]],"source":"Miles Davis official session guide"} for c in codes]
+                personnel=[]
+                for code in codes:
+                    details=roster[code]
+                    existing=existing_people.get(norm(details["name"]),{})
+                    person=dict(existing)
+                    person.update({"name":details["name"],"mbid":existing.get("mbid"),
+                                   "instruments":[details["instrument"]],"source":"Miles Davis official session guide"})
+                    personnel.append(person)
+                track["personnel"]=personnel
                 track.setdefault("sources",[]).append({"field":"personnel","source":"Miles Davis official session guide","url":url,"locator":f"session {code} roster"})
                 changed_personnel+=1
         report.setdefault("attempts",[]).append({"source":"Miles Davis official session guide","field":"recording_date/personnel","outcome":"applied","url":url,"note":f"{changed_dates} recording dates and {changed_personnel} personnel rosters filled from session keys"})
