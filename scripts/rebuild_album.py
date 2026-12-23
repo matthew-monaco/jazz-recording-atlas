@@ -742,6 +742,8 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
             else:
                 appearances=[{"release_id":release.get("id"),"spotify_position":track.get("position")}]
                 appearances.extend(sorted(track.get("release_appearances",[]),key=lambda x:x.get("date") or "9999")[:2])
+                appearances.extend(x for x in track.get("release_appearances",[])
+                    if x.get("release_id") in set(album.get("edition_release_ids",[])))
                 for appearance in appearances:
                     embed=spotify_embeds.get(appearance.get("release_id"))
                     if not embed:

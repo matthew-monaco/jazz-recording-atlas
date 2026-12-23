@@ -11,9 +11,17 @@ def norm(value):
 
 def title_parts(title):
     raw=str(title or "").strip()
-    raw=re.sub(r"\s*(?:\(|\[)?(?:5\.[01] mix|stereo mix|mono mix|pitch-corrected|remaster(?:ed)?|\d{4} remaster(?:ed)?)(?:\)|\])?\s*$","",raw,flags=re.I)
+    # Preserve a performance qualifier when the same title also carries a mix label:
+    # "Flamenco Sketches (alternate take, 5.0 mix)" is a mix of the alternate take.
+    bracket=re.search(r"\s*[\(\[]([^()\[\]]*)[\)\]]\s*$",raw)
+    mix_pattern=r"(?:5\.[01]\s*mix|stereo\s+mix|mono\s+mix|alternate\s+mix|different\s+mix|pitch[- ]corrected|remaster(?:ed)?|\d{4}\s+remaster(?:ed)?)"
+    if bracket and re.search(mix_pattern,bracket.group(1),re.I):
+        qualifier=re.sub(r"\s*[,;]?\s*"+mix_pattern+r"\s*[,;]?\s*"," ",bracket.group(1),flags=re.I).strip(" ,;")
+        raw=raw[:bracket.start()]+(f" ({qualifier})" if qualifier else "")
+    else:
+        raw=re.sub(r"\s*(?:\(|\[)?"+mix_pattern+r"(?:\)|\])?\s*$","",raw,flags=re.I)
     patterns=[
-        r"\s*(?:\(|\[)?(take\s*#?\s*\d+[a-z]?|alternate take|alt\.? take|false start|studio sequence(?:\s+\d+)?|live(?:\s+at\s+[^)\]]+|\s+version)?|outtake)(?:\)|\])?\s*$",
+        r"\s*(?:\(|\[)?(take\s*#?\s*\d+[a-z]?|alternate take|alternative take|alt\.? take|false start|studio sequence(?:\s+\d+)?|live(?:\s+at\s+[^)\]]+|\s+version)?|outtake)(?:\)|\])?\s*$",
         r"\s*[,–—-]\s*(piano intro|intro|alternate version)\s*$"
     ]
     for pattern in patterns:
@@ -107,6 +115,7 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
     appearance_map={}
     bonus_map={}
     duplicate_map={}
+    pending_mix_appearances={}
     qualifying=0
     for release in sorted(releases,key=lambda x:x.get("date") or "9999"):
         if release.get("id")==original_release_id: continue
@@ -143,13 +152,17 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
             # A different mix/master is another appearance of the original performance,
             # never a new performance. Prefer exact title-to-original mapping.
             if is_mix_title(row["title"]):
-                target_id=original_by_key.get(key)
-                if target_id:
-                    appearance_map.setdefault(target_id,[]).append(track_appearance)
+                if variant:
+                    pending_mix_appearances.setdefault((key,variant),[]).append(
+                        {"recording_mbid":rid,"title":row["title"],"appearance":track_appearance})
                 else:
-                    duplicate_map.setdefault(rid,{"recording_mbid":rid,"title":row["title"],
-                        "reason":"mix/master variant could not be mapped unambiguously to an original track",
-                        "release_appearances":[]})["release_appearances"].append(track_appearance)
+                    target_id=original_by_key.get(key)
+                    if target_id:
+                        appearance_map.setdefault(target_id,[]).append(track_appearance)
+                    else:
+                        duplicate_map.setdefault(rid,{"recording_mbid":rid,"title":row["title"],
+                            "reason":"mix/master variant could not be mapped unambiguously to an original track",
+                            "release_appearances":[]})["release_appearances"].append(track_appearance)
                 continue
             # Only material after the complete original programme can be an addition.
             if index<=last_original_index:
@@ -194,6 +207,20 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
                 current["disc_number"]=row["disc_number"]
                 current["track_number"]=row["track_number"]
                 current["spotify_position"]=row["spotify_position"]
+    # Attach mixes of an alternate take to that alternate-take recording, not to
+    # the original studio performance. Releases are chronological, but retain these
+    # pending links until all candidates have been discovered.
+    for (key,variant),mix_rows in pending_mix_appearances.items():
+        target=next((track for track in bonus_map.values()
+            if title_parts(track.get("title",""))==(key,variant)),None)
+        if target:
+            target["release_appearances"].extend(x["appearance"] for x in mix_rows)
+        else:
+            for mix_row in mix_rows:
+                duplicate_map.setdefault(mix_row["recording_mbid"],{
+                    "recording_mbid":mix_row["recording_mbid"],"title":mix_row["title"],
+                    "reason":"mix of an alternate performance could not be mapped to its canonical take",
+                    "release_appearances":[]})["release_appearances"].append(mix_row["appearance"])
     for track in bonus_map.values():
         unique={}
         for appearance in track["release_appearances"]:
