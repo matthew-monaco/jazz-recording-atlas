@@ -749,6 +749,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
         report["release_history"]={"release_count":0,"curated_edition_ids":[],"bonus_track_candidates":[],"duplicate_candidates":[]}
     from scripts.rebuild_sources import enrich_missing
     report = enrich_missing(album, report)
+    apply_recording_date_overrides(album, report)
     for track in report["tracks"]:
         for person in track.get("personnel",[]) + track.get("composer",[]) + track.get("lyricist",[]):
             if norm(person.get("name","")) in {"traditional","anonymous","unknown"}:
