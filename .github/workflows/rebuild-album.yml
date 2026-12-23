@@ -52,6 +52,7 @@ jobs:
       - name: Research one album from MusicBrainz
         env:
           ALBUM_ID: ${{ inputs.album_id || 'kind-of-blue' }}
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
         run: python scripts/rebuild_album.py --album-id "$ALBUM_ID"
       - name: Enforce complete album publication requirements
         if: success()
