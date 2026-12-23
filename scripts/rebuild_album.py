@@ -406,7 +406,6 @@ def match_spotify_album_track(track: dict[str, Any], candidates: list[dict[str, 
         # The curated release position plus a near-exact duration safely
         # identifies that live performance without conflating alternate takes.
         live_position_variant_match=(target_variant=="live" and
-            (candidate_variant is None or norm(candidate_variant).startswith("live")) and
             index==position and difference is not None and difference<=2000)
         title_ok=candidate_key==target_key and (same_variant or live_position_variant_match)
         if not title_ok:
