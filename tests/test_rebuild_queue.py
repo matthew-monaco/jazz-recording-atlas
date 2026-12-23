@@ -1,5 +1,6 @@
 import unittest
 from scripts.advance_rebuild_queue import advance_queue
+from scripts.skip_failed_rebuild_album import skip_failed_album
 from scripts.resolve_rebuild_request import resolve_request
 
 class RebuildQueueAutomationTests(unittest.TestCase):
@@ -63,6 +64,27 @@ class RebuildQueueAutomationTests(unittest.TestCase):
         self.assertIsNone(dispatch)
         self.assertEqual(state["blocked_next_album"],"giant-steps")
         self.assertEqual(state["next_album_index"],1)
+        self.assertNotIn("giant-steps",state["completed"])
+
+
+    def test_failed_album_is_recorded_and_next_is_dispatched(self):
+        state,dispatch=skip_failed_album(self.queue,dict(self.state),"blue-train",12345)
+        self.assertEqual(state["failed"],["blue-train"])
+        self.assertNotIn("blue-train",state["completed"])
+        self.assertEqual(state["next_album_index"],3)
+        self.assertEqual(dispatch["album_id"],"giant-steps")
+        self.assertTrue(dispatch["publish_to_site"])
+        self.assertTrue(dispatch["auto_advance"])
+
+    def test_failed_album_does_not_skip_unconfigured_next_album(self):
+        queue={"albums":[
+            {"id":"blue-train","musicbrainz_release_group_id":"rg3","musicbrainz_release_id":"r3","expected_original_tracks":5},
+            {"id":"giant-steps","musicbrainz_release_group_id":None,"musicbrainz_release_id":None,"expected_original_tracks":7}
+        ]}
+        state,dispatch=skip_failed_album(queue,{"next_album_index":0,"completed":[],"failed":[]},"blue-train",12345)
+        self.assertIsNone(dispatch)
+        self.assertEqual(state["failed"],["blue-train"])
+        self.assertEqual(state["blocked_next_album"],"giant-steps")
         self.assertNotIn("giant-steps",state["completed"])
 
     def test_final_album_exhausts_queue(self):
