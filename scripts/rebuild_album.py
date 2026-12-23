@@ -398,14 +398,16 @@ def match_spotify_album_track(track: dict[str, Any], candidates: list[dict[str, 
         candidate_key,candidate_variant=normalize_song_title(candidate.get("name",""))
         candidate_artists=[norm(x.get("name","")) for x in candidate.get("artists",[]) if isinstance(x,dict)]
         wanted_artists=[norm(x.get("name","")) for x in track.get("artist_credits",[])]
-        artist_ok=not wanted_artists or any(w==a or w in a or a in w for w in wanted_artists for a in candidate_artists)
+        artist_ok=not wanted_artists or not candidate_artists or any(w==a or w in a or a in w for w in wanted_artists for a in candidate_artists)
         title_ok=candidate_key==target_key and norm(candidate_variant or "")==norm(target_variant or "")
         if not title_ok or not artist_ok:
             continue
-        difference=abs(int(track.get("duration_ms") or 0)-int(candidate.get("duration_ms") or 0))
-        if difference<=2000:
+        duration_a=track.get("duration_ms")
+        duration_b=candidate.get("duration_ms")
+        difference=abs(int(duration_a)-int(duration_b)) if duration_a is not None and duration_b is not None else None
+        if difference is not None and difference<=2000:
             exact.append((index,candidate))
-        if index==position and difference<=60000:
+        if index==position and (difference is None or difference<=60000):
             at_position.append((index,candidate))
     if len(at_position)==1:
         return at_position[0][1]["id"]
