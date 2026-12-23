@@ -357,7 +357,7 @@ def spotify_album_id(release: dict[str, Any]) -> str | None:
         if not isinstance(url_obj, dict):
             continue
         resource = url_obj.get("resource", "")
-        match = re.search(r"open\\.spotify\\.com/(?:intl-[^/]+/)?album/([A-Za-z0-9]{22})", resource)
+        match = re.search(r"open\.spotify\.com/(?:intl-[^/]+/)?album/([A-Za-z0-9]{22})", resource)
         if match:
             return match.group(1)
     return None
