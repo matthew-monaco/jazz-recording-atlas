@@ -775,7 +775,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                     if not embed:
                         continue
                     track["spotify_track_id"]=match_spotify_album_track(
-                        track,embed,int(appearance.get("spotify_position") or track.get("position") or 1))
+                        track,embed,int(appearance.get("spotify_position") or track.get("position") or 1),album.get("artist"))
                     if track.get("spotify_track_id"):
                         track.setdefault("sources",[]).append({"field":"spotify_track_id","source":"Spotify album embed",
                             "url":f'https://open.spotify.com/track/{track["spotify_track_id"]}',
