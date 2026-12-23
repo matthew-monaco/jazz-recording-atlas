@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.rebuild_album import normalize_song_title, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides
+from scripts.rebuild_album import normalize_song_title, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity
 
 
 class RebuildAlbumTests(unittest.TestCase):
@@ -149,6 +149,27 @@ class RebuildAlbumTests(unittest.TestCase):
     def test_spotify_id_shape(self):
         self.assertTrue(SPOTIFY_ID_RE.fullmatch("1234567890123456789012"))
         self.assertFalse(SPOTIFY_ID_RE.fullmatch("not-a-spotify-id"))
+
+    def test_spotify_search_tiers_are_ordered_from_specific_to_broad(self):
+        tiers=spotify_search_query_tiers({"title":"Autumn Leaves","artist":"Cannonball Adderley",
+            "primary_release_title":"Somethin' Else"})
+        self.assertEqual([x[0] for x in tiers],
+            ["exact_title_artist","title_album","broad_title_artist","title_only"])
+
+    def test_spotify_candidate_requires_artist_title_variant_and_duration(self):
+        track={"title":"Autumn Leaves","artist":"Cannonball Adderley",
+               "primary_release_title":"Somethin' Else","duration_ms":650000}
+        good={"id":"1234567890123456789012","name":"Autumn Leaves","duration_ms":650100,
+              "artists":[{"name":"Cannonball Adderley"}],"album":{"name":"Somethin' Else"}}
+        accepted, score, evidence=spotify_candidate_identity(track,good)
+        self.assertTrue(accepted)
+        self.assertTrue(evidence["album_match"])
+        wrong_artist={**good,"artists":[{"name":"Miles Davis"}]}
+        self.assertFalse(spotify_candidate_identity(track,wrong_artist)[0])
+        wrong_duration={**good,"duration_ms":670000}
+        self.assertFalse(spotify_candidate_identity(track,wrong_duration)[0])
+        wrong_take={**good,"name":"Autumn Leaves (Take 2)"}
+        self.assertFalse(spotify_candidate_identity(track,wrong_take)[0])
 
 
 if __name__ == "__main__":
