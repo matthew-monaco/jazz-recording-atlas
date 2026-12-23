@@ -21,6 +21,8 @@ on:
       - "scripts/rebuild_sources.py"
       - "scripts/rebuild_identity.py"
       - "tests/test_rebuild*.py"
+      - "scripts/validate_rebuild_album.py"
+      - "data/rebuild/schema.sql"
       - "data/rebuild/queue.json"
 
 permissions:

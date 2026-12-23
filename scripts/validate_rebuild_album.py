@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Strict pre-publication checks for a single album research report."""
+from __future__ import annotations
+import argparse, json, re, sys
+from pathlib import Path
+
+ID_RE=re.compile(r"^[A-Za-z0-9]{22}$")
+REQUIRED=("title","artist","earliest_release_year","composer","duration_ms","personnel","spotify_track_id")
+
+def validate(report):
+    errors=[]
+    tracks=report.get("tracks",[])
+    if not tracks: errors.append("Album has no tracks.")
+    seen=[]
+    for i,t in enumerate(tracks,1):
+        for field in REQUIRED:
+            value=t.get(field)
+            if not value: errors.append(f"Track {i} ({t.get('title')}): missing {field}.")
+        if t.get("duration_ms") is not None and int(t["duration_ms"])<=0:
+            errors.append(f"Track {i} ({t.get('title')}): duration must be positive.")
+        if t.get("spotify_track_id"):
+            if not ID_RE.fullmatch(str(t["spotify_track_id"])):
+                errors.append(f"Track {i} ({t.get('title')}): invalid Spotify ID.")
+            seen.append(t["spotify_track_id"])
+        if t.get("personnel"):
+            for p in t["personnel"]:
+                if not p.get("name") or not p.get("life_dates") or not p.get("instruments"):
+                    errors.append(f"Track {i} ({t.get('title')}): personnel needs name, life dates, and instrument.")
+        for role in ("composer","lyricist"):
+            for p in t.get(role,[]):
+                if p.get("name","").casefold() not in {"traditional","anonymous","unknown"} and not p.get("life_dates"):
+                    errors.append(f"Track {i} ({t.get('title')}): {role} {p.get('name')} needs life dates.")
+    if len(seen)!=len(set(seen)):
+        errors.append("Spotify track IDs are not unique within this album.")
+    expected=(report.get("album") or {}).get("expected_original_tracks")
+    if expected and len(tracks)!=expected:
+        errors.append(f"Expected {expected} original tracks; found {len(tracks)}.")
+    return errors
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("report")
+    args=ap.parse_args()
+    report=json.loads(Path(args.report).read_text(encoding="utf-8"))
+    errors=validate(report)
+    print(json.dumps({"album":(report.get("album") or {}).get("title"),"track_count":len(report.get("tracks",[])),"publishable":not errors,"errors":errors},indent=2))
+    return 1 if errors else 0
+
+if __name__=="__main__": sys.exit(main())
