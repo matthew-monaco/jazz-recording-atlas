@@ -25,6 +25,13 @@ def skip_failed_album(queue: dict[str, Any], state: dict[str, Any], current_albu
     state["last_failed_album"] = current_album_id
     state["last_failed_research_run_id"] = research_run_id
 
+    retry_queue = [x for x in (state.get("retry_queue", []) or []) if x != current_album_id]
+    state["retry_queue"] = retry_queue
+    state["consecutive_failures"] = int(state.get("consecutive_failures", 0) or 0) + 1
+    if state["consecutive_failures"] >= 3:
+        state["queue_paused"] = True
+        state["pause_reason"] = "Three consecutive research failures during recovery; pause for another pipeline review."
+
     index = max(int(state.get("next_album_index", 0) or 0), ids.index(current_album_id) + 1)
     completed = set(state.get("completed", []) or [])
     while index < len(ids) and (ids[index] in completed or ids[index] in failed):
@@ -35,11 +42,18 @@ def skip_failed_album(queue: dict[str, Any], state: dict[str, Any], current_albu
         state.pop("blocked_next_album", None)
         return state, None
 
-    if index >= len(ids):
+    if state.get("queue_paused"):
         state.pop("blocked_next_album", None)
         return state, None
 
-    next_id = ids[index]
+    if retry_queue:
+        next_id = retry_queue[0]
+    elif index < len(ids):
+        next_id = ids[index]
+    else:
+        state.pop("blocked_next_album", None)
+        return state, None
+
     next_album = next(album for album in albums if album.get("id") == next_id)
     configured = bool(
         next_album.get("musicbrainz_release_group_id")
