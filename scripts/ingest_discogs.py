@@ -8,6 +8,7 @@ import json
 import re
 import sqlite3
 import sys
+import time
 import unicodedata
 import uuid
 from collections import defaultdict
@@ -17,6 +18,7 @@ from pathlib import Path
 from typing import Any, BinaryIO, Iterator
 
 import requests
+from urllib3.exceptions import HTTPError as Urllib3HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -689,12 +691,29 @@ def main() -> None:
     parser.add_argument("--db", default=str(ROOT / "data" / "atlas.sqlite3"))
     parser.add_argument("--limit", type=int, default=None, help="Optional Jazz release limit for smoke tests")
     args = parser.parse_args()
-    with open_discogs_dump(args.input, args.dump_date) as source, sqlite3.connect(args.db) as db:
-        db.execute("PRAGMA foreign_keys=ON")
-        db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
-        releases = iter_jazz_releases(source, args.limit)
-        scanned, matched, credits = import_releases(db, releases)
-    print(f"Discogs scanned {scanned} Jazz releases; matched {matched} tracks; added {credits} performer credits.")
+    # A monthly dump is streamed over one long-lived HTTP connection. If that
+    # connection drops mid-gzip stream, restart the scan: imports use stable IDs
+    # and INSERT OR IGNORE, so already committed batches are safe to replay.
+    max_attempts = 3
+    for attempt in range(1, max_attempts + 1):
+        try:
+            with open_discogs_dump(args.input, args.dump_date) as source, sqlite3.connect(args.db) as db:
+                db.execute("PRAGMA foreign_keys=ON")
+                db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
+                releases = iter_jazz_releases(source, args.limit)
+                scanned, matched, credits = import_releases(db, releases)
+            print(f"Discogs scanned {scanned} Jazz releases; matched {matched} tracks; added {credits} performer credits.")
+            return
+        except (requests.RequestException, Urllib3HTTPError, OSError) as exc:
+            if args.input or attempt == max_attempts:
+                raise
+            delay = 15 * attempt
+            print(
+                f"Discogs dump stream interrupted on attempt {attempt}/{max_attempts}: "
+                f"{exc}. Restarting from the beginning in {delay}s; committed rows are idempotent.",
+                file=sys.stderr,
+            )
+            time.sleep(delay)
 
 
 if __name__ == "__main__":
