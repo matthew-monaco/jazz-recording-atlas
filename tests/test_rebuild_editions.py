@@ -72,6 +72,23 @@ class EditionHistoryTests(unittest.TestCase):
              "Fran-Dance (alternate take)","Flamenco Sketches (alternate take)"})
         self.assertEqual(result["curated_release_fetch_failures"],[])
 
+    def test_curated_bonus_track_with_member_artist_credit_is_kept(self):
+        originals=[{"recording_mbid":"one","title":"Blue Rondo à la Turk"}]
+        rows=[track("one","Blue Rondo à la Turk",1)]
+        bonus=track("live-bonus","St. Louis Blues (live)",2,live=True)
+        bonus["recording"]["artist-credit"]=artist_credit("Dave Brubeck")
+        rows.append(bonus)
+        class BrubeckMemberCredit:
+            def get(self,path,params):
+                return {"release-count":1,"releases":[
+                    {"id":"original","title":"Time Out","date":"1959","artist-credit":artist_credit("The Dave Brubeck Quartet"),
+                     "media":[{"tracks":[rows[0]]}]},
+                    {"id":"legacy","title":"Time Out Legacy Edition","date":"2009-05-21",
+                     "artist-credit":artist_credit("The Dave Brubeck Quartet"),"media":[{"tracks":rows}]}]}
+        result=discover_release_history(BrubeckMemberCredit(),"group","original",originals,
+            "1959","Time Out","The Dave Brubeck Quartet",["legacy"])
+        self.assertEqual([x["recording_mbid"] for x in result["bonus_track_candidates"]],["live-bonus"])
+
     def test_mix_of_an_alternate_take_attaches_to_the_take_not_the_original(self):
         titles=["So What","Freddie Freeloader","Blue in Green","All Blues","Flamenco Sketches"]
         originals=[{"recording_mbid":f"original-{i}","title":title} for i,title in enumerate(titles)]
