@@ -987,31 +987,34 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                 checkpoint.save(report, "recording_metadata", people_cache)
     report["original_track_count"]=len(report["tracks"])
     group_id=(release.get("release-group") or {}).get("id") or album.get("musicbrainz_release_group_id")
-    if group_id:
-        from scripts.rebuild_editions import discover_release_history
-        history=discover_release_history(mb,group_id,release.get("id"),report["tracks"],release_date,album["title"],album_artist,album.get("edition_release_ids",[]))
-        report["release_history"]={"release_count":history["release_count"],"qualifying_release_count":history["qualifying_release_count"],
-            "curated_edition_ids":history["curated_edition_ids"],"bonus_track_candidates":history["bonus_track_candidates"],"duplicate_candidates":history["duplicate_candidates"],"excluded_candidates":history["excluded_candidates"]}
-        for track in report["tracks"]:
-            appearances=track["release_appearances"]+history["appearances"].get(track.get("recording_mbid"),[])
-            unique_appearances={}
-            for appearance in appearances:
-                key=appearance.get("release_mbid") or appearance.get("release_id") or (appearance.get("title"),appearance.get("date"))
-                if key not in unique_appearances:
-                    unique_appearances[key]=appearance
-            track["release_appearances"]=sorted(unique_appearances.values(),key=lambda x:x.get("date") or "9999")
-        apply_track_variant_overrides(history,album,report)
-        for candidate in history["bonus_track_candidates"]:
-            try:
-                report["tracks"].append(research_bonus_track(candidate,album,mb,people_cache))
-            except Exception as exc:
-                report["attempts"].append(source_record("MusicBrainz","bonus_track_metadata","unavailable",note=f'{candidate.get("title")}: {exc}'))
-        merged_duplicates,unresolved_duplicates=resolve_duplicate_candidates(history["duplicate_candidates"],report["tracks"],mb)
-        report["release_history"]["merged_duplicate_candidates"]=merged_duplicates
-        report["release_history"]["duplicate_candidates"]=unresolved_duplicates
-        report["release_history"]["bonus_track_candidates"]=history["bonus_track_candidates"]
+    if checkpoint and checkpoint.is_stage_complete("edition_history"):
+        print("[checkpoint] Reusing completed edition-history stage", flush=True)
     else:
-        report["release_history"]={"release_count":0,"curated_edition_ids":[],"bonus_track_candidates":[],"duplicate_candidates":[]}
+        if group_id:
+            from scripts.rebuild_editions import discover_release_history
+            history=discover_release_history(mb,group_id,release.get("id"),report["tracks"],release_date,album["title"],album_artist,album.get("edition_release_ids",[]))
+            report["release_history"]={"release_count":history["release_count"],"qualifying_release_count":history["qualifying_release_count"],
+                "curated_edition_ids":history["curated_edition_ids"],"bonus_track_candidates":history["bonus_track_candidates"],"duplicate_candidates":history["duplicate_candidates"],"excluded_candidates":history["excluded_candidates"]}
+            for track in report["tracks"]:
+                appearances=track["release_appearances"]+history["appearances"].get(track.get("recording_mbid"),[])
+                unique_appearances={}
+                for appearance in appearances:
+                    key=appearance.get("release_mbid") or appearance.get("release_id") or (appearance.get("title"),appearance.get("date"))
+                    if key not in unique_appearances:
+                        unique_appearances[key]=appearance
+                track["release_appearances"]=sorted(unique_appearances.values(),key=lambda x:x.get("date") or "9999")
+            apply_track_variant_overrides(history,album,report)
+            for candidate in history["bonus_track_candidates"]:
+                try:
+                    report["tracks"].append(research_bonus_track(candidate,album,mb,people_cache))
+                except Exception as exc:
+                    report["attempts"].append(source_record("MusicBrainz","bonus_track_metadata","unavailable",note=f'{candidate.get("title")}: {exc}'))
+            merged_duplicates,unresolved_duplicates=resolve_duplicate_candidates(history["duplicate_candidates"],report["tracks"],mb)
+            report["release_history"]["merged_duplicate_candidates"]=merged_duplicates
+            report["release_history"]["duplicate_candidates"]=unresolved_duplicates
+            report["release_history"]["bonus_track_candidates"]=history["bonus_track_candidates"]
+        else:
+            report["release_history"]={"release_count":0,"curated_edition_ids":[],"bonus_track_candidates":[],"duplicate_candidates":[]}
     print(f"[stage:edition_history] Completed; {len(report.get('tracks', []))} recording rows", flush=True)
     if checkpoint:
         checkpoint.save(report, "edition_history", people_cache, stage_complete=True)
