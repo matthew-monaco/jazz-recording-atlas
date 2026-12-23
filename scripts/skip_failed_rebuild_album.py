@@ -87,6 +87,7 @@ def main() -> None:
         raise RuntimeError("Cannot identify failed album: dispatch.json has no album_id")
 
     report_path = base / "research" / f"{album_id}.json"
+    checkpoint_path = base / "checkpoints" / f"{album_id}.json"
     people_path = base / "people.json"
     failure_dir = base / "failures"
     failure_dir.mkdir(parents=True, exist_ok=True)
@@ -96,8 +97,10 @@ def main() -> None:
         "status": "failed_incomplete_review_later",
         "recorded_at": datetime.now(timezone.utc).isoformat(),
         "partial_research_report": str(report_path) if report_path.exists() else None,
+        "resumable_checkpoint": str(checkpoint_path) if checkpoint_path.exists() else None,
+        "checkpoint_preserved": checkpoint_path.exists(),
         "people_cache_preserved": people_path.exists(),
-        "note": "Any partial research and cached source data are retained for later debunking; this album was skipped, not completed or published.",
+        "note": "Any partial report, resumable checkpoint and people cache are retained for later review; this album was skipped, not completed or published.",
     }
     failure_path = failure_dir / f"{album_id}-run-{args.research_run_id}.json"
     failure_path.write_text(json.dumps(failure_record, indent=2) + "\n", encoding="utf-8")
