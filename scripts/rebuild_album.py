@@ -655,14 +655,18 @@ def apply_credit_overrides(album, report):
             report.setdefault("attempts",[]).append(source_record(default_source,role,"filled missing track credits",url,", ".join(added)))
             missing[:]=[item for item in missing if not (norm(item.get("track",""))==norm(track.get("title","")) and item.get("field")==role)]
     live_personnel=album.get("live_personnel") or []
+    personnel_overrides={norm(title):value for title,value in (album.get("personnel_overrides") or {}).items()}
     composer_overrides={norm(title):value for title,value in (album.get("composer_overrides") or {}).items()}
     lyricist_overrides={norm(title):value for title,value in (album.get("lyricist_overrides") or {}).items()}
-    personnel_source=album.get("live_personnel_source") or "Curated live ensemble credits"
-    personnel_url=album.get("live_personnel_source_url")
+    live_personnel_source=album.get("live_personnel_source") or "Curated live ensemble credits"
+    live_personnel_url=album.get("live_personnel_source_url")
+    personnel_source=album.get("personnel_source") or "Curated session personnel credits"
+    personnel_url=album.get("personnel_source_url")
     for track in report.get("tracks",[]):
         if track.get("is_bonus") and (track.get("variant")=="live" or "live" in norm(track.get("title",""))):
-            add_people(track,"personnel",live_personnel,personnel_source,personnel_url)
+            add_people(track,"personnel",live_personnel,live_personnel_source,live_personnel_url)
         key=norm(track.get("title",""))
+        add_people(track,"personnel",personnel_overrides.get(key),personnel_source,personnel_url)
         add_people(track,"composer",composer_overrides.get(key), "Curated composer credits", album.get("composer_source_url"))
         add_people(track,"lyricist",lyricist_overrides.get(key), "Curated lyricist credits", album.get("lyricist_source_url"))
 
@@ -800,7 +804,11 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                 continue
             dates=person_dates(person["name"],person.get("mbid"),people_cache,mb)
             person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),
-                           "wikidata_id":dates.get("wikidata_id"),"life_dates":dates.get("life_dates")})
+                           "wikidata_id":dates.get("wikidata_id")})
+            # Preserve an explicitly source-backed life-date override when Wikidata
+            # has no unambiguous date for a musician.
+            if dates.get("life_dates"):
+                person["life_dates"]=dates["life_dates"]
             if not person.get("life_dates"):
                 report["missing"].append({"track":track.get("title"),"field":"person_life_dates",
                     "reason":"No unambiguous birth/death year found for "+person["name"]})
