@@ -1009,8 +1009,14 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
         report["release_history"]["bonus_track_candidates"]=history["bonus_track_candidates"]
     else:
         report["release_history"]={"release_count":0,"curated_edition_ids":[],"bonus_track_candidates":[],"duplicate_candidates":[]}
+    print(f"[stage:edition_history] Completed; {len(report.get('tracks', []))} recording rows", flush=True)
+    if checkpoint:
+        checkpoint.save(report, "edition_history", people_cache, stage_complete=True)
     from scripts.rebuild_sources import enrich_missing
+    print("[stage:secondary_enrichment] Starting Discogs/Wikipedia/official-source enrichment", flush=True)
     report = enrich_missing(album, report)
+    if checkpoint:
+        checkpoint.save(report, "secondary_enrichment", people_cache, stage_complete=True)
     apply_recording_date_overrides(album, report)
     apply_credit_overrides(album, report)
     for track in report["tracks"]:
@@ -1027,9 +1033,13 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
             if not person.get("life_dates"):
                 report["missing"].append({"track":track.get("title"),"field":"person_life_dates",
                     "reason":"No unambiguous birth/death year found for "+person["name"]})
+    print(f"[stage:person_enrichment] Complete; {len(report.get('tracks', []))} recordings", flush=True)
+    if checkpoint:
+        checkpoint.save(report, "person_enrichment", people_cache, stage_complete=True)
     metadata_fields=set(REQUIRED_METADATA)
     metadata_gaps=[m for m in report["missing"] if m.get("field") in metadata_fields or m.get("field") in {"original_track_count","person_life_dates"}]
     if not metadata_gaps and any(not t.get("spotify_track_id") for t in report["tracks"]):
+        print("[stage:spotify_matching] Starting album embed and API matching", flush=True)
         spotify_embeds={}
         release_ids=[release.get("id")]+list(album.get("edition_release_ids",[]))
         # Fetch Spotify album embeds for every edition discovered by the release-group scan.
@@ -1191,6 +1201,9 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
     report["publication_ready"]=not report["missing"]
     report["research_finished"] = datetime.now(timezone.utc).isoformat()
     report["publication_ready"] = report["publication_ready"]
+    print(f"[stage:spotify_matching] Complete; {sum(bool(t.get('spotify_track_id')) for t in report['tracks'])}/{len(report['tracks'])} tracks matched", flush=True)
+    if checkpoint:
+        checkpoint.save(report, "spotify_matching", people_cache, stage_complete=True)
     return report
 
 
