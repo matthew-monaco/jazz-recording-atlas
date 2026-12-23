@@ -3,8 +3,8 @@ from scripts.validate_rebuild_album import validate
 
 class RebuildValidationTests(unittest.TestCase):
     def test_recording_date_is_not_required(self):
-        row={"title":"A","artist":"B","primary_release_title":"Kind of Blue","earliest_release_year":"1959","composer":[{"name":"C","life_dates":"1900-1980"}],
-             "duration_ms":100000,"personnel":[{"name":"D","life_dates":"1920-1990","instruments":["trumpet"]}],
+        row={"title":"A","artist":"B","primary_release_title":"Kind of Blue","earliest_release_year":"1959","composer":[{"name":"C"}],
+             "duration_ms":100000,"personnel":[{"name":"D","instruments":["trumpet"]}],
              "spotify_track_id":"1234567890123456789012","recording_date":"not found yet"}
         report={"album":{"expected_original_tracks":1},"tracks":[row]}
         self.assertEqual(validate(report),[])

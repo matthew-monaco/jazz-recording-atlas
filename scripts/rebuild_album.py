@@ -316,12 +316,12 @@ def spotify_api_get(url: str, token: str, params: dict[str, Any] | None = None) 
     """Authenticated Spotify GET with bounded retries and full Retry-After handling."""
     headers = {"Authorization": "Bearer " + token, "User-Agent": UA}
     response = None
-    for attempt in range(4):
-        response = requests.get(url, params=params, headers=headers, timeout=25)
+    for attempt in range(3):
+        response = requests.get(url, params=params, headers=headers, timeout=15)
         if response.status_code == 429 or response.status_code in (500, 502, 503, 504):
-            if attempt == 3:
+            if attempt == 2:
                 response.raise_for_status()
-            time.sleep(spotify_retry_after(response, 2 ** attempt))
+            time.sleep(min(5.0, spotify_retry_after(response, 2 ** attempt)))
             continue
         response.raise_for_status()
         return response.json()
@@ -410,14 +410,13 @@ def spotify_token() -> str:
     if not client_id or not secret:
         raise RuntimeError("SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET are not configured")
     response = None
-    for attempt in range(4):
+    for attempt in range(3):
         response = requests.post("https://accounts.spotify.com/api/token",
-            data={"grant_type":"client_credentials"}, auth=(client_id,secret), timeout=25)
+            data={"grant_type":"client_credentials"}, auth=(client_id,secret), timeout=15)
         if response.status_code in (429, 500, 502, 503, 504):
-            if attempt == 3:
+            if attempt == 2:
                 response.raise_for_status()
-            retry_after = response.headers.get("Retry-After")
-            delay = spotify_retry_after(response, 2 ** attempt)
+            delay = min(5.0, spotify_retry_after(response, 2 ** attempt))
             time.sleep(delay)
             continue
         response.raise_for_status()
@@ -471,21 +470,20 @@ def spotify_candidate_identity(track: dict[str, Any], candidate: dict[str, Any])
                              "duration_delta_ms": duration_delta, "album_match": album_ok}
 
 
-def spotify_search_hierarchical(track: dict[str, Any], token: str) -> tuple[str | None, dict[str, Any]]:
+def spotify_search_hierarchical(track: dict[str, Any], token: str, max_tiers: int = 4) -> tuple[str | None, dict[str, Any]]:
     """Run increasingly broad Spotify searches, stopping at the first unambiguous tier."""
     headers = {"Authorization": "Bearer " + token, "User-Agent": UA}
     diagnostics = {"strategy": "hierarchical", "queries": [], "status": "no_match"}
-    for tier, query in spotify_search_query_tiers(track):
+    for tier, query in spotify_search_query_tiers(track)[:max_tiers]:
         response = None
-        for attempt in range(4):
+        for attempt in range(2):
             response = requests.get("https://api.spotify.com/v1/search",
                 params={"q": query, "type": "track", "limit": 10},
-                headers=headers, timeout=25)
+                headers=headers, timeout=15)
             if response.status_code == 429 or response.status_code in (500, 502, 503, 504):
-                if attempt == 3:
+                if attempt == 1:
                     response.raise_for_status()
-                retry_after = response.headers.get("Retry-After")
-                delay = min(30, float(retry_after)) if retry_after else 2 ** attempt
+                delay = min(5.0, spotify_retry_after(response, 2 ** attempt))
                 time.sleep(delay)
                 continue
             response.raise_for_status()
@@ -974,12 +972,8 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                 track["sources"].append({"field":"lyricist","source":"MusicBrainz","url":f'https://musicbrainz.org/recording/{rec.get("id")}','locator':"linked work lyricist relationships"})
             if rec.get("id"):
                 track["sources"].append({"field":"recording_identity","source":"MusicBrainz","id":rec["id"]})
-            for person in performers + composers + lyricists:
-                print(f"[stage:person_enrichment] Resolving {person['name']}", flush=True)
-                dates = person_dates(person["name"],person.get("mbid"),people_cache,mb)
-                person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),"wikidata_id":dates.get("wikidata_id"),"life_dates":dates.get("life_dates"),"life_dates_source_url":dates.get("life_dates_source_url")})
-                if checkpoint:
-                    checkpoint.save(report, "person_enrichment", people_cache)
+            # Persist this recording before optional person lookups. A slow
+            # artist/Wikidata request must never prevent the recording checkpoint.
             report["tracks"].append(track)
             if rec.get("id"):
                 completed_recordings.add(str(rec["id"]))
@@ -1050,19 +1044,20 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                 # has no unambiguous date for a musician.
                 if dates.get("life_dates"):
                     person["life_dates"]=dates["life_dates"]
-                if not person.get("life_dates"):
-                    report["missing"].append({"track":track.get("title"),"field":"person_life_dates",
-                        "reason":"No unambiguous birth/death year found for "+person["name"]})
+                if checkpoint:
+                    checkpoint.save(report,"person_enrichment",people_cache)
     print(f"[stage:person_enrichment] Complete; {len(report.get('tracks', []))} recordings", flush=True)
     if checkpoint:
         checkpoint.save(report, "person_enrichment", people_cache, stage_complete=True)
     metadata_fields=set(REQUIRED_METADATA)
-    metadata_gaps=[m for m in report["missing"] if m.get("field") in metadata_fields or m.get("field") in {"original_track_count","person_life_dates"}]
+    metadata_gaps=[m for m in report["missing"] if m.get("field") in metadata_fields or m.get("field")=="original_track_count"]
     if checkpoint and checkpoint.is_stage_complete("spotify_matching"):
         print("[checkpoint] Reusing completed Spotify matching stage", flush=True)
     else:
         if not metadata_gaps and any(not t.get("spotify_track_id") for t in report["tracks"]):
             print("[stage:spotify_matching] Starting album embed and API matching", flush=True)
+            if checkpoint:
+                checkpoint.save(report,"spotify_matching",people_cache)
             spotify_embeds={}
             release_ids=[release.get("id")]+list(album.get("edition_release_ids",[]))
             # Fetch Spotify album embeds for every edition discovered by the release-group scan.
@@ -1073,6 +1068,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                 release_ids.extend(x.get("release_id") for x in track.get("release_appearances",[])[:1])
             for release_id in dict.fromkeys(x for x in release_ids if x):
                 try:
+                    print(f"[stage:spotify_matching] Checking MusicBrainz release embed {release_id}",flush=True)
                     release_obj=release if release_id==release.get("id") else mb.release(release_id)
                     album_spotify_id=spotify_album_id(release_obj) or (album.get("spotify_album_id") if release_id==release.get("id") else None) or (album.get("edition_spotify_album_ids") or {}).get(release_id)
                     if not album_spotify_id:
@@ -1087,6 +1083,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
             for track in report["tracks"]:
                 if track.get("spotify_track_id"):
                     continue
+                print(f"[stage:spotify_matching] Resolving Spotify ID for {track.get('title')}",flush=True)
                 if track.get("is_bonus"):
                     candidate=bonus_by_id.get(track.get("recording_mbid"),{})
                     appearances=sorted(candidate.get("release_appearances",[]),key=lambda x:x.get("date") or "9999")
@@ -1120,6 +1117,9 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                                 "url":f'https://open.spotify.com/track/{track["spotify_track_id"]}',
                                 "locator":f'release {appearance.get("release_id")}, position {appearance.get("spotify_position")}'})
                             break
+                if checkpoint:
+                    checkpoint.save(report,"spotify_matching",people_cache)
+                print(f"[stage:spotify_matching] Finished {track.get('title')}: {'matched' if track.get('spotify_track_id') else 'unmatched'}",flush=True)
         elif metadata_gaps:
             report["attempts"].append(source_record("Spotify album embed","spotify_track_id","not searched because required metadata is incomplete"))
         # Tier 2b: if MusicBrainz relationships and known-release embeds did not
@@ -1168,7 +1168,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                 token = spotify_token()
                 for track in unresolved_spotify:
                     try:
-                        spotify_id, diagnostics = spotify_search_hierarchical(track, token)
+                        spotify_id, diagnostics = spotify_search_hierarchical(track, token, max_tiers=2)
                         track["spotify_search"] = diagnostics
                         report["attempts"].append(source_record(
                             "Spotify Web API search", "spotify_track_id",

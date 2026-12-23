@@ -2,7 +2,7 @@
 from __future__ import annotations
 import os, re, time
 from html.parser import HTMLParser
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 import requests
 
 UA="JazzRecordingAtlas/1.0 (https://github.com/matthew-monaco/jazz-recording-atlas)"
@@ -70,25 +70,77 @@ def wikipedia_lookup(album):
     except Exception:
         return None,None,None
 
+def _wikipedia_personnel_by_track(extract):
+    """Parse indexed personnel credits into recording-specific rosters."""
+    match=re.search(r"(?ims)^\s*Personnel\s*\n(.*?)(?=^\s*(?:Certifications|Charts|References|Track listing|Reception|Notes)\s*$|\Z)",extract)
+    if not match:
+        return {}
+    section=match.group(1)
+    has_track_numbers=bool(re.search(r"\([^)]*\d+[^)]*\)",section))
+    result={}
+    for raw in section.splitlines():
+        line=re.sub(r"\[\d+\]","",raw).strip(" *•\t")
+        credit=re.match(r"^(.{2,70}?)\s+[–—-]\s+(.+)$",line)
+        if not credit:
+            continue
+        name, roles=credit.group(1).strip(),credit.group(2).strip()
+        parts=re.findall(r"([^,;()]+?)\s*(?:\(([^()]*)\))?(?=\s*[,;]|$)",roles)
+        for instrument,numbers in parts:
+            instrument=instrument.strip()
+            if not instrument:
+                continue
+            indices=[int(x) for x in re.findall(r"\d+",numbers or "")]
+            for position in (indices if indices else (list(range(1,100)) if has_track_numbers else [0])):
+                row=result.setdefault(position,{}).setdefault(norm(name),{"name":name,"instruments":[],"source":"Wikipedia"})
+                if instrument not in row["instruments"]:
+                    row["instruments"].append(instrument)
+    return result
+
+
+def _wikipedia_track_dates(extract):
+    """Map explicit track-number/session-date notes to ISO dates."""
+    dates={}
+    months="January February March April May June July August September October November December"
+    month_pattern="|".join(months.split())
+    pattern=rf"(?i)tracks?\s+([0-9,\s&and]+?)\s+recorded\s+on\s+({month_pattern})\s+(\d{{1,2}}),?\s+(\d{{4}})"
+    for match in re.finditer(pattern,extract):
+        positions=[int(x) for x in re.findall(r"\d+",match.group(1))]
+        try:
+            from datetime import datetime
+            date=datetime.strptime(f"{match.group(2)} {match.group(3)} {match.group(4)}","%B %d %Y").date().isoformat()
+        except ValueError:
+            continue
+        for position in positions:
+            dates[position]=date
+    return dates
+
+
 def apply_wikipedia(track,extract,url):
-    # Keep an album-level roster as a lead, but do not silently copy it to
-    # every recording: session lineups and substitutions can vary by track.
-    m=re.search(r"(?is)(?:^|\n)Personnel\s*\n(.*?)(?=\n\n[A-Z][^\n]{1,70}\n|\Z)",extract)
-    if m:
-        leads=[]
-        for line in m.group(1).splitlines():
-            line=line.strip(" *•\t")
-            credit=re.match(r"^(.{2,70}?)\s+[–—-]\s+(.{2,60})$",line)
-            if credit:
-                leads.append({"name":credit.group(1).strip(),"instrument":credit.group(2).strip()})
-        if leads:
-            track["album_personnel_leads"]=leads
-            track["sources"].append({"field":"album_personnel_lead","source":"Wikipedia album personnel section","url":url,"locator":"Personnel; retained as lead, not assigned to track"})
-    if not track.get("recording_date") or track.get("recording_date")=="not found yet":
-        m=re.search(r"(?i)recorded(?: at [^\n,;]+)?(?:,?\s+)?(?:on\s+)?((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4}|\d{4})",extract)
-        if m:
-            track["album_recording_date_lead"]=m.group(1)
-            track["sources"].append({"field":"album_recording_date_lead","source":"Wikipedia album-level recording note","url":url,"note":"Not assigned as a track date because the page does not map the date to this individual recording."})
+    """Apply track-indexed article credits and session dates with provenance."""
+    position=int(track.get("position") or 0)
+    by_track=_wikipedia_personnel_by_track(extract)
+    leads=by_track.get(position,{})
+    if leads:
+        existing={norm(x.get("name","")):x for x in track.setdefault("personnel",[])}
+        for key,lead in leads.items():
+            if key in existing:
+                row=existing[key]
+                row["instruments"]=list(dict.fromkeys((row.get("instruments") or [])+lead["instruments"]))
+                row.setdefault("credit_sources",[]).append("Wikipedia")
+            else:
+                track["personnel"].append({**lead,"mbid":None})
+        track.setdefault("sources",[]).append({"field":"personnel","source":"Wikipedia track-indexed personnel section","url":url,"locator":f"Personnel; track {position}"})
+    elif by_track.get(0):
+        track["album_personnel_leads"]=[{"name":row["name"],"instrument":", ".join(row["instruments"])} for row in by_track[0].values()]
+    date=_wikipedia_track_dates(extract).get(position)
+    if date and (not track.get("recording_date") or track.get("recording_date")=="not found yet"):
+        track["recording_date"]=date
+        track.setdefault("sources",[]).append({"field":"recording_date","source":"Wikipedia track-indexed recording note","url":url,"locator":f"track {position}"})
+    if not date and (not track.get("recording_date") or track.get("recording_date")=="not found yet"):
+        album_date=re.search(r"(?i)recorded(?: at [^\n,;]+)?(?:,?\s+)?(?:on\s+)?((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4}|\d{4})",extract)
+        if album_date:
+            track["album_recording_date_lead"]=album_date.group(1)
+    return track
 
 class _PageText(HTMLParser):
     def __init__(self):
@@ -229,11 +281,42 @@ def enrich_missing(album,report):
         report["attempts"].append({"source":"Discogs","field":"required metadata","outcome":"checked" if discogs else "unavailable","url":url,"note":error})
         if discogs:
             for track in report["tracks"]: apply_discogs(track,discogs,url)
-    if any(missing(t) for t in report["tracks"]):
+    # Wikipedia is a routine cross-check, not only a last-resort fallback:
+    # track-indexed session credits often complement MusicBrainz recording relations.
+    extract=url=title=None
+    wikipedia_url=album.get("wikipedia_url")
+    if wikipedia_url:
+        try:
+            page_title=unquote(wikipedia_url.split("/wiki/",1)[-1]).replace("_"," ")
+            response=requests.get("https://en.wikipedia.org/w/api.php",params={
+                "action":"query","prop":"extracts","explaintext":1,"titles":page_title,"format":"json"
+            },headers={"User-Agent":UA},timeout=20)
+            response.raise_for_status()
+            pages=response.json().get("query",{}).get("pages",{})
+            extract=next(iter(pages.values())).get("extract","") if pages else ""
+            url=wikipedia_url
+            title=page_title
+        except Exception as exc:
+            report["attempts"].append({"source":"Wikipedia","field":"metadata cross-check","outcome":"unavailable","url":wikipedia_url,"note":str(exc)})
+    else:
         extract,url,title=wikipedia_lookup(album)
-        report["attempts"].append({"source":"Wikipedia","field":"required metadata","outcome":"checked" if extract else "no album page found","url":url,"note":title})
-        if extract:
-            for track in report["tracks"]: apply_wikipedia(track,extract,url)
+    report["attempts"].append({"source":"Wikipedia","field":"track-indexed personnel and session dates","outcome":"checked" if extract else "no album page found","url":url,"note":title})
+    if extract:
+        for track in report["tracks"]:
+            apply_wikipedia(track,extract,url)
+        metadata=report.setdefault("album_metadata",{})
+        metadata["wikipedia_source_url"]=url
+        for field,pattern in {
+            "recorded":r"(?im)^\s*Recorded\s+(.+?)\s*$",
+            "studio":r"(?im)^\s*Studio\s+(.+?)\s*$",
+            "label":r"(?im)^\s*Label\s+(.+?)\s*$",
+            "producer":r"(?im)^\s*Producer\s+(.+?)\s*$",
+            "genre":r"(?im)^\s*Genres?\s+(.+?)\s*$",
+        }.items():
+            found=re.search(pattern,extract)
+            if found:
+                metadata[field]=found.group(1).strip()
+
     if album.get("official_metadata_url"):
         ok,note=apply_official_session_guide(album,report)
         if not ok:
