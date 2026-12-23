@@ -52,7 +52,7 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
     else:
         match = VARIANT_RE.search(raw)
         if match:
-            variant, raw = match.group(1), raw[:match.start()].strip()
+            variant, raw = norm(match.group(1)), raw[:match.start()].strip()
     return norm(raw), variant
 
 
