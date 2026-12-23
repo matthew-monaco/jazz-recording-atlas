@@ -21,6 +21,7 @@ def validate(report):
     if duplicates:
         errors.append(f"{len(duplicates)} possible duplicate recording(s) need identity reconciliation before publication.")
     seen=[]
+    require_recording_date=bool((report.get("album") or {}).get("require_recording_date"))
     for i,t in enumerate(tracks,1):
         for field in REQUIRED:
             value=t.get(field)
