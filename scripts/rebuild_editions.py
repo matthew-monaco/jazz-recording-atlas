@@ -67,6 +67,7 @@ def browse_release_group(mb,group_id):
     offset=0
     all_releases=[]
     while True:
+        print(f"[stage:edition_history] Fetching release-group page at offset {offset}", flush=True)
         payload=mb.get("/release",{
             "release-group":group_id,"limit":100,"offset":offset,
             "inc":"recordings+artist-credits+labels+media+isrcs+recording-level-rels+work-rels+work-level-rels+artist-rels+url-rels"
@@ -75,6 +76,7 @@ def browse_release_group(mb,group_id):
         if not batch: break
         all_releases.extend(batch)
         offset+=len(batch)
+        print(f"[stage:edition_history] Retrieved {len(batch)} releases ({offset} total)", flush=True)
         if offset>=int(payload.get("release-count",offset)): break
     return all_releases
 
@@ -152,7 +154,11 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
     excluded_map={}
     pending_mix_appearances={}
     qualifying=0
-    for release in sorted(releases,key=lambda x:x.get("date") or "9999"):
+    ordered_releases=sorted(releases,key=lambda x:x.get("date") or "9999")
+    print(f"[stage:edition_history] Reviewing {len(ordered_releases)} release editions", flush=True)
+    for release_index, release in enumerate(ordered_releases,1):
+        if release_index==1 or release_index%10==0:
+            print(f"[stage:edition_history] Edition {release_index}/{len(ordered_releases)}: {release.get('title')}", flush=True)
         if release.get("id")==original_release_id: continue
         date=release.get("date") or ""
         year=date[:4] if len(date)>=4 else None
