@@ -62,7 +62,10 @@ Certifications
         self.assertIn("Booker Ervin",first_names)
         self.assertIn("Booker Ervin",second_names)
         self.assertNotIn("Willie Dennis",first_names)
-        self.assertIn("Willie Dennis",second_names)
+        third={"title":"Boogie Stop Shuffle","position":3,"personnel":[],"recording_date":"not found yet","sources":[]}
+        apply_wikipedia(third,extract,"https://en.wikipedia.org/wiki/Mingus_Ah_Um")
+        third_names={p["name"]:p["instruments"] for p in third["personnel"]}
+        self.assertIn("Willie Dennis",third_names)
 
     def test_wikipedia_track_session_note_maps_date_by_track_number(self):
         extract="Tracks 1, 6, 7, 8, 9 and 10 recorded on May 5, 1959; tracks 2, 3, 4, 5, 11 and 12 recorded on May 12, 1959."
@@ -81,7 +84,7 @@ Certifications
         class Response:
             def raise_for_status(self): pass
             def json(self):
-                return {"query":{"pages":{"123":{"extract":"Personnel\\nJohn Handy – alto saxophone (1), tenor saxophone (2)\\nBooker Ervin – tenor saxophone\\n\\nNotes\\nTracks 1 and 2 recorded on May 5, 1959."}}}}
+                return {"query":{"pages":{"123":{"extract":"Personnel\nJohn Handy – alto saxophone (1), tenor saxophone (2)\nBooker Ervin – tenor saxophone\n\nNotes\nTracks 1 and 2 recorded on May 5, 1959."}}}}
         track={"title":"Better Git It in Your Soul","position":1,"artist":"Charles Mingus",
                "primary_release_title":"Mingus Ah Um","earliest_release_year":"1959",
                "composer":[{"name":"Charles Mingus","life_dates":"1922-1979"}],
