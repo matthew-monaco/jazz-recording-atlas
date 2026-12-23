@@ -898,7 +898,11 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
     for disc_no, medium in enumerate(media,1):
         for pos, track_entry in enumerate(medium.get("tracks",[]) or [],1):
             rec = track_entry.get("recording") or {}
+            if rec.get("id") and str(rec["id"]) in completed_recordings:
+                print(f"[checkpoint] Reusing saved recording {pos}: {rec.get('title') or track_entry.get('title')}", flush=True)
+                continue
             title = track_entry.get("title") or rec.get("title") or ""
+            print(f"[stage:recording_metadata] Disc {disc_no}, track {pos}: {title}", flush=True)
             artist_credits = safe_artist_credit(rec.get("artist-credit")) or safe_artist_credit(track_entry.get("artist-credit")) or release_artist
             artist = flatten_credit(artist_credits)
             duration = rec.get("length") or track_entry.get("length")
@@ -968,6 +972,11 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                 dates = person_dates(person["name"],person.get("mbid"),people_cache,mb)
                 person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),"wikidata_id":dates.get("wikidata_id"),"life_dates":dates.get("life_dates"),"life_dates_source_url":dates.get("life_dates_source_url")})
             report["tracks"].append(track)
+            if rec.get("id"):
+                completed_recordings.add(str(rec["id"]))
+            print(f"[stage:recording_metadata] Saved {len(report['tracks'])} recording rows", flush=True)
+            if checkpoint:
+                checkpoint.save(report, "recording_metadata", people_cache)
             for field in ("title","artist","earliest_release_year","composer","duration_ms","personnel","spotify_track_id"):
                 value = track.get(field)
                 good = bool(value) and (field != "duration_ms" or int(value)>0) and (field != "spotify_track_id" or bool(SPOTIFY_ID_RE.fullmatch(str(value))))
