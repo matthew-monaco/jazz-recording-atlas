@@ -53,6 +53,12 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
         match = VARIANT_RE.search(raw)
         if match:
             variant, raw = norm(match.group(1)), raw[:match.start()].strip()
+    # MusicBrainz may title the same take "alternate take 4" while Spotify
+    # shortens it to "take 4". Canonicalize both labels before matching.
+    if variant:
+        take_match = re.search(r"(?:alternate\\s+)?take\\s*#?\\s*(\\d+[a-z]?)", variant, re.I)
+        if take_match:
+            variant = "take " + take_match.group(1).casefold()
     return norm(raw), variant
 
 
