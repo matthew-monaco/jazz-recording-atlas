@@ -63,6 +63,17 @@ class ExportRebuildCatalogTests(unittest.TestCase):
         data["tracks"][0]["flags"]=["not-a-real-flag"]
         self.assertTrue(any("invalid track flags" in x for x in validate_report(data)))
 
+    def test_normalizes_nested_instrument_entities_for_personnel(self):
+        data=report()
+        data["tracks"][0]["personnel"]=[
+            {"name":"Miles Davis","life_dates":"1926-1991","instruments":[
+                {"instrument":{"id":"x","name":"trumpet"}},
+                {"name":{"name":"flugelhorn"}},
+                {"label":"trumpet"}]}
+        ]
+        catalog=build_catalog([data])
+        self.assertEqual(catalog["recordings"][0]["personnel"][0]["instruments"],["trumpet","flugelhorn"])
+
     def test_rejects_people_without_life_dates(self):
         data=report()
         data["tracks"][0]["personnel"][0]["life_dates"]=None

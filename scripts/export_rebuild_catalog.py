@@ -21,9 +21,25 @@ def text(value: Any) -> str:
     return str(value).strip()
 
 
+def instrument_names(value: Any) -> list[str]:
+    """Extract display names from string, list, or nested instrument entities."""
+    if isinstance(value, str):
+        return [value.strip()] if value.strip() else []
+    if isinstance(value, list):
+        return list(dict.fromkeys(name for item in value for name in instrument_names(item)))
+    if not isinstance(value, dict):
+        return []
+    names = []
+    for key in ("name", "label", "title", "display_name", "instrument", "instrument_name", "type"):
+        names.extend(instrument_names(value.get(key)))
+    return list(dict.fromkeys(name for name in names if name))
+
+
 def people(values: Any, personnel: bool = False) -> list[dict[str, Any]] | str:
     if isinstance(values, str):
         return values.strip()
+    if isinstance(values, dict):
+        values = [values]
     out = []
     for item in values or []:
         if isinstance(item, str):
@@ -37,7 +53,7 @@ def people(values: Any, personnel: bool = False) -> list[dict[str, Any]] | str:
             "lifeDates": text(item.get("life_dates")) or None,
             "wikidataId": item.get("wikidata_id"),
             "musicbrainzId": item.get("mbid"),
-            "instruments": [text(x) for x in instruments if text(x)] if personnel else [],
+            "instruments": instrument_names(instruments) if personnel else [],
         })
     return out
 
