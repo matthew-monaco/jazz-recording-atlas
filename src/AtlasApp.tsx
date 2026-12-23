@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import catalogJson from "./atlas-catalog.json";
 import "./atlas.css";
 
-type Person = { name: string; lifeDates?: string | null; instruments?: string[] };
+type Person = { name: string; lifeDates?: string | null; instruments?: unknown };
 type Appearance = { title: string; date?: string; year: string; format?: string | null };
 type Recording = {
   id: string; title: string; compositionKey: string; variantLabel?: string | null;
@@ -35,7 +35,7 @@ function instrumentNames(value: unknown): string[] {
     if (typeof item === "string") return item.trim() ? [item.trim()] : [];
     if (!item || typeof item !== "object") return [];
     const candidate = item as Record<string, unknown>;
-    const name = [candidate.name, candidate.name?.toString?.(), candidate.instrument, candidate.label, candidate.type]
+    const name = [candidate.name, candidate.instrument, candidate.label, candidate.type]
       .find((part) => typeof part === "string" && part.trim());
     return typeof name === "string" ? [name.trim()] : [];
   });
@@ -79,7 +79,7 @@ function matchesFilter(recording: Recording, filter: Filter | null): boolean {
     case "releaseYear": return recording.earliestReleaseYear.toLocaleLowerCase() === value;
     case "duration": return String(recording.durationMs) === value;
     case "recordingDate": return recording.recordingDate.toLocaleLowerCase() === value;
-    case "instrument": return peopleList(recording.personnel).some((person) => (person.instruments || []).some((instrument) => instrument.toLocaleLowerCase() === value));
+    case "instrument": return peopleList(recording.personnel).some((person) => instrumentNames(person.instruments).some((instrument) => instrument.toLocaleLowerCase() === value));
     case "appearance": return recording.releaseAppearances.some((appearance) => (appearance.title + ", " + appearance.year).toLocaleLowerCase() === value);
     case "producer": return displayCredit(recording.producer).toLocaleLowerCase() === value;
     case "label": return displayCredit(recording.label).toLocaleLowerCase() === value;
