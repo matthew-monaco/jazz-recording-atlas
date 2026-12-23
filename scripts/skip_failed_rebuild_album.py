@@ -31,6 +31,10 @@ def skip_failed_album(queue: dict[str, Any], state: dict[str, Any], current_albu
         index += 1
     state["next_album_index"] = index
 
+    if state.get("queue_paused"):
+        state.pop("blocked_next_album", None)
+        return state, None
+
     if index >= len(ids):
         state.pop("blocked_next_album", None)
         return state, None
