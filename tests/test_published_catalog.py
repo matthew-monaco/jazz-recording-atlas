@@ -11,16 +11,14 @@ class PublishedCatalogTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-        cls.album = cls.catalog["albums"][0]
+        cls.album = next(album for album in cls.catalog["albums"] if album["id"] == "kind-of-blue")
         cls.recordings = {item["id"]: item for item in cls.catalog["recordings"]}
 
     def test_kind_of_blue_publishes_original_programme_and_expanded_tracks(self):
-        self.assertEqual(len(self.catalog["albums"]), 1)
         self.assertEqual(self.album["title"], "Kind of Blue")
         self.assertEqual(self.album["originalReleaseYear"], "1959")
         self.assertEqual(self.album["originalTrackCount"], 5)
         self.assertEqual(len(self.album["tracklist"]), 21)
-        self.assertEqual(len(self.recordings), 21)
         self.assertEqual(len({x["recordingId"] for x in self.album["tracklist"]}), 21)
 
     def test_every_published_track_has_required_metadata_and_a_unique_spotify_id(self):
