@@ -139,8 +139,13 @@ jobs:
         if: github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'cancelled')
         env:
           RESEARCH_RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          python scripts/skip_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID"
+          # Resolve the failed album from the exact commit that launched that run.
+          # The live dispatch file may already point at the next album.
+          git show "$RUN_HEAD_SHA:data/rebuild/dispatch.json" > "$RUNNER_TEMP/failed-dispatch.json"
+          ALBUM_ID="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["album_id"])' "$RUNNER_TEMP/failed-dispatch.json")"
+          python scripts/skip_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data/rebuild/
