@@ -1,0 +1,44 @@
+import unittest
+from scripts.advance_rebuild_queue import advance_queue
+from scripts.resolve_rebuild_request import resolve_request
+
+class RebuildQueueAutomationTests(unittest.TestCase):
+    def setUp(self):
+        self.queue={"albums":[{"id":"kind-of-blue"},{"id":"time-out"},{"id":"blue-train"},{"id":"giant-steps"}]}
+        self.state={"next_album_index":2,"completed":["kind-of-blue","time-out"],"failed":[]}
+
+    def test_dispatch_can_opt_into_auto_advance(self):
+        r=resolve_request(self.queue,self.state,{"album_id":"blue-train","publish_to_site":True,"auto_advance":True})
+        self.assertEqual(r,{"album_id":"blue-train","publish_to_site":True,"auto_advance":True,"skip":False})
+
+    def test_missing_dispatch_uses_next_pending_album(self):
+        self.assertEqual(resolve_request(self.queue,self.state)["album_id"],"blue-train")
+
+    def test_manual_dispatch_can_choose_next_and_enable_auto_advance(self):
+        r=resolve_request(self.queue,self.state,event_name="workflow_dispatch",inputs={"auto_advance":"true"})
+        self.assertEqual(r["album_id"],"blue-train"); self.assertTrue(r["auto_advance"])
+
+    def test_exhausted_queue_is_a_clean_skip(self):
+        state={"next_album_index":4,"completed":["kind-of-blue","time-out","blue-train","giant-steps"]}
+        self.assertTrue(resolve_request(self.queue,state)["skip"])
+
+    def test_unknown_dispatch_id_is_rejected(self):
+        with self.assertRaises(ValueError): resolve_request(self.queue,self.state,{"album_id":"missing"})
+
+    def test_advance_dispatches_next_only_after_success(self):
+        state,dispatch=advance_queue(self.queue,dict(self.state),"blue-train")
+        self.assertEqual(state["completed"],["kind-of-blue","time-out","blue-train"])
+        self.assertEqual(state["next_album_index"],3); self.assertEqual(dispatch["album_id"],"giant-steps")
+        self.assertTrue(dispatch["auto_advance"])
+
+    def test_advance_is_idempotent(self):
+        state,dispatch=advance_queue(self.queue,dict(self.state),"blue-train")
+        state2,dispatch2=advance_queue(self.queue,state,"blue-train")
+        self.assertEqual(state2,state); self.assertEqual(dispatch2,dispatch)
+
+    def test_final_album_exhausts_queue(self):
+        state={"next_album_index":3,"completed":["kind-of-blue","time-out","blue-train"],"failed":[]}
+        state,dispatch=advance_queue(self.queue,state,"giant-steps")
+        self.assertIsNone(dispatch); self.assertEqual(state["next_album_index"],4)
+
+if __name__ == "__main__": unittest.main()
