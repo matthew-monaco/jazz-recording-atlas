@@ -12,7 +12,8 @@ type Recording = {
   releaseAppearances: Appearance[]; producer?: unknown; label?: unknown; isrcs?: string[];
   sources?: { field?: string; source?: string; url?: string; locator?: string }[];
 };
-type AlbumTrack = { recordingId: string; position: number; isBonus: boolean; fromReleaseLabel?: string | null };
+type RecordingFlag = "incomplete" | "false_start" | "spoken_intro";
+type AlbumTrack = { recordingId: string; position: number; isBonus: boolean; fromReleaseLabel?: string | null; flags?: RecordingFlag[] };
 type Album = {
   id: string; title: string; artist: string; originalReleaseDate: string; originalReleaseYear: string;
   originalTrackCount: number; tracklist: AlbumTrack[]; sourceUrl?: string | null;
@@ -27,6 +28,20 @@ function peopleList(value: Person[] | string | undefined): Person[] {
   if (Array.isArray(value)) return value;
   if (typeof value === "string" && value.trim() && value.toLocaleLowerCase() !== "not found yet") return [{ name: value }];
   return [];
+}
+function instrumentNames(value: unknown): string[] {
+  if (!Array.isArray(value)) return typeof value === "string" && value.trim() ? [value.trim()] : [];
+  return value.flatMap((item) => {
+    if (typeof item === "string") return item.trim() ? [item.trim()] : [];
+    if (!item || typeof item !== "object") return [];
+    const candidate = item as Record<string, unknown>;
+    const name = [candidate.name, candidate.name?.toString?.(), candidate.instrument, candidate.label, candidate.type]
+      .find((part) => typeof part === "string" && part.trim());
+    return typeof name === "string" ? [name.trim()] : [];
+  });
+}
+function flagLabel(flag: RecordingFlag): string {
+  return flag === "false_start" ? "False start" : flag === "spoken_intro" ? "Spoken introduction" : "Incomplete";
 }
 function artistList(recording: Recording): string[] {
   return recording.artistNames && recording.artistNames.length ? recording.artistNames : recording.artist ? [recording.artist] : [];
@@ -92,14 +107,16 @@ function displayCredit(value: unknown): string {
 export default function AtlasApp() {
   const [query, setQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState<Filter | null>(null);
+  const [showFlagged, setShowFlagged] = useState(false);
+  const [player, setPlayer] = useState<Recording | null>(null);
   const visibleAlbums = useMemo(() => catalog.albums.map((album) => {
     const visibleTracks = album.tracklist.flatMap((entry) => {
       const recording = recordingsById.get(entry.recordingId);
-      if (!recording || !matchesFilter(recording, activeFilter) || !matchesSearch(recording, album, query.trim())) return [];
+      if (!recording || (!showFlagged && (entry.flags?.length ?? 0) > 0) || !matchesFilter(recording, activeFilter) || !matchesSearch(recording, album, query.trim())) return [];
       return [{ entry, recording }];
     });
     return { album, visibleTracks };
-  }).filter((item) => item.visibleTracks.length > 0), [query, activeFilter]);
+  }).filter((item) => item.visibleTracks.length > 0), [query, activeFilter, showFlagged]);
   const setFilter = (filter: Filter) => { setActiveFilter(filter); setQuery(""); };
 
   return (
@@ -120,6 +137,7 @@ export default function AtlasApp() {
         {(query || activeFilter) && <button className="atlas-clear" type="button"
           onClick={() => { setQuery(""); setActiveFilter(null); }}>Clear filter</button>}
         {activeFilter && <span className="atlas-filter-state">Filtered by {activeFilter.kind}: {activeFilter.value}</span>}
+        <label className="atlas-toggle"><input type="checkbox" checked={showFlagged} onChange={(event) => setShowFlagged(event.target.checked)} /> Show incomplete / non-standard tracks</label>
       </section>
 
       {visibleAlbums.length === 0 && <p className="atlas-empty">No recordings match this search.</p>}
@@ -147,6 +165,7 @@ export default function AtlasApp() {
                     <FilterLink label={recording.title} kind="song"
                       value={recording.compositionKey || recording.title} onFilter={setFilter} />
                     {entry.isBonus && entry.fromReleaseLabel && <span className="atlas-edition-bubble">{entry.fromReleaseLabel}</span>}
+                    {entry.flags?.map((flag) => <span className="atlas-flag-bubble" key={flag}>{flagLabel(flag)}</span>)}
                   </div>
                   <a className="atlas-play" href={"https://open.spotify.com/track/" + recording.spotifyTrackId}
                     target="_blank" rel="noreferrer" aria-label={"Play " + recording.title + " on Spotify"}>
