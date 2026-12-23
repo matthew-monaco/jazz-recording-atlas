@@ -6,11 +6,13 @@
     "musicbrainz_release_group_id": "495c22f5-90b3-3e87-8be1-2c55aef3ed82",
     "musicbrainz_release_id": "12c3ef02-0b5d-3350-968c-0af67a329ae0",
     "expected_original_tracks": 5,
-    "notes": "Original 1958 Blue Note mono BLP 1595 programme; five tracks. Verify exact original/stereo and mono programme; keep later six-track reissues and bonus material distinct.",
+    "notes": "Original 1958 Blue Note mono BLP 1595 programme; five tracks. Verify exact original/stereo and mono programme; keep later six-track reissues and bonus material distinct. Spotify fallback pinned to the verified six-track Rudy Van Gelder Edition album embed; match the five original performances by title, artist, duration and position, and do not add the sixth bonus track to the original programme.",
     "source_urls": [
       "https://musicbrainz.org/release-group/495c22f5-90b3-3e87-8be1-2c55aef3ed82",
-      "https://musicbrainz.org/release/12c3ef02-0b5d-3350-968c-0af67a329ae0"
-    ]
+      "https://musicbrainz.org/release/12c3ef02-0b5d-3350-968c-0af67a329ae0",
+      "https://open.spotify.com/album/3Wu0chxAm4GxSeRnIIf2Om"
+    ],
+    "spotify_album_id": "3Wu0chxAm4GxSeRnIIf2Om"
   },
   "musicbrainz_release_id": "12c3ef02-0b5d-3350-968c-0af67a329ae0",
   "original_release": {
@@ -20,7 +22,7 @@
     "artist": "Cannonball Adderley",
     "release_group_id": "495c22f5-90b3-3e87-8be1-2c55aef3ed82"
   },
-  "research_started": "2026-12-23T17:07:15.163489+00:00",
+  "research_started": "2026-12-23T17:54:28.950912+00:00",
   "tracks": [
     {
       "title": "Autumn Leaves",
@@ -135,7 +137,7 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": null,
+      "spotify_track_id": "0X5DcGkbxCXSadgj01ZXd7",
       "release_appearances": [
         {
           "title": "Somethin’ Else",
@@ -478,13 +480,14 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "18bf6f3f-6f40-44c9-9973-c2cc878ca394"
+        },
+        {
+          "field": "spotify_track_id",
+          "source": "Spotify album embed",
+          "url": "https://open.spotify.com/track/0X5DcGkbxCXSadgj01ZXd7",
+          "locator": "release 12c3ef02-0b5d-3350-968c-0af67a329ae0, position 1"
         }
-      ],
-      "spotify_search": {
-        "strategy": "hierarchical",
-        "status": "search_error",
-        "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.spotify.com/v1/search?q=track%3A%22Autumn+Leaves%22+artist%3A%22Cannonball+Adderley%22&type=track&limit=10"
-      }
+      ]
     },
     {
       "title": "Love for Sale",
@@ -601,7 +604,7 @@
       "isrcs": [
         "DGA072155083"
       ],
-      "spotify_track_id": null,
+      "spotify_track_id": "16Po3i2Kcsy74jz0lp6fdJ",
       "release_appearances": [
         {
           "title": "Somethin’ Else",
@@ -950,6 +953,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "e0792f7b-0316-4cd6-890f-edb8ce0f0798"
+        },
+        {
+          "field": "spotify_track_id",
+          "source": "Spotify album embed",
+          "url": "https://open.spotify.com/track/16Po3i2Kcsy74jz0lp6fdJ",
+          "locator": "release 12c3ef02-0b5d-3350-968c-0af67a329ae0, position 2"
         }
       ]
     },
@@ -1055,7 +1064,7 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": null,
+      "spotify_track_id": "1iXpq6uyves7dVGJ4MwGYr",
       "release_appearances": [
         {
           "title": "Somethin’ Else",
@@ -1392,6 +1401,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "e8b9323f-d5b4-47b0-9280-7db12ba4e9c8"
+        },
+        {
+          "field": "spotify_track_id",
+          "source": "Spotify album embed",
+          "url": "https://open.spotify.com/track/1iXpq6uyves7dVGJ4MwGYr",
+          "locator": "release 12c3ef02-0b5d-3350-968c-0af67a329ae0, position 3"
         }
       ]
     },
@@ -1497,7 +1512,7 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": null,
+      "spotify_track_id": "4f0D7T8yswXUJ62AKLoMtS",
       "release_appearances": [
         {
           "title": "Somethin’ Else",
@@ -1834,6 +1849,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "17d169ac-4625-45fc-9adf-9bca2c8e2e4a"
+        },
+        {
+          "field": "spotify_track_id",
+          "source": "Spotify album embed",
+          "url": "https://open.spotify.com/track/4f0D7T8yswXUJ62AKLoMtS",
+          "locator": "release 12c3ef02-0b5d-3350-968c-0af67a329ae0, position 4"
         }
       ]
     },
@@ -1937,7 +1958,7 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": null,
+      "spotify_track_id": "5DDx7lVobjWfLyvRDtW7BX",
       "release_appearances": [
         {
           "title": "Somethin’ Else",
@@ -2280,6 +2301,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "5f0c9cbf-44d4-4b2e-8d26-4f1904263e8d"
+        },
+        {
+          "field": "spotify_track_id",
+          "source": "Spotify album embed",
+          "url": "https://open.spotify.com/track/5DDx7lVobjWfLyvRDtW7BX",
+          "locator": "release 12c3ef02-0b5d-3350-968c-0af67a329ae0, position 5"
         }
       ]
     }
@@ -2292,49 +2319,15 @@
       "note": "Set GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX to enable one 60-second query per missing field."
     },
     {
-      "source": "MusicBrainz URL relationships",
+      "source": "Spotify album embed",
       "field": "spotify_track_id",
-      "outcome": "no Spotify album URL relationship",
-      "url": "https://musicbrainz.org/release/12c3ef02-0b5d-3350-968c-0af67a329ae0",
-      "note": null,
-      "checked_at": "2026-12-23T17:07:29.577043+00:00"
-    },
-    {
-      "source": "Spotify Web API search",
-      "field": "spotify_track_id",
-      "outcome": "unavailable",
-      "url": "https://api.spotify.com/v1/search",
-      "note": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.spotify.com/v1/search?q=track%3A%22Autumn+Leaves%22+artist%3A%22Cannonball+Adderley%22&type=track&limit=10",
-      "checked_at": "2026-12-23T17:09:00.246378+00:00"
+      "outcome": "album embed retrieved",
+      "url": "https://open.spotify.com/album/3Wu0chxAm4GxSeRnIIf2Om",
+      "note": "6 embedded tracks from MusicBrainz release 12c3ef02-0b5d-3350-968c-0af67a329ae0",
+      "checked_at": "2026-12-23T17:54:41.651929+00:00"
     }
   ],
-  "missing": [
-    {
-      "track": "Autumn Leaves",
-      "field": "spotify_track_id",
-      "reason": "not found in the album-level Spotify lookup"
-    },
-    {
-      "track": "Love for Sale",
-      "field": "spotify_track_id",
-      "reason": "not found in the album-level Spotify lookup"
-    },
-    {
-      "track": "Somethin’ Else",
-      "field": "spotify_track_id",
-      "reason": "not found in the album-level Spotify lookup"
-    },
-    {
-      "track": "One for Daddy‐O",
-      "field": "spotify_track_id",
-      "reason": "not found in the album-level Spotify lookup"
-    },
-    {
-      "track": "Dancing in the Dark",
-      "field": "spotify_track_id",
-      "reason": "not found in the album-level Spotify lookup"
-    }
-  ],
+  "missing": [],
   "sources": {
     "musicbrainz_release": "12c3ef02-0b5d-3350-968c-0af67a329ae0"
   },
@@ -2349,6 +2342,6 @@
     "merged_duplicate_candidates": []
   },
   "google_leads": [],
-  "publication_ready": false,
-  "research_finished": "2026-12-23T17:09:00.246996+00:00"
+  "publication_ready": true,
+  "research_finished": "2026-12-23T17:54:41.652453+00:00"
 }
