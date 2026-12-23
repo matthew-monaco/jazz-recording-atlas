@@ -655,8 +655,18 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
         report["release_history"]={"release_count":0,"curated_edition_ids":[],"bonus_track_candidates":[],"duplicate_candidates":[]}
     from scripts.rebuild_sources import enrich_missing
     report = enrich_missing(album, report)
+    for track in report["tracks"]:
+        for person in track.get("personnel",[]) + track.get("composer",[]) + track.get("lyricist",[]):
+            if norm(person.get("name","")) in {"traditional","anonymous","unknown"}:
+                continue
+            dates=person_dates(person["name"],person.get("mbid"),people_cache,mb)
+            person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),
+                           "wikidata_id":dates.get("wikidata_id"),"life_dates":dates.get("life_dates")})
+            if not person.get("life_dates"):
+                report["missing"].append({"track":track.get("title"),"field":"person_life_dates",
+                    "reason":"No unambiguous birth/death year found for "+person["name"]})
     metadata_fields=set(REQUIRED_METADATA)
-    metadata_gaps=[m for m in report["missing"] if m.get("field") in metadata_fields or m.get("field")=="original_track_count"]
+    metadata_gaps=[m for m in report["missing"] if m.get("field") in metadata_fields or m.get("field") in {"original_track_count","person_life_dates"}]
     if not metadata_gaps and any(not t.get("spotify_track_id") for t in report["tracks"]):
         spotify_embeds={}
         release_ids=[release.get("id")]+list(album.get("edition_release_ids",[]))
@@ -698,16 +708,6 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
     for track in report["tracks"]:
         if not track.get("spotify_track_id") or not SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id"))):
             report["missing"].append({"track":track.get("title"),"field":"spotify_track_id","reason":"not found in the album-level Spotify lookup"})
-    for track in report["tracks"]:
-        for person in track.get("personnel",[]) + track.get("composer",[]) + track.get("lyricist",[]):
-            if norm(person.get("name","")) in {"traditional","anonymous","unknown"}:
-                continue
-            dates=person_dates(person["name"],person.get("mbid"),people_cache,mb)
-            person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),
-                           "wikidata_id":dates.get("wikidata_id"),"life_dates":dates.get("life_dates")})
-            if not person.get("life_dates"):
-                report["missing"].append({"track":track.get("title"),"field":"person_life_dates",
-                    "reason":"No unambiguous birth/death year found for "+person["name"]})
     report["publication_ready"]=not report["missing"]
     report["research_finished"] = datetime.now(timezone.utc).isoformat()
     report["publication_ready"] = report["publication_ready"]
