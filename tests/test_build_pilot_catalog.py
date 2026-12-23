@@ -62,6 +62,61 @@ class FakeClient:
 
 class PilotCatalogTests(unittest.TestCase):
 
+    def test_external_original_issue_metadata_fills_missing_fields_but_never_overrides_conflicts(self):
+        album = {
+            "original_release": {
+                "release_year": 1957, "country": "US", "label": "Contemporary",
+                "catalog_number": "C 3532", "format": '12" Vinyl',
+            },
+            "original_release_evidence": {
+                "source_id": "musicbrainz-contemporary-label",
+                "source_name": "MusicBrainz Contemporary label discography",
+                "source_type": "database",
+                "source_url": "https://musicbrainz.org/label/a702ae5b-d3c5-48dc-88ff-68c4670d3a77",
+                "source_locator": "Meets The Rhythm Section (mono), US 1957, C 3532",
+            },
+        }
+        missing_fields = {"date": None, "country": None, "label-info": [], "media": []}
+        self.assertTrue(original_release_external_metadata_is_documented(album, missing_fields))
+        conflicting_catalog = {
+            **missing_fields,
+            "label-info": [{"label": {"name": "Contemporary"}, "catalog-number": "C 3531"}],
+        }
+        self.assertFalse(original_release_external_metadata_is_documented(album, conflicting_catalog))
+        incomplete_evidence = {**album, "original_release_evidence": {"source_url": "https://example.org"}}
+        self.assertFalse(original_release_external_metadata_is_documented(incomplete_evidence, missing_fields))
+
+    def test_pinned_original_release_accepts_sourced_issue_metadata_when_mb_omits_it(self):
+        album = {
+            "album": "Art Pepper Meets the Rhythm Section",
+            "artist": "Art Pepper",
+            "release_year": 1957,
+            "musicbrainz_release_id": "pinned",
+            "musicbrainz_release_is_original": True,
+            "musicbrainz_release_title_aliases": ["Meets The Rhythm Section (mono)"],
+            "original_release": {
+                "release_year": 1957, "country": "US", "label": "Contemporary",
+                "catalog_number": "C 3532", "format": '12" Vinyl',
+            },
+            "original_release_evidence": {
+                "source_id": "musicbrainz-contemporary-label",
+                "source_name": "MusicBrainz Contemporary label discography",
+                "source_type": "database",
+                "source_url": "https://musicbrainz.org/label/a702ae5b-d3c5-48dc-88ff-68c4670d3a77",
+                "source_locator": "Meets The Rhythm Section (mono), US 1957, C 3532",
+            },
+            "tracks": ["You'd Be So Nice to Come Home To", "Red Pepper Blues"],
+        }
+        detail = {
+            "id": "pinned", "title": "Meets The Rhythm Section (mono)",
+            "artist-credit": [{"name": "Art Pepper"}],
+            "media": [{"tracks": [
+                {"position": 1, "title": "You'd Be So Nice to Come Home To"},
+                {"position": 2, "title": "Red Pepper Blues"},
+            ]}],
+        }
+        self.assertEqual(choose_release(FakeClient(detail), album)["id"], "pinned")
+
     def test_pinned_reissue_can_supply_tracklist_only_when_original_edition_is_documented(self):
         album = {
             "album": "Speak No Evil",
