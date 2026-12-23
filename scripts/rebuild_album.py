@@ -416,6 +416,78 @@ def match_spotify_album_track(track: dict[str, Any], candidates: list[dict[str, 
     return None
 
 
+def recording_date_from_relations(recording):
+    if not isinstance(recording,dict):
+        return None
+    for rel in recording.get("relations",[]) or []:
+        if not isinstance(rel,dict) or "recorded" not in (rel.get("type") or "").casefold():
+            continue
+        event=rel.get("event") or {}
+        if isinstance(event,dict):
+            date=event.get("date") or (event.get("life-span") or {}).get("begin")
+            if date:
+                return str(date)
+    return None
+
+
+def research_bonus_track(candidate, album, mb, people_cache):
+    recording=mb.recording(candidate["recording_mbid"])
+    for relation in recording.get("relations",[]) or []:
+        work_entity=relation.get("work") if isinstance(relation,dict) else None
+        if isinstance(work_entity,dict) and work_entity.get("id") and not work_entity.get("relations"):
+            try:
+                relation["work"]=mb.work(work_entity["id"])
+            except Exception:
+                pass
+    performers,composers,lyricists=relation_people(recording)
+    artist_credits=safe_artist_credit(recording.get("artist-credit"))
+    artist=flatten_credit(artist_credits) or candidate.get("artist") or album.get("artist")
+    title=candidate.get("title") or recording.get("title") or ""
+    duration=recording.get("length") or candidate.get("duration_ms")
+    raw_isrcs=recording.get("isrcs") or []
+    isrcs=[x if isinstance(x,str) else x.get("id") for x in raw_isrcs if isinstance(x,str) or isinstance(x,dict)]
+    isrcs=[x for x in isrcs if x]
+    releases=recording.get("releases") or []
+    appearances=[{"title":x.get("title"),"date":x.get("date"),"release_mbid":x.get("id")} for x in releases if x.get("title")]
+    appearances.extend(candidate.get("release_appearances",[]))
+    appearances.append({"title":candidate.get("first_release_title"),"date":candidate.get("first_release_date"),
+        "year":candidate.get("first_appearance_year"),"release_mbid":candidate.get("first_release_id")})
+    unique={}
+    for appearance in appearances:
+        key=appearance.get("release_mbid") or (appearance.get("title"),appearance.get("date"))
+        if key not in unique:
+            unique[key]=appearance
+    appearances=sorted(unique.values(),key=lambda x:x.get("date") or "9999")
+    dated=[x for x in appearances if x.get("date")]
+    primary=min(dated,key=lambda x:x["date"]) if dated else {
+        "title":candidate.get("first_release_title"),"date":candidate.get("first_release_date")}
+    earliest_date=primary.get("date") or candidate.get("first_release_date") or candidate.get("first_appearance_year")
+    composition_key,variant=normalize_song_title(title)
+    track={
+        "title":title,"position":candidate.get("spotify_position") or candidate.get("track_number") or 1,
+        "disc_number":candidate.get("disc_number") or 1,"composition_key":composition_key,"variant":variant,
+        "artist":artist,"artist_credits":artist_credits,"recording_mbid":candidate["recording_mbid"],
+        "duration_ms":int(duration) if duration else None,
+        "primary_release_title":primary.get("title") or candidate.get("first_release_title"),
+        "earliest_release_year":str(earliest_date)[:4] if earliest_date else None,
+        "recording_date":recording_date_from_relations(recording) or "not found yet",
+        "composer":composers,"lyricist":lyricists,"personnel":performers,"isrcs":isrcs,
+        "spotify_track_id":spotify_id_from_relations(recording),"release_appearances":appearances,
+        "is_bonus":True,"from_release_label":candidate.get("first_appearance_label"),
+        "first_appearance_year":candidate.get("first_appearance_year"),
+        "bonus_release_id":candidate.get("first_release_id"),
+        "sources":[
+            {"field":"title","source":"MusicBrainz","url":f'https://musicbrainz.org/recording/{candidate["recording_mbid"]}'},
+            {"field":"bonus_appearance","source":"MusicBrainz release edition","url":f'https://musicbrainz.org/release/{candidate.get("first_release_id")}'}
+        ]
+    }
+    for person in performers+composers+lyricists:
+        dates=person_dates(person["name"],person.get("mbid"),people_cache,mb)
+        person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),
+                       "wikidata_id":dates.get("wikidata_id"),"life_dates":dates.get("life_dates")})
+    return track
+
+
 def source_record(source: str, field: str, outcome: str, url: str | None = None, note: str | None = None) -> dict[str, Any]:
     return {"source":source,"field":field,"outcome":outcome,"url":url,"note":note,
             "checked_at":datetime.now(timezone.utc).isoformat()}
@@ -472,7 +544,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                 "artist":artist,"artist_credits":artist_credits,
                 "recording_mbid":rec.get("id"),"duration_ms":int(duration) if duration else None,
                 "earliest_release_year":(min([d for d in [first_album_date] + [x.get("date") for x in (recording.get("releases") or []) if x.get("date")] if d])[:4] if (first_album_date or (recording.get("releases") or [])) else None),
-                "recording_date":None,"composer":composers,"lyricist":lyricists,
+                "recording_date":recording_date_from_relations(rec) or recording_date_from_relations(recording) or "not found yet","composer":composers,"lyricist":lyricists,
                 "personnel":performers,"isrcs":isrcs,"spotify_track_id":spotify_id,
                 "release_appearances":[{"title":x.get("title"),"date":x.get("date"),"release_mbid":x.get("id")} for x in (recording.get("releases") or []) if x.get("title")] or [{"title":release.get("title"),"date":release_date,"release_mbid":release.get("id")}],
                 "sources":[{"field":"title","source":"MusicBrainz","url":f'https://musicbrainz.org/recording/{rec.get("id")}'}]
