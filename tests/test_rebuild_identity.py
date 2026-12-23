@@ -25,8 +25,18 @@ class RecordingIdentityTests(unittest.TestCase):
     def test_unknown_recording_date_does_not_authorize_merge(self):
         a,b=self.base(),self.base();a["recording_date"]=b["recording_date"]="not found yet"
         self.assertFalse(same_recording(a,b)[0])
-    def test_alternate_take_without_number_stays_separate(self):
-        a,b=self.base(),self.base();a["title"]="So What (alternate take)";b["title"]="So What (alternate take)"
+    def test_alternate_take_without_number_stays_separate_from_original(self):
+        a,b=self.base(),self.base();a["title"]="So What (alternate take)"
         self.assertFalse(same_recording(a,b)[0])
+    def test_same_alternate_take_with_different_mix_label_can_merge(self):
+        a,b=self.base(),self.base()
+        a["title"]="Flamenco Sketches (alternate take)"
+        b["title"]="Flamenco Sketches (alternate take, 5.0 mix)"
+        a["composition_key"]=b["composition_key"]="flamenco sketches"
+        a["recording_date"]=b["recording_date"]="1959-04-22"
+        a["artist"]=b["artist"]="Miles Davis"
+        a["personnel"]=b["personnel"]=[{"name":"Miles Davis","instruments":["trumpet"]}]
+        a["duration_ms"]=b["duration_ms"]=100000
+        self.assertTrue(same_recording(a,b)[0])
 
 if __name__=="__main__": unittest.main()
