@@ -560,6 +560,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                 good = bool(value) and (field != "duration_ms" or int(value)>0) and (field != "spotify_track_id" or bool(SPOTIFY_ID_RE.fullmatch(str(value))))
                 if not good:
                     report["missing"].append({"track":title,"field":field,"reason":"not found in MusicBrainz first pass"})
+    report["original_track_count"]=len(report["tracks"])
     group_id=(release.get("release-group") or {}).get("id") or album.get("musicbrainz_release_group_id")
     if group_id:
         from scripts.rebuild_editions import discover_release_history
@@ -569,24 +570,53 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
         for track in report["tracks"]:
             track["release_appearances"].extend(history["appearances"].get(track.get("recording_mbid"),[]))
             track["release_appearances"].sort(key=lambda x:x.get("date") or "9999")
+        for candidate in history["bonus_track_candidates"]:
+            try:
+                report["tracks"].append(research_bonus_track(candidate,album,mb,people_cache))
+            except Exception as exc:
+                report["attempts"].append(source_record("MusicBrainz","bonus_track_metadata","unavailable",note=f'{candidate.get("title")}: {exc}'))
     else:
-        report["release_history"]={"release_count":0,"bonus_track_candidates":[]}
+        report["release_history"]={"release_count":0,"curated_edition_ids":[],"bonus_track_candidates":[],"duplicate_candidates":[]}
     from scripts.rebuild_sources import enrich_missing
     report = enrich_missing(album, report)
     metadata_fields=set(REQUIRED_METADATA)
     metadata_gaps=[m for m in report["missing"] if m.get("field") in metadata_fields or m.get("field")=="original_track_count"]
     if not metadata_gaps and any(not t.get("spotify_track_id") for t in report["tracks"]):
-        if spotify_album:
+        spotify_embeds={}
+        release_ids=[release.get("id")]+list(album.get("edition_release_ids",[]))
+        for release_id in dict.fromkeys(x for x in release_ids if x):
             try:
-                spotify_candidates=fetch_spotify_album(spotify_album)
-                report["attempts"].append(source_record("Spotify album embed","spotify_track_id","album embed retrieved",f"https://open.spotify.com/album/{spotify_album}",f"{len(spotify_candidates)} embedded tracks"))
-                for track in report["tracks"]:
-                    if not track.get("spotify_track_id"):
-                        track["spotify_track_id"]=match_spotify_album_track(track,spotify_candidates,int(track.get("position") or 1))
+                release_obj=release if release_id==release.get("id") else mb.release(release_id)
+                album_spotify_id=spotify_album_id(release_obj)
+                if not album_spotify_id:
+                    report["attempts"].append(source_record("MusicBrainz URL relationships","spotify_track_id","no Spotify album URL relationship",f"https://musicbrainz.org/release/{release_id}"))
+                    continue
+                candidates=fetch_spotify_album(album_spotify_id)
+                spotify_embeds[release_id]=candidates
+                report["attempts"].append(source_record("Spotify album embed","spotify_track_id","album embed retrieved",f"https://open.spotify.com/album/{album_spotify_id}",f"{len(candidates)} embedded tracks from MusicBrainz release {release_id}"))
             except Exception as exc:
-                report["attempts"].append(source_record("Spotify album embed","spotify_track_id","unavailable",note=str(exc)))
-        else:
-            report["attempts"].append(source_record("MusicBrainz URL relationships","spotify_track_id","no Spotify album URL relationship"))
+                report["attempts"].append(source_record("Spotify album embed","spotify_track_id","unavailable",f"https://musicbrainz.org/release/{release_id}",str(exc)))
+        bonus_by_id={x.get("recording_mbid"):x for x in (report.get("release_history") or {}).get("bonus_track_candidates",[])}
+        for track in report["tracks"]:
+            if track.get("spotify_track_id"):
+                continue
+            if track.get("is_bonus"):
+                candidate=bonus_by_id.get(track.get("recording_mbid"),{})
+                appearances=sorted(candidate.get("release_appearances",[]),key=lambda x:x.get("date") or "9999")
+                for appearance in appearances:
+                    embed=spotify_embeds.get(appearance.get("release_id"))
+                    if not embed:
+                        continue
+                    track["spotify_track_id"]=match_spotify_album_track(track,embed,int(appearance.get("spotify_position") or track.get("position") or 1))
+                    if track.get("spotify_track_id"):
+                        track.setdefault("sources",[]).append({"field":"spotify_track_id","source":"Spotify album embed","url":f'https://open.spotify.com/track/{track["spotify_track_id"]}',"locator":f'edition release {appearance.get("release_id")}, position {appearance.get("spotify_position")}'})
+                        break
+            else:
+                embed=spotify_embeds.get(release.get("id"))
+                if embed:
+                    track["spotify_track_id"]=match_spotify_album_track(track,embed,int(track.get("position") or 1))
+                    if track.get("spotify_track_id"):
+                        track.setdefault("sources",[]).append({"field":"spotify_track_id","source":"Spotify album embed","url":f'https://open.spotify.com/track/{track["spotify_track_id"]}',"locator":f'original release position {track.get("position")}'})
     elif metadata_gaps:
         report["attempts"].append(source_record("Spotify album embed","spotify_track_id","not searched because required metadata is incomplete"))
     for track in report["tracks"]:
