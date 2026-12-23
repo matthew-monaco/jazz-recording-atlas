@@ -868,7 +868,7 @@ def apply_credit_overrides(album, report):
         add_people(track,"lyricist",lyricist_overrides.get(key), "Curated lyricist credits", album.get("lyricist_source_url"))
 
 
-def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[str, Any]:
+def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoint=None) -> dict[str, Any]:
     print(f"[research] Starting {album.get('title')} by {album.get('artist')}", flush=True)
     mb = MusicBrainz()
     searched = {"id": album["musicbrainz_release_id"]} if album.get("musicbrainz_release_id") else mb.find_release(album["title"], album["artist"])
@@ -880,12 +880,18 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
     first_album_date = release_group.get("first-release-date") or release_date
     release_artist = safe_artist_credit(release.get("artist-credit"))
     album_artist = flatten_credit(release_artist)
-    report = {"album":album,"musicbrainz_release_id":release.get("id"),
-              "original_release":{"id":release.get("id"),"title":release.get("title") or album["title"],
-                  "date":release_date or "","artist":album_artist,
-                  "release_group_id":release_group.get("id") or album.get("musicbrainz_release_group_id")},
-              "research_started":datetime.now(timezone.utc).isoformat(),
-              "tracks":[],"attempts":[],"missing":[],"sources":{"musicbrainz_release":release.get("id")}}
+    report = checkpoint.load_report() if checkpoint else None
+    if report and report.get("musicbrainz_release_id") == release.get("id"):
+        print(f"[checkpoint] Resuming with {len(report.get('tracks', []))} saved tracks", flush=True)
+        report["album"] = album
+    else:
+        report = {"album":album,"musicbrainz_release_id":release.get("id"),
+                  "original_release":{"id":release.get("id"),"title":release.get("title") or album["title"],
+                      "date":release_date or "","artist":album_artist,
+                      "release_group_id":release_group.get("id") or album.get("musicbrainz_release_group_id")},
+                  "research_started":datetime.now(timezone.utc).isoformat(),
+                  "tracks":[],"attempts":[],"missing":[],"sources":{"musicbrainz_release":release.get("id")}}
+    completed_recordings = {str(t.get("recording_mbid")) for t in report.get("tracks", []) if t.get("recording_mbid")}
     spotify_album = spotify_album_id(release) or album.get('spotify_album_id')
     spotify_candidates = []
     media = release.get("media",[]) or []
