@@ -538,15 +538,28 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
             isrcs=[x if isinstance(x,str) else x.get("id") for x in raw_isrcs if isinstance(x,str) or isinstance(x,dict)]
             isrcs=[x for x in isrcs if x]
             spotify_id = spotify_id_from_relations(rec) or spotify_id_from_relations(recording)
+            release_rows=[x for x in (recording.get("releases") or []) if isinstance(x,dict) and x.get("title")]
+            release_rows.append({"id":release.get("id"),"title":release.get("title"),"date":release_date})
+            release_unique={}
+            for row in release_rows:
+                key=row.get("id") or (row.get("title"),row.get("date"))
+                if key not in release_unique:
+                    release_unique[key]=row
+            release_rows=sorted(release_unique.values(),key=lambda x:x.get("date") or "9999")
+            release_dates=[x.get("date") for x in release_rows if x.get("date")]
+            all_dates=[x for x in [first_album_date]+release_dates if x]
+            earliest_date=min(all_dates) if all_dates else None
+            primary_rows=[x for x in release_rows if x.get("date")==earliest_date]
+            primary_release=primary_rows[0] if primary_rows else {"id":release.get("id"),"title":release.get("title")}
             composition_key, variant = normalize_song_title(title)
             track = {
                 "title":title,"position":pos,"disc_number":disc_no,"composition_key":composition_key,"variant":variant,
                 "artist":artist,"artist_credits":artist_credits,
                 "recording_mbid":rec.get("id"),"duration_ms":int(duration) if duration else None,
-                "earliest_release_year":(min([d for d in [first_album_date] + [x.get("date") for x in (recording.get("releases") or []) if x.get("date")] if d])[:4] if (first_album_date or (recording.get("releases") or [])) else None),
+                "primary_release_title":primary_release.get("title") or release.get("title"),"primary_release_id":primary_release.get("id"),"earliest_release_year":earliest_date[:4] if earliest_date else None,
                 "recording_date":recording_date_from_relations(rec) or recording_date_from_relations(recording) or "not found yet","composer":composers,"lyricist":lyricists,
                 "personnel":performers,"isrcs":isrcs,"spotify_track_id":spotify_id,
-                "release_appearances":[{"title":x.get("title"),"date":x.get("date"),"release_mbid":x.get("id")} for x in (recording.get("releases") or []) if x.get("title")] or [{"title":release.get("title"),"date":release_date,"release_mbid":release.get("id")}],
+                "release_appearances":[{"title":x.get("title"),"date":x.get("date"),"release_mbid":x.get("id")} for x in release_rows],
                 "sources":[{"field":"title","source":"MusicBrainz","url":f'https://musicbrainz.org/recording/{rec.get("id")}'}]
             }
             if rec.get("id"):
