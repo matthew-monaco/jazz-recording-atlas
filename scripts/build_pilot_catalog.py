@@ -422,6 +422,50 @@ def non_original_reference_has_documented_original(album: dict[str, Any]) -> boo
     )
 
 
+def original_release_external_metadata_is_documented(
+    album: dict[str, Any], release: dict[str, Any],
+) -> bool:
+    """Use separately sourced issue metadata only when it fills omissions, never conflicts."""
+    original = album.get("original_release") or {}
+    evidence = album.get("original_release_evidence") or {}
+    required_original = ("release_year", "country", "label", "catalog_number", "format")
+    required_evidence = ("source_id", "source_name", "source_url", "source_locator")
+    if not all(original.get(field) for field in required_original):
+        return False
+    if not all(str(evidence.get(field) or "").strip() for field in required_evidence):
+        return False
+    if evidence.get("source_type") not in {
+        "database", "discography", "publication", "label_catalog", "official_site", "other"
+    }:
+        return False
+
+    # External issue evidence may fill absent MusicBrainz fields, but cannot
+    # override a conflicting value already present on the pinned release.
+    actual_date = str(release.get("date") or "")
+    if actual_date and not actual_date.startswith(str(original["release_year"])):
+        return False
+    actual_country = str(release.get("country") or "").casefold()
+    if actual_country and actual_country != str(original["country"]).casefold():
+        return False
+    label_info = release.get("label-info") or []
+    actual_catalogs = [norm(str(item.get("catalog-number") or "")) for item in label_info
+                       if str(item.get("catalog-number") or "").strip()]
+    expected_catalog = norm(str(original["catalog_number"]))
+    if actual_catalogs and expected_catalog not in actual_catalogs:
+        return False
+    actual_labels = [norm(str((item.get("label") or {}).get("name") or "")) for item in label_info
+                     if str((item.get("label") or {}).get("name") or "").strip()]
+    expected_label = norm(str(original["label"]))
+    if actual_labels and not any(expected_label == label or expected_label in label for label in actual_labels):
+        return False
+    actual_formats = [norm(str(media.get("format") or "")) for media in release.get("media", []) or []
+                      if str(media.get("format") or "").strip()]
+    expected_format = norm(str(original["format"]))
+    if actual_formats and not any(expected_format in value for value in actual_formats):
+        return False
+    return True
+
+
 def musicbrainz_unlisted_track_overrides_are_valid(
     album: dict[str, Any], missing_track_titles: list[str],
 ) -> bool:
@@ -548,14 +592,18 @@ def choose_release(client: MusicBrainzClient, album: dict[str, Any]) -> dict[str
             return detail
         original = album.get("original_release") if album.get("musicbrainz_release_is_original") else None
         metadata_score,metadata_matches = original_release_metadata_score(detail,original or {})
+        external_metadata_ok = original_release_external_metadata_is_documented(album, detail)
         metadata_ok = not original or (
-            (not original.get("catalog_number") or "catalog number" in metadata_matches)
-            and (not original.get("format") or "format" in metadata_matches)
+            ((not original.get("catalog_number") or "catalog number" in metadata_matches)
+             and (not original.get("format") or "format" in metadata_matches))
+            or external_metadata_ok
         )
         edition_identity_verified = bool(
-            original and metadata_ok and original.get("catalog_number")
-            and "catalog number" in metadata_matches and original.get("format")
-            and "format" in metadata_matches
+            original and (
+                (original.get("catalog_number") and "catalog number" in metadata_matches
+                 and original.get("format") and "format" in metadata_matches)
+                or external_metadata_ok
+            )
         )
         pinned_year_ok = (not pinned_date or pinned_date.startswith(str(album["release_year"])
                           ) or edition_identity_verified)
@@ -822,7 +870,7 @@ def import_original_release_track(
 ) -> None:
     """Build the canonical original LP tracklist independently of a reissue/reference tracklist."""
     original = album.get("original_release") or {}
-    track_source = track_source or {}
+    track_source = track_source or album.get("tracklist_source") or {}
     source_id = str(track_source.get("source_id") or original.get("source_id") or "wikipedia")
     source_url = str(track_source.get("source_url") or original.get("source_url") or album["source_page"])
     source_locator = str(track_source.get("source_locator") or original.get("source_locator") or f"Original LP track {position}")

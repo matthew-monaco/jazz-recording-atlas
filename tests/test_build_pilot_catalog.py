@@ -19,6 +19,7 @@ from scripts.build_pilot_catalog import (
     lookup_entity,
     norm,
     original_release_metadata_score,
+    original_release_external_metadata_is_documented,
     pinned_reference_release_is_usable,
     release_tracks,
     release_track_duration_ms,
@@ -61,6 +62,61 @@ class FakeClient:
 
 
 class PilotCatalogTests(unittest.TestCase):
+
+    def test_external_original_issue_metadata_fills_missing_fields_but_never_overrides_conflicts(self):
+        album = {
+            "original_release": {
+                "release_year": 1957, "country": "US", "label": "Contemporary",
+                "catalog_number": "C 3532", "format": '12" Vinyl',
+            },
+            "original_release_evidence": {
+                "source_id": "musicbrainz-contemporary-label",
+                "source_name": "MusicBrainz Contemporary label discography",
+                "source_type": "database",
+                "source_url": "https://musicbrainz.org/label/a702ae5b-d3c5-48dc-88ff-68c4670d3a77",
+                "source_locator": "Meets The Rhythm Section (mono), US 1957, C 3532",
+            },
+        }
+        missing_fields = {"date": None, "country": None, "label-info": [], "media": []}
+        self.assertTrue(original_release_external_metadata_is_documented(album, missing_fields))
+        conflicting_catalog = {
+            **missing_fields,
+            "label-info": [{"label": {"name": "Contemporary"}, "catalog-number": "C 3531"}],
+        }
+        self.assertFalse(original_release_external_metadata_is_documented(album, conflicting_catalog))
+        incomplete_evidence = {**album, "original_release_evidence": {"source_url": "https://example.org"}}
+        self.assertFalse(original_release_external_metadata_is_documented(incomplete_evidence, missing_fields))
+
+    def test_pinned_original_release_accepts_sourced_issue_metadata_when_mb_omits_it(self):
+        album = {
+            "album": "Art Pepper Meets the Rhythm Section",
+            "artist": "Art Pepper",
+            "release_year": 1957,
+            "musicbrainz_release_id": "pinned",
+            "musicbrainz_release_is_original": True,
+            "musicbrainz_release_title_aliases": ["Meets The Rhythm Section (mono)"],
+            "original_release": {
+                "release_year": 1957, "country": "US", "label": "Contemporary",
+                "catalog_number": "C 3532", "format": '12" Vinyl',
+            },
+            "original_release_evidence": {
+                "source_id": "musicbrainz-contemporary-label",
+                "source_name": "MusicBrainz Contemporary label discography",
+                "source_type": "database",
+                "source_url": "https://musicbrainz.org/label/a702ae5b-d3c5-48dc-88ff-68c4670d3a77",
+                "source_locator": "Meets The Rhythm Section (mono), US 1957, C 3532",
+            },
+            "tracks": ["You'd Be So Nice to Come Home To", "Red Pepper Blues"],
+        }
+        detail = {
+            "id": "pinned", "title": "Meets The Rhythm Section (mono)",
+            "artist-credit": [{"name": "Art Pepper"}],
+            "media": [{"tracks": [
+                {"position": 1, "title": "You'd Be So Nice to Come Home To"},
+                {"position": 2, "title": "Red Pepper Blues"},
+            ]}],
+        }
+        self.assertEqual(choose_release(FakeClient(detail), album)["id"], "pinned")
 
     def test_pinned_reissue_can_supply_tracklist_only_when_original_edition_is_documented(self):
         album = {
@@ -216,6 +272,59 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertEqual(db.execute("SELECT review_status FROM recording WHERE id=?", (rid,)).fetchone()[0], "needs_review")
         assertion = db.execute("SELECT source_id,source_url,source_locator,assertion_status FROM source_assertion").fetchone()
         self.assertEqual(tuple(assertion), ("jazzmusicarchives-wes", source["source_url"], source["source_locator"], "candidate"))
+
+    def test_original_release_tracklist_uses_separate_tracklist_source(self):
+        db = sqlite3.connect(":memory:")
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA foreign_keys = ON")
+        db.executescript("""
+            CREATE TABLE source(id TEXT PRIMARY KEY,name TEXT,source_type TEXT,url TEXT,attribution_text TEXT,notes TEXT);
+            CREATE TABLE release(id TEXT PRIMARY KEY);
+            CREATE TABLE recording(id TEXT PRIMARY KEY);
+            CREATE TABLE release_track(id TEXT PRIMARY KEY,release_id TEXT REFERENCES release(id),
+                recording_id TEXT REFERENCES recording(id),disc_number INTEGER,track_number INTEGER,
+                track_title TEXT,duration_ms INTEGER,UNIQUE(release_id,disc_number,track_number));
+            CREATE TABLE source_assertion(id TEXT PRIMARY KEY,entity_type TEXT,entity_id TEXT,field_name TEXT,
+                asserted_value TEXT,source_id TEXT REFERENCES source(id),source_url TEXT,source_locator TEXT,
+                confidence TEXT,assertion_status TEXT,notes TEXT);
+        """)
+        db.execute("INSERT INTO release(id) VALUES('original-release')")
+        db.execute("INSERT INTO recording(id) VALUES('recording-1')")
+        metadata_source = {
+            "source_id": "musicbrainz-contemporary-label",
+            "source_name": "MusicBrainz Contemporary label discography",
+            "source_type": "database",
+            "source_url": "https://musicbrainz.org/label/a702ae5b-d3c5-48dc-88ff-68c4670d3a77",
+            "source_locator": "Meets The Rhythm Section (mono), US 1957, C 3532",
+            "confidence": "high",
+            "status": "verified",
+        }
+        tracklist_source = {
+            "source_id": "musicbrainz-art-pepper-original-tracklist",
+            "source_name": "MusicBrainz Art Pepper original release tracklist",
+            "source_type": "database",
+            "source_url": "https://musicbrainz.org/release/54f00402-27b4-4a32-9097-53139d390a1a",
+            "source_locator": "Original mono release media, track 1",
+            "status": "verified",
+            "confidence": "high",
+        }
+        import_original_release_track(
+            db,
+            {"album": "Art Pepper Meets the Rhythm Section",
+             "original_release": metadata_source,
+             "tracklist_source": tracklist_source,
+             "source_page": metadata_source["source_url"]},
+            "original-release", "recording-1", "You'd Be So Nice to Come Home To", 1, 325000,
+        )
+        assertion = db.execute(
+            "SELECT source_id,source_url,source_locator,assertion_status FROM source_assertion"
+        ).fetchone()
+        self.assertEqual(tuple(assertion), (
+            "musicbrainz-art-pepper-original-tracklist",
+            tracklist_source["source_url"],
+            tracklist_source["source_locator"],
+            "accepted",
+        ))
 
     def test_original_release_tracklist_is_built_from_manifest_order(self):
         import sqlite3
