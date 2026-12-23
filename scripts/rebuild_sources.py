@@ -72,7 +72,7 @@ def wikipedia_lookup(album):
 def apply_wikipedia(track,extract,url):
     # Keep an album-level roster as a lead, but do not silently copy it to
     # every recording: session lineups and substitutions can vary by track.
-    m=re.search(r"(?is)(?:^|\n)Personnel\s*\n(.*?)(?=\n[A-Z][^\n]{1,70}\n|\Z)",extract)
+    m=re.search(r"(?is)(?:^|\n)Personnel\s*\n(.*?)(?=\n\n[A-Z][^\n]{1,70}\n|\Z)",extract)
     if m:
         leads=[]
         for line in m.group(1).splitlines():
