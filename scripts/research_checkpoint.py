@@ -65,6 +65,9 @@ class ResearchCheckpoint:
             return None
         return report
 
+    def is_stage_complete(self, stage: str) -> bool:
+        return stage in self.data.get("completed_stages", [])
+
     def completed_recording_ids(self) -> set[str]:
         report = self.load_report() or {}
         return {
