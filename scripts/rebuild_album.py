@@ -296,25 +296,83 @@ def spotify_token() -> str:
     return response.json()["access_token"]
 
 
-def spotify_match(track: dict[str, Any], token: str) -> str | None:
-    headers = {"Authorization":"Bearer "+token,"User-Agent":UA}
-    query = f'track:"{track["title"]}" artist:"{track["artist"]}"'
-    response = requests.get("https://api.spotify.com/v1/search",
-        params={"q":query,"type":"track","limit":10},headers=headers,timeout=25)
-    response.raise_for_status()
-    candidates = response.json().get("tracks",{}).get("items",[])
-    matches = []
-    for candidate in candidates:
-        title_score = norm(candidate.get("name","")) == norm(track["title"])
-        artists = [norm(x.get("name","")) for x in candidate.get("artists",[])]
-        artist_score = any(norm(x["name"]) in artists or norm(track["artist"]) == a for x in track.get("artist_credits",[]) for a in artists)
-        duration_score = duration_compatible(track.get("duration_ms"),candidate.get("duration_ms"),2000)
-        album_score = norm(track.get("album_title","")) == norm((candidate.get("album") or {}).get("name",""))
-        if title_score and duration_score and (artist_score or album_score):
-            matches.append(candidate)
-    if len(matches) != 1:
-        return None
-    return matches[0].get("id") if SPOTIFY_ID_RE.fullmatch(matches[0].get("id","")) else None
+def spotify_search_query_tiers(track: dict[str, Any]) -> list[tuple[str, str]]:
+    """Cheap, highly constrained Spotify queries first; broaden only on failure."""
+    title = str(track.get("title") or "").strip()
+    artist = str(track.get("artist") or "").strip()
+    album = str(track.get("primary_release_title") or track.get("album_title") or "").strip()
+    tiers = []
+    if title and artist:
+        tiers.append(("exact_title_artist", f'track:"{title}" artist:"{artist}"'))
+    if title and album:
+        tiers.append(("title_album", f'track:"{title}" album:"{album}"'))
+    if title and artist:
+        tiers.append(("broad_title_artist", f'{title} {artist}'))
+    if title:
+        tiers.append(("title_only", f'track:"{title}"'))
+    # Keep deterministic order while avoiding duplicate API calls.
+    seen = set()
+    return [(name, query) for name, query in tiers
+            if not (query.casefold() in seen or seen.add(query.casefold()))]
+
+
+def spotify_candidate_identity(track: dict[str, Any], candidate: dict[str, Any]) -> tuple[bool, int, dict[str, Any]]:
+    """Conservative recording-level check; never use title alone for auto-matching."""
+    target_key, target_variant = normalize_song_title(str(track.get("title") or ""))
+    candidate_key, candidate_variant = normalize_song_title(str(candidate.get("name") or ""))
+    title_ok = target_key == candidate_key and norm(target_variant or "") == norm(candidate_variant or "")
+    wanted_artist = norm(str(track.get("artist") or ""))
+    candidate_artists = [norm(str(x.get("name") or "")) for x in candidate.get("artists", [])
+                         if isinstance(x, dict)]
+    artist_ok = bool(wanted_artist and any(
+        a and (a == wanted_artist or a in wanted_artist or wanted_artist in a)
+        for a in candidate_artists))
+    target_duration, candidate_duration = track.get("duration_ms"), candidate.get("duration_ms")
+    duration_delta = (abs(int(target_duration) - int(candidate_duration))
+                      if target_duration is not None and candidate_duration is not None else None)
+    duration_ok = duration_delta is not None and duration_delta <= 5000
+    album_name = norm(str(track.get("primary_release_title") or track.get("album_title") or ""))
+    candidate_album = norm(str((candidate.get("album") or {}).get("name") or ""))
+    album_ok = bool(album_name and candidate_album and album_name == candidate_album)
+    # A strong artist match plus near-identical duration is required. Album
+    # agreement adds confidence but cannot compensate for a different artist.
+    accepted = title_ok and artist_ok and duration_ok
+    score = (100 if title_ok else 0) + (35 if artist_ok else 0) + (25 if duration_ok else 0) + (15 if album_ok else 0)
+    return accepted, score, {"title_match": title_ok, "artist_match": artist_ok,
+                             "duration_delta_ms": duration_delta, "album_match": album_ok}
+
+
+def spotify_search_hierarchical(track: dict[str, Any], token: str) -> tuple[str | None, dict[str, Any]]:
+    """Run increasingly broad Spotify searches, stopping at the first unambiguous tier."""
+    headers = {"Authorization": "Bearer " + token, "User-Agent": UA}
+    diagnostics = {"strategy": "hierarchical", "queries": [], "status": "no_match"}
+    for tier, query in spotify_search_query_tiers(track):
+        response = requests.get("https://api.spotify.com/v1/search",
+            params={"q": query, "type": "track", "limit": 10},
+            headers=headers, timeout=25)
+        response.raise_for_status()
+        candidates = response.json().get("tracks", {}).get("items", [])
+        ranked = []
+        for candidate in candidates:
+            accepted, score, evidence = spotify_candidate_identity(track, candidate)
+            if accepted and SPOTIFY_ID_RE.fullmatch(str(candidate.get("id") or "")):
+                ranked.append((score, candidate, evidence))
+        diagnostics["queries"].append({"tier": tier, "query": query,
+            "candidate_count": len(candidates),
+            "accepted_candidates": [{"id": c.get("id"), "title": c.get("name"),
+                "artists": [a.get("name") for a in c.get("artists", []) if isinstance(a, dict)],
+                "duration_ms": c.get("duration_ms"), "score": score, **evidence}
+                for score, c, evidence in ranked]})
+        if len(ranked) == 1:
+            diagnostics["status"] = "matched"
+            diagnostics["matched_tier"] = tier
+            return ranked[0][1]["id"], diagnostics
+        if len(ranked) > 1:
+            diagnostics["status"] = "ambiguous"
+            # Do not broaden a tier that already returned multiple credible
+            # recording identities; a wider search cannot resolve ambiguity.
+            return None, diagnostics
+    return None, diagnostics
 
 
 
@@ -880,6 +938,44 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                         break
     elif metadata_gaps:
         report["attempts"].append(source_record("Spotify album embed","spotify_track_id","not searched because required metadata is incomplete"))
+    # Tier 3: Spotify Web API search. This is deliberately lazy: only request
+    # an API token after MusicBrainz relations and release embeds failed.
+    unresolved_spotify = [t for t in report["tracks"] if not t.get("spotify_track_id")]
+    if unresolved_spotify:
+        try:
+            token = spotify_token()
+            for track in unresolved_spotify:
+                try:
+                    spotify_id, diagnostics = spotify_search_hierarchical(track, token)
+                    track["spotify_search"] = diagnostics
+                    report["attempts"].append(source_record(
+                        "Spotify Web API search", "spotify_track_id",
+                        diagnostics.get("status", "no_match"),
+                        "https://api.spotify.com/v1/search",
+                        json.dumps(diagnostics, ensure_ascii=False)))
+                    if spotify_id:
+                        track["spotify_track_id"] = spotify_id
+                        track.setdefault("sources", []).append({
+                            "field": "spotify_track_id", "source": "Spotify Web API search",
+                            "url": f"https://open.spotify.com/track/{spotify_id}",
+                            "locator": f"hierarchical search tier: {diagnostics.get('matched_tier')}"})
+                except Exception as exc:
+                    track["spotify_search"] = {"strategy": "hierarchical", "status": "search_error",
+                        "error": f"{type(exc).__name__}: {exc}"}
+                    report["attempts"].append(source_record(
+                        "Spotify Web API search", "spotify_track_id", "unavailable",
+                        "https://api.spotify.com/v1/search", f"{type(exc).__name__}: {exc}"))
+                    # Authentication, rate-limit and service errors affect all
+                    # tracks; stop rather than repeatedly issuing doomed calls.
+                    break
+        except Exception as exc:
+            report["attempts"].append(source_record(
+                "Spotify Web API", "spotify_track_id", "unavailable",
+                "https://accounts.spotify.com/api/token", f"{type(exc).__name__}: {exc}"))
+            for track in unresolved_spotify:
+                track["spotify_search"] = {"strategy": "hierarchical", "status": "not_run",
+                    "reason": f"Spotify API authentication unavailable: {type(exc).__name__}: {exc}"}
+
     if not metadata_gaps:
         for override in album.get("spotify_track_id_overrides",[]):
             track=next((x for x in report["tracks"] if x.get("recording_mbid")==override.get("recording_mbid")),None)
