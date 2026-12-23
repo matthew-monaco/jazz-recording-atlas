@@ -435,6 +435,8 @@ def match_spotify_album_track(track: dict[str, Any], candidates: list[dict[str, 
 def recording_date_from_relations(recording):
     if not isinstance(recording,dict):
         return None
+    event_dates=[]
+    relation_dates=[]
     for rel in recording.get("relations",[]) or []:
         if not isinstance(rel,dict) or "recorded" not in (rel.get("type") or "").casefold():
             continue
@@ -442,8 +444,15 @@ def recording_date_from_relations(recording):
         if isinstance(event,dict):
             date=event.get("date") or (event.get("life-span") or {}).get("begin")
             if date:
-                return str(date)
-    return None
+                event_dates.append(str(date))
+        # MusicBrainz recording-location relationships commonly store the
+        # session date on the relationship itself, not inside an event object.
+        for date in (rel.get("begin"),rel.get("date"),rel.get("end")):
+            if date:
+                relation_dates.append(str(date))
+    if event_dates:
+        return sorted(event_dates)[0]
+    return sorted(relation_dates)[0] if relation_dates else None
 
 
 def research_bonus_track(candidate, album, mb, people_cache):
@@ -584,6 +593,35 @@ def apply_track_variant_overrides(history,album,report):
 def source_record(source: str, field: str, outcome: str, url: str | None = None, note: str | None = None) -> dict[str, Any]:
     return {"source":source,"field":field,"outcome":outcome,"url":url,"note":note,
             "checked_at":datetime.now(timezone.utc).isoformat()}
+
+
+def apply_recording_date_overrides(album, report):
+    overrides=album.get("recording_date_overrides") or {}
+    by_title={norm(title):value for title,value in overrides.items()}
+    for track in report.get("tracks",[]):
+        if track.get("recording_date") and track.get("recording_date")!="not found yet":
+            continue
+        override=by_title.get(norm(track.get("title","")))
+        if not override:
+            continue
+        if isinstance(override,str):
+            override={"date":override}
+        date=override.get("date")
+        if not date:
+            continue
+        track["recording_date"]=str(date)
+        if override.get("precision"):
+            track["recording_date_precision"]=override["precision"]
+        source_url=override.get("source_url")
+        locator=override.get("source_locator")
+        track.setdefault("sources",[]).append({
+            "field":"recording_date","source":override.get("source","Curated sessionography override"),
+            "url":source_url,"locator":locator
+        })
+        report.setdefault("attempts",[]).append(source_record(
+            override.get("source","Curated sessionography override"),"recording_date",
+            "populated from source-backed track override",source_url,locator
+        ))
 
 
 def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[str, Any]:
