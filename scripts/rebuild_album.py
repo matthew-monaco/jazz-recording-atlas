@@ -376,7 +376,7 @@ def source_record(source: str, field: str, outcome: str, url: str | None = None,
 
 def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[str, Any]:
     mb = MusicBrainz()
-    searched = mb.find_release(album["title"], album["artist"])
+    searched = {"id": album["musicbrainz_release_id"]} if album.get("musicbrainz_release_id") else mb.find_release(album["title"], album["artist"])
     release = mb.release(searched["id"])
     release_date = release.get("date") or searched.get("date")
     release_group = release.get("release-group") or {}
@@ -440,9 +440,10 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                 good = bool(value) and (field != "duration_ms" or int(value)>0) and (field != "spotify_track_id" or bool(SPOTIFY_ID_RE.fullmatch(str(value))))
                 if not good:
                     report["missing"].append({"track":title,"field":field,"reason":"not found in MusicBrainz first pass"})
-    report["tracks"].sort(key=lambda x: next((i for i,t in enumerate([z.get("title") for m in media for z in m.get("tracks",[])]) if t==x["title"]),0))
+    from scripts.rebuild_sources import enrich_missing
+    report = enrich_missing(album, report)
     report["research_finished"] = datetime.now(timezone.utc).isoformat()
-    report["publication_ready_musicbrainz_only"] = not report["missing"]
+    report["publication_ready_musicbrainz_only"] = report["publication_ready"]
     return report
 
 
