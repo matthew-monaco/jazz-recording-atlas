@@ -78,6 +78,20 @@ class RebuildAlbumTests(unittest.TestCase):
         self.assertEqual(report["tracks"][0]["recording_date_precision"],None) if "recording_date_precision" in report["tracks"][0] else None
         self.assertEqual(report["attempts"][0]["outcome"],"populated from source-backed track override")
 
+    def test_source_backed_live_credit_overrides_fill_personnel_and_writers(self):
+        report={"tracks":[{"title":"Since Love Had Its Way (live)","is_bonus":True,"variant":"live",
+                           "personnel":[],"composer":[],"lyricist":[]}],
+                "missing":[{"track":"Since Love Had Its Way (live)","field":"personnel"},
+                           {"track":"Since Love Had Its Way (live)","field":"composer"}],"attempts":[]}
+        album={"live_personnel":[{"name":"Dave Brubeck","instruments":["piano"]},
+                                 {"name":"Paul Desmond","instruments":["alto saxophone"]}],
+               "live_personnel_source_url":"https://example.org/credits",
+               "composer_overrides":{"Since Love Had Its Way (live)":[{"name":"Dave Brubeck"}]}}
+        apply_credit_overrides(album,report)
+        self.assertEqual([x["name"] for x in report["tracks"][0]["personnel"]],["Dave Brubeck","Paul Desmond"])
+        self.assertEqual(report["tracks"][0]["composer"][0]["name"],"Dave Brubeck")
+        self.assertEqual(report["missing"],[])
+
     def test_plain_title_has_no_variant(self):
         self.assertEqual(normalize_song_title("So What"), ("so what", None))
 
