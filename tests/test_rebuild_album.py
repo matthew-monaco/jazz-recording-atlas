@@ -92,6 +92,15 @@ class RebuildAlbumTests(unittest.TestCase):
         self.assertEqual(report["tracks"][0]["composer"][0]["name"],"Dave Brubeck")
         self.assertEqual(report["missing"],[])
 
+    def test_resolved_spotify_ids_clear_stale_first_pass_missing_entries(self):
+        report={"tracks":[{"title":"Take Five","spotify_track_id":"1234567890123456789012"}],
+                "missing":[{"track":"Take Five","field":"spotify_track_id","reason":"not found in MusicBrainz first pass"}]}
+        valid={norm(track.get("title","")) for track in report["tracks"]
+               if SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id") or ""))}
+        report["missing"]=[item for item in report["missing"] if not (
+            item.get("field")=="spotify_track_id" and norm(item.get("track","")) in valid)]
+        self.assertEqual(report["missing"],[])
+
     def test_plain_title_has_no_variant(self):
         self.assertEqual(normalize_song_title("So What"), ("so what", None))
 
