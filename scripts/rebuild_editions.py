@@ -65,8 +65,9 @@ def browse_release_group(mb,group_id):
         if offset>=int(payload.get("release-count",offset)): break
     return all_releases
 
-def discover_release_history(mb,group_id,original_release_id,original_tracks,original_release_date,album_title,album_artist):
+def discover_release_history(mb,group_id,original_release_id,original_tracks,original_release_date,album_title,album_artist,edition_release_ids=None):
     releases=browse_release_group(mb,group_id)
+    curated_ids=set(edition_release_ids or [])
     original_ids={x.get("recording_mbid") for x in original_tracks if x.get("recording_mbid")}
     original_keys={title_parts(x.get("title",""))[0] for x in original_tracks}
     original_keys.discard("")
@@ -100,6 +101,8 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
             if rid in original_ids:
                 appearance_map.setdefault(rid,[]).append(appearance)
                 continue
+            if release.get("id") not in curated_ids:
+                continue
             key,variant=title_parts(row["title"])
             if not row["artist"] or norm(album_artist) not in norm(row["artist"]):
                 continue
@@ -128,5 +131,5 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
                 current["first_appearance_label"]=f"from {year} {edition}"
                 current["first_release_id"]=release.get("id")
     return {"release_count":len(releases),"qualifying_release_count":qualifying,
-        "appearances":appearance_map,"bonus_track_candidates":list(bonus_map.values()),
-        "duplicate_candidates":list(duplicate_map.values())}
+        "curated_edition_ids":sorted(curated_ids),"appearances":appearance_map,
+        "bonus_track_candidates":list(bonus_map.values()),"duplicate_candidates":list(duplicate_map.values())}
