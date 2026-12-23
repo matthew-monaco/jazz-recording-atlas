@@ -1,0 +1,33 @@
+{
+  "pilot_id": "continuous-album-pipeline-batch-0183",
+  "expected_track_count": 6,
+  "scope": "Original US 1957 mono Contemporary C 3530 six-track LP programme only. Exclude all alternate takes from expanded digital reissues.",
+  "recording_unit": "One distinct recorded performance, not merely a track title.",
+  "albums": [
+    {
+      "album": "Way Out West",
+      "artist": "Sonny Rollins",
+      "release_year": 1957,
+      "musicbrainz_release_id": "2d92e86b-2c10-4d3a-8984-9987a76b7a84",
+      "musicbrainz_release_is_original": true,
+      "original_release": {
+        "country": "US",
+        "release_year": 1957,
+        "label": "Contemporary",
+        "catalog_number": "C 3530",
+        "format": "12\" Vinyl, mono"
+      },
+      "source_page": "https://musicbrainz.org/release/2d92e86b-2c10-4d3a-8984-9987a76b7a84",
+      "musicbrainz_release_note": "Pinned original US 1957 Contemporary C 3530 six-track mono LP. MusicBrainz identifies this exact original release and its six original performances, including recording dates and track-level composer and personnel relationships. The Spotify album embed 5Yq4OoPNmtoYiNPlAuvnKk contains the original six-track programme plus three alternate takes; the matcher must select only the six original tracks using exact titles, artist credits, and compatible durations. Alternate takes are not part of this manifest and must not be published as original-album tracks.",
+      "spotify_album_id": "5Yq4OoPNmtoYiNPlAuvnKk",
+      "tracks": [
+        "I'm an Old Cowhand",
+        "Solitude",
+        "Come, Gone",
+        "Wagon Wheels",
+        "There Is No Greater Love",
+        "Way Out West"
+      ]
+    }
+  ]
+}
