@@ -1,5 +1,5 @@
 import unittest
-from scripts.rebuild_editions import discover_release_history
+from scripts.rebuild_editions import discover_release_history, title_parts
 
 def artist_credit(name):
     return [{"name":name,"artist":{"name":name}}]
@@ -47,6 +47,29 @@ class EditionHistoryTests(unittest.TestCase):
         result=discover_release_history(ExpandedOnly(),"group","original",originals,"1959-08-17","Kind of Blue","Miles Davis")
         self.assertEqual(result["qualifying_release_count"],1)
         self.assertEqual(result["bonus_track_candidates"],[])
+
+    def test_mix_of_an_alternate_take_attaches_to_the_take_not_the_original(self):
+        titles=["So What","Freddie Freeloader","Blue in Green","All Blues","Flamenco Sketches"]
+        originals=[{"recording_mbid":f"original-{i}","title":title} for i,title in enumerate(titles)]
+        base=[track(f"original-{i}",title,i+1) for i,title in enumerate(titles)]
+        class MixEditions:
+            def get(self,path,params):
+                return {"release-count":2,"releases":[
+                    {"id":"take","title":"Kind of Blue Legacy Edition","date":"1997-01-01",
+                     "artist-credit":artist_credit("Miles Davis"),
+                     "media":[{"tracks":base+[track("alt-take","Flamenco Sketches (alternate take)",6)]}]},
+                    {"id":"mix","title":"Kind of Blue 5.0 Mix","date":"2001-08-14",
+                     "artist-credit":artist_credit("Miles Davis"),
+                     "media":[{"tracks":base+[track("alt-mix","Flamenco Sketches (alternate take, 5.0 mix)",6)]}]}
+                ]}
+        result=discover_release_history(MixEditions(),"group","original",originals,
+            "1959-08-17","Kind of Blue","Miles Davis",["take","mix"])
+        self.assertEqual(title_parts("Flamenco Sketches (alternate take, 5.0 mix)"),
+                         ("flamenco sketches","alternate take"))
+        self.assertEqual(len(result["bonus_track_candidates"]),1)
+        self.assertEqual(result["bonus_track_candidates"][0]["recording_mbid"],"alt-take")
+        self.assertEqual(len(result["bonus_track_candidates"][0]["release_appearances"]),2)
+        self.assertEqual(result["duplicate_candidates"],[])
 
     def test_alternate_mix_is_an_appearance_not_a_bonus_recording(self):
         titles=["So What","Freddie Freeloader","Blue in Green","All Blues","Flamenco Sketches"]

@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.rebuild_album import normalize_song_title, duration_compatible, SPOTIFY_ID_RE
+from scripts.rebuild_album import normalize_song_title, duration_compatible, SPOTIFY_ID_RE, apply_track_variant_overrides
 
 
 class RebuildAlbumTests(unittest.TestCase):
@@ -24,6 +24,24 @@ class RebuildAlbumTests(unittest.TestCase):
         parsed=normalize_song_title("So What (Live at Kurhaus, Den Haag, Holland – April 1960)")
         self.assertEqual(parsed[0],"so what")
         self.assertIn("live",parsed[1])
+    def test_source_backed_live_variant_override_promotes_duplicate_candidate(self):
+        candidate={"recording_mbid":"live-so-what","title":"So What","release_appearances":[
+            {"release_id":"legacy","title":"Kind of Blue","date":"2008-09-30","year":"2008",
+             "edition_type":"rerelease","disc_number":2,"track_number":6,"spotify_position":21}]}
+        history={"duplicate_candidates":[candidate],"bonus_track_candidates":[]}
+        source="https://milesdavis.com/news/kind-of-blue-by-miles-davis-1959-jazz-standard-celebrates-50-years/"
+        album={"track_variant_overrides":[{"recording_mbid":"live-so-what",
+            "title":"So What (Live at Kurhaus, Den Haag, Holland – April 1960)",
+            "variant":"live","source_url":source,
+            "source_locator":"Disc Two, selection 6; session D, live concert recorded April 9, 1960."}]}
+        report={"attempts":[]}
+        apply_track_variant_overrides(history,album,report)
+        self.assertEqual(history["duplicate_candidates"],[])
+        self.assertEqual(len(history["bonus_track_candidates"]),1)
+        self.assertEqual(history["bonus_track_candidates"][0]["variant"],"live")
+        self.assertEqual(history["bonus_track_candidates"][0]["first_appearance_year"],"2008")
+        self.assertEqual(report["attempts"][0]["outcome"],"reclassified as a distinct recording")
+
     def test_plain_title_has_no_variant(self):
         self.assertEqual(normalize_song_title("So What"), ("so what", None))
 
