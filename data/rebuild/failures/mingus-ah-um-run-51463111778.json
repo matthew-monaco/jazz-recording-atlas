@@ -7,5 +7,22 @@
   "resumable_checkpoint": "data/rebuild/checkpoints/mingus-ah-um.json",
   "checkpoint_preserved": true,
   "people_cache_preserved": true,
-  "note": "Any partial report, resumable checkpoint and people cache are retained for later review; this album was skipped, not completed or published."
+  "note": "Research timed out before validation/export/deployment. Checkpoint and people cache are preserved. Confirmed defects and corrective work are documented in docs/incidents/2026-12-23-mingus-ah-um-metadata-research-failure.md. This album remains failed, not complete or published.",
+  "failure_diagnosis": {
+    "workflow_step": "Research one album from MusicBrainz",
+    "step_timeout_minutes": 18,
+    "checkpoint_last_stage": "person_enrichment",
+    "completed_stages": [
+      "edition_history",
+      "secondary_enrichment",
+      "person_enrichment"
+    ],
+    "original_recordings_checkpointed": 9,
+    "spotify_ids_resolved": 0,
+    "wikipedia_lookup_executed": false,
+    "validation_started": false,
+    "catalogue_exported": false,
+    "pages_deployment_for_album": false,
+    "exact_stalled_request": "Not provable: job logs endpoint was unavailable; Spotify matching was not durably checkpointed."
+  }
 }
