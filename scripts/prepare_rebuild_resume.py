@@ -49,8 +49,8 @@ def main() -> None:
     if args.prepare_only:
         print(json.dumps({"state": updated, "dispatch": dispatch}, indent=2))
         return
-    (base / "state.json").write_text(json.dumps(updated, indent=2) + "\\n", encoding="utf-8")
-    (base / "dispatch.json").write_text(json.dumps(dispatch, indent=2) + "\\n", encoding="utf-8")
+    (base / "state.json").write_text(json.dumps(updated, indent=2) + "\n", encoding="utf-8")
+    (base / "dispatch.json").write_text(json.dumps(dispatch, indent=2) + "\n", encoding="utf-8")
     print(f"Prepared retry queue: {', '.join(updated['retry_queue'])}. First dispatch: {dispatch['album_id']}.")
 
 
