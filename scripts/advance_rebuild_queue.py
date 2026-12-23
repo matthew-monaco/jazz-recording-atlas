@@ -12,11 +12,21 @@ def advance_queue(queue, state, current_album_id):
     state["completed"] = [x for x in ids if x in completed]
     state["failed"] = [x for x in (state.get("failed", []) or []) if x != current_album_id]
     state["last_successful_album"] = current_album_id
-    index = max(int(state.get("next_album_index", 0) or 0), ids.index(current_album_id)+1)
-    while index < len(ids) and ids[index] in completed: index += 1
-    state["next_album_index"] = index
-    if index >= len(ids): return state, None
-    next_id = ids[index]
+    state["consecutive_failures"] = 0
+
+    retry_queue = [x for x in (state.get("retry_queue", []) or []) if x != current_album_id and x not in completed]
+    state["retry_queue"] = retry_queue
+    if retry_queue:
+        next_id = retry_queue[0]
+    else:
+        index = max(int(state.get("next_album_index", 0) or 0), ids.index(current_album_id)+1)
+        while index < len(ids) and ids[index] in completed: index += 1
+        state["next_album_index"] = index
+        if index >= len(ids):
+            state.pop("blocked_next_album", None)
+            return state, None
+        next_id = ids[index]
+
     next_album = next(album for album in albums if album.get("id") == next_id)
     configured = bool(
         next_album.get("musicbrainz_release_group_id")
