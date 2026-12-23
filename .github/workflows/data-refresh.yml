@@ -83,16 +83,136 @@ jobs:
           fi
       - name: Initialize catalog database
         run: python scripts/init_db.py
-      - name: Ingest MusicBrainz starter catalog
-        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200
-      - name: Persist recovery checkpoint after starter catalog ingestion
+      - name: Ingest MusicBrainz starter catalog batch 01 (artists 1-10)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 0 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 01
         if: always()
         uses: actions/cache/save@v4
         with:
           path: |
             data/atlas.sqlite3
             data/musicbrainz-jazz-tag-checkpoint.json
-          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-01
+      - name: Ingest MusicBrainz starter catalog batch 02 (artists 11-20)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 10 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 02
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-02
+      - name: Ingest MusicBrainz starter catalog batch 03 (artists 21-30)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 20 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 03
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-03
+      - name: Ingest MusicBrainz starter catalog batch 04 (artists 31-40)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 30 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 04
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-04
+      - name: Ingest MusicBrainz starter catalog batch 05 (artists 41-50)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 40 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 05
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-05
+      - name: Ingest MusicBrainz starter catalog batch 06 (artists 51-60)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 50 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 06
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-06
+      - name: Ingest MusicBrainz starter catalog batch 07 (artists 61-70)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 60 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 07
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-07
+      - name: Ingest MusicBrainz starter catalog batch 08 (artists 71-80)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 70 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 08
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-08
+      - name: Ingest MusicBrainz starter catalog batch 09 (artists 81-90)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 80 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 09
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-09
+      - name: Ingest MusicBrainz starter catalog batch 10 (artists 91-100)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 90 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 10
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-10
+      - name: Ingest MusicBrainz starter catalog batch 11 (artists 101-110)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 100 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 11
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-11
+      - name: Ingest MusicBrainz starter catalog batch 12 (artists 111-120)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 110 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 12
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-12
+      - name: Ingest MusicBrainz starter catalog batch 13 (artists 121-130)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 120 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 13
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-13
       - name: Expand recording inventory from the MusicBrainz jazz-tag index
         run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 1000
       - name: Persist recovery checkpoint after MusicBrainz jazz-tag scan
