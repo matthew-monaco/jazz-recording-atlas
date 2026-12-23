@@ -1039,12 +1039,10 @@ def main() -> None:
                      original_source_attribution,original_source_notes))
             release = choose_release(client, album)
             tracks = release_tracks(release)
-            expected_by_title = {norm(title): title for title in album["tracks"]}
-            matched: dict[str, dict[str, Any]] = {}
-            for row in tracks:
-                key = norm(row["title"])
-                if key in expected_by_title:
-                    matched.setdefault(key, row)
+            # Use the same explicit title-alias mapping used by release selection.
+            # Without this, a pinned release could pass coverage via an alias but
+            # the import loop would drop that track before metadata validation.
+            matched = map_release_tracks_to_manifest(tracks, album)
             release_is_original = album.get("musicbrainz_release_is_original", True)
             actual_release_date = str(release.get("date") or "").strip() or None
             if release_is_original and actual_release_date:

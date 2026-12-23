@@ -1,0 +1,74 @@
+{
+  "pilot_id": "continuous-album-pipeline-batch-0206",
+  "expected_track_count": 6,
+  "recording_unit": "One distinct recorded performance, not merely a track title.",
+  "scope": "New six-track Wayne Shorter album. Use the pinned 2014 Japan MusicBrainz CD only as a tracklist/recording reference; represent the original US Blue Note BST 84332 issue separately from the MusicBrainz release-group record. Keep the exact six original tracks and the original Spotify six-track programme.",
+  "source": "MusicBrainz release group for original US issue; MusicBrainz reissue for recording IDs, session personnel and work relationships; Qobuz composer credits; Spotify album embed.",
+  "albums": [
+    {
+      "album": "Super Nova",
+      "artist": "Wayne Shorter",
+      "release_year": 1970,
+      "musicbrainz_release_id": "997b645a-055d-4cb0-8af6-d228f306573d",
+      "musicbrainz_release_is_original": false,
+      "original_release": {
+        "title": "Super Nova",
+        "country": "US",
+        "release_year": 1970,
+        "label": "Blue Note",
+        "catalog_number": "BST 84332",
+        "format": "12\" Vinyl",
+        "source_id": "musicbrainz-wayne-shorter-super-nova-original-us-bst84332",
+        "source_name": "MusicBrainz release group — original US Blue Note BST 84332 issue",
+        "source_type": "database",
+        "source_url": "https://musicbrainz.org/release-group/d64ca083-f2d9-3c3e-9746-0b4b57a60dec",
+        "source_locator": "Original official US 12-inch vinyl release listed as 1970-03; Blue Note BST 84332; six original-program tracks.",
+        "attribution_text": "MusicBrainz contributors; release-group and release metadata released under CC0.",
+        "confidence": "high",
+        "status": "verified"
+      },
+      "tracks": [
+        "Super Nova",
+        "Sweet Pea",
+        "Dindi",
+        "Water Babies",
+        "Capricorn",
+        "More Than Human"
+      ],
+      "track_title_aliases": {
+        "Sweet Pea": [
+          "Swee-Pea"
+        ]
+      },
+      "spotify_album_id": "0ilO7avgQcUxwYhgJkZRsU",
+      "composer_overrides": {
+        "Super Nova": {
+          "composer": "Wayne Shorter",
+          "role": "composer",
+          "source_id": "qobuz-wayne-shorter-super-nova-composers",
+          "source_name": "Qobuz — Super Nova track-level composer credits",
+          "source_type": "database",
+          "source_url": "https://www.qobuz.com/us-en/album/super-nova-wayne-shorter/0060253748353",
+          "source_locator": "Track 1: Wayne Shorter credited as composer",
+          "attribution_text": "Qobuz track-level composer and album metadata.",
+          "source_notes": "Track-specific composer evidence for the original six-track Blue Note studio programme.",
+          "notes": "Track-specific composer credit from the six-track original album programme."
+        },
+        "More Than Human": {
+          "composer": "Wayne Shorter",
+          "role": "composer",
+          "source_id": "qobuz-wayne-shorter-super-nova-composers",
+          "source_name": "Qobuz — Super Nova track-level composer credits",
+          "source_type": "database",
+          "source_url": "https://www.qobuz.com/us-en/album/super-nova-wayne-shorter/0060253748353",
+          "source_locator": "Track 6: Wayne Shorter credited as composer",
+          "attribution_text": "Qobuz track-level composer and album metadata.",
+          "source_notes": "Track-specific composer evidence for the original six-track Blue Note studio programme.",
+          "notes": "Track-specific composer credit from the six-track original album programme."
+        }
+      },
+      "source_page": "https://musicbrainz.org/release/997b645a-055d-4cb0-8af6-d228f306573d",
+      "musicbrainz_release_note": "The pinned 2014 Japan CD is used only as a complete tracklist/recording reference; it contains the six original studio performances with session personnel and composer relationships. The canonical original issue is separately represented as the US 1970 Blue Note BST 84332 release listed in the MusicBrainz release group. The Spotify embed contains the same six-track programme."
+    }
+  ]
+}
