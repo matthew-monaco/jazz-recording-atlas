@@ -12,7 +12,7 @@ type Recording = {
   releaseAppearances: Appearance[]; producer?: unknown; label?: unknown; isrcs?: string[];
   sources?: { field?: string; source?: string; url?: string; locator?: string }[];
 };
-type RecordingFlag = "incomplete" | "false_start" | "spoken_intro";
+type RecordingFlag = "incomplete" | "false_start" | "spoken_intro" | "spoken_only";
 type AlbumTrack = { recordingId: string; position: number; isBonus: boolean; fromReleaseLabel?: string | null; flags?: RecordingFlag[] };
 type Album = {
   id: string; title: string; artist: string; originalReleaseDate: string; originalReleaseYear: string;
@@ -44,7 +44,7 @@ function instrumentNames(value: unknown): string[] {
   });
 }
 function flagLabel(flag: RecordingFlag): string {
-  return flag === "false_start" ? "False start" : flag === "spoken_intro" ? "Spoken introduction" : "Incomplete";
+  return flag === "false_start" ? "False start" : flag === "spoken_intro" ? "Spoken-only introduction" : flag === "spoken_only" ? "Spoken-only material" : "Incomplete";
 }
 function artistList(recording: Recording): string[] {
   return recording.artistNames && recording.artistNames.length ? recording.artistNames : recording.artist ? [recording.artist] : [];
