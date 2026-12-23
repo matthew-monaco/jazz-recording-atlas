@@ -742,8 +742,14 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
             else:
                 appearances=[{"release_id":release.get("id"),"spotify_position":track.get("position")}]
                 appearances.extend(sorted(track.get("release_appearances",[]),key=lambda x:x.get("date") or "9999")[:2])
+                curated_ids=set(album.get("edition_release_ids",[]))
                 appearances.extend(x for x in track.get("release_appearances",[])
-                    if x.get("release_id") in set(album.get("edition_release_ids",[])))
+                    if x.get("release_id") in curated_ids)
+                # The curated edition list has already been checked against the original
+                # programme order. If a MusicBrainz appearance row is absent, its original
+                # track position is still a safe Spotify-embed fallback for these editions.
+                appearances.extend({"release_id":release_id,"spotify_position":track.get("position")}
+                    for release_id in curated_ids)
                 for appearance in appearances:
                     embed=spotify_embeds.get(appearance.get("release_id"))
                     if not embed:

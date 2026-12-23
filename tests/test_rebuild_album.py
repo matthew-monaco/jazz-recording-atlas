@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.rebuild_album import normalize_song_title, duration_compatible, SPOTIFY_ID_RE, apply_track_variant_overrides
+from scripts.rebuild_album import normalize_song_title, duration_compatible, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track
 
 
 class RebuildAlbumTests(unittest.TestCase):
@@ -41,6 +41,12 @@ class RebuildAlbumTests(unittest.TestCase):
         self.assertEqual(history["bonus_track_candidates"][0]["variant"],"live")
         self.assertEqual(history["bonus_track_candidates"][0]["first_appearance_year"],"2008")
         self.assertEqual(report["attempts"][0]["outcome"],"reclassified as a distinct recording")
+
+    def test_spotify_album_embed_matches_original_track_by_title_and_position(self):
+        track={"title":"Freddie Freeloader","artist_credits":[{"name":"Miles Davis"}],"duration_ms":575800}
+        candidates=[{"name":"So What","artists":[{"name":"Miles Davis"}],"duration_ms":545000,"id":"1111111111111111111111"},
+                    {"name":"Freddie Freeloader","artists":[{"name":"Miles Davis"}],"duration_ms":583000,"id":"2222222222222222222222"}]
+        self.assertEqual(match_spotify_album_track(track,candidates,2),"2222222222222222222222")
 
     def test_plain_title_has_no_variant(self):
         self.assertEqual(normalize_song_title("So What"), ("so what", None))
