@@ -150,7 +150,6 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
     bonus_map={}
     duplicate_map={}
     excluded_map={}
-    prior_release_cache={}
     pending_mix_appearances={}
     qualifying=0
     for release in sorted(releases,key=lambda x:x.get("date") or "9999"):
@@ -207,28 +206,9 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
             # but cannot introduce new recordings into this album's programme.
             if release.get("id") not in curated_ids:
                 continue
-            # Do not import a recording as an album bonus if that exact performance
-            # was issued earlier on a different album or compilation.
-            if rid not in prior_release_cache:
-                try:
-                    prior_release_cache[rid]=earlier_independent_release_appearances(
-                        mb,rid,group_id,original_release_id,date)
-                except Exception as exc:
-                    prior_release_cache[rid]=None
-                    excluded_map.setdefault(rid,{"recording_mbid":rid,"title":row["title"],
-                        "reason":"earlier independent-release history could not be checked",
-                        "release_appearances":[],"lookup_error":str(exc)})["release_appearances"].append(track_appearance)
-            prior=prior_release_cache[rid]
-            if prior is None:
-                excluded_map.setdefault(rid,{"recording_mbid":rid,"title":row["title"],
-                    "reason":"earlier independent-release history could not be checked",
-                    "release_appearances":[]})["release_appearances"].append(track_appearance)
-                continue
-            if prior:
-                excluded_map.setdefault(rid,{"recording_mbid":rid,"title":row["title"],
-                    "reason":"same recording was released earlier outside this album's release group",
-                    "earlier_independent_releases":prior,"release_appearances":[]})["release_appearances"].append(track_appearance)
-                continue
+            # A recording may predate this album and still belong in its later expanded
+            # edition. Its earlier release becomes the primary release metadata; the
+            # current edition remains an additional appearance, not a reason to exclude it.
             # Same song title without an explicit take marker may be a new MB recording
             # ID for the same performance; reconcile independently before creating a track.
             if key in original_keys and not variant:

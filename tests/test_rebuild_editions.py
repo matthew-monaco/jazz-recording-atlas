@@ -95,7 +95,7 @@ class EditionHistoryTests(unittest.TestCase):
         self.assertEqual(len(result["bonus_track_candidates"][0]["release_appearances"]),2)
         self.assertEqual(result["duplicate_candidates"],[])
 
-    def test_earlier_independent_album_appearance_excludes_later_rerelease_bonus(self):
+    def test_earlier_independent_album_appearance_still_belongs_in_later_expanded_tracklist(self):
         titles=["So What","Freddie Freeloader","Blue in Green","All Blues","Flamenco Sketches"]
         originals=[{"recording_mbid":f"original-{i}","title":title} for i,title in enumerate(titles)]
         rows=[track(f"original-{i}",title,i+1) for i,title in enumerate(titles)]
@@ -106,19 +106,11 @@ class EditionHistoryTests(unittest.TestCase):
                     return {"release-count":1,"releases":[
                         {"id":"expanded","title":"Kind of Blue 50th Anniversary Edition","date":"2008-01-01",
                          "artist-credit":artist_credit("Miles Davis"),"media":[{"tracks":rows}]}]}
-                if path=="/recording/stella":
-                    return {"releases":[{"id":"jazz-track","title":"Jazz Track","date":"1959-09-01",
-                        "artist-credit":artist_credit("Miles Davis"),
-                        "release-group":{"id":"jazz-track-group"}}]}
-                if path=="/recording/alt-take":
-                    return {"releases":[]}
                 raise AssertionError(path)
         result=discover_release_history(CrossCatalogue(),"kind-of-blue-group","original",originals,
             "1959-08-17","Kind of Blue","Miles Davis",["expanded"])
-        self.assertEqual([x["recording_mbid"] for x in result["bonus_track_candidates"]],["alt-take"])
-        excluded=next(x for x in result["excluded_candidates"] if x["recording_mbid"]=="stella")
-        self.assertEqual(excluded["earlier_independent_releases"][0]["title"],"Jazz Track")
-        self.assertIn("earlier",excluded["reason"])
+        self.assertEqual({x["recording_mbid"] for x in result["bonus_track_candidates"]},{"stella","alt-take"})
+        self.assertEqual(result["excluded_candidates"],[])
 
     def test_alternate_mix_is_an_appearance_not_a_bonus_recording(self):
         titles=["So What","Freddie Freeloader","Blue in Green","All Blues","Flamenco Sketches"]
