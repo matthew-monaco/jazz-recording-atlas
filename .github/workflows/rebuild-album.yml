@@ -4,10 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       album_id:
-        description: Album queue ID (e.g. kind-of-blue or time-out)
-        required: true
+        description: Album queue ID; leave blank to use the next pending queue item
+        required: false
         type: string
-        default: kind-of-blue
+        default: ''
+      auto_advance:
+        description: Automatically process the next queued album after successful publication
+        required: true
+        type: boolean
+        default: false
       publish_to_site:
         description: Publish this album to the site when all required metadata is complete
         required: true
@@ -42,50 +47,36 @@ jobs:
         id: request
         env:
           INPUT_ALBUM_ID: ${{ inputs.album_id || '' }}
-          INPUT_PUBLISH_TO_SITE: ${{ inputs.publish_to_site || 'false' }}
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            echo "album_id=$INPUT_ALBUM_ID" >> "$GITHUB_OUTPUT"
-            echo "publish_to_site=$INPUT_PUBLISH_TO_SITE" >> "$GITHUB_OUTPUT"
-          elif [ -f data/rebuild/dispatch.json ]; then
-            python - <<'PY' >> "$GITHUB_OUTPUT"
-          import json
-          from pathlib import Path
-          request = json.loads(Path("data/rebuild/dispatch.json").read_text(encoding="utf-8"))
-          album_id = str(request.get("album_id", "")).strip()
-          if not album_id:
-              raise SystemExit("data/rebuild/dispatch.json must contain a non-empty album_id")
-          print(f"album_id={album_id}")
-          print(f"publish_to_site={str(request.get('publish_to_site', False)).lower()}")
-          PY
-          else
-            echo "album_id=kind-of-blue" >> "$GITHUB_OUTPUT"
-            echo "publish_to_site=true" >> "$GITHUB_OUTPUT"
-          fi
+          INPUT_PUBLISH_TO_SITE: ${{ inputs.publish_to_site }}
+          INPUT_AUTO_ADVANCE: ${{ inputs.auto_advance }}
+        run: python scripts/resolve_rebuild_request.py
       - name: Install research dependencies
+        if: steps.request.outputs.skip != 'true'
         run: python -m pip install -r requirements.txt
       - name: Test the new research engine and site exporter
+        if: steps.request.outputs.skip != 'true'
         run: |
           python -m unittest discover -s tests -p 'test_rebuild*.py' -v
           python -m unittest discover -s tests -p 'test_export_rebuild_catalog.py' -v
       - name: Research one album from MusicBrainz
+        if: steps.request.outputs.skip != 'true'
         env:
           ALBUM_ID: ${{ steps.request.outputs.album_id }}
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
         run: python scripts/rebuild_album.py --album-id "$ALBUM_ID"
       - name: Enforce complete album publication requirements
         id: validate
-        if: success()
+        if: success() && steps.request.outputs.skip != 'true'
         env:
           ALBUM_ID: ${{ steps.request.outputs.album_id }}
         run: python scripts/validate_rebuild_album.py "data/rebuild/research/$ALBUM_ID.json"
       - name: Export complete album to the site catalogue
-        if: steps.validate.outcome == 'success' && steps.request.outputs.publish_to_site == 'true'
+        if: steps.validate.outcome == 'success' && steps.request.outputs.publish_to_site == 'true' && steps.request.outputs.skip != 'true'
         env:
           ALBUM_ID: ${{ steps.request.outputs.album_id }}
         run: python scripts/export_rebuild_catalog.py --report "data/rebuild/research/$ALBUM_ID.json"
       - name: Upload research evidence
-        if: always()
+        if: always() && steps.request.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: album-research-${{ steps.request.outputs.album_id || 'unknown' }}-${{ github.run_id }}
@@ -95,7 +86,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 90
       - name: Commit research log, people cache, and site catalogue
-        if: always()
+        if: always() && steps.request.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -111,6 +102,30 @@ jobs:
           done
           echo "Could not publish research log after five fetch/rebase/push attempts."
           exit 1
+      - name: Advance the queue after successful publication
+        id: advance
+        if: success() && steps.validate.outcome == 'success' && steps.request.outputs.publish_to_site == 'true' && steps.request.outputs.auto_advance == 'true' && steps.request.outputs.skip != 'true'
+        env:
+          ALBUM_ID: ${{ steps.request.outputs.album_id }}
+        run: python scripts/advance_rebuild_queue.py --album-id "$ALBUM_ID"
+      - name: Commit next queue dispatch
+        if: steps.advance.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/rebuild/state.json data/rebuild/dispatch.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Advance rebuild queue after ${{ steps.request.outputs.album_id }}"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          echo "Could not advance the rebuild queue after five fetch/rebase/push attempts."
+          exit 1
       - name: Explain research-only run
-        if: success() && steps.request.outputs.publish_to_site != 'true'
+        if: success() && steps.request.outputs.publish_to_site != 'true' && steps.request.outputs.skip != 'true'
         run: echo "Research and validation completed; site catalogue export was intentionally skipped."
