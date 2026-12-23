@@ -1074,6 +1074,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
     # its tracklist in one paginated API request. Keep the existing embed path
     # ahead of this and per-track hierarchical search behind it.
     unresolved_after_embeds = [t for t in report["tracks"] if not t.get("spotify_track_id")]
+    spotify_batch_rate_limited = False
     if unresolved_after_embeds and not metadata_gaps:
         try:
             token = spotify_token()
@@ -1095,15 +1096,21 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                     f"https://open.spotify.com/album/{spotify_album_id_value}",
                     json.dumps({"matched": matched, "album_track_count": len(album_tracks)}, ensure_ascii=False)))
         except Exception as exc:
+            response = getattr(exc, "response", None)
+            spotify_batch_rate_limited = bool(response is not None and response.status_code == 429)
             report["attempts"].append(source_record(
-                "Spotify Web API album lookup", "spotify_track_id", "unavailable",
+                "Spotify Web API album lookup", "spotify_track_id", "rate_limited" if spotify_batch_rate_limited else "unavailable",
                 "https://api.spotify.com/v1/search", f"{type(exc).__name__}: {exc}"))
 
     # Tier 3: Spotify Web API search. This is deliberately lazy: only request
     # an API token after MusicBrainz relations and release embeds failed.
     unresolved_spotify = ([t for t in report["tracks"] if not t.get("spotify_track_id")]
                           if not metadata_gaps else [])
-    if unresolved_spotify:
+    if unresolved_spotify and spotify_batch_rate_limited:
+        for track in unresolved_spotify:
+            track["spotify_search"] = {"strategy": "hierarchical", "status": "not_run",
+                "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"}
+    elif unresolved_spotify:
         try:
             token = spotify_token()
             for track in unresolved_spotify:
