@@ -17,6 +17,16 @@ def advance_queue(queue, state, current_album_id):
     state["next_album_index"] = index
     if index >= len(ids): return state, None
     next_id = ids[index]
+    next_album = next(album for album in albums if album.get("id") == next_id)
+    configured = bool(
+        next_album.get("musicbrainz_release_group_id")
+        and next_album.get("musicbrainz_release_id")
+        and int(next_album.get("expected_original_tracks", 0) or 0) > 0
+    )
+    if not configured:
+        state["blocked_next_album"] = next_id
+        return state, None
+    state.pop("blocked_next_album", None)
     return state, {"album_id":next_id,"publish_to_site":True,"auto_advance":True,
                    "request_id":f"auto-{current_album_id}-to-{next_id}"}
 
