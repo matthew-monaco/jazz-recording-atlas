@@ -46,7 +46,7 @@ permissions:
   actions: write
 concurrency:
   group: catalog-refresh
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   refresh:
     # Refresh runs on manual dispatch, or an explicitly tagged full-import push.
@@ -105,6 +105,15 @@ jobs:
           key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index
       - name: Enrich piano-trio recordings and session personnel from JTD
         run: python scripts/ingest_jtd.py
+      - name: Persist recovery checkpoint after JTD personnel enrichment
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+            data/spotify-matches.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-25-jtd
       - name: Import release tracklists and later release appearances
         run: python scripts/ingest_release_history.py --artist-limit 75 --release-limit 100
       - name: Persist recovery checkpoint after release-history import
@@ -153,8 +162,26 @@ jobs:
           mkdir -p artifacts
           python scripts/collect_wikipedia_album_metadata.py --input data/wikipedia-album-seeds.txt --delay 1 --output artifacts/wikipedia-album-metadata.jsonl
           python -m scripts.ingest_wikipedia_album_metadata --db data/atlas.sqlite3 --input artifacts/wikipedia-album-metadata.jsonl --output artifacts/wikipedia-metadata-review.json
+      - name: Persist recovery checkpoint after Wikipedia album evidence import
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+            data/spotify-matches.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-50-wikipedia
       - name: Enrich musician identities and life dates from Wikidata
         run: python scripts/enrich_wikidata.py --batch-size 80
+      - name: Persist recovery checkpoint after Wikidata identity enrichment
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+            data/spotify-matches.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-60-wikidata
       - name: Match recordings to Spotify
         env:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
@@ -165,6 +192,15 @@ jobs:
           else
             echo "Spotify matching skipped: add SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET repository secrets."
           fi
+      - name: Persist recovery checkpoint after Spotify matching
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+            data/spotify-matches.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-70-spotify
       - name: Export candidate recordings for duplicate review
         run: python scripts/export_site.py --include-candidates
       - name: Merge only high-confidence duplicate performances
