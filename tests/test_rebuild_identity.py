@@ -1,0 +1,26 @@
+import unittest
+from scripts.rebuild_identity import same_recording
+
+class RecordingIdentityTests(unittest.TestCase):
+    def base(self):
+        return {"title":"So What","composition_key":"so what","artist":"Miles Davis",
+            "recording_date":"1959-03-02","duration_ms":550000,"recording_mbid":None,"isrcs":[],
+            "personnel":[{"name":"Miles Davis","mbid":"m1","instruments":["trumpet"]},
+                         {"name":"Jimmy Cobb","mbid":"m2","instruments":["drums"]}]}
+    def test_same_mbid_is_authoritative(self):
+        a,b=self.base(),self.base();a["recording_mbid"]=b["recording_mbid"]="same"
+        self.assertTrue(same_recording(a,b)[0])
+    def test_strict_near_duration_match(self):
+        a,b=self.base(),self.base();b["duration_ms"]+=2000
+        self.assertTrue(same_recording(a,b)[0])
+    def test_duration_alone_does_not_merge(self):
+        a,b=self.base(),self.base();b["personnel"]=[]
+        self.assertFalse(same_recording(a,b)[0])
+    def test_different_take_never_merges(self):
+        a,b=self.base(),self.base();b["title"]="So What (Take 2)"
+        self.assertFalse(same_recording(a,b)[0])
+    def test_shared_isrc_is_authoritative(self):
+        a,b=self.base(),self.base();a["isrcs"]=["USABC123"];b["isrcs"]=["USABC123"]
+        self.assertTrue(same_recording(a,b)[0])
+
+if __name__=="__main__": unittest.main()
