@@ -15,18 +15,12 @@ from typing import Any
 
 
 def album_fingerprint(album: dict[str, Any]) -> str:
-    identity = {
-        key: album.get(key)
-        for key in (
-            "id", "title", "artist", "musicbrainz_release_group_id",
-            "musicbrainz_release_id", "expected_original_tracks",
-            "expected_total_tracks", "edition_release_ids",
-            "edition_spotify_album_ids", "spotify_album_id",
-        )
-    }
+    # Include every queue field (source URLs, curated overrides, matching pins,
+    # and notes), not just release IDs. A changed research instruction must
+    # invalidate stage results produced under the previous configuration.
+    identity = {"pipeline_revision": "v2.1", "album": album}
     payload = json.dumps(identity, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
-
 
 class ResearchCheckpoint:
     VERSION = 1
