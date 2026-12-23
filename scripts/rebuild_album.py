@@ -104,6 +104,7 @@ class MusicBrainz:
         last_error: Exception | None = None
         for attempt in range(6):
             try:
+                request_started = time.monotonic()
                 print(f"[MusicBrainz] GET {path} (attempt {attempt + 1}/6)", flush=True)
                 response = self.session.get(
                     url, params={**(params or {}), "fmt": "json"},
@@ -111,7 +112,8 @@ class MusicBrainz:
                     timeout=35,
                 )
                 self.last_request = time.monotonic()
-                print(f"[MusicBrainz] {path} -> HTTP {response.status_code}", flush=True)
+                elapsed = time.monotonic() - request_started
+                print(f"[MusicBrainz] {path} -> HTTP {response.status_code} in {elapsed:.2f}s", flush=True)
                 if response.status_code in (429, 503, 500, 502, 504):
                     if attempt == 5:
                         response.raise_for_status()
@@ -122,9 +124,13 @@ class MusicBrainz:
                 return response.json()
             except (requests.RequestException, ValueError) as exc:
                 last_error = exc
+                elapsed = time.monotonic() - request_started
+                print(f"[MusicBrainz] {path} -> {type(exc).__name__} after {elapsed:.2f}s: {exc}", flush=True)
                 if attempt == 5:
                     break
-                time.sleep(min(30, 2 ** attempt))
+                delay = min(30, 2 ** attempt)
+                print(f"[MusicBrainz] Retrying {path} after {delay}s backoff", flush=True)
+                time.sleep(delay)
         raise RuntimeError(f"MusicBrainz request failed: {url}: {last_error}")
 
     def find_release(self, title: str, artist: str) -> dict[str, Any]:
