@@ -174,6 +174,9 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
                     "spotify_position":row["spotify_position"]}
                 bonus_map[rid]=current
             current["release_appearances"].append(track_appearance)
+            if "live" in row["title"].casefold() and "live" not in current.get("title","").casefold():
+                current["title"]=row["title"]
+                current["variant"]=variant or "live"
             if date and date<(current.get("first_release_date") or "9999"):
                 current["first_release_date"]=date
                 current["first_appearance_year"]=year
