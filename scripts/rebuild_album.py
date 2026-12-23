@@ -673,6 +673,12 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
     if not metadata_gaps and any(not t.get("spotify_track_id") for t in report["tracks"]):
         spotify_embeds={}
         release_ids=[release.get("id")]+list(album.get("edition_release_ids",[]))
+        # Fetch Spotify album embeds for every edition discovered by the release-group scan.
+        for candidate in (report.get("release_history") or {}).get("bonus_track_candidates",[]):
+            release_ids.append(candidate.get("first_release_id"))
+            release_ids.extend(x.get("release_id") for x in candidate.get("release_appearances",[]))
+        for track in report["tracks"]:
+            release_ids.extend(x.get("release_id") for x in track.get("release_appearances",[]))
         for release_id in dict.fromkeys(x for x in release_ids if x):
             try:
                 release_obj=release if release_id==release.get("id") else mb.release(release_id)
@@ -701,11 +707,19 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                         track.setdefault("sources",[]).append({"field":"spotify_track_id","source":"Spotify album embed","url":f'https://open.spotify.com/track/{track["spotify_track_id"]}',"locator":f'edition release {appearance.get("release_id")}, position {appearance.get("spotify_position")}'})
                         break
             else:
-                embed=spotify_embeds.get(release.get("id"))
-                if embed:
-                    track["spotify_track_id"]=match_spotify_album_track(track,embed,int(track.get("position") or 1))
+                appearances=[{"release_id":release.get("id"),"spotify_position":track.get("position")}]
+                appearances.extend(sorted(track.get("release_appearances",[]),key=lambda x:x.get("date") or "9999"))
+                for appearance in appearances:
+                    embed=spotify_embeds.get(appearance.get("release_id"))
+                    if not embed:
+                        continue
+                    track["spotify_track_id"]=match_spotify_album_track(
+                        track,embed,int(appearance.get("spotify_position") or track.get("position") or 1))
                     if track.get("spotify_track_id"):
-                        track.setdefault("sources",[]).append({"field":"spotify_track_id","source":"Spotify album embed","url":f'https://open.spotify.com/track/{track["spotify_track_id"]}',"locator":f'original release position {track.get("position")}'})
+                        track.setdefault("sources",[]).append({"field":"spotify_track_id","source":"Spotify album embed",
+                            "url":f'https://open.spotify.com/track/{track["spotify_track_id"]}',
+                            "locator":f'release {appearance.get("release_id")}, position {appearance.get("spotify_position")}'})
+                        break
     elif metadata_gaps:
         report["attempts"].append(source_record("Spotify album embed","spotify_track_id","not searched because required metadata is incomplete"))
     for track in report["tracks"]:
