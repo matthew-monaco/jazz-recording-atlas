@@ -448,15 +448,18 @@ def original_release_external_metadata_is_documented(
     if actual_country and actual_country != str(original["country"]).casefold():
         return False
     label_info = release.get("label-info") or []
-    actual_catalogs = [norm(str(item.get("catalog-number") or "")) for item in label_info]
+    actual_catalogs = [norm(str(item.get("catalog-number") or "")) for item in label_info
+                       if str(item.get("catalog-number") or "").strip()]
     expected_catalog = norm(str(original["catalog_number"]))
     if actual_catalogs and expected_catalog not in actual_catalogs:
         return False
-    actual_labels = [norm(str((item.get("label") or {}).get("name") or "")) for item in label_info]
+    actual_labels = [norm(str((item.get("label") or {}).get("name") or "")) for item in label_info
+                     if str((item.get("label") or {}).get("name") or "").strip()]
     expected_label = norm(str(original["label"]))
     if actual_labels and not any(expected_label == label or expected_label in label for label in actual_labels):
         return False
-    actual_formats = [norm(str(media.get("format") or "")) for media in release.get("media", []) or []]
+    actual_formats = [norm(str(media.get("format") or "")) for media in release.get("media", []) or []
+                      if str(media.get("format") or "").strip()]
     expected_format = norm(str(original["format"]))
     if actual_formats and not any(expected_format in value for value in actual_formats):
         return False
