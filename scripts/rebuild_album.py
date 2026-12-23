@@ -448,7 +448,9 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
             performers, composers, lyricists = relation_people(rec)
             if not performers and not composers and not lyricists:
                 performers, composers, lyricists = relation_people(recording)
-            isrcs = [x.get("id") for x in (recording.get("isrcs") or rec.get("isrcs") or []) if x.get("id")]
+            raw_isrcs=recording.get("isrcs") or rec.get("isrcs") or []
+            isrcs=[x if isinstance(x,str) else x.get("id") for x in raw_isrcs if isinstance(x,str) or isinstance(x,dict)]
+            isrcs=[x for x in isrcs if x]
             spotify_id = spotify_id_from_relations(rec) or spotify_id_from_relations(recording) or match_spotify_album_track({
                 "title":title,"artist":artist,"artist_credits":artist_credits,
                 "duration_ms":int(duration) if duration else None,
