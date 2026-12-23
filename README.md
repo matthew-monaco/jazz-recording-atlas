@@ -1,5 +1,7 @@
 # Jazz Recording Atlas
 
+> **Clean rebuild in progress (December 2026):** the previous catalog, research batches, caches, scripts, and workflows are being preserved under [`archive/legacy-system-2026-12-23/`](archive/legacy-system-2026-12-23/). The new album-first research workspace lives under [`data/rebuild/`](data/rebuild/). The live site's existing catalog remains unchanged while the new engine is tested; no new track is published until the entire album passes the new required-field gate and the expanded-edition tracks have been accounted for.
+
 A recording-first jazz discography: performances, musicians, instruments, compositions, release history, provenance, and Spotify playback.
 
 ## Current public pilot

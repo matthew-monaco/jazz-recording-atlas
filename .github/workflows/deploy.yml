@@ -35,19 +35,30 @@ jobs:
           python - <<'PY'
           import os
           from pathlib import Path
+          import json
+          recording_catalog = Path("src/atlas-catalog.json")
           source = Path("src/recordings.json")
           shard_dir = Path("src/catalog-shards")
-          if source.exists():
-              import subprocess
-              subprocess.run(["python", "scripts/split_site_catalog.py"], check=True)
-          shards = sorted(shard_dir.glob("recordings-*.json"))
-          has_catalog = bool(shards)
-          if has_catalog:
-              import json
-              count = sum(len(json.loads(path.read_text(encoding="utf-8"))) for path in shards)
-              print(f"Catalog records available: {count} across {len(shards)} shards")
+          if recording_catalog.exists():
+              catalog = json.loads(recording_catalog.read_text(encoding="utf-8"))
+              albums = catalog.get("albums", [])
+              recordings = catalog.get("recordings", [])
+              has_catalog = bool(albums and recordings)
+              if has_catalog:
+                  print(f"Recording-first catalogue available: {len(recordings)} recordings across {len(albums)} albums")
+              else:
+                  print("Recording-first catalogue exists but has no published albums.")
           else:
-              print("No committed catalogue found.")
+              if source.exists():
+                  import subprocess
+                  subprocess.run(["python", "scripts/split_site_catalog.py"], check=True)
+              shards = sorted(shard_dir.glob("recordings-*.json"))
+              has_catalog = bool(shards)
+              if has_catalog:
+                  count = sum(len(json.loads(path.read_text(encoding="utf-8"))) for path in shards)
+                  print(f"Legacy catalogue records available: {count} across {len(shards)} shards")
+              else:
+                  print("No committed catalogue found.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write(f"has_catalog={'true' if has_catalog else 'false'}\n")
           PY

@@ -1,0 +1,76 @@
+import unittest
+
+from scripts.rebuild_album import normalize_song_title, duration_compatible, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track
+
+
+class RebuildAlbumTests(unittest.TestCase):
+    def test_take_suffix_maps_to_composition(self):
+        key, variant = normalize_song_title("Autumn Leaves (Take 3)")
+        self.assertEqual(key, "autumn leaves")
+        self.assertIn("take 3", variant.casefold())
+
+    def test_arrangement_suffix_maps_but_is_preserved(self):
+        key, variant = normalize_song_title("Night and Day, piano intro")
+        self.assertEqual(key, "night and day")
+        self.assertEqual(variant, "piano intro")
+
+    def test_alternate_take_without_number_maps_to_composition(self):
+        self.assertEqual(normalize_song_title("Flamenco Sketches (alternate take)"), ("flamenco sketches", "alternate take"))
+
+    def test_remaster_suffix_is_not_a_new_composition(self):
+        self.assertEqual(normalize_song_title("So What (5.0 mix)"), ("so what", None))
+
+    def test_live_at_suffix_is_a_distinct_version_of_the_same_composition(self):
+        parsed=normalize_song_title("So What (Live at Kurhaus, Den Haag, Holland – April 1960)")
+        self.assertEqual(parsed[0],"so what")
+        self.assertIn("live",parsed[1])
+    def test_source_backed_live_variant_override_promotes_duplicate_candidate(self):
+        candidate={"recording_mbid":"live-so-what","title":"So What","release_appearances":[
+            {"release_id":"legacy","title":"Kind of Blue","date":"2008-09-30","year":"2008",
+             "edition_type":"rerelease","disc_number":2,"track_number":6,"spotify_position":21}]}
+        history={"duplicate_candidates":[candidate],"bonus_track_candidates":[]}
+        source="https://milesdavis.com/news/kind-of-blue-by-miles-davis-1959-jazz-standard-celebrates-50-years/"
+        album={"track_variant_overrides":[{"recording_mbid":"live-so-what",
+            "title":"So What (Live at Kurhaus, Den Haag, Holland – April 1960)",
+            "variant":"live","source_url":source,
+            "source_locator":"Disc Two, selection 6; session D, live concert recorded April 9, 1960."}]}
+        report={"attempts":[]}
+        apply_track_variant_overrides(history,album,report)
+        self.assertEqual(history["duplicate_candidates"],[])
+        self.assertEqual(len(history["bonus_track_candidates"]),1)
+        self.assertEqual(history["bonus_track_candidates"][0]["variant"],"live")
+        self.assertEqual(history["bonus_track_candidates"][0]["first_appearance_year"],"2008")
+        self.assertEqual(report["attempts"][0]["outcome"],"reclassified as a distinct recording")
+
+    def test_spotify_album_embed_matches_original_track_by_title_and_position(self):
+        track={"title":"Freddie Freeloader","artist_credits":[{"name":"Miles Davis"}],"duration_ms":575800}
+        candidates=[{"name":"So What","artists":[{"name":"Miles Davis"}],"duration_ms":545000,"id":"1111111111111111111111"},
+                    {"name":"Freddie Freeloader","artists":[{"name":"Miles Davis"}],"duration_ms":583000,"id":"2222222222222222222222"}]
+        self.assertEqual(match_spotify_album_track(track,candidates,2),"2222222222222222222222")
+
+    def test_spotify_album_position_can_resolve_mismatched_track_artist_credit(self):
+        track={"title":"Freddie Freeloader","artist_credits":[{"name":"Miles Davis Quintet"}],"duration_ms":575800}
+        candidates=[{"name":"So What","artists":[{"name":"Miles Davis"}],"duration_ms":545000,"id":"1111111111111111111111"},
+                    {"name":"Freddie Freeloader","artists":[{"name":"Miles Davis"}],"duration_ms":583000,"id":"2222222222222222222222"}]
+        self.assertEqual(match_spotify_album_track(track,candidates,2,"Miles Davis"),"2222222222222222222222")
+
+    def test_spotify_album_embed_can_match_unique_near_duration_track_outside_position(self):
+        track={"title":"Blue in Green","artist_credits":[{"name":"Miles Davis"}],"duration_ms":328666}
+        candidates=[{"name":"Blue in Green","artists":[{"name":"Bill Evans"}],"duration_ms":337000,"id":"3333333333333333333333"}]
+        self.assertEqual(match_spotify_album_track(track,candidates,3,"Miles Davis"),"3333333333333333333333")
+
+    def test_plain_title_has_no_variant(self):
+        self.assertEqual(normalize_song_title("So What"), ("so what", None))
+
+    def test_duration_tolerance_is_two_seconds(self):
+        self.assertTrue(duration_compatible(100000, 102000))
+        self.assertFalse(duration_compatible(100000, 102001))
+        self.assertFalse(duration_compatible(None, 100000))
+
+    def test_spotify_id_shape(self):
+        self.assertTrue(SPOTIFY_ID_RE.fullmatch("1234567890123456789012"))
+        self.assertFalse(SPOTIFY_ID_RE.fullmatch("not-a-spotify-id"))
+
+
+if __name__ == "__main__":
+    unittest.main()
