@@ -601,7 +601,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                   "release_group_id":release_group.get("id") or album.get("musicbrainz_release_group_id")},
               "research_started":datetime.now(timezone.utc).isoformat(),
               "tracks":[],"attempts":[],"missing":[],"sources":{"musicbrainz_release":release.get("id")}}
-    spotify_album = spotify_album_id(release)
+    spotify_album = spotify_album_id(release) or album.get('spotify_album_id')
     spotify_candidates = []
     media = release.get("media",[]) or []
     for disc_no, medium in enumerate(media,1):
@@ -735,7 +735,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
         for release_id in dict.fromkeys(x for x in release_ids if x):
             try:
                 release_obj=release if release_id==release.get("id") else mb.release(release_id)
-                album_spotify_id=spotify_album_id(release_obj)
+                album_spotify_id=spotify_album_id(release_obj) or (album.get('spotify_album_id') if release_id==release.get('id') else None)
                 if not album_spotify_id:
                     report["attempts"].append(source_record("MusicBrainz URL relationships","spotify_track_id","no Spotify album URL relationship",f"https://musicbrainz.org/release/{release_id}"))
                     continue

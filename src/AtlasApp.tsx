@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import catalogJson from "./atlas-catalog.json";
 import "./atlas.css";
 
-type Person = { name: string; lifeDates?: string | null; instruments?: string[] };
+type Person = { name: string; lifeDates?: string | null; instruments?: unknown };
 type Appearance = { title: string; date?: string; year: string; format?: string | null };
 type Recording = {
   id: string; title: string; compositionKey: string; variantLabel?: string | null;
@@ -12,7 +12,8 @@ type Recording = {
   releaseAppearances: Appearance[]; producer?: unknown; label?: unknown; isrcs?: string[];
   sources?: { field?: string; source?: string; url?: string; locator?: string }[];
 };
-type AlbumTrack = { recordingId: string; position: number; isBonus: boolean; fromReleaseLabel?: string | null };
+type RecordingFlag = "incomplete" | "false_start" | "spoken_intro";
+type AlbumTrack = { recordingId: string; position: number; isBonus: boolean; fromReleaseLabel?: string | null; flags?: RecordingFlag[] };
 type Album = {
   id: string; title: string; artist: string; originalReleaseDate: string; originalReleaseYear: string;
   originalTrackCount: number; tracklist: AlbumTrack[]; sourceUrl?: string | null;
@@ -28,12 +29,29 @@ function peopleList(value: Person[] | string | undefined): Person[] {
   if (typeof value === "string" && value.trim() && value.toLocaleLowerCase() !== "not found yet") return [{ name: value }];
   return [];
 }
+function instrumentNames(value: unknown): string[] {
+  if (typeof value === "string") return value.trim() ? [value.trim()] : [];
+  const values = Array.isArray(value) ? value : value && typeof value === "object" ? [value] : [];
+  return values.flatMap((item) => {
+    if (typeof item === "string") return item.trim() ? [item.trim()] : [];
+    if (!item || typeof item !== "object") return [];
+    const candidate = item as Record<string, unknown>;
+    const nested = candidate.instrument && typeof candidate.instrument === "object"
+      ? candidate.instrument as Record<string, unknown> : {};
+    const name = [candidate.name, candidate.instrument, candidate.label, candidate.type, nested.name, nested.label]
+      .find((part) => typeof part === "string" && part.trim());
+    return typeof name === "string" ? [name.trim()] : [];
+  });
+}
+function flagLabel(flag: RecordingFlag): string {
+  return flag === "false_start" ? "False start" : flag === "spoken_intro" ? "Spoken introduction" : "Incomplete";
+}
 function artistList(recording: Recording): string[] {
   return recording.artistNames && recording.artistNames.length ? recording.artistNames : recording.artist ? [recording.artist] : [];
 }
 function formatPerson(person: Person, includeInstruments = false): string {
   const dates = person.lifeDates ? " (" + person.lifeDates + ")" : "";
-  const instruments = includeInstruments && person.instruments && person.instruments.length ? ", " + person.instruments.join(", ") : "";
+  const instruments = includeInstruments && instrumentNames(person.instruments).length ? ", " + instrumentNames(person.instruments).join(", ") : "";
   return person.name + dates + instruments;
 }
 function formatDuration(durationMs: number): string {
@@ -64,7 +82,7 @@ function matchesFilter(recording: Recording, filter: Filter | null): boolean {
     case "releaseYear": return recording.earliestReleaseYear.toLocaleLowerCase() === value;
     case "duration": return String(recording.durationMs) === value;
     case "recordingDate": return recording.recordingDate.toLocaleLowerCase() === value;
-    case "instrument": return peopleList(recording.personnel).some((person) => (person.instruments || []).some((instrument) => instrument.toLocaleLowerCase() === value));
+    case "instrument": return peopleList(recording.personnel).some((person) => instrumentNames(person.instruments).some((instrument) => instrument.toLocaleLowerCase() === value));
     case "appearance": return recording.releaseAppearances.some((appearance) => (appearance.title + ", " + appearance.year).toLocaleLowerCase() === value);
     case "producer": return displayCredit(recording.producer).toLocaleLowerCase() === value;
     case "label": return displayCredit(recording.label).toLocaleLowerCase() === value;
@@ -92,14 +110,16 @@ function displayCredit(value: unknown): string {
 export default function AtlasApp() {
   const [query, setQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState<Filter | null>(null);
+  const [showFlagged, setShowFlagged] = useState(false);
+  const [player, setPlayer] = useState<Recording | null>(null);
   const visibleAlbums = useMemo(() => catalog.albums.map((album) => {
     const visibleTracks = album.tracklist.flatMap((entry) => {
       const recording = recordingsById.get(entry.recordingId);
-      if (!recording || !matchesFilter(recording, activeFilter) || !matchesSearch(recording, album, query.trim())) return [];
+      if (!recording || (!showFlagged && (entry.flags?.length ?? 0) > 0) || !matchesFilter(recording, activeFilter) || !matchesSearch(recording, album, query.trim())) return [];
       return [{ entry, recording }];
     });
     return { album, visibleTracks };
-  }).filter((item) => item.visibleTracks.length > 0), [query, activeFilter]);
+  }).filter((item) => item.visibleTracks.length > 0), [query, activeFilter, showFlagged]);
   const setFilter = (filter: Filter) => { setActiveFilter(filter); setQuery(""); };
 
   return (
@@ -120,6 +140,7 @@ export default function AtlasApp() {
         {(query || activeFilter) && <button className="atlas-clear" type="button"
           onClick={() => { setQuery(""); setActiveFilter(null); }}>Clear filter</button>}
         {activeFilter && <span className="atlas-filter-state">Filtered by {activeFilter.kind}: {activeFilter.value}</span>}
+        <label className="atlas-toggle"><input type="checkbox" checked={showFlagged} onChange={(event) => setShowFlagged(event.target.checked)} /> Show incomplete / non-standard tracks</label>
       </section>
 
       {visibleAlbums.length === 0 && <p className="atlas-empty">No recordings match this search.</p>}
@@ -147,11 +168,12 @@ export default function AtlasApp() {
                     <FilterLink label={recording.title} kind="song"
                       value={recording.compositionKey || recording.title} onFilter={setFilter} />
                     {entry.isBonus && entry.fromReleaseLabel && <span className="atlas-edition-bubble">{entry.fromReleaseLabel}</span>}
+                    {entry.flags?.map((flag) => <span className="atlas-flag-bubble" key={flag}>{flagLabel(flag)}</span>)}
                   </div>
-                  <a className="atlas-play" href={"https://open.spotify.com/track/" + recording.spotifyTrackId}
-                    target="_blank" rel="noreferrer" aria-label={"Play " + recording.title + " on Spotify"}>
+                  <button className="atlas-play" type="button" onClick={() => setPlayer(recording)}
+                    aria-label={"Play " + recording.title + " in the embedded player"}>
                     <span aria-hidden="true">▶</span> Play
-                  </a>
+                  </button>
                 </div>
 
                 <div className="atlas-metadata-grid">
@@ -176,7 +198,7 @@ export default function AtlasApp() {
                     {peopleList(recording.personnel).length ? peopleList(recording.personnel).map((person, i) =>
                       <span key={person.name + "-" + i}>{i > 0 && "; "}
                         <FilterLink label={formatPerson(person)} kind="person" value={person.name} onFilter={setFilter} />
-                        {person.instruments && person.instruments.length ? ", " + person.instruments.map((instrument, j) =>
+                        {instrumentNames(person.instruments).length ? ", " + instrumentNames(person.instruments).map((instrument, j) =>
                           <span key={instrument + "-" + j}>{j > 0 && ", "}
                             <FilterLink label={instrument} kind="instrument" value={instrument} onFilter={setFilter} /></span>) : null}
                       </span>)
@@ -227,6 +249,18 @@ export default function AtlasApp() {
         <span>Recording is the database unit; album editions provide the browsing context.</span>
         <span>{catalog.recordings.length} unique recording records</span>
       </footer>
+      <aside className={"atlas-player" + (player ? " is-active" : "")} aria-label="Spotify playback">
+        <div className="atlas-player-heading">
+          <div><strong>{player ? player.title : "Jazz Recording Atlas player"}</strong>
+            <span>{player ? artistList(player).join(" / ") : "Choose Play on a track to listen here."}</span></div>
+          {player && <button type="button" onClick={() => setPlayer(null)} aria-label="Close player">×</button>}
+        </div>
+        {player && player.spotifyTrackId ? <iframe title={"Spotify player: " + player.title}
+          src={"https://open.spotify.com/embed/track/" + encodeURIComponent(player.spotifyTrackId) + "?utm_source=generator&theme=0"}
+          width="100%" height="80" frameBorder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" />
+          : <div className="atlas-player-status">{player ? "Spotify track ID unavailable for this recording." : "Playback stays on this page."}</div>}
+      </aside>
     </main>
   );
 }
