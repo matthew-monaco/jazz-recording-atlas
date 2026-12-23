@@ -42,6 +42,7 @@ When the queue is explicitly resumed, failed albums are retried before untouched
 The first three are stored in an explicit retry queue. A successful retry clears that album from the failed set and dispatches the next failed album before untouched work. A retry failure advances to the next failed album; three consecutive recovery failures pause the queue again. A successful publication resets the consecutive-failure counter.
 
 Each retry uses the saved checkpoint if its fingerprint matches. A fresh run is available with `--no-resume`, but should be used only when the checkpoint is corrupt or the album's source configuration has materially changed.
+The explicit restart preparation is `python scripts/prepare_rebuild_resume.py --prepare-only` (preview) followed by `python scripts/prepare_rebuild_resume.py` (write state and dispatch). This command is deliberately not run as part of the redesign; the live queue remains paused until acceptance tests pass.
 
 ## Rollout / acceptance tests
 
