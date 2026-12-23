@@ -132,7 +132,7 @@ class MusicBrainz:
 
     def release(self, mbid: str) -> dict[str, Any]:
         return self.get(f"/release/{mbid}", {
-            "inc": "recordings+artist-credits+labels+release-groups+url-rels+recording-level-rels+work-level-rels+isrcs"
+            "inc": "recordings+artist-credits+labels+release-groups+url-rels+release-group-level-rels+recording-level-rels+work-level-rels+isrcs"
         })
 
     def recording(self, mbid: str) -> dict[str, Any]:
@@ -323,7 +323,8 @@ def spotify_track_objects(value: Any):
 
 
 def spotify_album_id(release: dict[str, Any]) -> str | None:
-    for rel in release.get("relations", []) or []:
+    release_group = release.get("release-group") or {}
+    for rel in (release.get("relations", []) or []) + (release_group.get("relations", []) or []):
         resource = (rel.get("url") or {}).get("resource", "")
         match = re.search(r"open\\.spotify\\.com/(?:intl-[^/]+/)?album/([A-Za-z0-9]{22})", resource)
         if match:
