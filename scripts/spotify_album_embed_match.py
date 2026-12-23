@@ -63,8 +63,8 @@ def manifest_title_aliases(album_spec: dict[str, Any], canonical_title: str) -> 
             continue
         if isinstance(values, str):
             aliases.append(values)
-        else:
-            aliases.extend(str(value) for value in (values or []))
+        elif isinstance(values, (list, tuple)):
+            aliases.extend(str(value) for value in values if isinstance(value, str) and value.strip())
     return aliases
 
 
