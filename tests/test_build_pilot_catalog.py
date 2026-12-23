@@ -1,5 +1,7 @@
+import json
 import sqlite3
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from scripts.build_pilot_catalog import (
@@ -62,6 +64,15 @@ class FakeClient:
 
 
 class PilotCatalogTests(unittest.TestCase):
+    def test_speak_no_evil_recovery_manifest_declares_exact_recording_count(self):
+        manifest = json.loads(Path("data/album-pipeline/batch-0189.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["expected_track_count"], 6)
+        self.assertEqual(
+            manifest["expected_track_count"],
+            sum(len(album["tracks"]) for album in manifest["albums"]),
+        )
+        self.assertTrue(manifest["recording_unit"].strip())
+
 
     def test_external_original_issue_metadata_fills_missing_fields_but_never_overrides_conflicts(self):
         album = {
