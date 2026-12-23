@@ -28,6 +28,12 @@ class RebuildAlbumTests(unittest.TestCase):
     def test_alternate_take_without_number_maps_to_composition(self):
         self.assertEqual(normalize_song_title("Flamenco Sketches (alternate take)"), ("flamenco sketches", "alternate take"))
 
+    def test_alternate_take_number_matches_shortened_spotify_take_label(self):
+        self.assertEqual(normalize_song_title("Blue Train (alternate take 7)"),
+                         normalize_song_title("Blue Train - Take 7"))
+        self.assertEqual(normalize_song_title("Moment’s Notice (alternate take 4)"),
+                         normalize_song_title("Moment's Notice - Alternate Take 4"))
+
     def test_remaster_suffix_is_not_a_new_composition(self):
         self.assertEqual(normalize_song_title("So What (5.0 mix)"), ("so what", None))
 
