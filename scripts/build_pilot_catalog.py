@@ -822,7 +822,7 @@ def import_original_release_track(
 ) -> None:
     """Build the canonical original LP tracklist independently of a reissue/reference tracklist."""
     original = album.get("original_release") or {}
-    track_source = track_source or {}
+    track_source = track_source or album.get("tracklist_source") or {}
     source_id = str(track_source.get("source_id") or original.get("source_id") or "wikipedia")
     source_url = str(track_source.get("source_url") or original.get("source_url") or album["source_page"])
     source_locator = str(track_source.get("source_locator") or original.get("source_locator") or f"Original LP track {position}")
