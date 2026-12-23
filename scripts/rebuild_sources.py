@@ -86,8 +86,8 @@ def apply_wikipedia(track,extract,url):
     if not track.get("recording_date") or track.get("recording_date")=="not found yet":
         m=re.search(r"(?i)recorded(?: at [^\n,;]+)?(?:,?\s+)?(?:on\s+)?((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4}|\d{4})",extract)
         if m:
-            track["recording_date"]=m.group(1)
-            track["sources"].append({"field":"recording_date","source":"Wikipedia","url":url})
+            track["album_recording_date_lead"]=m.group(1)
+            track["sources"].append({"field":"album_recording_date_lead","source":"Wikipedia album-level recording note","url":url,"note":"Not assigned as a track date because the page does not map the date to this individual recording."})
 
 def google_search_leads(album,track,field):
     key,cx=os.getenv("GOOGLE_CSE_API_KEY"),os.getenv("GOOGLE_CSE_CX")
