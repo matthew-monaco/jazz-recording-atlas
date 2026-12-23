@@ -5,6 +5,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Research one jazz album (clean rebuild)"]
+    types: [completed]
+    branches: [main]
 permissions:
   contents: read
   pages: write
@@ -14,6 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify-and-deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     outputs:
       has_catalog: ${{ steps.catalog.outputs.has_catalog }}
