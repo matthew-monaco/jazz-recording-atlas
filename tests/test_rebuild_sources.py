@@ -35,7 +35,7 @@ class SecondarySourceTests(unittest.TestCase):
         self.assertEqual(tracks[1]["recording_date"],"1959-03-02")
         self.assertEqual(tracks[1]["personnel"][3]["name"],"Wynton Kelly")
         self.assertEqual(tracks[2]["recording_date"],"1960-04-09")
-        self.assertEqual(len(tracks[2]["personnel"]),6)
+        self.assertEqual(len(tracks[2]["personnel"]),5)
 
     def test_discogs_credits_only_use_track_specific_entries(self):
         track={"title":"So What","composition_key":"so what","composer":[],"lyricist":[],"personnel":[],"sources":[]}

@@ -152,7 +152,7 @@ def apply_official_session_guide(album,report):
             "A":["MD","CA","JC","BE","PC","JCB"],
             "B":["MD","CA","JC","BE","PC","JCB"],
             "C":["MD","CA","JC","BE","PC","JCB"],
-            "D":["MD","CA","JC","WK","PC","JCB"],
+            "D":["MD","JC","WK","PC","JCB"],
         }
         existing_people={}
         for existing_track in report.get("tracks",[]):
