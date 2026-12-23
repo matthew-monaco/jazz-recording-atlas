@@ -40,14 +40,17 @@ def credit_text(credit):
 
 def tracks_in_release(release):
     rows=[]
+    global_offset=0
     for disc_no,medium in enumerate(release.get("media",[]) or [],1):
-        for position,item in enumerate(medium.get("tracks",[]) or [],1):
+        medium_tracks=medium.get("tracks",[]) or []
+        for position,item in enumerate(medium_tracks,1):
             rec=item.get("recording") or {}
             if not isinstance(rec,dict) or not rec.get("id"): continue
             artist=credit_text(rec.get("artist-credit") or item.get("artist-credit"))
             rows.append({"recording_mbid":rec["id"],"title":item.get("title") or rec.get("title") or "",
                 "duration_ms":rec.get("length") or item.get("length"),"disc_number":disc_no,
-                "track_number":position,"artist":artist})
+                "track_number":position,"spotify_position":global_offset+position,"artist":artist})
+        global_offset+=len(medium_tracks)
     return rows
 
 def browse_release_group(mb,group_id):
@@ -121,15 +124,21 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
             if current is None:
                 current={"recording_mbid":rid,"title":row["title"],"duration_ms":row["duration_ms"],
                     "first_appearance_year":year,"first_appearance_label":f"from {year} {edition}",
-                    "first_release_id":release.get("id"),"release_appearances":[],"artist":row["artist"],
-                    "disc_number":row["disc_number"],"track_number":row["track_number"]}
+                    "first_release_id":release.get("id"),"first_release_title":release.get("title"),
+                    "release_appearances":[],"artist":row["artist"],
+                    "disc_number":row["disc_number"],"track_number":row["track_number"],"spotify_position":row["spotify_position"]}
                 bonus_map[rid]=current
-            current["release_appearances"].append(appearance)
+            track_appearance={**appearance,"disc_number":row["disc_number"],"track_number":row["track_number"],"spotify_position":row["spotify_position"]}
+            current["release_appearances"].append(track_appearance)
             if date and date<(current.get("first_release_date") or "9999"):
                 current["first_release_date"]=date
                 current["first_appearance_year"]=year
                 current["first_appearance_label"]=f"from {year} {edition}"
                 current["first_release_id"]=release.get("id")
+                current["first_release_title"]=release.get("title")
+                current["disc_number"]=row["disc_number"]
+                current["track_number"]=row["track_number"]
+                current["spotify_position"]=row["spotify_position"]
     return {"release_count":len(releases),"qualifying_release_count":qualifying,
         "curated_edition_ids":sorted(curated_ids),"appearances":appearance_map,
         "bonus_track_candidates":list(bonus_map.values()),"duplicate_candidates":list(duplicate_map.values())}
