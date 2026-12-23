@@ -30,17 +30,25 @@ function peopleList(value: Person[] | string | undefined): Person[] {
   return [];
 }
 function instrumentNames(value: unknown): string[] {
-  const extract = (item: unknown, depth = 0): string[] => {
-    if (depth > 5 || item == null) return [];
-    if (typeof item === "string") return item.trim() ? [item.trim()] : [];
-    if (Array.isArray(item)) return item.flatMap((entry) => extract(entry, depth + 1));
-    if (typeof item !== "object") return [];
+  const fields = [
+    "name", "label", "title", "display_name", "displayName",
+    "instrument", "instrument_name", "instrumentName", "value", "text",
+    "term", "entity", "type",
+  ];
+  const extract = (item: unknown, depth = 0, seen = new Set<object>()): string[] => {
+    if (depth > 8 || item == null) return [];
+    if (typeof item === "string") {
+      const name = item.trim();
+      return name && name !== "[object Object]" ? [name] : [];
+    }
+    if (Array.isArray(item)) return item.flatMap((entry) => extract(entry, depth + 1, seen));
+    if (typeof item !== "object" || seen.has(item)) return [];
+    seen.add(item);
     const candidate = item as Record<string, unknown>;
-    // MusicBrainz and some upstream sources represent instruments as nested
-    // entities (or arrays of relationship objects), not plain strings.
-    const names = ["name", "label", "title", "display_name", "instrument", "instrument_name", "type"]
-      .flatMap((key) => extract(candidate[key], depth + 1));
-    return names;
+    // Relationship APIs variously return a string, an entity, or a nested
+    // relationship wrapper. Resolve known display fields only; never coerce
+    // an arbitrary object to text (which produces "[object Object]").
+    return fields.flatMap((key) => extract(candidate[key], depth + 1, seen));
   };
   return [...new Set(extract(value).map((name) => name.trim()).filter(Boolean))];
 }
