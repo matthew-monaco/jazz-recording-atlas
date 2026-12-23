@@ -14,6 +14,12 @@ class RebuildAlbumTests(unittest.TestCase):
         self.assertEqual(key, "night and day")
         self.assertEqual(variant, "piano intro")
 
+    def test_alternate_take_without_number_maps_to_composition(self):
+        self.assertEqual(normalize_song_title("Flamenco Sketches (alternate take)"), ("flamenco sketches", "alternate take"))
+
+    def test_remaster_suffix_is_not_a_new_composition(self):
+        self.assertEqual(normalize_song_title("So What (5.0 mix)"), ("so what", None))
+
     def test_plain_title_has_no_variant(self):
         self.assertEqual(normalize_song_title("So What"), ("so what", None))
 
