@@ -79,8 +79,9 @@ Certifications
         <li>Booker Ervin – tenor saxophone</li>
         </ul><h2>Notes</h2><p>Tracks 1 and 2 recorded on May 5, 1959.</p></body></html>"""
         class Response:
-            text=html
             def raise_for_status(self): pass
+            def json(self):
+                return {"query":{"pages":{"123":{"extract":"Personnel\\nJohn Handy – alto saxophone (1), tenor saxophone (2)\\nBooker Ervin – tenor saxophone\\n\\nNotes\\nTracks 1 and 2 recorded on May 5, 1959."}}}}
         track={"title":"Better Git It in Your Soul","position":1,"artist":"Charles Mingus",
                "primary_release_title":"Mingus Ah Um","earliest_release_year":"1959",
                "composer":[{"name":"Charles Mingus","life_dates":"1922-1979"}],
