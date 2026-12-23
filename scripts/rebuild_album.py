@@ -595,7 +595,11 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
     first_album_date = release_group.get("first-release-date") or release_date
     release_artist = safe_artist_credit(release.get("artist-credit"))
     album_artist = flatten_credit(release_artist)
-    report = {"album":album,"musicbrainz_release_id":release.get("id"),"research_started":datetime.now(timezone.utc).isoformat(),
+    report = {"album":album,"musicbrainz_release_id":release.get("id"),
+              "original_release":{"id":release.get("id"),"title":release.get("title") or album["title"],
+                  "date":release_date or "","artist":album_artist,
+                  "release_group_id":release_group.get("id") or album.get("musicbrainz_release_group_id")},
+              "research_started":datetime.now(timezone.utc).isoformat(),
               "tracks":[],"attempts":[],"missing":[],"sources":{"musicbrainz_release":release.get("id")}}
     spotify_album = spotify_album_id(release)
     spotify_candidates = []

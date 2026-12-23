@@ -1,0 +1,58 @@
+import unittest
+from scripts.export_rebuild_catalog import build_catalog, validate_report
+
+
+def report(album_id="kind-of-blue",recording_id="rec-1",title="So What",bonus=False):
+    return {
+        "publication_ready": True,
+        "album":{"id":album_id,"title":"Kind of Blue","artist":"Miles Davis","expected_total_tracks":1,
+                 "official_metadata_url":"https://milesdavis.com/example"},
+        "original_release":{"id":"release-1","title":"Kind of Blue","date":"1959-08-17","release_group_id":"rg-1"},
+        "musicbrainz_release_id":"release-1","original_track_count":1,
+        "tracks":[{
+            "recording_mbid":recording_id,"title":title,"composition_key":"so what","variant":None,
+            "artist":"Miles Davis","artist_credits":[{"name":"Miles Davis"}],
+            "primary_release_title":"Kind of Blue","earliest_release_year":"1959",
+            "primary_release_date":"1959-08-17","composer":[{"name":"Miles Davis","life_dates":"1926-1991"}],
+            "lyricist":[],"duration_ms":545000,
+            "personnel":[{"name":"Miles Davis","life_dates":"1926-1991","instruments":["trumpet"]}],
+            "recording_date":"1959-03-02","spotify_track_id":"1234567890123456789012",
+            "is_bonus":bonus,"from_release_label":"from 2008 rerelease" if bonus else None,
+            "release_appearances":[{"release_id":"r2","title":"Kind of Blue","date":"2008-09-30","year":"2008","edition_type":"rerelease"}],
+            "sources":[{"field":"title","source":"MusicBrainz","url":"https://musicbrainz.org/recording/rec-1"}]
+        }]
+    }
+
+
+class ExportRebuildCatalogTests(unittest.TestCase):
+    def test_exports_recordings_once_and_keeps_album_track_context(self):
+        first=report()
+        second=report(album_id="another-album",recording_id="rec-1",bonus=True)
+        catalog=build_catalog([first,second])
+        self.assertEqual(len(catalog["recordings"]),1)
+        self.assertEqual(len(catalog["albums"]),2)
+        self.assertFalse(catalog["albums"][0]["tracklist"][0]["isBonus"] if catalog["albums"][0]["id"]=="kind-of-blue" else catalog["albums"][1]["tracklist"][0]["isBonus"])
+        bonus_album=next(x for x in catalog["albums"] if x["id"]=="another-album")
+        self.assertTrue(bonus_album["tracklist"][0]["isBonus"])
+        self.assertEqual(bonus_album["tracklist"][0]["fromReleaseLabel"],"from 2008 rerelease")
+
+    def test_also_appears_on_is_chronological_and_deduplicated(self):
+        data=report()
+        data["tracks"][0]["release_appearances"]=[
+            {"title":"Kind of Blue","date":"2008-09-30","year":"2008"},
+            {"title":"Kind of Blue","date":"2008-10-01","year":"2008"},
+            {"title":"Kind of Blue","date":"2015-01-01","year":"2015"}]
+        catalog=build_catalog([data])
+        appearances=catalog["recordings"][0]["releaseAppearances"]
+        self.assertEqual([x["year"] for x in appearances],["2008","2015"])
+
+    def test_rejects_incomplete_or_unpublished_reports(self):
+        data=report()
+        data["tracks"][0]["spotify_track_id"]=""
+        self.assertTrue(any("Spotify ID" in x for x in validate_report(data)))
+        data["publication_ready"]=False
+        self.assertTrue(any("publication-ready" in x for x in validate_report(data)))
+
+
+if __name__=="__main__":
+    unittest.main()
