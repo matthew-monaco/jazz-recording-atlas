@@ -3,9 +3,6 @@
 # Outputs are validated catalog artifacts and audit reports; publishing is handled by the deploy workflow.
 name: Refresh Jazz Recording Catalog
 on:
-  schedule:
-    # Monthly MusicBrainz refresh; full Discogs imports remain explicitly opt-in.
-    - cron: "17 6 1 * *"
   workflow_dispatch:
     inputs:
       import_discogs:
