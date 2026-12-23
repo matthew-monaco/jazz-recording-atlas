@@ -10,7 +10,7 @@ type Recording = {
   composer: Person[] | string; lyricist: Person[] | string; durationMs: number;
   personnel: Person[] | string; recordingDate: string; spotifyTrackId: string;
   releaseAppearances: Appearance[]; producer?: unknown; label?: unknown; isrcs?: string[];
-  sources?: { field?: string; source?: string; url?: string }[];
+  sources?: { field?: string; source?: string; url?: string; locator?: string }[];
 };
 type AlbumTrack = { recordingId: string; position: number; isBonus: boolean; fromReleaseLabel?: string | null };
 type Album = {
@@ -210,7 +210,7 @@ export default function AtlasApp() {
                       <p>Recording MBID: <code>{recording.id}</code></p>
                       {recording.sources && recording.sources.length > 0 && <ul className="atlas-sources">
                         {recording.sources.map((source, i) => <li key={String(source.field) + "-" + i}>
-                          <span>{source.field}: {source.source}</span>
+                          <span>{source.field}: {source.source}{source.locator ? " — " + source.locator : ""}</span>
                           {source.url && <a href={source.url} target="_blank" rel="noreferrer">source ↗</a>}
                         </li>)}
                       </ul>}
