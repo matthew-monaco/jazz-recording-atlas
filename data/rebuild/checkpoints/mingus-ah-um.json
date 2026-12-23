@@ -1,14 +1,16 @@
 {
   "version": 1,
   "album_id": "mingus-ah-um",
-  "album_fingerprint": "f1665ef1a67b93527be44c85eaadb3213023124e0437df4073366cf5f2193a12",
-  "status": "in_progress",
+  "album_fingerprint": "a203deebb8c04349d069648c8c929129ef78e8327add0499f73d3d8bd7f65e61",
+  "status": "research_complete",
   "completed_stages": [
     "edition_history",
     "secondary_enrichment",
-    "person_enrichment"
+    "person_enrichment",
+    "spotify_matching",
+    "research_complete"
   ],
-  "stage": "person_enrichment",
+  "stage": "research_complete",
   "report": {
     "album": {
       "id": "mingus-ah-um",
@@ -21,7 +23,8 @@
       "source_urls": [
         "https://musicbrainz.org/release-group/48ec720b-2fc2-35dd-8130-5b186c4abcbc",
         "https://musicbrainz.org/release/f9754b8f-15ae-45bf-9cc4-603e925fee04"
-      ]
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um"
     },
     "musicbrainz_release_id": "f9754b8f-15ae-45bf-9cc4-603e925fee04",
     "original_release": {
@@ -31,7 +34,7 @@
       "artist": "Charles Mingus",
       "release_group_id": "48ec720b-2fc2-35dd-8130-5b186c4abcbc"
     },
-    "research_started": "2026-12-23T23:25:31.395059+00:00",
+    "research_started": "2026-12-23T23:51:54.794625+00:00",
     "tracks": [
       {
         "title": "Better Git It in Your Soul",
@@ -53,7 +56,7 @@
         "primary_release_title": "Mingus Ah Um",
         "primary_release_id": "f9754b8f-15ae-45bf-9cc4-603e925fee04",
         "earliest_release_year": "1959",
-        "recording_date": "not found yet",
+        "recording_date": "1959-05-05",
         "composer": [
           {
             "name": "Charles Mingus",
@@ -62,8 +65,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           }
         ],
         "lyricist": [],
@@ -78,8 +80,7 @@
             "birth_year": "1930",
             "death_year": "1970",
             "wikidata_id": "Q892998",
-            "life_dates": "1930-1970",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q892998"
+            "life_dates": "1930-1970"
           },
           {
             "name": "Shafi Hadi",
@@ -91,8 +92,7 @@
             "birth_year": "1929",
             "death_year": "1976",
             "wikidata_id": "Q339620",
-            "life_dates": "1929-1976",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q339620"
+            "life_dates": "1929-1976"
           },
           {
             "name": "John Handy",
@@ -104,8 +104,7 @@
             "birth_year": "1933",
             "death_year": null,
             "wikidata_id": "Q1700362",
-            "life_dates": "1933-",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1700362"
+            "life_dates": "1933-"
           },
           {
             "name": "Jimmy Knepper",
@@ -117,8 +116,7 @@
             "birth_year": "1927",
             "death_year": "2003",
             "wikidata_id": "Q666088",
-            "life_dates": "1927-2003",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q666088"
+            "life_dates": "1927-2003"
           },
           {
             "name": "Charles Mingus",
@@ -130,8 +128,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           },
           {
             "name": "Horace Parlan",
@@ -143,8 +140,7 @@
             "birth_year": "1931",
             "death_year": "2017",
             "wikidata_id": "Q1627905",
-            "life_dates": "1931-2017",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1627905"
+            "life_dates": "1931-2017"
           },
           {
             "name": "Dannie Richmond",
@@ -156,8 +152,7 @@
             "birth_year": "1931",
             "death_year": "1988",
             "wikidata_id": "Q327096",
-            "life_dates": "1931-1988",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q327096"
+            "life_dates": "1931-1988"
           }
         ],
         "isrcs": [
@@ -514,8 +509,19 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "8f9a8ce6-9c42-43f7-ab9b-a2d0f689e125"
+          },
+          {
+            "field": "recording_date",
+            "source": "Wikipedia track-indexed recording note",
+            "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
+            "locator": "track 1"
           }
-        ]
+        ],
+        "spotify_search": {
+          "strategy": "hierarchical",
+          "status": "not_run",
+          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
+        }
       },
       {
         "title": "Goodbye Pork Pie Hat",
@@ -537,7 +543,7 @@
         "primary_release_title": "Mingus Ah Um",
         "primary_release_id": "f9754b8f-15ae-45bf-9cc4-603e925fee04",
         "earliest_release_year": "1959",
-        "recording_date": "not found yet",
+        "recording_date": "1959-05-12",
         "composer": [
           {
             "name": "Charles Mingus",
@@ -546,8 +552,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           }
         ],
         "lyricist": [],
@@ -562,8 +567,7 @@
             "birth_year": "1930",
             "death_year": "1970",
             "wikidata_id": "Q892998",
-            "life_dates": "1930-1970",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q892998"
+            "life_dates": "1930-1970"
           },
           {
             "name": "John Handy",
@@ -575,8 +579,7 @@
             "birth_year": "1933",
             "death_year": null,
             "wikidata_id": "Q1700362",
-            "life_dates": "1933-",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1700362"
+            "life_dates": "1933-"
           },
           {
             "name": "Charles Mingus",
@@ -588,8 +591,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           },
           {
             "name": "Horace Parlan",
@@ -601,8 +603,7 @@
             "birth_year": "1931",
             "death_year": "2017",
             "wikidata_id": "Q1627905",
-            "life_dates": "1931-2017",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1627905"
+            "life_dates": "1931-2017"
           },
           {
             "name": "Dannie Richmond",
@@ -614,8 +615,7 @@
             "birth_year": "1931",
             "death_year": "1988",
             "wikidata_id": "Q327096",
-            "life_dates": "1931-1988",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q327096"
+            "life_dates": "1931-1988"
           }
         ],
         "isrcs": [
@@ -1000,8 +1000,19 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "cb044761-a5cf-4113-a86d-93109e4a6471"
+          },
+          {
+            "field": "recording_date",
+            "source": "Wikipedia track-indexed recording note",
+            "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
+            "locator": "track 2"
           }
-        ]
+        ],
+        "spotify_search": {
+          "strategy": "hierarchical",
+          "status": "not_run",
+          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
+        }
       },
       {
         "title": "Boogie Stop Shuffle",
@@ -1023,7 +1034,7 @@
         "primary_release_title": "Mingus Ah Um",
         "primary_release_id": "96c5cc73-798b-49d8-9708-51fcaf81931a",
         "earliest_release_year": "1959",
-        "recording_date": "not found yet",
+        "recording_date": "1959-05-12",
         "composer": [
           {
             "name": "Charles Mingus",
@@ -1032,8 +1043,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           }
         ],
         "lyricist": [],
@@ -1048,8 +1058,7 @@
             "birth_year": "1930",
             "death_year": "1970",
             "wikidata_id": "Q892998",
-            "life_dates": "1930-1970",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q892998"
+            "life_dates": "1930-1970"
           },
           {
             "name": "Shafi Hadi",
@@ -1061,8 +1070,7 @@
             "birth_year": "1929",
             "death_year": "1976",
             "wikidata_id": "Q339620",
-            "life_dates": "1929-1976",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q339620"
+            "life_dates": "1929-1976"
           },
           {
             "name": "John Handy",
@@ -1074,8 +1082,7 @@
             "birth_year": "1933",
             "death_year": null,
             "wikidata_id": "Q1700362",
-            "life_dates": "1933-",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1700362"
+            "life_dates": "1933-"
           },
           {
             "name": "Charles Mingus",
@@ -1087,8 +1094,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           },
           {
             "name": "Horace Parlan",
@@ -1100,8 +1106,7 @@
             "birth_year": "1931",
             "death_year": "2017",
             "wikidata_id": "Q1627905",
-            "life_dates": "1931-2017",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1627905"
+            "life_dates": "1931-2017"
           },
           {
             "name": "Dannie Richmond",
@@ -1113,8 +1118,7 @@
             "birth_year": "1931",
             "death_year": "1988",
             "wikidata_id": "Q327096",
-            "life_dates": "1931-1988",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q327096"
+            "life_dates": "1931-1988"
           },
           {
             "name": "Willie Dennis",
@@ -1126,8 +1130,7 @@
             "birth_year": "1926",
             "death_year": "1965",
             "wikidata_id": "Q2581428",
-            "life_dates": "1926-1965",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q2581428"
+            "life_dates": "1926-1965"
           }
         ],
         "isrcs": [],
@@ -1410,8 +1413,19 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "c570a4ec-b91d-465b-9e79-4e7cd36109d5"
+          },
+          {
+            "field": "recording_date",
+            "source": "Wikipedia track-indexed recording note",
+            "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
+            "locator": "track 3"
           }
-        ]
+        ],
+        "spotify_search": {
+          "strategy": "hierarchical",
+          "status": "not_run",
+          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
+        }
       },
       {
         "title": "Self-Portrait in Three Colors",
@@ -1433,7 +1447,7 @@
         "primary_release_title": "Mingus Ah Um",
         "primary_release_id": "f9754b8f-15ae-45bf-9cc4-603e925fee04",
         "earliest_release_year": "1959",
-        "recording_date": "not found yet",
+        "recording_date": "1959-05-12",
         "composer": [
           {
             "name": "Charles Mingus",
@@ -1442,8 +1456,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           }
         ],
         "lyricist": [],
@@ -1458,8 +1471,7 @@
             "birth_year": "1926",
             "death_year": "1965",
             "wikidata_id": "Q2581428",
-            "life_dates": "1926-1965",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q2581428"
+            "life_dates": "1926-1965"
           },
           {
             "name": "Booker Ervin",
@@ -1471,8 +1483,7 @@
             "birth_year": "1930",
             "death_year": "1970",
             "wikidata_id": "Q892998",
-            "life_dates": "1930-1970",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q892998"
+            "life_dates": "1930-1970"
           },
           {
             "name": "Shafi Hadi",
@@ -1484,8 +1495,7 @@
             "birth_year": "1929",
             "death_year": "1976",
             "wikidata_id": "Q339620",
-            "life_dates": "1929-1976",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q339620"
+            "life_dates": "1929-1976"
           },
           {
             "name": "John Handy",
@@ -1497,8 +1507,7 @@
             "birth_year": "1933",
             "death_year": null,
             "wikidata_id": "Q1700362",
-            "life_dates": "1933-",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1700362"
+            "life_dates": "1933-"
           },
           {
             "name": "Charles Mingus",
@@ -1510,8 +1519,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           },
           {
             "name": "Horace Parlan",
@@ -1523,8 +1531,7 @@
             "birth_year": "1931",
             "death_year": "2017",
             "wikidata_id": "Q1627905",
-            "life_dates": "1931-2017",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1627905"
+            "life_dates": "1931-2017"
           },
           {
             "name": "Dannie Richmond",
@@ -1536,8 +1543,7 @@
             "birth_year": "1931",
             "death_year": "1988",
             "wikidata_id": "Q327096",
-            "life_dates": "1931-1988",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q327096"
+            "life_dates": "1931-1988"
           }
         ],
         "isrcs": [
@@ -1833,8 +1839,19 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "78325a96-f9a0-4258-b8ba-a944ac614669"
+          },
+          {
+            "field": "recording_date",
+            "source": "Wikipedia track-indexed recording note",
+            "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
+            "locator": "track 4"
           }
-        ]
+        ],
+        "spotify_search": {
+          "strategy": "hierarchical",
+          "status": "not_run",
+          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
+        }
       },
       {
         "title": "Open Letter to Duke",
@@ -1856,7 +1873,7 @@
         "primary_release_title": "Mingus Ah Um",
         "primary_release_id": "96c5cc73-798b-49d8-9708-51fcaf81931a",
         "earliest_release_year": "1959",
-        "recording_date": "not found yet",
+        "recording_date": "1959-05-12",
         "composer": [
           {
             "name": "Charles Mingus",
@@ -1865,8 +1882,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           }
         ],
         "lyricist": [],
@@ -1881,8 +1897,7 @@
             "birth_year": "1926",
             "death_year": "1965",
             "wikidata_id": "Q2581428",
-            "life_dates": "1926-1965",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q2581428"
+            "life_dates": "1926-1965"
           },
           {
             "name": "Booker Ervin",
@@ -1894,8 +1909,7 @@
             "birth_year": "1930",
             "death_year": "1970",
             "wikidata_id": "Q892998",
-            "life_dates": "1930-1970",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q892998"
+            "life_dates": "1930-1970"
           },
           {
             "name": "Shafi Hadi",
@@ -1907,8 +1921,7 @@
             "birth_year": "1929",
             "death_year": "1976",
             "wikidata_id": "Q339620",
-            "life_dates": "1929-1976",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q339620"
+            "life_dates": "1929-1976"
           },
           {
             "name": "John Handy",
@@ -1920,8 +1933,7 @@
             "birth_year": "1933",
             "death_year": null,
             "wikidata_id": "Q1700362",
-            "life_dates": "1933-",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1700362"
+            "life_dates": "1933-"
           },
           {
             "name": "Charles Mingus",
@@ -1933,8 +1945,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           },
           {
             "name": "Horace Parlan",
@@ -1946,8 +1957,7 @@
             "birth_year": "1931",
             "death_year": "2017",
             "wikidata_id": "Q1627905",
-            "life_dates": "1931-2017",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1627905"
+            "life_dates": "1931-2017"
           },
           {
             "name": "Dannie Richmond",
@@ -1959,8 +1969,7 @@
             "birth_year": "1931",
             "death_year": "1988",
             "wikidata_id": "Q327096",
-            "life_dates": "1931-1988",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q327096"
+            "life_dates": "1931-1988"
           }
         ],
         "isrcs": [],
@@ -2219,8 +2228,19 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "5552db14-0c2d-4ea6-9ab4-a8d429d9e71c"
+          },
+          {
+            "field": "recording_date",
+            "source": "Wikipedia track-indexed recording note",
+            "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
+            "locator": "track 5"
           }
-        ]
+        ],
+        "spotify_search": {
+          "strategy": "hierarchical",
+          "status": "not_run",
+          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
+        }
       },
       {
         "title": "Bird Calls",
@@ -2242,7 +2262,7 @@
         "primary_release_title": "Mingus Ah Um",
         "primary_release_id": "96c5cc73-798b-49d8-9708-51fcaf81931a",
         "earliest_release_year": "1959",
-        "recording_date": "not found yet",
+        "recording_date": "1959-05-05",
         "composer": [
           {
             "name": "Charles Mingus",
@@ -2251,8 +2271,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           }
         ],
         "lyricist": [],
@@ -2267,8 +2286,7 @@
             "birth_year": "1930",
             "death_year": "1970",
             "wikidata_id": "Q892998",
-            "life_dates": "1930-1970",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q892998"
+            "life_dates": "1930-1970"
           },
           {
             "name": "Shafi Hadi",
@@ -2280,8 +2298,7 @@
             "birth_year": "1929",
             "death_year": "1976",
             "wikidata_id": "Q339620",
-            "life_dates": "1929-1976",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q339620"
+            "life_dates": "1929-1976"
           },
           {
             "name": "John Handy",
@@ -2293,8 +2310,7 @@
             "birth_year": "1933",
             "death_year": null,
             "wikidata_id": "Q1700362",
-            "life_dates": "1933-",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1700362"
+            "life_dates": "1933-"
           },
           {
             "name": "Charles Mingus",
@@ -2306,8 +2322,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           },
           {
             "name": "Horace Parlan",
@@ -2319,8 +2334,7 @@
             "birth_year": "1931",
             "death_year": "2017",
             "wikidata_id": "Q1627905",
-            "life_dates": "1931-2017",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1627905"
+            "life_dates": "1931-2017"
           },
           {
             "name": "Dannie Richmond",
@@ -2332,8 +2346,7 @@
             "birth_year": "1931",
             "death_year": "1988",
             "wikidata_id": "Q327096",
-            "life_dates": "1931-1988",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q327096"
+            "life_dates": "1931-1988"
           }
         ],
         "isrcs": [],
@@ -2598,8 +2611,19 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "248fb943-b960-48ad-9233-1b98855d5857"
+          },
+          {
+            "field": "recording_date",
+            "source": "Wikipedia track-indexed recording note",
+            "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
+            "locator": "track 6"
           }
-        ]
+        ],
+        "spotify_search": {
+          "strategy": "hierarchical",
+          "status": "not_run",
+          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
+        }
       },
       {
         "title": "Fables of Faubus",
@@ -2621,7 +2645,7 @@
         "primary_release_title": "Mingus Ah Um",
         "primary_release_id": "96c5cc73-798b-49d8-9708-51fcaf81931a",
         "earliest_release_year": "1959",
-        "recording_date": "not found yet",
+        "recording_date": "1959-05-05",
         "composer": [
           {
             "name": "Charles Mingus",
@@ -2630,8 +2654,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           }
         ],
         "lyricist": [],
@@ -2646,8 +2669,7 @@
             "birth_year": "1930",
             "death_year": "1970",
             "wikidata_id": "Q892998",
-            "life_dates": "1930-1970",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q892998"
+            "life_dates": "1930-1970"
           },
           {
             "name": "Shafi Hadi",
@@ -2659,8 +2681,7 @@
             "birth_year": "1929",
             "death_year": "1976",
             "wikidata_id": "Q339620",
-            "life_dates": "1929-1976",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q339620"
+            "life_dates": "1929-1976"
           },
           {
             "name": "John Handy",
@@ -2672,8 +2693,7 @@
             "birth_year": "1933",
             "death_year": null,
             "wikidata_id": "Q1700362",
-            "life_dates": "1933-",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1700362"
+            "life_dates": "1933-"
           },
           {
             "name": "Jimmy Knepper",
@@ -2685,8 +2705,7 @@
             "birth_year": "1927",
             "death_year": "2003",
             "wikidata_id": "Q666088",
-            "life_dates": "1927-2003",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q666088"
+            "life_dates": "1927-2003"
           },
           {
             "name": "Charles Mingus",
@@ -2698,8 +2717,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           },
           {
             "name": "Horace Parlan",
@@ -2711,8 +2729,7 @@
             "birth_year": "1931",
             "death_year": "2017",
             "wikidata_id": "Q1627905",
-            "life_dates": "1931-2017",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1627905"
+            "life_dates": "1931-2017"
           },
           {
             "name": "Dannie Richmond",
@@ -2724,8 +2741,7 @@
             "birth_year": "1931",
             "death_year": "1988",
             "wikidata_id": "Q327096",
-            "life_dates": "1931-1988",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q327096"
+            "life_dates": "1931-1988"
           }
         ],
         "isrcs": [
@@ -3021,8 +3037,19 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "19809503-beb9-414e-b855-0c995927342f"
+          },
+          {
+            "field": "recording_date",
+            "source": "Wikipedia track-indexed recording note",
+            "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
+            "locator": "track 7"
           }
-        ]
+        ],
+        "spotify_search": {
+          "strategy": "hierarchical",
+          "status": "not_run",
+          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
+        }
       },
       {
         "title": "Pussy Cat Dues",
@@ -3044,7 +3071,7 @@
         "primary_release_title": "Mingus Ah Um",
         "primary_release_id": "96c5cc73-798b-49d8-9708-51fcaf81931a",
         "earliest_release_year": "1959",
-        "recording_date": "not found yet",
+        "recording_date": "1959-05-05",
         "composer": [
           {
             "name": "Charles Mingus",
@@ -3053,8 +3080,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           }
         ],
         "lyricist": [],
@@ -3069,8 +3095,7 @@
             "birth_year": "1930",
             "death_year": "1970",
             "wikidata_id": "Q892998",
-            "life_dates": "1930-1970",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q892998"
+            "life_dates": "1930-1970"
           },
           {
             "name": "Shafi Hadi",
@@ -3082,8 +3107,7 @@
             "birth_year": "1929",
             "death_year": "1976",
             "wikidata_id": "Q339620",
-            "life_dates": "1929-1976",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q339620"
+            "life_dates": "1929-1976"
           },
           {
             "name": "John Handy",
@@ -3095,8 +3119,7 @@
             "birth_year": "1933",
             "death_year": null,
             "wikidata_id": "Q1700362",
-            "life_dates": "1933-",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1700362"
+            "life_dates": "1933-"
           },
           {
             "name": "Jimmy Knepper",
@@ -3108,8 +3131,7 @@
             "birth_year": "1927",
             "death_year": "2003",
             "wikidata_id": "Q666088",
-            "life_dates": "1927-2003",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q666088"
+            "life_dates": "1927-2003"
           },
           {
             "name": "Charles Mingus",
@@ -3121,8 +3143,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           },
           {
             "name": "Horace Parlan",
@@ -3134,8 +3155,7 @@
             "birth_year": "1931",
             "death_year": "2017",
             "wikidata_id": "Q1627905",
-            "life_dates": "1931-2017",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1627905"
+            "life_dates": "1931-2017"
           },
           {
             "name": "Dannie Richmond",
@@ -3147,8 +3167,7 @@
             "birth_year": "1931",
             "death_year": "1988",
             "wikidata_id": "Q327096",
-            "life_dates": "1931-1988",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q327096"
+            "life_dates": "1931-1988"
           }
         ],
         "isrcs": [],
@@ -3407,8 +3426,19 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "1b7b92f4-e45e-42be-8f6c-eec8de603d2f"
+          },
+          {
+            "field": "recording_date",
+            "source": "Wikipedia track-indexed recording note",
+            "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
+            "locator": "track 8"
           }
-        ]
+        ],
+        "spotify_search": {
+          "strategy": "hierarchical",
+          "status": "not_run",
+          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
+        }
       },
       {
         "title": "Jelly Roll",
@@ -3430,7 +3460,7 @@
         "primary_release_title": "Mingus Ah Um",
         "primary_release_id": "96c5cc73-798b-49d8-9708-51fcaf81931a",
         "earliest_release_year": "1959",
-        "recording_date": "not found yet",
+        "recording_date": "1959-05-05",
         "composer": [
           {
             "name": "Charles Mingus",
@@ -3439,8 +3469,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           }
         ],
         "lyricist": [],
@@ -3455,8 +3484,7 @@
             "birth_year": "1930",
             "death_year": "1970",
             "wikidata_id": "Q892998",
-            "life_dates": "1930-1970",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q892998"
+            "life_dates": "1930-1970"
           },
           {
             "name": "Shafi Hadi",
@@ -3468,8 +3496,7 @@
             "birth_year": "1929",
             "death_year": "1976",
             "wikidata_id": "Q339620",
-            "life_dates": "1929-1976",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q339620"
+            "life_dates": "1929-1976"
           },
           {
             "name": "John Handy",
@@ -3481,8 +3508,7 @@
             "birth_year": "1933",
             "death_year": null,
             "wikidata_id": "Q1700362",
-            "life_dates": "1933-",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1700362"
+            "life_dates": "1933-"
           },
           {
             "name": "Jimmy Knepper",
@@ -3494,8 +3520,7 @@
             "birth_year": "1927",
             "death_year": "2003",
             "wikidata_id": "Q666088",
-            "life_dates": "1927-2003",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q666088"
+            "life_dates": "1927-2003"
           },
           {
             "name": "Charles Mingus",
@@ -3507,8 +3532,7 @@
             "birth_year": "1922",
             "death_year": "1979",
             "wikidata_id": "Q107432",
-            "life_dates": "1922-1979",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+            "life_dates": "1922-1979"
           },
           {
             "name": "Horace Parlan",
@@ -3520,8 +3544,7 @@
             "birth_year": "1931",
             "death_year": "2017",
             "wikidata_id": "Q1627905",
-            "life_dates": "1931-2017",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q1627905"
+            "life_dates": "1931-2017"
           },
           {
             "name": "Dannie Richmond",
@@ -3533,8 +3556,7 @@
             "birth_year": "1931",
             "death_year": "1988",
             "wikidata_id": "Q327096",
-            "life_dates": "1931-1988",
-            "life_dates_source_url": "https://www.wikidata.org/wiki/Q327096"
+            "life_dates": "1931-1988"
           }
         ],
         "isrcs": [],
@@ -3805,19 +3827,107 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "fdd1d901-5794-4ea1-bbe7-21add03c602f"
+          },
+          {
+            "field": "recording_date",
+            "source": "Wikipedia track-indexed recording note",
+            "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
+            "locator": "track 9"
           }
-        ]
+        ],
+        "spotify_search": {
+          "strategy": "hierarchical",
+          "status": "not_run",
+          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
+        }
       }
     ],
     "attempts": [
+      {
+        "source": "Wikipedia",
+        "field": "track-indexed personnel and session dates",
+        "outcome": "checked",
+        "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
+        "note": "Mingus Ah Um"
+      },
       {
         "source": "Google Custom Search",
         "field": "last-resort missing fields",
         "outcome": "not configured",
         "note": "Set GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX to enable one 60-second query per missing field."
+      },
+      {
+        "source": "MusicBrainz URL relationships",
+        "field": "spotify_track_id",
+        "outcome": "no Spotify album URL relationship",
+        "url": "https://musicbrainz.org/release/f9754b8f-15ae-45bf-9cc4-603e925fee04",
+        "note": null,
+        "checked_at": "2026-12-23T23:52:15.980783+00:00"
+      },
+      {
+        "source": "MusicBrainz URL relationships",
+        "field": "spotify_track_id",
+        "outcome": "no Spotify album URL relationship",
+        "url": "https://musicbrainz.org/release/96c5cc73-798b-49d8-9708-51fcaf81931a",
+        "note": null,
+        "checked_at": "2026-12-23T23:52:18.108340+00:00"
+      },
+      {
+        "source": "Spotify Web API album lookup",
+        "field": "spotify_track_id",
+        "outcome": "rate_limited",
+        "url": "https://api.spotify.com/v1/search",
+        "note": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.spotify.com/v1/search?q=album%3A%22Mingus+Ah+Um%22+artist%3A%22Charles+Mingus%22&type=album&limit=10",
+        "checked_at": "2026-12-23T23:52:28.742295+00:00"
       }
     ],
-    "missing": [],
+    "missing": [
+      {
+        "track": "Better Git It in Your Soul",
+        "field": "spotify_track_id",
+        "reason": "not found in the album-level Spotify lookup"
+      },
+      {
+        "track": "Goodbye Pork Pie Hat",
+        "field": "spotify_track_id",
+        "reason": "not found in the album-level Spotify lookup"
+      },
+      {
+        "track": "Boogie Stop Shuffle",
+        "field": "spotify_track_id",
+        "reason": "not found in the album-level Spotify lookup"
+      },
+      {
+        "track": "Self-Portrait in Three Colors",
+        "field": "spotify_track_id",
+        "reason": "not found in the album-level Spotify lookup"
+      },
+      {
+        "track": "Open Letter to Duke",
+        "field": "spotify_track_id",
+        "reason": "not found in the album-level Spotify lookup"
+      },
+      {
+        "track": "Bird Calls",
+        "field": "spotify_track_id",
+        "reason": "not found in the album-level Spotify lookup"
+      },
+      {
+        "track": "Fables of Faubus",
+        "field": "spotify_track_id",
+        "reason": "not found in the album-level Spotify lookup"
+      },
+      {
+        "track": "Pussy Cat Dues",
+        "field": "spotify_track_id",
+        "reason": "not found in the album-level Spotify lookup"
+      },
+      {
+        "track": "Jelly Roll",
+        "field": "spotify_track_id",
+        "reason": "not found in the album-level Spotify lookup"
+      }
+    ],
     "sources": {
       "musicbrainz_release": "f9754b8f-15ae-45bf-9cc4-603e925fee04"
     },
@@ -3831,8 +3941,12 @@
       "excluded_candidates": [],
       "merged_duplicate_candidates": []
     },
+    "album_metadata": {
+      "wikipedia_source_url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um"
+    },
     "google_leads": [],
-    "publication_ready": true
+    "publication_ready": false,
+    "research_finished": "2026-12-23T23:52:28.742331+00:00"
   },
-  "updated_at": "2026-12-23T23:26:13.700213+00:00"
+  "updated_at": "2026-12-23T23:52:28.748697+00:00"
 }
