@@ -36,6 +36,12 @@ class ExportRebuildCatalogTests(unittest.TestCase):
         self.assertTrue(bonus_album["tracklist"][0]["isBonus"])
         self.assertEqual(bonus_album["tracklist"][0]["fromReleaseLabel"],"from 2008 rerelease")
 
+    def test_exports_source_backed_track_flags_to_album_track_entries(self):
+        data=report()
+        data["album"]["track_flag_overrides"]={"So What":["false_start","spoken_intro"]}
+        catalog=build_catalog([data])
+        self.assertEqual(catalog["albums"][0]["tracklist"][0]["flags"],["false_start","spoken_intro"])
+
     def test_also_appears_on_is_chronological_and_deduplicated(self):
         data=report()
         data["tracks"][0]["release_appearances"]=[
