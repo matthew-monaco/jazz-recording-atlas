@@ -1018,11 +1018,14 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
     print(f"[stage:edition_history] Completed; {len(report.get('tracks', []))} recording rows", flush=True)
     if checkpoint:
         checkpoint.save(report, "edition_history", people_cache, stage_complete=True)
-    from scripts.rebuild_sources import enrich_missing
-    print("[stage:secondary_enrichment] Starting Discogs/Wikipedia/official-source enrichment", flush=True)
-    report = enrich_missing(album, report)
-    if checkpoint:
-        checkpoint.save(report, "secondary_enrichment", people_cache, stage_complete=True)
+    if checkpoint and checkpoint.is_stage_complete("secondary_enrichment"):
+        print("[checkpoint] Reusing completed secondary-source enrichment", flush=True)
+    else:
+        from scripts.rebuild_sources import enrich_missing
+        print("[stage:secondary_enrichment] Starting Discogs/Wikipedia/official-source enrichment", flush=True)
+        report = enrich_missing(album, report)
+        if checkpoint:
+            checkpoint.save(report, "secondary_enrichment", people_cache, stage_complete=True)
     apply_recording_date_overrides(album, report)
     apply_credit_overrides(album, report)
     for track in report["tracks"]:
