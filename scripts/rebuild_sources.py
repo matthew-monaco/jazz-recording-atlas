@@ -105,7 +105,7 @@ def google_search_leads(album,track,field):
         return []
 
 def enrich_missing(album,report):
-    required=("title","artist","earliest_release_year","composer","duration_ms","personnel")
+    required=("title","artist","primary_release_title","earliest_release_year","composer","duration_ms","personnel")
     def missing(track):
         return [f for f in required if not track.get(f)]
     if any(missing(t) for t in report["tracks"]):
@@ -132,7 +132,8 @@ def enrich_missing(album,report):
         if not track.get("recording_date"):
             track["recording_date"]="not found yet"
     expected=album.get("expected_original_tracks")
-    if expected and len(report["tracks"])!=expected:
-        report["missing"].append({"field":"original_track_count","reason":f"Expected {expected} original tracks; found {len(report['tracks'])}"})
+    original_count=report.get("original_track_count",sum(1 for t in report["tracks"] if not t.get("is_bonus")))
+    if expected and original_count!=expected:
+        report["missing"].append({"field":"original_track_count","reason":f"Expected {expected} original tracks; found {original_count}"})
     report["publication_ready"]=not report["missing"]
     return report
