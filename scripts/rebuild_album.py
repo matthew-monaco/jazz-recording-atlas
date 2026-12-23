@@ -985,7 +985,8 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
             print(f"[stage:recording_metadata] Saved {len(report['tracks'])} recording rows", flush=True)
             if checkpoint:
                 checkpoint.save(report, "recording_metadata", people_cache)
-    report["original_track_count"]=len(report["tracks"])
+    if not report.get("original_track_count"):
+        report["original_track_count"]=sum(1 for track in report["tracks"] if not track.get("is_bonus"))
     group_id=(release.get("release-group") or {}).get("id") or album.get("musicbrainz_release_group_id")
     if checkpoint and checkpoint.is_stage_complete("edition_history"):
         print("[checkpoint] Reusing completed edition-history stage", flush=True)
