@@ -5,15 +5,18 @@ import argparse, json, re, sys
 from pathlib import Path
 
 ID_RE=re.compile(r"^[A-Za-z0-9]{22}$")
-REQUIRED=("title","artist","earliest_release_year","composer","duration_ms","personnel","spotify_track_id")
+REQUIRED=("title","artist","primary_release_title","earliest_release_year","composer","duration_ms","personnel","spotify_track_id")
 
 def validate(report):
     errors=[]
     tracks=report.get("tracks",[])
     if not tracks: errors.append("Album has no tracks.")
     bonus=(report.get("release_history") or {}).get("bonus_track_candidates",[])
-    if bonus:
-        errors.append(f"{len(bonus)} later-edition track(s) were discovered but have not yet been enriched and validated.")
+    candidate_ids={x.get("recording_mbid") for x in bonus}
+    enriched_ids={t.get("recording_mbid") for t in tracks if t.get("is_bonus")}
+    unresolved=candidate_ids-enriched_ids
+    if unresolved:
+        errors.append(f"{len(unresolved)} later-edition track(s) were discovered but have not yet been enriched and validated.")
     duplicates=(report.get("release_history") or {}).get("duplicate_candidates",[])
     if duplicates:
         errors.append(f"{len(duplicates)} possible duplicate recording(s) need identity reconciliation before publication.")
@@ -39,8 +42,9 @@ def validate(report):
     if len(seen)!=len(set(seen)):
         errors.append("Spotify track IDs are not unique within this album.")
     expected=(report.get("album") or {}).get("expected_original_tracks")
-    if expected and len(tracks)!=expected:
-        errors.append(f"Expected {expected} original tracks; found {len(tracks)}.")
+    original_count=report.get("original_track_count",sum(1 for t in tracks if not t.get("is_bonus")))
+    if expected and original_count!=expected:
+        errors.append(f"Expected {expected} original tracks; found {original_count}.")
     return errors
 
 def main():
