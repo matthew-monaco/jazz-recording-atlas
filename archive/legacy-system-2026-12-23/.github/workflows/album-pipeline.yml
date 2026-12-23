@@ -1,0 +1,285 @@
+name: Continuous Four-Album Jazz Catalogue Pipeline
+
+# Resume the legacy four-album queue. The schedule is a safety net;
+# queue edits also trigger an immediate run. Every batch still passes the
+# verified-only metadata gate and complete Spotify identity gate before publish.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/album-pipeline.yml"
+      - "data/album-pipeline/queue.json"
+      - "data/album-pipeline/batch-*.json"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: continuous-four-album-catalogue
+  cancel-in-progress: false
+
+jobs:
+  process_next_batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the published catalogue and queue
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Select the next queued batch
+        id: select
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          queue=json.loads(Path("data/album-pipeline/queue.json").read_text())
+          state=json.loads(Path("data/album-pipeline/state.json").read_text())
+          index=int(state.get("next_batch_index",0))
+          batches=queue.get("batches",[])
+          has=index < len(batches)
+          out=os.environ["GITHUB_OUTPUT"]
+          with open(out,"a") as f:
+              f.write(f"has_batch={'true' if has else 'false'}\n")
+              f.write(f"batch_index={index}\n")
+              if has:
+                  f.write(f"batch_id={batches[index]['id']}\n")
+                  f.write(f"manifest={batches[index]['manifest']}\n")
+          if has:
+              print(f"Selected {batches[index]['id']}: {batches[index]['manifest']}")
+          else:
+              print(f"Queue exhausted at index {index}; no batch to process.")
+          PY
+
+      - name: Run pipeline tests
+        id: tests
+        if: steps.select.outputs.has_batch == 'true'
+        continue-on-error: true
+        run: python -m unittest discover -s tests -v
+
+      - name: Build metadata from the four pinned original releases
+        id: metadata
+        if: steps.select.outputs.has_batch == 'true' && steps.tests.outcome == 'success'
+        continue-on-error: true
+        run: |
+          mkdir -p artifacts
+          python scripts/build_pilot_catalog.py --manifest "${{ steps.select.outputs.manifest }}" --db data/album-pipeline/work.sqlite3 --pause 1.1 --max-retries 8
+          python scripts/export_site.py --db data/album-pipeline/work.sqlite3 --out artifacts/new-recordings.json
+
+      - name: Validate required metadata before Spotify matching
+        id: metadata_validate
+        if: steps.metadata.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python scripts/validate_album_pipeline_metadata.py --manifest "${{ steps.select.outputs.manifest }}" --recordings artifacts/new-recordings.json --report artifacts/metadata-report.json
+
+      - name: Resolve Spotify IDs from the pinned album embeds
+        id: spotify
+        if: steps.metadata_validate.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python scripts/spotify_album_embed_match.py --db data/album-pipeline/work.sqlite3 --manifest "${{ steps.select.outputs.manifest }}" --cache data/album-pipeline/spotify-matches.json --artifact-dir artifacts
+
+      - name: Verify all Spotify matches and prepare a merged catalogue
+        id: verify
+        if: steps.spotify.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          manifest=json.loads(Path("${{ steps.select.outputs.manifest }}").read_text())
+          rows=json.loads(Path("artifacts/new-recordings.json").read_text())
+          cache=json.loads(Path("data/album-pipeline/spotify-matches.json").read_text())
+          matches=cache.get("matches",{})
+          missing=[]; new_ids=[]
+          for row in rows:
+              match=matches.get(row["id"],{})
+              sid=match.get("trackId")
+              row["spotify"]={"status":match.get("status","not_found"),"trackId":sid,"url":match.get("url")}
+              if match.get("status")!="matched" or not isinstance(sid,str) or not re.fullmatch(r"[A-Za-z0-9]{22}",sid):
+                  missing.append(row["title"])
+              else:
+                  new_ids.append(sid)
+          if missing:
+              Path("artifacts/spotify-report.json").write_text(json.dumps({"matched":len(rows)-len(missing),"expected":len(rows),"missing":missing},indent=2)+"\n")
+              raise SystemExit("Spotify IDs missing or invalid: "+", ".join(missing))
+          if len(set(new_ids))!=len(rows):
+              raise SystemExit("Spotify IDs are not unique within this batch.")
+          Path("artifacts/prior-recordings.json").parent.mkdir(exist_ok=True)
+          import subprocess
+          subprocess.run(["python","scripts/split_site_catalog.py","--combine","--output","artifacts/prior-recordings.json"],check=True)
+          old=json.loads(Path("artifacts/prior-recordings.json").read_text())
+          old_recording_ids={r["id"] for r in old}
+          old_spotify=[]
+          for row in old:
+              spotify=row.get("spotify") or {}
+              sid=spotify.get("trackId")
+              if spotify.get("status")!="matched" or not isinstance(sid,str) or not re.fullmatch(r"[A-Za-z0-9]{22}",sid):
+                  raise SystemExit(f"Existing published track lacks verified Spotify ID: {row.get('title')}")
+              old_spotify.append(sid)
+          if len(set(old_spotify))!=len(old_spotify):
+              raise SystemExit("Existing catalogue already contains duplicate Spotify IDs.")
+          from scripts.merge_catalog_exports import merge_batch_catalog
+          try:
+              combined,enriched_existing,new_tracks,remapped_ids=merge_batch_catalog(old,rows)
+          except ValueError as exc:
+              raise SystemExit(str(exc))
+          Path("artifacts/combined-recordings.json").write_text(json.dumps(combined,ensure_ascii=False,indent=2)+"\n")
+          report={"batch":manifest["pilot_id"],"newTracks":new_tracks,"enrichedExistingTracks":enriched_existing,"remappedProvisionalIds":remapped_ids,"existingTracks":len(old),"combinedTracks":len(combined),"spotifyIdsUnique":True,"albums":{a["album"]:len(a["tracks"]) for a in manifest["albums"]}}
+          Path("artifacts/publish-report.json").write_text(json.dumps(report,indent=2)+"\n")
+          print(json.dumps(report,indent=2))
+          PY
+
+      - name: Publish the complete batch atomically
+        id: publish
+        if: steps.verify.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/split_site_catalog.py --input artifacts/combined-recordings.json --output-dir src/catalog-shards --manifest src/data.ts --max-bytes 33554432
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          state_path=Path("data/album-pipeline/state.json")
+          state=json.loads(state_path.read_text())
+          queue=json.loads(Path("data/album-pipeline/queue.json").read_text())
+          index=int(state.get("next_batch_index",0))
+          batch=queue["batches"][index]
+          state.setdefault("completed",[]).append({"id":batch["id"],"run_id":int("${{ github.run_id }}")})
+          state["next_batch_index"]=index+1
+          state_path.write_text(json.dumps(state,indent=2)+"\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/catalog-shards src/data.ts data/album-pipeline/state.json data/album-pipeline/queue.json data/album-pipeline/batch-*.json data/album-pipeline/spotify-matches.json
+          git commit -m "Publish ${{ steps.select.outputs.batch_id }} jazz album batch"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort || true
+            echo "Publish push attempt $attempt conflicted; retrying against latest main."
+            sleep 2
+          done
+          echo "Unable to publish after five fetch/rebase/push attempts."
+          exit 1
+
+      - name: Bookmark failure and advance past this batch
+        id: bookmark
+        if: always() && steps.select.outputs.has_batch == 'true' && steps.publish.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p artifacts
+          [ ! -f data/album-pipeline/work.sqlite3 ] || cp data/album-pipeline/work.sqlite3 artifacts/work.sqlite3
+          [ ! -f data/album-pipeline/spotify-matches.json ] || cp data/album-pipeline/spotify-matches.json artifacts/spotify-matches.json
+          git fetch origin main
+          git reset --hard origin/main
+          mkdir -p data/album-pipeline/failures
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          index=int("${{ steps.select.outputs.batch_index }}")
+          queue=json.loads(Path("data/album-pipeline/queue.json").read_text())
+          state_path=Path("data/album-pipeline/state.json")
+          state=json.loads(state_path.read_text())
+          batch=queue["batches"][index]
+          outcomes={
+            "tests":"${{ steps.tests.outcome }}",
+            "metadata":"${{ steps.metadata.outcome }}",
+            "metadata_validate":"${{ steps.metadata_validate.outcome }}",
+            "spotify":"${{ steps.spotify.outcome }}",
+            "verify":"${{ steps.verify.outcome }}",
+            "publish":"${{ steps.publish.outcome }}"
+          }
+          from datetime import datetime, timezone
+          report={
+            "batch_id":batch["id"],"manifest":batch["manifest"],
+            "run_id":int("${{ github.run_id }}"),
+            "run_url":"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}",
+            "recorded_at":datetime.now(timezone.utc).isoformat(),
+            "step_outcomes":outcomes,
+            "status":"skipped_for_later_debugging",
+            "note":"No partial catalogue publication was made for this batch. Inspect the linked run and retained evidence artifact before retrying."
+          }
+          Path(f"data/album-pipeline/failures/{batch['id']}-run-${{ github.run_id }}.json").write_text(json.dumps(report,indent=2)+"\n")
+          state.setdefault("failed",[]).append({"id":batch["id"],"run_id":int("${{ github.run_id }}"),"status":"skipped_for_later_debugging"})
+          state["next_batch_index"]=max(int(state.get("next_batch_index",0)),index+1)
+          state_path.write_text(json.dumps(state,indent=2)+"\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/album-pipeline/state.json data/album-pipeline/failures
+          git commit -m "Bookmark failed ${{ steps.select.outputs.batch_id }} for later debugging"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort || true
+            echo "Bookmark push attempt $attempt conflicted; retrying against latest main."
+            sleep 2
+          done
+          echo "Unable to save failure bookmark after five fetch/rebase/push attempts."
+          exit 1
+
+      - name: Retain batch evidence for later debugging
+        if: always() && steps.select.outputs.has_batch == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: album-pipeline-${{ steps.select.outputs.batch_id }}-${{ github.run_id }}
+          path: |
+            artifacts/
+            data/album-pipeline/failures/
+            data/album-pipeline/spotify-matches.json
+            data/album-pipeline/work.sqlite3
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Mark a bookmarked batch as failed after dispatching its successor
+        if: always() && steps.select.outputs.has_batch == 'true' && steps.bookmark.outcome == 'success' && steps.publish.outcome != 'success'
+        run: |
+          echo "This batch was bookmarked and skipped. The next batch has already been dispatched."
+          exit 1
+
+      - name: Immediately dispatch the next queued batch
+        if: always() && steps.select.outputs.has_batch == 'true' && (steps.publish.outcome == 'success' || steps.bookmark.outcome == 'success')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin main
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          state=json.loads(subprocess.check_output(["git","show","origin/main:data/album-pipeline/state.json"]))
+          queue=json.loads(subprocess.check_output(["git","show","origin/main:data/album-pipeline/queue.json"]))
+          has_next=int(state.get("next_batch_index",0)) < len(queue.get("batches",[]))
+          Path("artifacts/next-batch.txt").write_text("yes" if has_next else "no")
+          print("Next batch queued in latest main:",has_next)
+          PY
+          if [ "$(cat artifacts/next-batch.txt)" = "yes" ]; then
+            queued="$(gh run list --workflow album-pipeline.yml --json databaseId,status --limit 20 | jq -r '.[] | select(.status == "queued" or .status == "in_progress") | select(.databaseId != ${{ github.run_id }}) | .databaseId' | head -n 1)"
+            if [ -n "$queued" ]; then
+              echo "A successor run ($queued) is already queued or active; avoiding a duplicate dispatch."
+            else
+              gh workflow run album-pipeline.yml --ref main
+            fi
+          else
+            echo "Curated queue is currently exhausted; a queue update will start the next run."
+          fi

@@ -1,0 +1,484 @@
+# Purpose: run the scheduled/on-demand catalog refresh pipeline and its quality audits.
+# Optional inputs enable slower specialist imports; concurrency prevents overlapping production refreshes.
+# Outputs are validated catalog artifacts and audit reports; publishing is handled by the deploy workflow.
+name: Refresh Jazz Recording Catalog
+on:
+  schedule:
+    # Monthly MusicBrainz refresh; full Discogs imports remain explicitly opt-in.
+    - cron: "17 6 1 * *"
+  workflow_dispatch:
+    inputs:
+      import_discogs:
+        description: "Import candidate performer credits from Discogs release data (long-running)"
+        required: false
+        type: boolean
+        default: false
+      discogs_limit:
+        description: "Maximum Jazz releases to scan (250 for a test; 0 for the full dump)"
+        required: false
+        type: string
+        default: "250"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/data-refresh.yml"
+      - "scripts/ingest_musicbrainz.py"
+      - "scripts/merge_catalog_exports.py"
+      - "scripts/ingest_musicbrainz_jazz_tag.py"
+      - "scripts/collect_wikipedia_album_metadata.py"
+      - "scripts/ingest_wikipedia_album_metadata.py"
+      - "data/wikipedia-album-seeds.txt"
+      - "scripts/ingest_release_history.py"
+      - "scripts/export_site.py"
+      - "scripts/split_site_catalog.py"
+      - "scripts/audit_catalog.py"
+      - "scripts/audit_catalog_continuity.py"
+      - "scripts/audit_metadata_coverage.py"
+      - "scripts/audit_duplicate_candidates.py"
+      - "scripts/merge_confirmed_duplicates.py"
+      - "scripts/enrich_wikidata.py"
+      - "scripts/ingest_jtd.py"
+      - "scripts/ingest_discogs.py"
+      - "scripts/parse_discogs.py"
+      - "scripts/spotify_match.py"
+      - "scripts/full-discogs-import.trigger"
+      - "scripts/full-discogs-import.request"
+      - "data/schema.sql"
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: catalog-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    # Refresh runs on manual dispatch, or an explicitly tagged full-import push.
+    # Ordinary pushes remain inert so unrelated catalogue changes cannot start a refresh.
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-discogs-import]'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Test data pipeline
+        run: python -m unittest discover -s tests -v
+      - name: Restore persistent MusicBrainz jazz-tag scan state
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            jazz-atlas-musicbrainz-v1-
+      - name: Preserve the previously published catalog as a continuity baseline
+        run: |
+          mkdir -p artifacts
+          if [ -f src/recordings.json ]; then
+            cp src/recordings.json artifacts/prior-recordings.json
+          else
+            python scripts/split_site_catalog.py --combine --output artifacts/prior-recordings.json
+          fi
+      - name: Initialize catalog database
+        run: python scripts/init_db.py
+      - name: Ingest MusicBrainz starter catalog batch 01 (artists 1-10)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 0 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 01
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-01
+      - name: Ingest MusicBrainz starter catalog batch 02 (artists 11-20)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 10 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 02
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-02
+      - name: Ingest MusicBrainz starter catalog batch 03 (artists 21-30)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 20 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 03
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-03
+      - name: Ingest MusicBrainz starter catalog batch 04 (artists 31-40)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 30 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 04
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-04
+      - name: Ingest MusicBrainz starter catalog batch 05 (artists 41-50)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 40 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 05
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-05
+      - name: Ingest MusicBrainz starter catalog batch 06 (artists 51-60)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 50 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 06
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-06
+      - name: Ingest MusicBrainz starter catalog batch 07 (artists 61-70)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 60 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 07
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-07
+      - name: Ingest MusicBrainz starter catalog batch 08 (artists 71-80)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 70 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 08
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-08
+      - name: Ingest MusicBrainz starter catalog batch 09 (artists 81-90)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 80 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 09
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-09
+      - name: Ingest MusicBrainz starter catalog batch 10 (artists 91-100)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 90 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 10
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-10
+      - name: Ingest MusicBrainz starter catalog batch 11 (artists 101-110)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 100 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 11
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-11
+      - name: Ingest MusicBrainz starter catalog batch 12 (artists 111-120)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 110 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 12
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-12
+      - name: Ingest MusicBrainz starter catalog batch 13 (artists 121-122)
+        run: python scripts/ingest_musicbrainz.py --per-artist-limit 100 --work-limit 200 --artist-offset 120 --artist-batch-size 10
+      - name: Persist recovery checkpoint after starter batch 13
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-13
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 01)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 01
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-01
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 02)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 02
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-02
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 03)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 03
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-03
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 04)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 04
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-04
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 05)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 05
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-05
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 06)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 06
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-06
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 07)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 07
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-07
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 08)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 08
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-08
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 09)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 09
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-09
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 10)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 10
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-10
+      - name: Enrich piano-trio recordings and session personnel from JTD
+        run: python scripts/ingest_jtd.py
+      - name: Persist recovery checkpoint after JTD personnel enrichment
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+            data/spotify-matches.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-25-jtd
+      - name: Import release tracklists and later release appearances
+        run: python scripts/ingest_release_history.py --artist-limit 75 --release-limit 100
+      - name: Persist recovery checkpoint after release-history import
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-30-release-history
+      - name: Import Discogs release metadata and candidate performer credits
+        if: inputs.import_discogs == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-discogs-import]'))
+        env:
+          DISCOGS_LIMIT: ${{ inputs.discogs_limit }}
+        run: |
+          mkdir -p artifacts
+          if [ -f scripts/full-discogs-import.trigger ] || [ "$DISCOGS_LIMIT" = "0" ]; then
+            discogs_command=(python scripts/ingest_discogs.py --db data/atlas.sqlite3)
+          else
+            discogs_command=(python scripts/ingest_discogs.py --db data/atlas.sqlite3 --limit "$DISCOGS_LIMIT")
+          fi
+
+          if "${discogs_command[@]}" > artifacts/discogs-import.log 2>&1; then
+            cat artifacts/discogs-import.log
+            printf '{"status":"completed","reason":null}\n' > artifacts/discogs-import-status.json
+          else
+            status=$?
+            cat artifacts/discogs-import.log
+            if grep -Eq 'HTTP (403|404)' artifacts/discogs-import.log; then
+              printf '{"status":"unavailable","reason":"Discogs monthly dump returned HTTP 403/404; no Discogs data was imported."}\n' > artifacts/discogs-import-status.json
+              echo "::warning::Discogs monthly dump is unavailable to this runner (HTTP 403/404). Continuing independent enrichment, audits, and publication; Discogs import remains incomplete."
+            else
+              exit "$status"
+            fi
+          fi
+      - name: Persist recovery checkpoint after Discogs import
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-40-discogs
+      - name: Collect and match Wikipedia album track evidence
+        run: |
+          mkdir -p artifacts
+          python scripts/collect_wikipedia_album_metadata.py --input data/wikipedia-album-seeds.txt --delay 1 --output artifacts/wikipedia-album-metadata.jsonl
+          python -m scripts.ingest_wikipedia_album_metadata --db data/atlas.sqlite3 --input artifacts/wikipedia-album-metadata.jsonl --output artifacts/wikipedia-metadata-review.json
+      - name: Persist recovery checkpoint after Wikipedia album evidence import
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+            data/spotify-matches.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-50-wikipedia
+      - name: Enrich musician identities and life dates from Wikidata
+        run: python scripts/enrich_wikidata.py --batch-size 80
+      - name: Persist recovery checkpoint after Wikidata identity enrichment
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+            data/spotify-matches.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-60-wikidata
+      - name: Match recordings to Spotify
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+        run: |
+          if [ -n "$SPOTIFY_CLIENT_ID" ] && [ -n "$SPOTIFY_CLIENT_SECRET" ]; then
+            python scripts/spotify_match.py --limit 1000 --cache data/spotify-matches.json
+          else
+            echo "Spotify matching skipped: add SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET repository secrets."
+          fi
+      - name: Persist recovery checkpoint after Spotify matching
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+            data/spotify-matches.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-70-spotify
+      - name: Export candidate recordings for duplicate review
+        run: python scripts/export_site.py --include-candidates
+      - name: Merge only high-confidence duplicate performances
+        run: python scripts/merge_confirmed_duplicates.py --db data/atlas.sqlite3 --input src/recordings.json
+      - name: Re-export canonical recordings and release appearances
+        run: python scripts/export_site.py --include-candidates
+      - name: Save persistent MusicBrainz jazz-tag scan state
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-90-prepublish
+      - name: Merge refreshed export with previously published recordings
+        run: python scripts/merge_catalog_exports.py --db data/atlas.sqlite3 --preserve artifacts/prior-recordings.json --current src/recordings.json --out src/recordings.json
+      - name: Verify no previously published metadata was lost
+        run: python scripts/audit_catalog_continuity.py --prior artifacts/prior-recordings.json --current src/recordings.json --db data/atlas.sqlite3
+      - name: Audit catalog coverage and quality
+        run: python scripts/audit_catalog.py --input src/recordings.json --output catalog-audit.json
+      - name: Audit field-level metadata coverage
+        run: python scripts/audit_metadata_coverage.py --input src/recordings.json --db data/atlas.sqlite3 --output metadata-coverage.json
+      - name: Build take-aware duplicate review queue
+        run: python scripts/audit_duplicate_candidates.py --input src/recordings.json --output duplicate-candidates.json
+      - name: Publish catalog review reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-review-reports-${{ github.run_id }}
+          path: |
+            catalog-audit.json
+            metadata-coverage.json
+            duplicate-candidates.json
+            artifacts/wikipedia-album-metadata.jsonl
+            artifacts/wikipedia-metadata-review.json
+            artifacts/discogs-import.log
+            artifacts/discogs-import-status.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Split the audited catalogue into GitHub-safe shards
+        run: python scripts/split_site_catalog.py --input src/recordings.json --output-dir src/catalog-shards --manifest src/data.ts --max-bytes 33554432
+      - name: Verify exported catalog
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          records = json.loads(Path("src/recordings.json").read_text(encoding="utf-8"))
+          if not records:
+              raise SystemExit("Refusing to publish an empty catalog.")
+          print(f"Prepared {len(records)} recording candidates.")
+          PY
+      - name: Commit refreshed catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f --ignore-unmatch src/recordings.json
+          git add -A src/catalog-shards src/data.ts
+          if [ -f data/spotify-matches.json ]; then git add data/spotify-matches.json; fi
+          if git diff --cached --quiet; then
+            echo "Catalog is unchanged."
+          else
+            git commit -m "Refresh MusicBrainz recording catalog"
+            git fetch origin main
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Trigger Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

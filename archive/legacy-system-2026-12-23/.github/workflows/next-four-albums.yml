@@ -1,0 +1,134 @@
+name: Next Four Jazz Albums — Metadata Then Spotify
+# Explicitly isolated pilot; it never runs the broad catalogue refresh.
+on:
+  push:
+    branches: [feat/next-four-albums-pilot]
+    paths:
+      - ".github/workflows/next-four-albums.yml"
+      - "data/next-pilot-albums.json"
+      - "scripts/build_pilot_catalog.py"
+      - "scripts/ingest_musicbrainz.py"
+      - "scripts/export_site.py"
+      - "scripts/spotify_public_match.py"
+      - "scripts/spotify_album_embed_match.py"
+      - "tests/test_spotify_album_embed_match.py"
+      - "scripts/split_site_catalog.py"
+      - "src/catalog-shards/recordings-000.json"
+permissions:
+  contents: write
+concurrency:
+  group: next-four-albums-pilot-v2
+  cancel-in-progress: false
+jobs:
+  metadata_then_spotify:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feat/next-four-albums-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run data pipeline tests
+        run: python -m unittest discover -s tests -v
+      - name: Step 1 — collect metadata from the four pinned original MusicBrainz releases
+        run: |
+          python scripts/build_pilot_catalog.py --manifest data/next-pilot-albums.json --db data/next-pilot.sqlite3 --pause 1.1
+          mkdir -p artifacts
+          python scripts/export_site.py --db data/next-pilot.sqlite3 --out artifacts/next-pilot-metadata.json --include-candidates
+      - name: Validate metadata completeness and record remaining date gaps
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows = json.loads(Path("artifacts/next-pilot-metadata.json").read_text(encoding="utf-8"))
+          if len(rows) != 25:
+              raise SystemExit(f"Expected exactly 25 original-program tracks; got {len(rows)}.")
+          composer_missing = [r["title"] for r in rows if not any(c.get("role") == "composer" for w in (r.get("works") or []) for c in (w.get("credits") or []))]
+          duration_missing = [r["title"] for r in rows if not r.get("durationSeconds")]
+          personnel_missing = [r["title"] for r in rows if not any(c.get("creditType") == "performer" and c.get("sourceStatus") == "verified" for c in (r.get("credits") or []))]
+          date_missing = [r["title"] for r in rows if not (r.get("recordingDate") or {}).get("value")]
+          report = {
+              "stage": "metadata",
+              "tracks": len(rows),
+              "composerComplete": len(rows) - len(composer_missing),
+              "durationComplete": len(rows) - len(duration_missing),
+              "personnelComplete": len(rows) - len(personnel_missing),
+              "recordingDatePresent": len(rows) - len(date_missing),
+              "missing": {"composer": composer_missing, "duration": duration_missing, "personnel": personnel_missing, "recordingDate": date_missing}
+          }
+          Path("artifacts/next-pilot-metadata-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(report, indent=2))
+          blockers = composer_missing + duration_missing + personnel_missing
+          if blockers:
+              raise SystemExit("Metadata stage incomplete; Spotify matching and publishing are stopped.")
+          PY
+      - name: Step 2 — resolve Spotify IDs from album embeds with title, artist, and duration agreement
+        run: python scripts/spotify_album_embed_match.py --db data/next-pilot.sqlite3 --cache data/next-pilot-spotify-matches.json --artifact-dir artifacts
+      - name: Verify all Spotify IDs and combine with the existing first 25 tracks
+        run: |
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+          new_rows = json.loads(Path("artifacts/next-pilot-metadata.json").read_text(encoding="utf-8"))
+          cache = json.loads(Path("data/next-pilot-spotify-matches.json").read_text(encoding="utf-8"))
+          matches = cache.get("matches", {})
+          missing = []
+          ids = []
+          for row in new_rows:
+              match = matches.get(row["id"], {})
+              track_id = match.get("trackId")
+              row["spotify"] = {"status": match.get("status", "not_found"), "trackId": track_id, "url": match.get("url")}
+              if match.get("status") != "matched" or not isinstance(track_id, str) or not re.fullmatch(r"[A-Za-z0-9]{22}", track_id):
+                  missing.append(row["title"])
+              else:
+                  ids.append(track_id)
+          if missing:
+              Path("artifacts/next-pilot-spotify-report.json").write_text(json.dumps({"tracks":25,"matched":25-len(missing),"missing":missing}, indent=2)+"\n")
+              raise SystemExit("Spotify stage incomplete; refusing to publish: " + ", ".join(missing))
+          if len(set(ids)) != 25:
+              raise SystemExit("Spotify IDs are not one-to-one across the 25 new recordings; refusing to publish.")
+          old_rows = json.loads(Path("src/catalog-shards/recordings-000.json").read_text(encoding="utf-8"))
+          if len(old_rows) != 25:
+              raise SystemExit(f"Expected the published first pilot to contain 25 tracks; found {len(old_rows)}.")
+          old_ids = {r["id"] for r in old_rows}
+          if any(r["id"] in old_ids for r in new_rows):
+              raise SystemExit("New pilot contains recording IDs already present in the first pilot; refusing to duplicate.")
+          combined = old_rows + new_rows
+          if len(combined) != 50 or len({r["id"] for r in combined}) != 50:
+              raise SystemExit("Combined catalogue is not exactly 50 unique recordings.")
+          Path("artifacts/next-pilot-spotify-report.json").write_text(json.dumps({
+              "newTracks":25,"spotifyMatched":25,"newAlbumTracks":{a["album"]:len(a["tracks"]) for a in json.loads(Path("data/next-pilot-albums.json").read_text())["albums"]},
+              "combinedSiteTracks":50,"spotifyIdsUnique":True
+          }, indent=2)+"\n")
+          Path("artifacts/combined-recordings.json").write_text(json.dumps(combined, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+          print("All 25 new Spotify IDs verified; preparing a 50-track site catalogue.")
+          PY
+      - name: Upload metadata and matching evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-four-albums-pilot-evidence
+          path: |
+            artifacts/next-pilot-metadata-report.json
+            artifacts/next-pilot-metadata.json
+            artifacts/next-pilot-spotify-report.json
+            artifacts/combined-recordings.json
+            data/next-pilot-spotify-matches.json
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Publish the 50-track catalogue to main only after both stages pass
+        if: success()
+        run: |
+          python scripts/split_site_catalog.py --input artifacts/combined-recordings.json --output-dir src/catalog-shards --manifest src/data.ts --max-bytes 33554432
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/catalog-shards src/data.ts data/next-pilot-albums.json data/next-pilot-spotify-matches.json .github/workflows/next-four-albums.yml
+          git commit -m "Publish metadata and Spotify playback for next four albums"
+          git fetch origin main
+          git push origin HEAD:main

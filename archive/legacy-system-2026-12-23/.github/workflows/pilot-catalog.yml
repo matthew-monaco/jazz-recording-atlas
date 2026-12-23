@@ -1,0 +1,191 @@
+name: Build Four-Album Pilot Catalogue
+on:
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "data/**"
+      - "docs/metadata-source-hierarchy.md"
+      - ".github/workflows/pilot-catalog.yml"
+  workflow_dispatch:
+    inputs:
+      publish_to_branch:
+        description: "Archive the existing shards and replace the branch's site catalogue with the audited 25-track pilot"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: four-album-pilot-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Verify GitHub runner connectivity to MusicBrainz Web Service v2
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import datetime
+          import email.utils
+          import time
+          import requests
+
+          url = "https://musicbrainz.org/ws/2/artist"
+          headers = {"User-Agent": "JazzRecordingAtlas/0.3 (https://github.com/matthew-monaco/jazz-recording-atlas)"}
+          last_error = None
+          for attempt in range(4):
+              try:
+                  response = requests.get(
+                      url,
+                      params={"query": 'artist:"Miles Davis"', "limit": 1, "fmt": "json"},
+                      headers=headers,
+                      timeout=30,
+                  )
+                  if response.status_code in (429, 503):
+                      retry_after = response.headers.get("Retry-After")
+                      wait = None
+                      if retry_after:
+                          try:
+                              wait = float(retry_after)
+                          except ValueError:
+                              try:
+                                  wait = max(0, email.utils.parsedate_to_datetime(retry_after).timestamp() - time.time())
+                              except (TypeError, ValueError, OverflowError):
+                                  wait = None
+                      wait = min(30, wait if wait is not None else 5 * (2 ** attempt))
+                      last_error = RuntimeError(f"MusicBrainz returned {response.status_code}; retrying after {wait:.1f}s")
+                      if attempt < 3:
+                          print(last_error)
+                          time.sleep(wait)
+                          continue
+                  response.raise_for_status()
+                  payload = response.json()
+                  if not payload.get("artists"):
+                      raise SystemExit("MusicBrainz API reachable, but expected artist search returned no results.")
+                  print("MusicBrainz Web Service v2 reachable; returned artist:", payload["artists"][0].get("name"))
+                  time.sleep(1.1)
+                  break
+              except requests.RequestException as exc:
+                  last_error = exc
+                  if attempt == 3:
+                      raise SystemExit(f"MusicBrainz remained unavailable after retries: {exc}")
+                  wait = min(30, 5 * (2 ** attempt))
+                  print(f"MusicBrainz request failed ({exc}); retrying after {wait:.1f}s")
+                  time.sleep(wait)
+          else:
+              raise SystemExit(f"MusicBrainz remained unavailable after retries: {last_error}")
+          PY
+      - name: Run repository tests
+        run: python -m unittest discover -s tests -v
+      - name: Build isolated pilot database from original album tracklists
+        run: python scripts/build_pilot_catalog.py --manifest data/pilot-albums.json --db data/pilot.sqlite3
+      - name: Import approved track-specific session evidence
+        run: python scripts/import_pilot_track_sessions.py --manifest data/pilot-albums.json --research data/pilot-track-sessions.json --db data/pilot.sqlite3
+      - name: Export only the isolated pilot database
+        run: python scripts/export_site.py --db data/pilot.sqlite3 --out artifacts/pilot-recordings.json --include-candidates
+      - name: Inventory first-pass pilot coverage
+        run: |
+          mkdir -p artifacts
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("data/pilot-albums.json").read_text(encoding="utf-8"))
+          records = json.loads(Path("artifacts/pilot-recordings.json").read_text(encoding="utf-8"))
+          expected = manifest["expected_track_count"]
+          if len(records) != expected:
+              raise SystemExit(f"Expected exactly {expected} recording rows; export contains {len(records)}.")
+          ids = [r["id"] for r in records]
+          if len(ids) != len(set(ids)):
+              raise SystemExit("Duplicate recording IDs in pilot export.")
+          report = {
+              "expectedTracks": expected,
+              "exportedTracks": len(records),
+              "albums": [],
+              "totals": {},
+              "notes": "This is the MusicBrainz first pass plus approved track-specific session evidence. Secondary-source research is deferred to the field-specific missing-metadata queue."
+          }
+          fields = {
+              "duration": lambda r: bool(r.get("durationSeconds")),
+              "recordingDate": lambda r: bool((r.get("recordingDate") or {}).get("value")),
+              "personnelCredits": lambda r: bool(r.get("credits")),
+              "works": lambda r: bool(r.get("works")),
+              "releaseAppearances": lambda r: bool(r.get("releaseAppearances")),
+              "label": lambda r: bool(r.get("label")),
+          }
+          for album in manifest["albums"]:
+              names = set(album["tracks"])
+              subset = [r for r in records if r.get("title") in names]
+              report["albums"].append({
+                  "album": album["album"],
+                  "expectedTracks": len(album["tracks"]),
+                  "exportedTracks": len(subset),
+                  "fields": {field: {"present": sum(bool(test(r)) for r in subset),
+                                     "missing": [r["title"] for r in subset if not test(r)]}
+                             for field, test in fields.items()}
+              })
+          report["totals"] = {
+              field: {"present": sum(bool(test(r)) for r in records),
+                      "missing": [r["title"] for r in records if not test(r)]}
+              for field, test in fields.items()
+          }
+          Path("artifacts/pilot-musicbrainz-inventory.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(report, ensure_ascii=False, indent=2))
+          PY
+      - name: Build bounded, field-specific missing-metadata queue
+        run: python scripts/missing_metadata.py --input artifacts/pilot-recordings.json --out artifacts/missing-metadata-queue.json --field-timeout 15 --track-timeout 45
+      - name: Publish review evidence as workflow artifacts
+        if: always() && hashFiles('artifacts/pilot-recordings.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: four-album-pilot-review
+          path: |
+            artifacts/pilot-recordings.json
+            artifacts/pilot-musicbrainz-inventory.json
+            artifacts/missing-metadata-queue.json
+            data/pilot.sqlite3
+            data/pilot-track-sessions.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Archive existing site shards and switch this branch to the pilot
+        # Branch replacement is an explicit manual action only. Pull-request
+        # validation must never rewrite its own catalogue or commit generated pilot data.
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_to_branch == true
+        run: |
+          set -euo pipefail
+          mkdir -p archive/catalog-pre-pilot
+          if [ -d src/catalog-shards ] && [ -z "$(find archive/catalog-pre-pilot -maxdepth 1 -name 'recordings-*.json' -print -quit)" ]; then
+            cp -a src/catalog-shards/recordings-*.json archive/catalog-pre-pilot/
+          fi
+          python scripts/split_site_catalog.py --input artifacts/pilot-recordings.json --output-dir src/catalog-shards --manifest src/data.ts --max-bytes 33554432
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          records = json.loads(Path("artifacts/pilot-recordings.json").read_text(encoding="utf-8"))
+          if len(records) != 25:
+              raise SystemExit("Refusing branch switch: pilot export is not exactly 25 records.")
+          archive = sorted(Path("archive/catalog-pre-pilot").glob("recordings-*.json"))
+          if len(archive) != 4:
+              raise SystemExit(f"Refusing branch switch: expected all four original shards in archive; found {len(archive)}.")
+          archived_count = sum(len(json.loads(p.read_text(encoding="utf-8"))) for p in archive)
+          if archived_count < 1:
+              raise SystemExit("Refusing branch switch: archived catalogue appears empty.")
+          print(f"Archived {archived_count} original records in {len(archive)} untouched source shards.")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A archive/catalog-pre-pilot src/catalog-shards src/data.ts
+          git commit -m "Switch branch site catalogue to four-album pilot"
+          git push

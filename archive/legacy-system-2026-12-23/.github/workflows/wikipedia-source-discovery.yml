@@ -1,0 +1,54 @@
+# Purpose: discover and preserve source leads cited by Wikipedia album pages.
+# Triggered by relevant seed/script changes on main or manual dispatch; produces a human-review research queue, not verified metadata.
+name: Discover Wikipedia album sources
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/wikipedia-album-seeds.txt'
+      - 'scripts/discover_wikipedia_sources.py'
+      - 'scripts/audit_wikipedia_source_leads.py'
+      - 'tests/test_audit_wikipedia_source_leads.py'
+      - 'requirements.txt'
+      - '.github/workflows/wikipedia-source-discovery.yml'
+  workflow_dispatch:
+    inputs:
+      delay_seconds:
+        description: Seconds between MediaWiki API requests
+        required: false
+        default: "1"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Extract album-page citations
+        run: |
+          mkdir -p artifacts
+          python scripts/discover_wikipedia_sources.py \
+            --input data/wikipedia-album-seeds.txt \
+            --delay "${{ inputs.delay_seconds || '1' }}" \
+            --output artifacts/wikipedia-source-leads.jsonl
+      - name: Summarize cited source families and domains
+        run: python scripts/audit_wikipedia_source_leads.py --input artifacts/wikipedia-source-leads.jsonl --output artifacts/wikipedia-source-inventory.json
+      - name: Upload source-discovery artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wikipedia-album-research
+          path: |
+            artifacts/wikipedia-source-leads.jsonl
+            artifacts/wikipedia-source-inventory.json
+          if-no-files-found: error
+          retention-days: 30
