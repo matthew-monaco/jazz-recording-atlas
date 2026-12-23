@@ -5,7 +5,7 @@
     "artist": "The Dave Brubeck Quartet",
     "musicbrainz_release_group_id": "035a7881-3e2c-39d2-b110-fe26a4de94e5",
     "expected_original_tracks": 7,
-    "notes": "Second pilot album. Pin the original US Columbia stereo LP (CS 8192), 1959, seven-track program. Preserve mono/stereo as mix variants of the same performances unless evidence shows otherwise. Spotify album embed is used only as a matching source; MusicBrainz release identity and original-release attribution remain pinned to the 1959 Columbia issue.",
+    "notes": "Second pilot album. Pin the original US Columbia stereo LP (CS 8192), 1959, seven-track program. Preserve mono/stereo as mix variants of the same performances unless evidence shows otherwise. Spotify album embed is used only as a matching source; MusicBrainz release identity and original-release attribution remain pinned to the 1959 Columbia issue. The 2009 Legacy Edition is pinned as the 15-track expanded programme (7 original + 8 Newport live performances). The separate 2020 Time OutTakes companion release is documented for future related-release research, but is not folded into the Time Out album sequence.",
     "musicbrainz_release_id": "fdc00f1e-7d3b-4f5b-bf87-7da137060921",
     "spotify_album_id": "6P3jzdPK5VMbzuJ2HcRt9y",
     "original_release": {
@@ -29,7 +29,135 @@
       "https://musicbrainz.org/release-group/035a7881-3e2c-39d2-b110-fe26a4de94e5",
       "https://musicbrainz.org/release/fdc00f1e-7d3b-4f5b-bf87-7da137060921",
       "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/TimeOut.pdf",
-      "https://open.spotify.com/album/6P3jzdPK5VMbzuJ2HcRt9y"
+      "https://open.spotify.com/album/6P3jzdPK5VMbzuJ2HcRt9y",
+      "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+      "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+      "https://www.brubeckeditions.com/time-outtakes",
+      "https://musicbrainz.org/release-group/d22dc6f9-b838-45ec-b468-b2acb64da66d",
+      "https://musicbrainz.org/release/873a0274-e187-418f-a538-4211d7debc8f"
+    ],
+    "expected_total_tracks": 15,
+    "require_recording_date": true,
+    "edition_release_ids": [
+      "077076aa-efce-4645-b398-e81fb4cf213c"
+    ],
+    "recording_date_overrides": {
+      "Blue Rondo à la Turk": {
+        "date": "1959-08-18",
+        "precision": "day",
+        "source": "MusicBrainz release credits",
+        "source_url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+        "source_locator": "Disc 1, track 1"
+      },
+      "Strange Meadow Lark": {
+        "date": "1959-07-01",
+        "precision": "day",
+        "source": "MusicBrainz release credits",
+        "source_url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+        "source_locator": "Disc 1, track 2"
+      },
+      "Take Five": {
+        "date": "1959-07-01",
+        "precision": "day",
+        "source": "MusicBrainz release credits",
+        "source_url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+        "source_locator": "Disc 1, track 3"
+      },
+      "Three to Get Ready": {
+        "date": "1959-06-25",
+        "precision": "day",
+        "source": "MusicBrainz release credits",
+        "source_url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+        "source_locator": "Disc 1, track 4"
+      },
+      "Kathy’s Waltz": {
+        "date": "1959-06-25",
+        "precision": "day",
+        "source": "MusicBrainz release credits",
+        "source_url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+        "source_locator": "Disc 1, track 5"
+      },
+      "Everybody’s Jumpin’": {
+        "date": "1959-06-25",
+        "precision": "day",
+        "source": "MusicBrainz release credits",
+        "source_url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+        "source_locator": "Disc 1, track 6"
+      },
+      "Pick Up Sticks": {
+        "date": "1959-08-18",
+        "precision": "day",
+        "source": "MusicBrainz release credits",
+        "source_url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+        "source_locator": "Disc 1, track 7"
+      },
+      "St. Louis Blues (live)": {
+        "date": "1964",
+        "precision": "year",
+        "source": "Qobuz track credits",
+        "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+        "source_locator": "Disc 2, track 1"
+      },
+      "Waltz Limp (live)": {
+        "date": "1963",
+        "precision": "year",
+        "source": "Qobuz track credits",
+        "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+        "source_locator": "Disc 2, track 2"
+      },
+      "Since Love Had Its Way (live)": {
+        "date": "1963",
+        "precision": "year",
+        "source": "Qobuz track credits",
+        "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+        "source_locator": "Disc 2, track 3"
+      },
+      "Koto Song (live)": {
+        "date": "1964",
+        "precision": "year",
+        "source": "Qobuz track credits",
+        "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+        "source_locator": "Disc 2, track 4"
+      },
+      "Pennies From Heaven (live)": {
+        "date": "1961",
+        "precision": "year",
+        "source": "Qobuz track credits",
+        "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+        "source_locator": "Disc 2, track 5"
+      },
+      "You Go to My Head (live)": {
+        "date": "1964",
+        "precision": "year",
+        "source": "Qobuz track credits",
+        "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+        "source_locator": "Disc 2, track 6"
+      },
+      "Blue Rondo à la Turk (live)": {
+        "date": "1961",
+        "precision": "year",
+        "source": "Qobuz track credits",
+        "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+        "source_locator": "Disc 2, track 7"
+      },
+      "Take Five (live)": {
+        "date": "1964",
+        "precision": "year",
+        "source": "Qobuz track credits",
+        "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+        "source_locator": "Disc 2, track 8"
+      }
+    },
+    "related_material": [
+      {
+        "title": "Time OutTakes",
+        "year": 2020,
+        "role": "separate companion outtakes release",
+        "musicbrainz_release_group_id": "d22dc6f9-b838-45ec-b468-b2acb64da66d",
+        "musicbrainz_release_id": "873a0274-e187-418f-a538-4211d7debc8f",
+        "source_url": "https://www.brubeckeditions.com/time-outtakes",
+        "note": "Keep separate from Time Out expanded-edition programme: five alternate takes of original compositions, two additional 1959-session performances (I'm in a Dancing Mood and Watusi Jam), and one spoken band-banter track. The five alternate takes are distinct performances, not mixes; Band Banter is spoken-only material."
+      }
     ]
   },
   "musicbrainz_release_id": "fdc00f1e-7d3b-4f5b-bf87-7da137060921",
@@ -40,7 +168,7 @@
     "artist": "The Dave Brubeck Quartet",
     "release_group_id": "035a7881-3e2c-39d2-b110-fe26a4de94e5"
   },
-  "research_started": "2026-12-23T14:51:56.561108+00:00",
+  "research_started": "2026-12-23T14:58:34.604205+00:00",
   "tracks": [
     {
       "title": "Blue Rondo à la Turk",
@@ -62,7 +190,7 @@
       "primary_release_title": "Time Out",
       "primary_release_id": "fdc00f1e-7d3b-4f5b-bf87-7da137060921",
       "earliest_release_year": "1959",
-      "recording_date": "not found yet",
+      "recording_date": "1959-08-18",
       "composer": [
         {
           "name": "Dave Brubeck",
@@ -135,7 +263,7 @@
         "UKPFB1893730",
         "USSM15900106"
       ],
-      "spotify_track_id": "36MLLjFug6TJYNODUVR7av",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Time Out",
@@ -766,12 +894,13 @@
           "id": "b5c01dd6-2952-40c4-a37e-0dc492b2d885"
         },
         {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/36MLLjFug6TJYNODUVR7av",
-          "locator": "release fdc00f1e-7d3b-4f5b-bf87-7da137060921, position 1"
+          "field": "recording_date",
+          "source": "MusicBrainz release credits",
+          "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+          "locator": "Disc 1, track 1"
         }
-      ]
+      ],
+      "recording_date_precision": "day"
     },
     {
       "title": "Strange Meadow Lark",
@@ -793,7 +922,7 @@
       "primary_release_title": "Time Out",
       "primary_release_id": "fdc00f1e-7d3b-4f5b-bf87-7da137060921",
       "earliest_release_year": "1959",
-      "recording_date": "not found yet",
+      "recording_date": "1959-07-01",
       "composer": [
         {
           "name": "Dave Brubeck",
@@ -876,7 +1005,7 @@
         "UKPFB1893731",
         "USSM15900107"
       ],
-      "spotify_track_id": "0ivpUENLpheuPoa6VuY1ax",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Time Out",
@@ -1447,12 +1576,13 @@
           "id": "dd637f48-6e0f-4606-8df4-f10b55ebe1c9"
         },
         {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/0ivpUENLpheuPoa6VuY1ax",
-          "locator": "release fdc00f1e-7d3b-4f5b-bf87-7da137060921, position 2"
+          "field": "recording_date",
+          "source": "MusicBrainz release credits",
+          "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+          "locator": "Disc 1, track 2"
         }
-      ]
+      ],
+      "recording_date_precision": "day"
     },
     {
       "title": "Take Five",
@@ -1474,7 +1604,7 @@
       "primary_release_title": "Time Out",
       "primary_release_id": "fdc00f1e-7d3b-4f5b-bf87-7da137060921",
       "earliest_release_year": "1959",
-      "recording_date": "not found yet",
+      "recording_date": "1959-07-01",
       "composer": [
         {
           "name": "Paul Desmond",
@@ -1548,7 +1678,7 @@
         "USSM10025579",
         "USSM15900108"
       ],
-      "spotify_track_id": "09hcbtRcZV5CeeygqQiM5f",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Time Out",
@@ -2279,12 +2409,13 @@
           "id": "69db5ee7-2114-4dda-981d-d2aa8cba6f1f"
         },
         {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/09hcbtRcZV5CeeygqQiM5f",
-          "locator": "release fdc00f1e-7d3b-4f5b-bf87-7da137060921, position 3"
+          "field": "recording_date",
+          "source": "MusicBrainz release credits",
+          "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+          "locator": "Disc 1, track 3"
         }
-      ]
+      ],
+      "recording_date_precision": "day"
     },
     {
       "title": "Three to Get Ready",
@@ -2306,7 +2437,7 @@
       "primary_release_title": "Time Out",
       "primary_release_id": "fdc00f1e-7d3b-4f5b-bf87-7da137060921",
       "earliest_release_year": "1959",
-      "recording_date": "not found yet",
+      "recording_date": "1959-06-25",
       "composer": [
         {
           "name": "Dave Brubeck",
@@ -2380,7 +2511,7 @@
         "USHMF0700036",
         "USSM15900109"
       ],
-      "spotify_track_id": "0w6EBWuqPEd2gBjofr5mmc",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Time Out",
@@ -2961,12 +3092,13 @@
           "id": "eafb5bca-4ea9-4ea2-aa4b-4963a43b07a4"
         },
         {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/0w6EBWuqPEd2gBjofr5mmc",
-          "locator": "release fdc00f1e-7d3b-4f5b-bf87-7da137060921, position 4"
+          "field": "recording_date",
+          "source": "MusicBrainz release credits",
+          "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+          "locator": "Disc 1, track 4"
         }
-      ]
+      ],
+      "recording_date_precision": "day"
     },
     {
       "title": "Kathy’s Waltz",
@@ -2988,7 +3120,7 @@
       "primary_release_title": "Time Out",
       "primary_release_id": "fdc00f1e-7d3b-4f5b-bf87-7da137060921",
       "earliest_release_year": "1959",
-      "recording_date": "not found yet",
+      "recording_date": "1959-06-25",
       "composer": [
         {
           "name": "Dave Brubeck",
@@ -3061,7 +3193,7 @@
         "UKPFB1893734",
         "USSM15900110"
       ],
-      "spotify_track_id": "4vNhTztObTig8utYwGsETO",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Time Out",
@@ -3632,12 +3764,13 @@
           "id": "83827cc1-9902-44c3-a96c-c761f312fef2"
         },
         {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/4vNhTztObTig8utYwGsETO",
-          "locator": "release fdc00f1e-7d3b-4f5b-bf87-7da137060921, position 5"
+          "field": "recording_date",
+          "source": "MusicBrainz release credits",
+          "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+          "locator": "Disc 1, track 5"
         }
-      ]
+      ],
+      "recording_date_precision": "day"
     },
     {
       "title": "Everybody’s Jumpin’",
@@ -3659,7 +3792,7 @@
       "primary_release_title": "Time Out",
       "primary_release_id": "fdc00f1e-7d3b-4f5b-bf87-7da137060921",
       "earliest_release_year": "1959",
-      "recording_date": "not found yet",
+      "recording_date": "1959-06-25",
       "composer": [
         {
           "name": "Dave Brubeck",
@@ -3732,7 +3865,7 @@
         "UKPFB1893735",
         "USSM15900111"
       ],
-      "spotify_track_id": "0UqiOVLfXWKrNVR7easfyq",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Time Out",
@@ -4303,12 +4436,13 @@
           "id": "ffdffa5d-9165-4ff3-b21b-b2980d8dcedb"
         },
         {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/0UqiOVLfXWKrNVR7easfyq",
-          "locator": "release fdc00f1e-7d3b-4f5b-bf87-7da137060921, position 6"
+          "field": "recording_date",
+          "source": "MusicBrainz release credits",
+          "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+          "locator": "Disc 1, track 6"
         }
-      ]
+      ],
+      "recording_date_precision": "day"
     },
     {
       "title": "Pick Up Sticks",
@@ -4330,7 +4464,7 @@
       "primary_release_title": "Time Out",
       "primary_release_id": "fdc00f1e-7d3b-4f5b-bf87-7da137060921",
       "earliest_release_year": "1959",
-      "recording_date": "not found yet",
+      "recording_date": "1959-08-18",
       "composer": [
         {
           "name": "Dave Brubeck",
@@ -4403,7 +4537,7 @@
         "UKPFB1893736",
         "USSM15900112"
       ],
-      "spotify_track_id": "7IyAHUojmZ63X8vC9CmcZj",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Time Out",
@@ -4974,15 +5108,803 @@
           "id": "79b66dc4-1b8e-4a04-947b-1b6d5d6fee4c"
         },
         {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/7IyAHUojmZ63X8vC9CmcZj",
-          "locator": "release fdc00f1e-7d3b-4f5b-bf87-7da137060921, position 7"
+          "field": "recording_date",
+          "source": "MusicBrainz release credits",
+          "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+          "locator": "Disc 1, track 7"
         }
-      ]
+      ],
+      "recording_date_precision": "day"
+    },
+    {
+      "title": "St. Louis Blues (live)",
+      "position": 8,
+      "disc_number": 2,
+      "composition_key": "st louis blues",
+      "variant": "live",
+      "artist": "The Dave Brubeck Quartet",
+      "artist_credits": [
+        {
+          "name": "The Dave Brubeck Quartet",
+          "mbid": "7bf711e9-4e69-4e08-b6e8-c0cb5805f1e7",
+          "entity_type": "Group",
+          "joinphrase": ""
+        }
+      ],
+      "recording_mbid": "e68c663c-9f95-4ed1-993e-3a9cf4342d23",
+      "duration_ms": 475000,
+      "primary_release_title": "Time Out",
+      "earliest_release_year": "2009",
+      "recording_date": "1964",
+      "composer": [
+        {
+          "name": "William Christopher Handy",
+          "mbid": "2e37d3ed-afc7-42ca-bbb4-d21c7135f548",
+          "source": "MusicBrainz",
+          "birth_year": "1873",
+          "death_year": "1958",
+          "wikidata_id": "Q352967",
+          "life_dates": "1873-1958",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q352967"
+        }
+      ],
+      "lyricist": [
+        {
+          "name": "William Christopher Handy",
+          "mbid": "2e37d3ed-afc7-42ca-bbb4-d21c7135f548",
+          "source": "MusicBrainz",
+          "birth_year": "1873",
+          "death_year": "1958",
+          "wikidata_id": "Q352967",
+          "life_dates": "1873-1958",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q352967"
+        }
+      ],
+      "personnel": [],
+      "isrcs": [
+        "USSM10901626"
+      ],
+      "spotify_track_id": null,
+      "release_appearances": [
+        {
+          "title": "Time Out",
+          "date": "2009",
+          "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+          "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+        },
+        {
+          "title": "Time Out",
+          "date": "2009-05-19",
+          "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+          "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "year": "2009",
+          "edition_type": "expanded rerelease",
+          "disc_number": 2,
+          "track_number": 1,
+          "spotify_position": 8
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2014-12-13",
+          "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+          "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+        }
+      ],
+      "is_bonus": true,
+      "from_release_label": "from 2009 expanded rerelease",
+      "first_appearance_year": "2009",
+      "bonus_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+      "sources": [
+        {
+          "field": "title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/e68c663c-9f95-4ed1-993e-3a9cf4342d23"
+        },
+        {
+          "field": "bonus_appearance",
+          "source": "MusicBrainz release edition",
+          "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "field": "recording_date",
+          "source": "Qobuz track credits",
+          "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "locator": "Disc 2, track 1"
+        }
+      ],
+      "recording_date_precision": "year"
+    },
+    {
+      "title": "Waltz Limp (live)",
+      "position": 9,
+      "disc_number": 2,
+      "composition_key": "waltz limp",
+      "variant": "live",
+      "artist": "The Dave Brubeck Quartet",
+      "artist_credits": [
+        {
+          "name": "The Dave Brubeck Quartet",
+          "mbid": "7bf711e9-4e69-4e08-b6e8-c0cb5805f1e7",
+          "entity_type": "Group",
+          "joinphrase": ""
+        }
+      ],
+      "recording_mbid": "3327f15f-7b7e-45a9-bf1f-8ac7e80a3752",
+      "duration_ms": 297000,
+      "primary_release_title": "Time Out",
+      "earliest_release_year": "2009",
+      "recording_date": "1963",
+      "composer": [
+        {
+          "name": "Dave Brubeck",
+          "mbid": "de0222a6-e1c4-403d-8b01-3f66d505061b",
+          "source": "MusicBrainz",
+          "birth_year": "1920",
+          "death_year": "2012",
+          "wikidata_id": "Q108597",
+          "life_dates": "1920-2012",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q108597"
+        }
+      ],
+      "lyricist": [],
+      "personnel": [],
+      "isrcs": [
+        "USSM10901627"
+      ],
+      "spotify_track_id": null,
+      "release_appearances": [
+        {
+          "title": "Time Out",
+          "date": "2009",
+          "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+          "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+        },
+        {
+          "title": "Time Out",
+          "date": "2009-05-19",
+          "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+          "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "year": "2009",
+          "edition_type": "expanded rerelease",
+          "disc_number": 2,
+          "track_number": 2,
+          "spotify_position": 9
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2014-12-13",
+          "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+          "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+        }
+      ],
+      "is_bonus": true,
+      "from_release_label": "from 2009 expanded rerelease",
+      "first_appearance_year": "2009",
+      "bonus_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+      "sources": [
+        {
+          "field": "title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/3327f15f-7b7e-45a9-bf1f-8ac7e80a3752"
+        },
+        {
+          "field": "bonus_appearance",
+          "source": "MusicBrainz release edition",
+          "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "field": "recording_date",
+          "source": "Qobuz track credits",
+          "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "locator": "Disc 2, track 2"
+        }
+      ],
+      "recording_date_precision": "year"
+    },
+    {
+      "title": "Since Love Had Its Way (live)",
+      "position": 10,
+      "disc_number": 2,
+      "composition_key": "since love had its way",
+      "variant": "live",
+      "artist": "The Dave Brubeck Quartet",
+      "artist_credits": [
+        {
+          "name": "The Dave Brubeck Quartet",
+          "mbid": "7bf711e9-4e69-4e08-b6e8-c0cb5805f1e7",
+          "entity_type": "Group",
+          "joinphrase": ""
+        }
+      ],
+      "recording_mbid": "dedbdb02-2350-4d1e-85c2-1299d909d398",
+      "duration_ms": 379000,
+      "primary_release_title": "Time Out",
+      "earliest_release_year": "2009",
+      "recording_date": "1963",
+      "composer": [],
+      "lyricist": [],
+      "personnel": [],
+      "isrcs": [
+        "USSM10901628"
+      ],
+      "spotify_track_id": null,
+      "release_appearances": [
+        {
+          "title": "Time Out",
+          "date": "2009",
+          "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+          "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+        },
+        {
+          "title": "Time Out",
+          "date": "2009-05-19",
+          "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+          "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "year": "2009",
+          "edition_type": "expanded rerelease",
+          "disc_number": 2,
+          "track_number": 3,
+          "spotify_position": 10
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2014-12-13",
+          "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+          "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+        }
+      ],
+      "is_bonus": true,
+      "from_release_label": "from 2009 expanded rerelease",
+      "first_appearance_year": "2009",
+      "bonus_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+      "sources": [
+        {
+          "field": "title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/dedbdb02-2350-4d1e-85c2-1299d909d398"
+        },
+        {
+          "field": "bonus_appearance",
+          "source": "MusicBrainz release edition",
+          "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "field": "recording_date",
+          "source": "Qobuz track credits",
+          "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "locator": "Disc 2, track 3"
+        }
+      ],
+      "recording_date_precision": "year"
+    },
+    {
+      "title": "Koto Song (live)",
+      "position": 11,
+      "disc_number": 2,
+      "composition_key": "koto song",
+      "variant": "live",
+      "artist": "The Dave Brubeck Quartet",
+      "artist_credits": [
+        {
+          "name": "The Dave Brubeck Quartet",
+          "mbid": "7bf711e9-4e69-4e08-b6e8-c0cb5805f1e7",
+          "entity_type": "Group",
+          "joinphrase": ""
+        }
+      ],
+      "recording_mbid": "32685eeb-b743-4801-a888-5bdff43023d0",
+      "duration_ms": 360000,
+      "primary_release_title": "Time Out",
+      "earliest_release_year": "2009",
+      "recording_date": "1964",
+      "composer": [],
+      "lyricist": [],
+      "personnel": [],
+      "isrcs": [
+        "USSM10901630"
+      ],
+      "spotify_track_id": null,
+      "release_appearances": [
+        {
+          "title": "Time Out",
+          "date": "2009",
+          "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+          "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+        },
+        {
+          "title": "Time Out",
+          "date": "2009-05-19",
+          "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+          "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "year": "2009",
+          "edition_type": "expanded rerelease",
+          "disc_number": 2,
+          "track_number": 4,
+          "spotify_position": 11
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2014-12-13",
+          "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+          "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+        }
+      ],
+      "is_bonus": true,
+      "from_release_label": "from 2009 expanded rerelease",
+      "first_appearance_year": "2009",
+      "bonus_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+      "sources": [
+        {
+          "field": "title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/32685eeb-b743-4801-a888-5bdff43023d0"
+        },
+        {
+          "field": "bonus_appearance",
+          "source": "MusicBrainz release edition",
+          "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "field": "recording_date",
+          "source": "Qobuz track credits",
+          "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "locator": "Disc 2, track 4"
+        }
+      ],
+      "recording_date_precision": "year"
+    },
+    {
+      "title": "Pennies From Heaven (live)",
+      "position": 12,
+      "disc_number": 2,
+      "composition_key": "pennies from heaven",
+      "variant": "live",
+      "artist": "The Dave Brubeck Quartet",
+      "artist_credits": [
+        {
+          "name": "The Dave Brubeck Quartet",
+          "mbid": "7bf711e9-4e69-4e08-b6e8-c0cb5805f1e7",
+          "entity_type": "Group",
+          "joinphrase": ""
+        }
+      ],
+      "recording_mbid": "4c25cfed-5713-4117-8bb3-76cfedb9fadb",
+      "duration_ms": 289853,
+      "primary_release_title": "Time Out",
+      "earliest_release_year": "2009",
+      "recording_date": "1961",
+      "composer": [
+        {
+          "name": "Arthur Johnston",
+          "mbid": "f45179f2-dbe1-4076-af0f-e4a1b5bf2393",
+          "source": "MusicBrainz",
+          "birth_year": "1898",
+          "death_year": "1954",
+          "wikidata_id": "Q710073",
+          "life_dates": "1898-1954",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q710073"
+        }
+      ],
+      "lyricist": [
+        {
+          "name": "Johnny Burke",
+          "mbid": "c9b9ec99-b592-4556-aa0b-8825529afd5d",
+          "source": "MusicBrainz",
+          "birth_year": "1908",
+          "death_year": "1964",
+          "wikidata_id": "Q743229",
+          "life_dates": "1908-1964",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q743229"
+        }
+      ],
+      "personnel": [],
+      "isrcs": [
+        "USSM10901631"
+      ],
+      "spotify_track_id": null,
+      "release_appearances": [
+        {
+          "title": "Time Out",
+          "date": "2009",
+          "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+          "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+        },
+        {
+          "title": "Time Out",
+          "date": "2009-05-19",
+          "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+          "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "year": "2009",
+          "edition_type": "expanded rerelease",
+          "disc_number": 2,
+          "track_number": 5,
+          "spotify_position": 12
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2014-12-13",
+          "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+          "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+        }
+      ],
+      "is_bonus": true,
+      "from_release_label": "from 2009 expanded rerelease",
+      "first_appearance_year": "2009",
+      "bonus_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+      "sources": [
+        {
+          "field": "title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/4c25cfed-5713-4117-8bb3-76cfedb9fadb"
+        },
+        {
+          "field": "bonus_appearance",
+          "source": "MusicBrainz release edition",
+          "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "field": "recording_date",
+          "source": "Qobuz track credits",
+          "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "locator": "Disc 2, track 5"
+        }
+      ],
+      "recording_date_precision": "year"
+    },
+    {
+      "title": "You Go to My Head (live)",
+      "position": 13,
+      "disc_number": 2,
+      "composition_key": "you go to my head",
+      "variant": "live",
+      "artist": "The Dave Brubeck Quartet",
+      "artist_credits": [
+        {
+          "name": "The Dave Brubeck Quartet",
+          "mbid": "7bf711e9-4e69-4e08-b6e8-c0cb5805f1e7",
+          "entity_type": "Group",
+          "joinphrase": ""
+        }
+      ],
+      "recording_mbid": "369bbabc-ec11-4e4e-a64b-38487c340eb2",
+      "duration_ms": 576693,
+      "primary_release_title": "Time Out",
+      "earliest_release_year": "2009",
+      "recording_date": "1964",
+      "composer": [],
+      "lyricist": [],
+      "personnel": [],
+      "isrcs": [
+        "USSM10901785"
+      ],
+      "spotify_track_id": null,
+      "release_appearances": [
+        {
+          "title": "Time Out",
+          "date": "2009",
+          "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+          "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+        },
+        {
+          "title": "Time Out",
+          "date": "2009-05-19",
+          "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+          "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "year": "2009",
+          "edition_type": "expanded rerelease",
+          "disc_number": 2,
+          "track_number": 6,
+          "spotify_position": 13
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2014-12-13",
+          "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+          "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+        }
+      ],
+      "is_bonus": true,
+      "from_release_label": "from 2009 expanded rerelease",
+      "first_appearance_year": "2009",
+      "bonus_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+      "sources": [
+        {
+          "field": "title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/369bbabc-ec11-4e4e-a64b-38487c340eb2"
+        },
+        {
+          "field": "bonus_appearance",
+          "source": "MusicBrainz release edition",
+          "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "field": "recording_date",
+          "source": "Qobuz track credits",
+          "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "locator": "Disc 2, track 6"
+        }
+      ],
+      "recording_date_precision": "year"
+    },
+    {
+      "title": "Blue Rondo à la Turk (live)",
+      "position": 14,
+      "disc_number": 2,
+      "composition_key": "blue rondo a la turk",
+      "variant": "live",
+      "artist": "The Dave Brubeck Quartet",
+      "artist_credits": [
+        {
+          "name": "The Dave Brubeck Quartet",
+          "mbid": "7bf711e9-4e69-4e08-b6e8-c0cb5805f1e7",
+          "entity_type": "Group",
+          "joinphrase": ""
+        }
+      ],
+      "recording_mbid": "e369f0dd-600f-4d05-a2ed-3c6fb08171a2",
+      "duration_ms": 442000,
+      "primary_release_title": "Time Out",
+      "earliest_release_year": "2009",
+      "recording_date": "1961",
+      "composer": [
+        {
+          "name": "Dave Brubeck",
+          "mbid": "de0222a6-e1c4-403d-8b01-3f66d505061b",
+          "source": "MusicBrainz",
+          "birth_year": "1920",
+          "death_year": "2012",
+          "wikidata_id": "Q108597",
+          "life_dates": "1920-2012",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q108597"
+        }
+      ],
+      "lyricist": [],
+      "personnel": [],
+      "isrcs": [
+        "USSM10901850"
+      ],
+      "spotify_track_id": null,
+      "release_appearances": [
+        {
+          "title": "Time Out",
+          "date": "2009",
+          "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+          "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+        },
+        {
+          "title": "Time Out",
+          "date": "2009-05-19",
+          "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+          "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "year": "2009",
+          "edition_type": "expanded rerelease",
+          "disc_number": 2,
+          "track_number": 7,
+          "spotify_position": 14
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2014-12-13",
+          "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+          "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+        }
+      ],
+      "is_bonus": true,
+      "from_release_label": "from 2009 expanded rerelease",
+      "first_appearance_year": "2009",
+      "bonus_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+      "sources": [
+        {
+          "field": "title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/e369f0dd-600f-4d05-a2ed-3c6fb08171a2"
+        },
+        {
+          "field": "bonus_appearance",
+          "source": "MusicBrainz release edition",
+          "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "field": "recording_date",
+          "source": "Qobuz track credits",
+          "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "locator": "Disc 2, track 7"
+        }
+      ],
+      "recording_date_precision": "year"
+    },
+    {
+      "title": "Take Five (live)",
+      "position": 15,
+      "disc_number": 2,
+      "composition_key": "take five",
+      "variant": "live",
+      "artist": "The Dave Brubeck Quartet",
+      "artist_credits": [
+        {
+          "name": "The Dave Brubeck Quartet",
+          "mbid": "7bf711e9-4e69-4e08-b6e8-c0cb5805f1e7",
+          "entity_type": "Group",
+          "joinphrase": ""
+        }
+      ],
+      "recording_mbid": "8d3aa226-3781-4fd3-80aa-c427ac70663b",
+      "duration_ms": 438000,
+      "primary_release_title": "Time Out",
+      "earliest_release_year": "2009",
+      "recording_date": "1964",
+      "composer": [
+        {
+          "name": "Paul Desmond",
+          "mbid": "d5bf3447-c526-4f7c-9931-4b7c80fe34de",
+          "source": "MusicBrainz",
+          "birth_year": "1924",
+          "death_year": "1977",
+          "wikidata_id": "Q332471",
+          "life_dates": "1924-1977",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q332471"
+        }
+      ],
+      "lyricist": [],
+      "personnel": [],
+      "isrcs": [
+        "USSM10901851"
+      ],
+      "spotify_track_id": null,
+      "release_appearances": [
+        {
+          "title": "Time Out",
+          "date": "2009",
+          "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+          "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+        },
+        {
+          "title": "Time Out",
+          "date": "2009-05-19",
+          "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+          "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+          "title": "Time Out (legacy edition)",
+          "date": "2009-05-21",
+          "year": "2009",
+          "edition_type": "expanded rerelease",
+          "disc_number": 2,
+          "track_number": 8,
+          "spotify_position": 15
+        },
+        {
+          "title": "Time Out (legacy edition)",
+          "date": "2014-12-13",
+          "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+          "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+        }
+      ],
+      "is_bonus": true,
+      "from_release_label": "from 2009 expanded rerelease",
+      "first_appearance_year": "2009",
+      "bonus_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+      "sources": [
+        {
+          "field": "title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/8d3aa226-3781-4fd3-80aa-c427ac70663b"
+        },
+        {
+          "field": "bonus_appearance",
+          "source": "MusicBrainz release edition",
+          "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c"
+        },
+        {
+          "field": "recording_date",
+          "source": "Qobuz track credits",
+          "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "locator": "Disc 2, track 8"
+        }
+      ],
+      "recording_date_precision": "year"
     }
   ],
   "attempts": [
+    {
+      "source": "Discogs",
+      "field": "required metadata",
+      "outcome": "unavailable",
+      "url": null,
+      "note": "401 Client Error: Unauthorized for url: https://api.discogs.com/database/search?type=release&release_title=Time+Out&artist=The+Dave+Brubeck+Quartet&per_page=5"
+    },
+    {
+      "source": "Wikipedia",
+      "field": "required metadata",
+      "outcome": "checked",
+      "url": "https://en.wikipedia.org/wiki/Time_Out_%28Dave_Brubeck_Quartet_album%29",
+      "note": "Time Out (Dave Brubeck Quartet album)"
+    },
     {
       "source": "Miles Davis official session guide",
       "field": "recording_date/personnel",
@@ -4997,15 +5919,266 @@
       "note": "Set GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX to enable one 60-second query per missing field."
     },
     {
+      "source": "MusicBrainz release credits",
+      "field": "recording_date",
+      "outcome": "populated from source-backed track override",
+      "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+      "note": "Disc 1, track 1",
+      "checked_at": "2026-12-23T15:00:50.967538+00:00"
+    },
+    {
+      "source": "MusicBrainz release credits",
+      "field": "recording_date",
+      "outcome": "populated from source-backed track override",
+      "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+      "note": "Disc 1, track 2",
+      "checked_at": "2026-12-23T15:00:50.967566+00:00"
+    },
+    {
+      "source": "MusicBrainz release credits",
+      "field": "recording_date",
+      "outcome": "populated from source-backed track override",
+      "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+      "note": "Disc 1, track 3",
+      "checked_at": "2026-12-23T15:00:50.967573+00:00"
+    },
+    {
+      "source": "MusicBrainz release credits",
+      "field": "recording_date",
+      "outcome": "populated from source-backed track override",
+      "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+      "note": "Disc 1, track 4",
+      "checked_at": "2026-12-23T15:00:50.967580+00:00"
+    },
+    {
+      "source": "MusicBrainz release credits",
+      "field": "recording_date",
+      "outcome": "populated from source-backed track override",
+      "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+      "note": "Disc 1, track 5",
+      "checked_at": "2026-12-23T15:00:50.967587+00:00"
+    },
+    {
+      "source": "MusicBrainz release credits",
+      "field": "recording_date",
+      "outcome": "populated from source-backed track override",
+      "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+      "note": "Disc 1, track 6",
+      "checked_at": "2026-12-23T15:00:50.967594+00:00"
+    },
+    {
+      "source": "MusicBrainz release credits",
+      "field": "recording_date",
+      "outcome": "populated from source-backed track override",
+      "url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+      "note": "Disc 1, track 7",
+      "checked_at": "2026-12-23T15:00:50.967600+00:00"
+    },
+    {
+      "source": "Qobuz track credits",
+      "field": "recording_date",
+      "outcome": "populated from source-backed track override",
+      "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+      "note": "Disc 2, track 1",
+      "checked_at": "2026-12-23T15:00:50.967606+00:00"
+    },
+    {
+      "source": "Qobuz track credits",
+      "field": "recording_date",
+      "outcome": "populated from source-backed track override",
+      "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+      "note": "Disc 2, track 2",
+      "checked_at": "2026-12-23T15:00:50.967611+00:00"
+    },
+    {
+      "source": "Qobuz track credits",
+      "field": "recording_date",
+      "outcome": "populated from source-backed track override",
+      "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+      "note": "Disc 2, track 3",
+      "checked_at": "2026-12-23T15:00:50.967618+00:00"
+    },
+    {
+      "source": "Qobuz track credits",
+      "field": "recording_date",
+      "outcome": "populated from source-backed track override",
+      "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+      "note": "Disc 2, track 4",
+      "checked_at": "2026-12-23T15:00:50.967623+00:00"
+    },
+    {
+      "source": "Qobuz track credits",
+      "field": "recording_date",
+      "outcome": "populated from source-backed track override",
+      "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+      "note": "Disc 2, track 5",
+      "checked_at": "2026-12-23T15:00:50.967629+00:00"
+    },
+    {
+      "source": "Qobuz track credits",
+      "field": "recording_date",
+      "outcome": "populated from source-backed track override",
+      "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+      "note": "Disc 2, track 6",
+      "checked_at": "2026-12-23T15:00:50.967635+00:00"
+    },
+    {
+      "source": "Qobuz track credits",
+      "field": "recording_date",
+      "outcome": "populated from source-backed track override",
+      "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+      "note": "Disc 2, track 7",
+      "checked_at": "2026-12-23T15:00:50.967643+00:00"
+    },
+    {
+      "source": "Qobuz track credits",
+      "field": "recording_date",
+      "outcome": "populated from source-backed track override",
+      "url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+      "note": "Disc 2, track 8",
+      "checked_at": "2026-12-23T15:00:50.967649+00:00"
+    },
+    {
       "source": "Spotify album embed",
       "field": "spotify_track_id",
-      "outcome": "album embed retrieved",
-      "url": "https://open.spotify.com/album/6P3jzdPK5VMbzuJ2HcRt9y",
-      "note": "7 embedded tracks from MusicBrainz release fdc00f1e-7d3b-4f5b-bf87-7da137060921",
-      "checked_at": "2026-12-23T14:52:49.431179+00:00"
+      "outcome": "not searched because required metadata is incomplete",
+      "url": null,
+      "note": null,
+      "checked_at": "2026-12-23T15:00:50.967826+00:00"
     }
   ],
-  "missing": [],
+  "missing": [
+    {
+      "track": "St. Louis Blues (live)",
+      "field": "personnel",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "Waltz Limp (live)",
+      "field": "personnel",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "Since Love Had Its Way (live)",
+      "field": "composer",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "Since Love Had Its Way (live)",
+      "field": "personnel",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "Koto Song (live)",
+      "field": "composer",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "Koto Song (live)",
+      "field": "personnel",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "Pennies From Heaven (live)",
+      "field": "personnel",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "You Go to My Head (live)",
+      "field": "composer",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "You Go to My Head (live)",
+      "field": "personnel",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "Blue Rondo à la Turk (live)",
+      "field": "personnel",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "Take Five (live)",
+      "field": "personnel",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "Blue Rondo à la Turk",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Strange Meadow Lark",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Take Five",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Three to Get Ready",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Kathy’s Waltz",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Everybody’s Jumpin’",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Pick Up Sticks",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "St. Louis Blues (live)",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Waltz Limp (live)",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Since Love Had Its Way (live)",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Koto Song (live)",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Pennies From Heaven (live)",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "You Go to My Head (live)",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Blue Rondo à la Turk (live)",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Take Five (live)",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    }
+  ],
   "sources": {
     "musicbrainz_release": "fdc00f1e-7d3b-4f5b-bf87-7da137060921"
   },
@@ -5013,13 +6186,491 @@
   "release_history": {
     "release_count": 70,
     "qualifying_release_count": 59,
-    "curated_edition_ids": [],
-    "bonus_track_candidates": [],
+    "curated_edition_ids": [
+      "077076aa-efce-4645-b398-e81fb4cf213c"
+    ],
+    "bonus_track_candidates": [
+      {
+        "recording_mbid": "e68c663c-9f95-4ed1-993e-3a9cf4342d23",
+        "title": "St. Louis Blues (live)",
+        "duration_ms": 475000,
+        "first_appearance_year": "2009",
+        "first_appearance_label": "from 2009 expanded rerelease",
+        "first_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+        "first_release_title": "Time Out (legacy edition)",
+        "first_release_date": "2009-05-21",
+        "release_appearances": [
+          {
+            "title": "Time Out",
+            "date": "2009",
+            "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+            "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+          },
+          {
+            "title": "Time Out",
+            "date": "2009-05-19",
+            "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+            "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+          },
+          {
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "year": "2009",
+            "edition_type": "expanded rerelease",
+            "disc_number": 2,
+            "track_number": 1,
+            "spotify_position": 8
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2014-12-13",
+            "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+            "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+          }
+        ],
+        "artist": "The Dave Brubeck Quartet",
+        "variant": "live",
+        "disc_number": 2,
+        "track_number": 1,
+        "spotify_position": 8
+      },
+      {
+        "recording_mbid": "3327f15f-7b7e-45a9-bf1f-8ac7e80a3752",
+        "title": "Waltz Limp (live)",
+        "duration_ms": 297000,
+        "first_appearance_year": "2009",
+        "first_appearance_label": "from 2009 expanded rerelease",
+        "first_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+        "first_release_title": "Time Out (legacy edition)",
+        "first_release_date": "2009-05-21",
+        "release_appearances": [
+          {
+            "title": "Time Out",
+            "date": "2009",
+            "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+            "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+          },
+          {
+            "title": "Time Out",
+            "date": "2009-05-19",
+            "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+            "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+          },
+          {
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "year": "2009",
+            "edition_type": "expanded rerelease",
+            "disc_number": 2,
+            "track_number": 2,
+            "spotify_position": 9
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2014-12-13",
+            "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+            "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+          }
+        ],
+        "artist": "The Dave Brubeck Quartet",
+        "variant": "live",
+        "disc_number": 2,
+        "track_number": 2,
+        "spotify_position": 9
+      },
+      {
+        "recording_mbid": "dedbdb02-2350-4d1e-85c2-1299d909d398",
+        "title": "Since Love Had Its Way (live)",
+        "duration_ms": 379000,
+        "first_appearance_year": "2009",
+        "first_appearance_label": "from 2009 expanded rerelease",
+        "first_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+        "first_release_title": "Time Out (legacy edition)",
+        "first_release_date": "2009-05-21",
+        "release_appearances": [
+          {
+            "title": "Time Out",
+            "date": "2009",
+            "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+            "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+          },
+          {
+            "title": "Time Out",
+            "date": "2009-05-19",
+            "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+            "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+          },
+          {
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "year": "2009",
+            "edition_type": "expanded rerelease",
+            "disc_number": 2,
+            "track_number": 3,
+            "spotify_position": 10
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2014-12-13",
+            "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+            "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+          }
+        ],
+        "artist": "The Dave Brubeck Quartet",
+        "variant": "live",
+        "disc_number": 2,
+        "track_number": 3,
+        "spotify_position": 10
+      },
+      {
+        "recording_mbid": "32685eeb-b743-4801-a888-5bdff43023d0",
+        "title": "Koto Song (live)",
+        "duration_ms": 360000,
+        "first_appearance_year": "2009",
+        "first_appearance_label": "from 2009 expanded rerelease",
+        "first_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+        "first_release_title": "Time Out (legacy edition)",
+        "first_release_date": "2009-05-21",
+        "release_appearances": [
+          {
+            "title": "Time Out",
+            "date": "2009",
+            "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+            "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+          },
+          {
+            "title": "Time Out",
+            "date": "2009-05-19",
+            "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+            "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+          },
+          {
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "year": "2009",
+            "edition_type": "expanded rerelease",
+            "disc_number": 2,
+            "track_number": 4,
+            "spotify_position": 11
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2014-12-13",
+            "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+            "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+          }
+        ],
+        "artist": "The Dave Brubeck Quartet",
+        "variant": "live",
+        "disc_number": 2,
+        "track_number": 4,
+        "spotify_position": 11
+      },
+      {
+        "recording_mbid": "4c25cfed-5713-4117-8bb3-76cfedb9fadb",
+        "title": "Pennies From Heaven (live)",
+        "duration_ms": 289853,
+        "first_appearance_year": "2009",
+        "first_appearance_label": "from 2009 expanded rerelease",
+        "first_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+        "first_release_title": "Time Out (legacy edition)",
+        "first_release_date": "2009-05-21",
+        "release_appearances": [
+          {
+            "title": "Time Out",
+            "date": "2009",
+            "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+            "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+          },
+          {
+            "title": "Time Out",
+            "date": "2009-05-19",
+            "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+            "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+          },
+          {
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "year": "2009",
+            "edition_type": "expanded rerelease",
+            "disc_number": 2,
+            "track_number": 5,
+            "spotify_position": 12
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2014-12-13",
+            "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+            "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+          }
+        ],
+        "artist": "The Dave Brubeck Quartet",
+        "variant": "live",
+        "disc_number": 2,
+        "track_number": 5,
+        "spotify_position": 12
+      },
+      {
+        "recording_mbid": "369bbabc-ec11-4e4e-a64b-38487c340eb2",
+        "title": "You Go to My Head (live)",
+        "duration_ms": 576693,
+        "first_appearance_year": "2009",
+        "first_appearance_label": "from 2009 expanded rerelease",
+        "first_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+        "first_release_title": "Time Out (legacy edition)",
+        "first_release_date": "2009-05-21",
+        "release_appearances": [
+          {
+            "title": "Time Out",
+            "date": "2009",
+            "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+            "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+          },
+          {
+            "title": "Time Out",
+            "date": "2009-05-19",
+            "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+            "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+          },
+          {
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "year": "2009",
+            "edition_type": "expanded rerelease",
+            "disc_number": 2,
+            "track_number": 6,
+            "spotify_position": 13
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2014-12-13",
+            "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+            "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+          }
+        ],
+        "artist": "The Dave Brubeck Quartet",
+        "variant": "live",
+        "disc_number": 2,
+        "track_number": 6,
+        "spotify_position": 13
+      },
+      {
+        "recording_mbid": "e369f0dd-600f-4d05-a2ed-3c6fb08171a2",
+        "title": "Blue Rondo à la Turk (live)",
+        "duration_ms": 442000,
+        "first_appearance_year": "2009",
+        "first_appearance_label": "from 2009 expanded rerelease",
+        "first_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+        "first_release_title": "Time Out (legacy edition)",
+        "first_release_date": "2009-05-21",
+        "release_appearances": [
+          {
+            "title": "Time Out",
+            "date": "2009",
+            "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+            "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+          },
+          {
+            "title": "Time Out",
+            "date": "2009-05-19",
+            "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+            "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+          },
+          {
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "year": "2009",
+            "edition_type": "expanded rerelease",
+            "disc_number": 2,
+            "track_number": 7,
+            "spotify_position": 14
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2014-12-13",
+            "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+            "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+          }
+        ],
+        "artist": "The Dave Brubeck Quartet",
+        "variant": "live",
+        "disc_number": 2,
+        "track_number": 7,
+        "spotify_position": 14
+      },
+      {
+        "recording_mbid": "8d3aa226-3781-4fd3-80aa-c427ac70663b",
+        "title": "Take Five (live)",
+        "duration_ms": 438000,
+        "first_appearance_year": "2009",
+        "first_appearance_label": "from 2009 expanded rerelease",
+        "first_release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+        "first_release_title": "Time Out (legacy edition)",
+        "first_release_date": "2009-05-21",
+        "release_appearances": [
+          {
+            "title": "Time Out",
+            "date": "2009",
+            "release_mbid": "62d0b91f-bedb-45c1-8919-3206e556ed80",
+            "release_id": "62d0b91f-bedb-45c1-8919-3206e556ed80"
+          },
+          {
+            "title": "Time Out",
+            "date": "2009-05-19",
+            "release_mbid": "8fa4ba90-94c5-4a46-93fc-17eca50442a9",
+            "release_id": "8fa4ba90-94c5-4a46-93fc-17eca50442a9"
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "release_mbid": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c"
+          },
+          {
+            "release_id": "077076aa-efce-4645-b398-e81fb4cf213c",
+            "title": "Time Out (legacy edition)",
+            "date": "2009-05-21",
+            "year": "2009",
+            "edition_type": "expanded rerelease",
+            "disc_number": 2,
+            "track_number": 8,
+            "spotify_position": 15
+          },
+          {
+            "title": "Time Out (legacy edition)",
+            "date": "2014-12-13",
+            "release_mbid": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3",
+            "release_id": "f1bf487e-38f6-4b0a-9e72-f861ffff72b3"
+          }
+        ],
+        "artist": "The Dave Brubeck Quartet",
+        "variant": "live",
+        "disc_number": 2,
+        "track_number": 8,
+        "spotify_position": 15
+      }
+    ],
     "duplicate_candidates": [],
     "excluded_candidates": [],
     "merged_duplicate_candidates": []
   },
-  "google_leads": [],
-  "publication_ready": true,
-  "research_finished": "2026-12-23T14:52:49.432292+00:00"
+  "google_leads": [
+    {
+      "track": "St. Louis Blues (live)",
+      "field": "personnel",
+      "time_limit_seconds": 60,
+      "results": []
+    },
+    {
+      "track": "Waltz Limp (live)",
+      "field": "personnel",
+      "time_limit_seconds": 60,
+      "results": []
+    },
+    {
+      "track": "Since Love Had Its Way (live)",
+      "field": "composer",
+      "time_limit_seconds": 60,
+      "results": []
+    },
+    {
+      "track": "Since Love Had Its Way (live)",
+      "field": "personnel",
+      "time_limit_seconds": 60,
+      "results": []
+    },
+    {
+      "track": "Koto Song (live)",
+      "field": "composer",
+      "time_limit_seconds": 60,
+      "results": []
+    },
+    {
+      "track": "Koto Song (live)",
+      "field": "personnel",
+      "time_limit_seconds": 60,
+      "results": []
+    },
+    {
+      "track": "Pennies From Heaven (live)",
+      "field": "personnel",
+      "time_limit_seconds": 60,
+      "results": []
+    },
+    {
+      "track": "You Go to My Head (live)",
+      "field": "composer",
+      "time_limit_seconds": 60,
+      "results": []
+    },
+    {
+      "track": "You Go to My Head (live)",
+      "field": "personnel",
+      "time_limit_seconds": 60,
+      "results": []
+    },
+    {
+      "track": "Blue Rondo à la Turk (live)",
+      "field": "personnel",
+      "time_limit_seconds": 60,
+      "results": []
+    },
+    {
+      "track": "Take Five (live)",
+      "field": "personnel",
+      "time_limit_seconds": 60,
+      "results": []
+    }
+  ],
+  "publication_ready": false,
+  "research_finished": "2026-12-23T15:00:50.967836+00:00"
 }
