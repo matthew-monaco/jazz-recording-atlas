@@ -37,6 +37,42 @@ class SecondarySourceTests(unittest.TestCase):
         self.assertEqual(tracks[2]["recording_date"],"1960-04-09")
         self.assertEqual(len(tracks[2]["personnel"]),5)
 
+    def test_wikipedia_personnel_track_numbers_are_applied_per_recording(self):
+        extract="""Personnel
+John Handy – alto saxophone (1, 6, 7, 9, 10, 11, 12), clarinet (8), tenor saxophone (2)
+Booker Ervin – tenor saxophone
+Shafi Hadi – tenor saxophone (2, 3, 4, 7, 8, 10), alto saxophone (1, 5, 6, 9, 12)
+Willie Dennis – trombone (3, 4, 5, 12)
+Jimmy Knepper – trombone (1, 7, 8, 9, 10)
+Horace Parlan – piano
+Charles Mingus – double bass, piano (10)
+Dannie Richmond – drums
+
+Certifications
+"""
+        first={"title":"Better Git It in Your Soul","position":1,"personnel":[],"recording_date":"not found yet","sources":[]}
+        second={"title":"Goodbye Pork Pie Hat","position":2,"personnel":[],"recording_date":"not found yet","sources":[]}
+        apply_wikipedia(first,extract,"https://en.wikipedia.org/wiki/Mingus_Ah_Um")
+        apply_wikipedia(second,extract,"https://en.wikipedia.org/wiki/Mingus_Ah_Um")
+        first_names={p["name"]:p["instruments"] for p in first["personnel"]}
+        second_names={p["name"]:p["instruments"] for p in second["personnel"]}
+        self.assertIn("John Handy",first_names)
+        self.assertEqual(first_names["John Handy"],["alto saxophone"])
+        self.assertEqual(second_names["John Handy"],["tenor saxophone"])
+        self.assertIn("Booker Ervin",first_names)
+        self.assertIn("Booker Ervin",second_names)
+        self.assertNotIn("Willie Dennis",first_names)
+        self.assertIn("Willie Dennis",second_names)
+
+    def test_wikipedia_track_session_note_maps_date_by_track_number(self):
+        extract="Tracks 1, 6, 7, 8, 9 and 10 recorded on May 5, 1959; tracks 2, 3, 4, 5, 11 and 12 recorded on May 12, 1959."
+        first={"title":"Better Git It in Your Soul","position":1,"personnel":[],"recording_date":"not found yet","sources":[]}
+        second={"title":"Goodbye Pork Pie Hat","position":2,"personnel":[],"recording_date":"not found yet","sources":[]}
+        apply_wikipedia(first,extract,"https://en.wikipedia.org/wiki/Mingus_Ah_Um")
+        apply_wikipedia(second,extract,"https://en.wikipedia.org/wiki/Mingus_Ah_Um")
+        self.assertEqual(first["recording_date"],"1959-05-05")
+        self.assertEqual(second["recording_date"],"1959-05-12")
+
     def test_discogs_credits_only_use_track_specific_entries(self):
         track={"title":"So What","composition_key":"so what","composer":[],"lyricist":[],"personnel":[],"sources":[]}
         release={"tracklist":[{"type_":"track","title":"So What","position":"1","extraartists":[
