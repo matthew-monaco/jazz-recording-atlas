@@ -24,6 +24,8 @@ from urllib.parse import quote
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 MB_API = "https://musicbrainz.org/ws/2"
 UA = "JazzRecordingAtlas/1.0 (https://github.com/matthew-monaco/jazz-recording-atlas)"
 TAKE_RE = re.compile(r"\s*(?:\(|\[)?\s*(?:take|tk\.?|alternate take|alt\.? take)\s*#?\s*\d+[a-z]?\s*(?:\)|\])?\s*$", re.I)
