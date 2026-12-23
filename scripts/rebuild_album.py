@@ -243,7 +243,9 @@ def person_dates(name: str, mbid: str | None, cache: dict[str, Any], mb: MusicBr
         birth, death = wikidata_life_dates(qid)
     except Exception:
         pass
-    entry = {"name":name,"mbid":mbid,"wikidata_id":qid,"birth_year":birth,"death_year":death}
+    current_year=datetime.now(timezone.utc).year
+    life_dates=f"{birth}-{death or ''}" if birth and death else (f"{birth}-" if birth and current_year-int(birth)<110 else None)
+    entry = {"name":name,"mbid":mbid,"wikidata_id":qid,"birth_year":birth,"death_year":death,"life_dates":life_dates}
     cache[key] = entry
     return entry
 
@@ -433,7 +435,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                 track["sources"].append({"field":"recording_identity","source":"MusicBrainz","id":rec["id"]})
             for person in performers + composers + lyricists:
                 dates = person_dates(person["name"],person.get("mbid"),people_cache,mb)
-                person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),"wikidata_id":dates.get("wikidata_id")})
+                person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),"wikidata_id":dates.get("wikidata_id"),"life_dates":dates.get("life_dates")})
             report["tracks"].append(track)
             for field in ("title","artist","earliest_release_year","composer","duration_ms","personnel","spotify_track_id"):
                 value = track.get(field)
@@ -442,6 +444,17 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                     report["missing"].append({"track":title,"field":field,"reason":"not found in MusicBrainz first pass"})
     from scripts.rebuild_sources import enrich_missing
     report = enrich_missing(album, report)
+    for track in report["tracks"]:
+        for person in track.get("personnel",[]) + track.get("composer",[]) + track.get("lyricist",[]):
+            if norm(person.get("name","")) in {"traditional","anonymous","unknown"}:
+                continue
+            dates=person_dates(person["name"],person.get("mbid"),people_cache,mb)
+            person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),
+                           "wikidata_id":dates.get("wikidata_id"),"life_dates":dates.get("life_dates")})
+            if not person.get("life_dates"):
+                report["missing"].append({"track":track.get("title"),"field":"person_life_dates",
+                    "reason":"No unambiguous birth/death year found for "+person["name"]})
+    report["publication_ready"]=not report["missing"]
     report["research_finished"] = datetime.now(timezone.utc).isoformat()
     report["publication_ready"] = report["publication_ready"]
     return report

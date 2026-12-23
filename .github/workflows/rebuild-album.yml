@@ -18,6 +18,8 @@ on:
     paths:
       - ".github/workflows/rebuild-album.yml"
       - "scripts/rebuild_album.py"
+      - "scripts/rebuild_sources.py"
+      - "scripts/rebuild_identity.py"
       - "tests/test_rebuild_album.py"
       - "data/rebuild/queue.json"
 
