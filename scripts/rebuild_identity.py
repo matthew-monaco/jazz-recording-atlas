@@ -12,6 +12,22 @@ def take_marker(title: str) -> str | None:
     m=re.search(r"(?:take|tk\.?|alternate take|alt\.? take)\s*#?\s*\d*[a-z]?",title or "",re.I)
     return norm(m.group(0)) if m else None
 
+def canonical_variant(value: str | None, title: str = "") -> str | None:
+    combined=norm(" ".join(x for x in [value or "",title or ""] if x))
+    if not combined:
+        return None
+    if "live" in combined:
+        return "live"
+    if "alternate take" in combined:
+        return "alternate take"
+    if "false start" in combined:
+        return "false start"
+    sequence=re.search(r"studio sequence(?:\s+\d+)?",combined)
+    if sequence:
+        return sequence.group(0)
+    take=re.search(r"\btake\s+\d+[a-z]?",combined)
+    return take.group(0) if take else norm(value or "") or None
+
 def people_signature(rows):
     return sorted((norm(x.get("mbid") or x.get("name","")), tuple(sorted(norm(i) for i in x.get("instruments",[]) if i))) for x in rows or [])
 
@@ -25,10 +41,9 @@ def same_recording(a: dict, b: dict) -> tuple[bool,str]:
         return True,"shared ISRC"
     if norm(a.get("composition_key") or a.get("title","")) != norm(b.get("composition_key") or b.get("title","")):
         return False,"different normalized composition title"
-    take_a,take_b=take_marker(a.get("title","")),take_marker(b.get("title",""))
-    if take_a or take_b:
-        return False,"explicit take/alternate-version titles are kept as separate recordings"
-    if norm(a.get("variant","")) != norm(b.get("variant","")):
+    variant_a=canonical_variant(a.get("variant"),a.get("title",""))
+    variant_b=canonical_variant(b.get("variant"),b.get("title",""))
+    if variant_a!=variant_b:
         return False,"arrangement/version qualifiers differ"
     if norm(a.get("artist","")) != norm(b.get("artist","")):
         return False,"artist credits differ"
