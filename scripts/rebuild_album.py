@@ -636,7 +636,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                 "primary_release_title":primary_release.get("title") or release.get("title"),"primary_release_id":primary_release.get("id"),"earliest_release_year":earliest_date[:4] if earliest_date else None,
                 "recording_date":recording_date_from_relations(rec) or recording_date_from_relations(recording) or "not found yet","composer":composers,"lyricist":lyricists,
                 "personnel":performers,"isrcs":isrcs,"spotify_track_id":spotify_id,
-                "release_appearances":[{"title":x.get("title"),"date":x.get("date"),"release_mbid":x.get("id")} for x in release_rows],
+                "release_appearances":[{"title":x.get("title"),"date":x.get("date"),"release_mbid":x.get("id"),"release_id":x.get("id")} for x in release_rows],
                 "sources":[{"field":"title","source":"MusicBrainz","url":f'https://musicbrainz.org/recording/{rec.get("id")}'}]
             }
             track["sources"].extend([
