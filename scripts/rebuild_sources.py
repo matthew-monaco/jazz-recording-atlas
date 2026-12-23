@@ -41,7 +41,7 @@ def apply_discogs(track,release,url):
         role=(credit.get("role") or "").casefold()
         if not name: continue
         row={"name":name,"mbid":None,"source":"Discogs","instruments":[credit.get("role","")]}
-        if any(x in role for x in ("composer","written by","music by")):
+        if any(x in role for x in ("composer","composed by","written by","music by")):
             if not track["composer"]: track["composer"].append(row)
         elif "lyric" in role:
             if not track["lyricist"]: track["lyricist"].append(row)
