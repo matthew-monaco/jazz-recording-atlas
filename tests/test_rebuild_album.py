@@ -103,6 +103,26 @@ class RebuildAlbumTests(unittest.TestCase):
         self.assertEqual(report["tracks"][0]["composer"][0]["name"],"Dave Brubeck")
         self.assertEqual(report["missing"],[])
 
+    def test_source_backed_track_personnel_override_fills_false_start_roster(self):
+        report={"tracks":[{"title":"Blue Train (false start)","personnel":[],"composer":[],"lyricist":[]}],
+                "missing":[{"track":"Blue Train (false start)","field":"personnel"}],"attempts":[]}
+        roster=[
+            {"name":"John Coltrane","life_dates":"1926-1967","instruments":["tenor saxophone"]},
+            {"name":"Lee Morgan","life_dates":"1938-1972","instruments":["trumpet"]},
+            {"name":"Curtis Fuller","life_dates":"1934-2021","instruments":["trombone"]},
+            {"name":"Kenny Drew","life_dates":"1928-1993","instruments":["piano"]},
+            {"name":"Paul Chambers","life_dates":"1935-1969","instruments":["double bass"]},
+            {"name":"Philly Joe Jones","life_dates":"1923-1985","instruments":["drums"]}]
+        album={"personnel_overrides":{"Blue Train (false start)":roster},
+               "personnel_source":"Blue Note session personnel",
+               "personnel_source_url":"https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/"}
+        apply_credit_overrides(album,report)
+        self.assertEqual(len(report["tracks"][0]["personnel"]),6)
+        self.assertEqual(report["tracks"][0]["personnel"][0]["instruments"],["tenor saxophone"])
+        self.assertEqual(report["tracks"][0]["personnel"][0]["life_dates"],"1926-1967")
+        self.assertEqual(report["tracks"][0]["personnel"][0]["source"],"Blue Note session personnel")
+        self.assertEqual(report["missing"],[])
+
     def test_resolved_spotify_ids_clear_stale_first_pass_missing_entries(self):
         report={"tracks":[{"title":"Take Five","spotify_track_id":"1234567890123456789012"}],
                 "missing":[{"track":"Take Five","field":"spotify_track_id","reason":"not found in MusicBrainz first pass"}]}
