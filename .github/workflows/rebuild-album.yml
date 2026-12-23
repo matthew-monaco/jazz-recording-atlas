@@ -26,13 +26,14 @@ on:
   schedule:
     # GITHUB_TOKEN pushes do not trigger another workflow run. Poll the durable
     # dispatch file as a fallback for handoffs.
-    - cron: "*/5 * * * *"
+    - cron: "*/30 * * * *"
 
 permissions:
   contents: write
 
 concurrency:
-  group: clean-album-research
+  # A stale legacy run must not block a new album; polling interval exceeds the 25m cap.
+  group: clean-album-research-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
