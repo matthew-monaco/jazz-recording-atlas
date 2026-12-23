@@ -58,6 +58,7 @@ def skip_failed_album(queue: dict[str, Any], state: dict[str, Any], current_albu
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--research-run-id", type=int, required=True)
+    parser.add_argument("--album-id", help="Album id from the failed run's original dispatch snapshot")
     args = parser.parse_args()
 
     base = Path("data/rebuild")
@@ -67,7 +68,7 @@ def main() -> None:
     if not dispatch_path.exists():
         raise RuntimeError("Cannot identify failed album: data/rebuild/dispatch.json is missing")
     dispatch = json.loads(dispatch_path.read_text(encoding="utf-8"))
-    album_id = str(dispatch.get("album_id") or "").strip()
+    album_id = str(args.album_id or dispatch.get("album_id") or "").strip()
     if not album_id:
         raise RuntimeError("Cannot identify failed album: dispatch.json has no album_id")
 
