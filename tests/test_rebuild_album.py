@@ -20,6 +20,10 @@ class RebuildAlbumTests(unittest.TestCase):
     def test_remaster_suffix_is_not_a_new_composition(self):
         self.assertEqual(normalize_song_title("So What (5.0 mix)"), ("so what", None))
 
+    def test_live_at_suffix_is_a_distinct_version_of_the_same_composition(self):
+        parsed=normalize_song_title("So What (Live at Kurhaus, Den Haag, Holland – April 1960)")
+        self.assertEqual(parsed[0],"so what")
+        self.assertIn("live",parsed[1])
     def test_plain_title_has_no_variant(self):
         self.assertEqual(normalize_song_title("So What"), ("so what", None))
 
