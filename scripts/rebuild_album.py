@@ -290,9 +290,19 @@ def spotify_token() -> str:
     client_id, secret = os.getenv("SPOTIFY_CLIENT_ID"), os.getenv("SPOTIFY_CLIENT_SECRET")
     if not client_id or not secret:
         raise RuntimeError("SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET are not configured")
-    response = requests.post("https://accounts.spotify.com/api/token",
-        data={"grant_type":"client_credentials"}, auth=(client_id,secret), timeout=25)
-    response.raise_for_status()
+    response = None
+    for attempt in range(4):
+        response = requests.post("https://accounts.spotify.com/api/token",
+            data={"grant_type":"client_credentials"}, auth=(client_id,secret), timeout=25)
+        if response.status_code in (429, 500, 502, 503, 504):
+            if attempt == 3:
+                response.raise_for_status()
+            retry_after = response.headers.get("Retry-After")
+            delay = min(30, float(retry_after)) if retry_after else 2 ** attempt
+            time.sleep(delay)
+            continue
+        response.raise_for_status()
+        break
     return response.json()["access_token"]
 
 
@@ -347,10 +357,20 @@ def spotify_search_hierarchical(track: dict[str, Any], token: str) -> tuple[str 
     headers = {"Authorization": "Bearer " + token, "User-Agent": UA}
     diagnostics = {"strategy": "hierarchical", "queries": [], "status": "no_match"}
     for tier, query in spotify_search_query_tiers(track):
-        response = requests.get("https://api.spotify.com/v1/search",
-            params={"q": query, "type": "track", "limit": 10},
-            headers=headers, timeout=25)
-        response.raise_for_status()
+        response = None
+        for attempt in range(4):
+            response = requests.get("https://api.spotify.com/v1/search",
+                params={"q": query, "type": "track", "limit": 10},
+                headers=headers, timeout=25)
+            if response.status_code == 429 or response.status_code in (500, 502, 503, 504):
+                if attempt == 3:
+                    response.raise_for_status()
+                retry_after = response.headers.get("Retry-After")
+                delay = min(30, float(retry_after)) if retry_after else 2 ** attempt
+                time.sleep(delay)
+                continue
+            response.raise_for_status()
+            break
         candidates = response.json().get("tracks", {}).get("items", [])
         ranked = []
         for candidate in candidates:
@@ -940,7 +960,8 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
         report["attempts"].append(source_record("Spotify album embed","spotify_track_id","not searched because required metadata is incomplete"))
     # Tier 3: Spotify Web API search. This is deliberately lazy: only request
     # an API token after MusicBrainz relations and release embeds failed.
-    unresolved_spotify = [t for t in report["tracks"] if not t.get("spotify_track_id")]
+    unresolved_spotify = ([t for t in report["tracks"] if not t.get("spotify_track_id")]
+                          if not metadata_gaps else [])
     if unresolved_spotify:
         try:
             token = spotify_token()
