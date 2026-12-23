@@ -150,10 +150,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data/rebuild/
           git diff --cached --quiet && exit 0
-          git commit -m "Skip failed album and preserve partial research"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
-            git rebase origin/main
+            git reset --hard origin/main
+            python scripts/skip_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID"
+            git add -A data/rebuild/
+            git diff --cached --quiet && exit 0
+            git commit -m "Skip failed album and preserve partial research"
             if git push origin "HEAD:main"; then
               exit 0
             fi
