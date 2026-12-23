@@ -97,7 +97,7 @@ class ResearchCheckpoint:
             self._atomic_json(cache_path, {"version": 1, "people": people_cache})
 
     def mark_complete(self, report: dict[str, Any], people_cache: dict[str, Any]) -> None:
-        self.save(report, "research_complete", people_cache, stage_complete=True, status="complete")
+        self.save(report, "research_complete", people_cache, stage_complete=True, status="research_complete")
 
     @staticmethod
     def _atomic_json(path: Path, value: dict[str, Any]) -> None:
