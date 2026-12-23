@@ -104,12 +104,14 @@ class MusicBrainz:
         last_error: Exception | None = None
         for attempt in range(6):
             try:
+                print(f"[MusicBrainz] GET {path} (attempt {attempt + 1}/6)", flush=True)
                 response = self.session.get(
                     url, params={**(params or {}), "fmt": "json"},
                     headers={"User-Agent": UA, "Accept": "application/json"},
                     timeout=35,
                 )
                 self.last_request = time.monotonic()
+                print(f"[MusicBrainz] {path} -> HTTP {response.status_code}", flush=True)
                 if response.status_code in (429, 503, 500, 502, 504):
                     if attempt == 5:
                         response.raise_for_status()
@@ -867,9 +869,12 @@ def apply_credit_overrides(album, report):
 
 
 def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[str, Any]:
+    print(f"[research] Starting {album.get('title')} by {album.get('artist')}", flush=True)
     mb = MusicBrainz()
     searched = {"id": album["musicbrainz_release_id"]} if album.get("musicbrainz_release_id") else mb.find_release(album["title"], album["artist"])
+    print(f"[research] Fetching MusicBrainz release {searched['id']}", flush=True)
     release = mb.release(searched["id"])
+    print(f"[research] Loaded release metadata; building track report", flush=True)
     release_date = release.get("date") or searched.get("date")
     release_group = release.get("release-group") or {}
     first_album_date = release_group.get("first-release-date") or release_date
