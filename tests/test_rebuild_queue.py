@@ -4,7 +4,12 @@ from scripts.resolve_rebuild_request import resolve_request
 
 class RebuildQueueAutomationTests(unittest.TestCase):
     def setUp(self):
-        self.queue={"albums":[{"id":"kind-of-blue"},{"id":"time-out"},{"id":"blue-train"},{"id":"giant-steps"}]}
+        self.queue={"albums":[
+            {"id":"kind-of-blue","musicbrainz_release_group_id":"rg1","musicbrainz_release_id":"r1","expected_original_tracks":5},
+            {"id":"time-out","musicbrainz_release_group_id":"rg2","musicbrainz_release_id":"r2","expected_original_tracks":7},
+            {"id":"blue-train","musicbrainz_release_group_id":"rg3","musicbrainz_release_id":"r3","expected_original_tracks":5},
+            {"id":"giant-steps","musicbrainz_release_group_id":"rg4","musicbrainz_release_id":"r4","expected_original_tracks":7}
+        ]}
         self.state={"next_album_index":2,"completed":["kind-of-blue","time-out"],"failed":[]}
 
     def test_dispatch_can_opt_into_auto_advance(self):
@@ -22,6 +27,11 @@ class RebuildQueueAutomationTests(unittest.TestCase):
         state={"next_album_index":4,"completed":["kind-of-blue","time-out","blue-train","giant-steps"]}
         self.assertTrue(resolve_request(self.queue,state)["skip"])
 
+    def test_unconfigured_album_is_rejected_before_research(self):
+        queue={"albums":[{"id":"giant-steps","musicbrainz_release_group_id":None,"musicbrainz_release_id":None,"expected_original_tracks":7}]}
+        with self.assertRaisesRegex(ValueError, "not configured"):
+            resolve_request(queue, {"next_album_index":0}, {"album_id":"giant-steps"})
+
     def test_unknown_dispatch_id_is_rejected(self):
         with self.assertRaises(ValueError): resolve_request(self.queue,self.state,{"album_id":"missing"})
 
@@ -35,6 +45,17 @@ class RebuildQueueAutomationTests(unittest.TestCase):
         state,dispatch=advance_queue(self.queue,dict(self.state),"blue-train")
         state2,dispatch2=advance_queue(self.queue,state,"blue-train")
         self.assertEqual(state2,state); self.assertEqual(dispatch2,dispatch)
+
+    def test_unconfigured_next_album_blocks_instead_of_being_skipped(self):
+        queue={"albums":[
+            {"id":"blue-train","musicbrainz_release_group_id":"rg3","musicbrainz_release_id":"r3","expected_original_tracks":5},
+            {"id":"giant-steps","musicbrainz_release_group_id":None,"musicbrainz_release_id":None,"expected_original_tracks":7}
+        ]}
+        state,dispatch=advance_queue(queue,{"next_album_index":0,"completed":[],"failed":[]},"blue-train")
+        self.assertIsNone(dispatch)
+        self.assertEqual(state["blocked_next_album"],"giant-steps")
+        self.assertEqual(state["next_album_index"],1)
+        self.assertNotIn("giant-steps",state["completed"])
 
     def test_final_album_exhausts_queue(self):
         state={"next_album_index":3,"completed":["kind-of-blue","time-out","blue-train"],"failed":[]}
