@@ -17,6 +17,7 @@ import traceback
 from html.parser import HTMLParser
 import unicodedata
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -286,6 +287,116 @@ def person_dates(name: str, mbid: str | None, cache: dict[str, Any], mb: MusicBr
     return entry
 
 
+def spotify_retry_after(response: requests.Response, fallback: float) -> float:
+    """Honor Spotify's Retry-After value (seconds or HTTP date) without truncating it."""
+    raw = response.headers.get("Retry-After")
+    if raw:
+        try:
+            return max(0.0, float(raw))
+        except (TypeError, ValueError):
+            try:
+                retry_at = parsedate_to_datetime(raw)
+                if retry_at.tzinfo is None:
+                    retry_at = retry_at.replace(tzinfo=timezone.utc)
+                return max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds())
+            except (TypeError, ValueError, OverflowError):
+                pass
+    return max(0.0, float(fallback))
+
+
+def spotify_api_get(url: str, token: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Authenticated Spotify GET with bounded retries and full Retry-After handling."""
+    headers = {"Authorization": "Bearer " + token, "User-Agent": UA}
+    response = None
+    for attempt in range(4):
+        response = requests.get(url, params=params, headers=headers, timeout=25)
+        if response.status_code == 429 or response.status_code in (500, 502, 503, 504):
+            if attempt == 3:
+                response.raise_for_status()
+            time.sleep(spotify_retry_after(response, 2 ** attempt))
+            continue
+        response.raise_for_status()
+        return response.json()
+    response.raise_for_status()
+    return response.json()
+
+
+def select_spotify_album_candidate(items: list[dict[str, Any]], title: str, artist: str,
+                                   expected_track_count: int | None = None) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+    """Select only a unique exact album/artist result; prefer matching programme length."""
+    exact = []
+    for item in items:
+        if norm(str(item.get("name") or "")) != norm(title):
+            continue
+        artists = [norm(str(x.get("name") or "")) for x in item.get("artists", []) if isinstance(x, dict)]
+        artist_key = norm(artist)
+        if not artist_key or not any(a == artist_key for a in artists):
+            continue
+        exact.append(item)
+    same_length = [x for x in exact if expected_track_count and x.get("total_tracks") == expected_track_count]
+    pool = same_length if same_length else exact
+    diagnostics = {
+        "exact_album_artist_candidates": [{
+            "id": x.get("id"), "name": x.get("name"),
+            "artists": [a.get("name") for a in x.get("artists", []) if isinstance(a, dict)],
+            "total_tracks": x.get("total_tracks"), "release_date": x.get("release_date")
+        } for x in exact],
+        "expected_track_count": expected_track_count,
+        "selection": "unique_exact_album_artist_and_track_count" if same_length else "unique_exact_album_artist"
+    }
+    if len(pool) == 1 and SPOTIFY_ID_RE.fullmatch(str(pool[0].get("id") or "")):
+        diagnostics["status"] = "matched"
+        return pool[0], diagnostics
+    diagnostics["status"] = "ambiguous" if pool else "no_match"
+    return None, diagnostics
+
+
+def spotify_search_album(title: str, artist: str, expected_track_count: int,
+                         token: str) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+    query = f'album:"{title}" artist:"{artist}"'
+    payload = spotify_api_get("https://api.spotify.com/v1/search", token,
+                              {"q": query, "type": "album", "limit": 10})
+    album, diagnostics = select_spotify_album_candidate(
+        payload.get("albums", {}).get("items", []), title, artist, expected_track_count)
+    diagnostics.update({"strategy": "album_search", "query": query})
+    return album, diagnostics
+
+
+def fetch_spotify_album_api(album_id: str, token: str) -> list[dict[str, Any]]:
+    """Fetch an album's complete ordered tracklist through Spotify's batch endpoint."""
+    tracks = []
+    offset = 0
+    while True:
+        payload = spotify_api_get(
+            f"https://api.spotify.com/v1/albums/{album_id}/tracks", token,
+            {"limit": 50, "offset": offset, "market": "US"})
+        page = payload.get("items", [])
+        tracks.extend(page)
+        offset += len(page)
+        if not payload.get("next") or not page:
+            break
+    return tracks
+
+
+def apply_spotify_album_tracklist(tracks: list[dict[str, Any]], candidates: list[dict[str, Any]],
+                                  album_artist: str | None) -> list[dict[str, Any]]:
+    """Fill only confident album-track matches; leave all other tracks for fallback search."""
+    matched = []
+    for track in tracks:
+        if track.get("spotify_track_id"):
+            continue
+        spotify_id = match_spotify_album_track(
+            track, candidates, int(track.get("position") or 1), album_artist)
+        if spotify_id and SPOTIFY_ID_RE.fullmatch(str(spotify_id)):
+            track["spotify_track_id"] = spotify_id
+            track.setdefault("sources", []).append({
+                "field": "spotify_track_id", "source": "Spotify Web API album tracklist",
+                "url": f"https://open.spotify.com/track/{spotify_id}",
+                "locator": f"Spotify album tracklist position {track.get('position')}"})
+            matched.append({"title": track.get("title"), "spotify_track_id": spotify_id})
+    return matched
+
+
 def spotify_token() -> str:
     client_id, secret = os.getenv("SPOTIFY_CLIENT_ID"), os.getenv("SPOTIFY_CLIENT_SECRET")
     if not client_id or not secret:
@@ -298,7 +409,7 @@ def spotify_token() -> str:
             if attempt == 3:
                 response.raise_for_status()
             retry_after = response.headers.get("Retry-After")
-            delay = min(30, float(retry_after)) if retry_after else 2 ** attempt
+            delay = spotify_retry_after(response, 2 ** attempt)
             time.sleep(delay)
             continue
         response.raise_for_status()
@@ -958,11 +1069,48 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                         break
     elif metadata_gaps:
         report["attempts"].append(source_record("Spotify album embed","spotify_track_id","not searched because required metadata is incomplete"))
+    # Tier 2b: if MusicBrainz relationships and known-release embeds did not
+    # resolve every track, search once for the exact Spotify album, then fetch
+    # its tracklist in one paginated API request. Keep the existing embed path
+    # ahead of this and per-track hierarchical search behind it.
+    unresolved_after_embeds = [t for t in report["tracks"] if not t.get("spotify_track_id")]
+    spotify_batch_rate_limited = False
+    if unresolved_after_embeds and not metadata_gaps:
+        try:
+            token = spotify_token()
+            spotify_album, album_diagnostics = spotify_search_album(
+                album["title"], album_artist, len([t for t in report["tracks"] if not t.get("is_bonus")]), token)
+            report["attempts"].append(source_record(
+                "Spotify Web API album search", "spotify_track_id",
+                album_diagnostics.get("status", "no_match"),
+                "https://api.spotify.com/v1/search",
+                json.dumps(album_diagnostics, ensure_ascii=False)))
+            if spotify_album:
+                spotify_album_id_value = spotify_album["id"]
+                album_tracks = fetch_spotify_album_api(spotify_album_id_value, token)
+                matched = apply_spotify_album_tracklist(
+                    unresolved_after_embeds, album_tracks, album_artist)
+                report["attempts"].append(source_record(
+                    "Spotify Web API album tracklist", "spotify_track_id",
+                    f"retrieved {len(album_tracks)} tracks; matched {len(matched)}",
+                    f"https://open.spotify.com/album/{spotify_album_id_value}",
+                    json.dumps({"matched": matched, "album_track_count": len(album_tracks)}, ensure_ascii=False)))
+        except Exception as exc:
+            response = getattr(exc, "response", None)
+            spotify_batch_rate_limited = bool(response is not None and response.status_code == 429)
+            report["attempts"].append(source_record(
+                "Spotify Web API album lookup", "spotify_track_id", "rate_limited" if spotify_batch_rate_limited else "unavailable",
+                "https://api.spotify.com/v1/search", f"{type(exc).__name__}: {exc}"))
+
     # Tier 3: Spotify Web API search. This is deliberately lazy: only request
     # an API token after MusicBrainz relations and release embeds failed.
     unresolved_spotify = ([t for t in report["tracks"] if not t.get("spotify_track_id")]
                           if not metadata_gaps else [])
-    if unresolved_spotify:
+    if unresolved_spotify and spotify_batch_rate_limited:
+        for track in unresolved_spotify:
+            track["spotify_search"] = {"strategy": "hierarchical", "status": "not_run",
+                "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"}
+    elif unresolved_spotify:
         try:
             token = spotify_token()
             for track in unresolved_spotify:
@@ -986,8 +1134,13 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                     report["attempts"].append(source_record(
                         "Spotify Web API search", "spotify_track_id", "unavailable",
                         "https://api.spotify.com/v1/search", f"{type(exc).__name__}: {exc}"))
-                    # Authentication, rate-limit and service errors affect all
-                    # tracks; stop rather than repeatedly issuing doomed calls.
+                    # A persistent 429/service failure is shared by the API
+                    # client. Stop issuing requests, but explicitly mark every
+                    # remaining track so the report never implies it was searched.
+                    remaining = unresolved_spotify[unresolved_spotify.index(track) + 1:]
+                    for skipped in remaining:
+                        skipped["spotify_search"] = {"strategy": "hierarchical", "status": "not_run",
+                            "reason": "Spotify API unavailable after prior track search failure"}
                     break
         except Exception as exc:
             report["attempts"].append(source_record(
