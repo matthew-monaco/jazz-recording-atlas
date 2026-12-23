@@ -27,6 +27,12 @@ def validate(report):
             if not value: errors.append(f"Track {i} ({t.get('title')}): missing {field}.")
         if t.get("duration_ms") is not None and int(t["duration_ms"])<=0:
             errors.append(f"Track {i} ({t.get('title')}): duration must be positive.")
+        if t.get("recording_date") and t.get("recording_date")!="not found yet" and t.get("earliest_release_year"):
+            year=re.search(r"\\d{4}",str(t["recording_date"]))
+            if year and int(year.group())>int(t["earliest_release_year"]):
+                errors.append(f"Track {i} ({t.get('title')}): recording date is later than its earliest release year.")
+        if t.get("is_bonus") and (not t.get("from_release_label") or not t.get("first_appearance_year")):
+            errors.append(f"Track {i} ({t.get('title')}): later-edition track needs its first-appearance label.")
         if t.get("spotify_track_id"):
             if not ID_RE.fullmatch(str(t["spotify_track_id"])):
                 errors.append(f"Track {i} ({t.get('title')}): invalid Spotify ID.")
