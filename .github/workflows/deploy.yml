@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify-and-deploy:
-    if: github.event_name != 'workflow_run' || contains(fromJSON('["success","failure"]'), github.event.workflow_run.conclusion)
+    if: github.event_name != 'workflow_run' || contains(fromJSON('["success","failure","cancelled"]'), github.event.workflow_run.conclusion)
     runs-on: ubuntu-latest
     outputs:
       has_catalog: ${{ steps.catalog.outputs.has_catalog }}
@@ -136,7 +136,7 @@ jobs:
           echo "Could not commit queue advancement after live deployment."
           exit 1
       - name: Skip failed album and dispatch the next queue item
-        if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure'
+        if: github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'cancelled')
         env:
           RESEARCH_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
