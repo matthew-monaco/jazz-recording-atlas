@@ -28,8 +28,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 MB_API = "https://musicbrainz.org/ws/2"
 UA = "JazzRecordingAtlas/1.0 (https://github.com/matthew-monaco/jazz-recording-atlas)"
-TAKE_RE = re.compile(r"\s*(?:\(|\[)?\s*(?:take|tk\.?|alternate take|alt\.? take)\s*#?\s*\d+[a-z]?\s*(?:\)|\])?\s*$", re.I)
-VARIANT_RE = re.compile(r"\s*[,–—-]\s*(piano intro|intro|alternate version|alternate take|alt take)\s*$", re.I)
+TAKE_RE = re.compile(r"\s*(?:\(|\[)?\s*(?:take|tk\.?|alternate take|alt\.? take)\s*#?\s*\d*[a-z]?\s*(?:\)|\])?\s*$", re.I)
+VARIANT_RE = re.compile(r"\s*(?:[,–—-]|\(|\[)\s*(piano intro|intro|alternate version|false start|studio sequence(?:\s+\d+)?|live(?: version)?|outtake)\s*(?:\)|\])?\s*$", re.I)
 SPOTIFY_ID_RE = re.compile(r"^[A-Za-z0-9]{22}$")
 REQUIRED = ("title", "artist", "earliest_release_year", "composer", "duration_ms", "personnel", "spotify_track_id")
 
@@ -43,6 +43,7 @@ def norm(value: str) -> str:
 def normalize_song_title(title: str) -> tuple[str, str | None]:
     """Return composition lookup key and preserved version/arrangement qualifier."""
     raw = title.strip()
+    raw = re.sub(r"\s*(?:\(|\[)?(?:5\.0 mix|5\.1 mix|stereo mix|mono mix|pitch-corrected|remaster(?:ed)?|\d{4} remaster(?:ed)?)(?:\)|\])?\s*$","",raw,flags=re.I)
     variant = None
     match = TAKE_RE.search(raw)
     if match:
@@ -389,22 +390,26 @@ def fetch_spotify_album(album_id: str) -> list[dict[str, Any]]:
 
 
 def match_spotify_album_track(track: dict[str, Any], candidates: list[dict[str, Any]], position: int) -> str | None:
-    exact = []
-    for index, candidate in enumerate(candidates, start=1):
-        candidate_title = norm(candidate.get("name", ""))
-        target_title = norm(track.get("title", ""))
-        candidate_artists = [norm(x.get("name", "")) for x in candidate.get("artists", []) if isinstance(x, dict)]
-        wanted_artists = [norm(x.get("name", "")) for x in track.get("artist_credits", [])]
-        artist_ok = not wanted_artists or any(w == a or w in a or a in w for w in wanted_artists for a in candidate_artists)
-        duration_ok = duration_compatible(track.get("duration_ms"), candidate.get("duration_ms"), 2000)
-        if candidate_title == target_title and artist_ok and duration_ok:
-            exact.append((index, candidate))
-    if len(exact) == 1:
+    exact=[]
+    at_position=[]
+    target_key,target_variant=normalize_song_title(track.get("title",""))
+    for index,candidate in enumerate(candidates,start=1):
+        candidate_key,candidate_variant=normalize_song_title(candidate.get("name",""))
+        candidate_artists=[norm(x.get("name","")) for x in candidate.get("artists",[]) if isinstance(x,dict)]
+        wanted_artists=[norm(x.get("name","")) for x in track.get("artist_credits",[])]
+        artist_ok=not wanted_artists or any(w==a or w in a or a in w for w in wanted_artists for a in candidate_artists)
+        title_ok=candidate_key==target_key and norm(candidate_variant or "")==norm(target_variant or "")
+        if not title_ok or not artist_ok:
+            continue
+        difference=abs(int(track.get("duration_ms") or 0)-int(candidate.get("duration_ms") or 0))
+        if difference<=2000:
+            exact.append((index,candidate))
+        if index==position and difference<=60000:
+            at_position.append((index,candidate))
+    if len(at_position)==1:
+        return at_position[0][1]["id"]
+    if len(exact)==1:
         return exact[0][1]["id"]
-    if len(exact) > 1:
-        at_position = [x for x in exact if x[0] == position]
-        if len(at_position) == 1:
-            return at_position[0][1]["id"]
     return None
 
 
