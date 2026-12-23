@@ -47,7 +47,7 @@
       "artist": "The Dave Brubeck Quartet",
       "musicbrainz_release_group_id": "035a7881-3e2c-39d2-b110-fe26a4de94e5",
       "expected_original_tracks": 7,
-      "notes": "Second pilot album. Pin the original US Columbia stereo LP (CS 8192), 1959, seven-track program. Preserve mono/stereo as mix variants of the same performances unless evidence shows otherwise. Spotify album embed is used only as a matching source; MusicBrainz release identity and original-release attribution remain pinned to the 1959 Columbia issue.",
+      "notes": "Second pilot album. Pin the original US Columbia stereo LP (CS 8192), 1959, seven-track program. Preserve mono/stereo as mix variants of the same performances unless evidence shows otherwise. Spotify album embed is used only as a matching source; MusicBrainz release identity and original-release attribution remain pinned to the 1959 Columbia issue. The 2009 Legacy Edition is pinned as the 15-track expanded programme (7 original + 8 Newport live performances). The separate 2020 Time OutTakes companion release is documented for future related-release research, but is not folded into the Time Out album sequence.",
       "musicbrainz_release_id": "fdc00f1e-7d3b-4f5b-bf87-7da137060921",
       "spotify_album_id": "6P3jzdPK5VMbzuJ2HcRt9y",
       "original_release": {
@@ -71,7 +71,135 @@
         "https://musicbrainz.org/release-group/035a7881-3e2c-39d2-b110-fe26a4de94e5",
         "https://musicbrainz.org/release/fdc00f1e-7d3b-4f5b-bf87-7da137060921",
         "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/TimeOut.pdf",
-        "https://open.spotify.com/album/6P3jzdPK5VMbzuJ2HcRt9y"
+        "https://open.spotify.com/album/6P3jzdPK5VMbzuJ2HcRt9y",
+        "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+        "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+        "https://www.brubeckeditions.com/time-outtakes",
+        "https://musicbrainz.org/release-group/d22dc6f9-b838-45ec-b468-b2acb64da66d",
+        "https://musicbrainz.org/release/873a0274-e187-418f-a538-4211d7debc8f"
+      ],
+      "expected_total_tracks": 15,
+      "require_recording_date": true,
+      "edition_release_ids": [
+        "077076aa-efce-4645-b398-e81fb4cf213c"
+      ],
+      "recording_date_overrides": {
+        "Blue Rondo à la Turk": {
+          "date": "1959-08-18",
+          "precision": "day",
+          "source": "MusicBrainz release credits",
+          "source_url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+          "source_locator": "Disc 1, track 1"
+        },
+        "Strange Meadow Lark": {
+          "date": "1959-07-01",
+          "precision": "day",
+          "source": "MusicBrainz release credits",
+          "source_url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+          "source_locator": "Disc 1, track 2"
+        },
+        "Take Five": {
+          "date": "1959-07-01",
+          "precision": "day",
+          "source": "MusicBrainz release credits",
+          "source_url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+          "source_locator": "Disc 1, track 3"
+        },
+        "Three to Get Ready": {
+          "date": "1959-06-25",
+          "precision": "day",
+          "source": "MusicBrainz release credits",
+          "source_url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+          "source_locator": "Disc 1, track 4"
+        },
+        "Kathy’s Waltz": {
+          "date": "1959-06-25",
+          "precision": "day",
+          "source": "MusicBrainz release credits",
+          "source_url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+          "source_locator": "Disc 1, track 5"
+        },
+        "Everybody’s Jumpin’": {
+          "date": "1959-06-25",
+          "precision": "day",
+          "source": "MusicBrainz release credits",
+          "source_url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+          "source_locator": "Disc 1, track 6"
+        },
+        "Pick Up Sticks": {
+          "date": "1959-08-18",
+          "precision": "day",
+          "source": "MusicBrainz release credits",
+          "source_url": "https://musicbrainz.org/release/077076aa-efce-4645-b398-e81fb4cf213c",
+          "source_locator": "Disc 1, track 7"
+        },
+        "St. Louis Blues (live)": {
+          "date": "1964",
+          "precision": "year",
+          "source": "Qobuz track credits",
+          "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "source_locator": "Disc 2, track 1"
+        },
+        "Waltz Limp (live)": {
+          "date": "1963",
+          "precision": "year",
+          "source": "Qobuz track credits",
+          "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "source_locator": "Disc 2, track 2"
+        },
+        "Since Love Had Its Way (live)": {
+          "date": "1963",
+          "precision": "year",
+          "source": "Qobuz track credits",
+          "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "source_locator": "Disc 2, track 3"
+        },
+        "Koto Song (live)": {
+          "date": "1964",
+          "precision": "year",
+          "source": "Qobuz track credits",
+          "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "source_locator": "Disc 2, track 4"
+        },
+        "Pennies From Heaven (live)": {
+          "date": "1961",
+          "precision": "year",
+          "source": "Qobuz track credits",
+          "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "source_locator": "Disc 2, track 5"
+        },
+        "You Go to My Head (live)": {
+          "date": "1964",
+          "precision": "year",
+          "source": "Qobuz track credits",
+          "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "source_locator": "Disc 2, track 6"
+        },
+        "Blue Rondo à la Turk (live)": {
+          "date": "1961",
+          "precision": "year",
+          "source": "Qobuz track credits",
+          "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "source_locator": "Disc 2, track 7"
+        },
+        "Take Five (live)": {
+          "date": "1964",
+          "precision": "year",
+          "source": "Qobuz track credits",
+          "source_url": "https://www.qobuz.com/au-en/album/time-out-legacy-edition-dave-brubeck/0884977171662",
+          "source_locator": "Disc 2, track 8"
+        }
+      },
+      "related_material": [
+        {
+          "title": "Time OutTakes",
+          "year": 2020,
+          "role": "separate companion outtakes release",
+          "musicbrainz_release_group_id": "d22dc6f9-b838-45ec-b468-b2acb64da66d",
+          "musicbrainz_release_id": "873a0274-e187-418f-a538-4211d7debc8f",
+          "source_url": "https://www.brubeckeditions.com/time-outtakes",
+          "note": "Keep separate from Time Out expanded-edition programme: five alternate takes of original compositions, two additional 1959-session performances (I'm in a Dancing Mood and Watusi Jam), and one spoken band-banter track. The five alternate takes are distinct performances, not mixes; Band Banter is spoken-only material."
+        }
       ]
     },
     {
