@@ -25,6 +25,8 @@ def validate(report):
         for field in REQUIRED:
             value=t.get(field)
             if not value: errors.append(f"Track {i} ({t.get('title')}): missing {field}.")
+        if require_recording_date and (not t.get("recording_date") or t.get("recording_date")=="not found yet"):
+            errors.append(f"Track {i} ({t.get('title')}): missing recording_date.")
         if t.get("duration_ms") is not None and int(t["duration_ms"])<=0:
             errors.append(f"Track {i} ({t.get('title')}): duration must be positive.")
         if t.get("recording_date") and t.get("recording_date")!="not found yet" and t.get("earliest_release_year"):
