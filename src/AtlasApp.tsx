@@ -48,7 +48,7 @@ function artistList(recording: Recording): string[] {
 }
 function formatPerson(person: Person, includeInstruments = false): string {
   const dates = person.lifeDates ? " (" + person.lifeDates + ")" : "";
-  const instruments = includeInstruments && person.instruments && person.instruments.length ? ", " + person.instruments.join(", ") : "";
+  const instruments = includeInstruments && instrumentNames(person.instruments).length ? ", " + instrumentNames(person.instruments).join(", ") : "";
   return person.name + dates + instruments;
 }
 function formatDuration(durationMs: number): string {
@@ -167,10 +167,10 @@ export default function AtlasApp() {
                     {entry.isBonus && entry.fromReleaseLabel && <span className="atlas-edition-bubble">{entry.fromReleaseLabel}</span>}
                     {entry.flags?.map((flag) => <span className="atlas-flag-bubble" key={flag}>{flagLabel(flag)}</span>)}
                   </div>
-                  <a className="atlas-play" href={"https://open.spotify.com/track/" + recording.spotifyTrackId}
-                    target="_blank" rel="noreferrer" aria-label={"Play " + recording.title + " on Spotify"}>
+                  <button className="atlas-play" type="button" onClick={() => setPlayer(recording)}
+                    aria-label={"Play " + recording.title + " in the embedded player"}>
                     <span aria-hidden="true">▶</span> Play
-                  </a>
+                  </button>
                 </div>
 
                 <div className="atlas-metadata-grid">
@@ -246,6 +246,18 @@ export default function AtlasApp() {
         <span>Recording is the database unit; album editions provide the browsing context.</span>
         <span>{catalog.recordings.length} unique recording records</span>
       </footer>
+      <aside className={"atlas-player" + (player ? " is-active" : "")} aria-label="Spotify playback">
+        <div className="atlas-player-heading">
+          <div><strong>{player ? player.title : "Jazz Recording Atlas player"}</strong>
+            <span>{player ? artistList(player).join(" / ") : "Choose Play on a track to listen here."}</span></div>
+          {player && <button type="button" onClick={() => setPlayer(null)} aria-label="Close player">×</button>}
+        </div>
+        {player && player.spotifyTrackId ? <iframe title={"Spotify player: " + player.title}
+          src={"https://open.spotify.com/embed/track/" + encodeURIComponent(player.spotifyTrackId) + "?utm_source=generator&theme=0"}
+          width="100%" height="80" frameBorder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" />
+          : <div className="atlas-player-status">{player ? "Spotify track ID unavailable for this recording." : "Playback stays on this page."}</div>}
+      </aside>
     </main>
   );
 }
