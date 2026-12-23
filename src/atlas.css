@@ -55,19 +55,5 @@
 .atlas-player iframe{display:block;border:0;border-radius:9px}
 .atlas-player:not(.is-active){padding:9px 14px}
 .atlas-player-status{padding:7px 0 3px}
-@media(max-width:560px){.atlas-player{bottom:8px;width:calc(100vw - 16px);padding:9px 10px 7px}.atlas-player-heading strong{font-size:11px}}
-
-.atlas-toggle{display:inline-flex;align-items:center;gap:8px;color:#596b66;font-size:12px;cursor:pointer}
-.atlas-toggle input{accent-color:#315f50;width:16px;height:16px}
-.atlas-flag-bubble{display:inline-flex;align-items:center;border:1px solid #d6b7a1;border-radius:999px;padding:3px 8px;background:#f8eee7;color:#86573c;font-size:10px;font-weight:700;line-height:1.3}
-.atlas-player{position:fixed;z-index:50;left:50%;bottom:14px;transform:translateX(-50%);width:min(620px,calc(100vw - 28px));padding:10px 14px 8px;border:1px solid #cbd3cc;border-radius:13px;background:#fffefa;box-shadow:0 10px 36px #172c3230}
-.atlas-player-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
-.atlas-player-heading>div{display:flex;flex-direction:column;gap:2px;min-width:0}
-.atlas-player-heading strong{color:#20383d;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.atlas-player-heading span,.atlas-player-status{color:#71807a;font-size:10px}
-.atlas-player-heading button{border:0;background:transparent;color:#64736d;font-size:22px;cursor:pointer}
-.atlas-player iframe{display:block;border:0;border-radius:9px}
-.atlas-player:not(.is-active){padding:9px 14px}
-.atlas-player-status{padding:7px 0 3px}
 .atlas-shell{padding-bottom:150px}
 @media(max-width:560px){.atlas-player{bottom:8px;width:calc(100vw - 16px);padding:9px 10px 7px}.atlas-player-heading strong{font-size:11px}}
