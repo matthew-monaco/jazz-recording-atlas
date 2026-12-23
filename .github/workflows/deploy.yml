@@ -85,6 +85,41 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Advance queue only after successful live deployment
+        if: github.event_name == 'workflow_run' && steps.deployment.outcome == 'success'
+        env:
+          RESEARCH_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+
+          marker_path = Path("data/rebuild/pending-publication.json")
+          if not marker_path.exists():
+              print("No pending publication marker; no queue advancement is needed.")
+              raise SystemExit(0)
+
+          marker = json.loads(marker_path.read_text(encoding="utf-8"))
+          if int(marker.get("research_run_id", -1)) != int(os.environ["RESEARCH_RUN_ID"]):
+              print("Pending marker belongs to a different research run; leaving it untouched.")
+              raise SystemExit(0)
+
+          if marker.get("publish_to_site") and marker.get("auto_advance"):
+              subprocess.run(
+                  [sys.executable, "scripts/advance_rebuild_queue.py", "--album-id", marker["album_id"]],
+                  check=True,
+              )
+          else:
+              print("Publication succeeded, but this request did not ask for queue auto-advance.")
+
+          marker_path.unlink()
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rebuild/state.json data/rebuild/dispatch.json data/rebuild/pending-publication.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Advance rebuild queue after live deployment"
+          git push origin "HEAD:main"
       - name: Preserve current site until first catalog refresh
         if: steps.catalog.outputs.has_catalog != 'true'
         run: echo "No committed catalog yet; skipping Pages deployment so the currently published site remains available."
