@@ -48,6 +48,30 @@ class EditionHistoryTests(unittest.TestCase):
         self.assertEqual(result["qualifying_release_count"],1)
         self.assertEqual(result["bonus_track_candidates"],[])
 
+    def test_curated_edition_is_fetched_when_missing_from_release_group_browse(self):
+        titles=["So What","Freddie Freeloader","Blue in Green","All Blues","Flamenco Sketches"]
+        originals=[{"recording_mbid":f"original-{i}","title":title} for i,title in enumerate(titles)]
+        original_release={"id":"original","title":"Kind of Blue","date":"1959-08-17",
+            "artist-credit":artist_credit("Miles Davis"),
+            "media":[{"tracks":[track(f"original-{i}",title,i+1) for i,title in enumerate(titles)]}]}
+        expanded_rows=[track(f"original-{i}",title,i+1) for i,title in enumerate(titles)]
+        expanded_rows += [track(f"bonus-{i}",title,6+i) for i,title in enumerate(
+            ["On Green Dolphin Street","Fran-Dance","Stella by Starlight","Love for Sale",
+             "Fran-Dance (alternate take)","Flamenco Sketches (alternate take)"])]
+        class CuratedReleaseOnly:
+            def get(self,path,params):
+                return {"release-count":1,"releases":[original_release]}
+            def release(self,release_id):
+                return {"id":release_id,"title":"Kind of Blue Legacy Edition","date":"2009-01-01",
+                    "artist-credit":artist_credit("Miles Davis"),"media":[{"tracks":expanded_rows}]}
+        result=discover_release_history(CuratedReleaseOnly(),"group","original",originals,
+            "1959-08-17","Kind of Blue","Miles Davis",["legacy-not-in-browse"])
+        self.assertEqual(result["qualifying_release_count"],1)
+        self.assertEqual({x["title"] for x in result["bonus_track_candidates"]},
+            {"On Green Dolphin Street","Fran-Dance","Stella by Starlight","Love for Sale",
+             "Fran-Dance (alternate take)","Flamenco Sketches (alternate take)"})
+        self.assertEqual(result["curated_release_fetch_failures"],[])
+
     def test_mix_of_an_alternate_take_attaches_to_the_take_not_the_original(self):
         titles=["So What","Freddie Freeloader","Blue in Green","All Blues","Flamenco Sketches"]
         originals=[{"recording_mbid":f"original-{i}","title":title} for i,title in enumerate(titles)]

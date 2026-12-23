@@ -131,6 +131,17 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
     # not restricted to a hand-maintained list of known reissue IDs.
     releases=browse_release_group(mb,group_id)
     curated_ids=set(edition_release_ids or [])
+    release_by_id={x.get("id"):x for x in releases if x.get("id")}
+    curated_release_fetch_failures=[]
+    # Some legitimate editions are linked to the album by an official discography
+    # but are absent from the release-group browse result. Fetch the explicitly
+    # curated MusicBrainz release IDs directly rather than silently dropping them.
+    for release_id in sorted(curated_ids-release_by_id.keys()):
+        try:
+            release_by_id[release_id]=mb.release(release_id)
+        except Exception as exc:
+            curated_release_fetch_failures.append({"release_id":release_id,"reason":str(exc)})
+    releases=list(release_by_id.values())
     original_ids={x.get("recording_mbid") for x in original_tracks if x.get("recording_mbid")}
     original_keys={title_parts(x.get("title",""))[0] for x in original_tracks}
     original_keys.discard("")
@@ -281,7 +292,7 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
             if key not in unique: unique[key]=appearance
         appearances[:]=sorted(unique.values(),key=lambda x:x.get("date") or "9999")
     return {"release_count":len(releases),"qualifying_release_count":qualifying,
-        "curated_edition_ids":sorted(curated_ids),"appearances":appearance_map,
+        "curated_edition_ids":sorted(curated_ids),"curated_release_fetch_failures":curated_release_fetch_failures,"appearances":appearance_map,
         "bonus_track_candidates":list(bonus_map.values()),"duplicate_candidates":list(duplicate_map.values()),
         "excluded_candidates":list(excluded_map.values())}
 
