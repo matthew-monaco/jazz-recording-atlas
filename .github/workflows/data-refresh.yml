@@ -213,16 +213,106 @@ jobs:
             data/atlas.sqlite3
             data/musicbrainz-jazz-tag-checkpoint.json
           key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-10-starter-13
-      - name: Expand recording inventory from the MusicBrainz jazz-tag index
-        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 1000
-      - name: Persist recovery checkpoint after MusicBrainz jazz-tag scan
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 01)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 01
         if: always()
         uses: actions/cache/save@v4
         with:
           path: |
             data/atlas.sqlite3
             data/musicbrainz-jazz-tag-checkpoint.json
-          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-01
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 02)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 02
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-02
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 03)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 03
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-03
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 04)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 04
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-04
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 05)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 05
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-05
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 06)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 06
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-06
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 07)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 07
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-07
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 08)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 08
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-08
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 09)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 09
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-09
+      - name: Expand recording inventory from MusicBrainz jazz-tag index (page batch 10)
+        run: python -m scripts.ingest_musicbrainz_jazz_tag --db data/atlas.sqlite3 --max-recordings 0 --checkpoint data/musicbrainz-jazz-tag-checkpoint.json --max-pages 100
+      - name: Persist recovery checkpoint after jazz-index batch 10
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/atlas.sqlite3
+            data/musicbrainz-jazz-tag-checkpoint.json
+          key: jazz-atlas-musicbrainz-v1-${{ github.run_id }}-${{ github.run_attempt }}-20-jazz-index-10
       - name: Enrich piano-trio recordings and session personnel from JTD
         run: python scripts/ingest_jtd.py
       - name: Persist recovery checkpoint after JTD personnel enrichment
