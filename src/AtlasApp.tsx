@@ -30,12 +30,15 @@ function peopleList(value: Person[] | string | undefined): Person[] {
   return [];
 }
 function instrumentNames(value: unknown): string[] {
-  if (!Array.isArray(value)) return typeof value === "string" && value.trim() ? [value.trim()] : [];
-  return value.flatMap((item) => {
+  if (typeof value === "string") return value.trim() ? [value.trim()] : [];
+  const values = Array.isArray(value) ? value : value && typeof value === "object" ? [value] : [];
+  return values.flatMap((item) => {
     if (typeof item === "string") return item.trim() ? [item.trim()] : [];
     if (!item || typeof item !== "object") return [];
     const candidate = item as Record<string, unknown>;
-    const name = [candidate.name, candidate.instrument, candidate.label, candidate.type]
+    const nested = candidate.instrument && typeof candidate.instrument === "object"
+      ? candidate.instrument as Record<string, unknown> : {};
+    const name = [candidate.name, candidate.instrument, candidate.label, candidate.type, nested.name, nested.label]
       .find((part) => typeof part === "string" && part.trim());
     return typeof name === "string" ? [name.trim()] : [];
   });
