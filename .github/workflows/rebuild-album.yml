@@ -9,10 +9,10 @@ on:
         type: string
         default: kind-of-blue
       publish_to_site:
-        description: Publish this complete album to the live site (leave false during testing)
+        description: Publish this album to the site when all required metadata is complete
         required: true
         type: boolean
-        default: false
+        default: true
   push:
     branches: [reset/recording-first-rebuild]
     paths:
@@ -39,18 +39,26 @@ jobs:
           python-version: "3.12"
       - name: Install research dependencies
         run: python -m pip install -r requirements.txt
-      - name: Test the new research engine
-        run: python -m unittest discover -s tests -p 'test_rebuild*.py' -v
+      - name: Test the new research engine and site exporter
+        run: |
+          python -m unittest discover -s tests -p 'test_rebuild*.py' -v
+          python -m unittest discover -s tests -p 'test_export_rebuild_catalog.py' -v
       - name: Research one album from MusicBrainz
         env:
           ALBUM_ID: ${{ inputs.album_id || 'kind-of-blue' }}
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
         run: python scripts/rebuild_album.py --album-id "$ALBUM_ID"
       - name: Enforce complete album publication requirements
+        id: validate
         if: success()
         env:
           ALBUM_ID: ${{ inputs.album_id || 'kind-of-blue' }}
         run: python scripts/validate_rebuild_album.py "data/rebuild/research/$ALBUM_ID.json"
+      - name: Export complete album to the site catalogue
+        if: steps.validate.outcome == 'success' && (github.event_name == 'push' || inputs.publish_to_site)
+        env:
+          ALBUM_ID: ${{ inputs.album_id || 'kind-of-blue' }}
+        run: python scripts/export_rebuild_catalog.py --report "data/rebuild/research/$ALBUM_ID.json"
       - name: Upload research evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -61,13 +69,13 @@ jobs:
             data/rebuild/people.json
           if-no-files-found: ignore
           retention-days: 90
-      - name: Commit research log and person cache (not public catalog)
+      - name: Commit research log, people cache, and site catalogue
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/rebuild/research data/rebuild/people.json
-          git diff --cached --quiet || git commit -m "Record clean research results for ${{ inputs.album_id || 'kind-of-blue' }}"
+          git add -A data/rebuild src/atlas-catalog.json
+          git diff --cached --quiet || git commit -m "Record clean research and publish complete album ${{ inputs.album_id || 'kind-of-blue' }}"
           for attempt in 1 2 3 4 5; do
             git fetch origin "${GITHUB_REF_NAME}"
             git rebase "origin/${GITHUB_REF_NAME}"
@@ -78,6 +86,6 @@ jobs:
           done
           echo "Could not publish research log after five fetch/rebase/push attempts."
           exit 1
-      - name: Publication remains disabled during sample review
-        if: inputs.publish_to_site
-        run: echo "The publication gate is intentionally disabled until the sample data and frontend are approved."
+      - name: Explain research-only run
+        if: success() && github.event_name == 'workflow_dispatch' && !inputs.publish_to_site
+        run: echo "Research and validation completed; site catalogue export was intentionally skipped."
