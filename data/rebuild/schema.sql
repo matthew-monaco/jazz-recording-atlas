@@ -77,6 +77,8 @@ CREATE TABLE IF NOT EXISTS recording (
   variant_label TEXT,
   duration_ms INTEGER NOT NULL CHECK(duration_ms > 0),
   recording_date TEXT,
+  primary_release_id TEXT REFERENCES release(release_id),
+  primary_release_title TEXT NOT NULL,
   earliest_release_year INTEGER NOT NULL,
   spotify_track_id TEXT NOT NULL UNIQUE CHECK(length(spotify_track_id)=22)
 );
