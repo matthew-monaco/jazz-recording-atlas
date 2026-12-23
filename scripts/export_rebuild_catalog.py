@@ -248,12 +248,17 @@ def build_catalog(reports: list[dict[str, Any]], existing: dict[str, Any] | None
                 recordings[recording["id"]] = merge_recording(existing_recording, recording)
             else:
                 recordings[recording["id"]] = recording
-            album["tracklist"].append({
+            entry={
                 "recordingId": recording["id"],
                 "position": position,
                 "isBonus": bool(track.get("is_bonus")),
                 "fromReleaseLabel": text(track.get("from_release_label")) or None,
-            })
+            }
+            flag_overrides=album_info.get("track_flag_overrides") or {}
+            flags=track.get("flags") or flag_overrides.get(track.get("title")) or flag_overrides.get(recording["id"]) or []
+            if flags:
+                entry["flags"]=sorted(set(flags))
+            album["tracklist"].append(entry)
         albums[album_id] = album
     return {
         "schemaVersion": 1,
