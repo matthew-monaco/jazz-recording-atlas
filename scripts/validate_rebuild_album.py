@@ -43,7 +43,7 @@ def validate(report):
         if t.get("personnel"):
             for p in t["personnel"]:
                 if not p.get("name") or not p.get("instruments"):
-                    errors.append(f"Track {i} ({t.get('title')}): personnel needs name, life dates, and instrument.")
+                    errors.append(f"Track {i} ({t.get('title')}): personnel needs a name and instrument.")
     if len(seen)!=len(set(seen)):
         errors.append("Spotify track IDs are not unique within this album.")
     expected=(report.get("album") or {}).get("expected_original_tracks")
