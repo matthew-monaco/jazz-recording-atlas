@@ -448,7 +448,7 @@ def research_bonus_track(candidate, album, mb, people_cache):
     isrcs=[x if isinstance(x,str) else x.get("id") for x in raw_isrcs if isinstance(x,str) or isinstance(x,dict)]
     isrcs=[x for x in isrcs if x]
     releases=recording.get("releases") or []
-    appearances=[{"title":x.get("title"),"date":x.get("date"),"release_mbid":x.get("id")} for x in releases if x.get("title")]
+    appearances=[{"title":x.get("title"),"date":x.get("date"),"release_mbid":x.get("id"),"release_id":x.get("id")} for x in releases if x.get("title")]
     appearances.extend(candidate.get("release_appearances",[]))
     appearances.append({"title":candidate.get("first_release_title"),"date":candidate.get("first_release_date"),
         "year":candidate.get("first_appearance_year"),"release_mbid":candidate.get("first_release_id")})
@@ -484,6 +484,8 @@ def research_bonus_track(candidate, album, mb, people_cache):
             {"field":"bonus_appearance","source":"MusicBrainz release edition","url":f'https://musicbrainz.org/release/{candidate.get("first_release_id")}'}
         ]
     }
+    if candidate.get("source_override_url"):
+        track["sources"].append({"field":"title/variant","source":"Curated source-backed identity override","url":candidate["source_override_url"],"locator":candidate.get("source_override_locator")})
     for person in performers+composers+lyricists:
         dates=person_dates(person["name"],person.get("mbid"),people_cache,mb)
         person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),
@@ -532,6 +534,34 @@ def resolve_duplicate_candidates(candidates, original_tracks, mb):
             candidate["reason"]="could not retrieve identity evidence: "+str(exc)
             unresolved.append(candidate)
     return merged,unresolved
+
+
+def apply_track_variant_overrides(history,album,report):
+    candidates=history.get("duplicate_candidates",[])
+    for override in album.get("track_variant_overrides",[]):
+        candidate=next((x for x in candidates if x.get("recording_mbid")==override.get("recording_mbid")),None)
+        if not candidate:
+            report.setdefault("attempts",[]).append(source_record("Curated track identity override","recording_identity","candidate not found",override.get("source_url"),override.get("source_locator")))
+            continue
+        appearances=sorted(candidate.get("release_appearances",[]),key=lambda x:x.get("date") or "9999")
+        first=appearances[0] if appearances else {}
+        year=first.get("year") or (str(first.get("date",""))[:4] or None)
+        candidate.update({
+            "title":override.get("title") or candidate.get("title"),
+            "variant":override.get("variant"),
+            "first_release_id":first.get("release_id"),
+            "first_release_title":first.get("title"),
+            "first_release_date":first.get("date"),
+            "first_appearance_year":year,
+            "first_appearance_label":f'from {year} {first.get("edition_type") or "rerelease"}' if year else None,
+            "disc_number":first.get("disc_number"),"track_number":first.get("track_number"),
+            "spotify_position":first.get("spotify_position"),
+            "source_override_url":override.get("source_url"),
+            "source_override_locator":override.get("source_locator")
+        })
+        history.setdefault("bonus_track_candidates",[]).append(candidate)
+        candidates.remove(candidate)
+        report.setdefault("attempts",[]).append(source_record("Curated track identity override","recording_identity","reclassified as a distinct recording",override.get("source_url"),override.get("source_locator")))
 
 
 def source_record(source: str, field: str, outcome: str, url: str | None = None, note: str | None = None) -> dict[str, Any]:
@@ -646,14 +676,16 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                 if key not in unique_appearances:
                     unique_appearances[key]=appearance
             track["release_appearances"]=sorted(unique_appearances.values(),key=lambda x:x.get("date") or "9999")
-        merged_duplicates,unresolved_duplicates=resolve_duplicate_candidates(history["duplicate_candidates"],report["tracks"],mb)
-        report["release_history"]["merged_duplicate_candidates"]=merged_duplicates
-        report["release_history"]["duplicate_candidates"]=unresolved_duplicates
+        apply_track_variant_overrides(history,album,report)
         for candidate in history["bonus_track_candidates"]:
             try:
                 report["tracks"].append(research_bonus_track(candidate,album,mb,people_cache))
             except Exception as exc:
                 report["attempts"].append(source_record("MusicBrainz","bonus_track_metadata","unavailable",note=f'{candidate.get("title")}: {exc}'))
+        merged_duplicates,unresolved_duplicates=resolve_duplicate_candidates(history["duplicate_candidates"],report["tracks"],mb)
+        report["release_history"]["merged_duplicate_candidates"]=merged_duplicates
+        report["release_history"]["duplicate_candidates"]=unresolved_duplicates
+        report["release_history"]["bonus_track_candidates"]=history["bonus_track_candidates"]
     else:
         report["release_history"]={"release_count":0,"curated_edition_ids":[],"bonus_track_candidates":[],"duplicate_candidates":[]}
     from scripts.rebuild_sources import enrich_missing
