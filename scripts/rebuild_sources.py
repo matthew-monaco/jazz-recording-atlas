@@ -99,7 +99,7 @@ def _wikipedia_track_dates(extract):
     """Map explicit track-number/session-date notes to ISO dates."""
     dates={}
     months="January February March April May June July August September October November December"
-    pattern=rf"(?i)tracks?\s+([0-9,\s&and]+?)\s+recorded\s+on\s+({months})\s+(\d{{1,2}}),?\s+(\d{{4}})"
+    pattern=rf"(?i)tracks?\s+([0-9,\s&and]+?)\s+recorded\s+on\s+({months.replace(" ", "|")})\s+(\d{{1,2}}),?\s+(\d{{4}})"
     for match in re.finditer(pattern,extract):
         positions=[int(x) for x in re.findall(r"\d+",match.group(1))]
         try:
