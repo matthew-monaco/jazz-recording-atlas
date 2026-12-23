@@ -1028,21 +1028,24 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
             checkpoint.save(report, "secondary_enrichment", people_cache, stage_complete=True)
     apply_recording_date_overrides(album, report)
     apply_credit_overrides(album, report)
-    for track in report["tracks"]:
-        for person in track.get("personnel",[]) + track.get("composer",[]) + track.get("lyricist",[]):
-            if norm(person.get("name","")) in {"traditional","anonymous","unknown"}:
-                continue
-            print(f"[stage:person_enrichment] Resolving {person['name']}", flush=True)
-            dates=person_dates(person["name"],person.get("mbid"),people_cache,mb)
-            person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),
-                           "wikidata_id":dates.get("wikidata_id")})
-            # Preserve an explicitly source-backed life-date override when Wikidata
-            # has no unambiguous date for a musician.
-            if dates.get("life_dates"):
-                person["life_dates"]=dates["life_dates"]
-            if not person.get("life_dates"):
-                report["missing"].append({"track":track.get("title"),"field":"person_life_dates",
-                    "reason":"No unambiguous birth/death year found for "+person["name"]})
+    if checkpoint and checkpoint.is_stage_complete("person_enrichment"):
+        print("[checkpoint] Reusing completed person-enrichment stage", flush=True)
+    else:
+        for track in report["tracks"]:
+            for person in track.get("personnel",[]) + track.get("composer",[]) + track.get("lyricist",[]):
+                if norm(person.get("name","")) in {"traditional","anonymous","unknown"}:
+                    continue
+                print(f"[stage:person_enrichment] Resolving {person['name']}", flush=True)
+                dates=person_dates(person["name"],person.get("mbid"),people_cache,mb)
+                person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),
+                               "wikidata_id":dates.get("wikidata_id")})
+                # Preserve an explicitly source-backed life-date override when Wikidata
+                # has no unambiguous date for a musician.
+                if dates.get("life_dates"):
+                    person["life_dates"]=dates["life_dates"]
+                if not person.get("life_dates"):
+                    report["missing"].append({"track":track.get("title"),"field":"person_life_dates",
+                        "reason":"No unambiguous birth/death year found for "+person["name"]})
     print(f"[stage:person_enrichment] Complete; {len(report.get('tracks', []))} recordings", flush=True)
     if checkpoint:
         checkpoint.save(report, "person_enrichment", people_cache, stage_complete=True)
