@@ -153,6 +153,11 @@ class PilotCatalogTests(unittest.TestCase):
         rows = [{"title": "Mr. Walker", "recording": {"id": "recording-mr-walker"}}]
         mapped = map_release_tracks_to_manifest(rows, album)
         self.assertEqual(mapped["mister walker"]["recording"]["id"], "recording-mr-walker")
+        sweet_pea = map_release_tracks_to_manifest(
+            [{"title": "Swee-Pea", "recording": {"id": "recording-swee-pea"}}],
+            {"tracks": ["Sweet Pea"], "track_title_aliases": {"Sweet Pea": ["Swee-Pea"]}},
+        )
+        self.assertEqual(sweet_pea["sweet pea"]["recording"]["id"], "recording-swee-pea")
         unrelated = map_release_tracks_to_manifest(
             [{"title": "Mr. Walker (Live)", "recording": {"id": "unrelated"}}], album
         )
