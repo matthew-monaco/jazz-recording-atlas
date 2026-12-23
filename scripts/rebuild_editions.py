@@ -81,6 +81,29 @@ def browse_release_group(mb,group_id):
 def is_mix_title(title):
     return bool(re.search(r"(?:5\.[01]\s*mix|stereo\s+mix|mono\s+mix|alternate\s+mix|different\s+mix|pitch[- ]corrected|remaster(?:ed)?)",str(title or ""),re.I))
 
+def earlier_independent_release_appearances(mb,recording_id,album_release_group_id,
+                                            original_release_id,edition_date):
+    """Find earlier appearances of this exact recording outside the album family."""
+    payload=mb.get(f"/recording/{recording_id}",{
+        "inc":"releases+artist-credits","limit":100
+    })
+    earlier=[]
+    for release in payload.get("releases",[]) or []:
+        release_id=release.get("id")
+        date=release.get("date") or ""
+        release_group=(release.get("release-group") or {}).get("id")
+        if not date or date>=edition_date:
+            continue
+        if release_id==original_release_id or release_group==album_release_group_id:
+            continue
+        earlier.append({
+            "release_id":release_id,"title":release.get("title"),
+            "date":date,"year":date[:4],
+            "artist":credit_text(release.get("artist-credit")),
+            "release_group_id":release_group,
+        })
+    return sorted(earlier,key=lambda x:x.get("date") or "9999")
+
 def match_original_programme(rows, original_tracks):
     """Find the original programme as an ordered subsequence of a later edition."""
     matches={}
@@ -115,6 +138,8 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
     appearance_map={}
     bonus_map={}
     duplicate_map={}
+    excluded_map={}
+    prior_release_cache={}
     pending_mix_appearances={}
     qualifying=0
     for release in sorted(releases,key=lambda x:x.get("date") or "9999"):
@@ -170,6 +195,28 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
             # Unreviewed release editions may document appearances of original MBIDs,
             # but cannot introduce new recordings into this album's programme.
             if release.get("id") not in curated_ids:
+                continue
+            # Do not import a recording as an album bonus if that exact performance
+            # was issued earlier on a different album or compilation.
+            if rid not in prior_release_cache:
+                try:
+                    prior_release_cache[rid]=earlier_independent_release_appearances(
+                        mb,rid,group_id,original_release_id,date)
+                except Exception as exc:
+                    prior_release_cache[rid]=None
+                    excluded_map.setdefault(rid,{"recording_mbid":rid,"title":row["title"],
+                        "reason":"earlier independent-release history could not be checked",
+                        "release_appearances":[],"lookup_error":str(exc)})["release_appearances"].append(track_appearance)
+            prior=prior_release_cache[rid]
+            if prior is None:
+                excluded_map.setdefault(rid,{"recording_mbid":rid,"title":row["title"],
+                    "reason":"earlier independent-release history could not be checked",
+                    "release_appearances":[]})["release_appearances"].append(track_appearance)
+                continue
+            if prior:
+                excluded_map.setdefault(rid,{"recording_mbid":rid,"title":row["title"],
+                    "reason":"same recording was released earlier outside this album's release group",
+                    "earlier_independent_releases":prior,"release_appearances":[]})["release_appearances"].append(track_appearance)
                 continue
             # Same song title without an explicit take marker may be a new MB recording
             # ID for the same performance; reconcile independently before creating a track.
@@ -235,5 +282,6 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
         appearances[:]=sorted(unique.values(),key=lambda x:x.get("date") or "9999")
     return {"release_count":len(releases),"qualifying_release_count":qualifying,
         "curated_edition_ids":sorted(curated_ids),"appearances":appearance_map,
-        "bonus_track_candidates":list(bonus_map.values()),"duplicate_candidates":list(duplicate_map.values())}
+        "bonus_track_candidates":list(bonus_map.values()),"duplicate_candidates":list(duplicate_map.values()),
+        "excluded_candidates":list(excluded_map.values())}
 
