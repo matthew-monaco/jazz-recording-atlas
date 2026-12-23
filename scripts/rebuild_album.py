@@ -499,9 +499,9 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
     group_id=(release.get("release-group") or {}).get("id") or album.get("musicbrainz_release_group_id")
     if group_id:
         from scripts.rebuild_editions import discover_release_history
-        original_ids={t.get("recording_mbid") for t in report["tracks"] if t.get("recording_mbid")}
-        history=discover_release_history(mb,group_id,release.get("id"),original_ids,release_date)
-        report["release_history"]={"release_count":history["release_count"],"bonus_track_candidates":history["bonus_track_candidates"]}
+        history=discover_release_history(mb,group_id,release.get("id"),report["tracks"],release_date,album["title"],album_artist)
+        report["release_history"]={"release_count":history["release_count"],"qualifying_release_count":history["qualifying_release_count"],
+            "bonus_track_candidates":history["bonus_track_candidates"],"duplicate_candidates":history["duplicate_candidates"]}
         for track in report["tracks"]:
             track["release_appearances"].extend(history["appearances"].get(track.get("recording_mbid"),[]))
             track["release_appearances"].sort(key=lambda x:x.get("date") or "9999")

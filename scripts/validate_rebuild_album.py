@@ -14,6 +14,9 @@ def validate(report):
     bonus=(report.get("release_history") or {}).get("bonus_track_candidates",[])
     if bonus:
         errors.append(f"{len(bonus)} later-edition track(s) were discovered but have not yet been enriched and validated.")
+    duplicates=(report.get("release_history") or {}).get("duplicate_candidates",[])
+    if duplicates:
+        errors.append(f"{len(duplicates)} possible duplicate recording(s) need identity reconciliation before publication.")
     seen=[]
     for i,t in enumerate(tracks,1):
         for field in REQUIRED:
