@@ -1,0 +1,389 @@
+#!/usr/bin/env python3
+"""Conservative, cached Spotify track matching for the Jazz Recording Atlas."""
+from __future__ import annotations
+
+import argparse
+import base64
+import difflib
+import json
+import os
+import re
+import sqlite3
+import time
+import unicodedata
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+API = "https://api.spotify.com/v1"
+TOKEN_URL = "https://accounts.spotify.com/api/token"
+DEFAULT_CACHE = ROOT / "data" / "spotify-matches.json"
+
+
+class SpotifyQuotaExceeded(RuntimeError):
+    """Spotify development quota is exhausted; stop matching but keep catalog refresh alive."""
+
+
+def normalize(value: str | None) -> str:
+    if not value:
+        return ""
+    value = unicodedata.normalize("NFKD", value.casefold())
+    value = "".join(ch for ch in value if not unicodedata.combining(ch))
+    return " ".join(re.findall(r"[a-z0-9]+", value))
+
+
+def similarity(left: str, right: str) -> float:
+    a, b = normalize(left), normalize(right)
+    if not a or not b:
+        return 0.0
+    if a == b:
+        return 1.0
+    return difflib.SequenceMatcher(None, a, b).ratio()
+
+
+def artist_similarity(target: list[str], candidate: list[dict[str, Any]]) -> float:
+    names = [str(item.get("name") or "") for item in candidate]
+    if not target or not names:
+        return 0.0
+    scores = [max(similarity(wanted, actual) for actual in names) for wanted in target]
+    return sum(scores) / len(scores)
+
+
+def score_track(recording: dict[str, Any], candidate: dict[str, Any]) -> float:
+    title_score = similarity(recording["title"], candidate.get("name", ""))
+    artist_score = artist_similarity(recording.get("artists", []), candidate.get("artists", []))
+    target_duration = recording.get("duration_ms")
+    candidate_duration = candidate.get("duration_ms")
+    if not target_duration or not candidate_duration:
+        duration_score = 0.5
+    else:
+        delta = abs(int(target_duration) - int(candidate_duration))
+        duration_score = max(0.0, 1.0 - delta / 20000.0)
+    return 0.65 * title_score + 0.25 * artist_score + 0.10 * duration_score
+
+
+def get_token(session: requests.Session, client_id: str, client_secret: str) -> str:
+    raw = base64.b64encode(f"{client_id}:{client_secret}".encode()).decode()
+    response = session.post(
+        TOKEN_URL,
+        headers={"Authorization": f"Basic {raw}"},
+        data={"grant_type": "client_credentials"},
+        timeout=30,
+    )
+    response.raise_for_status()
+    return response.json()["access_token"]
+
+
+def spotify_get(
+    session: requests.Session, url: str, headers: dict[str, str], params: dict[str, Any],
+    *, max_retries: int = 5,
+) -> requests.Response:
+    for attempt in range(max_retries + 1):
+        response = session.get(url, headers=headers, params=params, timeout=30)
+        if response.status_code == 401:
+            raise PermissionError("Spotify rejected the access token (HTTP 401).")
+        if response.status_code == 429:
+            try:
+                body = response.json()
+            except ValueError:
+                body = {}
+            reason = (body.get("error") or {}).get("reason")
+            if reason == "QUOTA_EXCEEDED":
+                raise SpotifyQuotaExceeded("Spotify development-mode quota exceeded; stop and retry after quota resets.")
+            if attempt >= max_retries:
+                response.raise_for_status()
+            retry_after = response.headers.get("Retry-After", "1")
+            try:
+                delay = max(1.0, float(retry_after))
+            except ValueError:
+                delay = 1.0
+            time.sleep(delay)
+            continue
+        if response.status_code in {500, 502, 503, 504} and attempt < max_retries:
+            time.sleep(min(2 ** attempt, 30))
+            continue
+        response.raise_for_status()
+        return response
+    raise RuntimeError("Spotify request exhausted retries.")
+
+
+def load_cache(path: Path) -> dict[str, dict[str, Any]]:
+    if not path.exists():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(raw, dict) and raw.get("schemaVersion") == 1:
+        return raw.get("matches", {})
+    return {}
+
+
+def save_cache(path: Path, matches: dict[str, dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "schemaVersion": 1,
+        "updatedAt": datetime.now(timezone.utc).isoformat(),
+        "matches": dict(sorted(matches.items())),
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def apply_cache(db: sqlite3.Connection, matches: dict[str, dict[str, Any]]) -> None:
+    for recording_id, match in matches.items():
+        if not db.execute("SELECT 1 FROM recording WHERE id=?", (recording_id,)).fetchone():
+            continue
+        db.execute(
+            """INSERT INTO spotify_match
+               (recording_id,spotify_track_id,spotify_uri,spotify_url,match_status,
+                match_score,matched_at,query_used,notes)
+               VALUES(?,?,?,?,?,?,?,?,?)
+               ON CONFLICT(recording_id) DO UPDATE SET
+                 spotify_track_id=excluded.spotify_track_id,
+                 spotify_uri=excluded.spotify_uri,
+                 spotify_url=excluded.spotify_url,
+                 match_status=excluded.match_status,
+                 match_score=excluded.match_score,
+                 matched_at=excluded.matched_at,
+                 query_used=excluded.query_used,
+                 notes=excluded.notes""",
+            (
+                recording_id, match.get("trackId"), match.get("uri"), match.get("url"),
+                match["status"], match.get("score"), match.get("matchedAt"),
+                match.get("query"), match.get("notes"),
+            ),
+        )
+
+
+def invalidate_stale_isrc_matches(
+    db: sqlite3.Connection, matches: dict[str, dict[str, Any]],
+) -> int:
+    """Drop cached automatic matches that no longer agree with current MusicBrainz ISRCs.
+
+    Older matcher versions could automatically accept a title/artist match even when
+    MusicBrainz already had an ISRC. Once an ISRC is imported, that cached decision
+    must not mask a fresh exact-ISRC lookup.
+    """
+    invalidated = 0
+    for recording_id, match in list(matches.items()):
+        if match.get("status") != "matched":
+            continue
+        current_isrcs = {
+            re.sub(r"[^A-Z0-9]", "", str(row[0]).upper())
+            for row in db.execute(
+                """SELECT DISTINCT external_id
+                   FROM recording_identifier_observation
+                   WHERE recording_id=? AND namespace='isrc'""",
+                (recording_id,),
+            )
+        }
+        if not current_isrcs:
+            continue
+        query = str(match.get("query") or "")
+        cached_isrc = re.fullmatch(r"isrc:([A-Z0-9]+)", query, re.IGNORECASE)
+        if cached_isrc and cached_isrc.group(1).upper() in current_isrcs:
+            continue
+        matches.pop(recording_id, None)
+        db.execute("DELETE FROM spotify_match WHERE recording_id=?", (recording_id,))
+        invalidated += 1
+    return invalidated
+
+
+def recording_rows(db: sqlite3.Connection, limit: int | None) -> list[sqlite3.Row]:
+    db.row_factory = sqlite3.Row
+    sql = """SELECT r.id,r.canonical_title,r.duration_ms,
+                    GROUP_CONCAT(DISTINCT rac.credited_name) AS artist_names,
+                    COALESCE((SELECT GROUP_CONCAT(DISTINCT rio.external_id)
+                              FROM recording_identifier_observation rio
+                              WHERE rio.recording_id=r.id AND rio.namespace='isrc'), '') AS isrcs
+             FROM recording r
+             LEFT JOIN recording_artist_credit rac ON rac.recording_id=r.id
+             WHERE r.review_status IN ('verified','needs_review','candidate')
+             AND (
+               SELECT COUNT(DISTINCT rio.external_id)
+               FROM recording_identifier_observation rio
+               WHERE rio.recording_id=r.id AND rio.namespace='spotify-track'
+             ) = 0
+             AND NOT EXISTS (
+               SELECT 1 FROM spotify_match sm
+               WHERE sm.recording_id=r.id
+                 AND (
+                   sm.match_status='matched'
+                   OR (
+                     sm.match_status IN ('not_found','needs_review')
+                     AND (
+                       NOT EXISTS (
+                         SELECT 1 FROM recording_identifier_observation rio
+                         WHERE rio.recording_id=r.id AND rio.namespace='isrc'
+                       )
+                       OR sm.query_used LIKE 'isrc:%'
+                     )
+                   )
+                 )
+             )
+             GROUP BY r.id
+             ORDER BY r.canonical_title COLLATE NOCASE,r.id"""
+    if limit is not None:
+        sql += " LIMIT ?"
+        return db.execute(sql, (limit,)).fetchall()
+    return db.execute(sql).fetchall()
+
+
+def query_for(title: str, artists: list[str]) -> str:
+    # Spotify's field filters are preferable to broad free-text searches.
+    artist = artists[0] if artists else ""
+    return f'track:"{title}"' + (f' artist:"{artist}"' if artist else "")
+
+
+def query_for_isrc(isrc: str) -> str:
+    """Use the recording ISRC already imported from MusicBrainz as the strongest lookup key."""
+    value = re.sub(r"[^A-Z0-9]", "", isrc.upper())
+    if not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{3}[0-9]{7}", value):
+        raise ValueError(f"Invalid ISRC: {isrc!r}")
+    return f"isrc:{value}"
+
+
+def match_one(
+    session: requests.Session, headers: dict[str, str], row: sqlite3.Row,
+    *, pause: float,
+) -> dict[str, Any]:
+    artists = [name.strip() for name in (row["artist_names"] or "").split(",") if name.strip()]
+    isrcs = [value.strip().upper() for value in (row["isrcs"] or "").split(",") if value.strip()]
+    isrc_query = query_for_isrc(isrcs[0]) if isrcs else None
+    title_query = query_for(row["canonical_title"], artists)
+    request_query = isrc_query or title_query
+    response = spotify_get(
+        session, f"{API}/search", headers,
+        {"q": request_query, "type": "track", "limit": 10},
+    )
+    items = response.json().get("tracks", {}).get("items", [])
+    time.sleep(pause)
+
+    # ISRC search is preferred when MusicBrainz already supplies one.
+    # Fall back to title/artist search only when the ISRC query has no results.
+    if not items and isrcs:
+        request_query = title_query
+        response = spotify_get(
+            session, f"{API}/search", headers,
+            {"q": request_query, "type": "track", "limit": 10},
+        )
+        items = response.json().get("tracks", {}).get("items", [])
+        time.sleep(pause)
+    query = f"{isrc_query} -> {title_query}" if isrc_query and request_query == title_query else request_query
+
+    scored = sorted(
+        ((score_track(
+            {"title": row["canonical_title"], "duration_ms": row["duration_ms"], "artists": artists},
+            item,
+        ), item) for item in items),
+        key=lambda pair: pair[0],
+        reverse=True,
+    )
+    now = datetime.now(timezone.utc).isoformat()
+    if not scored:
+        return {
+            "status": "not_found", "matchedAt": now, "query": query,
+            "notes": "No Spotify tracks returned for the MusicBrainz ISRC or title/artist query.",
+        }
+    best_score, best = scored[0]
+    second_score = scored[1][0] if len(scored) > 1 else 0.0
+    candidate_isrc = str((best.get("external_ids") or {}).get("isrc") or "").upper()
+    isrc_match = bool(isrcs and candidate_isrc and candidate_isrc == isrcs[0])
+    threshold = 0.88 if isrc_match else 0.92
+    margin = 0.02 if isrc_match else 0.035
+    # When MusicBrainz provides an ISRC, title/artist similarity alone cannot
+    # prove that Spotify returned the same recording/version. Keep non-exact
+    # ISRC candidates in review even when their textual score is very high.
+    if best_score >= threshold and best_score - second_score >= margin and (not isrcs or isrc_match):
+        status = "matched"
+    elif best_score >= 0.55:
+        status = "needs_review"
+    else:
+        status = "not_found"
+    rationale = (
+        "Exact MusicBrainz ISRC plus title/artist/duration score."
+        if isrc_match else
+        "Title/artist/duration score; automatic match requires >= 0.92 and a 0.035 lead."
+    )
+    return {
+        "status": status,
+        "trackId": best.get("id"),
+        "uri": best.get("uri"),
+        "url": (best.get("external_urls") or {}).get("spotify"),
+        "score": round(best_score, 4),
+        "matchedAt": now,
+        "query": query,
+        "notes": rationale,
+    }
+
+
+def run_matching(
+    db: sqlite3.Connection, session: requests.Session, token: str,
+    cache_path: Path, *, limit: int | None = None, pause: float = 0.25,
+) -> tuple[int, int, bool]:
+    matches = load_cache(cache_path)
+    invalidated = invalidate_stale_isrc_matches(db, matches)
+    if invalidated:
+        print(f"Spotify: invalidated {invalidated} cached match(es) after MusicBrainz ISRC updates")
+    apply_cache(db, matches)
+    headers = {"Authorization": f"Bearer {token}"}
+    rows = recording_rows(db, limit)
+    matched = reviewed = 0
+    paused = False
+    for index, row in enumerate(rows, 1):
+        try:
+            result = match_one(session, headers, row, pause=pause)
+        except SpotifyQuotaExceeded as exc:
+            # Spotify quota exhaustion must not block catalog export/deployment.
+            # Completed matches are saved below before this function returns.
+            print(f"Spotify matching paused before completing the queue: {exc}")
+            paused = True
+            break
+        except PermissionError:
+            # Refresh once on token expiry; a second failure is surfaced.
+            refreshed = get_token(
+                session, os.environ.get("SPOTIFY_CLIENT_ID", ""),
+                os.environ.get("SPOTIFY_CLIENT_SECRET", ""),
+            )
+            headers["Authorization"] = f"Bearer {refreshed}"
+            result = match_one(session, headers, row, pause=pause)
+        matches[row["id"]] = result
+        if result["status"] == "matched":
+            matched += 1
+        elif result["status"] == "needs_review":
+            reviewed += 1
+        apply_cache(db, {row["id"]: result})
+        db.commit()
+        if index % 100 == 0:
+            save_cache(cache_path, matches)
+            print(f"Spotify: processed {index}/{len(rows)}; matched {matched}; review {reviewed}")
+    save_cache(cache_path, matches)
+    return matched, reviewed, paused
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--db", default=str(ROOT / "data" / "atlas.sqlite3"))
+    parser.add_argument("--cache", default=str(DEFAULT_CACHE))
+    parser.add_argument("--limit", type=int, default=1000)
+    parser.add_argument("--pause", type=float, default=0.25)
+    args = parser.parse_args()
+    client_id = os.getenv("SPOTIFY_CLIENT_ID")
+    client_secret = os.getenv("SPOTIFY_CLIENT_SECRET")
+    if not client_id or not client_secret:
+        raise SystemExit("Missing SPOTIFY_CLIENT_ID or SPOTIFY_CLIENT_SECRET.")
+    session = requests.Session()
+    bearer = get_token(session, client_id, client_secret)
+    with sqlite3.connect(args.db) as db:
+        db.execute("PRAGMA foreign_keys=ON")
+        matched, reviewed, paused = run_matching(
+            db, session, bearer, Path(args.cache), limit=args.limit, pause=args.pause,
+        )
+    if paused:
+        print(f"Spotify matching paused early: {matched} automatic matches, {reviewed} candidates needing review; unprocessed recordings remain pending.")
+    else:
+        print(f"Spotify matching completed: {matched} automatic matches, {reviewed} candidates needing review.")
+
+
+if __name__ == "__main__":
+    main()

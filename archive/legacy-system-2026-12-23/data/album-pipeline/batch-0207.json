@@ -1,0 +1,95 @@
+{
+  "pilot_id": "continuous-album-pipeline-batch-0207",
+  "expected_track_count": 5,
+  "recording_unit": "One distinct recorded performance, not merely a track title.",
+  "scope": "New five-track original US Blue Note BST 84363 LP by Wayne Shorter. Pin the exact original MusicBrainz vinyl release, retain its track-specific session personnel and recording dates, add four missing Wayne Shorter composer credits from Qobuz, and reconcile the Portuguese title on the Spotify embed with the MusicBrainz title.",
+  "source": "MusicBrainz original US BST 84363 vinyl release; Qobuz track-level composer credits; Spotify album embed.",
+  "albums": [
+    {
+      "album": "Odyssey of Iska",
+      "artist": "Wayne Shorter",
+      "release_year": 1971,
+      "musicbrainz_release_id": "62dbf44a-58e7-4443-8ef0-dd16bd618c11",
+      "musicbrainz_release_is_original": true,
+      "original_release": {
+        "title": "Odyssey of Iska",
+        "country": "US",
+        "release_year": 1971,
+        "label": "Blue Note",
+        "catalog_number": "BST 84363",
+        "format": "12\" Vinyl",
+        "source_id": "musicbrainz-wayne-shorter-bst84363-original-us",
+        "source_name": "MusicBrainz — original US Blue Note BST 84363 release",
+        "source_type": "database",
+        "source_url": "https://musicbrainz.org/release/62dbf44a-58e7-4443-8ef0-dd16bd618c11",
+        "source_locator": "Official original US 12-inch vinyl issue; Blue Note BST 84363; 1971; five-track programme.",
+        "attribution_text": "MusicBrainz contributors; release metadata and tracklist released under CC0.",
+        "confidence": "high",
+        "status": "verified"
+      },
+      "tracks": [
+        "Wind",
+        "Storm",
+        "Calm",
+        "De pois do amor o vazio",
+        "Joy"
+      ],
+      "spotify_album_id": "21Ui7xabBXaquHWd0ydnGM",
+      "spotify_title_aliases": {
+        "De pois do amor o vazio": "De Pois Do Amor, O Vazio (After Love, Emptiness)"
+      },
+      "composer_overrides": {
+        "Wind": {
+          "composer": "Wayne Shorter",
+          "role": "composer",
+          "source_id": "qobuz-wayne-shorter-odyssey-of-iska-composers",
+          "source_name": "Qobuz — Odyssey of Iska track-level composer credits",
+          "source_type": "database",
+          "source_url": "https://www.qobuz.com/us-en/album/odyssey-of-iska-wayne-shorter/0060253748419",
+          "source_locator": "Track 1: Wayne Shorter credited as composer/lyricist",
+          "attribution_text": "Qobuz track-level composer/lyricist credits for the five-track Blue Note album.",
+          "source_notes": "Used to fill the four Wayne Shorter composition credits missing from the original MusicBrainz LP relationships. The Bobby Thomas composition remains attributed from MusicBrainz.",
+          "notes": "Track-specific composer credit for the original studio performance."
+        },
+        "Storm": {
+          "composer": "Wayne Shorter",
+          "role": "composer",
+          "source_id": "qobuz-wayne-shorter-odyssey-of-iska-composers",
+          "source_name": "Qobuz — Odyssey of Iska track-level composer credits",
+          "source_type": "database",
+          "source_url": "https://www.qobuz.com/us-en/album/odyssey-of-iska-wayne-shorter/0060253748419",
+          "source_locator": "Track 2: Wayne Shorter credited as composer/lyricist",
+          "attribution_text": "Qobuz track-level composer/lyricist credits for the five-track Blue Note album.",
+          "source_notes": "Used to fill the four Wayne Shorter composition credits missing from the original MusicBrainz LP relationships. The Bobby Thomas composition remains attributed from MusicBrainz.",
+          "notes": "Track-specific composer credit for the original studio performance."
+        },
+        "Calm": {
+          "composer": "Wayne Shorter",
+          "role": "composer",
+          "source_id": "qobuz-wayne-shorter-odyssey-of-iska-composers",
+          "source_name": "Qobuz — Odyssey of Iska track-level composer credits",
+          "source_type": "database",
+          "source_url": "https://www.qobuz.com/us-en/album/odyssey-of-iska-wayne-shorter/0060253748419",
+          "source_locator": "Track 3: Wayne Shorter credited as composer",
+          "attribution_text": "Qobuz track-level composer/lyricist credits for the five-track Blue Note album.",
+          "source_notes": "Used to fill the four Wayne Shorter composition credits missing from the original MusicBrainz LP relationships. The Bobby Thomas composition remains attributed from MusicBrainz.",
+          "notes": "Track-specific composer credit for the original studio performance."
+        },
+        "Joy": {
+          "composer": "Wayne Shorter",
+          "role": "composer",
+          "source_id": "qobuz-wayne-shorter-odyssey-of-iska-composers",
+          "source_name": "Qobuz — Odyssey of Iska track-level composer credits",
+          "source_type": "database",
+          "source_url": "https://www.qobuz.com/us-en/album/odyssey-of-iska-wayne-shorter/0060253748419",
+          "source_locator": "Track 5: Wayne Shorter credited as composer/lyricist",
+          "attribution_text": "Qobuz track-level composer/lyricist credits for the five-track Blue Note album.",
+          "source_notes": "Used to fill the four Wayne Shorter composition credits missing from the original MusicBrainz LP relationships. The Bobby Thomas composition remains attributed from MusicBrainz.",
+          "notes": "Track-specific composer credit for the original studio performance."
+        }
+      },
+      "source_page": "https://musicbrainz.org/release/62dbf44a-58e7-4443-8ef0-dd16bd618c11",
+      "musicbrainz_release_note": "Pinned to the exact original US BST 84363 vinyl release. MusicBrainz supplies all five original recording identities, track-specific session personnel, and the Bobby Thomas composer credit on track 4. Qobuz independently supplies the four missing Wayne Shorter composer credits. Spotify's five-track album contains the same original programme; the translated title is handled with a single album-scoped alias."
+    }
+  ]
+}

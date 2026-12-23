@@ -1,0 +1,31 @@
+{
+  "pilot_id": "continuous-album-pipeline-batch-0180",
+  "expected_track_count": 4,
+  "scope": "Original four-track US Atlantic 1237 LP programme only. Exclude the two 1955 alternate-version bonus tracks on the expanded six-track Spotify issue.",
+  "recording_unit": "One distinct recorded performance, not merely a track title.",
+  "albums": [
+    {
+      "album": "Pithecanthropus Erectus",
+      "artist": "Charles Mingus",
+      "release_year": 1956,
+      "musicbrainz_release_id": "31efffb2-659e-4d11-8356-2d58de45b824",
+      "musicbrainz_release_is_original": true,
+      "original_release": {
+        "country": "US",
+        "release_year": 1956,
+        "label": "Atlantic",
+        "catalog_number": "1237",
+        "format": "12\" Vinyl"
+      },
+      "source_page": "https://musicbrainz.org/release/31efffb2-659e-4d11-8356-2d58de45b824",
+      "musicbrainz_release_note": "Pinned original US 1956 Atlantic 1237 four-track LP. MusicBrainz supplies recording identities, track durations, composer relationships and full quintet personnel for the original performances. Wikipedia and Wikidata Q1503712 confirm the 1956 album, Atlantic label, four-track programme and performers. Wikidata lists two Spotify album IDs: the six-track Jazz Wax edition (4kZ55sjjRKgCphjOmSMR7o) contains two 1955 alternate-version bonuses and is deliberately excluded; this manifest tests the other listed Spotify album ID (5aceZCpWYGjYpt4xpenkbc). The pipeline must verify that it contains the four original performances and uniquely match every track before any publication.",
+      "spotify_album_id": "5aceZCpWYGjYpt4xpenkbc",
+      "tracks": [
+        "Pithecanthropus Erectus",
+        "A Foggy Day",
+        "Profile of Jackie",
+        "Love Chant"
+      ]
+    }
+  ]
+}

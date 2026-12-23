@@ -1,25 +1,9 @@
-name: Deploy after album pipeline
+name: Legacy post-pipeline deployment (paused)
 
 on:
-  workflow_run:
-    workflows: ["Continuous Four-Album Jazz Catalogue Pipeline"]
-    types: [completed]
-
-permissions:
-  actions: write
-
+  workflow_dispatch:
 jobs:
-  dispatch_pages_deployment:
+  paused:
     runs-on: ubuntu-latest
     steps:
-      - name: Dispatch Pages deployment only after successful publication
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PIPELINE_RUN_ID: ${{ github.event.workflow_run.id }}
-        run: |
-          conclusion="$(gh run view "$PIPELINE_RUN_ID" --repo "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion)"
-          if [ "$conclusion" = "success" ]; then
-            gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
-          else
-            echo "Pipeline concluded $conclusion; no site deployment is needed."
-          fi
+      - run: echo "Legacy auto-deployment hook paused; the normal Pages deployment remains separate."

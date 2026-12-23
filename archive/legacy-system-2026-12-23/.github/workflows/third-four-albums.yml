@@ -1,0 +1,151 @@
+name: Third Four Jazz Albums — Metadata Then Spotify
+# Isolated third pilot. Publishes only after all metadata and playback checks pass.
+on:
+  push:
+    branches: [feat/third-four-albums-pilot]
+    paths:
+      - ".github/workflows/third-four-albums.yml"
+      - "data/third-pilot-albums.json"
+      - "scripts/build_pilot_catalog.py"
+      - "scripts/ingest_musicbrainz.py"
+      - "scripts/export_site.py"
+      - "scripts/spotify_album_embed_match.py"
+      - "tests/test_spotify_album_embed_match.py"
+      - "scripts/split_site_catalog.py"
+permissions:
+  contents: write
+concurrency:
+  group: third-four-albums-pilot
+  cancel-in-progress: false
+jobs:
+  metadata_then_spotify:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feat/third-four-albums-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run data pipeline tests
+        run: python -m unittest discover -s tests -v
+      - name: Step 1 — collect metadata from four pinned original MusicBrainz releases
+        run: |
+          python scripts/build_pilot_catalog.py --manifest data/third-pilot-albums.json --db data/third-pilot.sqlite3 --pause 1.1
+          mkdir -p artifacts
+          python scripts/export_site.py --db data/third-pilot.sqlite3 --out artifacts/third-pilot-metadata.json --include-candidates
+      - name: Validate metadata completeness and original-program track count
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("data/third-pilot-albums.json").read_text(encoding="utf-8"))
+          rows = json.loads(Path("artifacts/third-pilot-metadata.json").read_text(encoding="utf-8"))
+          expected = manifest["expected_track_count"]
+          if len(rows) != expected:
+              raise SystemExit(f"Expected exactly {expected} original-program tracks; got {len(rows)}.")
+          composer_missing = [r["title"] for r in rows if not any(c.get("role") == "composer" for w in (r.get("works") or []) for c in (w.get("credits") or []))]
+          duration_missing = [r["title"] for r in rows if not r.get("durationSeconds")]
+          personnel_missing = [r["title"] for r in rows if not any(c.get("creditType") == "performer" and c.get("sourceStatus") == "verified" for c in (r.get("credits") or []))]
+          date_missing = [r["title"] for r in rows if not (r.get("recordingDate") or {}).get("value")]
+          report = {
+              "stage": "metadata", "tracks": len(rows),
+              "composerComplete": len(rows) - len(composer_missing),
+              "durationComplete": len(rows) - len(duration_missing),
+              "personnelComplete": len(rows) - len(personnel_missing),
+              "recordingDatePresent": len(rows) - len(date_missing),
+              "missing": {"composer": composer_missing, "duration": duration_missing, "personnel": personnel_missing, "recordingDate": date_missing}
+          }
+          Path("artifacts/third-pilot-metadata-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(report, indent=2))
+          blockers = composer_missing + duration_missing + personnel_missing
+          if blockers:
+              raise SystemExit("Metadata stage incomplete; Spotify matching and publishing are stopped.")
+          PY
+      - name: Step 2 — resolve Spotify IDs from pinned album embeds
+        run: python scripts/spotify_album_embed_match.py --db data/third-pilot.sqlite3 --manifest data/third-pilot-albums.json --cache data/third-pilot-spotify-matches.json --artifact-dir artifacts
+      - name: Verify all Spotify IDs and combine with the existing 50 tracks
+        run: |
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+          manifest = json.loads(Path("data/third-pilot-albums.json").read_text(encoding="utf-8"))
+          new_rows = json.loads(Path("artifacts/third-pilot-metadata.json").read_text(encoding="utf-8"))
+          expected = manifest["expected_track_count"]
+          cache = json.loads(Path("data/third-pilot-spotify-matches.json").read_text(encoding="utf-8"))
+          matches = cache.get("matches", {})
+          missing = []
+          new_ids = []
+          for row in new_rows:
+              match = matches.get(row["id"], {})
+              track_id = match.get("trackId")
+              row["spotify"] = {"status": match.get("status", "not_found"), "trackId": track_id, "url": match.get("url")}
+              if match.get("status") != "matched" or not isinstance(track_id, str) or not re.fullmatch(r"[A-Za-z0-9]{22}", track_id):
+                  missing.append(row["title"])
+              else:
+                  new_ids.append(track_id)
+          if missing:
+              Path("artifacts/third-pilot-spotify-report.json").write_text(json.dumps({"tracks":expected,"matched":expected-len(missing),"missing":missing}, indent=2)+"\n")
+              raise SystemExit("Spotify stage incomplete; refusing to publish: " + ", ".join(missing))
+          if len(set(new_ids)) != expected:
+              raise SystemExit("Spotify IDs are not one-to-one across the new recordings; refusing to publish.")
+          old_rows = json.loads(Path("src/catalog-shards/recordings-000.json").read_text(encoding="utf-8"))
+          expected_old = manifest["expected_existing_track_count"]
+          if len(old_rows) != expected_old:
+              raise SystemExit(f"Expected {expected_old} published tracks before this pilot; found {len(old_rows)}.")
+          old_ids = {r["id"] for r in old_rows}
+          old_spotify_ids = []
+          for row in old_rows:
+              sid = ((row.get("spotify") or {}).get("trackId"))
+              if (row.get("spotify") or {}).get("status") != "matched" or not isinstance(sid, str) or not re.fullmatch(r"[A-Za-z0-9]{22}", sid):
+                  raise SystemExit(f"Existing track has missing or invalid Spotify ID: {row.get('title')}")
+              old_spotify_ids.append(sid)
+          if len(set(old_spotify_ids)) != len(old_spotify_ids):
+              raise SystemExit("Existing catalogue already contains duplicate Spotify IDs; refusing to extend.")
+          if any(r["id"] in old_ids for r in new_rows):
+              raise SystemExit("New pilot contains recording IDs already present; refusing to duplicate.")
+          if set(old_spotify_ids) & set(new_ids):
+              raise SystemExit("A new Spotify ID duplicates an existing published track; refusing to publish.")
+          combined = old_rows + new_rows
+          expected_total = expected_old + expected
+          if len(combined) != expected_total or len({r["id"] for r in combined}) != expected_total:
+              raise SystemExit(f"Combined catalogue is not exactly {expected_total} unique recordings.")
+          if len(old_spotify_ids + new_ids) != len(set(old_spotify_ids + new_ids)):
+              raise SystemExit("Combined catalogue Spotify IDs are not globally unique.")
+          Path("artifacts/third-pilot-spotify-report.json").write_text(json.dumps({
+              "newTracks":expected,"spotifyMatched":expected,
+              "newAlbumTracks":{a["album"]:len(a["tracks"]) for a in manifest["albums"]},
+              "existingSiteTracks":expected_old,"combinedSiteTracks":expected_total,
+              "spotifyIdsUnique":True
+          }, indent=2)+"\n")
+          Path("artifacts/combined-recordings.json").write_text(json.dumps(combined, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+          print(f"All {expected} new Spotify IDs verified; preparing a {expected_total}-track site catalogue.")
+          PY
+      - name: Upload metadata and matching evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: third-four-albums-pilot-evidence
+          path: |
+            artifacts/third-pilot-metadata-report.json
+            artifacts/third-pilot-metadata.json
+            artifacts/third-pilot-spotify-report.json
+            artifacts/combined-recordings.json
+            data/third-pilot-spotify-matches.json
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Publish the extended catalogue to main only after every check passes
+        if: success()
+        run: |
+          python scripts/split_site_catalog.py --input artifacts/combined-recordings.json --output-dir src/catalog-shards --manifest src/data.ts --max-bytes 33554432
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/catalog-shards src/data.ts data/third-pilot-albums.json data/third-pilot-spotify-matches.json .github/workflows/third-four-albums.yml
+          git commit -m "Publish metadata and Spotify playback for third four albums"
+          git fetch origin main
+          git push origin HEAD:main

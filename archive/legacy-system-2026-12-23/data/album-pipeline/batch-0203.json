@@ -1,0 +1,109 @@
+{
+  "pilot_id": "continuous-album-pipeline-batch-0203",
+  "expected_track_count": 5,
+  "recording_unit": "One distinct recorded performance, not merely a track title.",
+  "scope": "New five-track original mono Blue Note BLP 4219 programme by Wayne Shorter. Pin the exact original US mono MusicBrainz release; fill its missing recording durations from Qobuz; match the exact five-track Spotify RVG album. No alternate takes are present in this Spotify programme.",
+  "source": "MusicBrainz original US mono release and track-level credits; Qobuz track durations; Spotify album embed.",
+  "albums": [
+    {
+      "album": "The All Seeing Eye",
+      "artist": "Wayne Shorter",
+      "release_year": 1966,
+      "musicbrainz_release_id": "55bca2db-8787-47db-86ea-f80f79330f0d",
+      "musicbrainz_release_is_original": true,
+      "musicbrainz_release_title_aliases": [
+        "The All Seeing Eye (mono)"
+      ],
+      "original_release": {
+        "title": "The All Seeing Eye (mono)",
+        "country": "US",
+        "release_year": 1966,
+        "label": "Blue Note",
+        "catalog_number": "BLP 4219",
+        "format": "12\" Vinyl",
+        "source_id": "musicbrainz-wayne-shorter-blp4219-original-mono",
+        "source_name": "MusicBrainz — original US mono Blue Note BLP 4219 release",
+        "source_type": "database",
+        "source_url": "https://musicbrainz.org/release/55bca2db-8787-47db-86ea-f80f79330f0d",
+        "source_locator": "Original US mono 12-inch vinyl issue; Blue Note BLP 4219; released October 1966; five original-program tracks.",
+        "attribution_text": "MusicBrainz contributors; release metadata and tracklist released under CC0.",
+        "confidence": "high",
+        "status": "verified"
+      },
+      "tracks": [
+        "The All Seeing Eye",
+        "Genesis",
+        "Chaos",
+        "Face of the Deep",
+        "Mephistopheles"
+      ],
+      "spotify_album_id": "4N4dY3g7Sm4mMNKwXC3ieT",
+      "spotify_title_aliases": {
+        "The All Seeing Eye": "The All Seeing Eye - Remastered",
+        "Genesis": "Genesis - Remastered",
+        "Chaos": "Chaos - Remastered",
+        "Face of the Deep": "Face Of The Deep",
+        "Mephistopheles": "Mephistopheles - Remastered"
+      },
+      "duration_overrides": {
+        "The All Seeing Eye": {
+          "duration_ms": 634000,
+          "source_id": "qobuz-wayne-shorter-all-seeing-eye-track-durations",
+          "source_name": "Qobuz — The All Seeing Eye track-level durations",
+          "source_type": "database",
+          "source_url": "https://www.qobuz.com/us-en/album/the-all-seeing-eye-wayne-shorter/0060253748360",
+          "source_locator": "Track 1: The All Seeing Eye — 00:10:34",
+          "attribution_text": "Qobuz track-level metadata and durations for the five-track Blue Note album.",
+          "source_notes": "Independent track-duration evidence used because the original MusicBrainz LP entry has no track lengths; Spotify durations are independently checked against these values.",
+          "notes": "Qobuz duration for the corresponding original studio performance; compared against Spotify embed duration."
+        },
+        "Genesis": {
+          "duration_ms": 707000,
+          "source_id": "qobuz-wayne-shorter-all-seeing-eye-track-durations",
+          "source_name": "Qobuz — The All Seeing Eye track-level durations",
+          "source_type": "database",
+          "source_url": "https://www.qobuz.com/us-en/album/the-all-seeing-eye-wayne-shorter/0060253748360",
+          "source_locator": "Track 2: Genesis — 00:11:47",
+          "attribution_text": "Qobuz track-level metadata and durations for the five-track Blue Note album.",
+          "source_notes": "Independent track-duration evidence used because the original MusicBrainz LP entry has no track lengths; Spotify durations are independently checked against these values.",
+          "notes": "Qobuz duration for the corresponding original studio performance; compared against Spotify embed duration."
+        },
+        "Chaos": {
+          "duration_ms": 417000,
+          "source_id": "qobuz-wayne-shorter-all-seeing-eye-track-durations",
+          "source_name": "Qobuz — The All Seeing Eye track-level durations",
+          "source_type": "database",
+          "source_url": "https://www.qobuz.com/us-en/album/the-all-seeing-eye-wayne-shorter/0060253748360",
+          "source_locator": "Track 3: Chaos — 00:06:57",
+          "attribution_text": "Qobuz track-level metadata and durations for the five-track Blue Note album.",
+          "source_notes": "Independent track-duration evidence used because the original MusicBrainz LP entry has no track lengths; Spotify durations are independently checked against these values.",
+          "notes": "Qobuz duration for the corresponding original studio performance; compared against Spotify embed duration."
+        },
+        "Face of the Deep": {
+          "duration_ms": 332000,
+          "source_id": "qobuz-wayne-shorter-all-seeing-eye-track-durations",
+          "source_name": "Qobuz — The All Seeing Eye track-level durations",
+          "source_type": "database",
+          "source_url": "https://www.qobuz.com/us-en/album/the-all-seeing-eye-wayne-shorter/0060253748360",
+          "source_locator": "Track 4: Face Of The Deep — 00:05:32",
+          "attribution_text": "Qobuz track-level metadata and durations for the five-track Blue Note album.",
+          "source_notes": "Independent track-duration evidence used because the original MusicBrainz LP entry has no track lengths; Spotify durations are independently checked against these values.",
+          "notes": "Qobuz duration for the corresponding original studio performance; compared against Spotify embed duration."
+        },
+        "Mephistopheles": {
+          "duration_ms": 580000,
+          "source_id": "qobuz-wayne-shorter-all-seeing-eye-track-durations",
+          "source_name": "Qobuz — The All Seeing Eye track-level durations",
+          "source_type": "database",
+          "source_url": "https://www.qobuz.com/us-en/album/the-all-seeing-eye-wayne-shorter/0060253748360",
+          "source_locator": "Track 5: Mephistopheles — 00:09:40",
+          "attribution_text": "Qobuz track-level metadata and durations for the five-track Blue Note album.",
+          "source_notes": "Independent track-duration evidence used because the original MusicBrainz LP entry has no track lengths; Spotify durations are independently checked against these values.",
+          "notes": "Qobuz duration for the corresponding original studio performance; compared against Spotify embed duration."
+        }
+      },
+      "source_page": "https://musicbrainz.org/release/55bca2db-8787-47db-86ea-f80f79330f0d",
+      "musicbrainz_release_note": "Pinned to the original US mono BLP 4219 release, with original track-level composer and session-personnel relationships. MusicBrainz lacks track lengths for this LP, so each duration is filled from the independent Qobuz track listing and compared with the Spotify embed."
+    }
+  ]
+}

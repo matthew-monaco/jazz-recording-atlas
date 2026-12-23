@@ -1,0 +1,1411 @@
+{
+  "schemaVersion": 1,
+  "description": "Research intake only; entries are not executable queue jobs. Candidate titles are sourced from the publicly documented Penguin Guide Core Collection index. No reviews, annotations, or star ratings are reproduced. Promote only after a complete original-edition, tracklist, personnel, and Spotify evidence review.",
+  "source": {
+    "title": "Penguin Guide to Jazz: Core Collection List",
+    "url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
+    "scope": "Albums listed in one or more editions of The Penguin Guide to Jazz Core Collection; not a claim that every entry appears in the 9th edition.",
+    "additional_reference": {
+      "title": "Penguin Guide to Jazz: Crown Albums List",
+      "url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "scope": "Cross-edition list; crown designation may differ by edition. No ratings or annotations are reproduced."
+    }
+  },
+  "deduplication": {
+    "checkedAgainst": "All 79 batch manifests in data/album-pipeline, including failed/retried batches, plus the currently published pilot list in README.md",
+    "rule": "Exact album-title matches to previously used or published titles excluded; manual identity review is still required for alternate titles/compilations."
+  },
+  "statusDefinitions": {
+    "research_required": "Not yet checked for original-edition identity, full original track programme, source-backed personnel, or Spotify mapping; never queue directly."
+  },
+  "candidates": [
+    {
+      "artist": "Air",
+      "album": "Air Time",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Henry 'Red' Allen",
+      "album": "Henry 'Red' Allen & His Orchestra 1929-1933",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Mose Allison",
+      "album": "The Word From Mose",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Louis Armstrong",
+      "album": "The Complete New York Town Hall and Boston Symphony Concerts",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Louis Armstrong",
+      "album": "The Complete RCA Victor Recordings",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Art Ensemble of Chicago",
+      "album": "Art Ensemble 1967-68",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Chris Barber",
+      "album": "The Complete Decca Sessions 1954/55",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Count Basie",
+      "album": "The Complete Atomic Mr Basie",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Sidney Bechet",
+      "album": "Shake 'Em Up",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Sidney Bechet",
+      "album": "Sidney Bechet, 1947-1949",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Bix Beiderbecke",
+      "album": "Bix and Tram",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Ran Blake",
+      "album": "The Short Life of Barbara Monk",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Art Blakey",
+      "album": "A Night at Birdland Vol. 1",
+      "status": "already_catalogued",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
+      "batch_id": "batch-0090",
+      "research_sources": [
+        "https://musicbrainz.org/release/bbb702ff-56d9-48a0-8afd-5d5032eec2dd",
+        "https://www.jazzdisco.org/art-blakey/catalog/",
+        "https://open.spotify.com/embed/album/00kSJu1snceWGZ0yYkTZXr"
+      ],
+      "research_note": "Original US July 1956 Blue Note BLP 1521 release pinned to MusicBrainz. Five-track LP programme and per-track quintet credits verified; JazzDisco independently documents the February 21, 1954 Birdland sets. Spotify album 00kSJu1snceWGZ0yYkTZXr has a spoken announcement followed by the exact five original performances; announcement excluded. Matched to existing published catalogue album 'A Night at Birdland, Volume 1'; exclude from future scheduling.",
+      "catalogue_title": "A Night at Birdland, Volume 1"
+    },
+    {
+      "artist": "Art Blakey",
+      "album": "A Night at Birdland Vol. 2",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Paul Bley",
+      "album": "Time Will Tell",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Arthur Blythe",
+      "album": "Lenox Avenue Breakdown",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Don Braden",
+      "album": "After Dark",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Ruby Braff",
+      "album": "Calling Berlin: Volume 1",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Anthony Braxton",
+      "album": "For Alto",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Anthony Braxton",
+      "album": "Eugene (1989)",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Bob Brookmeyer",
+      "album": "New Works/Celebration",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Peter Brötzmann",
+      "album": "Machine Gun",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Clifford Brown",
+      "album": "The Complete Blue Note and Pacific Jazz Recordings",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Kenny Burrell",
+      "album": "Ellington Is Forever Vol. 1",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Gary Burton",
+      "album": "Hotel Hello",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Benny Carter",
+      "album": "Further Definitions",
+      "status": "exception_bookmarked",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
+      "research_sources": [
+        "https://musicbrainz.org/release/5d498118-b46d-4ccd-ac90-6cd53e5f5598",
+        "https://www.jazzdisco.org/impulse-records/catalog-9000-series/",
+        "https://www.prestomusic.com/jazz/products/9250873--further-definitions",
+        "https://open.spotify.com/artist/5pKCCKE2ajJHZ9KAiaK11H"
+      ],
+      "research_note": "Original US 1962 Impulse! A-12 mono 12-inch vinyl MusicBrainz release identified: 5d498118-b46d-4ccd-ac90-6cd53e5f5598. Eight-track original programme and session personnel documented by MusicBrainz and JazzDisco. Spotify album/track identity still needs exact verification before manifest promotion.",
+      "exception_reason": "Original US 1962 Impulse! A-12 mono release and eight-track programme are documented, and the original MusicBrainz release is pinned (5d498118-b46d-4ccd-ac90-6cd53e5f5598). Spotify search surfaces the album title and individual tracks, but did not establish the exact album URI and all eight original-edition track mappings. Hold out of runnable queue until those are verified; do not substitute the 1997 expanded CD or later reissues."
+    },
+    {
+      "artist": "Nat Cole",
+      "album": "After Midnight",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Ornette Coleman",
+      "album": "At the Golden Circle, Stockholm: Volume 1",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Ornette Coleman",
+      "album": "At the Golden Circle, Stockholm: Volume 2",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Graham Collier",
+      "album": "Hoarded Dreams",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Ken Colyer",
+      "album": "Club Session With Colyer",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Eddie Condon",
+      "album": "Eddie Condon 1927-1938",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Chris Connor",
+      "album": "Chris Connor",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Sonny Criss",
+      "album": "Sonny's Dream",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Eddie 'Lockjaw' Davis",
+      "album": "Very Saxy",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Vic Dickenson",
+      "album": "Nice Work",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Vic Dickenson",
+      "album": "The Essential Vic Dickenson",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Arne Domnerus",
+      "album": "Face to Face",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Kenny Dorham",
+      "album": "'Round About Midnight at the Café Bohemia",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Dave Douglas",
+      "album": "Convergence",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Roy Eldridge",
+      "album": "Heckler's Hop",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Duke Ellington",
+      "album": "Never No Lament",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Duke Ellington",
+      "album": "Ellington at Newport 1956 (Complete)",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Duke Ellington",
+      "album": "New Orleans Suite",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Gil Evans",
+      "album": "Out of the Cool",
+      "status": "published",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
+      "batch_id": "batch-0082",
+      "research_note": "Original US 1961 Impulse! AS 4 release pinned to MusicBrainz; original five-track programme matched to Spotify album; track-session personnel sourced to JazzDisco. Already present in published catalogue via batch-0082; excluded from future candidate scheduling.",
+      "published_recordings": 5
+    },
+    {
+      "artist": "Art Farmer",
+      "album": "Portrait of Art",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Ella Fitzgerald",
+      "album": "The Cole Porter Songbook",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Chico Freeman",
+      "album": "Destiny's Dance",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Bill Frisell",
+      "album": "Have a Little Faith",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Jan Garbarek",
+      "album": "Dis",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Erroll Garner",
+      "album": "Concert by the Sea",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Stan Getz",
+      "album": "Focus",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Dizzy Gillespie",
+      "album": "Birks Works",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Benny Goodman",
+      "album": "At Carnegie Hall 1938 - Complete",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Benny Goodman",
+      "album": "The Complete Small Group Sessions",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Dexter Gordon",
+      "album": "Our Man in Paris",
+      "status": "published",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
+      "batch_id": "batch-0088",
+      "research_sources": [
+        "https://musicbrainz.org/release/b8ed6df5-8f0b-4ad7-b9ec-e6914fb3a2c0",
+        "https://www.prestomusic.com/jazz/products/8038960--our-man-in-paris",
+        "https://open.spotify.com/embed/album/43zfDOSnIaNrdFzik0s088",
+        "https://store.bluenote.com/collections/bebop/products/dexter-gordon-our-man-in-paris-lp-blue-note-classic-vinyl"
+      ],
+      "research_note": "Pinned original US November 1963 mono Blue Note BLP 4146 release. Original five-track sequence verified; Presto track-by-track credits and durations supply the missing duration/personnel evidence. Spotify RVG album 43zfDOSnIaNrdFzik0s088 has the same five original tracks first; two later bonus tracks excluded. Already present in published catalogue via batch-0088; excluded from future candidate scheduling.",
+      "published_recordings": 5
+    },
+    {
+      "artist": "Stéphane Grappelli",
+      "album": "Tivoli Gardens, Copenhagen, Denmark",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Grant Green",
+      "album": "The Complete Quartets With Sonny Clark",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Lars Gullin",
+      "album": "Danny's Dream",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Charlie Haden",
+      "album": "Beyond the Missouri Sky",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Jim Hall",
+      "album": "Concierto",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Scott Hamilton",
+      "album": "Plays Ballads",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Lionel Hampton",
+      "album": "Lionel Hampton 1937-1938",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Herbie Hancock",
+      "album": "Head Hunters",
+      "status": "published",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
+      "batch_id": "batch-0080",
+      "published_recordings": 4,
+      "research_note": "Already present in published catalogue via batch-0080; excluded from future candidate scheduling."
+    },
+    {
+      "artist": "Tom Harrell",
+      "album": "Labyrinth",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Barry Harris",
+      "album": "Magnificent!",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Coleman Hawkins",
+      "album": "The Stanley Dance Sessions",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Julius Hemphill",
+      "album": "Flat-Out Jump Suite",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Joe Henderson",
+      "album": "The State of the Tenor Volumes One and Two",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Woody Herman",
+      "album": "Blowin' Up a Storm",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Andrew Hill",
+      "album": "Andrew!!!",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Earl Hines",
+      "album": "Earl Hines Plays Duke Ellington",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Earl Hines",
+      "album": "Earl Hines Plays Duke Ellington Vol. 2",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Billie Holiday",
+      "album": "Lady Day Swings!",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Dave Holland",
+      "album": "Conference of the Birds",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Noah Howard",
+      "album": "The Black Ark",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Dick Hyman",
+      "album": "Forgotten Dreams",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Abdullah Ibrahim",
+      "album": "Yarona",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Ahmad Jamal",
+      "album": "At the Pershing",
+      "status": "published",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
+      "batch_id": "batch-0087",
+      "research_sources": [
+        "https://musicbrainz.org/release/0008f765-032b-46cd-ab69-2220edab1837",
+        "https://www.mosaicrecords.com/the-great-jazz-artists/ahmad-jamal/",
+        "https://open.spotify.com/embed/album/3nUwuIFxJid3GQo8c4F6HY",
+        "https://www.audiophileusa.com/product/ahmad-jamal-at-the-pershing-p193965.html"
+      ],
+      "research_note": "Original US 1958 Argo LP-628 pinned and metadata validated in batch-0086; that run matched 6/8 Spotify tracks. Spotify embed confirms the remaining exact display titles are 'Surrey With The Fringe On The Top' and 'Wood'yn You'; fresh retry batch-0087 adds only those source-verified title aliases. Already present in published catalogue via batch-0087; excluded from future candidate scheduling.",
+      "published_recordings": 8
+    },
+    {
+      "artist": "Keith Jarrett",
+      "album": "The Köln Concert",
+      "status": "published",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
+      "batch_id": "batch-0081",
+      "research_note": "Pinned original 1975 US ECM 1064/65 two-LP MusicBrainz release; four movements cross-checked against the official ECM release page and Spotify album programme. Already present in published catalogue via batch-0081; excluded from future candidate scheduling.",
+      "published_recordings": 4
+    },
+    {
+      "artist": "Bunk Johnson",
+      "album": "Bunk's Brass Band and Dance Band 1945",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "J.J. Johnson",
+      "album": "The Eminent Jay Jay Johnson: Volume 1",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "J.J. Johnson",
+      "album": "The Eminent Jay Jay Johnson: Volume 2",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Thad Jones",
+      "album": "Consummation",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Louis Jordan",
+      "album": "Louis Jordan & His Tympany Five",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Sheila Jordan",
+      "album": "Portrait of Sheila",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Stan Kenton",
+      "album": "City of Glass",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Rahsaan Roland Kirk",
+      "album": "Rip, Rig and Panic/Now Please Don't You Cry, Beautiful Edith",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Rahsaan Roland Kirk",
+      "album": "A Meeting of the Times",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Lee Konitz",
+      "album": "With Warne Marsh",
+      "status": "already_catalogued",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
+      "batch_id": "batch-0089",
+      "research_sources": [
+        "https://musicbrainz.org/release/631a7f25-31bd-4dbd-9428-0ffef8258960",
+        "https://open.spotify.com/intl-fr/album/7mvr5xtSkjaTWdqUG2zUn3",
+        "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+      ],
+      "research_note": "Pinned original 1955 Atlantic 12-inch LP, US catalog 1217, with all eight original tracks and track-level personnel/dates. Spotify 2011 Poll Winners album 7mvr5xtSkjaTWdqUG2zUn3 contains those eight originals first, followed by four bonus tracks; two duration exceptions are narrowly bounded to exact title/position matches and Spotify's documented runtime differences. Matched to existing published catalogue album 'Lee Konitz with Warne Marsh'; exclude from future scheduling.",
+      "catalogue_title": "Lee Konitz with Warne Marsh"
+    },
+    {
+      "artist": "Steve Lacy",
+      "album": "5 x Monk x Lacy",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "George Lewis",
+      "album": "Jazz in the Classic New Orleans Tradition",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "George Lewis",
+      "album": "Jazz Funeral in New Orleans",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Meade Lux Lewis",
+      "album": "Meade Lux Lewis 1927-1939",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "David Liebman",
+      "album": "Drum Ode",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Booker Little",
+      "album": "Booker Little and Friend",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "London Jazz Composers Orchestra",
+      "album": "Ode",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Shelly Manne",
+      "album": "At the Black Hawk",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Wynton Marsalis",
+      "album": "Black Codes (From the Underground)",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Wynton Marsalis",
+      "album": "J Mood",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Jackie McLean",
+      "album": "Let Freedom Ring",
+      "status": "published",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
+      "batch_id": "batch-0084",
+      "research_sources": [
+        "https://musicbrainz.org/release/4072c6fb-7276-4970-9be3-a33344068cb5",
+        "https://www.jazzdisco.org/jackie-mclean/catalog/",
+        "https://open.spotify.com/embed/album/7cDdrBZaImUjYGqkir7bVw",
+        "https://www.prestomusic.com/jazz/products/8502081--let-freedom-ring"
+      ],
+      "research_note": "Original US April 1963 Blue Note BST 84106 12-inch stereo LP pinned to MusicBrainz release 4072c6fb-7276-4970-9be3-a33344068cb5. Four-track original programme and per-track personnel/date/venue credits verified. Spotify Rudy Van Gelder Edition album 7cDdrBZaImUjYGqkir7bVw contains the same four recordings; suffix normalization is supported by the matcher. Already present in published catalogue via batch-0084; excluded from future candidate scheduling.",
+      "published_recordings": 4
+    },
+    {
+      "artist": "Marian McPartland",
+      "album": "In My Life",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Brad Mehldau",
+      "album": "The Art of the Trio Vol. 1",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Helen Merrill",
+      "album": "Helen Merrill With Clifford Brown and Gil Evans",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Charles Mingus",
+      "album": "Pithecanthropus Erectus",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Charles Mingus",
+      "album": "Charles Mingus Presents Charles Mingus",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Roscoe Mitchell",
+      "album": "Sound",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Modern Jazz Quartet",
+      "album": "The Complete Last Concert",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Miff Mole",
+      "album": "Slippin' Around",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Thelonious Monk",
+      "album": "With John Coltrane at Carnegie Hall",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Wes Montgomery",
+      "album": "Incredible Jazz Guitar",
+      "status": "exception_bookmarked",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php",
+      "batch_id": "batch-0083",
+      "research_sources": [
+        "https://musicbrainz.org/release/cb0596fc-0d8a-496b-95d8-89035284c990",
+        "https://www.jazzdisco.org/riverside-records/catalog-300-series/",
+        "https://open.spotify.com/album/1junpO1JYOvWEcWOIt5PpP"
+      ],
+      "research_note": "Prior run batch-0083 failed: pinned MusicBrainz original release tracklist omits an expected track title, and Spotify returned a quota-limit response. Do not retry until exact tracklist identity is independently evidenced and Spotify quota behavior is resolved."
+    },
+    {
+      "artist": "Jelly Roll Morton",
+      "album": "Jelly Roll Morton Vols. 1-5",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Bennie Moten",
+      "album": "Band Box Shuffle 1929-1932",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Paul Motian",
+      "album": "Sound of Love",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Gerry Mulligan",
+      "album": "The Original Quartet",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "David Murray",
+      "album": "Ming",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "David Murray",
+      "album": "Home",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Fats Navarro",
+      "album": "The Complete Fats Navarro on Blue Note and Capitol",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "New Orleans Rhythm Kings",
+      "album": "The Complete Set",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "King Oliver",
+      "album": "King Oliver's Creole Jazz Band - The Complete Set",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Original Dixieland Jazz Band",
+      "album": "The Original Dixieland Jazz Band 1927-1921",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Greg Osby",
+      "album": "Banned in New York",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Charlie Parker",
+      "album": "The Complete Savoy and Dial Studio Recordings",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Charlie Parker",
+      "album": "Charlie Parker on Dial: The Complete Sessions",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Charlie Parker",
+      "album": "Charlie Parker",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Charlie Parker",
+      "album": "The Quintet - Jazz at Massey Hall",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Evan Parker",
+      "album": "The Snake Decides",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Joe Pass",
+      "album": "Virtuoso",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Mario Pavone",
+      "album": "Deez to Blues",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Art Pepper",
+      "album": "Meets the Rhythm Section",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Oscar Peterson",
+      "album": "Night Train",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Oscar Peterson",
+      "album": "Girl Talk/Action/The Way I Really Play/Mellow Mood/Travelin' On/My Favorite Instrument",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Michel Petrucciani",
+      "album": "Solo Live",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Bud Powell",
+      "album": "The Amazing Bud Powell: Volume 1",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Bud Powell",
+      "album": "The Amazing Bud Powell: Volume 2",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Django Reinhardt",
+      "album": "The Classic Early Recordings in Chronological Order",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Max Roach",
+      "album": "Alone Together",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Max Roach",
+      "album": "We Insist! Freedom Now Suite",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Shorty Rogers",
+      "album": "The Sweetheart of Sigmund Freud",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "ROVA",
+      "album": "Bingo",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "George Russell",
+      "album": "Jazz Workshop",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Alexander von Schlippenbach",
+      "album": "Swinging the Bim",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Maria Schneider",
+      "album": "Concert in the Garden",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "John Scofield",
+      "album": "Quiet",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Artie Shaw",
+      "album": "Self Portrait",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Archie Shepp",
+      "album": "Four for Trane",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Zoot Sims",
+      "album": "If I'm Lucky",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Ishmael Wadada Leo Smith",
+      "album": "Divine Love",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Jimmy Smith",
+      "album": "Groovin' at Smalls' Paradise",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Muggsy Spanier",
+      "album": "Muggsy Spanier 1939-1942",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Spontaneous Music Ensemble",
+      "album": "Quintessence",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Tomasz Stanko",
+      "album": "Leosia",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Bobo Stenson",
+      "album": "Serenity",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Maxine Sullivan",
+      "album": "Close as Pages in a Book",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Sun Ra",
+      "album": "The Magic City",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "John Surman",
+      "album": "A Biography of the Rev. Absalom Dawe",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Art Tatum",
+      "album": "The Tatum Group Masterpieces Vol. 8",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Cecil Taylor",
+      "album": "Jazz Advance",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Cecil Taylor",
+      "album": "For Olim",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Cecil Taylor",
+      "album": "The Tree of Life",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Clark Terry",
+      "album": "Memories of Duke",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Mel Tormé",
+      "album": "Mel Tormé Swings Shubert Alley",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Lennie Tristano",
+      "album": "Lennie Tristano",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "McCoy Tyner",
+      "album": "The Real McCoy",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "McCoy Tyner",
+      "album": "Time for Tyner",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "James Blood Ulmer",
+      "album": "Odyssey",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Warren Vaché",
+      "album": "2Gether",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Kid Thomas Valentine",
+      "album": "Ragtime Stompers",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Sarah Vaughan",
+      "album": "Sarah Vaughan",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Edward Vesala",
+      "album": "Lumi",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Bobby Watson",
+      "album": "Love Remains",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Weather Report",
+      "album": "Mysterious Traveller",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Eberhard Weber",
+      "album": "Yellow Fields",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-core.php"
+    },
+    {
+      "artist": "Gato Barbieri",
+      "album": "Chapter 4: Alive in New York",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "John Coltrane",
+      "album": "The Heavyweight Champion",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "John Coltrane",
+      "album": "The Major Works of John Coltrane",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Duke Ellington",
+      "album": "The Blanton-Webster Band",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Duke Ellington",
+      "album": "The Afro-Eurasian Eclipse",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Ganelin Trio",
+      "album": "Catalogue: Live in East Germany",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Bobby Hutcherson",
+      "album": "Dialogue",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "John Lewis",
+      "album": "The Modern Jazz Society Presents a Concert of Contemporary Music",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Position Alpha",
+      "album": "The Great Sound of Sound",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Howard Riley",
+      "album": "The Day Will Come",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Sonny Rollins",
+      "album": "A Night at the Village Vanguard",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Silver Leaf Jazz Band",
+      "album": "New Orleans Wiggle",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Muggsy Spanier",
+      "album": "1931 and 1939",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Horace Tapscott",
+      "album": "The Dark Tree",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Art Tatum",
+      "album": "The Complete Pablo Solo Masterpieces",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Cecil Taylor",
+      "album": "Nefertiti, the Beautiful One Has Come",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Vienna Art Orchestra",
+      "album": "The Minimalism of Erik Satie",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "David S. Ware",
+      "album": "Godspelized",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "John Zorn",
+      "album": "The Big Gundown",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Count Basie",
+      "album": "The Original American Decca Recordings",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Oscar 'Papa' Celestin & Sam Morgan",
+      "album": "Papa Celestin & Sam Morgan",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "June Christy",
+      "album": "Something Cool: The Complete Mono and Stereo Versions",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Ornette Coleman",
+      "album": "Beauty Is a Rare Thing",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "John Coltrane",
+      "album": "A Love Supreme",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Betty Carter",
+      "album": "The Audience With Betty Carter",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "John Abercrombie",
+      "album": "The Third Quartet",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Amalgam",
+      "album": "Prayer for Peace",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Peter Kowald",
+      "album": "Was Da Ist",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "George E. Lewis",
+      "album": "Homage to Charles Parker",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Joe Lovano",
+      "album": "From the Soul",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Stan Getz",
+      "album": "The Complete Roost Recordings",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Jimmy Giuffre",
+      "album": "Free Fall",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Al Haig",
+      "album": "The Al Haig Trio Esoteric",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Krzysztof Komeda",
+      "album": "Astigmatic",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "John McLaughlin",
+      "album": "Extrapolation",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Sam Morgan & Papa Celestin",
+      "album": "Recorded in New Orleans 1925-1928",
+      "status": "research_required",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "source_set": "Penguin Guide Crown Albums List (cross-edition index)"
+    },
+    {
+      "artist": "Sonny Rollins",
+      "album": "Saxophone Colossus",
+      "status": "already_catalogued",
+      "source_url": "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+      "batch_id": "batch-0091",
+      "research_sources": [
+        "https://www.tomhull.com/ocston/nm/notes/pjazz-crown.php",
+        "https://musicbrainz.org/release/e29d9fea-4e28-412f-8b92-93b67bcd4f85",
+        "https://sonnyrollins.com/saxophone-colossus/",
+        "https://open.spotify.com/embed/album/02xQE26B8vZRzqCd7yCXe8",
+        "https://www.prestomusic.com/jazz/products/8498450--saxophone-colossus"
+      ],
+      "research_note": "Listed in the public Penguin Guide Crown Albums List. Pinned original US 1957 Prestige LP 7079 release; the session date is June 22, 1956. All five original tracks and quartet personnel are confirmed by MusicBrainz and Sonny Rollins' official discography. Spotify album 02xQE26B8vZRzqCd7yCXe8 contains the five-track program; Blue 7 is explicitly aliased to Spotify's Blue Seven. Matched to existing published catalogue album 'Saxophone Colossus'; exclude from future scheduling.",
+      "catalogue_title": "Saxophone Colossus"
+    },
+    {
+      "artist": "Bud Powell",
+      "album": "The Scene Changes: The Amazing Bud Powell, Volume 5",
+      "status": "manifest_queued",
+      "batch_id": "batch-0092",
+      "source_url": "https://www.bsideguys.com/releases/critic/richard-cook/",
+      "research_sources": [
+        "https://www.bsideguys.com/releases/critic/richard-cook/",
+        "https://musicbrainz.org/release/494fd1cf-762c-4876-bfab-025013946fdf",
+        "https://www.jazzdisco.org/blue-note-records/catalog-4000-series/",
+        "https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/Cash-Box/50s/1959/CB-1959-09-19.pdf#page=35",
+        "https://open.spotify.com/album/1LTKBZNFRu4f6dnlJuH3wh"
+      ],
+      "research_note": "Penguin Guide-reviewed (Richard Cook/Brian Morton listing). Original US 1959 Blue Note BLP 4009 12-inch LP pinned to MusicBrainz; MusicBrainz release event says 1958, while contemporary Cash Box September 19, 1959 and JazzDisco identify 1959 as the original commercial issue year. Nine original LP tracks match the first nine Spotify RVG album tracks; the tenth alternate take is excluded."
+    }
+  ]
+}
