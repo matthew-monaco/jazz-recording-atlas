@@ -22,5 +22,11 @@ class RecordingIdentityTests(unittest.TestCase):
     def test_shared_isrc_is_authoritative(self):
         a,b=self.base(),self.base();a["isrcs"]=["USABC123"];b["isrcs"]=["USABC123"]
         self.assertTrue(same_recording(a,b)[0])
+    def test_unknown_recording_date_does_not_authorize_merge(self):
+        a,b=self.base(),self.base();a["recording_date"]=b["recording_date"]="not found yet"
+        self.assertFalse(same_recording(a,b)[0])
+    def test_alternate_take_without_number_stays_separate(self):
+        a,b=self.base(),self.base();a["title"]="So What (alternate take)";b["title"]="So What (alternate take)"
+        self.assertFalse(same_recording(a,b)[0])
 
 if __name__=="__main__": unittest.main()
