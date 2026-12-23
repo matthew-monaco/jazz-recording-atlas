@@ -676,9 +676,9 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
         # Fetch Spotify album embeds for every edition discovered by the release-group scan.
         for candidate in (report.get("release_history") or {}).get("bonus_track_candidates",[]):
             release_ids.append(candidate.get("first_release_id"))
-            release_ids.extend(x.get("release_id") for x in candidate.get("release_appearances",[]))
+            release_ids.extend(x.get("release_id") for x in candidate.get("release_appearances",[])[:2])
         for track in report["tracks"]:
-            release_ids.extend(x.get("release_id") for x in track.get("release_appearances",[]))
+            release_ids.extend(x.get("release_id") for x in track.get("release_appearances",[])[:1])
         for release_id in dict.fromkeys(x for x in release_ids if x):
             try:
                 release_obj=release if release_id==release.get("id") else mb.release(release_id)
@@ -708,7 +708,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                         break
             else:
                 appearances=[{"release_id":release.get("id"),"spotify_position":track.get("position")}]
-                appearances.extend(sorted(track.get("release_appearances",[]),key=lambda x:x.get("date") or "9999"))
+                appearances.extend(sorted(track.get("release_appearances",[]),key=lambda x:x.get("date") or "9999")[:2])
                 for appearance in appearances:
                     embed=spotify_embeds.get(appearance.get("release_id"))
                     if not embed:
