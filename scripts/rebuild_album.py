@@ -31,7 +31,7 @@ UA = "JazzRecordingAtlas/1.0 (https://github.com/matthew-monaco/jazz-recording-a
 TAKE_RE = re.compile(r"\s*(?:\(|\[)?\s*(?:take|tk\.?|alternate take|alt\.? take)\s*#?\s*\d*[a-z]?\s*(?:\)|\])?\s*$", re.I)
 VARIANT_RE = re.compile(r"\s*(?:[,–—-]|\(|\[)\s*(piano intro|intro|alternate version|false start|studio sequence(?:\s+\d+)?|live(?: version)?|outtake)\s*(?:\)|\])?\s*$", re.I)
 SPOTIFY_ID_RE = re.compile(r"^[A-Za-z0-9]{22}$")
-REQUIRED_METADATA = ("title", "artist", "earliest_release_year", "composer", "duration_ms", "personnel")
+REQUIRED_METADATA = ("title", "artist", "primary_release_title", "earliest_release_year", "composer", "duration_ms", "personnel")
 REQUIRED = REQUIRED_METADATA + ("spotify_track_id",)
 
 
