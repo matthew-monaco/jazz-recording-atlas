@@ -63,6 +63,8 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_rebuild*.py' -v
           python -m unittest discover -s tests -p 'test_export_rebuild_catalog.py' -v
+          python -m unittest discover -s tests -p 'test_research_checkpoint.py' -v
+          python -m unittest discover -s tests -p 'test_research_resume_integration.py' -v
       - name: Research one album from MusicBrainz
         if: steps.request.outputs.skip != 'true'
         env:
@@ -90,6 +92,7 @@ jobs:
           name: album-research-${{ steps.request.outputs.album_id || 'unknown' }}-${{ github.run_id }}
           path: |
             data/rebuild/research/
+            data/rebuild/checkpoints/
             data/rebuild/people.json
           if-no-files-found: ignore
           retention-days: 90

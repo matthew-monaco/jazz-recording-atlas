@@ -212,9 +212,9 @@ def google_search_leads(album,track,field):
     started=time.monotonic()
     try:
         r=requests.get("https://www.googleapis.com/customsearch/v1",
-            params={"key":key,"cx":cx,"q":query,"num":5},headers={"User-Agent":UA},timeout=60)
+            params={"key":key,"cx":cx,"q":query,"num":5},headers={"User-Agent":UA},timeout=15)
         r.raise_for_status()
-        if time.monotonic()-started>60: return []
+        if time.monotonic()-started>15: return []
         return [{"title":x.get("title",""),"url":x.get("link",""),"snippet":x.get("snippet","")}
                 for x in r.json().get("items",[])]
     except Exception:
@@ -241,9 +241,19 @@ def enrich_missing(album,report):
     report["google_leads"]=[]
     if not os.getenv("GOOGLE_CSE_API_KEY") or not os.getenv("GOOGLE_CSE_CX"):
         report["attempts"].append({"source":"Google Custom Search","field":"last-resort missing fields","outcome":"not configured","note":"Set GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX to enable one 60-second query per missing field."})
+    # Google CSE is a lead generator, not a publication dependency. Bound
+    # total optional search work so sparse metadata cannot consume the job budget.
+    max_google_queries = 5
+    google_queries = 0
     for track in report["tracks"]:
         for field in missing(track):
-            report["google_leads"].append({"track":track.get("title"),"field":field,"time_limit_seconds":60,
+            if google_queries >= max_google_queries:
+                report["google_leads"].append({"track":track.get("title"),"field":field,
+                    "status":"deferred","reason":f"album search budget of {max_google_queries} queries reached","results":[]})
+                continue
+            google_queries += 1
+            print(f"[stage:secondary_enrichment] Google CSE lead {google_queries}/{max_google_queries}: {track.get('title')} / {field}", flush=True)
+            report["google_leads"].append({"track":track.get("title"),"field":field,"time_limit_seconds":15,
                 "results":google_search_leads(album,track,field)})
     report["missing"]=[]
     for track in report["tracks"]:

@@ -25,6 +25,13 @@ def skip_failed_album(queue: dict[str, Any], state: dict[str, Any], current_albu
     state["last_failed_album"] = current_album_id
     state["last_failed_research_run_id"] = research_run_id
 
+    retry_queue = [x for x in (state.get("retry_queue", []) or []) if x != current_album_id]
+    state["retry_queue"] = retry_queue
+    state["consecutive_failures"] = int(state.get("consecutive_failures", 0) or 0) + 1
+    if state["consecutive_failures"] >= 3:
+        state["queue_paused"] = True
+        state["pause_reason"] = "Three consecutive research failures during recovery; pause for another pipeline review."
+
     index = max(int(state.get("next_album_index", 0) or 0), ids.index(current_album_id) + 1)
     completed = set(state.get("completed", []) or [])
     while index < len(ids) and (ids[index] in completed or ids[index] in failed):
@@ -35,11 +42,14 @@ def skip_failed_album(queue: dict[str, Any], state: dict[str, Any], current_albu
         state.pop("blocked_next_album", None)
         return state, None
 
-    if index >= len(ids):
+    if retry_queue:
+        next_id = retry_queue[0]
+    elif index < len(ids):
+        next_id = ids[index]
+    else:
         state.pop("blocked_next_album", None)
         return state, None
 
-    next_id = ids[index]
     next_album = next(album for album in albums if album.get("id") == next_id)
     configured = bool(
         next_album.get("musicbrainz_release_group_id")
@@ -77,6 +87,7 @@ def main() -> None:
         raise RuntimeError("Cannot identify failed album: dispatch.json has no album_id")
 
     report_path = base / "research" / f"{album_id}.json"
+    checkpoint_path = base / "checkpoints" / f"{album_id}.json"
     people_path = base / "people.json"
     failure_dir = base / "failures"
     failure_dir.mkdir(parents=True, exist_ok=True)
@@ -86,8 +97,10 @@ def main() -> None:
         "status": "failed_incomplete_review_later",
         "recorded_at": datetime.now(timezone.utc).isoformat(),
         "partial_research_report": str(report_path) if report_path.exists() else None,
+        "resumable_checkpoint": str(checkpoint_path) if checkpoint_path.exists() else None,
+        "checkpoint_preserved": checkpoint_path.exists(),
         "people_cache_preserved": people_path.exists(),
-        "note": "Any partial research and cached source data are retained for later debunking; this album was skipped, not completed or published.",
+        "note": "Any partial report, resumable checkpoint and people cache are retained for later review; this album was skipped, not completed or published.",
     }
     failure_path = failure_dir / f"{album_id}-run-{args.research_run_id}.json"
     failure_path.write_text(json.dumps(failure_record, indent=2) + "\n", encoding="utf-8")

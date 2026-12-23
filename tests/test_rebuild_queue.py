@@ -2,6 +2,7 @@ import unittest
 from scripts.advance_rebuild_queue import advance_queue
 from scripts.skip_failed_rebuild_album import skip_failed_album
 from scripts.resolve_rebuild_request import resolve_request
+from scripts.prepare_rebuild_resume import prepare_resume
 
 class RebuildQueueAutomationTests(unittest.TestCase):
     def setUp(self):
@@ -86,6 +87,50 @@ class RebuildQueueAutomationTests(unittest.TestCase):
         self.assertEqual(state["failed"],["blue-train"])
         self.assertEqual(state["blocked_next_album"],"giant-steps")
         self.assertNotIn("giant-steps",state["completed"])
+
+    def test_retry_queue_takes_priority_over_untouched_albums(self):
+        state={"next_album_index":3,"completed":["kind-of-blue","time-out"],
+               "failed":["blue-train"],"retry_queue":["blue-train","giant-steps"]}
+        self.assertEqual(resolve_request(self.queue,state)["album_id"],"blue-train")
+
+    def test_successful_retry_dispatches_next_failed_album_first(self):
+        state={"next_album_index":3,"completed":["kind-of-blue","time-out"],
+               "failed":["blue-train","giant-steps"],"retry_queue":["blue-train","giant-steps"]}
+        updated,dispatch=advance_queue(self.queue,state,"blue-train")
+        self.assertEqual(updated["failed"],["giant-steps"])
+        self.assertEqual(updated["retry_queue"],["giant-steps"])
+        self.assertEqual(updated["consecutive_failures"],0)
+        self.assertEqual(dispatch["album_id"],"giant-steps")
+
+    def test_failed_retry_moves_to_next_failed_album(self):
+        state={"next_album_index":3,"completed":["kind-of-blue","time-out"],
+               "failed":["blue-train","giant-steps"],"retry_queue":["blue-train","giant-steps"]}
+        updated,dispatch=skip_failed_album(self.queue,state,"blue-train",12345)
+        self.assertEqual(updated["retry_queue"],["giant-steps"])
+        self.assertEqual(dispatch["album_id"],"giant-steps")
+
+    def test_three_consecutive_recovery_failures_pause_queue(self):
+        state={"next_album_index":3,"completed":["kind-of-blue","time-out"],
+               "failed":["blue-train","giant-steps"],"retry_queue":["blue-train","giant-steps"],
+               "consecutive_failures":2}
+        updated,dispatch=skip_failed_album(self.queue,state,"blue-train",12345)
+        self.assertTrue(updated["queue_paused"])
+        self.assertIsNone(dispatch)
+
+    def test_prepare_resume_retries_failed_albums_in_original_queue_order(self):
+        state={"next_album_index":4,"completed":["kind-of-blue","time-out"],
+               "failed":["blue-train","giant-steps"],"queue_paused":True,
+               "pause_reason":"failure threshold reached"}
+        updated,dispatch=prepare_resume(self.queue,state)
+        self.assertFalse(updated["queue_paused"])
+        self.assertEqual(updated["retry_queue"],["blue-train","giant-steps"])
+        self.assertEqual(dispatch["album_id"],"blue-train")
+        self.assertTrue(dispatch["auto_advance"])
+        self.assertNotIn("pause_reason",updated)
+
+    def test_prepare_resume_rejects_empty_retry_queue(self):
+        with self.assertRaisesRegex(ValueError,"No failed"):
+            prepare_resume(self.queue,{"completed":["kind-of-blue"],"failed":[]})
 
     def test_final_album_exhausts_queue(self):
         state={"next_album_index":3,"completed":["kind-of-blue","time-out","blue-train"],"failed":[]}
