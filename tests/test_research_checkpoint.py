@@ -50,7 +50,7 @@ class ResearchCheckpointTests(unittest.TestCase):
         report = {"tracks": [{"recording_mbid": "recording-1"}], "publication_ready": False}
         checkpoint.mark_complete(report, {})
         stored = json.loads(checkpoint.path.read_text(encoding="utf-8"))
-        self.assertEqual(stored["status"], "complete")
+        self.assertEqual(stored["status"], "research_complete")
         self.assertIn("research_complete", stored["completed_stages"])
         self.assertFalse(stored["report"]["publication_ready"])
 
