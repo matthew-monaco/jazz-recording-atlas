@@ -21,17 +21,26 @@ def text(value: Any) -> str:
     return str(value).strip()
 
 
-def instrument_names(value: Any) -> list[str]:
-    """Extract display names from string, list, or nested instrument entities."""
+def instrument_names(value: Any, _depth: int = 0) -> list[str]:
+    """Extract display names without ever stringifying relationship objects."""
+    if _depth > 8:
+        return []
     if isinstance(value, str):
-        return [value.strip()] if value.strip() else []
+        name = value.strip()
+        return [name] if name and name != "[object Object]" else []
     if isinstance(value, list):
-        return list(dict.fromkeys(name for item in value for name in instrument_names(item)))
+        return list(dict.fromkeys(
+            name for item in value for name in instrument_names(item, _depth + 1)
+        ))
     if not isinstance(value, dict):
         return []
     names = []
-    for key in ("name", "label", "title", "display_name", "instrument", "instrument_name", "type"):
-        names.extend(instrument_names(value.get(key)))
+    for key in (
+        "name", "label", "title", "display_name", "displayName",
+        "instrument", "instrument_name", "instrumentName", "value", "text",
+        "term", "entity", "type",
+    ):
+        names.extend(instrument_names(value.get(key), _depth + 1))
     return list(dict.fromkeys(name for name in names if name))
 
 
