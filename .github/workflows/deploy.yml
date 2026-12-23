@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify-and-deploy:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || contains(fromJSON('["success","failure"]'), github.event.workflow_run.conclusion)
     runs-on: ubuntu-latest
     outputs:
       has_catalog: ${{ steps.catalog.outputs.has_catalog }}
@@ -27,17 +27,21 @@ jobs:
         with:
           fetch-depth: 0
       - uses: actions/setup-node@v4
+        if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
         with:
           node-version: 22
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install Python dependencies
+        if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
         run: python -m pip install -r requirements.txt
       - name: Test data pipeline
+        if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
         run: python -m unittest discover -s tests -v
       - name: Check committed catalog
         id: catalog
+        if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
         run: |
           python - <<'PY'
           import os
@@ -130,6 +134,27 @@ jobs:
             sleep $((attempt * 2))
           done
           echo "Could not commit queue advancement after live deployment."
+          exit 1
+      - name: Skip failed album and dispatch the next queue item
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure'
+        env:
+          RESEARCH_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          python scripts/skip_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/rebuild/
+          git diff --cached --quiet && exit 0
+          git commit -m "Skip failed album and preserve partial research"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin "HEAD:main"; then
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          echo "Could not commit failed-album handoff after five attempts."
           exit 1
       - name: Preserve current site until first catalog refresh
         if: steps.catalog.outputs.has_catalog != 'true'
