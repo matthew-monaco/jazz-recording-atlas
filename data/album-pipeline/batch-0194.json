@@ -1,0 +1,105 @@
+{
+  "pilot_id": "continuous-album-pipeline-batch-0194",
+  "expected_track_count": 7,
+  "recording_unit": "One distinct recorded performance, not merely a track title.",
+  "scope": "Retry Horace Silver's original US mono Blue Note BLP 4017 seven-track LP. Retain exact original MusicBrainz release identity and the seven original tracks; add four track-specific composer credits from a separate Qobuz credit source and album-scoped Spotify title aliases.",
+  "source": "MusicBrainz original US mono LP release, Qobuz track-level composer credits, and Spotify album embed.",
+  "albums": [
+    {
+      "album": "Blowin' the Blues Away",
+      "artist": "Horace Silver",
+      "release_year": 1959,
+      "musicbrainz_release_id": "61d2b27f-6dd7-4db3-b643-2f333ac42362",
+      "musicbrainz_release_is_original": true,
+      "musicbrainz_release_title_aliases": [
+        "Blowin’ the Blues Away (mono)"
+      ],
+      "original_release": {
+        "title": "Blowin' the Blues Away",
+        "country": "US",
+        "release_year": 1959,
+        "label": "Blue Note",
+        "catalog_number": "BLP 4017",
+        "format": "12\" Vinyl",
+        "source_id": "musicbrainz-horace-silver-blp4017",
+        "source_name": "MusicBrainz — original US Blue Note BLP 4017 mono release",
+        "source_type": "database",
+        "source_url": "https://musicbrainz.org/release/61d2b27f-6dd7-4db3-b643-2f333ac42362",
+        "source_locator": "Original US mono 12-inch vinyl issue; Blue Note BLP 4017, 1959; seven original-program tracks.",
+        "attribution_text": "MusicBrainz contributors; release metadata and tracklist released under CC0.",
+        "confidence": "high",
+        "status": "verified"
+      },
+      "tracks": [
+        "Blowin’ the Blues Away",
+        "The St. Vitus Dance",
+        "Break City",
+        "Peace",
+        "Sister Sadie",
+        "The Baghdad Blues",
+        "Melancholy Mood (New version)"
+      ],
+      "spotify_album_id": "2yjs1MxTiDffQ1VGY9ilJc",
+      "spotify_title_aliases": {
+        "The Baghdad Blues": "Baghdad Blues - Remastered 1999/Rudy Van Gelder Edition",
+        "Melancholy Mood (New version)": "Melancholy Mood - Remastered 1999/Rudy Van Gelder Edition"
+      },
+      "composer_overrides": {
+        "The St. Vitus Dance": {
+          "composer": "Horace Silver",
+          "composer_musicbrainz_id": "d185d986-ee96-4fd3-bd61-8c848a4765b6",
+          "role": "composer",
+          "source_id": "qobuz-horace-silver-blowin-blues-away-composer-credits",
+          "source_name": "Qobuz — Blowin' the Blues Away track-level composer credits",
+          "source_type": "database",
+          "source_url": "https://www.qobuz.com/gb-en/album/blowin-the-blues-away-horace-silver/0060253740958",
+          "source_locator": "Track 2: Horace Silver credited as composer/lyricist",
+          "attribution_text": "Qobuz catalog metadata; track-level composer and composer/lyricist credits as displayed.",
+          "source_notes": "Track-level credits for the same seven 1959 studio performances; used only to fill composer relationships missing from the original mono MusicBrainz release.",
+          "notes": "Track-specific work credit independently documented for the same original 1959 performance."
+        },
+        "Break City": {
+          "composer": "Horace Silver",
+          "composer_musicbrainz_id": "d185d986-ee96-4fd3-bd61-8c848a4765b6",
+          "role": "composer",
+          "source_id": "qobuz-horace-silver-blowin-blues-away-composer-credits",
+          "source_name": "Qobuz — Blowin' the Blues Away track-level composer credits",
+          "source_type": "database",
+          "source_url": "https://www.qobuz.com/gb-en/album/blowin-the-blues-away-horace-silver/0060253740958",
+          "source_locator": "Track 3: Horace Silver credited as composer",
+          "attribution_text": "Qobuz catalog metadata; track-level composer and composer/lyricist credits as displayed.",
+          "source_notes": "Track-level credits for the same seven 1959 studio performances; used only to fill composer relationships missing from the original mono MusicBrainz release.",
+          "notes": "Track-specific work credit independently documented for the same original 1959 performance."
+        },
+        "The Baghdad Blues": {
+          "composer": "Horace Silver",
+          "composer_musicbrainz_id": "d185d986-ee96-4fd3-bd61-8c848a4765b6",
+          "role": "composer",
+          "source_id": "qobuz-horace-silver-blowin-blues-away-composer-credits",
+          "source_name": "Qobuz — Blowin' the Blues Away track-level composer credits",
+          "source_type": "database",
+          "source_url": "https://www.qobuz.com/gb-en/album/blowin-the-blues-away-horace-silver/0060253740958",
+          "source_locator": "Track 6: Horace Silver credited as composer",
+          "attribution_text": "Qobuz catalog metadata; track-level composer and composer/lyricist credits as displayed.",
+          "source_notes": "Track-level credits for the same seven 1959 studio performances; used only to fill composer relationships missing from the original mono MusicBrainz release.",
+          "notes": "Track-specific work credit independently documented for the same original 1959 performance."
+        },
+        "Melancholy Mood (New version)": {
+          "composer": "Horace Silver",
+          "composer_musicbrainz_id": "d185d986-ee96-4fd3-bd61-8c848a4765b6",
+          "role": "composer",
+          "source_id": "qobuz-horace-silver-blowin-blues-away-composer-credits",
+          "source_name": "Qobuz — Blowin' the Blues Away track-level composer credits",
+          "source_type": "database",
+          "source_url": "https://www.qobuz.com/gb-en/album/blowin-the-blues-away-horace-silver/0060253740958",
+          "source_locator": "Track 7: Horace Silver credited as composer",
+          "attribution_text": "Qobuz catalog metadata; track-level composer and composer/lyricist credits as displayed.",
+          "source_notes": "Track-level credits for the same seven 1959 studio performances; used only to fill composer relationships missing from the original mono MusicBrainz release.",
+          "notes": "Track-specific work credit independently documented for the same original 1959 performance."
+        }
+      },
+      "source_page": "https://musicbrainz.org/release/61d2b27f-6dd7-4db3-b643-2f333ac42362",
+      "musicbrainz_release_note": "Pinned to the original US mono BLP 4017. MusicBrainz records the seven original tracks. The Spotify embed includes an eighth later bonus track, 'How Did It Happen', which is deliberately excluded."
+    }
+  ]
+}
