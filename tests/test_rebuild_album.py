@@ -11,6 +11,10 @@ class RebuildAlbumTests(unittest.TestCase):
         self.assertEqual(match_spotify_album_track(track,candidates,1,"The Dave Brubeck Quartet"),
                          "spotify-live-track-id-0000001")
 
+    def test_previously_unreleased_is_not_a_performance_variant(self):
+        self.assertEqual(normalize_song_title("St. Louis Blues (previously unreleased)"),
+                         ("st louis blues",None))
+
     def test_take_suffix_maps_to_composition(self):
         key, variant = normalize_song_title("Autumn Leaves (Take 3)")
         self.assertEqual(key, "autumn leaves")
