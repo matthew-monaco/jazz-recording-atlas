@@ -52,6 +52,10 @@ class ExportRebuildCatalogTests(unittest.TestCase):
         self.assertTrue(any("Spotify ID" in x for x in validate_report(data)))
         data["publication_ready"]=False
         self.assertTrue(any("publication-ready" in x for x in validate_report(data)))
+    def test_rejects_people_without_life_dates(self):
+        data=report()
+        data["tracks"][0]["personnel"][0]["life_dates"]=None
+        self.assertTrue(any("missing life dates" in x for x in validate_report(data)))
 
 
 if __name__=="__main__":

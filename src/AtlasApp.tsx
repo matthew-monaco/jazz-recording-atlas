@@ -18,14 +18,14 @@ type Album = {
   originalTrackCount: number; tracklist: AlbumTrack[]; sourceUrl?: string | null;
 };
 type Catalog = { albums: Album[]; recordings: Recording[] };
-type Filter = { kind: "song" | "artist" | "person" | "composer" | "lyricist"; value: string };
+type Filter = { kind: "song" | "artist" | "person" | "composer" | "lyricist" | "instrument" | "primaryAlbum" | "releaseYear" | "duration" | "recordingDate" | "appearance" | "producer" | "label"; value: string };
 
 const catalog = catalogJson as Catalog;
 const recordingsById = new Map(catalog.recordings.map((recording) => [recording.id, recording]));
 
 function peopleList(value: Person[] | string | undefined): Person[] {
   if (Array.isArray(value)) return value;
-  if (typeof value === "string" && value.trim()) return [{ name: value }];
+  if (typeof value === "string" && value.trim() && value.toLocaleLowerCase() !== "not found yet") return [{ name: value }];
   return [];
 }
 function artistList(recording: Recording): string[] {
@@ -59,7 +59,15 @@ function matchesFilter(recording: Recording, filter: Filter | null): boolean {
   const value = filter.value.toLocaleLowerCase();
   switch (filter.kind) {
     case "song": return (recording.compositionKey || recording.title).toLocaleLowerCase() === value;
-    case "artist": return artistList(recording).some((name) => name.toLocaleLowerCase() === value);
+    case "artist": return recording.artist.toLocaleLowerCase() === value;
+    case "primaryAlbum": return recording.primaryReleaseTitle.toLocaleLowerCase() === value;
+    case "releaseYear": return recording.earliestReleaseYear.toLocaleLowerCase() === value;
+    case "duration": return String(recording.durationMs) === value;
+    case "recordingDate": return recording.recordingDate.toLocaleLowerCase() === value;
+    case "instrument": return peopleList(recording.personnel).some((person) => (person.instruments || []).some((instrument) => instrument.toLocaleLowerCase() === value));
+    case "appearance": return recording.releaseAppearances.some((appearance) => (appearance.title + ", " + appearance.year).toLocaleLowerCase() === value);
+    case "producer": return displayCredit(recording.producer).toLocaleLowerCase() === value;
+    case "label": return displayCredit(recording.label).toLocaleLowerCase() === value;
     case "composer": return peopleList(recording.composer).some((person) => person.name.toLocaleLowerCase() === value);
     case "lyricist": return peopleList(recording.lyricist).some((person) => person.name.toLocaleLowerCase() === value);
     case "person": return [...peopleList(recording.personnel), ...peopleList(recording.composer), ...peopleList(recording.lyricist)]
@@ -121,7 +129,7 @@ export default function AtlasApp() {
           <header className="atlas-album-header">
             <div>
               <h2>{album.title}</h2>
-              <p><FilterLink label={album.artist} kind="artist" value={album.artist} onFilter={setFilter} />
+              <p><span>{album.artist}</span>
                 <span className="atlas-dot">·</span> Original release {album.originalReleaseYear || "year not found"}
                 <span className="atlas-dot">·</span> {visibleTracks.length} {visibleTracks.length === 1 ? "track" : "tracks"}</p>
             </div>
@@ -148,11 +156,10 @@ export default function AtlasApp() {
 
                 <div className="atlas-metadata-grid">
                   <div className="atlas-field"><span className="atlas-field-label">Artist</span><div className="atlas-field-value">
-                    {artistList(recording).map((name, i) => <span key={name + "-" + i}>{i > 0 && ", "}
-                      <FilterLink label={name} kind="artist" value={name} onFilter={setFilter} /></span>)}
+                    <FilterLink label={recording.artist} kind="artist" value={recording.artist} onFilter={setFilter} />
                   </div></div>
                   <div className="atlas-field"><span className="atlas-field-label">Album and release year</span>
-                    <div className="atlas-field-value">{recording.primaryReleaseTitle}, {recording.earliestReleaseYear}</div></div>
+                    <div className="atlas-field-value"><FilterLink label={recording.primaryReleaseTitle} kind="primaryAlbum" value={recording.primaryReleaseTitle} onFilter={setFilter} />, <FilterLink label={recording.earliestReleaseYear} kind="releaseYear" value={recording.earliestReleaseYear} onFilter={setFilter} /></div></div>
                   <div className="atlas-field"><span className="atlas-field-label">Composer</span><div className="atlas-field-value">
                     {peopleList(recording.composer).map((person, i) => <span key={person.name + "-" + i}>{i > 0 && ", "}
                       <FilterLink label={formatPerson(person)} kind="composer" value={person.name} onFilter={setFilter} /></span>)}
@@ -164,15 +171,19 @@ export default function AtlasApp() {
                       : <span className="atlas-muted">—</span>}
                   </div></div>
                   <div className="atlas-field"><span className="atlas-field-label">Duration</span>
-                    <div className="atlas-field-value atlas-tabular">{formatDuration(recording.durationMs)}</div></div>
+                    <div className="atlas-field-value atlas-tabular"><FilterLink label={formatDuration(recording.durationMs)} kind="duration" value={String(recording.durationMs)} onFilter={setFilter} /></div></div>
                   <div className="atlas-field atlas-personnel"><span className="atlas-field-label">Personnel</span><div className="atlas-field-value">
                     {peopleList(recording.personnel).length ? peopleList(recording.personnel).map((person, i) =>
                       <span key={person.name + "-" + i}>{i > 0 && "; "}
-                        <FilterLink label={formatPerson(person, true)} kind="person" value={person.name} onFilter={setFilter} /></span>)
+                        <FilterLink label={formatPerson(person)} kind="person" value={person.name} onFilter={setFilter} />
+                        {person.instruments && person.instruments.length ? ", " + person.instruments.map((instrument, j) =>
+                          <span key={instrument + "-" + j}>{j > 0 && ", "}
+                            <FilterLink label={instrument} kind="instrument" value={instrument} onFilter={setFilter} /></span>) : null}
+                      </span>)
                       : <span className="atlas-muted">not found yet</span>}
                   </div></div>
                   <div className="atlas-field"><span className="atlas-field-label">Recording date</span>
-                    <div className="atlas-field-value">{recording.recordingDate || "not found yet"}</div></div>
+                    <div className="atlas-field-value"><FilterLink label={recording.recordingDate || "not found yet"} kind="recordingDate" value={recording.recordingDate || "not found yet"} onFilter={setFilter} /></div></div>
                 </div>
 
                 <details className="atlas-more">
@@ -180,13 +191,18 @@ export default function AtlasApp() {
                   <div className="atlas-more-grid">
                     <section><h3>Also appears on</h3>
                       {recording.releaseAppearances.length ? <ul>{recording.releaseAppearances.map((appearance, i) =>
-                        <li key={appearance.title + "-" + appearance.year + "-" + i}>{appearance.title}, {appearance.year}
+                        <li key={appearance.title + "-" + appearance.year + "-" + i}>
+                          <FilterLink label={appearance.title + ", " + appearance.year} kind="appearance" value={appearance.title + ", " + appearance.year} onFilter={setFilter} />
                           {appearance.format ? " · " + appearance.format : ""}</li>)}</ul>
                         : <p className="atlas-muted">No additional release appearances found.</p>}
                     </section>
                     <section><h3>Producer / label</h3>
-                      <p>{displayCredit(recording.producer) || "No producer credit collected."}</p>
-                      <p>{displayCredit(recording.label) || "No label credit collected."}</p>
+                      <p>{displayCredit(recording.producer)
+                        ? <FilterLink label={displayCredit(recording.producer)} kind="producer" value={displayCredit(recording.producer)} onFilter={setFilter} />
+                        : "No producer credit collected."}</p>
+                      <p>{displayCredit(recording.label)
+                        ? <FilterLink label={displayCredit(recording.label)} kind="label" value={displayCredit(recording.label)} onFilter={setFilter} />
+                        : "No label credit collected."}</p>
                     </section>
                     <section><h3>Other</h3>
                       {recording.variantLabel && <p>Version: {recording.variantLabel}</p>}

@@ -120,6 +120,15 @@ def validate_report(report: dict[str, Any]) -> list[str]:
         personnel = track.get("personnel")
         if not personnel or personnel == "not found yet":
             errors.append(f"{prefix}: missing personnel")
+        for role in ("composer", "lyricist", "personnel"):
+            people_value = track.get(role) or []
+            if isinstance(people_value, list):
+                for person in people_value:
+                    if not isinstance(person, dict):
+                        continue
+                    person_name = text(person.get("name")).casefold()
+                    if person_name not in {"traditional", "anonymous", "unknown", "not found yet"} and not text(person.get("life_dates")):
+                        errors.append(f"{prefix}: missing life dates for {role} {person.get('name')}")
         try:
             if int(track.get("duration_ms") or 0) <= 0:
                 errors.append(f"{prefix}: missing/invalid duration")
