@@ -37,7 +37,7 @@ jobs:
           paused = bool(state.get("queue_paused"))
           print("Album queue is paused; suppressing pending publication." if paused else "Album queue is active.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"paused={str(paused).lower()}\\n")
+              output.write(f"paused={str(paused).lower()}\n")
           PY
       - uses: actions/setup-node@v4
         if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
