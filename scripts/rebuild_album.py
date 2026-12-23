@@ -29,7 +29,7 @@ if str(ROOT) not in sys.path:
 MB_API = "https://musicbrainz.org/ws/2"
 UA = "JazzRecordingAtlas/1.0 (https://github.com/matthew-monaco/jazz-recording-atlas)"
 TAKE_RE = re.compile(r"\s*(?:\(|\[)?\s*(?:take|tk\.?|alternate take|alt\.? take)\s*#?\s*\d*[a-z]?\s*(?:\)|\])?\s*$", re.I)
-VARIANT_RE = re.compile(r"\s*(?:[,–—-]|\(|\[)\s*(piano intro|intro|alternate version|false start|studio sequence(?:\s+\d+)?|live(?:\\s+at\\s+[^)\\]]+|\\s+version)?|outtake)\s*(?:\)|\])?\s*$", re.I)
+VARIANT_RE = re.compile(r"\s*(?:[,–—-]|\(|\[)\s*(piano intro|intro|alternate version|false start|studio sequence(?:\s+\d+)?|live(?:\s+at\s+[^)\]]+|\s+version)?|outtake)\s*(?:\)|\])?\s*$", re.I)
 SPOTIFY_ID_RE = re.compile(r"^[A-Za-z0-9]{22}$")
 REQUIRED_METADATA = ("title", "artist", "primary_release_title", "earliest_release_year", "composer", "duration_ms", "personnel")
 REQUIRED = REQUIRED_METADATA + ("spotify_track_id",)

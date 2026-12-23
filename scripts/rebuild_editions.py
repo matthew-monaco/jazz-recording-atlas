@@ -13,7 +13,7 @@ def title_parts(title):
     raw=str(title or "").strip()
     raw=re.sub(r"\s*(?:\(|\[)?(?:5\.[01] mix|stereo mix|mono mix|pitch-corrected|remaster(?:ed)?|\d{4} remaster(?:ed)?)(?:\)|\])?\s*$","",raw,flags=re.I)
     patterns=[
-        r"\s*(?:\(|\[)?(take\s*#?\s*\d+[a-z]?|alternate take|alt\.? take|false start|studio sequence(?:\s+\d+)?|live(?:\\s+at\\s+[^)\\]]+|\\s+version)?|outtake)(?:\)|\])?\s*$",
+        r"\s*(?:\(|\[)?(take\s*#?\s*\d+[a-z]?|alternate take|alt\.? take|false start|studio sequence(?:\s+\d+)?|live(?:\s+at\s+[^)\]]+|\s+version)?|outtake)(?:\)|\])?\s*$",
         r"\s*[,–—-]\s*(piano intro|intro|alternate version)\s*$"
     ]
     for pattern in patterns:
