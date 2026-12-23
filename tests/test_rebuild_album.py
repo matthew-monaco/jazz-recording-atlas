@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.rebuild_album import normalize_song_title, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity
+from scripts.rebuild_album import normalize_song_title, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after
 
 
 class RebuildAlbumTests(unittest.TestCase):
@@ -170,6 +170,58 @@ class RebuildAlbumTests(unittest.TestCase):
         self.assertFalse(spotify_candidate_identity(track,wrong_duration)[0])
         wrong_take={**good,"name":"Autumn Leaves (Take 2)"}
         self.assertFalse(spotify_candidate_identity(track,wrong_take)[0])
+
+
+    def test_album_search_requires_exact_album_artist_and_prefers_original_programme_length(self):
+        items=[
+            {"id":"1111111111111111111111","name":"Somethin' Else",
+             "artists":[{"name":"Cannonball Adderley"}],"total_tracks":9,"release_date":"2008"},
+            {"id":"2222222222222222222222","name":"Somethin' Else",
+             "artists":[{"name":"Cannonball Adderley"}],"total_tracks":5,"release_date":"1958"},
+            {"id":"3333333333333333333333","name":"Somethin' Else",
+             "artists":[{"name":"Miles Davis"}],"total_tracks":5,"release_date":"1958"},
+        ]
+        selected, diagnostics=select_spotify_album_candidate(
+            items,"Somethin' Else","Cannonball Adderley",5)
+        self.assertEqual(selected["id"],"2222222222222222222222")
+        self.assertEqual(diagnostics["status"],"matched")
+
+    def test_album_search_refuses_ambiguous_exact_editions(self):
+        items=[
+            {"id":"1111111111111111111111","name":"Somethin' Else",
+             "artists":[{"name":"Cannonball Adderley"}],"total_tracks":5},
+            {"id":"2222222222222222222222","name":"Somethin' Else",
+             "artists":[{"name":"Cannonball Adderley"}],"total_tracks":5},
+        ]
+        selected, diagnostics=select_spotify_album_candidate(
+            items,"Somethin' Else","Cannonball Adderley",5)
+        self.assertIsNone(selected)
+        self.assertEqual(diagnostics["status"],"ambiguous")
+
+    def test_album_tracklist_fills_matches_and_leaves_unmatched_for_search_fallback(self):
+        tracks=[
+            {"title":"Autumn Leaves","artist":"Cannonball Adderley","duration_ms":655000,
+             "position":1,"primary_release_title":"Somethin' Else","sources":[]},
+            {"title":"Love for Sale","artist":"Cannonball Adderley","duration_ms":427946,
+             "position":2,"primary_release_title":"Somethin' Else","sources":[]},
+        ]
+        candidates=[
+            {"id":"1234567890123456789012","name":"Autumn Leaves","duration_ms":655100,
+             "artists":[{"name":"Cannonball Adderley"}]},
+            {"id":"2234567890123456789012","name":"Love for Sale","duration_ms":427900,
+             "artists":[{"name":"Cannonball Adderley"}]},
+        ]
+        matched=apply_spotify_album_tracklist(tracks,candidates,"Cannonball Adderley")
+        self.assertEqual(len(matched),2)
+        self.assertEqual(tracks[0]["spotify_track_id"],"1234567890123456789012")
+        self.assertEqual(tracks[1]["spotify_track_id"],"2234567890123456789012")
+        self.assertTrue(all(x["sources"][0]["source"]=="Spotify Web API album tracklist" for x in tracks))
+
+    def test_retry_after_numeric_value_is_not_truncated(self):
+        class Response:
+            headers={"Retry-After":"120"}
+        self.assertEqual(spotify_retry_after(Response(),2),120.0)
+
 
 
 if __name__ == "__main__":
