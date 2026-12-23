@@ -217,7 +217,9 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
                     "release_appearances":[]})["release_appearances"].append(track_appearance)
                 continue
             # Alternate takes, intros, outtakes and genuinely new songs are distinct tracks.
-            if not row["artist"] or norm(album_artist) not in norm(row["artist"]):
+            track_artist=norm(row.get("artist") or "")
+            album_artist_norm=norm(album_artist)
+            if not track_artist or not (track_artist in album_artist_norm or album_artist_norm in track_artist):
                 continue
             title_l=norm(row["title"])
             if any(x in title_l for x in ("making of","interview","commentary","documentary",
