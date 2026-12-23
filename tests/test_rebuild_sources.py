@@ -1,5 +1,5 @@
 import unittest
-from scripts.rebuild_sources import apply_wikipedia, apply_discogs, apply_official_session_guide
+from scripts.rebuild_sources import apply_wikipedia, apply_discogs, apply_official_session_guide, enrich_missing
 from unittest.mock import patch
 
 class SecondarySourceTests(unittest.TestCase):
@@ -72,6 +72,30 @@ Certifications
         apply_wikipedia(second,extract,"https://en.wikipedia.org/wiki/Mingus_Ah_Um")
         self.assertEqual(first["recording_date"],"1959-05-05")
         self.assertEqual(second["recording_date"],"1959-05-12")
+
+    def test_wikipedia_is_checked_even_when_musicbrainz_required_fields_are_complete(self):
+        html="""<html><body><h2>Personnel</h2><ul>
+        <li>John Handy – alto saxophone (1), tenor saxophone (2)</li>
+        <li>Booker Ervin – tenor saxophone</li>
+        </ul><h2>Notes</h2><p>Tracks 1 and 2 recorded on May 5, 1959.</p></body></html>"""
+        class Response:
+            text=html
+            def raise_for_status(self): pass
+        track={"title":"Better Git It in Your Soul","position":1,"artist":"Charles Mingus",
+               "primary_release_title":"Mingus Ah Um","earliest_release_year":"1959",
+               "composer":[{"name":"Charles Mingus","life_dates":"1922-1979"}],
+               "duration_ms":440000,"personnel":[{"name":"Charles Mingus","instruments":["double bass"]}],
+               "recording_date":"not found yet","sources":[]}
+        report={"tracks":[track],"missing":[],"attempts":[],"original_track_count":1}
+        album={"title":"Mingus Ah Um","artist":"Charles Mingus",
+               "wikipedia_url":"https://en.wikipedia.org/wiki/Mingus_Ah_Um","expected_original_tracks":1}
+        with patch("scripts.rebuild_sources.requests.get",return_value=Response()):
+            enrich_missing(album,report)
+        names={p["name"]:p["instruments"] for p in track["personnel"]}
+        self.assertEqual(names["John Handy"],["alto saxophone"])
+        self.assertIn("Booker Ervin",names)
+        self.assertEqual(track["recording_date"],"1959-05-05")
+        self.assertEqual(report["album_metadata"]["wikipedia_source_url"],album["wikipedia_url"])
 
     def test_discogs_credits_only_use_track_specific_entries(self):
         track={"title":"So What","composition_key":"so what","composer":[],"lyricist":[],"personnel":[],"sources":[]}
