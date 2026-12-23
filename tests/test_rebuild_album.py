@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.rebuild_album import normalize_song_title, duration_compatible, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track
+from scripts.rebuild_album import normalize_song_title, duration_compatible, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides
 
 
 class RebuildAlbumTests(unittest.TestCase):
@@ -58,6 +58,25 @@ class RebuildAlbumTests(unittest.TestCase):
         track={"title":"Blue in Green","artist_credits":[{"name":"Miles Davis"}],"duration_ms":328666}
         candidates=[{"name":"Blue in Green","artists":[{"name":"Bill Evans"}],"duration_ms":337000,"id":"3333333333333333333333"}]
         self.assertEqual(match_spotify_album_track(track,candidates,3,"Miles Davis"),"3333333333333333333333")
+
+    def test_recording_date_reads_relationship_begin_and_prefers_explicit_event_date(self):
+        self.assertEqual(recording_date_from_relations({"relations":[
+            {"type":"recorded at","begin":"1959-08-18","end":"1959-08-19"}
+        ]}),"1959-08-18")
+        self.assertEqual(recording_date_from_relations({"relations":[
+            {"type":"recorded at","begin":"1959-08-18","end":"1959-08-19"},
+            {"type":"recorded at","event":{"date":"1959-07-01"}}
+        ]}),"1959-07-01")
+
+    def test_source_backed_recording_date_override_populates_missing_date(self):
+        report={"tracks":[{"title":"Blue Rondo à la Turk","recording_date":"not found yet","sources":[]}],"attempts":[]}
+        album={"recording_date_overrides":{"Blue Rondo à la Turk":{
+            "date":"1959-08-18","source_url":"https://musicbrainz.org/release/example","source_locator":"Disc 1, track 1"
+        }}}
+        apply_recording_date_overrides(album,report)
+        self.assertEqual(report["tracks"][0]["recording_date"],"1959-08-18")
+        self.assertEqual(report["tracks"][0]["recording_date_precision"],None) if "recording_date_precision" in report["tracks"][0] else None
+        self.assertEqual(report["attempts"][0]["outcome"],"populated from source-backed track override")
 
     def test_plain_title_has_no_variant(self):
         self.assertEqual(normalize_song_title("So What"), ("so what", None))
