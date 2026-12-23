@@ -136,16 +136,19 @@ class MusicBrainz:
 
     def release(self, mbid: str) -> dict[str, Any]:
         return self.get(f"/release/{mbid}", {
-            "inc": "recordings+artist-credits+labels+release-groups+url-rels+release-group-level-rels+recording-level-rels+work-level-rels+isrcs"
+            "inc": "recordings+artist-credits+labels+release-groups+url-rels+release-group-level-rels+recording-level-rels+work-rels+work-level-rels+artist-rels+isrcs"
         })
 
     def recording(self, mbid: str) -> dict[str, Any]:
         return self.get(f"/recording/{mbid}", {
-            "inc": "artist-credits+releases+isrcs+url-rels+work-rels+work-level-rels"
+            "inc": "artist-credits+releases+isrcs+url-rels+artist-rels+work-rels+work-level-rels"
         })
 
     def artist(self, mbid: str) -> dict[str, Any]:
         return self.get(f"/artist/{mbid}", {"inc": "url-rels+artist-rels+aliases"})
+
+    def work(self, mbid: str) -> dict[str, Any]:
+        return self.get(f"/work/{mbid}", {"inc": "artist-rels+url-rels"})
 
 
 def relation_people(recording: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
@@ -443,6 +446,15 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
             if rec.get("id"):
                 try:
                     recording = mb.recording(rec["id"])
+                    # Fetch linked work writer relationships where the recording
+                    # response only supplied the work identity.
+                    for relation in recording.get("relations",[]) or []:
+                        work_entity=relation.get("work") if isinstance(relation,dict) else None
+                        if isinstance(work_entity,dict) and work_entity.get("id") and not work_entity.get("relations"):
+                            try:
+                                relation["work"]=mb.work(work_entity["id"])
+                            except Exception:
+                                pass
                 except Exception as exc:
                     report["attempts"].append(source_record("MusicBrainz","recording_relationships","unavailable",note=str(exc)))
             # Release-level recording-level-rels and work-level-rels embed
