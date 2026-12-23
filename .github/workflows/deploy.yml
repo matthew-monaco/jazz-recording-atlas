@@ -26,6 +26,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Check rebuild queue pause state
+        id: queue
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path("data/rebuild/state.json")
+          state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+          paused = bool(state.get("queue_paused"))
+          print("Album queue is paused; suppressing pending publication." if paused else "Album queue is active.")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"paused={str(paused).lower()}\\n")
+          PY
       - uses: actions/setup-node@v4
         if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
         with:
@@ -74,25 +87,25 @@ jobs:
               output.write(f"has_catalog={'true' if has_catalog else 'false'}\n")
           PY
       - name: Install frontend dependencies
-        if: steps.catalog.outputs.has_catalog == 'true'
+        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true'
         run: npm install
       - name: Typecheck and build
-        if: steps.catalog.outputs.has_catalog == 'true'
+        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true'
         run: npm run build
       - uses: actions/configure-pages@v5
-        if: steps.catalog.outputs.has_catalog == 'true'
+        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true'
       - uses: actions/upload-pages-artifact@v3
-        if: steps.catalog.outputs.has_catalog == 'true'
+        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true'
         with:
           name: github-pages-${{ github.run_attempt }}
           path: dist
       - id: deployment
-        if: steps.catalog.outputs.has_catalog == 'true'
+        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true'
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
       - name: Advance queue only after successful live deployment
-        if: github.event_name == 'workflow_run' && steps.deployment.outcome == 'success'
+        if: github.event_name == 'workflow_run' && steps.deployment.outcome == 'success' && steps.queue.outputs.paused != 'true'
         env:
           RESEARCH_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
