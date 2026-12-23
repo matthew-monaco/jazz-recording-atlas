@@ -23,7 +23,7 @@ class FakeMusicBrainz:
 class EditionHistoryTests(unittest.TestCase):
     def test_later_appearance_and_bonus_track_are_distinguished(self):
         originals=[{"recording_mbid":"so-what","title":"So What"},{"recording_mbid":"blue-green","title":"Blue in Green"}]
-        result=discover_release_history(FakeMusicBrainz(),"group","original",originals,"1959-08-17","Kind of Blue","Miles Davis")
+        result=discover_release_history(FakeMusicBrainz(),"group","original",originals,"1959-08-17","Kind of Blue","Miles Davis",["rerelease","later"])
         self.assertEqual(len(result["appearances"]["so-what"]),2)
         self.assertEqual(len(result["bonus_track_candidates"]),1)
         bonus=result["bonus_track_candidates"][0]
