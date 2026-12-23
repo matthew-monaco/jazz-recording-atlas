@@ -23,6 +23,10 @@ on:
     paths:
       - "data/rebuild/queue.json"
       - "data/rebuild/dispatch.json"
+  schedule:
+    # GITHUB_TOKEN pushes do not trigger another workflow run. Poll the durable
+    # dispatch file so successful albums can hand off to the next album.
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write

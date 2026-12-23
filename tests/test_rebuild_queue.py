@@ -19,6 +19,14 @@ class RebuildQueueAutomationTests(unittest.TestCase):
     def test_missing_dispatch_uses_next_pending_album(self):
         self.assertEqual(resolve_request(self.queue,self.state)["album_id"],"blue-train")
 
+    def test_scheduled_poll_uses_existing_dispatch(self):
+        r=resolve_request(self.queue,self.state,{"album_id":"blue-train","publish_to_site":True,"auto_advance":True},event_name="schedule")
+        self.assertEqual(r,{"album_id":"blue-train","publish_to_site":True,"auto_advance":True,"skip":False})
+
+    def test_scheduled_poll_without_dispatch_is_a_clean_skip(self):
+        self.assertEqual(resolve_request(self.queue,self.state,event_name="schedule"),
+                         {"album_id":"","publish_to_site":True,"auto_advance":False,"skip":True})
+
     def test_manual_dispatch_can_choose_next_and_enable_auto_advance(self):
         r=resolve_request(self.queue,self.state,event_name="workflow_dispatch",inputs={"auto_advance":"true"})
         self.assertEqual(r["album_id"],"blue-train"); self.assertTrue(r["auto_advance"])
