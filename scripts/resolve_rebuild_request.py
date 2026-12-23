@@ -26,6 +26,8 @@ def next_pending_album(queue: dict[str, Any], state: dict[str, Any]) -> str | No
 def resolve_request(queue, state, dispatch=None, event_name="push", inputs=None):
     inputs = inputs or {}
     ids = {str(a.get("id")) for a in queue.get("albums", []) if a.get("id")}
+    if state.get("queue_paused"):
+        return {"album_id":"", "publish_to_site":False, "auto_advance":False, "skip":True}
     if event_name == "workflow_run":
         # Legacy workflow_run-triggered jobs may already be queued behind a stale lock.
         # New queue work is driven by schedule/push; retire those obsolete queued jobs.
