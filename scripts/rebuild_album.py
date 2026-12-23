@@ -275,7 +275,7 @@ def person_dates(name: str, mbid: str | None, cache: dict[str, Any], mb: MusicBr
         pass
     current_year=datetime.now(timezone.utc).year
     life_dates=f"{birth}-{death or ''}" if birth and death else (f"{birth}-" if birth and current_year-int(birth)<110 else None)
-    entry = {"name":name,"mbid":mbid,"wikidata_id":qid,"birth_year":birth,"death_year":death,"life_dates":life_dates}
+    entry = {"name":name,"mbid":mbid,"wikidata_id":qid,"birth_year":birth,"death_year":death,"life_dates":life_dates,"life_dates_source":"Wikidata" if qid else None,"life_dates_source_url":f"https://www.wikidata.org/wiki/{qid}" if qid else None}
     cache[key] = entry
     return entry
 
@@ -484,7 +484,7 @@ def research_bonus_track(candidate, album, mb, people_cache):
     for person in performers+composers+lyricists:
         dates=person_dates(person["name"],person.get("mbid"),people_cache,mb)
         person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),
-                       "wikidata_id":dates.get("wikidata_id"),"life_dates":dates.get("life_dates")})
+                       "wikidata_id":dates.get("wikidata_id"),"life_dates":dates.get("life_dates"),"life_dates_source_url":dates.get("life_dates_source_url")})
     return track
 
 
@@ -562,11 +562,23 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any]) -> dict[
                 "release_appearances":[{"title":x.get("title"),"date":x.get("date"),"release_mbid":x.get("id")} for x in release_rows],
                 "sources":[{"field":"title","source":"MusicBrainz","url":f'https://musicbrainz.org/recording/{rec.get("id")}'}]
             }
+            track["sources"].extend([
+                {"field":"artist","source":"MusicBrainz","url":f'https://musicbrainz.org/release/{release.get("id")}','locator':"track artist credit"},
+                {"field":"primary_release_title","source":"MusicBrainz","url":f'https://musicbrainz.org/recording/{rec.get("id")}','locator':"earliest linked release"},
+                {"field":"earliest_release_year","source":"MusicBrainz","url":f'https://musicbrainz.org/recording/{rec.get("id")}','locator':"earliest linked release date"},
+                {"field":"duration_ms","source":"MusicBrainz","url":f'https://musicbrainz.org/recording/{rec.get("id")}','locator':"recording length"}
+            ])
+            if performers:
+                track["sources"].append({"field":"personnel","source":"MusicBrainz","url":f'https://musicbrainz.org/recording/{rec.get("id")}','locator':"performer and instrument relationships"})
+            if composers:
+                track["sources"].append({"field":"composer","source":"MusicBrainz","url":f'https://musicbrainz.org/recording/{rec.get("id")}','locator':"linked work composer relationships"})
+            if lyricists:
+                track["sources"].append({"field":"lyricist","source":"MusicBrainz","url":f'https://musicbrainz.org/recording/{rec.get("id")}','locator':"linked work lyricist relationships"})
             if rec.get("id"):
                 track["sources"].append({"field":"recording_identity","source":"MusicBrainz","id":rec["id"]})
             for person in performers + composers + lyricists:
                 dates = person_dates(person["name"],person.get("mbid"),people_cache,mb)
-                person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),"wikidata_id":dates.get("wikidata_id"),"life_dates":dates.get("life_dates")})
+                person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),"wikidata_id":dates.get("wikidata_id"),"life_dates":dates.get("life_dates"),"life_dates_source_url":dates.get("life_dates_source_url")})
             report["tracks"].append(track)
             for field in ("title","artist","earliest_release_year","composer","duration_ms","personnel","spotify_track_id"):
                 value = track.get(field)
