@@ -1,0 +1,89 @@
+{
+  "pilot_id": "continuous-album-pipeline-batch-0195",
+  "expected_track_count": 10,
+  "recording_unit": "One distinct recorded performance, not merely a track title.",
+  "scope": "Recover two albums imported before historical batch 0004 hit a transient MusicBrainz HTTP 503. Both exact original US Blue Note LP editions are pinned and Spotify album programs have been verified. Retry 0195 adds explicit album-scoped Spotify display-title aliases for all six Unity tracks; the exact IDs, artists, durations, and source edition remain unchanged.",
+  "source": "MusicBrainz original US LP releases and Spotify album embeds.",
+  "albums": [
+    {
+      "album": "Free for All",
+      "artist": "Art Blakey & The Jazz Messengers",
+      "release_year": 1964,
+      "musicbrainz_release_id": "54bddea7-4ecc-4cad-a2e8-215c66edb010",
+      "musicbrainz_release_is_original": true,
+      "musicbrainz_release_title_aliases": [
+        "Free for All"
+      ],
+      "original_release": {
+        "title": "Free for All",
+        "country": "US",
+        "release_year": 1964,
+        "label": "Blue Note",
+        "catalog_number": "BLP 4170",
+        "format": "12\" Vinyl",
+        "source_id": "musicbrainz-free-for-all-blp4170",
+        "source_name": "MusicBrainz — original US Blue Note BLP 4170 release",
+        "source_type": "database",
+        "source_url": "https://musicbrainz.org/release/54bddea7-4ecc-4cad-a2e8-215c66edb010",
+        "source_locator": "Original US 12-inch vinyl issue; Blue Note BLP 4170, 1964; four original-program tracks.",
+        "attribution_text": "MusicBrainz contributors; release metadata and tracklist released under CC0.",
+        "confidence": "high",
+        "status": "verified"
+      },
+      "tracks": [
+        "Free for All",
+        "Hammer Head",
+        "The Core",
+        "Pensativa"
+      ],
+      "spotify_album_id": "3fbiOhazY1qODOs5cXatoG",
+      "source_page": "https://musicbrainz.org/release/54bddea7-4ecc-4cad-a2e8-215c66edb010",
+      "musicbrainz_release_note": "Pinned to the original US Blue Note BLP 4170 LP. Spotify's four-track album embed has the same four original performances."
+    },
+    {
+      "album": "Unity",
+      "artist": "Larry Young",
+      "release_year": 1965,
+      "musicbrainz_release_id": "fe0cc2a8-4722-4f71-aedd-e7d72747d588",
+      "musicbrainz_release_is_original": true,
+      "musicbrainz_release_title_aliases": [
+        "Unity"
+      ],
+      "original_release": {
+        "title": "Unity",
+        "country": "US",
+        "release_year": 1965,
+        "label": "Blue Note",
+        "catalog_number": "BLP 4221",
+        "format": "12\" Vinyl",
+        "source_id": "musicbrainz-unity-blp4221",
+        "source_name": "MusicBrainz — original US Blue Note BLP 4221 release",
+        "source_type": "database",
+        "source_url": "https://musicbrainz.org/release/fe0cc2a8-4722-4f71-aedd-e7d72747d588",
+        "source_locator": "Original US 12-inch vinyl issue; Blue Note BLP 4221, 1965; six original-program tracks.",
+        "attribution_text": "MusicBrainz contributors; release metadata and tracklist released under CC0.",
+        "confidence": "high",
+        "status": "verified"
+      },
+      "tracks": [
+        "If",
+        "Beyond All Limits",
+        "Monk's Dream",
+        "The Moontrane",
+        "Zoltan",
+        "Softly, as in a Morning Sunrise"
+      ],
+      "spotify_album_id": "5a8cjdV55tR5l2noku0vVv",
+      "source_page": "https://musicbrainz.org/release/fe0cc2a8-4722-4f71-aedd-e7d72747d588",
+      "musicbrainz_release_note": "Pinned to the original US Blue Note BLP 4221 LP. The Spotify remaster contains all six originals in a different sequence; matching is by exact title, artist and duration, not ordinal position.",
+      "spotify_title_aliases": {
+        "If": "If - Rudy Van Gelder 24Bit Mastering/Digital Remaster/1998",
+        "Beyond All Limits": "Beyond All Limits - Rudy Van Gelder 24Bit Mastering/Digital Remaster/1998",
+        "Monk's Dream": "Monk's Dream - Rudy Van Gelder 24Bit Mastering/Digital Remaster/1998",
+        "The Moontrane": "The Moontrane - Rudy Van Gelder 24Bit Mastering/Digital Remaster/1998",
+        "Zoltan": "Zoltan - Rudy Van Gelder 24Bit Mastering/Digital Remaster/1998",
+        "Softly, as in a Morning Sunrise": "Softly As In A Morning Sunrise - Rudy Van Gelder 24Bit Mastering/Digital Remaster/1998"
+      }
+    }
+  ]
+}
