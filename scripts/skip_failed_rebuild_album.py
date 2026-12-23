@@ -42,10 +42,6 @@ def skip_failed_album(queue: dict[str, Any], state: dict[str, Any], current_albu
         state.pop("blocked_next_album", None)
         return state, None
 
-    if state.get("queue_paused"):
-        state.pop("blocked_next_album", None)
-        return state, None
-
     if retry_queue:
         next_id = retry_queue[0]
     elif index < len(ids):
