@@ -18,6 +18,10 @@ class RebuildValidationTests(unittest.TestCase):
         report={"album":{"expected_original_tracks":1},"original_track_count":1,"tracks":[base,bonus],
                 "release_history":{"bonus_track_candidates":[{"recording_mbid":"bonus"}],"duplicate_candidates":[]}}
         self.assertEqual(validate(report),[])
+    def test_expected_total_track_count_includes_bonus_tracks(self):
+        report={"album":{"expected_total_tracks":3},"tracks":[{"title":"one"},{"title":"two"}]}
+        errors=validate(report)
+        self.assertTrue(any("Expected 3 total tracks" in error for error in errors))
     def test_missing_spotify_id_blocks(self):
         report={"album":{"expected_original_tracks":1},"tracks":[{"title":"A"}]}
         self.assertTrue(any("spotify_track_id" in x for x in validate(report)))

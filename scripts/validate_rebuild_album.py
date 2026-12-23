@@ -51,6 +51,9 @@ def validate(report):
     original_count=report.get("original_track_count",sum(1 for t in tracks if not t.get("is_bonus")))
     if expected and original_count!=expected:
         errors.append(f"Expected {expected} original tracks; found {original_count}.")
+    expected_total=(report.get("album") or {}).get("expected_total_tracks")
+    if expected_total and len(tracks)!=expected_total:
+        errors.append(f"Expected {expected_total} total tracks including later-edition additions; found {len(tracks)}.")
     return errors
 
 def main():
