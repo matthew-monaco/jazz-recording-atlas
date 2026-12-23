@@ -1057,7 +1057,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
     if checkpoint:
         checkpoint.save(report, "person_enrichment", people_cache, stage_complete=True)
     metadata_fields=set(REQUIRED_METADATA)
-    metadata_gaps=[m for m in report["missing"] if m.get("field") in metadata_fields or m.get("field") in {"original_track_count","person_life_dates"}]
+    metadata_gaps=[m for m in report["missing"] if m.get("field") in metadata_fields or m.get("field")=="original_track_count"]
     if checkpoint and checkpoint.is_stage_complete("spotify_matching"):
         print("[checkpoint] Reusing completed Spotify matching stage", flush=True)
     else:
