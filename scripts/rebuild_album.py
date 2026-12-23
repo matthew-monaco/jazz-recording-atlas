@@ -969,19 +969,22 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
             if rec.get("id"):
                 track["sources"].append({"field":"recording_identity","source":"MusicBrainz","id":rec["id"]})
             for person in performers + composers + lyricists:
+                print(f"[stage:person_enrichment] Resolving {person['name']}", flush=True)
                 dates = person_dates(person["name"],person.get("mbid"),people_cache,mb)
                 person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),"wikidata_id":dates.get("wikidata_id"),"life_dates":dates.get("life_dates"),"life_dates_source_url":dates.get("life_dates_source_url")})
+                if checkpoint:
+                    checkpoint.save(report, "person_enrichment", people_cache)
             report["tracks"].append(track)
             if rec.get("id"):
                 completed_recordings.add(str(rec["id"]))
-            print(f"[stage:recording_metadata] Saved {len(report['tracks'])} recording rows", flush=True)
-            if checkpoint:
-                checkpoint.save(report, "recording_metadata", people_cache)
             for field in ("title","artist","earliest_release_year","composer","duration_ms","personnel","spotify_track_id"):
                 value = track.get(field)
                 good = bool(value) and (field != "duration_ms" or int(value)>0) and (field != "spotify_track_id" or bool(SPOTIFY_ID_RE.fullmatch(str(value))))
                 if not good:
                     report["missing"].append({"track":title,"field":field,"reason":"not found in MusicBrainz first pass"})
+            print(f"[stage:recording_metadata] Saved {len(report['tracks'])} recording rows", flush=True)
+            if checkpoint:
+                checkpoint.save(report, "recording_metadata", people_cache)
     report["original_track_count"]=len(report["tracks"])
     group_id=(release.get("release-group") or {}).get("id") or album.get("musicbrainz_release_group_id")
     if group_id:
@@ -1023,6 +1026,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
         for person in track.get("personnel",[]) + track.get("composer",[]) + track.get("lyricist",[]):
             if norm(person.get("name","")) in {"traditional","anonymous","unknown"}:
                 continue
+            print(f"[stage:person_enrichment] Resolving {person['name']}", flush=True)
             dates=person_dates(person["name"],person.get("mbid"),people_cache,mb)
             person.update({"birth_year":dates.get("birth_year"),"death_year":dates.get("death_year"),
                            "wikidata_id":dates.get("wikidata_id")})
