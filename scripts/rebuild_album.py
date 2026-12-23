@@ -1213,6 +1213,7 @@ def main() -> int:
     parser.add_argument("--queue",default="data/rebuild/queue.json")
     parser.add_argument("--output-dir",default="data/rebuild/research")
     parser.add_argument("--people-cache",default="data/rebuild/people.json")
+    parser.add_argument("--no-resume",action="store_true",help="Ignore saved checkpoints and start research from scratch")
     args=parser.parse_args()
     queue=json.loads((ROOT/args.queue).read_text(encoding="utf-8"))
     album=next((x for x in queue["albums"] if x["id"]==args.album_id),None)
@@ -1220,10 +1221,17 @@ def main() -> int:
         raise SystemExit(f"Unknown album id: {args.album_id}")
     cache_path=ROOT/args.people_cache
     cache=json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {"version":1,"people":{}}
+    from scripts.research_checkpoint import ResearchCheckpoint
+    checkpoint=ResearchCheckpoint(album,ROOT,enabled=not args.no_resume)
     try:
-        report=research_album(album,cache.setdefault("people",{}))
+        report=research_album(album,cache.setdefault("people",{}),checkpoint=checkpoint)
+        checkpoint.mark_complete(report,cache.setdefault("people",{}))
     except Exception as exc:
-        report={"album":album,"tracks":[],"missing":[{"field":"album_lookup","reason":str(exc)}],"traceback":traceback.format_exc(),"publication_ready_musicbrainz_only":False}
+        report=checkpoint.load_report() or {"album":album,"tracks":[],"attempts":[],"missing":[]}
+        report.setdefault("missing",[]).append({"field":"research_stage","reason":str(exc)})
+        report["last_error"]=str(exc)
+        report["traceback"]=traceback.format_exc()
+        checkpoint.save(report,"failed_or_interrupted",cache.setdefault("people",{}),status="interrupted")
     out=ROOT/args.output_dir
     out.mkdir(parents=True,exist_ok=True)
     (out/f'{args.album_id}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
