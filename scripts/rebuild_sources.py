@@ -77,7 +77,7 @@ def _wikipedia_personnel_by_track(extract):
         return {}
     result={}
     for raw in match.group(1).splitlines():
-        line=raw.strip(" *•\t")
+        line=re.sub(r"\[\d+\]","",raw).strip(" *•\t")
         credit=re.match(r"^(.{2,70}?)\s+[–—-]\s+(.+)$",line)
         if not credit:
             continue
