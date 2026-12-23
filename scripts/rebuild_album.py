@@ -64,6 +64,7 @@ def safe_artist_credit(credit: Any) -> list[dict[str, Any]]:
         if not isinstance(item, dict):
             continue
         artist = item.get("artist") or {}
+        if not isinstance(artist, dict): artist = {}
         name = item.get("name") or artist.get("name")
         if name:
             result.append({
@@ -148,7 +149,11 @@ class MusicBrainz:
 def relation_people(recording: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     performers, composers, lyricists = [], [], []
     for rel in recording.get("relations", []) or []:
+        if not isinstance(rel, dict):
+            continue
         target = rel.get("artist") or rel.get("work") or {}
+        if not isinstance(target, dict):
+            continue
         name = target.get("name") or target.get("title")
         if not name:
             continue
@@ -161,8 +166,15 @@ def relation_people(recording: dict[str, Any]) -> tuple[list[dict[str, Any]], li
         elif "lyricist" in kind or "writer" in kind:
             lyricists.append({"name":name,"mbid":target.get("id"),"source":"MusicBrainz"})
         # Some work-level relationships are nested on the linked work entity.
-        for work_rel in (rel.get("work") or {}).get("relations", []) or []:
+        work_entity = rel.get("work") or {}
+        if not isinstance(work_entity, dict):
+            continue
+        for work_rel in work_entity.get("relations", []) or []:
+            if not isinstance(work_rel, dict):
+                continue
             person = work_rel.get("artist") or {}
+            if not isinstance(person, dict):
+                continue
             person_name = person.get("name")
             role = (work_rel.get("type") or "").casefold()
             if person_name and "composer" in role:
@@ -185,7 +197,12 @@ def dedupe_people(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def spotify_id_from_relations(recording: dict[str, Any]) -> str | None:
     for rel in recording.get("relations", []) or []:
-        url = (rel.get("url") or {}).get("resource", "")
+        if not isinstance(rel, dict):
+            continue
+        url_obj = rel.get("url") or {}
+        if not isinstance(url_obj, dict):
+            continue
+        url = url_obj.get("resource", "")
         match = re.search(r"open\.spotify\.com/(?:intl-[^/]+/)?track/([A-Za-z0-9]{22})", url)
         if match:
             return match.group(1)
@@ -194,7 +211,12 @@ def spotify_id_from_relations(recording: dict[str, Any]) -> str | None:
 
 def wikidata_id_from_artist(artist: dict[str, Any]) -> str | None:
     for rel in artist.get("relations", []) or []:
-        url = (rel.get("url") or {}).get("resource", "")
+        if not isinstance(rel, dict):
+            continue
+        url_obj = rel.get("url") or {}
+        if not isinstance(url_obj, dict):
+            continue
+        url = url_obj.get("resource", "")
         match = re.search(r"wikidata\.org/wiki/(Q\d+)", url)
         if match:
             return match.group(1)
@@ -325,8 +347,16 @@ def spotify_track_objects(value: Any):
 
 def spotify_album_id(release: dict[str, Any]) -> str | None:
     release_group = release.get("release-group") or {}
-    for rel in (release.get("relations", []) or []) + (release_group.get("relations", []) or []):
-        resource = (rel.get("url") or {}).get("resource", "")
+    if not isinstance(release_group, dict):
+        release_group = {}
+    relations = (release.get("relations", []) or []) + (release_group.get("relations", []) or [])
+    for rel in relations:
+        if not isinstance(rel, dict):
+            continue
+        url_obj = rel.get("url") or {}
+        if not isinstance(url_obj, dict):
+            continue
+        resource = url_obj.get("resource", "")
         match = re.search(r"open\\.spotify\\.com/(?:intl-[^/]+/)?album/([A-Za-z0-9]{22})", resource)
         if match:
             return match.group(1)
