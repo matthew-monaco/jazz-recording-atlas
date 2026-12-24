@@ -94,7 +94,7 @@ class ExportRebuildCatalogTests(unittest.TestCase):
         catalog=build_catalog([data])
         self.assertEqual(catalog["recordings"][0]["personnel"][0]["instruments"],["trumpet","flugelhorn","cornet","soprano saxophone","bass clarinet"])
 
-    def test_explicitly_uncredited_alternate_take_is_publishable_and_labeled(self):
+    def test_explicitly_uncredited_alternate_take_still_needs_personnel(self):
         data=report()
         track=data["tracks"][0]
         track.update({
@@ -105,12 +105,9 @@ class ExportRebuildCatalogTests(unittest.TestCase):
             "personnel_status":"not_separately_credited",
             "personnel_note":"No take-specific performer credits were found; no lineup inferred.",
         })
-        self.assertEqual(validate_report(data),[])
-        catalog=build_catalog([data])
-        recording=catalog["recordings"][0]
-        self.assertEqual(recording["personnel"],[])
-        self.assertEqual(recording["personnelStatus"],"not_separately_credited")
-        self.assertIn("no lineup inferred",recording["personnelNote"])
+        self.assertTrue(any("missing track-specific personnel" in x for x in validate_report(data)))
+        with self.assertRaises(ValueError):
+            build_catalog([data])
 
     def test_spoken_introduction_exports_explicit_no_composer_note(self):
         data=report()
