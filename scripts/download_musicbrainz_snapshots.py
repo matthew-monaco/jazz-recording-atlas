@@ -9,14 +9,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 from urllib.request import urlopen
 
-JSON_BASE = "https://ftp.musicbrainz.org/pub/musicbrainz/data/json-dumps/20261223-001001"
-CANONICAL_BASE = "https://ftp.musicbrainz.org/pub/musicbrainz/canonical_data/musicbrainz-canonical-dump-20261217-080003"
+JSON_INDEX = "https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/"
+CANONICAL_INDEX = "https://data.metabrainz.org/pub/musicbrainz/canonical_data/"
 JSON_ARCHIVES = {
     "release.tar.xz": "mbdump/release",
     "release-group.tar.xz": "mbdump/release-group",
@@ -71,6 +72,22 @@ def download(url: str, destination: Path, expected_sha256: str | None = None) ->
             partial.unlink(missing_ok=True)
             raise
     partial.replace(destination)
+
+
+def discover_latest_snapshots() -> tuple[str, str]:
+    """Resolve current upstream snapshots instead of freezing a stale directory name."""
+    with urlopen(JSON_INDEX + "LATEST", timeout=60) as response:
+        json_snapshot = response.read().decode("ascii").strip()
+    if not re.fullmatch(r"\\d{8}-\\d{6}", json_snapshot):
+        raise RuntimeError(f"MusicBrainz JSON LATEST contains an invalid snapshot label: {json_snapshot!r}")
+
+    with urlopen(CANONICAL_INDEX, timeout=60) as response:
+        listing = response.read().decode("utf-8", errors="replace")
+    canonical_snapshots = re.findall(r"musicbrainz-canonical-dump-(\\d{8}-\\d{6})/", listing)
+    if not canonical_snapshots:
+        raise RuntimeError("Could not discover a canonical MusicBrainz snapshot in the official index")
+    canonical_snapshot = max(canonical_snapshots)
+    return json_snapshot, canonical_snapshot
 
 
 def load_sha256sums(url: str) -> dict[str, str]:
@@ -184,31 +201,34 @@ def main() -> int:
     if not args.skip_space_check and free < MIN_FREE_BYTES:
         parser.error(f"{free / 1024**3:.1f} GiB free; at least 300 GiB is required by this conservative preflight. "
                      "Use a disk with more capacity or explicitly pass --skip-space-check.")
+    json_snapshot, canonical_snapshot = discover_latest_snapshots()
+    json_base = f"{JSON_INDEX}{json_snapshot}"
+    canonical_base = f"{CANONICAL_INDEX}musicbrainz-canonical-dump-{canonical_snapshot}"
     archive_dir = root / "archives"
-    json_dir = root / "json-20261223"
-    canonical_dir = root / "canonical-20261217"
+    json_dir = root / f"json-{json_snapshot}"
+    canonical_dir = root / f"canonical-{canonical_snapshot}"
     json_dir.mkdir(parents=True, exist_ok=True)
     canonical_dir.mkdir(parents=True, exist_ok=True)
 
-    sums = load_sha256sums(f"{JSON_BASE}/SHA256SUMS")
+    sums = load_sha256sums(f"{json_base}/SHA256SUMS")
     for filename, member in JSON_ARCHIVES.items():
         expected = sums.get(filename)
         if not expected:
             raise RuntimeError(f"SHA256SUMS does not contain {filename}")
         archive = archive_dir / filename
-        download(f"{JSON_BASE}/{filename}", archive, expected)
+        download(f"{json_base}/{filename}", archive, expected)
         extract_json(archive, member, json_dir / member, expected)
 
-    canonical_archive = archive_dir / "musicbrainz-canonical-dump-20261217-080003.tar.zst"
-    download(f"{CANONICAL_BASE}/{canonical_archive.name}", canonical_archive)
+    canonical_archive = archive_dir / f"musicbrainz-canonical-dump-{canonical_snapshot}.tar.zst"
+    download(f"{canonical_base}/{canonical_archive.name}", canonical_archive)
     canonical_archive_sha256 = sha256(canonical_archive)
     canonical = extract_canonical(canonical_archive, canonical_dir, canonical_archive_sha256)
 
     manifest = {
-        "json_snapshot": "20261223-001001",
-        "canonical_snapshot": "20261217-080003",
-        "json_base_url": JSON_BASE,
-        "canonical_base_url": CANONICAL_BASE,
+        "json_snapshot": json_snapshot,
+        "canonical_snapshot": canonical_snapshot,
+        "json_base_url": json_base,
+        "canonical_base_url": canonical_base,
         "json_archives": {
             name: {"path": str(archive_dir / name), "sha256": sums[name]}
             for name in JSON_ARCHIVES
