@@ -1,5 +1,6 @@
 import subprocess,sys,tempfile,unittest
-from pathlib import Path\nfrom scripts.run_musicbrainz_dump_ingestion import cached_stage,stage_cache
+from pathlib import Path
+from scripts.run_musicbrainz_dump_ingestion import cached_stage,stage_cache
 
 class OrchestratorCliTests(unittest.TestCase):
  def test_script_entrypoint_loads_all_pipeline_modules(self):
@@ -27,4 +28,5 @@ class OrchestratorCliTests(unittest.TestCase):
    cache=stage_cache(cachefile); source.write_text("source-v2")
    _,state=cached_stage(cachefile,cache,"stage",[source],[output],build)
    self.assertEqual(state,"rebuilt"); self.assertEqual(len(calls),3)
-\nif __name__=="__main__":unittest.main()
+
+if __name__=="__main__":unittest.main()
