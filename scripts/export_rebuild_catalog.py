@@ -222,9 +222,24 @@ def normalize_recording(track: dict[str, Any]) -> dict[str, Any]:
 
 def merge_recording(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
     for field in ("title", "compositionKey", "variantLabel", "artist", "primaryReleaseTitle",
-                  "earliestReleaseYear", "primaryReleaseDate", "recordingDate", "spotifyTrackId", "composerStatus", "composerNote", "lyricistStatus", "personnelStatus", "personnelNote"):
+                  "earliestReleaseYear", "primaryReleaseDate", "recordingDate", "spotifyTrackId"):
         if not existing.get(field) and incoming.get(field):
             existing[field] = incoming[field]
+    # Review decisions can correct stale catalogue status. Never let a previously
+    # unassigned personnel flag survive after a new, source-backed track roster.
+    if incoming.get("composerStatus") == "not_a_composition":
+        existing["composerStatus"] = incoming["composerStatus"]
+        if incoming.get("composerNote"):
+            existing["composerNote"] = incoming["composerNote"]
+    if incoming.get("lyricistStatus") in {"credited", "instrumental", "no_lyrics", "no_lyricist", "not_applicable", "confirmed_none"}:
+        existing["lyricistStatus"] = incoming["lyricistStatus"]
+    if incoming.get("personnelStatus") == "credited":
+        existing["personnelStatus"] = "credited"
+        existing.pop("personnelNote", None)
+    elif not existing.get("personnelStatus") and incoming.get("personnelStatus"):
+        existing["personnelStatus"] = incoming["personnelStatus"]
+    if incoming.get("personnelNote") and incoming.get("personnelStatus") != "credited":
+        existing["personnelNote"] = incoming["personnelNote"]
     try:
         if int(incoming.get("earliestReleaseYear") or 9999) < int(existing.get("earliestReleaseYear") or 9999):
             existing["earliestReleaseYear"] = incoming["earliestReleaseYear"]
