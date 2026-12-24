@@ -23,7 +23,7 @@ class RebuildValidationTests(unittest.TestCase):
               "spotify_track_id":"1234567890123456789012","recording_mbid":"original","lyricist_status":"instrumental"}
         bonus=dict(base,title="Flamenco Sketches (alternate take)",spotify_track_id="2234567890123456789012",
                    recording_mbid="bonus",is_bonus=True,from_release_label="from 1997 rerelease",first_appearance_year="1997")
-        report={"album":{"expected_original_tracks":1},"original_track_count":1,"tracks":[base,bonus],
+        report={"album":{"title":"Kind of Blue","artist":"Miles Davis","expected_original_tracks":1},"original_track_count":1,"tracks":[base,bonus],
                 "release_history":{"bonus_track_candidates":[{"recording_mbid":"bonus"}],"duplicate_candidates":[]}}
         self.assertEqual(validate(report),[])
     def test_expected_total_track_count_includes_bonus_tracks(self):
@@ -35,9 +35,9 @@ class RebuildValidationTests(unittest.TestCase):
              "composer":[{"name":"C","life_dates":"1900-1980"}],"duration_ms":100000,
              "personnel":[{"name":"D","life_dates":"1920-1990","instruments":["trumpet"]}],
              "lyricist_status":"instrumental"}
-        report={"album":{"expected_original_tracks":1},"tracks":[row]}
+        report={"album":{"title":"Kind of Blue","artist":"Miles Davis","expected_original_tracks":1},"tracks":[row]}
         self.assertEqual(validate(report),[])
-    def test_duplicate_spotify_id_blocks(self):
+    def test_duplicate_spotify_id_does_not_block(self):
         row={"title":"A","artist":"B","earliest_release_year":"1959","composer":[{"name":"C","life_dates":"1900-1980"}],
              "duration_ms":100000,"personnel":[{"name":"D","life_dates":"1920-1990","instruments":["trumpet"]}],
              "spotify_track_id":"1234567890123456789012"}
