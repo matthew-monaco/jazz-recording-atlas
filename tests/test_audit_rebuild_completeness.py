@@ -32,6 +32,14 @@ class CompletenessAuditTests(unittest.TestCase):
         missing = missing_requirements(report)
         self.assertEqual([x["field"] for x in missing], ["personnel_life_dates"])
 
+    def test_uncredited_bonus_take_still_requires_track_personnel(self):
+        report = base_report()
+        track = report["tracks"][0]
+        track.update({"is_bonus":True,"variant":"alternate take",
+                      "personnel":[],"personnel_status":"not_separately_credited"})
+        missing = missing_requirements(report)
+        self.assertIn("personnel", [x["field"] for x in missing])
+
     def test_personnel_instrument_is_a_separate_requirement(self):
         report = base_report()
         report["tracks"][0]["personnel"][0]["instruments"] = []
