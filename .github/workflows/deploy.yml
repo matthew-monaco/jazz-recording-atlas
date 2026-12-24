@@ -120,13 +120,24 @@ jobs:
               raise SystemExit(0)
 
           marker = json.loads(marker_path.read_text(encoding="utf-8"))
-          if marker.get("publish_to_site") and marker.get("auto_advance"):
+          dispatch_path = Path("data/rebuild/dispatch.json")
+          dispatch = json.loads(dispatch_path.read_text(encoding="utf-8")) if dispatch_path.exists() else {}
+          # A durable queue dispatch is authoritative for queue-managed work.
+          # This also repairs runs launched just before the dispatch flag was fixed.
+          queue_handoff = (
+              dispatch.get("album_id") == marker.get("album_id")
+              and bool(dispatch.get("auto_advance"))
+          )
+          should_advance = bool(marker.get("publish_to_site")) and (
+              bool(marker.get("auto_advance")) or queue_handoff
+          )
+          if should_advance:
               subprocess.run(
                   [sys.executable, "scripts/advance_rebuild_queue.py", "--album-id", marker["album_id"]],
                   check=True,
               )
           else:
-              print("Publication succeeded, but this request did not ask for queue auto-advance.")
+              print("Publication succeeded without an automatic queue handoff request.")
 
           marker_path.unlink()
           PY
