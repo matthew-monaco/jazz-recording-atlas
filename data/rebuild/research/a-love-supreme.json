@@ -387,6 +387,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "0827b81a-c1df-4601-9b63-226fd3d70feb"
+        },
+        {
+          "field": "spotify_track_id",
+          "source": "Spotify track page",
+          "url": "https://open.spotify.com/track/0CLbmkYmQIWiEwnsbOkLpd",
+          "locator": "Verified title against the four-movement Spotify studio-album listing"
         }
       ],
       "album_recording_date_lead": "October 2, 1965"
@@ -742,6 +748,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "aa31b489-5c17-47d6-8c64-715780925203"
+        },
+        {
+          "field": "spotify_track_id",
+          "source": "Spotify track page",
+          "url": "https://open.spotify.com/track/7unF2ARDGldwWxZWCmlwDM",
+          "locator": "Verified title against the four-movement Spotify studio-album listing"
         }
       ],
       "album_recording_date_lead": "October 2, 1965"
@@ -1051,6 +1063,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "15b8f95f-3501-43ff-8c7d-38fb6cd47927"
+        },
+        {
+          "field": "spotify_track_id",
+          "source": "Spotify track page",
+          "url": "https://open.spotify.com/track/0jHEixPAoSopOP75j2iTX9",
+          "locator": "Verified title against the four-movement Spotify studio-album listing"
         }
       ],
       "album_recording_date_lead": "October 2, 1965"
@@ -1380,6 +1398,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "e6fe1d4c-e542-4915-8ddd-53d0ac87c52f"
+        },
+        {
+          "field": "spotify_track_id",
+          "source": "Spotify track page",
+          "url": "https://open.spotify.com/track/5FLQmLjjeNIuC8U5mDnXC8",
+          "locator": "Verified title against the four-movement Spotify studio-album listing"
         }
       ],
       "album_recording_date_lead": "October 2, 1965"
@@ -1419,5 +1443,14 @@
   },
   "google_leads": [],
   "publication_ready": true,
-  "research_finished": "2026-12-24T00:45:03.290093+00:00"
+  "research_finished": "2026-12-24T00:45:03.290093+00:00",
+  "spotify_catalogue_checks": [
+    {
+      "checked_at": "2026-12-24",
+      "spotify_album_url": "https://open.spotify.com/album/7Eoz7hJvaX1eFkbpQxC5PA",
+      "finding": "Spotify studio album listing presents four separate movements with durations matching the four-track MusicBrainz digital release.",
+      "original_lp_note": "The original 1965 Impulse! LP combines Pursuance and Psalm as one continuous side-B track.",
+      "atlas_representation": "Four movements / four recording entries; original release identity remains the 1965 Impulse! LP."
+    }
+  ]
 }
