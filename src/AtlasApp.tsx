@@ -180,141 +180,141 @@ export default function AtlasApp() {
       {visibleAlbums.length === 0 && <p className="atlas-empty">No recordings match this search.</p>}
       {pagination("atlas-pagination-top")}
 
-      {visibleAlbums.map(({ album, visibleTracks }) => (
-        <section className="atlas-album" key={album.id}>
-          <header className="atlas-album-header">
-            <div>
-              <h2>{album.title}</h2>
-              <p><span>{album.artist}</span>
-                <span className="atlas-dot">·</span> Original release {album.originalReleaseYear || "year not found"}
-                <span className="atlas-dot">·</span> {visibleTracks.length} {visibleTracks.length === 1 ? "track" : "tracks"}</p>
-            </div>
-            {album.sourceUrl && <a className="atlas-source-link" href={album.sourceUrl} target="_blank" rel="noreferrer">Album documentation ↗</a>}
-          </header>
-          {album.displayNote && <p className="atlas-album-note">{album.displayNote}</p>}
-
-          <div className="atlas-track-list">
-            {visibleTracks.map(({ entry, recording }) => (
-              <article className="atlas-track" key={album.id + "-" + recording.id}>
-                {entry.position === album.originalTrackCount + 1 && !query && !activeFilter &&
-                  <div className="atlas-additions-divider">Additional recordings on later editions</div>}
-                <div className="atlas-track-heading">
-                  <span className="atlas-track-number">{entry.position}.</span>
-                  <div className="atlas-track-title-wrap">
-                    <FilterLink label={recording.title} kind="song"
-                      value={recording.compositionKey || recording.title} onFilter={setFilter} />
-                    {entry.isBonus && entry.fromReleaseLabel && <span className="atlas-edition-bubble">{entry.fromReleaseLabel}</span>}
-                    {entry.flags?.map((flag) => <span className="atlas-flag-bubble" key={flag}>{flagLabel(flag)}</span>)}
-                  </div>
-                  <button className="atlas-play" type="button" onClick={() => setPlayer(recording)}
-                    aria-label={"Play " + recording.title + " in the embedded player"}>
-                    <span aria-hidden="true">▶</span> Play
-                  </button>
-                </div>
-
-                <div className="atlas-metadata-grid">
-                  <div className="atlas-field"><span className="atlas-field-label">Artist</span><div className="atlas-field-value">
-                    <FilterLink label={recording.artist} kind="artist" value={recording.artist} onFilter={setFilter} />
-                  </div></div>
-                  <div className="atlas-field"><span className="atlas-field-label">Album and release year</span>
-                    <div className="atlas-field-value"><FilterLink label={recording.primaryReleaseTitle} kind="primaryAlbum" value={recording.primaryReleaseTitle} onFilter={setFilter} />, <FilterLink label={recording.earliestReleaseYear} kind="releaseYear" value={recording.earliestReleaseYear} onFilter={setFilter} /></div></div>
-                  <div className="atlas-field"><span className="atlas-field-label">Composer</span><div className="atlas-field-value">
-                    {peopleList(recording.composer).length ? peopleList(recording.composer).map((person, i) => <span key={person.name + "-" + i}>{i > 0 && ", "}
-                      <FilterLink label={formatPerson(person)} kind="composer" value={person.name} onFilter={setFilter} /></span>)
-                      : <span className="atlas-muted">{recording.composerNote || "not found yet"}</span>}
-                  </div></div>
-                  <div className="atlas-field"><span className="atlas-field-label">Lyricist</span><div className="atlas-field-value">
-                    {peopleList(recording.lyricist).length ? peopleList(recording.lyricist).map((person, i) =>
-                      <span key={person.name + "-" + i}>{i > 0 && ", "}
-                        <FilterLink label={formatPerson(person)} kind="lyricist" value={person.name} onFilter={setFilter} /></span>)
-                      : <span className="atlas-muted">—</span>}
-                  </div></div>
-                  <div className="atlas-field"><span className="atlas-field-label">Duration</span>
-                    <div className="atlas-field-value atlas-tabular"><FilterLink label={formatDuration(recording.durationMs)} kind="duration" value={String(recording.durationMs)} onFilter={setFilter} /></div></div>
-                  <div className="atlas-field atlas-personnel"><span className="atlas-field-label">Personnel</span><div className="atlas-field-value atlas-personnel-groups">
-                    {peopleList(recording.personnel).length ? (() => {
-                      const groups = new Map<string, { label: string; order: number; people: Person[] }>();
-                      const classify = (raw: string): [string, number] => {
-                        const value = raw.toLocaleLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
-                        if (/bass clarinet/.test(value)) return ["Bass clarinet", 2];
-                        if (/\bflute\b|piccolo/.test(value)) return ["Flute", 0];
-                        if (/\bclarinet\b/.test(value)) return ["Clarinet", 1];
-                        if (/soprano sax/.test(value)) return ["Soprano saxophone", 3];
-                        if (/alto sax/.test(value)) return ["Alto saxophone", 4];
-                        if (/tenor sax/.test(value)) return ["Tenor saxophone", 5];
-                        if (/baritone sax/.test(value)) return ["Baritone saxophone", 6];
-                        if (/french horn|\bhorn\b/.test(value)) return ["French horn", 7];
-                        if (/trumpet|cornet|flugelhorn/.test(value)) return ["Trumpet", 8];
-                        if (/trombone/.test(value)) return ["Trombone", 9];
-                        if (/\btuba\b/.test(value)) return ["Tuba", 10];
-                        if (/\bpiano\b/.test(value)) return ["Piano", 11];
-                        if (/keyboard|organ|harpsichord|celesta|synthesizer|clavinet|electric piano/.test(value)) return ["Other keyboard", 12];
-                        if (/guitar/.test(value)) return ["Guitar", 13];
-                        if (/bass/.test(value)) return ["Bass", 14];
-                        if (/\bdrums?\b/.test(value)) return ["Drums", 15];
-                        if (/percussion|vibraphone|marimba|xylophone|conga|bongo|timpani/.test(value)) return ["Other percussion", 16];
-                        return [raw.trim() || "Unspecified", 17];
-                      };
-                      for (const person of peopleList(recording.personnel)) {
-                        const instruments = instrumentNames(person.instruments);
-                        for (const instrument of instruments.length ? instruments : ["Unspecified"]) {
-                          const [label, order] = classify(instrument);
-                          const group = groups.get(label) ?? { label, order, people: [] };
-                          if (!group.people.some((item) => item.name === person.name)) group.people.push(person);
-                          groups.set(label, group);
-                        }
-                      }
-                      return [...groups.values()].sort((a, b) => a.order - b.order || a.label.localeCompare(b.label)).map((group) =>
-                        <div className="atlas-personnel-row" key={group.label}>
-                          <span className="atlas-instrument-name">{group.label}</span>
-                          <div className="atlas-personnel-names">{group.people.map((person, index) =>
-                            <div key={person.name + "-" + index}>
-                              <FilterLink label={formatPerson(person)} kind="person" value={person.name} onFilter={setFilter} />
-                              {instrumentNames(person.instruments).length > 1 && <span className="atlas-person-extra"> · {instrumentNames(person.instruments).filter((instrument) => classify(instrument)[0] !== group.label).join(", ")}</span>}
-                            </div>)}</div>
-                        </div>);
-                    })() : <span className="atlas-muted">{recording.personnelStatus === "not_separately_credited" ? (recording.personnelNote || "No separate personnel credits listed") : "not found yet"}</span>}
-                  </div></div>
-                  <div className="atlas-field"><span className="atlas-field-label">Recording date</span>
-                    <div className="atlas-field-value"><FilterLink label={recording.recordingDate || "not found yet"} kind="recordingDate" value={recording.recordingDate || "not found yet"} onFilter={setFilter} /></div></div>
-                </div>
-
-                <details className="atlas-more">
-                  <summary>More metadata</summary>
-                  <div className="atlas-more-grid">
-                    <section><h3>Also appears on</h3>
-                      {recording.releaseAppearances.length ? <ul>{recording.releaseAppearances.map((appearance, i) =>
-                        <li key={appearance.title + "-" + appearance.year + "-" + i}>
-                          <FilterLink label={appearance.title + ", " + appearance.year} kind="appearance" value={appearance.title + ", " + appearance.year} onFilter={setFilter} />
-                          {appearance.format ? " · " + appearance.format : ""}</li>)}</ul>
-                        : <p className="atlas-muted">No additional release appearances found.</p>}
-                    </section>
-                    <section><h3>Producer / label</h3>
-                      <p>{displayCredit(recording.producer)
-                        ? <FilterLink label={displayCredit(recording.producer)} kind="producer" value={displayCredit(recording.producer)} onFilter={setFilter} />
-                        : "No producer credit collected."}</p>
-                      <p>{displayCredit(recording.label)
-                        ? <FilterLink label={displayCredit(recording.label)} kind="label" value={displayCredit(recording.label)} onFilter={setFilter} />
-                        : "No label credit collected."}</p>
-                    </section>
-                    <section><h3>Other</h3>
-                      {recording.variantLabel && <p>Version: {recording.variantLabel}</p>}
-                      {recording.isrcs && recording.isrcs.length > 0 && <p>ISRC: {recording.isrcs.join(", ")}</p>}
-                      <p>Recording MBID: <code>{recording.id}</code></p>
-                      {recording.sources && recording.sources.length > 0 && <ul className="atlas-sources">
-                        {recording.sources.map((source, i) => <li key={String(source.field) + "-" + i}>
-                          <span>{source.field}: {source.source}{source.locator ? " — " + source.locator : ""}</span>
-                          {source.url && <a href={source.url} target="_blank" rel="noreferrer">source ↗</a>}
-                        </li>)}
-                      </ul>}
-                    </section>
-                  </div>
-                </details>
-              </article>
-            ))}
+      <div className="atlas-table-scroll">
+        <div className="atlas-table">
+          <div className="atlas-column-header" role="row">
+            <div>TRACK NAME</div><div>ARTIST</div><div>ALBUM AND RELEASE YEAR</div>
+            <div>COMPOSER</div><div>LYRICIST</div><div>RECORDING DATE</div><div aria-label="Playback"></div>
           </div>
-        </section>
-      ))}
+          {visibleAlbums.map(({ album, visibleTracks }) => (
+            <section className="atlas-album" key={album.id}>
+              {album.displayNote && <p className="atlas-album-note">{album.displayNote}</p>}
+              <div className="atlas-track-list">
+                {visibleTracks.map(({ entry, recording }) => (
+                  <article className="atlas-track" key={album.id + "-" + recording.id}>
+                    {entry.position === album.originalTrackCount + 1 && !query && !activeFilter &&
+                      <div className="atlas-additions-divider">Additional recordings on later editions</div>}
+                    <div className="atlas-track-row">
+                      <div className="atlas-track-main">
+                        <div className="atlas-track-heading">
+                          <span className="atlas-track-number">{entry.position}.</span>
+                          <div className="atlas-track-title-wrap">
+                            <FilterLink label={recording.title} kind="song"
+                              value={recording.compositionKey || recording.title} onFilter={setFilter} />
+                            {entry.isBonus && entry.fromReleaseLabel && <span className="atlas-edition-bubble">{entry.fromReleaseLabel}</span>}
+                            {entry.flags?.map((flag) => <span className="atlas-flag-bubble" key={flag}>{flagLabel(flag)}</span>)}
+                          </div>
+                        </div>
+                        <div className="atlas-personnel-groups">
+                          {peopleList(recording.personnel).length ? (() => {
+                            const groups = new Map<string, { label: string; order: number; people: Person[] }>();
+                            const classify = (raw: string): [string, number] => {
+                              const value = raw.toLocaleLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+                              if (/bass clarinet/.test(value)) return ["Bass clarinet", 2];
+                              if (/\bflute\b|piccolo/.test(value)) return ["Flute", 0];
+                              if (/\bclarinet\b/.test(value)) return ["Clarinet", 1];
+                              if (/soprano sax/.test(value)) return ["Soprano saxophone", 3];
+                              if (/alto sax/.test(value)) return ["Alto saxophone", 4];
+                              if (/tenor sax/.test(value)) return ["Tenor saxophone", 5];
+                              if (/baritone sax/.test(value)) return ["Baritone saxophone", 6];
+                              if (/french horn|\bhorn\b/.test(value)) return ["French horn", 7];
+                              if (/trumpet|cornet|flugelhorn/.test(value)) return ["Trumpet", 8];
+                              if (/trombone/.test(value)) return ["Trombone", 9];
+                              if (/\btuba\b/.test(value)) return ["Tuba", 10];
+                              if (/\bpiano\b/.test(value) && !/electric piano/.test(value)) return ["Piano", 11];
+                              if (/keyboard|organ|harpsichord|celesta|synthesizer|clavinet|electric piano/.test(value)) return ["Other keyboard", 12];
+                              if (/guitar/.test(value)) return ["Guitar", 13];
+                              if (/bass/.test(value)) return ["Bass", 14];
+                              if (/\bdrums?\b/.test(value)) return ["Drums", 15];
+                              if (/percussion|vibraphone|marimba|xylophone|conga|bongo|timpani/.test(value)) return ["Other percussion", 16];
+                              return [raw.trim() || "Unspecified", 17];
+                            };
+                            for (const person of peopleList(recording.personnel)) {
+                              const instruments = instrumentNames(person.instruments);
+                              for (const instrument of instruments.length ? instruments : ["Unspecified"]) {
+                                const [label, order] = classify(instrument);
+                                const group = groups.get(label) ?? { label, order, people: [] };
+                                if (!group.people.some((item) => item.name === person.name)) group.people.push(person);
+                                groups.set(label, group);
+                              }
+                            }
+                            return [...groups.values()].sort((a, b) => a.order - b.order || a.label.localeCompare(b.label)).map((group) =>
+                              <div className="atlas-personnel-row" key={group.label}>
+                                <span className="atlas-instrument-name">{group.label}</span>
+                                <div className="atlas-personnel-names">{group.people.map((person, index) =>
+                                  <div key={person.name + "-" + index}>
+                                    <FilterLink label={formatPerson(person)} kind="person" value={person.name} onFilter={setFilter} />
+                                    {instrumentNames(person.instruments).length > 1 && <span className="atlas-person-extra"> · {instrumentNames(person.instruments).filter((instrument) => classify(instrument)[0] !== group.label).join(", ")}</span>}
+                                  </div>)}</div>
+                              </div>);
+                          })() : <span className="atlas-muted">{recording.personnelStatus === "not_separately_credited" ? (recording.personnelNote || "No separate personnel credits listed") : "not found yet"}</span>}
+                        </div>
+                      </div>
+                      <div className="atlas-table-cell">
+                        <FilterLink label={recording.artist} kind="artist" value={recording.artist} onFilter={setFilter} />
+                      </div>
+                      <div className="atlas-table-cell">
+                        <FilterLink label={recording.primaryReleaseTitle} kind="primaryAlbum" value={recording.primaryReleaseTitle} onFilter={setFilter} />
+                        <span className="atlas-release-year"> · <FilterLink label={recording.earliestReleaseYear} kind="releaseYear" value={recording.earliestReleaseYear} onFilter={setFilter} /></span>
+                      </div>
+                      <div className="atlas-table-cell">
+                        {peopleList(recording.composer).length ? peopleList(recording.composer).map((person, i) => <span className="atlas-credit-person" key={person.name + "-" + i}>
+                          {i > 0 && ", "}<FilterLink label={formatPerson(person)} kind="composer" value={person.name} onFilter={setFilter} /></span>)
+                          : <span className="atlas-muted">{recording.composerNote || "not found yet"}</span>}
+                      </div>
+                      <div className="atlas-table-cell">
+                        {peopleList(recording.lyricist).length ? peopleList(recording.lyricist).map((person, i) => <span className="atlas-credit-person" key={person.name + "-" + i}>
+                          {i > 0 && ", "}<FilterLink label={formatPerson(person)} kind="lyricist" value={person.name} onFilter={setFilter} /></span>)
+                          : <span className="atlas-muted">—</span>}
+                      </div>
+                      <div className="atlas-table-cell">
+                        <FilterLink label={recording.recordingDate || "not found yet"} kind="recordingDate" value={recording.recordingDate || "not found yet"} onFilter={setFilter} />
+                      </div>
+                      <div className="atlas-table-play">
+                        <button className="atlas-play" type="button" onClick={() => setPlayer(recording)}
+                          aria-label={"Play " + recording.title + " in the embedded player"}>
+                          <span aria-hidden="true">▶</span> Play
+                        </button>
+                      </div>
+                    </div>
+                    <details className="atlas-more">
+                      <summary>More metadata</summary>
+                      <div className="atlas-more-grid">
+                        <section><h3>Also appears on</h3>
+                          {recording.releaseAppearances.length ? <ul>{recording.releaseAppearances.map((appearance, i) =>
+                            <li key={appearance.title + "-" + appearance.year + "-" + i}>
+                              <FilterLink label={appearance.title + ", " + appearance.year} kind="appearance" value={appearance.title + ", " + appearance.year} onFilter={setFilter} />
+                              {appearance.format ? " · " + appearance.format : ""}</li>)}</ul>
+                            : <p className="atlas-muted">No additional release appearances found.</p>}
+                        </section>
+                        <section><h3>Producer / label</h3>
+                          <p>{displayCredit(recording.producer)
+                            ? <FilterLink label={displayCredit(recording.producer)} kind="producer" value={displayCredit(recording.producer)} onFilter={setFilter} />
+                            : "No producer credit collected."}</p>
+                          <p>{displayCredit(recording.label)
+                            ? <FilterLink label={displayCredit(recording.label)} kind="label" value={displayCredit(recording.label)} onFilter={setFilter} />
+                            : "No label credit collected."}</p>
+                        </section>
+                        <section><h3>Other</h3>
+                          {recording.variantLabel && <p>Version: {recording.variantLabel}</p>}
+                          {recording.isrcs && recording.isrcs.length > 0 && <p>ISRC: {recording.isrcs.join(", ")}</p>}
+                          <p>Recording MBID: <code>{recording.id}</code></p>
+                          {recording.sources && recording.sources.length > 0 && <ul className="atlas-sources">
+                            {recording.sources.map((source, i) => <li key={String(source.field) + "-" + i}>
+                              <span>{source.field}: {source.source}{source.locator ? " — " + source.locator : ""}</span>
+                              {source.url && <a href={source.url} target="_blank" rel="noreferrer">source ↗</a>}
+                            </li>)}
+                          </ul>}
+                        </section>
+                      </div>
+                    </details>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
 
       {pagination("atlas-pagination-bottom")}
       <footer className="atlas-footer">
