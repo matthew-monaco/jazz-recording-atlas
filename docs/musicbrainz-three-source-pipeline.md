@@ -29,3 +29,9 @@ The orchestrator keeps `stage-cache.json` in the work directory. Each stage is k
 The entity graph importer builds replacement tables separately and swaps them into place only after every supplied entity dump has been read successfully. This removes stale entities and relationships from the prior snapshot instead of silently accumulating records across dump dates. The swap is transactional. Release and entity JSONL readers support plain text, gzip, xz and zstd inputs (xz/zstd require their command-line decompressors).
 
 The cache is a performance optimization, not a source of truth. Keep each work directory associated with one explicit snapshot set; preserve the source dump files and the generated ingestion manifest. To force a complete rebuild, remove `stage-cache.json` (the derived databases and output files can also be removed). Never mix entity files from different dump dates in one invocation.
+
+## Album-family review output
+
+The final review artifact is now `album-families-review.jsonl`: one JSON object per exact MusicBrainz release-group ID. Each family contains its release editions, with the original disc and track structures retained inside each edition. A release without a release-group ID remains a singleton family keyed by its release MBID. Title/artist similarity is not used to merge families.
+
+The optional PostgreSQL parity audit remains at the release-edition level, before family assembly, so each edition can be reconciled independently. The family output then nests those audited edition records. A canonical representative release is exposed only as a candidate when all editions agree on one candidate ID; it is never used to replace edition IDs or collapse tracklists.
