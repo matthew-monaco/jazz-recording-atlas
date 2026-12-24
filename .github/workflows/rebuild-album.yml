@@ -162,6 +162,7 @@ jobs:
           ALBUM_ID: ${{ steps.request.outputs.album_id }}
           RESEARCH_RUN_ID: ${{ github.run_id }}
           VALIDATION_OUTCOME: ${{ steps.validate.outcome }}
+          AUTO_ADVANCE: ${{ steps.request.outputs.auto_advance }}
           GH_TOKEN: ${{ github.token }}
         run: |
           FAILURE_STAGE="$(python - <<'PY'
@@ -190,11 +191,11 @@ jobs:
             git commit -m "Preserve failed album and advance rebuild queue"
             if git push origin "HEAD:main"; then
               NEXT_ALBUM_ID="$(python -c 'import json; from pathlib import Path; p=Path("data/rebuild/dispatch.json"); print(json.loads(p.read_text())["album_id"] if p.exists() else "")')"
-              if [ -n "$NEXT_ALBUM_ID" ]; then
+              if [ "$AUTO_ADVANCE" = "true" ] && [ -n "$NEXT_ALBUM_ID" ]; then
                 gh workflow run rebuild-album.yml --ref main -f album_id="$NEXT_ALBUM_ID" -f auto_advance=true -f publish_to_site=true
                 echo "Explicitly dispatched next album: $NEXT_ALBUM_ID"
               else
-                echo "No configured next album; queue remains stopped."
+                echo "Automatic advance disabled or no configured next album; queue remains stopped."
               fi
               exit 0
             fi
