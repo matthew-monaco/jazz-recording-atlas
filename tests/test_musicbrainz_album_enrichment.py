@@ -110,7 +110,14 @@ class AlbumEnrichmentTests(unittest.TestCase):
             self.assertEqual(stats["albums_enriched"], 1)
             self.assertEqual(len(track["work_candidates"]), 1)
             self.assertEqual(track["work_candidates"][0]["work_mbid"], work_id)
-            self.assertEqual(track["work_candidates"][0]["recording_work_relationship_claims"][0]["source"], "recording_entity_dump")
+            work_claims = track["work_candidates"][0]["recording_work_relationship_claims"]
+            self.assertEqual(len(work_claims), 1)
+            self.assertEqual(work_claims[0]["source"], "recording_entity_relationship")
+            self.assertEqual(len(work_claims[0]["corroborating_sources"]), 2)
+            self.assertEqual(
+                {source["source"] for source in work_claims[0]["corroborating_sources"]},
+                {"recording_entity_relationship", "work_entity_reverse_relationship"},
+            )
             self.assertEqual(track["recording_length_ms"], 210000)
             composer_claim = track["work_candidates"][0]["artist_relationship_claims"][0]
             self.assertEqual(composer_claim["artist_entity"]["life_span"]["begin"], "1900")
