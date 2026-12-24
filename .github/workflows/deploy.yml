@@ -149,7 +149,7 @@ jobs:
           done
           echo "Could not commit queue advancement after live deployment."
           exit 1
-      - name: Pause queue after failed research; preserve album for retry
+      - name: Pause queue after failed research or publication; preserve album for retry
         if: github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'cancelled' || (github.event.workflow_run.conclusion == 'success' && failure())) && steps.queue.outputs.paused != 'true'
         env:
           RESEARCH_RUN_ID: ${{ github.event.workflow_run.id }}
@@ -168,10 +168,10 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             if [ "$RESEARCH_CONCLUSION" = "success" ]; then FAILURE_STAGE=publication; else FAILURE_STAGE=research; fi
-          python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID" --failure-stage "$FAILURE_STAGE"
+            python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID" --failure-stage "$FAILURE_STAGE"
             git add -A data/rebuild/
             git diff --cached --quiet && exit 0
-            git commit -m "Pause queue after failed album research"
+            git commit -m "Pause queue after failed album pipeline"
             if git push origin "HEAD:main"; then
               exit 0
             fi
