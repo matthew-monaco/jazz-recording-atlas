@@ -1,12 +1,13 @@
 {
   "version": 1,
   "album_id": "waltz-for-debby",
-  "album_fingerprint": "fb6ba0a8db6e3e4eacc1b57bda5140a444351f8b53e62cd91b3881485f2dff10",
+  "album_fingerprint": "09069ce91ff7d49fc0e4ef4f79c5fd435731699a1c4cdf41dbf9ec4f6d18dd1b",
   "status": "research_complete",
   "completed_stages": [
     "edition_history",
     "secondary_enrichment",
     "person_enrichment",
+    "spotify_matching",
     "research_complete"
   ],
   "stage": "research_complete",
@@ -22,6 +23,44 @@
       "source_urls": [
         "https://musicbrainz.org/release-group/392e7fcf-5ae9-37f6-b8c9-57901cfbee1f",
         "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617"
+      ],
+      "spotify_track_id_overrides": [
+        {
+          "recording_mbid": "d29cffa0-b765-4ff3-85a5-95aa22ee58c4",
+          "spotify_track_id": "6J973mNweqCDzoGfl2v8SA",
+          "source_url": "https://open.spotify.com/track/6J973mNweqCDzoGfl2v8SA",
+          "source_locator": "Exact OJC Remaster album track 1, My Foolish Heart, 4:57; Spotify track page title/artist verified."
+        },
+        {
+          "recording_mbid": "404c2404-588f-4afa-b6e9-1ddb43d12314",
+          "spotify_track_id": "49H4LDNFE5BU7ZMIg8UsZy",
+          "source_url": "https://open.spotify.com/track/49H4LDNFE5BU7ZMIg8UsZy",
+          "source_locator": "Spotify artist track listing links this exact Bill Evans Trio title, Waltz for Debby (Take 2) - Live; matches OJC Remaster album track 2 and 7:00 duration."
+        },
+        {
+          "recording_mbid": "51cf9acb-a0bf-4484-897e-921f311f596e",
+          "spotify_track_id": "5nDOHSm7jxDU1U9kFKVruH",
+          "source_url": "https://open.spotify.com/track/5nDOHSm7jxDU1U9kFKVruH",
+          "source_locator": "Spotify artist track listing links this exact Bill Evans Trio title, Detour Ahead (take 2); matches OJC Remaster album track 3 and 7:36 duration."
+        },
+        {
+          "recording_mbid": "c5582512-4095-4607-ab96-32bdd9e6e358",
+          "spotify_track_id": "2u6gOYRHuN06LMQDHTwUrl",
+          "source_url": "https://open.spotify.com/track/2u6gOYRHuN06LMQDHTwUrl",
+          "source_locator": "Spotify artist track listing links this exact Bill Evans Trio title, My Romance (take 1); matches OJC Remaster album track 4 and 7:11 duration."
+        },
+        {
+          "recording_mbid": "93a7b6c4-d99e-420e-8db3-5fef41a85ffb",
+          "spotify_track_id": "0oEIrVWpLj01XtFtDitQyR",
+          "source_url": "https://open.spotify.com/track/0oEIrVWpLj01XtFtDitQyR",
+          "source_locator": "Spotify artist track listing links Bill Evans Trio, Some Other Time; matches OJC Remaster album track 5 and 4:59 duration."
+        },
+        {
+          "recording_mbid": "51316743-dc98-43c1-af77-e722fa1aa7db",
+          "spotify_track_id": "1FSf2JmNY7qCq5GK8ZB67w",
+          "source_url": "https://open.spotify.com/track/1FSf2JmNY7qCq5GK8ZB67w",
+          "source_locator": "Spotify artist track listing links Bill Evans Trio, Milestones; matches OJC Remaster album track 6 and 6:32 duration."
+        }
       ]
     },
     "musicbrainz_release_id": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
@@ -32,7 +71,7 @@
       "artist": "Bill Evans Trio",
       "release_group_id": "392e7fcf-5ae9-37f6-b8c9-57901cfbee1f"
     },
-    "research_started": "2026-12-24T00:47:13.294543+00:00",
+    "research_started": "2026-12-24T03:44:50.539698+00:00",
     "tracks": [
       {
         "title": "My Foolish Heart",
@@ -121,7 +160,7 @@
           "USF186100091",
           "USFI86100091"
         ],
-        "spotify_track_id": null,
+        "spotify_track_id": "6J973mNweqCDzoGfl2v8SA",
         "release_appearances": [
           {
             "title": "Waltz for Debby",
@@ -396,14 +435,20 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "d29cffa0-b765-4ff3-85a5-95aa22ee58c4"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify track page",
+            "url": "https://open.spotify.com/track/6J973mNweqCDzoGfl2v8SA",
+            "locator": "Exact OJC Remaster album track 1, My Foolish Heart, 4:57; Spotify track page title/artist verified."
           }
         ],
+        "personnel_status": "credited",
         "spotify_search": {
           "strategy": "hierarchical",
           "status": "not_run",
           "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
         },
-        "personnel_status": "credited",
         "spotify_external_matches": [
           {
             "provider": "sonovault",
@@ -500,7 +545,7 @@
           }
         ],
         "isrcs": [],
-        "spotify_track_id": null,
+        "spotify_track_id": "49H4LDNFE5BU7ZMIg8UsZy",
         "release_appearances": [
           {
             "title": "Waltz for Debby",
@@ -639,14 +684,20 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "404c2404-588f-4afa-b6e9-1ddb43d12314"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify track page",
+            "url": "https://open.spotify.com/track/49H4LDNFE5BU7ZMIg8UsZy",
+            "locator": "Spotify artist track listing links this exact Bill Evans Trio title, Waltz for Debby (Take 2) - Live; matches OJC Remaster album track 2 and 7:00 duration."
           }
         ],
+        "personnel_status": "credited",
         "spotify_search": {
           "strategy": "hierarchical",
           "status": "not_run",
           "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
         },
-        "personnel_status": "credited",
         "spotify_external_matches": [
           {
             "provider": "sonovault",
@@ -760,7 +811,7 @@
           }
         ],
         "isrcs": [],
-        "spotify_track_id": null,
+        "spotify_track_id": "5nDOHSm7jxDU1U9kFKVruH",
         "release_appearances": [
           {
             "title": "Waltz for Debby",
@@ -899,14 +950,20 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "51cf9acb-a0bf-4484-897e-921f311f596e"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify track page",
+            "url": "https://open.spotify.com/track/5nDOHSm7jxDU1U9kFKVruH",
+            "locator": "Spotify artist track listing links this exact Bill Evans Trio title, Detour Ahead (take 2); matches OJC Remaster album track 3 and 7:36 duration."
           }
         ],
+        "personnel_status": "credited",
         "spotify_search": {
           "strategy": "hierarchical",
           "status": "not_run",
           "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
         },
-        "personnel_status": "credited",
         "spotify_external_matches": [
           {
             "provider": "sonovault",
@@ -1012,7 +1069,7 @@
           }
         ],
         "isrcs": [],
-        "spotify_track_id": null,
+        "spotify_track_id": "2u6gOYRHuN06LMQDHTwUrl",
         "release_appearances": [
           {
             "title": "Waltz for Debby",
@@ -1163,14 +1220,20 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "c5582512-4095-4607-ab96-32bdd9e6e358"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify track page",
+            "url": "https://open.spotify.com/track/2u6gOYRHuN06LMQDHTwUrl",
+            "locator": "Spotify artist track listing links this exact Bill Evans Trio title, My Romance (take 1); matches OJC Remaster album track 4 and 7:11 duration."
           }
         ],
+        "personnel_status": "credited",
         "spotify_search": {
           "strategy": "hierarchical",
           "status": "not_run",
           "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
         },
-        "personnel_status": "credited",
         "spotify_external_matches": [
           {
             "provider": "sonovault",
@@ -1289,7 +1352,7 @@
           "USCHR1349182",
           "USF188400002"
         ],
-        "spotify_track_id": null,
+        "spotify_track_id": "0oEIrVWpLj01XtFtDitQyR",
         "release_appearances": [
           {
             "title": "Waltz for Debby",
@@ -1544,14 +1607,20 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "93a7b6c4-d99e-420e-8db3-5fef41a85ffb"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify track page",
+            "url": "https://open.spotify.com/track/0oEIrVWpLj01XtFtDitQyR",
+            "locator": "Spotify artist track listing links Bill Evans Trio, Some Other Time; matches OJC Remaster album track 5 and 4:59 duration."
           }
         ],
+        "personnel_status": "credited",
         "spotify_search": {
           "strategy": "hierarchical",
           "status": "not_run",
           "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
         },
-        "personnel_status": "credited",
         "spotify_external_matches": [
           {
             "provider": "sonovault",
@@ -1653,7 +1722,7 @@
           "USF186100094",
           "USFI86100096"
         ],
-        "spotify_track_id": null,
+        "spotify_track_id": "1FSf2JmNY7qCq5GK8ZB67w",
         "release_appearances": [
           {
             "title": "Waltz for Debby",
@@ -1922,14 +1991,20 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "51316743-dc98-43c1-af77-e722fa1aa7db"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify track page",
+            "url": "https://open.spotify.com/track/1FSf2JmNY7qCq5GK8ZB67w",
+            "locator": "Spotify artist track listing links Bill Evans Trio, Milestones; matches OJC Remaster album track 6 and 6:32 duration."
           }
         ],
+        "personnel_status": "credited",
         "spotify_search": {
           "strategy": "hierarchical",
           "status": "not_run",
           "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
         },
-        "personnel_status": "credited",
         "spotify_external_matches": [
           {
             "provider": "sonovault",
@@ -1975,7 +2050,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
         "note": null,
-        "checked_at": "2026-12-24T00:47:52.939052+00:00"
+        "checked_at": "2026-12-24T03:45:08.545689+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -1983,63 +2058,15 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/b866e6df-abc3-48cd-9ecd-62acf6da47de",
         "note": null,
-        "checked_at": "2026-12-24T00:47:55.469149+00:00"
+        "checked_at": "2026-12-24T03:45:10.223615+00:00"
       },
       {
         "source": "Spotify Web API album lookup",
         "field": "spotify_track_id",
         "outcome": "rate_limited",
         "url": "https://api.spotify.com/v1/search",
-        "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=10936s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
-        "checked_at": "2026-12-24T00:47:55.718487+00:00"
-      },
-      {
-        "source": "MusicBrainz URL relationships",
-        "field": "spotify_track_id",
-        "outcome": "no Spotify album URL relationship",
-        "url": "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
-        "note": null,
-        "checked_at": "2026-12-24T03:22:09.837568+00:00"
-      },
-      {
-        "source": "MusicBrainz URL relationships",
-        "field": "spotify_track_id",
-        "outcome": "no Spotify album URL relationship",
-        "url": "https://musicbrainz.org/release/b866e6df-abc3-48cd-9ecd-62acf6da47de",
-        "note": null,
-        "checked_at": "2026-12-24T03:22:11.209932+00:00"
-      },
-      {
-        "source": "Spotify Web API album lookup",
-        "field": "spotify_track_id",
-        "outcome": "rate_limited",
-        "url": "https://api.spotify.com/v1/search",
-        "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=1680s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
-        "checked_at": "2026-12-24T03:22:11.494394+00:00"
-      },
-      {
-        "source": "MusicBrainz URL relationships",
-        "field": "spotify_track_id",
-        "outcome": "no Spotify album URL relationship",
-        "url": "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
-        "note": null,
-        "checked_at": "2026-12-24T03:43:12.102279+00:00"
-      },
-      {
-        "source": "MusicBrainz URL relationships",
-        "field": "spotify_track_id",
-        "outcome": "no Spotify album URL relationship",
-        "url": "https://musicbrainz.org/release/b866e6df-abc3-48cd-9ecd-62acf6da47de",
-        "note": null,
-        "checked_at": "2026-12-24T03:43:13.544680+00:00"
-      },
-      {
-        "source": "Spotify Web API album lookup",
-        "field": "spotify_track_id",
-        "outcome": "rate_limited",
-        "url": "https://api.spotify.com/v1/search",
-        "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=418s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
-        "checked_at": "2026-12-24T03:43:13.798707+00:00"
+        "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=301s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
+        "checked_at": "2026-12-24T03:45:10.464265+00:00"
       },
       {
         "source": "Spotify cross-catalogue sonovault",
@@ -2047,7 +2074,7 @@
         "outcome": "not_configured",
         "url": "https://api.sonovault.now/v1/tracks/links",
         "note": "{\"provider\": \"sonovault\", \"status\": \"not_configured\"}",
-        "checked_at": "2026-12-24T03:43:13.799276+00:00"
+        "checked_at": "2026-12-24T03:45:10.464942+00:00"
       },
       {
         "source": "Spotify cross-catalogue musicfetch",
@@ -2055,7 +2082,7 @@
         "outcome": "not_configured",
         "url": "https://api.musicfetch.io/isrc",
         "note": "{\"provider\": \"musicfetch\", \"status\": \"not_configured\"}",
-        "checked_at": "2026-12-24T03:43:13.799287+00:00"
+        "checked_at": "2026-12-24T03:45:10.464957+00:00"
       },
       {
         "source": "Spotify cross-catalogue sonovault",
@@ -2063,7 +2090,7 @@
         "outcome": "not_configured",
         "url": "https://api.sonovault.now/v1/tracks/links",
         "note": "{\"provider\": \"sonovault\", \"status\": \"not_configured\"}",
-        "checked_at": "2026-12-24T03:43:13.803354+00:00"
+        "checked_at": "2026-12-24T03:45:10.469821+00:00"
       },
       {
         "source": "Spotify cross-catalogue musicfetch",
@@ -2071,7 +2098,7 @@
         "outcome": "not_configured",
         "url": "https://api.musicfetch.io/isrc",
         "note": "{\"provider\": \"musicfetch\", \"status\": \"not_configured\"}",
-        "checked_at": "2026-12-24T03:43:13.803386+00:00"
+        "checked_at": "2026-12-24T03:45:10.469834+00:00"
       },
       {
         "source": "Spotify cross-catalogue sonovault",
@@ -2079,7 +2106,7 @@
         "outcome": "not_configured",
         "url": "https://api.sonovault.now/v1/tracks/links",
         "note": "{\"provider\": \"sonovault\", \"status\": \"not_configured\"}",
-        "checked_at": "2026-12-24T03:43:13.806923+00:00"
+        "checked_at": "2026-12-24T03:45:10.474461+00:00"
       },
       {
         "source": "Spotify cross-catalogue musicfetch",
@@ -2087,7 +2114,7 @@
         "outcome": "not_configured",
         "url": "https://api.musicfetch.io/isrc",
         "note": "{\"provider\": \"musicfetch\", \"status\": \"not_configured\"}",
-        "checked_at": "2026-12-24T03:43:13.806934+00:00"
+        "checked_at": "2026-12-24T03:45:10.474474+00:00"
       },
       {
         "source": "Spotify cross-catalogue sonovault",
@@ -2095,7 +2122,7 @@
         "outcome": "not_configured",
         "url": "https://api.sonovault.now/v1/tracks/links",
         "note": "{\"provider\": \"sonovault\", \"status\": \"not_configured\"}",
-        "checked_at": "2026-12-24T03:43:13.924768+00:00"
+        "checked_at": "2026-12-24T03:45:10.479052+00:00"
       },
       {
         "source": "Spotify cross-catalogue musicfetch",
@@ -2103,7 +2130,7 @@
         "outcome": "not_configured",
         "url": "https://api.musicfetch.io/isrc",
         "note": "{\"provider\": \"musicfetch\", \"status\": \"not_configured\"}",
-        "checked_at": "2026-12-24T03:43:13.924788+00:00"
+        "checked_at": "2026-12-24T03:45:10.479065+00:00"
       },
       {
         "source": "Spotify cross-catalogue sonovault",
@@ -2111,7 +2138,7 @@
         "outcome": "not_configured",
         "url": "https://api.sonovault.now/v1/tracks/links",
         "note": "{\"provider\": \"sonovault\", \"status\": \"not_configured\"}",
-        "checked_at": "2026-12-24T03:43:13.928452+00:00"
+        "checked_at": "2026-12-24T03:45:10.483670+00:00"
       },
       {
         "source": "Spotify cross-catalogue musicfetch",
@@ -2119,7 +2146,7 @@
         "outcome": "not_configured",
         "url": "https://api.musicfetch.io/isrc",
         "note": "{\"provider\": \"musicfetch\", \"status\": \"not_configured\"}",
-        "checked_at": "2026-12-24T03:43:13.928463+00:00"
+        "checked_at": "2026-12-24T03:45:10.483683+00:00"
       },
       {
         "source": "Spotify cross-catalogue sonovault",
@@ -2127,7 +2154,7 @@
         "outcome": "not_configured",
         "url": "https://api.sonovault.now/v1/tracks/links",
         "note": "{\"provider\": \"sonovault\", \"status\": \"not_configured\"}",
-        "checked_at": "2026-12-24T03:43:13.932066+00:00"
+        "checked_at": "2026-12-24T03:45:10.488206+00:00"
       },
       {
         "source": "Spotify cross-catalogue musicfetch",
@@ -2135,7 +2162,7 @@
         "outcome": "not_configured",
         "url": "https://api.musicfetch.io/isrc",
         "note": "{\"provider\": \"musicfetch\", \"status\": \"not_configured\"}",
-        "checked_at": "2026-12-24T03:43:13.932078+00:00"
+        "checked_at": "2026-12-24T03:45:10.488219+00:00"
       },
       {
         "source": "Spotify public web search",
@@ -2143,7 +2170,7 @@
         "outcome": "not_found",
         "url": "https://open.spotify.com/search/",
         "note": "{\"strategy\": \"spotify_public_search\", \"status\": \"not_found\", \"queries\": [\"isrc_DEA319801340:isrc:DEA319801340\", \"isrc_USCHR1349178:isrc:USCHR1349178\", \"isrc_USF186100091:isrc:USF186100091\", \"isrc_USFI86100091:isrc:USFI86100091\", \"raw_primary:track:\\\"My Foolish Heart\\\" artist:\\\"Bill Evans Trio\\\"\"], \"candidate_count\": 0, \"note\": \"No Spotify candidate passed strict recording identity checks.\"}",
-        "checked_at": "2026-12-24T03:43:15.396854+00:00"
+        "checked_at": "2026-12-24T03:45:11.862446+00:00"
       },
       {
         "source": "Spotify public web search",
@@ -2151,7 +2178,7 @@
         "outcome": "not_found",
         "url": "https://open.spotify.com/search/",
         "note": "{\"strategy\": \"spotify_public_search\", \"status\": \"not_found\", \"queries\": [\"raw_primary:track:\\\"Waltz for Debby\\\" artist:\\\"Bill Evans Trio\\\"\", \"raw_album:track:\\\"Waltz for Debby\\\" album:\\\"Waltz for Debby\\\"\", \"broad_title_artist:Waltz for Debby Bill Evans Trio\", \"title_only:track:\\\"Waltz for Debby\\\"\"], \"candidate_count\": 0, \"note\": \"No Spotify candidate passed strict recording identity checks.\"}",
-        "checked_at": "2026-12-24T03:43:16.496851+00:00"
+        "checked_at": "2026-12-24T03:45:12.895018+00:00"
       },
       {
         "source": "Spotify public web search",
@@ -2159,7 +2186,7 @@
         "outcome": "not_found",
         "url": "https://open.spotify.com/search/",
         "note": "{\"strategy\": \"spotify_public_search\", \"status\": \"not_found\", \"queries\": [\"raw_primary:track:\\\"Detour Ahead\\\" artist:\\\"Bill Evans Trio\\\"\", \"raw_album:track:\\\"Detour Ahead\\\" album:\\\"Waltz for Debby\\\"\", \"broad_title_artist:Detour Ahead Bill Evans Trio\", \"title_only:track:\\\"Detour Ahead\\\"\"], \"candidate_count\": 0, \"note\": \"No Spotify candidate passed strict recording identity checks.\"}",
-        "checked_at": "2026-12-24T03:43:17.555629+00:00"
+        "checked_at": "2026-12-24T03:45:14.336541+00:00"
       },
       {
         "source": "Spotify public web search",
@@ -2167,7 +2194,7 @@
         "outcome": "not_found",
         "url": "https://open.spotify.com/search/",
         "note": "{\"strategy\": \"spotify_public_search\", \"status\": \"not_found\", \"queries\": [\"raw_primary:track:\\\"My Romance\\\" artist:\\\"Bill Evans Trio\\\"\", \"raw_album:track:\\\"My Romance\\\" album:\\\"Waltz for Debby\\\"\", \"broad_title_artist:My Romance Bill Evans Trio\", \"title_only:track:\\\"My Romance\\\"\"], \"candidate_count\": 0, \"note\": \"No Spotify candidate passed strict recording identity checks.\"}",
-        "checked_at": "2026-12-24T03:43:18.739817+00:00"
+        "checked_at": "2026-12-24T03:45:15.374193+00:00"
       },
       {
         "source": "Spotify public web search",
@@ -2175,7 +2202,7 @@
         "outcome": "not_found",
         "url": "https://open.spotify.com/search/",
         "note": "{\"strategy\": \"spotify_public_search\", \"status\": \"not_found\", \"queries\": [\"isrc_DEA319801347:isrc:DEA319801347\", \"isrc_USCHR1349182:isrc:USCHR1349182\", \"isrc_USF188400002:isrc:USF188400002\", \"raw_primary:track:\\\"Some Other Time\\\" artist:\\\"Bill Evans Trio\\\"\", \"raw_album:track:\\\"Some Other Time\\\" album:\\\"Waltz for Debby\\\"\"], \"candidate_count\": 0, \"note\": \"No Spotify candidate passed strict recording identity checks.\"}",
-        "checked_at": "2026-12-24T03:43:20.101882+00:00"
+        "checked_at": "2026-12-24T03:45:16.769050+00:00"
       },
       {
         "source": "Spotify public web search",
@@ -2183,101 +2210,58 @@
         "outcome": "not_found",
         "url": "https://open.spotify.com/search/",
         "note": "{\"strategy\": \"spotify_public_search\", \"status\": \"not_found\", \"queries\": [\"isrc_DEA319801347:isrc:DEA319801347\", \"isrc_USCHR1349183:isrc:USCHR1349183\", \"isrc_USF186100094:isrc:USF186100094\", \"isrc_USFI86100096:isrc:USFI86100096\", \"raw_primary:track:\\\"Milestones\\\" artist:\\\"Bill Evans Trio\\\"\"], \"candidate_count\": 0, \"note\": \"No Spotify candidate passed strict recording identity checks.\"}",
-        "checked_at": "2026-12-24T03:43:21.557132+00:00"
+        "checked_at": "2026-12-24T03:45:18.190232+00:00"
+      },
+      {
+        "source": "Spotify track page",
+        "field": "spotify_track_id",
+        "outcome": "matched by source-backed fallback",
+        "url": "https://open.spotify.com/track/6J973mNweqCDzoGfl2v8SA",
+        "note": "Exact OJC Remaster album track 1, My Foolish Heart, 4:57; Spotify track page title/artist verified.",
+        "checked_at": "2026-12-24T03:45:18.195942+00:00"
+      },
+      {
+        "source": "Spotify track page",
+        "field": "spotify_track_id",
+        "outcome": "matched by source-backed fallback",
+        "url": "https://open.spotify.com/track/49H4LDNFE5BU7ZMIg8UsZy",
+        "note": "Spotify artist track listing links this exact Bill Evans Trio title, Waltz for Debby (Take 2) - Live; matches OJC Remaster album track 2 and 7:00 duration.",
+        "checked_at": "2026-12-24T03:45:18.195956+00:00"
+      },
+      {
+        "source": "Spotify track page",
+        "field": "spotify_track_id",
+        "outcome": "matched by source-backed fallback",
+        "url": "https://open.spotify.com/track/5nDOHSm7jxDU1U9kFKVruH",
+        "note": "Spotify artist track listing links this exact Bill Evans Trio title, Detour Ahead (take 2); matches OJC Remaster album track 3 and 7:36 duration.",
+        "checked_at": "2026-12-24T03:45:18.195962+00:00"
+      },
+      {
+        "source": "Spotify track page",
+        "field": "spotify_track_id",
+        "outcome": "matched by source-backed fallback",
+        "url": "https://open.spotify.com/track/2u6gOYRHuN06LMQDHTwUrl",
+        "note": "Spotify artist track listing links this exact Bill Evans Trio title, My Romance (take 1); matches OJC Remaster album track 4 and 7:11 duration.",
+        "checked_at": "2026-12-24T03:45:18.195967+00:00"
+      },
+      {
+        "source": "Spotify track page",
+        "field": "spotify_track_id",
+        "outcome": "matched by source-backed fallback",
+        "url": "https://open.spotify.com/track/0oEIrVWpLj01XtFtDitQyR",
+        "note": "Spotify artist track listing links Bill Evans Trio, Some Other Time; matches OJC Remaster album track 5 and 4:59 duration.",
+        "checked_at": "2026-12-24T03:45:18.195972+00:00"
+      },
+      {
+        "source": "Spotify track page",
+        "field": "spotify_track_id",
+        "outcome": "matched by source-backed fallback",
+        "url": "https://open.spotify.com/track/1FSf2JmNY7qCq5GK8ZB67w",
+        "note": "Spotify artist track listing links Bill Evans Trio, Milestones; matches OJC Remaster album track 6 and 6:32 duration.",
+        "checked_at": "2026-12-24T03:45:18.195976+00:00"
       }
     ],
-    "missing": [
-      {
-        "track": "My Foolish Heart",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Waltz for Debby",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Detour Ahead",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "My Romance",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Some Other Time",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Milestones",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "My Foolish Heart",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Waltz for Debby",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Detour Ahead",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "My Romance",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Some Other Time",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Milestones",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "My Foolish Heart",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Waltz for Debby",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Detour Ahead",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "My Romance",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Some Other Time",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Milestones",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      }
-    ],
+    "missing": [],
     "sources": {
       "musicbrainz_release": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617"
     },
@@ -2295,8 +2279,8 @@
       "wikipedia_source_url": "https://en.wikipedia.org/wiki/Waltz_for_Debby_%281962_album%29"
     },
     "google_leads": [],
-    "publication_ready": false,
-    "research_finished": "2026-12-24T03:43:21.561614+00:00"
+    "publication_ready": true,
+    "research_finished": "2026-12-24T03:45:18.196016+00:00"
   },
-  "updated_at": "2026-12-24T03:43:21.568177+00:00"
+  "updated_at": "2026-12-24T03:45:18.203399+00:00"
 }
