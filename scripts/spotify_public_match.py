@@ -216,11 +216,18 @@ def main() -> None:
 
     db = sqlite3.connect(args.db)
     db.row_factory = sqlite3.Row
-    rows = db.execute("""
+    has_identifier_table = db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='recording_identifier_observation'"
+    ).fetchone() is not None
+    isrc_column = (
+        "(SELECT GROUP_CONCAT(DISTINCT external_id) FROM recording_identifier_observation "
+        "WHERE recording_id=r.id AND namespace='isrc') AS isrcs"
+        if has_identifier_table else "NULL AS isrcs"
+    )
+    rows = db.execute(f"""
         SELECT r.id,r.canonical_title,r.duration_ms,
                GROUP_CONCAT(DISTINCT rac.credited_name) AS artist_names,
-               (SELECT GROUP_CONCAT(DISTINCT external_id) FROM recording_identifier_observation
-                WHERE recording_id=r.id AND namespace='isrc') AS isrcs
+               {isrc_column}
         FROM recording r LEFT JOIN recording_artist_credit rac ON rac.recording_id=r.id
         GROUP BY r.id ORDER BY r.canonical_title COLLATE NOCASE
     """).fetchall()
@@ -267,9 +274,13 @@ def main() -> None:
                     "query":"Spotify public web search: " + " | ".join(queries),
                     "notes":note,
                 }
-        except (requests.RequestException, PublicSearchDeferred) as exc:
+        except PublicSearchDeferred as exc:
             errors += 1
-            print(f"Search deferred/failed for {row['canonical_title']}: {exc}")
+            print(f"Spotify public search paused for {row['canonical_title']}: {exc}")
+            break
+        except requests.RequestException as exc:
+            errors += 1
+            print(f"Search request failed for {row['canonical_title']}: {exc}")
         payload["updatedAt"] = datetime.now(timezone.utc).isoformat()
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         cache_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
