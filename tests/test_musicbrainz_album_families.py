@@ -12,7 +12,7 @@ class AlbumFamilyTests(unittest.TestCase):
     {"release_mbid":"r3","release_group_mbid":"g2","title":"Album","release_artist_credit":"Artist","edition_date":"1960","media":[]},
     {"release_mbid":"r4","title":"Unlinked Album","release_artist_credit":"Artist","edition_date":None,"media":[]}
    ]
-   src.write_text("".join(json.dumps(x)+"\\n" for x in rows))
+   src.write_text("".join(json.dumps(x)+"\n" for x in rows))
    stats=build(src,out)
    families=[json.loads(x) for x in out.read_text().splitlines()]
    self.assertEqual(stats["release_editions_grouped"],4);self.assertEqual(stats["album_families"],3)
