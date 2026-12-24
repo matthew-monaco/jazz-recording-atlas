@@ -2,7 +2,7 @@
 """Download and stage the official MusicBrainz JSON and canonical snapshots.
 
 Archives and extracted data stay under data/raw/musicbrainz (git-ignored).
-Requires curl, tar, xz, zstd, and at least 120 GiB free disk space.
+Requires curl, tar, xz, zstd, and at least 300 GiB free disk space.
 """
 from __future__ import annotations
 
@@ -85,17 +85,52 @@ def verify(path: Path, expected: str) -> None:
     print(f"SHA-256 verified: {path.name}")
 
 
-def extract_json(archive: Path, member: str, destination: Path) -> None:
+def extraction_is_current(destination: Path, archive_sha256: str, member: str) -> bool:
+    stamp = destination.with_name(destination.name + ".source.json")
+    if not destination.is_file() or not destination.stat().st_size or not stamp.is_file():
+        return False
+    try:
+        metadata = json.loads(stamp.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    return (
+        metadata.get("archive_sha256") == archive_sha256
+        and metadata.get("member") == member
+        and metadata.get("output_sha256") == sha256(destination)
+    )
+
+
+def write_extraction_stamp(destination: Path, archive_sha256: str, member: str) -> None:
+    stamp = destination.with_name(destination.name + ".source.json")
+    temporary_stamp = stamp.with_name(stamp.name + ".partial")
+    temporary_stamp.write_text(json.dumps({
+        "archive_sha256": archive_sha256,
+        "member": member,
+        "output_sha256": sha256(destination),
+    }, indent=2) + "\\n", encoding="utf-8")
+    temporary_stamp.replace(stamp)
+
+
+def extract_json(archive: Path, member: str, destination: Path, archive_sha256: str) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
-    if destination.is_file() and destination.stat().st_size:
-        print(f"Already extracted: {destination}")
+    if extraction_is_current(destination, archive_sha256, member):
+        print(f"Already extracted and verified: {destination}")
         return
     print(f"Extracting {member}")
-    with destination.open("wb") as output:
-        subprocess.run(["tar", "-xJOf", str(archive), member], check=True, stdout=output)
+    partial = destination.with_name(destination.name + ".partial")
+    try:
+        with partial.open("wb") as output:
+            subprocess.run(["tar", "-xJOf", str(archive), member], check=True, stdout=output)
+        if not partial.stat().st_size:
+            raise RuntimeError(f"extracted member is empty: {member}")
+        partial.replace(destination)
+        write_extraction_stamp(destination, archive_sha256, member)
+    except Exception:
+        partial.unlink(missing_ok=True)
+        raise
 
 
-def extract_canonical(archive: Path, destination: Path) -> dict[str, Path]:
+def extract_canonical(archive: Path, destination: Path, archive_sha256: str) -> dict[str, Path]:
     listing = run(["tar", "--zstd", "-tf", str(archive)], capture=True).splitlines()
     by_name = {}
     for member in listing:
@@ -108,15 +143,26 @@ def extract_canonical(archive: Path, destination: Path) -> dict[str, Path]:
     result = {}
     destination.mkdir(parents=True, exist_ok=True)
     for basename, output_name in CANONICAL_FILES.items():
+        member = by_name[basename]
         output = destination / output_name
-        if not output.is_file() or not output.stat().st_size:
-            print(f"Extracting {by_name[basename]}")
-            with output.open("wb") as stream:
-                subprocess.run(["tar", "--zstd", "-xOf", str(archive), by_name[basename]],
-                               check=True, stdout=stream)
+        if extraction_is_current(output, archive_sha256, member):
+            print(f"Already extracted and verified: {output}")
+        else:
+            print(f"Extracting {member}")
+            partial = output.with_name(output.name + ".partial")
+            try:
+                with partial.open("wb") as stream:
+                    subprocess.run(["tar", "--zstd", "-xOf", str(archive), member],
+                                   check=True, stdout=stream)
+                if not partial.stat().st_size:
+                    raise RuntimeError(f"extracted canonical member is empty: {member}")
+                partial.replace(output)
+                write_extraction_stamp(output, archive_sha256, member)
+            except Exception:
+                partial.unlink(missing_ok=True)
+                raise
         result[basename] = output
     return result
-
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -145,11 +191,11 @@ def main() -> int:
             raise RuntimeError(f"SHA256SUMS does not contain {filename}")
         archive = archive_dir / filename
         download(f"{JSON_BASE}/{filename}", archive, expected)
-        extract_json(archive, member, json_dir / member)
+        extract_json(archive, member, json_dir / member, expected)
 
     canonical_archive = archive_dir / "musicbrainz-canonical-dump-20261217-080003.tar.zst"
     download(f"{CANONICAL_BASE}/{canonical_archive.name}", canonical_archive)
-    canonical = extract_canonical(canonical_archive, canonical_dir)
+    canonical_archive_sha256 = sha256(canonical_archive)\n    canonical = extract_canonical(canonical_archive, canonical_dir, canonical_archive_sha256)
 
     manifest = {
         "json_snapshot": "20261223-001001",
@@ -160,7 +206,7 @@ def main() -> int:
             name: {"path": str(archive_dir / name), "sha256": sums[name]}
             for name in JSON_ARCHIVES
         },
-        "canonical_archive": {"path": str(canonical_archive), "sha256": sha256(canonical_archive)},
+        "canonical_archive": {"path": str(canonical_archive), "sha256": canonical_archive_sha256},
         "pipeline_inputs": {
             "canonical_metadata": str(canonical["canonical_musicbrainz_data.csv"]),
             "canonical_release_map": str(canonical["canonical_release_redirect.csv"]),
