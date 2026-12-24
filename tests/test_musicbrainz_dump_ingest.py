@@ -1,6 +1,7 @@
-import csv, json, tempfile, unittest
+import csv, json, sqlite3, tempfile, unittest
 from pathlib import Path
 from scripts.ingest_musicbrainz_release_dumps import ingest
+from scripts.build_musicbrainz_canonical_index import build
 
 class MusicBrainzDumpTests(unittest.TestCase):
     def test_album_bundle_keeps_original_ids_and_canonical_suggestions_separate(self):
