@@ -1423,6 +1423,13 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
             track["personnel_status"]="credited"
     if checkpoint:
         checkpoint.save(report, "person_enrichment", people_cache, stage_complete=True)
+    if os.getenv("ATLAS_SKIP_SPOTIFY_LOOKUPS", "").casefold() in {"1", "true", "yes", "on"}:
+        # Legacy reports may contain stale Spotify gaps from earlier strict runs.
+        # Spotify is optional now, so those gaps must not suppress publication.
+        report["missing"] = [
+            item for item in report.get("missing", [])
+            if item.get("field") != "spotify_track_id"
+        ]
     spotify_identity_gaps=spotify_matching_metadata_gaps(report["missing"])
     if os.getenv("ATLAS_SKIP_SPOTIFY_LOOKUPS", "").casefold() in {"1", "true", "yes", "on"}:
         report["attempts"].append(source_record(
