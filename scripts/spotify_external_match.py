@@ -153,6 +153,11 @@ def musicfetch_candidate(session: requests.Session, track: dict[str, Any],
             {"isrc": isrc, "services": "spotify", "country": country},
         )
         candidate = payload.get("result") if isinstance(payload.get("result"), dict) else payload
+        # Musicfetch's documented response example reports duration in ms
+        # (e.g. 241466), unlike Sonovault's duration-in-seconds field.
+        candidate = dict(candidate)
+        if candidate.get("duration") is not None and int(candidate["duration"]) > 10000:
+            candidate["duration_ms"] = int(candidate["duration"])
         ok, reason = provider_identity_ok(track, candidate)
         spotify_id = find_spotify_id(candidate.get("services") or candidate)
         diagnostics["lookup"] = {"isrc": isrc, "identity_ok": ok, "identity_reason": reason}
