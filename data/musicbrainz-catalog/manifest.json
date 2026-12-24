@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-24T17:33:48.279399+00:00",
+  "fetched_at": "2026-12-24T17:40:56.426413+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,10 +14,10 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 152,
-  "fetched_count": 20,
-  "reused_count": 132,
-  "release_count": 152,
+  "seed_release_count": 176,
+  "fetched_count": 24,
+  "reused_count": 152,
+  "release_count": 176,
   "releases": [
     {
       "release_mbid": "0008f765-032b-46cd-ab69-2220edab1837",
@@ -72,7 +72,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "012a6ba93e2db9bf4ddbe719005dd256c0622fc4b55c26c5328b08547ce120b7",
       "response_path": "releases/015eb2c4-cb3a-4e98-a914-237145f7bb9c.json",
       "musicbrainz_title": "Target",
@@ -140,6 +140,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "a56ac0cc-c0f0-3bf7-8e8c-f56460ea2ed1",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
+      "release_mbid": "05343c29-ab6e-42ac-8cf4-8a15956054a1",
+      "album_title": "DB III",
+      "artist": "",
+      "seed_release_year": "2009-10-23",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/05343c29-ab6e-42ac-8cf4-8a15956054a1",
+      "discovery": {
+        "release_group_mbid": "0d22ddfe-adad-44f7-8b99-d6ce9cbdbe36",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c24d2f2fdcadd860b96749e83c48e2192ddf918f06807fcaa752e6ade28905eb",
+      "response_path": "releases/05343c29-ab6e-42ac-8cf4-8a15956054a1.json",
+      "musicbrainz_title": "DB III",
+      "musicbrainz_date": "2009-10-23",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": null,
+      "release_group_mbid": "0d22ddfe-adad-44f7-8b99-d6ce9cbdbe36",
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
@@ -214,6 +244,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "06d5917b-6972-44fc-99a7-b1e8da02a3c3",
+      "album_title": "Guitarra Galáctica",
+      "artist": "",
+      "seed_release_year": "1977",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/06d5917b-6972-44fc-99a7-b1e8da02a3c3",
+      "discovery": {
+        "release_group_mbid": "bc25d3ba-d8f7-4ebc-83ac-ef27bc7639a6",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a84cc9453b36c25835fa6759c379d52097b1bd1a8647695b5c157463da8b9ada",
+      "response_path": "releases/06d5917b-6972-44fc-99a7-b1e8da02a3c3.json",
+      "musicbrainz_title": "Guitarra Galáctica",
+      "musicbrainz_date": "1977",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "MX",
+      "release_group_mbid": "bc25d3ba-d8f7-4ebc-83ac-ef27bc7639a6",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "09fbe547-2f17-4843-bc42-09db1a80b6c3",
@@ -315,6 +375,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "0c015c5d-17f1-4b4c-a0c4-ccb4b17eb184",
+      "album_title": "Free Spirit",
+      "artist": "",
+      "seed_release_year": "1977",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0c015c5d-17f1-4b4c-a0c4-ccb4b17eb184",
+      "discovery": {
+        "release_group_mbid": "f0826db7-0fcd-40da-b9ff-ecd0805b4d3b",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d9fd0d73b815b9a41bbcd90626555a88522d63936f74945d22ce48d61f6cb064",
+      "response_path": "releases/0c015c5d-17f1-4b4c-a0c4-ccb4b17eb184.json",
+      "musicbrainz_title": "Free Spirit",
+      "musicbrainz_date": "1977",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f0826db7-0fcd-40da-b9ff-ecd0805b4d3b",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
     },
     {
       "release_mbid": "0c21218a-04cc-4135-a445-1d0dbef08ddb",
@@ -423,6 +513,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "65d350f3-04d0-3724-a896-34c0b3098f86",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
+      "release_mbid": "0f8d80c5-f851-4ec8-b294-364f561970c5",
+      "album_title": "Vanessa",
+      "artist": "",
+      "seed_release_year": "1975",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0f8d80c5-f851-4ec8-b294-364f561970c5",
+      "discovery": {
+        "release_group_mbid": "7a5e9e96-9f46-49ce-a06e-9729bce954f6",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "922e40cc252daee005e6b7d46d5e36c086fbf0fc6f27d1d22dcbfaee99a28d7f",
+      "response_path": "releases/0f8d80c5-f851-4ec8-b294-364f561970c5.json",
+      "musicbrainz_title": "Vanessa",
+      "musicbrainz_date": "1975",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "7a5e9e96-9f46-49ce-a06e-9729bce954f6",
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
@@ -568,7 +688,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ad3759d8649893accf2983b7060f6bcc10fe6abb0fa927b058eb36228f512e0b",
       "response_path": "releases/1643a7d1-8e3b-4bb6-b91c-2144824babe6.json",
       "musicbrainz_title": "Just Chillin'",
@@ -688,7 +808,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5f340f3f8e51d6059e09427381570b2f2f21e4e719528b3654a745f70cdad0f5",
       "response_path": "releases/1e0e40d0-f21b-42e9-936d-3c0b1fdd19ea.json",
       "musicbrainz_title": "Universal Language",
@@ -699,6 +819,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "1fb58a29-a3ac-48e1-8d5e-4e1fa3655fe2",
+      "album_title": "Infinite",
+      "artist": "",
+      "seed_release_year": "1971-05-19",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1fb58a29-a3ac-48e1-8d5e-4e1fa3655fe2",
+      "discovery": {
+        "release_group_mbid": "5b35dc18-db93-4817-b88b-62a30d14a3eb",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "380cb1f8f404a6183afac37f538b574b1d238f1bbcfe8ed4da4daf09805dfffe",
+      "response_path": "releases/1fb58a29-a3ac-48e1-8d5e-4e1fa3655fe2.json",
+      "musicbrainz_title": "Infinite",
+      "musicbrainz_date": "1971-05-19",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "JP",
+      "release_group_mbid": "5b35dc18-db93-4817-b88b-62a30d14a3eb",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
     },
     {
       "release_mbid": "2671da88-8051-4f34-9745-8548a3aab125",
@@ -790,6 +940,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "29ad0ae2-60af-477f-8319-19ff70707ab1",
+      "album_title": "PDX Soul",
+      "artist": "",
+      "seed_release_year": "2015",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/29ad0ae2-60af-477f-8319-19ff70707ab1",
+      "discovery": {
+        "release_group_mbid": "3c32dd50-a379-4dea-9241-624b6c517f70",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b925181a1ccb86a5220970bfade7d9beb8f9021b083a278d245f82d64177e178",
+      "response_path": "releases/29ad0ae2-60af-477f-8319-19ff70707ab1.json",
+      "musicbrainz_title": "PDX Soul",
+      "musicbrainz_date": "2015",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "3c32dd50-a379-4dea-9241-624b6c517f70",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "2b01b641-ad01-4903-8028-e07e145d5b54",
       "album_title": "Outward Bound",
       "artist": "Eric Dolphy",
@@ -826,6 +1006,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "2b11262c-a094-43a0-9248-8037252ecac6",
+      "album_title": "More Than Yesterday",
+      "artist": "",
+      "seed_release_year": "1991",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2b11262c-a094-43a0-9248-8037252ecac6",
+      "discovery": {
+        "release_group_mbid": "e4b105ea-fa91-4a66-9053-bc927b344898",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f473c7782a15c4219a4dfd147d8b9d0167c11cbd57e7e8cf097babf1af08f3dd",
+      "response_path": "releases/2b11262c-a094-43a0-9248-8037252ecac6.json",
+      "musicbrainz_title": "More Than Yesterday",
+      "musicbrainz_date": "1991",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "e4b105ea-fa91-4a66-9053-bc927b344898",
+      "media_count": 1,
+      "observed_track_count": 13,
+      "expected_track_count": 13
     },
     {
       "release_mbid": "2d92e86b-2c10-4d3a-8984-9987a76b7a84",
@@ -1075,6 +1285,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "38796b8b-5d2b-4b68-8405-4ca9498bc5ea",
+      "album_title": "The Best of Pieces of a Dream",
+      "artist": "",
+      "seed_release_year": "1996",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/38796b8b-5d2b-4b68-8405-4ca9498bc5ea",
+      "discovery": {
+        "release_group_mbid": "7a7c2356-b3fc-3da0-81b6-f2b2df144773",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0839e552c209782d38b92475ed9075a37871d91d9ef3638d386e9d2948374642",
+      "response_path": "releases/38796b8b-5d2b-4b68-8405-4ca9498bc5ea.json",
+      "musicbrainz_title": "The Best of Pieces of a Dream",
+      "musicbrainz_date": "1996",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "NL",
+      "release_group_mbid": "7a7c2356-b3fc-3da0-81b6-f2b2df144773",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
     },
     {
       "release_mbid": "3b382399-03da-437a-8439-5f4d2894c6e2",
@@ -1417,6 +1657,36 @@
       "media_count": 1,
       "observed_track_count": 2,
       "expected_track_count": 2
+    },
+    {
+      "release_mbid": "4945df4c-74b7-405a-9980-189177599a77",
+      "album_title": "For Beginners",
+      "artist": "",
+      "seed_release_year": "1996",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4945df4c-74b7-405a-9980-189177599a77",
+      "discovery": {
+        "release_group_mbid": "04bb7d50-3a76-4c07-8295-4d2a9a994f7d",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d29c04b5bc8f8ffae253f7553b8c14a41eedf335995de89d19152bc2889f8aaa",
+      "response_path": "releases/4945df4c-74b7-405a-9980-189177599a77.json",
+      "musicbrainz_title": "For Beginners",
+      "musicbrainz_date": "1996",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "04bb7d50-3a76-4c07-8295-4d2a9a994f7d",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
     },
     {
       "release_mbid": "494fd1cf-762c-4876-bfab-025013946fdf",
@@ -2073,7 +2343,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "58b5884bb0eb2ca98d08422454f5a8bffded566765bf020c0058ded5e3db0ca6",
       "response_path": "releases/62825a7c-8e3c-4c81-81ec-ac3e13dc2c98.json",
       "musicbrainz_title": "Chill Factor",
@@ -2166,7 +2436,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "37bfef703c15d06988113d80baed9e14afab33c991792deb9fcf288de749be94",
       "response_path": "releases/636e37b0-f7d6-4248-8768-48225deeebd1.json",
       "musicbrainz_title": "In the Zone",
@@ -2177,6 +2447,66 @@
       "media_count": 1,
       "observed_track_count": 16,
       "expected_track_count": 16
+    },
+    {
+      "release_mbid": "65d77aa3-b115-4555-bf57-76ef9c527f98",
+      "album_title": "André Heller Poetic Sound - Music for Lovers and Loosers",
+      "artist": "",
+      "seed_release_year": "1975",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/65d77aa3-b115-4555-bf57-76ef9c527f98",
+      "discovery": {
+        "release_group_mbid": "d0953f79-3ba8-4d21-b8dd-ae8b07b7cfa1",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8bf9e970f3bcac68b86ce70b5e4f37c1792b5f150f4b70a2f2359c1ce7db0c8b",
+      "response_path": "releases/65d77aa3-b115-4555-bf57-76ef9c527f98.json",
+      "musicbrainz_title": "André Heller Poetic Sound - Music for Lovers and Loosers",
+      "musicbrainz_date": "1975",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "d0953f79-3ba8-4d21-b8dd-ae8b07b7cfa1",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
+      "release_mbid": "6892d1c5-6953-46d0-8a46-20574183d1c1",
+      "album_title": "Great Symbolisms",
+      "artist": "",
+      "seed_release_year": "2010-01-20",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/6892d1c5-6953-46d0-8a46-20574183d1c1",
+      "discovery": {
+        "release_group_mbid": "d13272ca-85e5-4f72-8610-92a3be7b511f",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b116b99b28dc519791a79c4fe2ed5582d81753efe31e3f9dacdd55aa4843accd",
+      "response_path": "releases/6892d1c5-6953-46d0-8a46-20574183d1c1.json",
+      "musicbrainz_title": "Great Symbolisms",
+      "musicbrainz_date": "2010-01-20",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "JP",
+      "release_group_mbid": "d13272ca-85e5-4f72-8610-92a3be7b511f",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
     },
     {
       "release_mbid": "6a3d8dfe-bc72-4010-861e-a3f51723a4b7",
@@ -2251,6 +2581,36 @@
       "media_count": 1,
       "observed_track_count": 5,
       "expected_track_count": 5
+    },
+    {
+      "release_mbid": "6bc36ff4-8b42-439e-a2e0-0d84633ccb67",
+      "album_title": "4 + 20",
+      "artist": "",
+      "seed_release_year": "1971",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/6bc36ff4-8b42-439e-a2e0-0d84633ccb67",
+      "discovery": {
+        "release_group_mbid": "e8c7747e-6c98-41f2-aaf3-0533e3619a1c",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f861becb44083e79e57e3a3421436b26277fe460e9af2018bf12fc412fd3a3e6",
+      "response_path": "releases/6bc36ff4-8b42-439e-a2e0-0d84633ccb67.json",
+      "musicbrainz_title": "4 + 20",
+      "musicbrainz_date": "1971",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FI",
+      "release_group_mbid": "e8c7747e-6c98-41f2-aaf3-0533e3619a1c",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "6dec3d3b-a671-42a6-b09d-43b79ee20258",
@@ -2489,7 +2849,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "085762440938d9eb68d367b8d50e99ba514a97f8811f262653c203ef9e36228d",
       "response_path": "releases/78976e6a-88bf-4696-bf77-ecc53e218ac7.json",
       "musicbrainz_title": "Goodbye Manhattan",
@@ -2500,6 +2860,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "7ae29d51-4bb5-41e3-8a29-d66b85118187",
+      "album_title": "Please Refrain From Fronting",
+      "artist": "",
+      "seed_release_year": "2001-08-01",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7ae29d51-4bb5-41e3-8a29-d66b85118187",
+      "discovery": {
+        "release_group_mbid": "bbe7122d-7066-3769-85d4-ece2b31c28f9",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "67d7b3dd8762d9666a2bdc1c306bd62e6ee07a4dbe4adfb279935c8216967375",
+      "response_path": "releases/7ae29d51-4bb5-41e3-8a29-d66b85118187.json",
+      "musicbrainz_title": "Please Refrain From Fronting",
+      "musicbrainz_date": "2001-08-01",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "bbe7122d-7066-3769-85d4-ece2b31c28f9",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
     },
     {
       "release_mbid": "7bce902a-fe4f-3e31-b828-83f827d2e391",
@@ -2696,6 +3086,36 @@
       "expected_track_count": 21
     },
     {
+      "release_mbid": "84344007-833b-4a2d-addd-c1003c947812",
+      "album_title": "Odyssey of the Oblong Square",
+      "artist": "",
+      "seed_release_year": "1977",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/84344007-833b-4a2d-addd-c1003c947812",
+      "discovery": {
+        "release_group_mbid": "1aee4200-f21b-47de-bc46-bdc60a6801a0",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a91d06155d477a9c285e0f6c46fad8ced8fa959aded7109d2909e71990f20f71",
+      "response_path": "releases/84344007-833b-4a2d-addd-c1003c947812.json",
+      "musicbrainz_title": "Odyssey of the Oblong Square",
+      "musicbrainz_date": "1977",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1aee4200-f21b-47de-bc46-bdc60a6801a0",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
+    },
+    {
       "release_mbid": "8559258b-df2f-4b96-8e90-811428b72f4b",
       "album_title": "Basic Jazz Lounge: The Ride",
       "artist": "",
@@ -2743,7 +3163,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "bd58c20e9b7ed84cf2df6615a3c1fb4319306cc03c4c0abddde538f11ae97a8b",
       "response_path": "releases/870731d7-c145-4832-87a8-c07619c0f479.json",
       "musicbrainz_title": "In Japan",
@@ -2754,6 +3174,36 @@
       "media_count": 1,
       "observed_track_count": 4,
       "expected_track_count": 4
+    },
+    {
+      "release_mbid": "88cf9ad8-b8f7-4646-8e04-d6489c31d385",
+      "album_title": "Don’t Cry for No Hipster",
+      "artist": "",
+      "seed_release_year": "2013-04-02",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/88cf9ad8-b8f7-4646-8e04-d6489c31d385",
+      "discovery": {
+        "release_group_mbid": "3bcf88bd-d78c-46b0-938a-df3226ce8393",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5f024c6b0b4cfbbddf1ea13336ad0ecbae8a2dfbd5756c3a8cc918b9f49e865f",
+      "response_path": "releases/88cf9ad8-b8f7-4646-8e04-d6489c31d385.json",
+      "musicbrainz_title": "Don’t Cry for No Hipster",
+      "musicbrainz_date": "2013-04-02",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "3bcf88bd-d78c-46b0-938a-df3226ce8393",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
     },
     {
       "release_mbid": "89107aeb-d7fb-4b50-a200-83d302bbbb0d",
@@ -2773,7 +3223,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "807ec02156fed3592cc4a21d3a7f572b70c3d164d248ae4fb81c49e480df7683",
       "response_path": "releases/89107aeb-d7fb-4b50-a200-83d302bbbb0d.json",
       "musicbrainz_title": "Body and Soul",
@@ -2863,7 +3313,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5e82609bc4120e214c7a3a9005e9362cf141b2f4d3005785fa2fe38e52f867d0",
       "response_path": "releases/8c0a4a4c-7fc6-4194-b183-0833bc6ef5e0.json",
       "musicbrainz_title": "The Dance",
@@ -2904,6 +3354,36 @@
       "media_count": 1,
       "observed_track_count": 18,
       "expected_track_count": 18
+    },
+    {
+      "release_mbid": "8f51db5c-5d25-47d4-b445-ba9176b3bb3e",
+      "album_title": "Chapter Two: Hasta Siempre",
+      "artist": "",
+      "seed_release_year": "1974",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8f51db5c-5d25-47d4-b445-ba9176b3bb3e",
+      "discovery": {
+        "release_group_mbid": "02b75e72-e813-4e4b-8680-9935c9a84389",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b327b1919ec2eefc45f239e69ce03a23c02ae81c18f16f2a99f5e25fe46ddff3",
+      "response_path": "releases/8f51db5c-5d25-47d4-b445-ba9176b3bb3e.json",
+      "musicbrainz_title": "Chapter Two: Hasta Siempre",
+      "musicbrainz_date": "1974",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": null,
+      "release_group_mbid": "02b75e72-e813-4e4b-8680-9935c9a84389",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "9035f700-8c09-4cea-abdc-ee7dd11eafcb",
@@ -2975,6 +3455,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "993d1d88-e991-4666-9d34-82f6a8def514",
+      "album_title": "Green Tea & Crocodiles",
+      "artist": "",
+      "seed_release_year": "1987-04-11",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/993d1d88-e991-4666-9d34-82f6a8def514",
+      "discovery": {
+        "release_group_mbid": "8a528690-ef79-4b6c-99fe-52a7d030f472",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "de49b2970b313d17faf59378c80aaf5dcbaa98e5962481942b9a801472c292ce",
+      "response_path": "releases/993d1d88-e991-4666-9d34-82f6a8def514.json",
+      "musicbrainz_title": "Green Tea & Crocodiles",
+      "musicbrainz_date": "1987-04-11",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "8a528690-ef79-4b6c-99fe-52a7d030f472",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "997b645a-055d-4cb0-8af6-d228f306573d",
@@ -3116,7 +3626,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f8b5aaaba67c90132f7520e433d4d3d77878e3e82824f1b831147f34364fb950",
       "response_path": "releases/9edc46d5-55b6-42af-99dd-63be32b949b6.json",
       "musicbrainz_title": "Worth Waiting For",
@@ -3188,6 +3698,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "a3429008-9cd4-4395-8cdc-5642a53ed0cc",
+      "album_title": "Delicious Jazz, Volume 1: As You Like It",
+      "artist": "",
+      "seed_release_year": "2005-06-24",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a3429008-9cd4-4395-8cdc-5642a53ed0cc",
+      "discovery": {
+        "release_group_mbid": "ee351f1f-c949-464f-bb38-f532ec9c7f8e",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "855a9f3a0f6febe6c3504ec4bae2f1ae60cba27189f10b3383cbb0da9e015635",
+      "response_path": "releases/a3429008-9cd4-4395-8cdc-5642a53ed0cc.json",
+      "musicbrainz_title": "Delicious Jazz, Volume 1: As You Like It",
+      "musicbrainz_date": "2005-06-24",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "NL",
+      "release_group_mbid": "ee351f1f-c949-464f-bb38-f532ec9c7f8e",
+      "media_count": 2,
+      "observed_track_count": 35,
+      "expected_track_count": 35
     },
     {
       "release_mbid": "a7033953-d54d-486b-abf4-7e975cdcbad0",
@@ -3371,6 +3911,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "b0c5330e-ea70-4c10-b4cc-f8789b5ef22a",
+      "album_title": "Kiwi",
+      "artist": "",
+      "seed_release_year": "2009-01-09",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b0c5330e-ea70-4c10-b4cc-f8789b5ef22a",
+      "discovery": {
+        "release_group_mbid": "0e93ca9d-a0af-481d-8974-5305b2db2524",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "322e3e9353386fcb060514d09909804b60448bd0ddbfd7a48b96fc510b7698ed",
+      "response_path": "releases/b0c5330e-ea70-4c10-b4cc-f8789b5ef22a.json",
+      "musicbrainz_title": "Kiwi",
+      "musicbrainz_date": "2009-01-09",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "XW",
+      "release_group_mbid": "0e93ca9d-a0af-481d-8974-5305b2db2524",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "b11cd403-6f70-4972-9ef2-2b5f40ccb10a",
       "album_title": "Blue Note’s Sidetracks, Volume 3: Into Blue",
       "artist": "",
@@ -3431,6 +4001,36 @@
       "expected_track_count": 11
     },
     {
+      "release_mbid": "b70312ca-087d-4147-9128-d4630fa12295",
+      "album_title": "Being The Point",
+      "artist": "",
+      "seed_release_year": "2015",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b70312ca-087d-4147-9128-d4630fa12295",
+      "discovery": {
+        "release_group_mbid": "82b85300-69f0-40a2-9516-c2d894ba76b7",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "434dd19165744d8ff719c84a7dbde636233042b6544c8654306c74d80b4278e7",
+      "response_path": "releases/b70312ca-087d-4147-9128-d4630fa12295.json",
+      "musicbrainz_title": "Being The Point",
+      "musicbrainz_date": "2015",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "82b85300-69f0-40a2-9516-c2d894ba76b7",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
+    },
+    {
       "release_mbid": "b7b33452-e8f7-40cf-b29d-e1d3366fca6e",
       "album_title": "Monk's Music",
       "artist": "Thelonious Monk Septet",
@@ -3482,7 +4082,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d73e9fd10100affbd7efa145f9374fe8f04adca26a1df505183bd5bb7e87737c",
       "response_path": "releases/b7dffc32-3258-4491-9e4a-9b26e9b4cbe3.json",
       "musicbrainz_title": "Out of the Shadows",
@@ -3678,6 +4278,36 @@
       "expected_track_count": 5
     },
     {
+      "release_mbid": "c4c56bb5-5efc-4f94-8a6b-067f73ab71d3",
+      "album_title": "When Summer Comes",
+      "artist": "",
+      "seed_release_year": "1993",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c4c56bb5-5efc-4f94-8a6b-067f73ab71d3",
+      "discovery": {
+        "release_group_mbid": "354eb56a-7521-3031-9d67-f2d2c6433fca",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "aed621ca9b85e2ce7aa218a7c194ebefd13bde4a046479c45f8b734f03a7e29e",
+      "response_path": "releases/c4c56bb5-5efc-4f94-8a6b-067f73ab71d3.json",
+      "musicbrainz_title": "When Summer Comes",
+      "musicbrainz_date": "1993",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "354eb56a-7521-3031-9d67-f2d2c6433fca",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "c550b686-5e45-4b6a-a338-d3f27d5767c2",
       "album_title": "Breaking the Ethers",
       "artist": "",
@@ -3695,7 +4325,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "226e07fe74df4badf38d46315f4a3b6998be1ca88c4a937ab3ffe4288c0fdf1e",
       "response_path": "releases/c550b686-5e45-4b6a-a338-d3f27d5767c2.json",
       "musicbrainz_title": "Breaking the Ethers",
@@ -3822,7 +4452,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5fd983cde9ca4bc5f4757645445c72c99f46d995feb0200d2e0e54d68ccd2f68",
       "response_path": "releases/cd43b3e7-26ea-422f-8866-997a11202064.json",
       "musicbrainz_title": "Late Autumn",
@@ -3852,7 +4482,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "54d22415a2a93886b8608213a7b66d8f326a4b0478589232c65f233e3a65c4fe",
       "response_path": "releases/d01ec54e-471b-4257-9993-5954bbbaea63.json",
       "musicbrainz_title": "State of the Heart",
@@ -3944,7 +4574,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "821eaccbeb3d24912e1ce06c2ad338cb7bd62b449d20cc5e1de1db507a7bd167",
       "response_path": "releases/d2ba4258-6ccb-47e6-8d8d-7ee676d31824.json",
       "musicbrainz_title": "Innocent Canon",
@@ -4015,6 +4645,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "d7ca5571-36b8-4671-90b7-4a3fd4fddb18",
+      "album_title": "Among Friends",
+      "artist": "",
+      "seed_release_year": "1990",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d7ca5571-36b8-4671-90b7-4a3fd4fddb18",
+      "discovery": {
+        "release_group_mbid": "36701a8d-d771-415a-834e-2018c7e26a6f",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d1c9e252ff311f62010072392d56830096ab723b70c74240f6cc0996f560a3fa",
+      "response_path": "releases/d7ca5571-36b8-4671-90b7-4a3fd4fddb18.json",
+      "musicbrainz_title": "Among Friends",
+      "musicbrainz_date": "1990",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "36701a8d-d771-415a-834e-2018c7e26a6f",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "df1ad050-46ff-4422-9f38-5704f9a2d68d",
@@ -4130,7 +4790,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "760e192f9c1d9ebbe2b28392ec2a5919dcea9c17bffffc20f05f871187675e67",
       "response_path": "releases/e18887be-eece-4d5f-9043-405962bf064d.json",
       "musicbrainz_title": "Satin Doll",
@@ -4340,7 +5000,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "41ee1c956881e07d17c544a7881388fa701c59d14f29b75952ecf6cc6513e12d",
       "response_path": "releases/e7e4d0ca-aff5-4e3c-abe8-56497d9fc769.json",
       "musicbrainz_title": "City Groove",
@@ -4461,7 +5121,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c3050e0222d6087e7ec42db2dc9b6f3746cdd36534aa5f48879067eb67a43814",
       "response_path": "releases/f19028b0-89fa-4079-9a54-518054e61636.json",
       "musicbrainz_title": "Blue Note Trip, Volume 1: Saturday Night / Sunday Morning",
@@ -4537,6 +5197,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "f378b45f-8c1e-4a0d-b67b-7e6287461bb3",
+      "album_title": "Rapid Transit",
+      "artist": "",
+      "seed_release_year": "1983",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f378b45f-8c1e-4a0d-b67b-7e6287461bb3",
+      "discovery": {
+        "release_group_mbid": "5fd08eda-2158-41d3-8319-14e1f44069b9",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "66a5e356c2f2f48e15c279a58c1376acd0b96fddb55d362f3774c3c608598ce7",
+      "response_path": "releases/f378b45f-8c1e-4a0d-b67b-7e6287461bb3.json",
+      "musicbrainz_title": "Rapid Transit",
+      "musicbrainz_date": "1983",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "5fd08eda-2158-41d3-8319-14e1f44069b9",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
+    },
+    {
       "release_mbid": "f3a288bb-c303-4564-b194-a346e2655a12",
       "album_title": "The Köln Concert",
       "artist": "Keith Jarrett",
@@ -4583,7 +5273,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9f546fafdece2d94dacad0d5f10b2db77ca0bbdf002669e19e3fa1213a07957c",
       "response_path": "releases/f3ca38ec-e9f2-4e27-aa52-7a38dfddab0e.json",
       "musicbrainz_title": "Volume 10: David Baker",
@@ -4613,7 +5303,7 @@
         "discovered_at": "2026-12-24T17:29:37.910222+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "18de62053b020c05a8a26090ed7725345e767dc1bf7ff10b3174f189582cd4ee",
       "response_path": "releases/f62dbe89-23d1-4731-8f95-951ec38d5832.json",
       "musicbrainz_title": "Finger Paintings / Heart String / Wishful Thinking",
@@ -4624,6 +5314,36 @@
       "media_count": 2,
       "observed_track_count": 25,
       "expected_track_count": 25
+    },
+    {
+      "release_mbid": "f72163f4-d1c5-45bb-9a44-e13b2ee53ee8",
+      "album_title": "Golden Spheres",
+      "artist": "",
+      "seed_release_year": "2018",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f72163f4-d1c5-45bb-9a44-e13b2ee53ee8",
+      "discovery": {
+        "release_group_mbid": "3499bdbc-8936-48af-9438-efe2711d034f",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:38:54.115828+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "dcfc1b34ada6a7068a2471f00a80fe4a8a5f51f5cbebfadd2ffaa2141fb70bca",
+      "response_path": "releases/f72163f4-d1c5-45bb-9a44-e13b2ee53ee8.json",
+      "musicbrainz_title": "Golden Spheres",
+      "musicbrainz_date": "2018",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "3499bdbc-8936-48af-9438-efe2711d034f",
+      "media_count": 1,
+      "observed_track_count": 16,
+      "expected_track_count": 16
     },
     {
       "release_mbid": "f8e26658-1f9c-4a1b-9e0d-f3b030a18e5f",
