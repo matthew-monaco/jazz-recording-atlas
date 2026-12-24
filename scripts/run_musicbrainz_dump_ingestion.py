@@ -61,7 +61,8 @@ def verify_preflight(report_path,args):
  return {"path":str(report_path),"sha256":sha(report_path),"snapshot_label":report.get("snapshot_label")}
 
 def run(args):
- preflight_path=getattr(args,"preflight_report",None)\n preflight=verify_preflight(preflight_path,args) if preflight_path else None
+ preflight_path=getattr(args,"preflight_report",None)
+ preflight=verify_preflight(preflight_path,args) if preflight_path else None
  work=args.work_dir;work.mkdir(parents=True,exist_ok=True)
  cache_path=work/"stage-cache.json";cache=stage_cache(cache_path)
  canonical_db=work/"canonical.sqlite";entity_db=work/"entities.sqlite";pgdb=work/"postgres.sqlite"
