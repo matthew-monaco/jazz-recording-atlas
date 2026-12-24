@@ -7,20 +7,23 @@
     "blue-train",
     "giant-steps",
     "somethin-else",
-    "mingus-ah-um",
-    "shape-of-jazz-to-come",
-    "the-sidewinder",
-    "a-love-supreme"
+    "shape-of-jazz-to-come"
   ],
   "failed": [
-    "waltz-for-debby"
+    "waltz-for-debby",
+    "mingus-ah-um",
+    "the-sidewinder",
+    "a-love-supreme"
   ],
   "last_successful_album": "a-love-supreme",
   "last_successful_research_run_id": 51475826301,
   "last_failed_album": "waltz-for-debby",
   "last_failed_research_run_id": 51476191829,
-  "queue_paused": true,
-  "retry_queue": [],
-  "consecutive_failures": 1,
-  "pause_reason": "User requested Waltz for Debby be deferred while correcting catalogue completeness and Spotify matching for Mingus Ah Um, The Sidewinder, and A Love Supreme."
+  "queue_paused": false,
+  "retry_queue": [
+    "mingus-ah-um",
+    "the-sidewinder",
+    "a-love-supreme"
+  ],
+  "consecutive_failures": 0
 }
