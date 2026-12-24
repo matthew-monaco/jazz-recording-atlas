@@ -28,7 +28,10 @@ class PublishedCatalogTests(unittest.TestCase):
             self.assertTrue(recording["artist"])
             self.assertTrue(recording["primaryReleaseTitle"])
             self.assertRegex(recording["earliestReleaseYear"], r"^\d{4}$")
-            self.assertTrue(recording["composer"])
+            if recording.get("composerStatus") == "not_a_composition" and recording.get("composerNote"):
+                self.assertEqual(recording["composer"], [])
+            else:
+                self.assertTrue(recording["composer"])
             self.assertGreater(recording["durationMs"], 0)
             self.assertTrue(recording["personnel"])
             spotify_id = recording.get("spotifyTrackId") or ""
