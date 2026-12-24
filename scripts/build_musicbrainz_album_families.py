@@ -57,7 +57,7 @@ def build(input_path:Path,output_path:Path,index_path:Path|None=None):
       "editions":parsed,
       "family_policy":"exact_release_group_mbid_only_no_fuzzy_title_artist_merges",
       "publication_status":"not_assessed_by_family_grouping"}
-    out.write(json.dumps(family,ensure_ascii=False,separators=(",",":"))+"\\n")
+    out.write(json.dumps(family,ensure_ascii=False,separators=(",",":"))+"\n")
     families+=1;editions+=len(parsed)
    for row in cursor:
     if current is not None and row[0]!=current:
