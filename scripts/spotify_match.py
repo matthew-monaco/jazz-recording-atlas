@@ -29,6 +29,10 @@ class SpotifyQuotaExceeded(RuntimeError):
     """Spotify development quota is exhausted; stop matching but keep catalog refresh alive."""
 
 
+class SpotifyRateLimitDeferred(SpotifyQuotaExceeded):
+    """A long Spotify Retry-After must be deferred rather than slept through inline."""
+
+
 def normalize(value: str | None) -> str:
     if not value:
         return ""
@@ -67,16 +71,50 @@ def score_track(recording: dict[str, Any], candidate: dict[str, Any]) -> float:
     return 0.65 * title_score + 0.25 * artist_score + 0.10 * duration_score
 
 
+def retry_after_seconds(value: str | None, fallback: float) -> float:
+    if value:
+        try:
+            return max(0.0, float(value))
+        except (TypeError, ValueError):
+            from email.utils import parsedate_to_datetime
+            try:
+                retry_at = parsedate_to_datetime(value)
+                if retry_at.tzinfo is None:
+                    retry_at = retry_at.replace(tzinfo=timezone.utc)
+                return max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds())
+            except (TypeError, ValueError, OverflowError):
+                pass
+    return max(0.0, float(fallback))
+
+
 def get_token(session: requests.Session, client_id: str, client_secret: str) -> str:
     raw = base64.b64encode(f"{client_id}:{client_secret}".encode()).decode()
-    response = session.post(
-        TOKEN_URL,
-        headers={"Authorization": f"Basic {raw}"},
-        data={"grant_type": "client_credentials"},
-        timeout=30,
-    )
-    response.raise_for_status()
-    return response.json()["access_token"]
+    for attempt in range(3):
+        response = session.post(
+            TOKEN_URL,
+            headers={"Authorization": f"Basic {raw}"},
+            data={"grant_type": "client_credentials"},
+            timeout=30,
+        )
+        if response.status_code == 429:
+            try:
+                body = response.json()
+            except ValueError:
+                body = {}
+            reason = (body.get("error") or {}).get("reason")
+            delay = retry_after_seconds(response.headers.get("Retry-After"), 2 ** attempt)
+            if reason == "QUOTA_EXCEEDED":
+                raise SpotifyQuotaExceeded("Spotify development-mode quota exceeded at token endpoint.")
+            if delay > 120 or attempt == 2:
+                raise SpotifyRateLimitDeferred(f"Spotify token endpoint rate-limited; retry after {delay:g}s.")
+            time.sleep(delay)
+            continue
+        if response.status_code in {500, 502, 503, 504} and attempt < 2:
+            time.sleep(min(30, 2 ** attempt))
+            continue
+        response.raise_for_status()
+        return response.json()["access_token"]
+    raise SpotifyRateLimitDeferred("Spotify token endpoint exhausted bounded retries.")
 
 
 def spotify_get(
@@ -97,18 +135,11 @@ def spotify_get(
                 raise SpotifyQuotaExceeded("Spotify development-mode quota exceeded; stop and retry after quota resets.")
             if attempt >= max_retries:
                 response.raise_for_status()
-            retry_after = response.headers.get("Retry-After", "1")
-            try:
-                delay = max(0.0, float(retry_after))
-            except (TypeError, ValueError):
-                from email.utils import parsedate_to_datetime
-                try:
-                    retry_at = parsedate_to_datetime(retry_after)
-                    if retry_at.tzinfo is None:
-                        retry_at = retry_at.replace(tzinfo=timezone.utc)
-                    delay = max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds())
-                except (TypeError, ValueError, OverflowError):
-                    delay = float(2 ** attempt)
+            delay = retry_after_seconds(response.headers.get("Retry-After"), 2 ** attempt)
+            if delay > 120:
+                raise SpotifyRateLimitDeferred(f"Spotify HTTP 429; retry after {delay:g}s.")
+            if attempt >= max_retries:
+                raise SpotifyRateLimitDeferred(f"Spotify HTTP 429 persisted after {max_retries + 1} attempts.")
             time.sleep(delay)
             continue
         if response.status_code in {500, 502, 503, 504} and attempt < max_retries:
