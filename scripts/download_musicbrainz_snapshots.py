@@ -29,7 +29,7 @@ CANONICAL_FILES = {
     "canonical_release_redirect.csv": "canonical_release_redirect.csv",
     "canonical_recording_redirect.csv": "canonical_recording_redirect.csv",
 }
-MIN_FREE_BYTES = 120 * 1024**3
+MIN_FREE_BYTES = 300 * 1024**3
 
 
 def run(command: list[str], *, capture: bool = False) -> str:
@@ -125,7 +125,7 @@ def main() -> int:
     root.mkdir(parents=True, exist_ok=True)
     free = shutil.disk_usage(root).free
     if not args.skip_space_check and free < MIN_FREE_BYTES:
-        parser.error(f"{free / 1024**3:.1f} GiB free; at least 120 GiB is required by this conservative preflight. "
+        parser.error(f"{free / 1024**3:.1f} GiB free; at least 300 GiB is required by this conservative preflight. "
                      "Use a disk with more capacity or explicitly pass --skip-space-check.")
     archive_dir = root / "archives"
     json_dir = root / "json-20261223"
