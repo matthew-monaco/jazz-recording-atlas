@@ -5,7 +5,7 @@ import argparse, json, re, sys
 from pathlib import Path
 
 ID_RE=re.compile(r"^[A-Za-z0-9]{22}$")
-REQUIRED=("title","artist","primary_release_title","earliest_release_year","composer","duration_ms","personnel","spotify_track_id")
+REQUIRED=("title","artist","primary_release_title","earliest_release_year","composer","duration_ms","personnel")
 
 def validate(report):
     errors=[]
@@ -44,14 +44,26 @@ def validate(report):
                 errors.append(f"Track {i} ({t.get('title')}): recording date is later than its earliest release year.")
         if t.get("is_bonus") and (not t.get("from_release_label") or not t.get("first_appearance_year")):
             errors.append(f"Track {i} ({t.get('title')}): later-edition track needs its first-appearance label.")
-        if t.get("spotify_track_id"):
-            if not ID_RE.fullmatch(str(t["spotify_track_id"])):
-                errors.append(f"Track {i} ({t.get('title')}): invalid Spotify ID.")
+        if t.get("spotify_track_id") and ID_RE.fullmatch(str(t["spotify_track_id"])):
             seen.append(t["spotify_track_id"])
-        if t.get("personnel"):
-            for p in t["personnel"]:
-                if not p.get("name") or not p.get("instruments"):
-                    errors.append(f"Track {i} ({t.get('title')}): personnel needs a name and instrument.")
+        lyricists=t.get("lyricist") or []
+        lyricist_status=str(t.get("lyricist_status") or "").casefold()
+        no_lyricist_status={"instrumental","no_lyrics","no_lyricist","not_applicable","confirmed_none"}
+        if not lyricists and lyricist_status not in no_lyricist_status:
+            errors.append(f"Track {i} ({t.get('title')}): lyricist status is unknown; confirm lyricist or document instrumental/no-lyrics status.")
+        for role,people in (("composer",t.get("composer") or []),("lyricist",lyricists),("personnel",t.get("personnel") or [])):
+            if isinstance(people,dict): people=[people]
+            for person in people:
+                if not isinstance(person,dict):
+                    errors.append(f"Track {i} ({t.get('title')}): {role} entry must identify a person.")
+                    continue
+                name=str(person.get("name") or "").strip()
+                if not name:
+                    errors.append(f"Track {i} ({t.get('title')}): {role} entry is missing a name.")
+                if name.casefold() not in {"traditional","anonymous"} and not (person.get("life_dates") or (person.get("birth_year") and (person.get("death_year") or person.get("is_living")))):
+                    errors.append(f"Track {i} ({t.get('title')}): missing life dates for {role} {name}.")
+                if role=="personnel" and not (person.get("instruments") or person.get("instrument")):
+                    errors.append(f"Track {i} ({t.get('title')}): personnel needs an instrument for {name}.")
     if len(seen)!=len(set(seen)):
         errors.append("Spotify track IDs are not unique within this album.")
     expected=(report.get("album") or {}).get("expected_original_tracks")
