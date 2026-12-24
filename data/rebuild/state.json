@@ -18,10 +18,11 @@
   "last_successful_research_run_id": 51370773740,
   "last_failed_album": "mingus-ah-um",
   "last_failed_research_run_id": 51474079703,
-  "queue_paused": false,
+  "queue_paused": true,
   "retry_queue": [
     "the-sidewinder",
     "a-love-supreme"
   ],
-  "consecutive_failures": 0
+  "consecutive_failures": 0,
+  "pause_reason": "Sidewinder Spotify embed contains remaster suffixes in track titles; add safe Rudy Van Gelder title normalization before retrying."
 }
