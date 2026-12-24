@@ -4,6 +4,20 @@ from scripts.rebuild_album import normalize_song_title, duration_compatible, nor
 
 
 class RebuildAlbumTests(unittest.TestCase):
+    def test_mingus_spotify_title_aliases_match_original_lp_recordings(self):
+        self.assertEqual(normalize_song_title("Better Get Hit In Your Soul - Instrumental"),
+                         ("better git it in your soul", None))
+        self.assertEqual(normalize_song_title("Self-Portrait In Three Colours"),
+                         ("self portrait in three colors", None))
+        first = {"title":"Better Git It in Your Soul","duration_ms":443066,"artist_credits":[{"name":"Charles Mingus"}]}
+        second = {"title":"Self-Portrait in Three Colors","duration_ms":188000,"artist_credits":[{"name":"Charles Mingus"}]}
+        embed = [
+            {"id":"A" * 22,"name":"Better Get Hit In Your Soul - Instrumental","duration_ms":443000,"artists":[{"name":"Charles Mingus"}]},
+            {"id":"B" * 22,"name":"Self-Portrait In Three Colours","duration_ms":186000,"artists":[{"name":"Charles Mingus"}]},
+        ]
+        self.assertEqual(match_spotify_album_track(first, embed, 1, "Charles Mingus"), "A" * 22)
+        self.assertEqual(match_spotify_album_track(second, embed, 2, "Charles Mingus"), "B" * 22)
+
     def test_spotify_stage_is_not_complete_while_any_track_id_is_missing(self):
         complete = {"tracks": [{"spotify_track_id": "A" * 22}, {"spotify_track_id": "B" * 22}]}
         incomplete = {"tracks": [{"spotify_track_id": "A" * 22}, {"spotify_track_id": None}]}
