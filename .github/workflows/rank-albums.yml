@@ -49,7 +49,7 @@ jobs:
             --output data/rebuild/album-priority-ranking.json
       - name: Commit refreshed ranking
         run: |
-          if git diff --quiet -- data/rebuild/completeness-audit.json data/rebuild/legacy-release-candidates.json data/rebuild/album-priority-ranking.json; then
+          if git diff --quiet -- data/rebuild/completeness-audit.json data/rebuild/legacy-release-candidates.json data/rebuild/legacy-release-candidates.csv data/rebuild/album-priority-ranking.json; then
             echo "Ranking is already current."
             exit 0
           fi
