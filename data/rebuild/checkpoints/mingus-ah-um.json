@@ -1,7 +1,7 @@
 {
   "version": 1,
   "album_id": "mingus-ah-um",
-  "album_fingerprint": "a203deebb8c04349d069648c8c929129ef78e8327add0499f73d3d8bd7f65e61",
+  "album_fingerprint": "e435eb1a8fa7ea3f5e56b90e4f2a774e939fd9944507a546c44309e9e46aa5ec",
   "status": "research_complete",
   "completed_stages": [
     "edition_history",
@@ -18,12 +18,14 @@
       "musicbrainz_release_group_id": "48ec720b-2fc2-35dd-8130-5b186c4abcbc",
       "musicbrainz_release_id": "f9754b8f-15ae-45bf-9cc4-603e925fee04",
       "expected_original_tracks": 9,
-      "notes": "Original 1959 Columbia stereo CS 8171 programme; nine original tracks. Distinguish later editions with three bonus tracks and alternate material.",
+      "notes": "Original 1959 Columbia stereo CS 8171 programme; nine original tracks. Distinguish later editions with three bonus tracks and alternate material. Use the verified Spotify embed for the 1959 studio album; first nine tracks are the original programme, followed by later additions.",
       "source_urls": [
         "https://musicbrainz.org/release-group/48ec720b-2fc2-35dd-8130-5b186c4abcbc",
-        "https://musicbrainz.org/release/f9754b8f-15ae-45bf-9cc4-603e925fee04"
+        "https://musicbrainz.org/release/f9754b8f-15ae-45bf-9cc4-603e925fee04",
+        "https://open.spotify.com/album/7pojWP7x9uEFSJgw765khA"
       ],
-      "wikipedia_url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um"
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
+      "spotify_album_id": "7pojWP7x9uEFSJgw765khA"
     },
     "musicbrainz_release_id": "f9754b8f-15ae-45bf-9cc4-603e925fee04",
     "original_release": {
@@ -33,7 +35,7 @@
       "artist": "Charles Mingus",
       "release_group_id": "48ec720b-2fc2-35dd-8130-5b186c4abcbc"
     },
-    "research_started": "2026-12-23T23:51:54.794625+00:00",
+    "research_started": "2026-12-24T00:31:38.441781+00:00",
     "tracks": [
       {
         "title": "Better Git It in Your Soul",
@@ -159,7 +161,7 @@
           "USSM15900027",
           "USSM15900735"
         ],
-        "spotify_track_id": null,
+        "spotify_track_id": "16nJl8NnriCJxraco5Zssm",
         "release_appearances": [
           {
             "title": "Mingus Ah Um",
@@ -514,13 +516,14 @@
             "source": "Wikipedia track-indexed recording note",
             "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
             "locator": "track 1"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/16nJl8NnriCJxraco5Zssm",
+            "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 1"
           }
-        ],
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        ]
       },
       {
         "title": "Goodbye Pork Pie Hat",
@@ -620,7 +623,7 @@
         "isrcs": [
           "USSM15900021"
         ],
-        "spotify_track_id": null,
+        "spotify_track_id": "3PJMsxg6rz9FOo6xNiASXz",
         "release_appearances": [
           {
             "title": "Mingus Ah Um",
@@ -1005,13 +1008,14 @@
             "source": "Wikipedia track-indexed recording note",
             "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
             "locator": "track 2"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/3PJMsxg6rz9FOo6xNiASXz",
+            "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 2"
           }
-        ],
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        ]
       },
       {
         "title": "Boogie Stop Shuffle",
@@ -1549,7 +1553,7 @@
           "USSM15900029",
           "USSM15900732"
         ],
-        "spotify_track_id": null,
+        "spotify_track_id": "38C8v33eis3fa4hLf0dl8Z",
         "release_appearances": [
           {
             "title": "Mingus Ah Um",
@@ -1844,13 +1848,14 @@
             "source": "Wikipedia track-indexed recording note",
             "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
             "locator": "track 4"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/38C8v33eis3fa4hLf0dl8Z",
+            "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 4"
           }
-        ],
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        ]
       },
       {
         "title": "Open Letter to Duke",
@@ -1972,7 +1977,7 @@
           }
         ],
         "isrcs": [],
-        "spotify_track_id": null,
+        "spotify_track_id": "2wHIDNvfYyZWPpMqX3fDE4",
         "release_appearances": [
           {
             "title": "Mingus Ah Um",
@@ -2233,13 +2238,14 @@
             "source": "Wikipedia track-indexed recording note",
             "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
             "locator": "track 5"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/2wHIDNvfYyZWPpMqX3fDE4",
+            "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 5"
           }
-        ],
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        ]
       },
       {
         "title": "Bird Calls",
@@ -2747,7 +2753,7 @@
           "USSM15900028",
           "USSM15900729"
         ],
-        "spotify_track_id": null,
+        "spotify_track_id": "5RWzKLxXVzkJQ702yWfp1w",
         "release_appearances": [
           {
             "title": "Mingus Ah Um",
@@ -3042,13 +3048,14 @@
             "source": "Wikipedia track-indexed recording note",
             "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
             "locator": "track 7"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/5RWzKLxXVzkJQ702yWfp1w",
+            "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 7"
           }
-        ],
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        ]
       },
       {
         "title": "Pussy Cat Dues",
@@ -3856,12 +3863,12 @@
         "note": "Set GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX to enable one 60-second query per missing field."
       },
       {
-        "source": "MusicBrainz URL relationships",
+        "source": "Spotify album embed",
         "field": "spotify_track_id",
-        "outcome": "no Spotify album URL relationship",
-        "url": "https://musicbrainz.org/release/f9754b8f-15ae-45bf-9cc4-603e925fee04",
-        "note": null,
-        "checked_at": "2026-12-23T23:52:15.980783+00:00"
+        "outcome": "album embed retrieved",
+        "url": "https://open.spotify.com/album/7pojWP7x9uEFSJgw765khA",
+        "note": "12 embedded tracks from MusicBrainz release f9754b8f-15ae-45bf-9cc4-603e925fee04",
+        "checked_at": "2026-12-24T00:32:03.877285+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -3869,164 +3876,25 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/96c5cc73-798b-49d8-9708-51fcaf81931a",
         "note": null,
-        "checked_at": "2026-12-23T23:52:18.108340+00:00"
+        "checked_at": "2026-12-24T00:32:05.689190+00:00"
       },
       {
         "source": "Spotify Web API album lookup",
         "field": "spotify_track_id",
         "outcome": "rate_limited",
         "url": "https://api.spotify.com/v1/search",
-        "note": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.spotify.com/v1/search?q=album%3A%22Mingus+Ah+Um%22+artist%3A%22Charles+Mingus%22&type=album&limit=10",
-        "checked_at": "2026-12-23T23:52:28.742295+00:00"
-      },
-      {
-        "source": "MusicBrainz URL relationships",
-        "field": "spotify_track_id",
-        "outcome": "no Spotify album URL relationship",
-        "url": "https://musicbrainz.org/release/f9754b8f-15ae-45bf-9cc4-603e925fee04",
-        "note": null,
-        "checked_at": "2026-12-24T00:29:25.369360+00:00"
-      },
-      {
-        "source": "MusicBrainz URL relationships",
-        "field": "spotify_track_id",
-        "outcome": "no Spotify album URL relationship",
-        "url": "https://musicbrainz.org/release/96c5cc73-798b-49d8-9708-51fcaf81931a",
-        "note": null,
-        "checked_at": "2026-12-24T00:29:26.836237+00:00"
-      },
-      {
-        "source": "Spotify Web API album lookup",
-        "field": "spotify_track_id",
-        "outcome": "rate_limited",
-        "url": "https://api.spotify.com/v1/search",
-        "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=12044s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
-        "checked_at": "2026-12-24T00:29:27.060127+00:00"
+        "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=11885s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
+        "checked_at": "2026-12-24T00:32:06.069638+00:00"
       }
     ],
     "missing": [
       {
-        "track": "Better Git It in Your Soul",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Goodbye Pork Pie Hat",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
         "track": "Boogie Stop Shuffle",
         "field": "spotify_track_id",
         "reason": "not found in the album-level Spotify lookup"
       },
       {
-        "track": "Self-Portrait in Three Colors",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Open Letter to Duke",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
         "track": "Bird Calls",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Fables of Faubus",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Pussy Cat Dues",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Jelly Roll",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Better Git It in Your Soul",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Goodbye Pork Pie Hat",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Boogie Stop Shuffle",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Self-Portrait in Three Colors",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Open Letter to Duke",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Bird Calls",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Fables of Faubus",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Pussy Cat Dues",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Jelly Roll",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Better Git It in Your Soul",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Goodbye Pork Pie Hat",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Boogie Stop Shuffle",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Self-Portrait in Three Colors",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Open Letter to Duke",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Bird Calls",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Fables of Faubus",
         "field": "spotify_track_id",
         "reason": "not found in the album-level Spotify lookup"
       },
@@ -4059,7 +3927,7 @@
     },
     "google_leads": [],
     "publication_ready": false,
-    "research_finished": "2026-12-24T00:29:27.060225+00:00"
+    "research_finished": "2026-12-24T00:32:06.069704+00:00"
   },
-  "updated_at": "2026-12-24T00:29:27.076739+00:00"
+  "updated_at": "2026-12-24T00:32:06.077759+00:00"
 }
