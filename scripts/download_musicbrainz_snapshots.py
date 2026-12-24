@@ -54,6 +54,11 @@ def download(url: str, destination: Path, expected_sha256: str | None = None) ->
         print(f"Existing file failed checksum; discarding it: {destination}")
         destination.unlink()
     partial = destination.with_name(destination.name + ".partial")
+    if partial.is_file() and partial.stat().st_size and expected_sha256:
+        if sha256(partial) == expected_sha256:
+            print(f"Completed partial download already matches SHA-256: {partial}")
+            partial.replace(destination)
+            return
     print(f"Downloading/resuming {url}")
     run(["curl", "--fail", "--location", "--retry", "10", "--retry-all-errors",
          "--continue-at", "-", "--output", str(partial), url])
