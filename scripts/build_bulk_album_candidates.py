@@ -123,7 +123,8 @@ def build_candidates(directory: Path) -> dict[str, Any]:
         performer_rows[row.get("recording_mbid", "")].append(row)
     spotify_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in read_csv(directory, "musicbrainz_spotify_recording_links"):
-        spotify_rows[row.get("recording_mbid", "")].append(row)
+        rid = row.get("recording_mbid") or row.get("musicbrainz_recording_mbid") or ""
+        spotify_rows[rid].append(row)
     session_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in read_csv(directory, "musicbrainz_recording_session_context"):
         session_rows[row.get("recording_mbid", "")].append(row)
