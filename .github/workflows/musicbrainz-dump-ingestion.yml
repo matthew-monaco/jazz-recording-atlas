@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/build_musicbrainz_canonical_index.py"
       - "scripts/build_musicbrainz_album_families.py"
+      - "scripts/validate_musicbrainz_dump_inputs.py"
       - "scripts/ingest_musicbrainz_*.py"
       - "scripts/enrich_musicbrainz_album_bundles.py"
       - "scripts/audit_musicbrainz_postgres_parity.py"
@@ -15,6 +16,8 @@ on:
   pull_request:
     paths:
       - "scripts/build_musicbrainz_canonical_index.py"
+      - "scripts/build_musicbrainz_album_families.py"
+      - "scripts/validate_musicbrainz_dump_inputs.py"
       - "scripts/ingest_musicbrainz_*.py"
       - "scripts/enrich_musicbrainz_album_bundles.py"
       - "scripts/audit_musicbrainz_postgres_parity.py"
