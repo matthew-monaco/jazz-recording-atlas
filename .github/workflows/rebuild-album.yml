@@ -72,6 +72,8 @@ jobs:
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SONOVAULT_API_KEY: ${{ secrets.SONOVAULT_API_KEY }}
+          MUSICFETCH_API_KEY: ${{ secrets.MUSICFETCH_API_KEY }}
         timeout-minutes: 18
         run: python -u scripts/rebuild_album.py --album-id "$ALBUM_ID"
       - name: Enforce complete album publication requirements
