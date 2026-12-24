@@ -162,7 +162,7 @@ def enrich(album_db,canonical_db,album,instruments=None):
 
 def run(albums:Path,entity_db:Path,output:Path,canonical_index:Path|None=None):
  db=sqlite3.connect(entity_db); cdb=sqlite3.connect(canonical_index) if canonical_index else None
- output.parent.mkdir(parents=True,exist_ok=True); count=tracks=worklinks=personnel=0
+ output.parent.mkdir(parents=True,exist_ok=True); count=tracks=worklinks=personnel=instrument_matches=0
  instruments=instrument_name_index(db)
  try:
   with output.open("w",encoding="utf-8") as out:
@@ -171,10 +171,11 @@ def run(albums:Path,entity_db:Path,output:Path,canonical_index:Path|None=None):
     for m in album.get("media") or []:
      for t in m.get("tracks") or []:
       tracks+=1; worklinks+=bool(t.get("work_candidates")); personnel+=bool(t.get("recording_personnel_relationship_claims"))
+      instrument_matches+=sum(len(r.get("instrument_attribute_matches") or []) for r in t.get("recording_personnel_relationship_claims") or [])
       out.write("") if False else None
     out.write(json.dumps(album,ensure_ascii=False,separators=(",",":"))+"\n")
   return {"albums_enriched":count,"tracks_enriched":tracks,"tracks_with_work_candidates":worklinks,
-          "tracks_with_direct_personnel_relationships":personnel,"output":str(output),
+          "tracks_with_direct_personnel_relationships":personnel,"instrument_attribute_matches":instrument_matches,"output":str(output),
           "policy":"relationship_claims_only_no_credit_inference_or_roster_propagation"}
  finally:
   db.close()
