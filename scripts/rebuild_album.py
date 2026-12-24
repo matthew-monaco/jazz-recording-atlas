@@ -936,9 +936,12 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
         print(f"[checkpoint] Resuming with {len(report.get('tracks', []))} saved tracks", flush=True)
         report["album"] = album
     else:
+        original_release_override = album.get("original_release") or {}
         report = {"album":album,"musicbrainz_release_id":release.get("id"),
-                  "original_release":{"id":release.get("id"),"title":release.get("title") or album["title"],
-                      "date":release_date or "","artist":album_artist,
+                  "original_release":{"id":original_release_override.get("id") or release.get("id"),
+                      "title":original_release_override.get("title") or release.get("title") or album["title"],
+                      "date":original_release_override.get("date") or release_date or "",
+                      "artist":original_release_override.get("artist") or album_artist,
                       "release_group_id":release_group.get("id") or album.get("musicbrainz_release_group_id")},
                   "research_started":datetime.now(timezone.utc).isoformat(),
                   "tracks":[],"attempts":[],"missing":[],"sources":{"musicbrainz_release":release.get("id")}}
