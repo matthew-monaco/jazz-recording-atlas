@@ -27,6 +27,10 @@ class PreflightTests(unittest.TestCase):
    self.assertEqual(len(report["sources"]),8)
    self.assertTrue(args.report.exists())
    self.assertEqual(len(report["sources"][0]["sha256"]),64)
+   args.expected_lockfile=args.report
+   self.assertEqual(validate(args)["status"],"ready_for_ingestion")
+   with meta.open("a") as stream:stream.write("\n")
+   with self.assertRaisesRegex(ValueError,"input lockfile mismatch"):validate(args)
  def test_rejects_missing_required_entity_dump(self):
   with tempfile.TemporaryDirectory() as d:
    p=Path(d)
