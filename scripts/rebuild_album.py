@@ -476,6 +476,12 @@ def spotify_search_query_tiers(track: dict[str, Any]) -> list[tuple[str, str]]:
     artist = str(track.get("artist") or "").strip()
     album = str(track.get("primary_release_title") or track.get("album_title") or "").strip()
     tiers = []
+    # MusicBrainz supplies recording-level ISRCs. Spotify still documents the
+    # isrc: track-search filter even though returned external_ids are deprecated.
+    for isrc in track.get("isrcs", []) or []:
+        value = str(isrc or "").strip().upper()
+        if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{3}[0-9]{7}", value):
+            tiers.append((f"isrc_{value}", f"isrc:{value}"))
     if title and artist:
         tiers.append(("exact_title_artist", f'track:"{title}" artist:"{artist}"'))
     if title and album:
@@ -516,7 +522,7 @@ def spotify_candidate_identity(track: dict[str, Any], candidate: dict[str, Any])
                              "duration_delta_ms": duration_delta, "album_match": album_ok}
 
 
-def spotify_search_hierarchical(track: dict[str, Any], token: str, max_tiers: int = 4) -> tuple[str | None, dict[str, Any]]:
+def spotify_search_hierarchical(track: dict[str, Any], token: str, max_tiers: int = 6) -> tuple[str | None, dict[str, Any]]:
     """Run increasingly broad Spotify searches, stopping at the first unambiguous tier."""
     headers = {"Authorization": "Bearer " + token, "User-Agent": UA}
     diagnostics = {"strategy": "hierarchical", "queries": [], "status": "no_match"}
