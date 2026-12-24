@@ -108,6 +108,10 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
         take_match = re.search(r"(?:alternate\s+)?take\s*#?\s*(\d+[a-z]?)", variant, re.I)
         if take_match:
             variant = "take " + take_match.group(1).casefold()
+        elif variant in {"alternate", "alternative", "alt", "alt take", "alternative take"}:
+            variant = "alternate take"
+        elif variant.startswith("breakdown"):
+            variant = "breakdown"
     raw = re.sub(r"\s*[-–—]\s*instrumental\s*$", "", raw, flags=re.I)
     key = norm(raw)
     # Spotify catalogue spellings differ from the title used by the original
