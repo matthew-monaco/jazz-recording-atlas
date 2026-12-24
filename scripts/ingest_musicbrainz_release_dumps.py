@@ -59,7 +59,8 @@ def normalize_release(raw, release_maps, recording_maps):
     reported = [m.get("track_count_reported") for m in media]
     expected = sum(int(x) for x in reported) if reported and all(str(x or "").isdigit() for x in reported) else None
     return {
-        "review_unit": "album", "release_mbid": rid, "release_group_mbid": rg.get("id") or rmap.get("release_group_mbid"), "release_group_title": rg.get("title"),\n        "release_group_primary_type": rg.get("primary-type"), "release_group_secondary_types": rg.get("secondary-types") or [],
+        "review_unit": "album", "release_mbid": rid, "release_group_mbid": rg.get("id") or rmap.get("release_group_mbid"), "release_group_title": rg.get("title"),
+        "release_group_primary_type": rg.get("primary-type"), "release_group_secondary_types": rg.get("secondary-types") or [],
         "title": raw.get("title") or "", "release_artist_credit": credit(raw.get("artist-credit")),
         "edition_date": raw.get("date"), "country": raw.get("country"), "status": raw.get("status"),
         "barcode": raw.get("barcode"), "labels": [
