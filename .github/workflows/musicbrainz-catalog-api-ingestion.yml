@@ -15,6 +15,8 @@ on:
       - "scripts/ingest_musicbrainz_catalog_api.py"
       - "scripts/discover_musicbrainz_jazz_albums.py"
       - "scripts/build_musicbrainz_api_album_families.py"
+      - "tests/test_musicbrainz_jazz_album_discovery.py"
+      - "tests/test_musicbrainz_api_album_families.py"
       - ".github/workflows/musicbrainz-catalog-api-ingestion.yml"
       - "data/album-pipeline/batch-*.json"
 
@@ -48,8 +50,8 @@ jobs:
           if not seeds:
               raise SystemExit("No valid MusicBrainz release IDs found in curated batch manifests")
           PY
-      - name: Compile catalog API ingester
-        run: python -m py_compile scripts/ingest_musicbrainz_catalog_api.py
+      - name: Compile catalog API pipeline
+        run: python -m py_compile scripts/ingest_musicbrainz_catalog_api.py scripts/discover_musicbrainz_jazz_albums.py scripts/build_musicbrainz_api_album_families.py
       - name: Test API ingestion and resume behavior
         run: |
           python -m unittest discover -s tests -p 'test_musicbrainz_catalog_api.py' -v
