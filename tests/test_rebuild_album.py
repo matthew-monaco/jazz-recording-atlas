@@ -1,8 +1,9 @@
 import json
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
-from scripts.rebuild_album import MusicBrainz, normalize_song_title, spotify_title_query_forms, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after, spotify_stage_is_complete, spotify_album_id_for_release, spotify_matching_metadata_gaps, personnel_is_explicitly_uncredited
+from scripts.rebuild_album import MusicBrainz, normalize_song_title, spotify_title_query_forms, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, spotify_search_items, spotify_search_hierarchical, spotify_search_album, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after, spotify_stage_is_complete, spotify_album_id_for_release, spotify_matching_metadata_gaps, personnel_is_explicitly_uncredited
 
 
 class RebuildAlbumTests(unittest.TestCase):
@@ -102,6 +103,33 @@ class RebuildAlbumTests(unittest.TestCase):
             items, "A Love Supreme", "John Coltrane", expected_track_count=8)
         self.assertEqual(selected["id"], "A"*22)
         self.assertEqual(diagnostics["status"], "matched")
+
+    def test_spotify_search_paginates_before_claiming_a_unique_match(self):
+        first_items=[{"id":f"{i:022d}","name":f"Other Album {i}",
+                      "artists":[{"name":"John Coltrane"}]} for i in range(50)]
+        second_items=[{"id":"Z"*22,"name":"A Love Supreme",
+                       "artists":[{"name":"John Coltrane"}],"total_tracks":4}]
+        pages=[
+            {"albums":{"items":first_items,"total":51,"next":"next-page"}},
+            {"albums":{"items":second_items,"total":51,"next":None}},
+        ]
+        with patch("scripts.rebuild_album.spotify_api_get",side_effect=pages) as api:
+            selected,diagnostics=spotify_search_album("A Love Supreme","John Coltrane",4,"token")
+        self.assertEqual(selected["id"],"Z"*22)
+        self.assertEqual(diagnostics["status"],"matched")
+        self.assertEqual(api.call_count,2)
+        self.assertEqual(api.call_args_list[1].args[2]["offset"],50)
+
+    def test_spotify_truncated_search_never_assigns_a_unique_id(self):
+        page={"tracks":{"items":[{"id":f"{i:022d}","name":"Pursuance",
+            "artists":[{"name":"John Coltrane"}],"duration_ms":641000} for i in range(50)],
+            "total":251,"next":"next-page"}}
+        with patch("scripts.rebuild_album.spotify_api_get",return_value=page):
+            spotify_id,diagnostics=spotify_search_hierarchical(
+                {"title":"Pursuance","artist":"John Coltrane","duration_ms":641000},"token")
+        self.assertIsNone(spotify_id)
+        self.assertEqual(diagnostics["status"],"incomplete_search")
+        self.assertTrue(diagnostics["queries"][0]["truncated"])
 
     def test_spotify_candidate_identity_allows_small_mastering_duration_drift_only(self):
         track={"title":"Totem Pole","artist":"Lee Morgan","duration_ms":614946}
