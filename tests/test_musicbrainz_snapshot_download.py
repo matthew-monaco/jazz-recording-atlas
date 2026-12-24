@@ -35,6 +35,17 @@ class MusicBrainzSnapshotDownloaderTests(unittest.TestCase):
             self.assertEqual(destination.read_bytes(), payload)
             self.assertFalse(partial.exists())
 
+    def test_checksum_failure_discards_bad_partial_for_clean_retry(self):
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "snapshot.tar.xz"
+            partial = destination.with_name(destination.name + ".partial")
+            partial.write_bytes(b"corrupt full-length partial")
+            with patch.object(downloader, "run"):
+                with self.assertRaisesRegex(RuntimeError, "SHA-256 mismatch"):
+                    downloader.download("https://example.invalid/snapshot.tar.xz", destination, hashlib.sha256(b"expected").hexdigest())
+            self.assertFalse(partial.exists())
+            self.assertFalse(destination.exists())
+
     def test_json_extraction_is_atomic_and_records_source_provenance(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
