@@ -1,14 +1,14 @@
 {
   "version": 1,
   "album_id": "the-sidewinder",
-  "album_fingerprint": "2fea60545a2c89c0af2a93c8492e8e748672bf03eedcef23450af7535716e06f",
+  "album_fingerprint": "cf3f31dad2de7b6b82fdad370a6b185b69e3f185365339a8acecd68d2d462c13",
   "status": "research_complete",
   "completed_stages": [
     "edition_history",
     "secondary_enrichment",
     "person_enrichment",
-    "research_complete",
-    "spotify_matching"
+    "spotify_matching",
+    "research_complete"
   ],
   "stage": "research_complete",
   "report": {
@@ -19,13 +19,20 @@
       "musicbrainz_release_group_id": "24d2fedc-7976-3b88-bb91-b49a05f26e55",
       "musicbrainz_release_id": "f2e6c9fa-32ac-4981-add6-fd219e816a9a",
       "expected_original_tracks": 5,
-      "notes": "Original Blue Note BLP 4157 programme; five tracks. Seed release is a five-track Blue Note issue in the same release group; confirm original US mono/stereo issue and keep later bonus track versions separate. Use the verified Spotify Rudy Van Gelder Edition embed for the five original studio performances; the sixth track is an alternate take and is not part of the original programme.",
+      "notes": "Original Blue Note BLP 4157 programme; five tracks. Seed release is a five-track Blue Note issue in the same release group; confirm original US mono/stereo issue and keep later bonus track versions separate. Use the verified Spotify Rudy Van Gelder Edition embed for the five original studio performances; the sixth track is an alternate take and is not part of the original programme. Include the documented 1999 Rudy Van Gelder six-track edition, including the Totem Pole alternate take.",
       "source_urls": [
         "https://musicbrainz.org/release-group/24d2fedc-7976-3b88-bb91-b49a05f26e55",
         "https://musicbrainz.org/release/f2e6c9fa-32ac-4981-add6-fd219e816a9a",
-        "https://open.spotify.com/album/1n1trPeeY9Q5H4eLbbHHRg"
+        "https://open.spotify.com/album/1n1trPeeY9Q5H4eLbbHHRg",
+        "https://musicbrainz.org/release/17aa1d82-17ae-402c-8679-c36a28e9c11f"
       ],
-      "spotify_album_id": "1n1trPeeY9Q5H4eLbbHHRg"
+      "spotify_album_id": "1n1trPeeY9Q5H4eLbbHHRg",
+      "edition_release_ids": [
+        "17aa1d82-17ae-402c-8679-c36a28e9c11f"
+      ],
+      "edition_spotify_album_ids": {
+        "17aa1d82-17ae-402c-8679-c36a28e9c11f": "1n1trPeeY9Q5H4eLbbHHRg"
+      }
     },
     "musicbrainz_release_id": "f2e6c9fa-32ac-4981-add6-fd219e816a9a",
     "original_release": {
@@ -35,7 +42,7 @@
       "artist": "Lee Morgan",
       "release_group_id": "24d2fedc-7976-3b88-bb91-b49a05f26e55"
     },
-    "research_started": "2026-12-24T00:40:19.664478+00:00",
+    "research_started": "2026-12-24T01:04:01.088136+00:00",
     "tracks": [
       {
         "title": "The Sidewinder",
@@ -762,12 +769,7 @@
             "url": "https://open.spotify.com/track/782py08Vd3JdBAP79X0FSz",
             "locator": "release f2e6c9fa-32ac-4981-add6-fd219e816a9a, position 2"
           }
-        ],
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        ]
       },
       {
         "title": "Gary’s Notebook",
@@ -1083,12 +1085,7 @@
             "url": "https://open.spotify.com/track/00dDsLgxoPzhbPD3owDfwT",
             "locator": "release f2e6c9fa-32ac-4981-add6-fd219e816a9a, position 3"
           }
-        ],
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        ]
       },
       {
         "title": "Boy, What a Night",
@@ -1394,12 +1391,7 @@
             "url": "https://open.spotify.com/track/57abY9xX9SVdfjn0vydx0t",
             "locator": "release f2e6c9fa-32ac-4981-add6-fd219e816a9a, position 4"
           }
-        ],
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        ]
       },
       {
         "title": "Hocus-Pocus",
@@ -1705,12 +1697,200 @@
             "url": "https://open.spotify.com/track/4oLmztYOcw02rDTUe7dfNO",
             "locator": "release f2e6c9fa-32ac-4981-add6-fd219e816a9a, position 5"
           }
+        ]
+      },
+      {
+        "title": "Totem Pole (alternate take)",
+        "position": 6,
+        "disc_number": 1,
+        "composition_key": "totem pole",
+        "variant": "alternate take",
+        "artist": "Lee Morgan",
+        "artist_credits": [
+          {
+            "name": "Lee Morgan",
+            "mbid": "a1235272-3650-4ed7-9317-5a55a08701ec",
+            "entity_type": "Person",
+            "joinphrase": ""
+          }
         ],
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        "recording_mbid": "36d3aaf8-10b0-4d94-8a49-2d507547b60e",
+        "duration_ms": 600000,
+        "primary_release_title": "The Sidewinder",
+        "earliest_release_year": "1989",
+        "recording_date": "not found yet",
+        "composer": [
+          {
+            "name": "Lee Morgan",
+            "mbid": "a1235272-3650-4ed7-9317-5a55a08701ec",
+            "source": "MusicBrainz",
+            "birth_year": "1938",
+            "death_year": "1972",
+            "wikidata_id": "Q362564",
+            "life_dates": "1938-1972",
+            "life_dates_source_url": "https://www.wikidata.org/wiki/Q362564"
+          }
+        ],
+        "lyricist": [],
+        "personnel": [
+          {
+            "name": "Bob Cranshaw",
+            "mbid": "6bf4f019-5ac1-4b48-80fe-e48823377419",
+            "instruments": [
+              "double bass"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1932",
+            "death_year": "2016",
+            "wikidata_id": "Q887868",
+            "life_dates": "1932-2016",
+            "life_dates_source_url": "https://www.wikidata.org/wiki/Q887868"
+          },
+          {
+            "name": "Barry Harris",
+            "mbid": "413ad03f-d419-43f8-90e2-c24306b965fe",
+            "instruments": [
+              "piano"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1929",
+            "death_year": "2021",
+            "wikidata_id": "Q809046",
+            "life_dates": "1929-2021",
+            "life_dates_source_url": "https://www.wikidata.org/wiki/Q809046"
+          },
+          {
+            "name": "Joe Henderson",
+            "mbid": "bcab8301-c7e5-4689-a4ad-9ee947b4ce37",
+            "instruments": [
+              "tenor saxophone"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1937",
+            "death_year": "2001",
+            "wikidata_id": "Q506006",
+            "life_dates": "1937-2001",
+            "life_dates_source_url": "https://www.wikidata.org/wiki/Q506006"
+          },
+          {
+            "name": "Billy Higgins",
+            "mbid": "53019232-166e-4788-8b13-23e60ffced44",
+            "instruments": [
+              "drums (drum set)"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1936",
+            "death_year": "2001",
+            "wikidata_id": "Q324522",
+            "life_dates": "1936-2001",
+            "life_dates_source_url": "https://www.wikidata.org/wiki/Q324522"
+          },
+          {
+            "name": "Lee Morgan",
+            "mbid": "a1235272-3650-4ed7-9317-5a55a08701ec",
+            "instruments": [
+              "trumpet"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1938",
+            "death_year": "1972",
+            "wikidata_id": "Q362564",
+            "life_dates": "1938-1972",
+            "life_dates_source_url": "https://www.wikidata.org/wiki/Q362564"
+          }
+        ],
+        "isrcs": [
+          "USBN29801036"
+        ],
+        "spotify_track_id": "510LpM3avsyNcWcMS1MkLg",
+        "release_appearances": [
+          {
+            "title": "The Sidewinder",
+            "date": "1989",
+            "release_mbid": "6ff5c79f-f39b-49e9-9212-eb59132a2a4b",
+            "release_id": "6ff5c79f-f39b-49e9-9212-eb59132a2a4b"
+          },
+          {
+            "title": "The Sidewinder",
+            "date": "1989",
+            "release_mbid": "8550a85b-0f73-4f58-b19d-ca675a5f8fea",
+            "release_id": "8550a85b-0f73-4f58-b19d-ca675a5f8fea"
+          },
+          {
+            "title": "The Sidewinder",
+            "date": "1999",
+            "release_mbid": "17aa1d82-17ae-402c-8679-c36a28e9c11f",
+            "release_id": "17aa1d82-17ae-402c-8679-c36a28e9c11f"
+          },
+          {
+            "release_id": "17aa1d82-17ae-402c-8679-c36a28e9c11f",
+            "title": "The Sidewinder",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 6,
+            "spotify_position": 6
+          },
+          {
+            "title": "The Sidewinder",
+            "date": "1999-04-20",
+            "release_mbid": "ad72b472-6f93-4bd1-ba2d-46a24028084c",
+            "release_id": "ad72b472-6f93-4bd1-ba2d-46a24028084c"
+          },
+          {
+            "title": "The Sidewinder",
+            "date": "2010",
+            "release_mbid": "e0032a9f-06ba-43cc-ac37-56a0fe87cdff",
+            "release_id": "e0032a9f-06ba-43cc-ac37-56a0fe87cdff"
+          },
+          {
+            "title": "Blue Note: Collectors Edition",
+            "date": "2010-03-01",
+            "release_mbid": "17c50c1a-c4c6-47c7-9cd6-7af36c1cc38b",
+            "release_id": "17c50c1a-c4c6-47c7-9cd6-7af36c1cc38b"
+          },
+          {
+            "title": "The Sidewinder",
+            "date": "2013-04-07",
+            "release_mbid": "d38cf4d5-df56-4a6d-ac33-4e8cf85c17e2",
+            "release_id": "d38cf4d5-df56-4a6d-ac33-4e8cf85c17e2"
+          },
+          {
+            "title": "The Sidewinder",
+            "date": "2013-10-23",
+            "release_mbid": "6d378f8d-43ea-4210-b0b5-7fec156b1cf8",
+            "release_id": "6d378f8d-43ea-4210-b0b5-7fec156b1cf8"
+          },
+          {
+            "title": "The Sidewinder",
+            "date": "2016-09-28",
+            "release_mbid": "0c41b95e-3210-428d-89ba-7b5ba5e475c7",
+            "release_id": "0c41b95e-3210-428d-89ba-7b5ba5e475c7"
+          }
+        ],
+        "is_bonus": true,
+        "from_release_label": "from 1999 rerelease",
+        "first_appearance_year": "1999",
+        "bonus_release_id": "17aa1d82-17ae-402c-8679-c36a28e9c11f",
+        "sources": [
+          {
+            "field": "title",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/36d3aaf8-10b0-4d94-8a49-2d507547b60e"
+          },
+          {
+            "field": "bonus_appearance",
+            "source": "MusicBrainz release edition",
+            "url": "https://musicbrainz.org/release/17aa1d82-17ae-402c-8679-c36a28e9c11f"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/510LpM3avsyNcWcMS1MkLg",
+            "locator": "edition release 17aa1d82-17ae-402c-8679-c36a28e9c11f, position None"
+          }
+        ]
       }
     ],
     "attempts": [
@@ -1733,47 +1913,31 @@
         "outcome": "album embed retrieved",
         "url": "https://open.spotify.com/album/1n1trPeeY9Q5H4eLbbHHRg",
         "note": "6 embedded tracks from MusicBrainz release f2e6c9fa-32ac-4981-add6-fd219e816a9a",
-        "checked_at": "2026-12-24T00:40:32.813284+00:00"
-      },
-      {
-        "source": "MusicBrainz URL relationships",
-        "field": "spotify_track_id",
-        "outcome": "no Spotify album URL relationship",
-        "url": "https://musicbrainz.org/release/9215868b-5756-4ba7-b9e5-29302e1fe25e",
-        "note": null,
-        "checked_at": "2026-12-24T00:40:33.388186+00:00"
-      },
-      {
-        "source": "MusicBrainz URL relationships",
-        "field": "spotify_track_id",
-        "outcome": "no Spotify album URL relationship",
-        "url": "https://musicbrainz.org/release/4c52752f-b6df-4456-aac8-b63a15023390",
-        "note": null,
-        "checked_at": "2026-12-24T00:40:36.523145+00:00"
-      },
-      {
-        "source": "MusicBrainz URL relationships",
-        "field": "spotify_track_id",
-        "outcome": "no Spotify album URL relationship",
-        "url": "https://musicbrainz.org/release/6b09dbc1-b4be-4fb9-9996-886b32852a19",
-        "note": null,
-        "checked_at": "2026-12-24T00:40:37.945202+00:00"
-      },
-      {
-        "source": "Spotify Web API album lookup",
-        "field": "spotify_track_id",
-        "outcome": "rate_limited",
-        "url": "https://api.spotify.com/v1/search",
-        "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=11373s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
-        "checked_at": "2026-12-24T00:40:38.135930+00:00"
+        "checked_at": "2026-12-24T01:04:15.890625+00:00"
       },
       {
         "source": "Spotify album embed",
         "field": "spotify_track_id",
         "outcome": "album embed retrieved",
         "url": "https://open.spotify.com/album/1n1trPeeY9Q5H4eLbbHHRg",
-        "note": "6 embedded tracks from MusicBrainz release f2e6c9fa-32ac-4981-add6-fd219e816a9a",
-        "checked_at": "2026-12-24T00:42:51.142229+00:00"
+        "note": "6 embedded tracks from MusicBrainz release 17aa1d82-17ae-402c-8679-c36a28e9c11f",
+        "checked_at": "2026-12-24T01:04:19.180349+00:00"
+      },
+      {
+        "source": "MusicBrainz URL relationships",
+        "field": "spotify_track_id",
+        "outcome": "no Spotify album URL relationship",
+        "url": "https://musicbrainz.org/release/6ff5c79f-f39b-49e9-9212-eb59132a2a4b",
+        "note": null,
+        "checked_at": "2026-12-24T01:04:21.591564+00:00"
+      },
+      {
+        "source": "MusicBrainz URL relationships",
+        "field": "spotify_track_id",
+        "outcome": "no Spotify album URL relationship",
+        "url": "https://musicbrainz.org/release/8550a85b-0f73-4f58-b19d-ca675a5f8fea",
+        "note": null,
+        "checked_at": "2026-12-24T01:04:23.216191+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -1781,7 +1945,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/9215868b-5756-4ba7-b9e5-29302e1fe25e",
         "note": null,
-        "checked_at": "2026-12-24T00:42:52.336656+00:00"
+        "checked_at": "2026-12-24T01:04:24.775099+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -1789,7 +1953,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/4c52752f-b6df-4456-aac8-b63a15023390",
         "note": null,
-        "checked_at": "2026-12-24T00:42:56.239292+00:00"
+        "checked_at": "2026-12-24T01:04:27.489533+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -1797,7 +1961,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/6b09dbc1-b4be-4fb9-9996-886b32852a19",
         "note": null,
-        "checked_at": "2026-12-24T00:43:00.178370+00:00"
+        "checked_at": "2026-12-24T01:04:29.249238+00:00"
       }
     ],
     "missing": [],
@@ -1808,8 +1972,92 @@
     "release_history": {
       "release_count": 21,
       "qualifying_release_count": 16,
-      "curated_edition_ids": [],
-      "bonus_track_candidates": [],
+      "curated_edition_ids": [
+        "17aa1d82-17ae-402c-8679-c36a28e9c11f"
+      ],
+      "bonus_track_candidates": [
+        {
+          "recording_mbid": "36d3aaf8-10b0-4d94-8a49-2d507547b60e",
+          "title": "Totem Pole (alternate take)",
+          "duration_ms": 600000,
+          "first_appearance_year": "1999",
+          "first_appearance_label": "from 1999 rerelease",
+          "first_release_id": "17aa1d82-17ae-402c-8679-c36a28e9c11f",
+          "first_release_title": "The Sidewinder",
+          "first_release_date": "1999",
+          "release_appearances": [
+            {
+              "title": "The Sidewinder",
+              "date": "1989",
+              "release_mbid": "6ff5c79f-f39b-49e9-9212-eb59132a2a4b",
+              "release_id": "6ff5c79f-f39b-49e9-9212-eb59132a2a4b"
+            },
+            {
+              "title": "The Sidewinder",
+              "date": "1989",
+              "release_mbid": "8550a85b-0f73-4f58-b19d-ca675a5f8fea",
+              "release_id": "8550a85b-0f73-4f58-b19d-ca675a5f8fea"
+            },
+            {
+              "title": "The Sidewinder",
+              "date": "1999",
+              "release_mbid": "17aa1d82-17ae-402c-8679-c36a28e9c11f",
+              "release_id": "17aa1d82-17ae-402c-8679-c36a28e9c11f"
+            },
+            {
+              "release_id": "17aa1d82-17ae-402c-8679-c36a28e9c11f",
+              "title": "The Sidewinder",
+              "date": "1999",
+              "year": "1999",
+              "edition_type": "rerelease",
+              "disc_number": 1,
+              "track_number": 6,
+              "spotify_position": 6
+            },
+            {
+              "title": "The Sidewinder",
+              "date": "1999-04-20",
+              "release_mbid": "ad72b472-6f93-4bd1-ba2d-46a24028084c",
+              "release_id": "ad72b472-6f93-4bd1-ba2d-46a24028084c"
+            },
+            {
+              "title": "The Sidewinder",
+              "date": "2010",
+              "release_mbid": "e0032a9f-06ba-43cc-ac37-56a0fe87cdff",
+              "release_id": "e0032a9f-06ba-43cc-ac37-56a0fe87cdff"
+            },
+            {
+              "title": "Blue Note: Collectors Edition",
+              "date": "2010-03-01",
+              "release_mbid": "17c50c1a-c4c6-47c7-9cd6-7af36c1cc38b",
+              "release_id": "17c50c1a-c4c6-47c7-9cd6-7af36c1cc38b"
+            },
+            {
+              "title": "The Sidewinder",
+              "date": "2013-04-07",
+              "release_mbid": "d38cf4d5-df56-4a6d-ac33-4e8cf85c17e2",
+              "release_id": "d38cf4d5-df56-4a6d-ac33-4e8cf85c17e2"
+            },
+            {
+              "title": "The Sidewinder",
+              "date": "2013-10-23",
+              "release_mbid": "6d378f8d-43ea-4210-b0b5-7fec156b1cf8",
+              "release_id": "6d378f8d-43ea-4210-b0b5-7fec156b1cf8"
+            },
+            {
+              "title": "The Sidewinder",
+              "date": "2016-09-28",
+              "release_mbid": "0c41b95e-3210-428d-89ba-7b5ba5e475c7",
+              "release_id": "0c41b95e-3210-428d-89ba-7b5ba5e475c7"
+            }
+          ],
+          "artist": "Lee Morgan",
+          "variant": "alternate take",
+          "disc_number": 1,
+          "track_number": 6,
+          "spotify_position": 6
+        }
+      ],
       "duplicate_candidates": [],
       "excluded_candidates": [],
       "merged_duplicate_candidates": []
@@ -1819,7 +2067,7 @@
     },
     "google_leads": [],
     "publication_ready": true,
-    "research_finished": "2026-12-24T00:43:00.193548+00:00"
+    "research_finished": "2026-12-24T01:04:29.295014+00:00"
   },
-  "updated_at": "2026-12-24T00:43:00.197690+00:00"
+  "updated_at": "2026-12-24T01:04:29.299685+00:00"
 }
