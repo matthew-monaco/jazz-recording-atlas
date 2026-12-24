@@ -68,7 +68,7 @@ def run(root: Path) -> dict:
         "release_level_review_file": manifest["release_level_review_file"],
         "release_count": manifest["releases"]["release_entities_processed"],
         "entity_count": manifest["entities"]["entity_count"],
-        "album_family_count": manifest["album_families"].get("families"),
+        "album_family_count": manifest["album_families"].get("album_families"),
         "tracklist_audit": manifest["tracklist_audit"],
         "publication": "not_published_human_verification_required",
     }
