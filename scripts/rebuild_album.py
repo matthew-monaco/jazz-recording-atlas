@@ -236,6 +236,10 @@ class MusicBrainz:
                 last_error = exc
                 elapsed = time.monotonic() - request_started
                 print(f"[MusicBrainz] {path} -> {type(exc).__name__} after {elapsed:.2f}s: {exc}", flush=True)
+                if isinstance(exc, requests.HTTPError) and exc.response is not None:
+                    status = exc.response.status_code
+                    if 400 <= status < 500 and status != 429:
+                        raise RuntimeError(f"MusicBrainz rejected request ({status}) for {url}: {exc}") from exc
                 if attempt == 5:
                     break
                 delay = min(30, 2 ** attempt)
@@ -266,7 +270,7 @@ class MusicBrainz:
             offset, query_count = 0, None
             while offset < 300:
                 result = self.get("/release", {"query": query, "limit": 100, "offset": offset,
-                    "inc": "artist-credits+release-events+labels"})
+                    "inc": "artist-credits+labels"})
                 rows = result.get("releases", []) or []
                 if result.get("count") is not None:
                     query_count = int(result["count"])
@@ -361,7 +365,7 @@ class MusicBrainz:
 
     def release(self, mbid: str) -> dict[str, Any]:
         return self.get(f"/release/{mbid}", {
-            "inc": "recordings+artist-credits+labels+release-events+release-groups+url-rels+release-group-level-rels+recording-level-rels+work-rels+work-level-rels+artist-rels+isrcs"
+            "inc": "recordings+artist-credits+labels+release-groups+url-rels+release-group-level-rels+recording-level-rels+work-rels+work-level-rels+artist-rels+isrcs"
         })
 
     def recording(self, mbid: str) -> dict[str, Any]:
