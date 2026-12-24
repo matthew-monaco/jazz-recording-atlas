@@ -13,9 +13,9 @@ def title_parts(title):
     raw=str(title or "").strip()
     bracket=re.search(r"\s*[\(\[]([^()\[\]]*)[\)\]]\s*$",raw)
     mix_pattern=(r"(?:"
-                 r"(?:original\\s+)?(?:mono|stereo)\\s+reference\\s+master"
-                 r"|5\\.[01]\\s*mix|stereo\\s+mix|mono\\s+mix|alternate\\s+mix"
-                 r"|different\\s+mix|pitch[- ]corrected|remaster(?:ed)?|\\d{4}\\s+remaster(?:ed)?"
+                 r"(?:original\s+)?(?:mono|stereo)\s+reference\s+master"
+                 r"|5\.[01]\s*mix|stereo\s+mix|mono\s+mix|alternate\s+mix"
+                 r"|different\s+mix|pitch[- ]corrected|remaster(?:ed)?|\d{4}\s+remaster(?:ed)?"
                  r")")
     if bracket and re.search(mix_pattern,bracket.group(1),re.I):
         qualifier=re.sub(r"\s*[,;]?\s*"+mix_pattern+r"\s*[,;]?\s*"," ",bracket.group(1),flags=re.I).strip(" ,;")
