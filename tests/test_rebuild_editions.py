@@ -146,10 +146,32 @@ class EditionHistoryTests(unittest.TestCase):
                      "media":[{"title":"Kind of Blue","tracks":target_rows},
                               {"title":"Bitches Brew","tracks":companion_rows}]}]}
         result=discover_release_history(AnniversaryBox(),"group","original",originals,
-            "1959-08-17","Kind of Blue","Miles Davis",["box"])
+            "1959-08-17","Kind of Blue","Miles Davis",["box"],["Bitches Brew"])
         self.assertEqual({x["recording_mbid"] for x in result["bonus_track_candidates"]},
                          {"bonus-song","alt-one"})
         self.assertNotIn("companion-song",{x["recording_mbid"] for x in result["bonus_track_candidates"]})
+
+    def test_live_and_studio_media_are_not_mistaken_for_companion_albums(self):
+        originals=[{"recording_mbid":"one","title":"Acknowledgement"},
+                   {"recording_mbid":"two","title":"Resolution"}]
+        studio=[track("one","Acknowledgement",1),track("two","Resolution",2)]
+        live=[track("intro","Introduction (live)",1,live=True),
+              track("live-one","Acknowledgement (live)",2,live=True),
+              track("interlude","Interlude 1 (live)",3,live=True),
+              track("live-two","Resolution (live)",4,live=True)]
+        class ExpandedLive:
+            def get(self,path,params):
+                return {"release-count":1,"releases":[
+                    {"id":"original","title":"A Love Supreme","date":"1965-01","artist-credit":artist_credit("John Coltrane"),
+                     "media":[{"title":"A Love Supreme","tracks":studio}]},
+                    {"id":"platinum","title":"A Love Supreme: The Platinum Collection","date":"2021-11-10",
+                     "artist-credit":artist_credit("John Coltrane"),
+                     "media":[{"title":"A Love Supreme","tracks":studio},
+                              {"title":"Live in Seattle","tracks":live}]}]}
+        result=discover_release_history(ExpandedLive(),"group","original",originals,
+            "1965-01","A Love Supreme","John Coltrane",["platinum"])
+        self.assertEqual({x["recording_mbid"] for x in result["bonus_track_candidates"]},
+                         {"intro","live-one","interlude","live-two"})
 
     def test_original_mono_reference_master_maps_to_original_recording(self):
         originals=[{"recording_mbid":"one","title":"Pursuance"}]
