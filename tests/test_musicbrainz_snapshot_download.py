@@ -11,7 +11,7 @@ from scripts import download_musicbrainz_snapshots as downloader
 class MusicBrainzSnapshotDownloaderTests(unittest.TestCase):
     def test_discovers_latest_json_and_canonical_snapshots_from_official_indexes(self):
         responses = [
-            io.BytesIO(b"20261223-001001\\n"),
+            io.BytesIO(b"20261223-001001\n"),
             io.BytesIO(
                 b'<a href="musicbrainz-canonical-dump-20261217-080002/">'
                 b'<a href="musicbrainz-canonical-dump-20261217-080003/">'
