@@ -195,6 +195,22 @@ class RebuildAlbumTests(unittest.TestCase):
         self.assertTrue(any(call.get("offset")==100 for call in mb.calls))
         self.assertTrue(all(call.get("limit")==100 for call in mb.calls))
 
+    def test_musicbrainz_release_search_normalizes_edition_suffix_and_uses_release_events(self):
+        class EditionMusicBrainz(MusicBrainz):
+            def __init__(self):
+                super().__init__(pause=0)
+            def get(self,path,params=None):
+                return {"releases":[{
+                    "id":"rvg","title":"Blue Train - Rudy Van Gelder Edition / Remastered 1997",
+                    "artist-credit":[{"name":"John Coltrane"}],
+                    "release-events":[{"date":"1957-09-15","area":{"iso-3166-1-codes":["US"]}}],
+                }]}
+        selected=EditionMusicBrainz().find_release("Blue Train","John Coltrane",
+            {"original_release":{"release_year":1957,"country":"US"}})
+        self.assertEqual(selected["id"],"rvg")
+        self.assertEqual(selected["search_diagnostics"]["strategy"],
+                         "multi_tier_exact_artist_edition_ranked")
+
     def test_musicbrainz_release_search_refuses_equal_edition_candidates(self):
         class FakeMusicBrainz(MusicBrainz):
             def __init__(self):
