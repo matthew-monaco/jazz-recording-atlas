@@ -78,6 +78,7 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
     # such as live, alternate take, take number, instrumental and intro intact.
     suffix_patterns = (
         r"\s*[-–—]\s*remaster(?:ed)?\s*\d{4}\s*/\s*rudy van gelder edition\s*$",
+        r"\s*/\s*remaster(?:ed)?\s*\d{4}\s*/\s*rudy van gelder edition\s*$",
         r"\s*(?:[-–—:]\s*)?(?:\(|\[)?\s*(?:\d{4}\s+)?(?:digital\s+)?remaster(?:ed)?(?:\s+\d{4})?\s*(?:\)|\])?\s*$",
         r"\s*[\(\[]\s*(?:original\s+)?(?:mono|stereo)\s+reference\s+master\s*[\)\]]\s*$",
         r"\s*[-–—:]\s*(?:\d{4}\s+)?(?:mono|stereo)\s+(?:mix|master)\s*$",
