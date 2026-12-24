@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Orchestrate the three-source MusicBrainz dump pipeline into album review bundles."""
 from __future__ import annotations
-import argparse,hashlib,json
+import argparse,hashlib,json,sys
 from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))
 from scripts.build_musicbrainz_canonical_index import build as build_canonical
 from scripts.ingest_musicbrainz_entity_dumps import ingest as ingest_entities
 from scripts.ingest_musicbrainz_release_dumps import ingest as ingest_releases
