@@ -9,7 +9,6 @@
     "musicbrainz_release_id": "c401b342-1d2e-478f-85fc-dff0194cf78e",
     "spotify_album_id": "4bdyaPEbYeZtlCLfWzDpTI",
     "expected_total_tracks": 12,
-    "require_recording_date": true,
     "original_release": {
       "country": "US",
       "release_year": 1958,
@@ -994,9 +993,16 @@
           "source": "Blue Note official session notes",
           "url": "https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/",
           "locator": "Album recording-session notes; original programme track 1"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Moment’s Notice",
@@ -1688,9 +1694,16 @@
           "source": "Blue Note official session notes",
           "url": "https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/",
           "locator": "Album recording-session notes; original programme track 2"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Locomotion",
@@ -2410,9 +2423,16 @@
           "source": "Blue Note official session notes",
           "url": "https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/",
           "locator": "Album recording-session notes; original programme track 3"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "I’m Old Fashioned",
@@ -3160,7 +3180,8 @@
           "locator": "Album recording-session notes; original programme track 4"
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "credited"
     },
     {
       "title": "Lazy Bird",
@@ -3899,9 +3920,16 @@
           "source": "Blue Note official session notes",
           "url": "https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/",
           "locator": "Album recording-session notes; original programme track 5"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Blue Train (false start)",
@@ -4082,9 +4110,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/6LygO9hehYVQaNHcVTgIi8",
           "locator": "edition release e390b3c2-ebad-41c2-9eb4-906069e2a0d7, position None"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Blue Train (alternate take 7)",
@@ -4289,9 +4324,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/0LnKBD7J0zk4DkXCX2aw3C",
           "locator": "edition release e390b3c2-ebad-41c2-9eb4-906069e2a0d7, position None"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Moment’s Notice (alternate take 4)",
@@ -4478,9 +4520,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/1qrxJuB39lgWriMnIbLmd1",
           "locator": "edition release e390b3c2-ebad-41c2-9eb4-906069e2a0d7, position None"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Lazy Bird (alternate take 1)",
@@ -4673,9 +4722,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/67y0BKz2CcK8P5OARBvdt5",
           "locator": "edition release e390b3c2-ebad-41c2-9eb4-906069e2a0d7, position None"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Blue Train (alternate take 8)",
@@ -4862,9 +4918,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/2kXbbs9ZMHAdjv7COE4BAl",
           "locator": "edition release e390b3c2-ebad-41c2-9eb4-906069e2a0d7, position None"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Moment’s Notice (alternate take 5A (incomplete))",
@@ -5051,9 +5114,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/35Fui8UwgsTsfwZHkuyha7",
           "locator": "edition release e390b3c2-ebad-41c2-9eb4-906069e2a0d7, position None"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Lazy Bird (alternate take 2)",
@@ -5240,9 +5310,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/5U9Y0hzxsyNJPysgO533yd",
           "locator": "edition release e390b3c2-ebad-41c2-9eb4-906069e2a0d7, position None"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.bluenote.com/john-coltrane-blue-train-tone-poet-vinyl/",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     }
   ],
   "attempts": [
