@@ -61,7 +61,7 @@ def spotify_rate_limit_reason(response: requests.Response) -> str | None:
     reason = error.get("reason")
     return str(reason) if reason else None
 REQUIRED_METADATA = ("title", "artist", "primary_release_title", "earliest_release_year", "composer", "duration_ms", "personnel")
-REQUIRED = REQUIRED_METADATA + ("spotify_track_id",)
+REQUIRED = REQUIRED_METADATA
 
 SPOTIFY_IDENTITY_FIELDS = {"title", "artist", "duration_ms"}
 UNATTRIBUTED_VARIANTS = {"alternate take", "undubbed version", "breakdown", "false start"}
@@ -1701,11 +1701,19 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                         override.get("source_url") or f"https://open.spotify.com/track/{spotify_id}",override.get("source_locator")))
     valid_spotify_titles={norm(track.get("title","")) for track in report["tracks"]
         if SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id") or ""))}
-    report["missing"]=[item for item in report.get("missing",[]) if not (
-        item.get("field")=="spotify_track_id" and norm(item.get("track","")) in valid_spotify_titles)]
+    report["spotify_missing"]=[{"track":track.get("title"),"field":"spotify_track_id","reason":"not found; optional metadata only"}
+        for track in report["tracks"] if not SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id") or ""))]
+    lyricist_overrides={norm(k):str(v).casefold() for k,v in (album.get("lyricist_status_overrides") or {}).items()}
     for track in report["tracks"]:
-        if not track.get("spotify_track_id") or not SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id"))):
-            report["missing"].append({"track":track.get("title"),"field":"spotify_track_id","reason":"not found in the album-level Spotify lookup"})
+        if track.get("lyricist"):
+            track["lyricist_status"]="credited"
+        else:
+            track["lyricist_status"]=lyricist_overrides.get(norm(track.get("title","")),"unknown")
+            if track["lyricist_status"]=="unknown" and not any(
+                item.get("field")=="lyricist_status" and norm(item.get("track",""))==norm(track.get("title",""))
+                for item in report["missing"]):
+                report["missing"].append({"track":track.get("title"),"field":"lyricist_status",
+                    "reason":"no lyricist credit found, but absence has not been confirmed"})
     report["publication_ready"]=not report["missing"]
     report["research_finished"] = datetime.now(timezone.utc).isoformat()
     report["publication_ready"] = report["publication_ready"]
