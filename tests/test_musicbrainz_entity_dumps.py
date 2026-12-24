@@ -26,4 +26,5 @@ class EntityDumpTests(unittest.TestCase):
    ids=[r[0] for r in con.execute("select mbid from mb_entity order by mbid")]
    con.close()
    self.assertEqual(ids,["artist-new"])
-\nif __name__=="__main__":unittest.main()
+
+if __name__=="__main__":unittest.main()
