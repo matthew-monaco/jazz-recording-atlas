@@ -1,0 +1,40 @@
+name: MusicBrainz Dump Ingestion Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_musicbrainz_canonical_index.py"
+      - "scripts/ingest_musicbrainz_*.py"
+      - "scripts/enrich_musicbrainz_album_bundles.py"
+      - "scripts/audit_musicbrainz_postgres_parity.py"
+      - "scripts/run_musicbrainz_dump_ingestion.py"
+      - "tests/test_musicbrainz_*.py"
+      - ".github/workflows/musicbrainz-dump-ingestion.yml"
+  pull_request:
+    paths:
+      - "scripts/build_musicbrainz_canonical_index.py"
+      - "scripts/ingest_musicbrainz_*.py"
+      - "scripts/enrich_musicbrainz_album_bundles.py"
+      - "scripts/audit_musicbrainz_postgres_parity.py"
+      - "scripts/run_musicbrainz_dump_ingestion.py"
+      - "tests/test_musicbrainz_*.py"
+      - ".github/workflows/musicbrainz-dump-ingestion.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: musicbrainz-dump-ingestion-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-dump-ingestion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run MusicBrainz dump ingestion tests
+        run: python -m unittest discover -s tests -p 'test_musicbrainz_*.py' -v
