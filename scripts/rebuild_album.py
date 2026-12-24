@@ -1174,6 +1174,16 @@ def apply_credit_overrides(album, report):
         add_people(track,"personnel",personnel_overrides.get(key),personnel_source,personnel_url)
         add_people(track,"composer",composer_overrides.get(key), "Curated composer credits", album.get("composer_source_url"))
         add_people(track,"lyricist",lyricist_overrides.get(key), "Curated lyricist credits", album.get("lyricist_source_url"))
+        if track.get("variant") == "spoken introduction" and not track.get("composer"):
+            track["composer_status"] = "not_a_composition"
+            track["composer_note"] = "Spoken introduction, not a musical composition; no composer is assigned."
+            track.setdefault("sources", []).append({
+                "field":"composer", "source":"MusicBrainz track title and artist credit",
+                "url":None, "locator":"spoken introduction credited to the announcer"
+            })
+            missing[:] = [item for item in missing if not (
+                norm(item.get("track","")) == norm(track.get("title","")) and item.get("field") == "composer"
+            )]
 
 
 def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoint=None) -> dict[str, Any]:
