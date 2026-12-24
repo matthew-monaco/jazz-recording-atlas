@@ -98,6 +98,7 @@ def main() -> None:
     people_path = base / "people.json"
     failure_dir = base / "failures"
     failure_dir.mkdir(parents=True, exist_ok=True)
+    was_completed = album_id in (state.get("completed", []) or [])
     failure_record = {
         "album_id": album_id,
         "research_run_id": args.research_run_id,
@@ -115,7 +116,6 @@ def main() -> None:
     failure_path = failure_dir / f"{album_id}-run-{args.research_run_id}.json"
     failure_path.write_text(json.dumps(failure_record, indent=2) + "\n", encoding="utf-8")
 
-    was_completed = album_id in (state.get("completed", []) or [])
     state, next_dispatch = skip_failed_album(queue, state, album_id, args.research_run_id)
     if not was_completed:
         (base / "state.json").write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
