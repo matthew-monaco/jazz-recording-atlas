@@ -51,6 +51,8 @@ class ResearchResumeIntegrationTests(unittest.TestCase):
             "title": "Sample Album",
             "artist": "Sample Artist",
             "musicbrainz_release_id": "release-1",
+            "lyricist_status_overrides":{"Sample Tune":"instrumental"},
+            "lyricist_status_source_url":"https://example.org/album",
         }
         self.people = [{
             "name": "Sample Performer", "mbid": "performer-1",
