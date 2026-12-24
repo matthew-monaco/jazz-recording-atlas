@@ -109,6 +109,8 @@ jobs:
           artifact_name: github-pages-${{ github.run_attempt }}
       - name: Advance queue only after successful live deployment
         if: github.event_name == 'workflow_dispatch' && steps.deployment.outcome == 'success' && steps.queue.outputs.paused != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
           import json, os, subprocess, sys
@@ -150,6 +152,13 @@ jobs:
             git fetch origin main
             git rebase origin/main
             if git push origin "HEAD:main"; then
+              NEXT_ALBUM_ID="$(python -c 'import json; from pathlib import Path; p=Path("data/rebuild/dispatch.json"); print(json.loads(p.read_text())["album_id"] if p.exists() else "")')"
+              if [ -n "$NEXT_ALBUM_ID" ]; then
+                gh workflow run rebuild-album.yml --ref main -f album_id="$NEXT_ALBUM_ID" -f auto_advance=true -f publish_to_site=true
+                echo "Explicitly dispatched next album after publication: $NEXT_ALBUM_ID"
+              else
+                echo "No configured next album; queue remains stopped."
+              fi
               exit 0
             fi
             sleep $((attempt * 2))
@@ -158,6 +167,8 @@ jobs:
           exit 1
       - name: Preserve failed publication evidence and dispatch the next queued album
         if: github.event_name == 'workflow_dispatch' && failure() && steps.queue.outputs.paused != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ ! -f data/rebuild/pending-publication.json ]; then
             echo "No pending album publication marker; no rebuild queue handoff is needed."
@@ -175,6 +186,13 @@ jobs:
             git diff --cached --quiet && exit 0
             git commit -m "Preserve failed publication and advance rebuild queue"
             if git push origin "HEAD:main"; then
+              NEXT_ALBUM_ID="$(python -c 'import json; from pathlib import Path; p=Path("data/rebuild/dispatch.json"); print(json.loads(p.read_text())["album_id"] if p.exists() else "")')"
+              if [ -n "$NEXT_ALBUM_ID" ]; then
+                gh workflow run rebuild-album.yml --ref main -f album_id="$NEXT_ALBUM_ID" -f auto_advance=true -f publish_to_site=true
+                echo "Explicitly dispatched next album after publication failure: $NEXT_ALBUM_ID"
+              else
+                echo "No configured next album; queue remains stopped."
+              fi
               exit 0
             fi
             sleep $((attempt * 2))
