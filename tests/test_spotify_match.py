@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 
 from scripts.spotify_match import (
     apply_cache, invalidate_stale_isrc_matches, load_cache, normalize, query_for, query_for_isrc, match_one, save_cache, score_track,
-    spotify_get, run_matching, SpotifyQuotaExceeded,
+    spotify_get, get_token, run_matching, SpotifyQuotaExceeded, SpotifyRateLimitDeferred,
 )
 
 
@@ -78,6 +78,24 @@ class SpotifyMatchingTests(unittest.TestCase):
             self.assertEqual(load_cache(path), {})
             self.assertTrue(path.exists())
             db.close()
+
+    def test_long_retry_after_is_deferred_without_sleeping_or_retrying(self):
+        response = Mock(status_code=429, headers={"Retry-After":"3600"})
+        response.json.return_value = {"error":{"reason":"RATE_LIMITED"}}
+        session = Mock()
+        session.get.return_value = response
+        with self.assertRaises(SpotifyRateLimitDeferred):
+            spotify_get(session, "https://api.spotify.com/v1/search", {}, {})
+        self.assertEqual(session.get.call_count, 1)
+
+    def test_token_endpoint_quota_exhaustion_is_reported_clearly(self):
+        response = Mock(status_code=429, headers={"Retry-After":"1"})
+        response.json.return_value = {"error":{"reason":"QUOTA_EXCEEDED"}}
+        session = Mock()
+        session.post.return_value = response
+        with self.assertRaisesRegex(SpotifyQuotaExceeded, "quota exceeded"):
+            get_token(session, "client", "secret")
+        self.assertEqual(session.post.call_count, 1)
 
     def test_quota_exceeded_is_not_retried(self):
         response = Mock(status_code=429, headers={"Retry-After": "1"})
