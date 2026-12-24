@@ -133,8 +133,6 @@ def spotify_get(
             reason = (body.get("error") or {}).get("reason")
             if reason == "QUOTA_EXCEEDED":
                 raise SpotifyQuotaExceeded("Spotify development-mode quota exceeded; stop and retry after quota resets.")
-            if attempt >= max_retries:
-                response.raise_for_status()
             delay = retry_after_seconds(response.headers.get("Retry-After"), 2 ** attempt)
             if delay > 120:
                 raise SpotifyRateLimitDeferred(f"Spotify HTTP 429; retry after {delay:g}s.")
@@ -429,7 +427,11 @@ def main() -> None:
     if not client_id or not client_secret:
         raise SystemExit("Missing SPOTIFY_CLIENT_ID or SPOTIFY_CLIENT_SECRET.")
     session = requests.Session()
-    bearer = get_token(session, client_id, client_secret)
+    try:
+        bearer = get_token(session, client_id, client_secret)
+    except SpotifyQuotaExceeded as exc:
+        print(f"Spotify matching paused before token acquisition: {exc}")
+        return
     with sqlite3.connect(args.db) as db:
         db.execute("PRAGMA foreign_keys=ON")
         matched, reviewed, paused = run_matching(
