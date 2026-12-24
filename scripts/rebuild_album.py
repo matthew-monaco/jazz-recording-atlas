@@ -253,15 +253,30 @@ class MusicBrainz:
             if query.casefold() not in seen_queries:
                 seen_queries.add(query.casefold())
                 unique_queries.append((tier, query))
-        hits, attempts = {}, []
+        hits, attempts, truncated_queries = {}, [], []
         for tier, query in unique_queries:
-            result = self.get("/release", {"query": query, "limit": 100,
-                                           "inc": "artist-credits+release-events+labels"})
-            rows = result.get("releases", []) or []
-            attempts.append({"tier": tier, "query": query, "result_count": len(rows)})
-            for row in rows:
-                if row.get("id"):
-                    hits[row["id"]] = row
+            offset, query_count = 0, None
+            while offset < 300:
+                result = self.get("/release", {"query": query, "limit": 100, "offset": offset,
+                    "inc": "artist-credits+release-events+labels"})
+                rows = result.get("releases", []) or []
+                if result.get("count") is not None:
+                    query_count = int(result["count"])
+                attempts.append({"tier": tier, "query": query, "offset": offset,
+                                 "result_count": len(rows), "total": query_count})
+                for row in rows:
+                    if row.get("id"):
+                        hits[row["id"]] = row
+                if not rows:
+                    break
+                offset += len(rows)
+                if query_count is None or offset >= query_count:
+                    break
+            if query_count is not None and offset < query_count:
+                truncated_queries.append({"tier": tier, "query": query,
+                                          "retrieved": offset, "total": query_count})
+        if truncated_queries:
+            raise RuntimeError(f"MusicBrainz release search exceeded safe paging limit; refusing to guess: {truncated_queries}")
         if not hits:
             raise RuntimeError(f"No MusicBrainz release search result for {title} / {artist}; queries={attempts}")
 
