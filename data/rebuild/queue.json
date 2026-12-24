@@ -869,14 +869,15 @@
       "title": "The Sidewinder",
       "artist": "Lee Morgan",
       "musicbrainz_release_group_id": "24d2fedc-7976-3b88-bb91-b49a05f26e55",
-      "musicbrainz_release_id": "f2e6c9fa-32ac-4981-add6-fd219e816a9a",
+      "musicbrainz_release_id": "6b09dbc1-b4be-4fb9-9996-886b32852a19",
       "expected_original_tracks": 5,
-      "notes": "Original Blue Note BLP 4157 programme; five tracks. Seed release is a five-track Blue Note issue in the same release group; confirm original US mono/stereo issue and keep later bonus track versions separate. Use the verified Spotify Rudy Van Gelder Edition embed for the five original studio performances; the sixth track is an alternate take and is not part of the original programme. Include the documented 1999 Rudy Van Gelder six-track edition, including the Totem Pole alternate take.",
+      "notes": "Pinned to the original US Blue Note BLP 4157 12-inch LP (July 1964), five-track programme. The 1999 Rudy Van Gelder six-track CD is a later edition; its Totem Pole alternate take is retained as bonus track six.",
       "source_urls": [
         "https://musicbrainz.org/release-group/24d2fedc-7976-3b88-bb91-b49a05f26e55",
         "https://musicbrainz.org/release/f2e6c9fa-32ac-4981-add6-fd219e816a9a",
         "https://open.spotify.com/album/1n1trPeeY9Q5H4eLbbHHRg",
-        "https://musicbrainz.org/release/17aa1d82-17ae-402c-8679-c36a28e9c11f"
+        "https://musicbrainz.org/release/17aa1d82-17ae-402c-8679-c36a28e9c11f",
+        "https://musicbrainz.org/release/6b09dbc1-b4be-4fb9-9996-886b32852a19"
       ],
       "spotify_album_id": "1n1trPeeY9Q5H4eLbbHHRg",
       "edition_release_ids": [
@@ -893,7 +894,23 @@
         "Boy, What a Night": "instrumental",
         "Hocus-Pocus": "instrumental",
         "Totem Pole (alternate take)": "instrumental"
-      }
+      },
+      "expected_total_tracks": 6,
+      "original_release": {
+        "country": "US",
+        "release_year": 1964,
+        "label": "Blue Note",
+        "catalog_number": "BLP 4157",
+        "format": "12\" vinyl"
+      },
+      "original_track_titles": [
+        "The Sidewinder",
+        "Totem Pole",
+        "Gary’s Notebook",
+        "Boy, What a Night",
+        "Hocus-Pocus"
+      ],
+      "official_metadata_url": "https://musicbrainz.org/release/6b09dbc1-b4be-4fb9-9996-886b32852a19"
     },
     {
       "id": "a-love-supreme",
@@ -999,12 +1016,14 @@
       "title": "Waltz for Debby",
       "artist": "Bill Evans Trio",
       "musicbrainz_release_group_id": "392e7fcf-5ae9-37f6-b8c9-57901cfbee1f",
-      "musicbrainz_release_id": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
+      "musicbrainz_release_id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
       "expected_original_tracks": 6,
-      "notes": "Original 1962 Riverside RLP-9399 programme; six original performances. Seed MusicBrainz release is a six-track Riverside reissue of that programme; exclude the ten-track expanded live CD from the original sequence.",
+      "notes": "Pinned to the original US Riverside RLP 399 12-inch LP (1962), six-track programme. The 1990 US CD release e791c133 adds four unique live takes/tracks; preserve those as bonus tracks, giving a ten-track complete album family.",
       "source_urls": [
         "https://musicbrainz.org/release-group/392e7fcf-5ae9-37f6-b8c9-57901cfbee1f",
-        "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617"
+        "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
+        "https://musicbrainz.org/release/ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
+        "https://musicbrainz.org/release/e791c133-bdda-434e-bc12-7ceb08de2701"
       ],
       "spotify_track_id_overrides": [
         {
@@ -1044,12 +1063,36 @@
           "source_locator": "Spotify artist track listing links Bill Evans Trio, Milestones; matches OJC Remaster album track 6 and 6:32 duration."
         }
       ],
-      "lyricist_status_source_url": "https://www.qobuz.com/us-en/album/waltz-for-debby-bill-evans-trio/0002521862102",
+      "lyricist_status_source_url": "https://musicbrainz.org/release/e791c133-bdda-434e-bc12-7ceb08de2701",
       "lyricist_status_overrides": {
         "Waltz for Debby": "instrumental",
+        "Waltz for Debby (take 1)": "instrumental",
+        "Waltz for Debby (take 2)": "instrumental",
         "Detour Ahead": "instrumental",
+        "Detour Ahead (take 1)": "instrumental",
+        "Detour Ahead (take 2)": "instrumental",
         "Milestones": "instrumental"
-      }
+      },
+      "expected_total_tracks": 10,
+      "edition_release_ids": [
+        "e791c133-bdda-434e-bc12-7ceb08de2701"
+      ],
+      "original_release": {
+        "country": "US",
+        "release_year": 1962,
+        "label": "Riverside",
+        "catalog_number": "RLP 399",
+        "format": "12\" vinyl"
+      },
+      "original_track_titles": [
+        "My Foolish Heart",
+        "Waltz for Debby",
+        "Detour Ahead",
+        "My Romance",
+        "Some Other Time",
+        "Milestones"
+      ],
+      "official_metadata_url": "https://musicbrainz.org/release/ec2c6ebc-7ef7-45e9-9a50-d59854daa88c"
     },
     {
       "id": "louis-armstrong-complete-hot-five-hot-seven",
@@ -1498,29 +1541,37 @@
       "title": "Brilliant Corners",
       "artist": "Thelonious Monk",
       "queue_status": "configured",
-      "notes": "Pinned to the official US Original Jazz Classics CD OJCCD-026-2 (1987), representing the original five-track Brilliant Corners programme.",
+      "notes": "Pinned to the original US Riverside RLP 12-226 12-inch LP (1957), five-track programme. The 1987 Original Jazz Classics CD is a later reissue of the same original five-track album.",
       "musicbrainz_release_group_id": "764d0d9e-68b1-39fe-b1d1-eda104926777",
-      "musicbrainz_release_id": "2d997503-c56a-428b-91c0-24100de8e35e",
+      "musicbrainz_release_id": "4efb0872-1bb1-375d-bae7-7a39f5f52018",
       "expected_original_tracks": 5,
       "expected_total_tracks": 5,
       "original_release": {
         "country": "US",
-        "release_year": 1987,
-        "label": "Original Jazz Classics",
-        "catalog_number": "OJCCD-026-2",
-        "format": "CD",
-        "barcode": "025218002622"
+        "release_year": 1957,
+        "label": "Riverside",
+        "catalog_number": "RLP 12-226",
+        "format": "12\" vinyl"
       },
       "source_urls": [
         "https://musicbrainz.org/release-group/764d0d9e-68b1-39fe-b1d1-eda104926777",
-        "https://musicbrainz.org/release/2d997503-c56a-428b-91c0-24100de8e35e"
+        "https://musicbrainz.org/release/2d997503-c56a-428b-91c0-24100de8e35e",
+        "https://musicbrainz.org/release/4efb0872-1bb1-375d-bae7-7a39f5f52018"
       ],
       "lyricist_status_source_url": "https://www.qobuz.com/us-en/album/brilliant-corners-thelonious-monk/s4pultp7vuiaa",
       "lyricist_status_overrides": {
         "Brilliant Corners": "instrumental",
         "Ba-lue Bolivar Ba-lues-are": "instrumental",
         "Bemsha Swing": "instrumental"
-      }
+      },
+      "original_track_titles": [
+        "Brilliant Corners",
+        "Ba-lue Bolivar Ba-lues-are",
+        "Pannonica",
+        "I Surrender, Dear",
+        "Bemsha Swing"
+      ],
+      "official_metadata_url": "https://musicbrainz.org/release/4efb0872-1bb1-375d-bae7-7a39f5f52018"
     },
     {
       "id": "sonny-rollins-night-village-vanguard",
