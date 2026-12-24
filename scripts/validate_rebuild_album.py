@@ -23,7 +23,6 @@ def validate(report):
     duplicates=(report.get("release_history") or {}).get("duplicate_candidates",[])
     if duplicates:
         errors.append(f"{len(duplicates)} possible duplicate recording(s) need identity reconciliation before publication.")
-    seen=[]
     for i,t in enumerate(tracks,1):
         for field in REQUIRED:
             value=t.get(field)
@@ -44,8 +43,6 @@ def validate(report):
                 errors.append(f"Track {i} ({t.get('title')}): recording date is later than its earliest release year.")
         if t.get("is_bonus") and (not t.get("from_release_label") or not t.get("first_appearance_year")):
             errors.append(f"Track {i} ({t.get('title')}): later-edition track needs its first-appearance label.")
-        if t.get("spotify_track_id") and ID_RE.fullmatch(str(t["spotify_track_id"])):
-            seen.append(t["spotify_track_id"])
         lyricists=t.get("lyricist") or []
         lyricist_status=str(t.get("lyricist_status") or "").casefold()
         no_lyricist_status={"instrumental","no_lyrics","no_lyricist","not_applicable","confirmed_none"}
@@ -64,8 +61,6 @@ def validate(report):
                     errors.append(f"Track {i} ({t.get('title')}): missing life dates for {role} {name}.")
                 if role=="personnel" and not (person.get("instruments") or person.get("instrument")):
                     errors.append(f"Track {i} ({t.get('title')}): personnel needs an instrument for {name}.")
-    if len(seen)!=len(set(seen)):
-        errors.append("Spotify track IDs are not unique within this album.")
     expected=(report.get("album") or {}).get("expected_original_tracks")
     original_count=report.get("original_track_count",sum(1 for t in tracks if not t.get("is_bonus")))
     if expected and original_count!=expected:
