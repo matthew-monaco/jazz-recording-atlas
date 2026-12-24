@@ -2,11 +2,12 @@ name: MusicBrainz curated catalog API ingestion
 
 on:
   schedule:
-    - cron: "15 1 * * *"
+    # Start a fresh six-hour collection window four times per day.
+    - cron: "15 1,7,13,19 * * *"
   workflow_dispatch:
     inputs:
       limit:
-        description: "Maximum releases to fetch (0 means all curated seeds)"
+        description: "Maximum releases to fetch (0 means all curated and discovered seeds)"
         required: false
         default: "0"
   push:
@@ -30,6 +31,7 @@ concurrency:
 jobs:
   ingest:
     runs-on: ubuntu-latest
+    # GitHub-hosted jobs have a six-hour ceiling. Reserve ten minutes for clean shutdown.
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -50,38 +52,62 @@ jobs:
           if not seeds:
               raise SystemExit("No valid MusicBrainz release IDs found in curated batch manifests")
           PY
-      - name: Compile catalog API pipeline
-        run: python -m py_compile scripts/ingest_musicbrainz_catalog_api.py scripts/discover_musicbrainz_jazz_albums.py scripts/build_musicbrainz_api_album_families.py
-      - name: Test API ingestion and resume behavior
+      - name: Compile and test catalog pipeline
         run: |
+          set -euo pipefail
+          python -m py_compile scripts/ingest_musicbrainz_catalog_api.py scripts/discover_musicbrainz_jazz_albums.py scripts/build_musicbrainz_api_album_families.py
           python -m unittest discover -s tests -p 'test_musicbrainz_catalog_api.py' -v
           python -m unittest discover -s tests -p 'test_musicbrainz_jazz_album_discovery.py' -v
           python -m unittest discover -s tests -p 'test_musicbrainz_api_album_families.py' -v
-      - name: Discover the next batch of jazz-tagged album candidates
-        run: |
-          set -euo pipefail
-          python scripts/discover_musicbrainz_jazz_albums.py --groups-per-run 25
-      - name: Fetch curated and discovered MusicBrainz release records
+      - name: Repeatedly discover, ingest, organize, and save
         env:
           RELEASE_LIMIT: ${{ github.event.inputs.limit || '0' }}
         run: |
           set -euo pipefail
-          python scripts/ingest_musicbrainz_catalog_api.py --limit "$RELEASE_LIMIT"
-      - name: Build album-family and track-level review dataset
-        run: python scripts/build_musicbrainz_api_album_families.py
-      - name: Commit fetched catalog data to GitHub
-        run: |
-          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/musicbrainz-catalog/
-          if git diff --cached --quiet; then
-            echo "No new MusicBrainz catalog data to commit."
-          else
-            git commit -m "Ingest curated MusicBrainz release records"
-            git push origin HEAD:main
-          fi
-      - name: Upload ingestion manifest
+
+          SESSION_START=$(date +%s)
+          SESSION_BUDGET_SECONDS=21000
+          CYCLE=0
+
+          while (( $(date +%s) - SESSION_START < SESSION_BUDGET_SECONDS )); do
+            CYCLE=$((CYCLE + 1))
+            echo "========== COLLECTION CYCLE ${CYCLE} =========="
+            echo "Refreshing main before cycle."
+            git pull --rebase origin main
+
+            echo "Discovering up to 25 additional jazz-tagged album groups."
+            python scripts/discover_musicbrainz_jazz_albums.py --groups-per-run 25
+
+            echo "Fetching curated and discovered release records."
+            python scripts/ingest_musicbrainz_catalog_api.py --limit "$RELEASE_LIMIT"
+
+            echo "Building album-family and track-level review dataset."
+            python scripts/build_musicbrainz_api_album_families.py
+
+            git add data/musicbrainz-catalog/
+            if git diff --cached --quiet; then
+              echo "Cycle ${CYCLE}: no new catalog data to commit."
+            else
+              git commit -m "Ingest MusicBrainz catalog cycle ${CYCLE}"
+              git push origin HEAD:main
+              echo "Cycle ${CYCLE}: catalog data committed."
+            fi
+
+            NOW=$(date +%s)
+            ELAPSED=$((NOW - SESSION_START))
+            REMAINING=$((SESSION_BUDGET_SECONDS - ELAPSED))
+            if (( REMAINING < 300 )); then
+              echo "Less than five minutes remain; ending session cleanly."
+              break
+            fi
+            echo "Cycle ${CYCLE} complete. Waiting exactly five minutes before the next discovery."
+            sleep 300
+          done
+
+          echo "Collection session finished after ${CYCLE} complete cycle(s)."
+      - name: Upload final ingestion manifest
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
