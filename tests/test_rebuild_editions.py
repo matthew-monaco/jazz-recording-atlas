@@ -129,6 +129,45 @@ class EditionHistoryTests(unittest.TestCase):
         self.assertEqual({x["recording_mbid"] for x in result["bonus_track_candidates"]},{"stella","alt-take"})
         self.assertEqual(result["excluded_candidates"],[])
 
+    def test_companion_disc_only_adds_target_album_alternate_takes(self):
+        originals=[{"recording_mbid":"one","title":"Blue Rondo à la Turk"},
+                   {"recording_mbid":"two","title":"Strange Meadow Lark"}]
+        target_rows=[track("one","Blue Rondo à la Turk",1),track("two","Strange Meadow Lark",2),
+                     track("bonus-song","New Song",3)]
+        companion_rows=[track("alt-one","Blue Rondo à la Turk (alternate)",1),
+                        track("companion-song","Companion Album Song",2)]
+        class AnniversaryBox:
+            def get(self,path,params):
+                return {"release-count":1,"releases":[
+                    {"id":"original","title":"Time Out","date":"1959-12","artist-credit":artist_credit("The Dave Brubeck Quartet"),
+                     "media":[{"title":"Time Out","tracks":target_rows}]},
+                    {"id":"box","title":"Time Out 50th Anniversary Edition","date":"2009-01-01",
+                     "artist-credit":artist_credit("The Dave Brubeck Quartet"),
+                     "media":[{"title":"Time Out","tracks":target_rows},
+                              {"title":"Dave Brubeck's Greatest Hits","tracks":companion_rows}]}]}
+        result=discover_release_history(AnniversaryBox(),"group","original",originals,
+            "1959-12","Time Out","The Dave Brubeck Quartet",["box"])
+        self.assertEqual({x["recording_mbid"] for x in result["bonus_track_candidates"]},
+                         {"bonus-song","alt-one"})
+        self.assertNotIn("companion-song",{x["recording_mbid"] for x in result["bonus_track_candidates"]})
+
+    def test_original_mono_reference_master_maps_to_original_recording(self):
+        originals=[{"recording_mbid":"one","title":"Pursuance"}]
+        class MonoMaster:
+            def get(self,path,params):
+                return {"release-count":1,"releases":[
+                    {"id":"original","title":"A Love Supreme","date":"1965-01","artist-credit":artist_credit("John Coltrane"),
+                     "media":[{"tracks":[track("one","Pursuance",1)]}]},
+                    {"id":"expanded","title":"A Love Supreme: The Complete Masters","date":"2015-11-20",
+                     "artist-credit":artist_credit("John Coltrane"),
+                     "media":[{"tracks":[track("one","Pursuance",1),
+                                         track("mono","Pursuance (Original Mono Reference Master)",2)]}]}]}
+        result=discover_release_history(MonoMaster(),"group","original",originals,
+            "1965-01","A Love Supreme","John Coltrane",["expanded"])
+        self.assertIn("one",result["appearances"])
+        self.assertEqual(result["bonus_track_candidates"],[])
+        self.assertEqual(result["duplicate_candidates"],[])
+
     def test_alternate_mix_is_an_appearance_not_a_bonus_recording(self):
         titles=["So What","Freddie Freeloader","Blue in Green","All Blues","Flamenco Sketches"]
         originals=[{"recording_mbid":f"original-{i}","title":title} for i,title in enumerate(titles)]
