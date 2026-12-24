@@ -45,6 +45,15 @@ class PublishedCatalogTests(unittest.TestCase):
                                 self.assertTrue(person.get("instruments"), (recording["title"], person["name"]))
         self.assertEqual(len(spotify_ids), len(set(spotify_ids)))
 
+    def test_birth_of_the_cool_uses_1957_original_programme_and_later_bonus_tracks(self):
+        album = next(x for x in self.catalog["albums"] if x["id"] == "miles-davis-birth-of-the-cool")
+        self.assertEqual(album["title"], "Birth of the Cool")
+        self.assertEqual(album["originalReleaseYear"], "1957")
+        self.assertEqual(album["originalTrackCount"], 11)
+        self.assertEqual(len(album["tracklist"]), 25)
+        self.assertTrue(all(not x["isBonus"] for x in album["tracklist"][:11]))
+        self.assertTrue(all(x["isBonus"] for x in album["tracklist"][11:]))
+
     def test_earliest_release_is_preserved_for_tracks_first_issued_elsewhere(self):
         expected = {
             "On Green Dolphin Street": ("Jazz Track", "1958"),
