@@ -201,7 +201,8 @@ def main() -> int:
 
     canonical_archive = archive_dir / "musicbrainz-canonical-dump-20261217-080003.tar.zst"
     download(f"{CANONICAL_BASE}/{canonical_archive.name}", canonical_archive)
-    canonical_archive_sha256 = sha256(canonical_archive)\n    canonical = extract_canonical(canonical_archive, canonical_dir, canonical_archive_sha256)
+    canonical_archive_sha256 = sha256(canonical_archive)
+    canonical = extract_canonical(canonical_archive, canonical_dir, canonical_archive_sha256)
 
     manifest = {
         "json_snapshot": "20261223-001001",
