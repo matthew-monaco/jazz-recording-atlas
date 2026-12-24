@@ -84,6 +84,8 @@ class ResearchCheckpoint:
         completed = list(self.data.get("completed_stages", []))
         if stage_complete and stage not in completed:
             completed.append(stage)
+        elif not stage_complete and stage in completed:
+            completed.remove(stage)
         self.data.update({
             "status": status,
             "stage": stage,

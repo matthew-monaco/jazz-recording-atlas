@@ -445,6 +445,11 @@ def apply_spotify_album_tracklist(tracks: list[dict[str, Any]], candidates: list
     return matched
 
 
+def spotify_stage_is_complete(report: dict[str, Any]) -> bool:
+    tracks = report.get("tracks") or []
+    return bool(tracks) and all(SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id") or "")) for track in tracks)
+
+
 def spotify_token() -> str:
     client_id, secret = os.getenv("SPOTIFY_CLIENT_ID"), os.getenv("SPOTIFY_CLIENT_SECRET")
     if not client_id or not secret:
@@ -931,9 +936,12 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
         print(f"[checkpoint] Resuming with {len(report.get('tracks', []))} saved tracks", flush=True)
         report["album"] = album
     else:
+        original_release_override = album.get("original_release") or {}
         report = {"album":album,"musicbrainz_release_id":release.get("id"),
-                  "original_release":{"id":release.get("id"),"title":release.get("title") or album["title"],
-                      "date":release_date or "","artist":album_artist,
+                  "original_release":{"id":original_release_override.get("id") or release.get("id"),
+                      "title":original_release_override.get("title") or release.get("title") or album["title"],
+                      "date":original_release_override.get("date") or release_date or "",
+                      "artist":original_release_override.get("artist") or album_artist,
                       "release_group_id":release_group.get("id") or album.get("musicbrainz_release_group_id")},
                   "research_started":datetime.now(timezone.utc).isoformat(),
                   "tracks":[],"attempts":[],"missing":[],"sources":{"musicbrainz_release":release.get("id")}}
@@ -1093,7 +1101,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
         checkpoint.save(report, "person_enrichment", people_cache, stage_complete=True)
     metadata_fields=set(REQUIRED_METADATA)
     metadata_gaps=[m for m in report["missing"] if m.get("field") in metadata_fields or m.get("field")=="original_track_count"]
-    if checkpoint and checkpoint.is_stage_complete("spotify_matching"):
+    if checkpoint and checkpoint.is_stage_complete("spotify_matching") and spotify_stage_is_complete(report):
         print("[checkpoint] Reusing completed Spotify matching stage", flush=True)
     else:
         if not metadata_gaps and any(not t.get("spotify_track_id") for t in report["tracks"]):
@@ -1268,7 +1276,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
     report["publication_ready"] = report["publication_ready"]
     print(f"[stage:spotify_matching] Complete; {sum(bool(t.get('spotify_track_id')) for t in report['tracks'])}/{len(report['tracks'])} tracks matched", flush=True)
     if checkpoint:
-        checkpoint.save(report, "spotify_matching", people_cache, stage_complete=True)
+        checkpoint.save(report, "spotify_matching", people_cache, stage_complete=spotify_stage_is_complete(report))
     return report
 
 

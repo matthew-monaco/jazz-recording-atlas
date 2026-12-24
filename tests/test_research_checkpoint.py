@@ -45,6 +45,14 @@ class ResearchCheckpointTests(unittest.TestCase):
         self.assertEqual(fresh.completed_recording_ids(), set())
         self.assertNotEqual(album_fingerprint(self.album), album_fingerprint(changed))
 
+    def test_incomplete_stage_can_be_reopened_after_failed_attempt(self):
+        checkpoint = ResearchCheckpoint(self.album, self.root)
+        report = {"tracks": [{"recording_mbid": "recording-1"}]}
+        checkpoint.save(report, "spotify_matching", stage_complete=True)
+        self.assertTrue(checkpoint.is_stage_complete("spotify_matching"))
+        checkpoint.save(report, "spotify_matching", stage_complete=False)
+        self.assertFalse(checkpoint.is_stage_complete("spotify_matching"))
+
     def test_marks_stage_and_status_without_claiming_publication(self):
         checkpoint = ResearchCheckpoint(self.album, self.root)
         report = {"tracks": [{"recording_mbid": "recording-1"}], "publication_ready": False}

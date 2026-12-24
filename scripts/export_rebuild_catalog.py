@@ -271,6 +271,7 @@ def build_catalog(reports: list[dict[str, Any]], existing: dict[str, Any] | None
             "originalReleaseYear": original_year,
             "releaseGroupId": text(original_release.get("release_group_id")) or text(album_info.get("musicbrainz_release_group_id")),
             "originalTrackCount": int(report.get("original_track_count") or 0),
+            "displayNote": text(album_info.get("display_note")) or None,
             "tracklist": [],
             "sourceUrl": text(album_info.get("official_metadata_url")) or None,
         }
