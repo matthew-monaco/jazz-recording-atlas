@@ -17,6 +17,12 @@ class RebuildAlbumTests(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertEqual(normalize_song_title(source), (norm(expected), None))
 
+    def test_pinned_spotify_album_sources_override_incidental_musicbrainz_urls(self):
+        release={"relations":[{"url":{"resource":"https://open.spotify.com/album/"+"B"*22}}]}
+        album={"spotify_album_id":"D"*22,"edition_spotify_album_ids":{"edition":"C"*22}}
+        self.assertEqual(spotify_album_id_for_release(release,album,"seed","seed"),"D"*22)
+        self.assertEqual(spotify_album_id_for_release(release,album,"edition","seed"),"C"*22)
+
     def test_spotify_matching_does_not_require_personnel_metadata(self):
         missing = [{"field":"personnel"},{"field":"composer"},{"field":"title"}]
         self.assertEqual(spotify_matching_metadata_gaps(missing), [{"field":"title"}])
