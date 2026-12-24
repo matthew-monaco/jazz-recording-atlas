@@ -100,9 +100,10 @@ def ingest(release_jsonl, canonical_release_csv, canonical_recording_csv, output
             total += 1; mapped += item["canonical_release_map_status"] == "mapped"
             crosschecked += bool(pgrow)
             out.write(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n")
+    canonical_recording_count = db.execute("SELECT COUNT(*) FROM canonical_recording_redirect").fetchone()[0] if db else len(cm)
     if db: db.close()
     return {"release_entities_processed": total, "canonical_release_mappings": mapped,
-            "canonical_recording_mappings_loaded": (db.execute("SELECT COUNT(*) FROM canonical_recording_redirect").fetchone()[0] if db else len(cm)), "postgresql_release_crosschecks": crosschecked,
+            "canonical_recording_mappings_loaded": canonical_recording_count, "postgresql_release_crosschecks": crosschecked,
             "output": str(output), "policy":"album_first_preserve_original_mbids_no_auto_merge_no_publishability_claim"}
 
 def main():
