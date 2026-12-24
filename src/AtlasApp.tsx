@@ -16,7 +16,7 @@ type RecordingFlag = "incomplete" | "false_start" | "spoken_intro" | "spoken_onl
 type AlbumTrack = { recordingId: string; position: number; isBonus: boolean; fromReleaseLabel?: string | null; flags?: RecordingFlag[] };
 type Album = {
   id: string; title: string; artist: string; originalReleaseDate: string; originalReleaseYear: string;
-  originalTrackCount: number; tracklist: AlbumTrack[]; sourceUrl?: string | null;
+  originalTrackCount: number; tracklist: AlbumTrack[]; sourceUrl?: string | null; displayNote?: string | null;
 };
 type Catalog = { albums: Album[]; recordings: Recording[] };
 type Filter = { kind: "song" | "artist" | "person" | "composer" | "lyricist" | "instrument" | "primaryAlbum" | "releaseYear" | "duration" | "recordingDate" | "appearance" | "producer" | "label"; value: string };
@@ -164,6 +164,10 @@ export default function AtlasApp() {
                 <span className="atlas-dot">·</span> {visibleTracks.length} {visibleTracks.length === 1 ? "track" : "tracks"}</p>
             </div>
             {album.sourceUrl && <a className="atlas-source-link" href={album.sourceUrl} target="_blank" rel="noreferrer">Album documentation ↗</a>}
+          </header>
+          {album.displayNote && <p className="atlas-album-note">{album.displayNote}</p>}
+
+          <div className="atlas-track-list">
           </header>
 
           <div className="atlas-track-list">
