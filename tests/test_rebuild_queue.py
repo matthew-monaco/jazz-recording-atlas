@@ -60,7 +60,8 @@ class RebuildQueueAutomationTests(unittest.TestCase):
         result=resolve_request(self.queue,state,
             {"album_id":"kind-of-blue","publish_to_site":True,"auto_advance":True},
             event_name="push")
-        self.assertTrue(result["skip"])
+        self.assertEqual(result["album_id"],"blue-train")
+        self.assertFalse(result["skip"])
 
     def test_manual_dispatch_can_explicitly_retry_failed_album(self):
         state={"next_album_index":2,"completed":["kind-of-blue","time-out"],
