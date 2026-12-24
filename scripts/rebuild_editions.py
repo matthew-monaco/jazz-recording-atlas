@@ -143,7 +143,7 @@ def match_original_programme(rows, original_tracks):
         cursor=found+1
     return matches
 
-def discover_release_history(mb,group_id,original_release_id,original_tracks,original_release_date,album_title,album_artist,edition_release_ids=None):
+def discover_release_history(mb,group_id,original_release_id,original_tracks,original_release_date,album_title,album_artist,edition_release_ids=None,excluded_medium_titles=None):
     # A release-group is the album family. Editions are discovered from that family,
     # not restricted to a hand-maintained list of known reissue IDs.
     releases=browse_release_group(mb,group_id)
@@ -185,15 +185,14 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
         rows=tracks_in_release(release)
         if not rows:
             continue
-        # Multi-album anniversary boxes can bundle a companion album on another
-        # medium. Keep that medium's alternate takes of this album's compositions,
-        # but never absorb the companion album's unrelated programme.
-        generic_medium_titles={"cd","enhanced cd","digital media","vinyl","12 vinyl","12 inch vinyl",
-            "lp","sacd","hybrid sacd","blu ray","blu ray audio","disc 1","disc 2","cd 1","cd 2"}
+        # Some curated anniversary boxes bundle another album on a separate
+        # medium. Exclude only explicitly identified companion media; keep all
+        # descriptive media such as live performances and studio outtakes.
+        excluded_media={norm(x) for x in (excluded_medium_titles or [])}
         scoped_rows=[]
         for row in rows:
             medium_title=norm(row.get("medium_title"))
-            if medium_title and medium_title not in generic_medium_titles and norm(album_title) not in medium_title:
+            if medium_title in excluded_media:
                 row_key,row_variant=title_parts(row.get("title",""))
                 if not (row_key in original_keys and row_variant):
                     continue
