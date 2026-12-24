@@ -1,7 +1,7 @@
 import unittest
 from scripts.advance_rebuild_queue import advance_queue
 from scripts.skip_failed_rebuild_album import skip_failed_album
-from scripts.resolve_rebuild_request import resolve_request
+from scripts.resolve_rebuild_request import resolve_request, load_dispatch
 from scripts.prepare_rebuild_resume import prepare_resume
 
 class RebuildQueueAutomationTests(unittest.TestCase):
@@ -13,6 +13,24 @@ class RebuildQueueAutomationTests(unittest.TestCase):
             {"id":"giant-steps","musicbrainz_release_group_id":"rg4","musicbrainz_release_id":"r4","expected_original_tracks":7}
         ]}
         self.state={"next_album_index":2,"completed":["kind-of-blue","time-out"],"failed":[]}
+
+    def test_start_marker_is_fallback_after_dispatch_file_is_consumed(self):
+        import json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp)
+            (base/"start.json").write_text(json.dumps({"album_id":"blue-train","publish_to_site":True,"auto_advance":False}))
+            self.assertEqual(load_dispatch(base)["album_id"],"blue-train")
+            self.assertFalse(load_dispatch(base)["auto_advance"])
+
+    def test_dispatch_file_takes_priority_over_start_marker(self):
+        import json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp)
+            (base/"start.json").write_text(json.dumps({"album_id":"blue-train"}))
+            (base/"dispatch.json").write_text(json.dumps({"album_id":"time-out"}))
+            self.assertEqual(load_dispatch(base)["album_id"],"time-out")
 
     def test_dispatch_can_opt_into_auto_advance(self):
         r=resolve_request(self.queue,self.state,{"album_id":"blue-train","publish_to_site":True,"auto_advance":True})
