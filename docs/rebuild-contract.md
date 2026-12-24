@@ -44,7 +44,7 @@ An album is published atomically only if every track has:
 - at least one composer credit (including explicitly sourced Traditional/Anonymous);
 - a positive duration;
 - at least one source-backed individual performer with instrument(s);
-- a valid Spotify 22-character track ID.
+- a complete track-specific performer roster with instruments and birth/death years for every named person.
 
 Recording date may be absent. Lyricist may be absent. Producer/label details are lower priority and never block publication. No partial album publication.
 
