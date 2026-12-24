@@ -1,6 +1,7 @@
-import subprocess,sys,tempfile,unittest
+import csv,json,subprocess,sys,tempfile,unittest
+from types import SimpleNamespace
 from pathlib import Path
-from scripts.run_musicbrainz_dump_ingestion import cached_stage,stage_cache
+from scripts.run_musicbrainz_dump_ingestion import cached_stage,stage_cache,run
 
 class OrchestratorCliTests(unittest.TestCase):
  def test_script_entrypoint_loads_all_pipeline_modules(self):
@@ -29,4 +30,47 @@ class OrchestratorCliTests(unittest.TestCase):
    _,state=cached_stage(cachefile,cache,"stage",[source],[output],build)
    self.assertEqual(state,"rebuilt"); self.assertEqual(len(calls),3)
 
-if __name__=="__main__":unittest.main()
+
+ def test_end_to_end_album_pipeline_resumes_and_invalidates_only_downstream_stages(self):
+  with tempfile.TemporaryDirectory() as d:
+   p=Path(d); work=p/"work"
+   def csvfile(name,fields,rows):
+    path=p/name
+    with path.open("w",newline="") as f:
+     w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
+    return path
+   rid="11111111-1111-4111-8111-111111111111"; rg="22222222-2222-4222-8222-222222222222"
+   rec="33333333-3333-4333-8333-333333333333"; canon="44444444-4444-4444-8444-444444444444"
+   meta=csvfile("meta.csv",["id","artist_credit_id","artist_mbids","artist_credit_name","release_mbid","release_name","recording_mbid","recording_name","combined_lookup","score"],[])
+   relmap=csvfile("relmap.csv",["release_mbid","canonical_release_mbid","release_group_mbid"],[{"release_mbid":rid,"canonical_release_mbid":rid,"release_group_mbid":rg}])
+   recmap=csvfile("recmap.csv",["recording_mbid","canonical_recording_mbid","canonical_release_mbid"],[{"recording_mbid":rec,"canonical_recording_mbid":canon,"canonical_release_mbid":rid}])
+   release=p/"release.jsonl"
+   release.write_text(json.dumps({"id":rid,"title":"Album","release-group":{"id":rg,"title":"Album"},
+    "media":[{"position":1,"track-count":1,"tracks":[{"id":"track-1","position":1,"title":"Tune","recording":{"id":rec,"title":"Tune","length":120000}}]}]})+"\\n")
+   workdump=p/"work.jsonl"; artistdump=p/"artist.jsonl"
+   workdump.write_text(json.dumps({"id":"work-1","title":"Tune","relations":[{"type":"composer","target-type":"artist","direction":"backward","artist":{"id":"artist-1","name":"Composer"}}]})+"\\n")
+   artistdump.write_text(json.dumps({"id":"artist-1","name":"Composer"})+"\\n")
+   pgrel=csvfile("pgrel.csv",["release_mbid","title","release_group_mbid","date","country_id","status_id","barcode","track_count"],
+    [{"release_mbid":rid,"title":"Album","release_group_mbid":rg,"date":"1959","track_count":1}])
+   pgtrk=csvfile("pgtrk.csv",["release_mbid","medium_position","format_id","medium_title","medium_track_count","track_position","printed_track_number","track_title","track_mbid","recording_mbid","recording_title","recording_length_ms"],
+    [{"release_mbid":rid,"medium_position":1,"track_position":1,"track_mbid":"track-1","recording_mbid":rec,"track_title":"Tune","recording_length_ms":120000}])
+   args=SimpleNamespace(canonical_metadata=meta,canonical_release_map=relmap,canonical_recording_map=recmap,
+    release_jsonl=release,entity_inputs=[("work",workdump),("artist",artistdump)],
+    postgres_release_csv=pgrel,postgres_track_csv=pgtrk,work_dir=work)
+   first=run(args)
+   self.assertEqual(first["stages"]["canonical_index"],"rebuilt")
+   self.assertEqual(first["postgresql_crosscheck"]["matched"],1)
+   album=json.loads(Path(first["final_album_review_file"]).read_text().splitlines()[0])
+   self.assertEqual(album["review_unit"],"album")
+   self.assertEqual(album["postgresql_crosscheck"]["status"],"matched")
+   second=run(args)
+   self.assertTrue(all(v=="reused" for v in second["stages"].values()))
+   artistdump.write_text(json.dumps({"id":"artist-1","name":"Composer Revised"})+"\\n")
+   third=run(args)
+   self.assertEqual(third["stages"]["canonical_index"],"reused")
+   self.assertEqual(third["stages"]["entity_graph"],"rebuilt")
+   self.assertEqual(third["stages"]["release_bundles"],"reused")
+   self.assertEqual(third["stages"]["album_enrichment"],"rebuilt")
+   self.assertEqual(third["stages"]["postgresql_stage"],"reused")
+   self.assertEqual(third["stages"]["postgresql_parity_audit"],"rebuilt")
+\nif __name__=="__main__":unittest.main()
