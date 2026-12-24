@@ -24,7 +24,7 @@ class PreflightTests(unittest.TestCase):
     snapshot_label="fixture",sample_records=1,report=p/"preflight.json")
    report=validate(args)
    self.assertEqual(report["status"],"ready_for_ingestion")
-   self.assertEqual(len(report["sources"]),7)
+   self.assertEqual(len(report["sources"]),8)
    self.assertTrue(args.report.exists())
    self.assertEqual(len(report["sources"][0]["sha256"]),64)
  def test_rejects_missing_required_entity_dump(self):
