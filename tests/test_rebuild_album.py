@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 from pathlib import Path
 
-from scripts.rebuild_album import MusicBrainz, MusicBrainzRateLimitDeferred, normalize_song_title, spotify_title_query_forms, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, spotify_search_items, spotify_search_hierarchical, spotify_search_album, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after, spotify_stage_is_complete, spotify_album_id_for_release, spotify_matching_metadata_gaps, personnel_is_explicitly_uncredited
+from scripts.rebuild_album import MusicBrainz, MusicBrainzRateLimitDeferred, normalize_song_title, spotify_title_query_forms, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, spotify_search_items, spotify_search_hierarchical, spotify_search_album, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after, spotify_stage_is_complete, spotify_album_id_for_release, spotify_release_ids_for_album, spotify_matching_metadata_gaps, personnel_is_explicitly_uncredited
 
 
 class RebuildAlbumTests(unittest.TestCase):
@@ -19,6 +19,19 @@ class RebuildAlbumTests(unittest.TestCase):
         for expected, source in cases:
             with self.subTest(source=source):
                 self.assertEqual(normalize_song_title(source), (norm(expected), None))
+
+    def test_spotify_embed_search_includes_curated_editions_not_just_first_appearances(self):
+        report={
+            "tracks":[{"release_appearances":[{"release_id":"first-appearance"}]}],
+            "release_history":{"bonus_track_candidates":[{
+                "first_release_id":"bonus-first",
+                "release_appearances":[{"release_id":"bonus-second"},{"release_id":"bonus-third"}]
+            }]}
+        }
+        album={"edition_release_ids":["deluxe-2002","complete-masters-2015","platinum-2021"]}
+        self.assertEqual(spotify_release_ids_for_album(report,album,"seed"),
+            ["seed","deluxe-2002","complete-masters-2015","platinum-2021",
+             "bonus-first","bonus-second","bonus-third","first-appearance"])
 
     def test_pinned_spotify_album_sources_override_incidental_musicbrainz_urls(self):
         release={"relations":[{"url":{"resource":"https://open.spotify.com/album/"+"B"*22}}]}
