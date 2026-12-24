@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Stream MusicBrainz release JSONL into album-first bundles with canonical crosswalks."""
+from __future__ import annotations
+import argparse, csv, json
+from pathlib import Path
+from typing import Any, Iterable
+
+def jsonl(path: Path) -> Iterable[dict[str, Any]]:
+    with path.open(encoding="utf-8") as f:
+        for n, line in enumerate(f, 1):
+            if line.strip():
+                try: value = json.loads(line)
+                except json.JSONDecodeError as e: raise ValueError(f"{path}:{n}: {e}") from e
+                if not isinstance(value, dict): raise ValueError(f"{path}:{n}: expected object")
+                yield value
+
+def csv_rows(path: Path):
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        yield from csv.DictReader(f)
+
+def canonical_maps(release_path: Path, recording_path: Path):
+    releases, recordings = {}, {}
+    for r in csv_rows(release_path):
+        if r.get("release_mbid") and r.get("canonical_release_mbid") and r.get("release_group_mbid"):
+            releases[r["release_mbid"]] = {"canonical_release_mbid": r["canonical_release_mbid"],
+                                           "release_group_mbid": r["release_group_mbid"]}
+    for r in csv_rows(recording_path):
+        if r.get("recording_mbid") and r.get("canonical_recording_mbid"):
+            recordings[r["recording_mbid"]] = {"canonical_recording_mbid": r["canonical_recording_mbid"],
+                                                "canonical_release_mbid": r.get("canonical_release_mbid") or ""}
+    return releases, recordings
+
+def credit(items):
+    if not isinstance(items, list): return ""
+    return "".join(str(x.get("name") or (x.get("artist") or {}).get("name") or "") +
+                   str(x.get("joinphrase") or "") for x in items if isinstance(x, dict)).strip()
+
+def normalize_release(raw, release_maps, recording_maps):
+    rid = str(raw.get("id") or "")
+    rg = raw.get("release-group") or {}
+    media = []
+    for i, medium in enumerate(raw.get("media") or [], 1):
+        tracks = []
+        for t in medium.get("tracks") or []:
+            rec = t.get("recording") or {}
+            recid = str(rec.get("id") or "")
+            cmap = recording_maps.get(recid, {})
+            tracks.append({
+                "track_mbid": t.get("id"), "position": t.get("position"), "number": t.get("number"),
+                "title": t.get("title") or rec.get("title") or "", "recording_mbid": recid or None,
+                "recording_length_ms": rec.get("length"), "recording_artist_credit": credit(rec.get("artist-credit")),
+                "canonical_recording_mbid_candidate": cmap.get("canonical_recording_mbid"),
+                "canonical_release_mbid_candidate": cmap.get("canonical_release_mbid"),
+                "recording_relationships": rec.get("relations") or []
+            })
+        media.append({"position": medium.get("position", i), "format": medium.get("format"),
+                      "track_count_reported": medium.get("track-count"), "tracks": tracks})
+    rmap = release_maps.get(rid, {})
+    reported = [m.get("track_count_reported") for m in media]
+    expected = sum(int(x) for x in reported) if reported and all(str(x or "").isdigit() for x in reported) else None
+    return {
+        "review_unit": "album", "release_mbid": rid, "release_group_mbid": rg.get("id") or rmap.get("release_group_mbid"),
+        "title": raw.get("title") or "", "release_artist_credit": credit(raw.get("artist-credit")),
+        "edition_date": raw.get("date"), "country": raw.get("country"), "status": raw.get("status"),
+        "barcode": raw.get("barcode"), "labels": [
+            {"label": (x.get("label") or {}).get("name"), "label_mbid": (x.get("label") or {}).get("id"),
+             "catalog_number": x.get("catalog-number")} for x in raw.get("label-info") or []],
+        "canonical_release_mbid_candidate": rmap.get("canonical_release_mbid"),
+        "canonical_release_map_status": "mapped" if rmap else "not_mapped",
+        "media": media, "observed_track_count": sum(len(m["tracks"]) for m in media),
+        "expected_track_count": expected, "tracklist_status": "candidate",
+        "source": {"dataset": "musicbrainz-json-release-dump", "entity_mbid": rid,
+                   "url": f"https://musicbrainz.org/release/{rid}" if rid else None},
+        "canonicalization_policy": "suggestion_only_no_automatic_merges"
+    }
+
+def ingest(release_jsonl, canonical_release_csv, canonical_recording_csv, output, postgres_release_csv=None):
+    rm, cm = canonical_maps(canonical_release_csv, canonical_recording_csv)
+    pg = {}
+    if postgres_release_csv:
+        for row in csv_rows(postgres_release_csv):
+            if row.get("release_mbid"): pg[row["release_mbid"]] = row
+    output.parent.mkdir(parents=True, exist_ok=True)
+    total = mapped = crosschecked = 0
+    with output.open("w", encoding="utf-8") as out:
+        for raw in jsonl(release_jsonl):
+            item = normalize_release(raw, rm, cm)
+            pgrow = pg.get(item["release_mbid"])
+            item["postgresql_crosscheck"] = ({"status":"matched", "row":pgrow} if pgrow else
+                                               {"status":"not_present_in_export"} if postgres_release_csv else
+                                               {"status":"not_supplied"})
+            total += 1; mapped += item["canonical_release_map_status"] == "mapped"
+            crosschecked += bool(pgrow)
+            out.write(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n")
+    return {"release_entities_processed": total, "canonical_release_mappings": mapped,
+            "canonical_recording_mappings_loaded": len(cm), "postgresql_release_crosschecks": crosschecked,
+            "output": str(output), "policy":"album_first_preserve_original_mbids_no_auto_merge_no_publishability_claim"}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--release-jsonl",type=Path,required=True)
+    p.add_argument("--canonical-release-csv",type=Path,required=True)
+    p.add_argument("--canonical-recording-csv",type=Path,required=True)
+    p.add_argument("--postgres-release-csv",type=Path)
+    p.add_argument("--output",type=Path,required=True)
+    a=p.parse_args()
+    print(json.dumps(ingest(a.release_jsonl,a.canonical_release_csv,a.canonical_recording_csv,a.output,a.postgres_release_csv),indent=2))
+if __name__=="__main__": main()
