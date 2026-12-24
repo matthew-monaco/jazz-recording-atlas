@@ -68,6 +68,14 @@ an exact missing-requirement count for each album. It retains candidate composer
 lyricists, personnel/instrument relationships, person life-date candidates, ISRCs,
 recording durations, release appearances, and optional Spotify IDs.
 
+The same per-field tiering is available for the current hand-researched report set:
+
+```bash
+python scripts/audit_rebuild_completeness.py \
+  --directory data/rebuild/research \
+  --output /path/to/atlas-completeness-audit.json
+```
+
 The result is a **research queue**, not a publishable catalogue. MusicBrainz artist
 credits are not complete session personnel; recording-to-artist relationships are
 not proof that every person played on every take; relationship attributes require
