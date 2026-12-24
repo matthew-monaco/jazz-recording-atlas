@@ -190,3 +190,10 @@
   .atlas-inline-play{height:18px!important;min-height:18px!important;padding:1px 4px!important;font-size:7.5px!important}
   .atlas-personnel-more-row{column-gap:7px}
 }
+
+
+/* Ensure linked album titles retain their conventional italic styling. */
+.atlas-artist-album-cell em,
+.atlas-artist-album-cell em .atlas-filter-link{
+  font-style:italic!important;
+}
