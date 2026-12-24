@@ -36,11 +36,13 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual([x["release_mbid"] for x in queue["candidates"]], ["release-first", "release-three"])
             self.assertEqual(queue["candidates"][0]["candidate_status"], "unreviewed")
             state = json.loads((output / "discovery-state.json").read_text())
-            self.assertEqual(state["next_offset"], 0)
+            self.assertEqual(state["offset"], 0)
 
     def test_discovery_queue_is_loaded_as_unreviewed_seeds(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
+            manifest_dir = root / "album-pipeline"
+            manifest_dir.mkdir()
             (root / "musicbrainz-catalog").mkdir()
             (root / "musicbrainz-catalog" / "discovery-queue.json").write_text(json.dumps({
                 "candidates": [{
@@ -51,7 +53,7 @@ class DiscoveryTests(unittest.TestCase):
                     "candidate_status": "unreviewed",
                 }]
             }))
-            seeds = load_seeds(root)
+            seeds = load_seeds(manifest_dir)
             self.assertEqual(len(seeds), 1)
             self.assertEqual(seeds[0]["album_title"], "Candidate Album")
             self.assertIsNone(seeds[0]["original_release_assertion"])
