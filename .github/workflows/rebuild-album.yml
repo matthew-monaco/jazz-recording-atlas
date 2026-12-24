@@ -31,7 +31,7 @@ permissions:
 concurrency:
   # Give each dispatched queue item its own slot. A wedged prior run must not
   # block the durable queue handoff from starting the next album.
-  group: clean-album-research-${{ github.run_id }}
+  group: clean-album-research
   cancel-in-progress: false
 
 jobs:
