@@ -1401,6 +1401,10 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                 release_ids.extend(x.get("release_id") for x in candidate.get("release_appearances",[])[:2])
             for track in report["tracks"]:
                 release_ids.extend(x.get("release_id") for x in track.get("release_appearances",[])[:1])
+            # Always fetch the explicitly curated later-edition embeds too.
+            # A track's earliest appearance may be on a different release than
+            # the Spotify edition that carries the same exact recording.
+            release_ids.extend(album.get("edition_release_ids", []) or [])
             for release_id in dict.fromkeys(x for x in release_ids if x):
                 try:
                     print(f"[stage:spotify_matching] Checking MusicBrainz release embed {release_id}",flush=True)
