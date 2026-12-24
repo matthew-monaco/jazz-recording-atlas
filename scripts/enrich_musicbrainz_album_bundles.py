@@ -72,7 +72,7 @@ def instrument_name_index(db):
     return index
 
 
-def embedded_recording_relationships(recording_mbid, raw_relations):
+def embedded_recording_relationships(recording_mbid, raw_relations, source='embedded_release_dump_recording'):
     """Normalize relationships embedded directly on a release-dump recording."""
     targets = ("artist", "work", "recording", "release", "release-group", "instrument", "label", "place", "event", "series")
     result = []
@@ -103,7 +103,7 @@ def embedded_recording_relationships(recording_mbid, raw_relations):
             "end": rel.get("end"),
             "ended": bool(rel.get("ended")),
             "relationship": rel,
-            "source": "embedded_release_dump_recording",
+            "source": source,
         })
     return result
 
@@ -125,6 +125,15 @@ def enrich(album_db,canonical_db,album,instruments=None):
    if not recid: continue
    # Track-specific personnel claims must link directly to this recording.
    embedded=embedded_recording_relationships(recid,track.get("recording_relationships"))
+   recording_entity=entity(album_db,"recording",recid)
+   if recording_entity:
+    recording_data=recording_entity["data"]
+    track["recording_entity"]={"mbid":recid,"title":recording_data.get("title"),
+      "length_ms":recording_data.get("length"),"artist_credit":recording_data.get("artist-credit"),
+      "source_file":recording_entity["source_file"],"source_sha256":recording_entity["source_sha256"]}
+    if not track.get("recording_length_ms") and recording_data.get("length"):
+     track["recording_length_ms"]=recording_data.get("length")
+    embedded+=embedded_recording_relationships(recid,recording_data.get("relations"),"recording_entity_dump")
    personnel=relations(album_db,"(source_type='recording' AND source_mbid=? AND target_type='artist') OR (source_type='artist' AND target_type='recording' AND target_mbid=?)",(recid,recid))
    embedded_personnel=[r for r in embedded if r["target_type"]=="artist"]
    track["recording_personnel_relationship_claims"]=attach_artist_metadata(album_db,embedded_personnel+personnel)
