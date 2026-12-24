@@ -88,12 +88,12 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
         take_match = re.search(r"(?:alternate\s+)?take\s*#?\s*(\d+[a-z]?)", variant, re.I)
         if take_match:
             variant = "take " + take_match.group(1).casefold()
-    raw = re.sub(r"\\s*[-–—]\\s*instrumental\\s*$", "", raw, flags=re.I)
+    raw = re.sub(r"\s*[-–—]\s*instrumental\s*$", "", raw, flags=re.I)
     key = norm(raw)
     # Spotify catalogue spellings differ from the title used by the original
     # Columbia LP for these two Mingus Ah Um performances.
     key = {"better get hit in your soul": "better git it in your soul"}.get(key, key)
-    key = re.sub(r"\\bcolours\\b", "colors", key)
+    key = re.sub(r"\bcolours\b", "colors", key)
     return key, variant
 
 
