@@ -63,11 +63,6 @@ function formatPerson(person: Person, includeInstruments = false): string {
   const instruments = includeInstruments && instrumentNames(person.instruments).length ? ", " + instrumentNames(person.instruments).join(", ") : "";
   return person.name + dates + instruments;
 }
-function formatDuration(durationMs: number): string {
-  if (!durationMs || durationMs <= 0) return "not found yet";
-  const seconds = Math.round(durationMs / 1000);
-  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
-}
 function matchesSearch(recording: Recording, album: Album, query: string): boolean {
   if (!query) return true;
   const q = query.toLocaleLowerCase();
