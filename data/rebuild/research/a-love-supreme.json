@@ -1172,7 +1172,20 @@
         "https://www.qobuz.com/se-en/album/a-love-supreme-john-coltrane/j4ac4elrwn3ab"
       ],
       "finding": "A combined Pursuance/Psalm Spotify listing exists, but it is the live-in-concert performance.",
-      "atlas_decision": "Do not assign this Spotify track to the original studio recording. Keep spotify_track_id unset unless an exact Spotify listing for the 1964 studio performance is verified."
+      "atlas_decision": "Do not assign this Spotify track to the original studio recording. Keep spotify_track_id unset unless an exact Spotify listing for the 1964 studio performance is verified.",
+      "original_studio_spotify_listing": {
+        "album_url": "https://open.spotify.com/album/7Eoz7hJvaX1eFkbpQxC5PA",
+        "title": "A Love Supreme",
+        "artist": "John Coltrane",
+        "track_listing": [
+          "A Love Supreme, Pt. I – Acknowledgement",
+          "A Love Supreme, Pt. II - Resolution",
+          "A Love Supreme, Pt. III - Pursuance",
+          "A Love Supreme, Pt. IV - Psalm"
+        ],
+        "finding": "The indexed Spotify studio-album listing presents the four movements as four separate tracks; it does not present the original LP's combined side-B track."
+      },
+      "final_conclusion": "The combined Spotify track located is a live concert recording. The verified studio-album listing separates Pursuance and Psalm. No Spotify track ID has been verified for the original 1964 studio performance as one combined track; leave the original recording's spotify_track_id unset."
     }
   ]
 }
