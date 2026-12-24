@@ -15,10 +15,15 @@ from typing import Any
 
 
 def album_fingerprint(album: dict[str, Any]) -> str:
-    # Include every queue field (source URLs, curated overrides, matching pins,
-    # and notes), not just release IDs. A changed research instruction must
-    # invalidate stage results produced under the previous configuration.
-    identity = {"pipeline_revision": "v2.1", "album": album}
+    # Lyricist applicability is a publication-review decision applied after
+    # recording research. Updating that review must not discard expensive,
+    # source-backed recording/session research. Other queue changes still
+    # invalidate the checkpoint.
+    research_album = {
+        key: value for key, value in album.items()
+        if key not in {"lyricist_status_overrides", "lyricist_status_source_url"}
+    }
+    identity = {"pipeline_revision": "v2.1", "album": research_album}
     payload = json.dumps(identity, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
