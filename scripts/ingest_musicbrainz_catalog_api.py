@@ -24,7 +24,7 @@ API = "https://musicbrainz.org/ws/2/release/"
 INCLUDES = ",".join((
     "recordings", "artists", "artist-credits", "labels", "release-groups",
     "artist-rels", "recording-rels", "work-rels", "work-level-rels",
-    "recording-level-rels", "release-group-rels", "label-rels",
+    "recording-level-rels", "release-group-level-rels",\n    "release-rels", "label-rels",
     "instrument-rels", "url-rels",
 ))
 MBID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
