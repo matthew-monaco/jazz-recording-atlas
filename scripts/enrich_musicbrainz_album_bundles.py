@@ -25,6 +25,42 @@ def relations(db,where,params):
           "ended":bool(r[9]),"relationship":json.loads(r[10]),"source_file":r[11],"source_sha256":r[12]}
          for r in db.execute("SELECT source_type,source_mbid,relationship_type,target_type,target_mbid,direction,attributes_json,begin_date,end_date,ended,relationship_json,source_file,source_sha256 FROM mb_relationship WHERE "+where,params)]
 
+def embedded_recording_relationships(recording_mbid, raw_relations):
+    """Normalize relationships embedded directly on a release-dump recording."""
+    targets = ("artist", "work", "recording", "release", "release-group", "instrument", "label", "place", "event", "series")
+    result = []
+    for rel in raw_relations or []:
+        if not isinstance(rel, dict):
+            continue
+        target_type = rel.get("target-type")
+        target = None
+        for candidate in targets:
+            if isinstance(rel.get(candidate), dict):
+                target_type = target_type or candidate
+                target = rel[candidate]
+                break
+        target_value = target.get("id") if isinstance(target, dict) else None
+        if not target_value and isinstance(rel.get("target"), str):
+            target_value = rel.get("target")
+        if not target_type or not target_value:
+            continue
+        result.append({
+            "source_type": "recording",
+            "source_mbid": recording_mbid,
+            "relationship_type": rel.get("type") or "",
+            "target_type": target_type,
+            "target_mbid": str(target_value),
+            "direction": rel.get("direction") or "",
+            "attributes": rel.get("attributes") or [],
+            "begin": rel.get("begin"),
+            "end": rel.get("end"),
+            "ended": bool(rel.get("ended")),
+            "relationship": rel,
+            "source": "embedded_release_dump_recording",
+        })
+    return result
+
+
 def enrich(album_db,canonical_db,album):
  rgid=album.get("release_group_mbid")
  if rgid:
@@ -41,10 +77,14 @@ def enrich(album_db,canonical_db,album):
    recid=track.get("recording_mbid")
    if not recid: continue
    # Track-specific personnel claims must link directly to this recording.
+   embedded=embedded_recording_relationships(recid,track.get("recording_relationships"))
    personnel=relations(album_db,"(source_type='recording' AND source_mbid=? AND target_type='artist') OR (source_type='artist' AND target_type='recording' AND target_mbid=?)",(recid,recid))
-   track["recording_personnel_relationship_claims"]=personnel
-   # Work links are discovered from either side because some release/recording docs omit them.
-   work_links=relations(album_db,"(source_type='recording' AND source_mbid=? AND target_type='work') OR (source_type='work' AND target_type='recording' AND target_mbid=?)",(recid,recid))
+   embedded_personnel=[r for r in embedded if r["target_type"]=="artist"]
+   track["recording_personnel_relationship_claims"]=embedded_personnel+personnel
+   # Prefer recording-level relationships embedded in the release dump, then supplement
+   # with the explicit reverse-side relationship graph from artist/work entity dumps.
+   work_links=[r for r in embedded if r["target_type"]=="work"]
+   work_links+=relations(album_db,"(source_type='recording' AND source_mbid=? AND target_type='work') OR (source_type='work' AND target_type='recording' AND target_mbid=?)",(recid,recid))
    work_id_set=set()
    for link in work_links:
     if link["source_type"]=="recording" and link["target_type"]=="work" and link["target_mbid"]:
@@ -63,7 +103,7 @@ def enrich(album_db,canonical_db,album):
       "source_file":w["source_file"],"source_sha256":w["source_sha256"]})
    track["work_candidates"]=work_candidates
    track["work_link_status"]="linked" if work_candidates else "no_work_link_found_in_staged_entities"
-   track["personnel_relationship_status"]="direct_recording_relationships_found" if personnel else "no_direct_recording_personnel_relationship_found"
+   track["personnel_relationship_status"]="direct_recording_relationships_found" if (embedded_personnel or personnel) else "no_direct_recording_personnel_relationship_found"
  return album
 
 def run(albums:Path,entity_db:Path,output:Path,canonical_index:Path|None=None):
