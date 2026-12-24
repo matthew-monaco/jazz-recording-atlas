@@ -21,7 +21,7 @@ from urllib.request import Request, urlopen
 
 REPO_URL = "https://github.com/matthew-monaco/jazz-recording-atlas"
 API = "https://musicbrainz.org/ws/2/release/"
-INCLUDES = "+".join((
+INCLUDES = " ".join((
     "recordings", "artists", "artist-credits", "labels", "release-groups",
     "artist-rels", "recording-level-rels", "work-rels", "work-level-rels",
 ))
