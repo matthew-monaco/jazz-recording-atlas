@@ -17,7 +17,7 @@ The runner is an execution environment, not a data source. It must be registered
 
 ## Automatic refresh schedule
 
-The downloader discovers the current JSON snapshot from the official `LATEST` marker and the newest canonical snapshot from the official canonical-data index; snapshot dates are recorded separately because the two feeds update on different schedules. A scheduler checks for an online `musicbrainz-large-disk` runner every Wednesday and Saturday at 20:00 UTC and dispatches the ingestion workflow only when that runner is online. If it is offline, the scheduler exits cleanly instead of leaving a blocked job queued. After a successful refresh, obsolete extracted snapshots are removed to preserve disk space. This means ingestion and refreshes proceed without a manual workflow click once the persistent runner has been registered and remains available.
+The downloader discovers the current JSON snapshot from the official `LATEST` marker and the newest canonical snapshot from the official canonical-data index; snapshot dates are recorded separately because the two feeds update on different schedules. A scheduler dispatches the ingestion workflow every Wednesday and Saturday at 20:00 UTC. The full-data job targets the persistent `musicbrainz-large-disk` runner; if that runner is offline, GitHub holds the job until a matching runner becomes available. The workflow is concurrency-protected so scheduled runs do not execute in parallel. After a successful refresh, obsolete extracted snapshots are removed to preserve disk space. Once the persistent runner has been registered and remains available, refreshes proceed without a manual workflow click.
 
 ## Manual command-line equivalent
 
