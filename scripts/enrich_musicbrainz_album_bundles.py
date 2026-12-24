@@ -161,15 +161,34 @@ def enrich(album_db,canonical_db,album,instruments=None):
     claim["instrument_attribute_matches"]=[instruments[a.strip().casefold()] for a in claim.get("attributes") or [] if instruments and isinstance(a,str) and a.strip().casefold() in instruments]
    # Prefer recording-level relationships embedded in the release dump, then supplement
    # with the explicit reverse-side relationship graph from artist/work entity dumps.
-   work_links=[r for r in embedded if r["target_type"]=="work"]
-   work_links+=relations(album_db,"source_type='work' AND target_type='recording' AND target_mbid=?",(recid,))
-   work_id_set=set()
-   for link in work_links:
-    if link["source_type"]=="recording" and link["target_type"]=="work" and link["target_mbid"]:
-     work_id_set.add(link["target_mbid"])
-    elif link["source_type"]=="work" and link["target_type"]=="recording":
-     work_id_set.add(link["source_mbid"])
-   work_ids=sorted(work_id_set)
+   raw_work_links=[r for r in embedded if r["target_type"]=="work"]
+   raw_work_links+=relations(album_db,"source_type='work' AND target_type='recording' AND target_mbid=?",(recid,))
+   unique_work_links={}
+   for link in raw_work_links:
+    claim=dict(link)
+    if claim["source_type"]=="work" and claim["target_type"]=="recording":
+     claim["original_source_type"]="work"
+     claim["original_source_mbid"]=claim["source_mbid"]
+     claim["source_type"]="recording"
+     claim["source_mbid"]=recid
+     claim["target_type"]="work"
+     claim["target_mbid"]=claim["original_source_mbid"]
+     claim["source"]="work_entity_reverse_relationship"
+    elif claim["source_type"]=="recording" and claim["target_type"]=="work":
+     claim["source"]="recording_entity_relationship"
+    else:
+     continue
+    key=(claim["target_mbid"],claim.get("relationship_type"),tuple(claim.get("attributes") or []),
+         claim.get("begin"),claim.get("end"))
+    if key not in unique_work_links:
+     claim["corroborating_sources"]=[]
+     unique_work_links[key]=claim
+    unique_work_links[key]["corroborating_sources"].append({
+     "source":claim.get("source") or "entity_relationship_graph",
+     "source_file":claim.get("source_file"),
+     "source_sha256":claim.get("source_sha256")})
+   work_links=list(unique_work_links.values())
+   work_ids=sorted({link["target_mbid"] for link in work_links})
    work_candidates=[]
    for wid in work_ids:
     w=entity(album_db,"work",wid)
