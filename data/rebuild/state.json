@@ -8,20 +8,23 @@
     "giant-steps",
     "somethin-else",
     "mingus-ah-um",
-    "shape-of-jazz-to-come",
-    "the-sidewinder"
+    "shape-of-jazz-to-come"
   ],
   "failed": [
+    "the-sidewinder",
     "a-love-supreme",
     "waltz-for-debby"
   ],
   "last_successful_album": "the-sidewinder",
   "last_successful_research_run_id": 51475826301,
-  "last_failed_album": "mingus-ah-um",
-  "last_failed_research_run_id": 51478550095,
-  "queue_paused": false,
+  "last_failed_album": "the-sidewinder",
+  "last_failed_research_run_id": 51484797786,
+  "queue_paused": true,
   "retry_queue": [
+    "the-sidewinder",
     "a-love-supreme"
   ],
-  "consecutive_failures": 0
+  "consecutive_failures": 1,
+  "pause_reason": "Publication/deployment validation failed for the-sidewinder (research run 51484797786); diagnose the failure before retrying or advancing.",
+  "last_counted_failure_run_id": 51484797786
 }
