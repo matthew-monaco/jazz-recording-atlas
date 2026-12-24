@@ -32,8 +32,9 @@ permissions:
   contents: write
 
 concurrency:
-  # A stale legacy run must not block a new album; polling interval exceeds the 25m cap.
-  group: clean-album-research-${{ github.run_id }}
+  # Spotify applies limits across the developer app/account. Serialize album
+  # research so concurrent jobs cannot create a burst against the shared API.
+  group: clean-album-research
   cancel-in-progress: false
 
 jobs:

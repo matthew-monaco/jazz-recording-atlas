@@ -32,6 +32,34 @@ UA = "JazzRecordingAtlas/1.0 (https://github.com/matthew-monaco/jazz-recording-a
 TAKE_RE = re.compile(r"\s*(?:\(|\[)?\s*(?:take|tk\.?|alternate take|alt\.? take)\s*#?\s*\d*[a-z]?\s*(?:\)|\])?\s*$", re.I)
 VARIANT_RE = re.compile(r"\s*(?:[,–—-]|\(|\[)\s*(piano intro|intro|alternate version|false start|studio sequence(?:\s+\d+)?|live(?:\s+at\s+[^)\]]+|\s+version)?|outtake)\s*(?:\)|\])?\s*$", re.I)
 SPOTIFY_ID_RE = re.compile(r"^[A-Za-z0-9]{22}$")
+SPOTIFY_MAX_INLINE_RETRY_AFTER_SECONDS = 120
+
+
+class SpotifyRateLimitError(RuntimeError):
+    """A Spotify 429 that must be deferred rather than retried immediately."""
+    def __init__(self, response: requests.Response, reason: str | None, retry_after: float):
+        self.response = response
+        self.reason = reason
+        self.retry_after = retry_after
+        super().__init__(
+            f"Spotify HTTP 429; reason={reason or 'unspecified'}; "
+            f"retry_after={retry_after:g}s; response={spotify_error_payload(response)}"
+        )
+
+
+def spotify_error_payload(response: requests.Response) -> dict[str, Any]:
+    try:
+        payload = response.json()
+    except (ValueError, requests.exceptions.JSONDecodeError):
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
+def spotify_rate_limit_reason(response: requests.Response) -> str | None:
+    payload = spotify_error_payload(response)
+    error = payload.get("error") if isinstance(payload.get("error"), dict) else {}
+    reason = error.get("reason")
+    return str(reason) if reason else None
 REQUIRED_METADATA = ("title", "artist", "primary_release_title", "earliest_release_year", "composer", "duration_ms", "personnel")
 REQUIRED = REQUIRED_METADATA + ("spotify_track_id",)
 
@@ -313,12 +341,24 @@ def spotify_retry_after(response: requests.Response, fallback: float) -> float:
 
 
 def spotify_api_get(url: str, token: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Authenticated Spotify GET with bounded retries and full Retry-After handling."""
+    """Authenticated Spotify GET with quota-aware 429 handling and bounded retries.
+
+    Spotify's Retry-After is a minimum wait, not a suggested backoff to cap.
+    Short rate limits are retried only after the full delay. Long waits and
+    account-quota blocks are surfaced so the caller can checkpoint and defer.
+    """
     headers = {"Authorization": "Bearer " + token, "User-Agent": UA}
     response = None
     for attempt in range(3):
         response = requests.get(url, params=params, headers=headers, timeout=15)
-        if response.status_code == 429 or response.status_code in (500, 502, 503, 504):
+        if response.status_code == 429:
+            reason = spotify_rate_limit_reason(response)
+            delay = spotify_retry_after(response, 1)
+            if reason == "QUOTA_EXCEEDED" or delay > SPOTIFY_MAX_INLINE_RETRY_AFTER_SECONDS or attempt == 2:
+                raise SpotifyRateLimitError(response, reason, delay)
+            time.sleep(delay)
+            continue
+        if response.status_code in (500, 502, 503, 504):
             if attempt == 2:
                 response.raise_for_status()
             time.sleep(min(5.0, spotify_retry_after(response, 2 ** attempt)))
@@ -413,11 +453,17 @@ def spotify_token() -> str:
     for attempt in range(3):
         response = requests.post("https://accounts.spotify.com/api/token",
             data={"grant_type":"client_credentials"}, auth=(client_id,secret), timeout=15)
-        if response.status_code in (429, 500, 502, 503, 504):
+        if response.status_code == 429:
+            reason = spotify_rate_limit_reason(response)
+            delay = spotify_retry_after(response, 1)
+            if reason == "QUOTA_EXCEEDED" or delay > SPOTIFY_MAX_INLINE_RETRY_AFTER_SECONDS or attempt == 2:
+                raise SpotifyRateLimitError(response, reason, delay)
+            time.sleep(delay)
+            continue
+        if response.status_code in (500, 502, 503, 504):
             if attempt == 2:
                 response.raise_for_status()
-            delay = min(5.0, spotify_retry_after(response, 2 ** attempt))
-            time.sleep(delay)
+            time.sleep(min(5.0, spotify_retry_after(response, 2 ** attempt)))
             continue
         response.raise_for_status()
         break
@@ -430,6 +476,12 @@ def spotify_search_query_tiers(track: dict[str, Any]) -> list[tuple[str, str]]:
     artist = str(track.get("artist") or "").strip()
     album = str(track.get("primary_release_title") or track.get("album_title") or "").strip()
     tiers = []
+    # MusicBrainz supplies recording-level ISRCs. Spotify still documents the
+    # isrc: track-search filter even though returned external_ids are deprecated.
+    for isrc in track.get("isrcs", []) or []:
+        value = str(isrc or "").strip().upper()
+        if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{3}[0-9]{7}", value):
+            tiers.append((f"isrc_{value}", f"isrc:{value}"))
     if title and artist:
         tiers.append(("exact_title_artist", f'track:"{title}" artist:"{artist}"'))
     if title and album:
@@ -470,25 +522,15 @@ def spotify_candidate_identity(track: dict[str, Any], candidate: dict[str, Any])
                              "duration_delta_ms": duration_delta, "album_match": album_ok}
 
 
-def spotify_search_hierarchical(track: dict[str, Any], token: str, max_tiers: int = 4) -> tuple[str | None, dict[str, Any]]:
+def spotify_search_hierarchical(track: dict[str, Any], token: str, max_tiers: int = 6) -> tuple[str | None, dict[str, Any]]:
     """Run increasingly broad Spotify searches, stopping at the first unambiguous tier."""
     headers = {"Authorization": "Bearer " + token, "User-Agent": UA}
     diagnostics = {"strategy": "hierarchical", "queries": [], "status": "no_match"}
     for tier, query in spotify_search_query_tiers(track)[:max_tiers]:
-        response = None
-        for attempt in range(2):
-            response = requests.get("https://api.spotify.com/v1/search",
-                params={"q": query, "type": "track", "limit": 10},
-                headers=headers, timeout=15)
-            if response.status_code == 429 or response.status_code in (500, 502, 503, 504):
-                if attempt == 1:
-                    response.raise_for_status()
-                delay = min(5.0, spotify_retry_after(response, 2 ** attempt))
-                time.sleep(delay)
-                continue
-            response.raise_for_status()
-            break
-        candidates = response.json().get("tracks", {}).get("items", [])
+        payload = spotify_api_get(
+            "https://api.spotify.com/v1/search", token,
+            {"q": query, "type": "track", "limit": 10})
+        candidates = payload.get("tracks", {}).get("items", [])
         ranked = []
         for candidate in candidates:
             accepted, score, evidence = spotify_candidate_identity(track, candidate)

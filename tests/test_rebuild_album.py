@@ -156,6 +156,14 @@ class RebuildAlbumTests(unittest.TestCase):
         self.assertEqual([x[0] for x in tiers],
             ["exact_title_artist","title_album","broad_title_artist","title_only"])
 
+    def test_spotify_search_uses_musicbrainz_isrc_before_title_fallbacks(self):
+        tiers=spotify_search_query_tiers({"title":"Better Git It in Your Soul",
+            "artist":"Charles Mingus","primary_release_title":"Mingus Ah Um",
+            "isrcs":["USSM15900027","invalid","USSM15900027"]})
+        self.assertEqual(tiers[0],("isrc_USSM15900027","isrc:USSM15900027"))
+        self.assertEqual(tiers[1][0],"exact_title_artist")
+        self.assertEqual(len([x for x in tiers if x[0].startswith("isrc_")]),1)
+
     def test_spotify_candidate_requires_artist_title_variant_and_duration(self):
         track={"title":"Autumn Leaves","artist":"Cannonball Adderley",
                "primary_release_title":"Somethin' Else","duration_ms":650000}
@@ -216,6 +224,58 @@ class RebuildAlbumTests(unittest.TestCase):
         self.assertEqual(tracks[0]["spotify_track_id"],"1234567890123456789012")
         self.assertEqual(tracks[1]["spotify_track_id"],"2234567890123456789012")
         self.assertTrue(all(x["sources"][0]["source"]=="Spotify Web API album tracklist" for x in tracks))
+
+    def test_spotify_api_get_honors_full_retry_after_before_retrying(self):
+        from unittest.mock import patch
+        from scripts.rebuild_album import spotify_api_get
+        class Response:
+            status_code=429
+            headers={"Retry-After":"30"}
+            def json(self): return {"error":{"status":429,"message":"rate limited"}}
+            def raise_for_status(self): raise AssertionError("should retry")
+        class Success:
+            status_code=200
+            def json(self): return {"tracks":{"items":[]}}
+            def raise_for_status(self): pass
+        with patch("scripts.rebuild_album.requests.get",side_effect=[Response(),Success()]) as get, \
+             patch("scripts.rebuild_album.time.sleep") as sleep:
+            result=spotify_api_get("https://api.spotify.com/v1/search","token",{"q":"test"})
+        self.assertEqual(result,{"tracks":{"items":[]}})
+        sleep.assert_called_once_with(30.0)
+        self.assertEqual(get.call_count,2)
+
+    def test_spotify_quota_exceeded_is_not_retried(self):
+        from unittest.mock import patch
+        from scripts.rebuild_album import spotify_api_get, SpotifyRateLimitError
+        class Response:
+            status_code=429
+            headers={"Retry-After":"86400"}
+            def json(self): return {"error":{"status":429,"message":"Too many requests","reason":"QUOTA_EXCEEDED"}}
+            def raise_for_status(self): raise AssertionError("quota must be classified before generic raise")
+        with patch("scripts.rebuild_album.requests.get",return_value=Response()) as get, \
+             patch("scripts.rebuild_album.time.sleep") as sleep:
+            with self.assertRaises(SpotifyRateLimitError) as raised:
+                spotify_api_get("https://api.spotify.com/v1/search","token",{"q":"test"})
+        self.assertEqual(raised.exception.reason,"QUOTA_EXCEEDED")
+        self.assertEqual(raised.exception.retry_after,86400.0)
+        get.assert_called_once()
+        sleep.assert_not_called()
+
+    def test_spotify_long_transient_retry_after_is_deferred_without_early_retry(self):
+        from unittest.mock import patch
+        from scripts.rebuild_album import spotify_api_get, SpotifyRateLimitError
+        class Response:
+            status_code=429
+            headers={"Retry-After":"600"}
+            def json(self): return {"error":{"status":429,"message":"rate limited"}}
+        with patch("scripts.rebuild_album.requests.get",return_value=Response()) as get, \
+             patch("scripts.rebuild_album.time.sleep") as sleep:
+            with self.assertRaises(SpotifyRateLimitError) as raised:
+                spotify_api_get("https://api.spotify.com/v1/search","token",{"q":"test"})
+        self.assertIsNone(raised.exception.reason)
+        self.assertEqual(raised.exception.retry_after,600.0)
+        get.assert_called_once()
+        sleep.assert_not_called()
 
     def test_retry_after_numeric_value_is_not_truncated(self):
         class Response:
