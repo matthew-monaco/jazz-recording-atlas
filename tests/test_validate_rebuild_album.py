@@ -1,0 +1,56 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.validate_rebuild_album import validate
+
+
+def sample_report(track):
+    return {
+        "tracks": [track],
+        "release_history": {"bonus_track_candidates": [], "duplicate_candidates": []},
+        "original_track_count": 0,
+    }
+
+
+def sample_track(**updates):
+    track = {
+        "title": "Bird Calls (alternate)",
+        "artist": "Charles Mingus",
+        "primary_release_title": "Mingus Ah Um",
+        "earliest_release_year": "2009",
+        "composer": [{"name": "Charles Mingus"}],
+        "duration_ms": 294000,
+        "personnel": [],
+        "personnel_status": "not_separately_credited",
+        "personnel_note": "No take-specific performer credits were found; no lineup inferred.",
+        "variant": "alternate take",
+        "spotify_track_id": "A" * 22,
+        "recording_mbid": "recording-id",
+        "is_bonus": True,
+        "from_release_label": "50th Anniversary Edition",
+        "first_appearance_year": "2009",
+    }
+    track.update(updates)
+    return track
+
+
+class ValidateUncreditedAlternatePersonnelTests(unittest.TestCase):
+    def test_explicitly_uncredited_alternate_take_can_pass(self):
+        self.assertEqual(validate(sample_report(sample_track())), [])
+
+    def test_missing_personnel_without_explicit_status_still_fails(self):
+        track = sample_track()
+        track.pop("personnel_status")
+        errors = validate(sample_report(track))
+        self.assertTrue(any("missing personnel" in error for error in errors))
+
+    def test_live_recording_cannot_use_alternate_take_exception(self):
+        track = sample_track(variant="live in Seattle")
+        errors = validate(sample_report(track))
+        self.assertTrue(any("missing personnel" in error for error in errors))
+
+
+if __name__ == "__main__":
+    unittest.main()

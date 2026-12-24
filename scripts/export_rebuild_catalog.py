@@ -151,7 +151,12 @@ def validate_report(report: dict[str, Any]) -> list[str]:
         if not composer or composer == "not found yet":
             errors.append(f"{prefix}: missing composer")
         personnel = track.get("personnel")
-        if not personnel or personnel == "not found yet":
+        variant=str(track.get("variant") or "").casefold()
+        explicitly_uncredited=(track.get("is_bonus")
+            and track.get("personnel_status")=="not_separately_credited"
+            and (variant in {"alternate take","undubbed version","breakdown","false start"}
+                 or variant.startswith(("take ","vocal overdub"))))
+        if (not personnel or personnel == "not found yet") and not explicitly_uncredited:
             errors.append(f"{prefix}: missing personnel")
         for role in ("composer", "lyricist", "personnel"):
             people_value = track.get(role) or []
@@ -188,6 +193,8 @@ def normalize_recording(track: dict[str, Any]) -> dict[str, Any]:
         "lyricist": people(track.get("lyricist")),
         "durationMs": int(track.get("duration_ms") or 0),
         "personnel": people(track.get("personnel"), personnel=True),
+        "personnelStatus": track.get("personnel_status") or None,
+        "personnelNote": text(track.get("personnel_note")) or None,
         "recordingDate": text(track.get("recording_date")) or "not found yet",
         "spotifyTrackId": text(track.get("spotify_track_id")),
         "releaseAppearances": appearance_list(track),
@@ -201,7 +208,7 @@ def normalize_recording(track: dict[str, Any]) -> dict[str, Any]:
 
 def merge_recording(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
     for field in ("title", "compositionKey", "variantLabel", "artist", "primaryReleaseTitle",
-                  "earliestReleaseYear", "primaryReleaseDate", "recordingDate", "spotifyTrackId"):
+                  "earliestReleaseYear", "primaryReleaseDate", "recordingDate", "spotifyTrackId", "personnelStatus", "personnelNote"):
         if not existing.get(field) and incoming.get(field):
             existing[field] = incoming[field]
     try:

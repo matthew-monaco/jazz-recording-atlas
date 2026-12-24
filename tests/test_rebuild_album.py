@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.rebuild_album import normalize_song_title, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after, spotify_stage_is_complete
+from scripts.rebuild_album import normalize_song_title, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after, spotify_stage_is_complete, spotify_album_id_for_release, spotify_matching_metadata_gaps, personnel_is_explicitly_uncredited
 
 
 class RebuildAlbumTests(unittest.TestCase):
@@ -16,6 +16,22 @@ class RebuildAlbumTests(unittest.TestCase):
         for expected, source in cases:
             with self.subTest(source=source):
                 self.assertEqual(normalize_song_title(source), (norm(expected), None))
+
+    def test_pinned_spotify_album_sources_override_incidental_musicbrainz_urls(self):
+        release={"relations":[{"url":{"resource":"https://open.spotify.com/album/"+"B"*22}}]}
+        album={"spotify_album_id":"D"*22,"edition_spotify_album_ids":{"edition":"C"*22}}
+        self.assertEqual(spotify_album_id_for_release(release,album,"seed","seed"),"D"*22)
+        self.assertEqual(spotify_album_id_for_release(release,album,"edition","seed"),"C"*22)
+
+    def test_spotify_matching_does_not_require_personnel_metadata(self):
+        missing = [{"field":"personnel"},{"field":"composer"},{"field":"title"}]
+        self.assertEqual(spotify_matching_metadata_gaps(missing), [{"field":"title"}])
+
+    def test_uncredited_alternate_take_is_explicit_not_inferred(self):
+        track={"is_bonus":True,"variant":"alternate take","personnel_status":"not_separately_credited"}
+        self.assertTrue(personnel_is_explicitly_uncredited(track))
+        track["variant"]="live in Juan-les-Pins"
+        self.assertFalse(personnel_is_explicitly_uncredited(track))
 
     def test_rvg_remaster_suffix_after_slash_preserves_alternate_take(self):
         self.assertEqual(

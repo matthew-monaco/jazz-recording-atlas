@@ -63,6 +63,21 @@ def spotify_rate_limit_reason(response: requests.Response) -> str | None:
 REQUIRED_METADATA = ("title", "artist", "primary_release_title", "earliest_release_year", "composer", "duration_ms", "personnel")
 REQUIRED = REQUIRED_METADATA + ("spotify_track_id",)
 
+SPOTIFY_IDENTITY_FIELDS = {"title", "artist", "duration_ms"}
+UNATTRIBUTED_VARIANTS = {"alternate take", "undubbed version", "breakdown", "false start"}
+
+def spotify_matching_metadata_gaps(missing):
+    """Only fields required to identify a Spotify recording can block Spotify lookup."""
+    return [item for item in (missing or []) if item.get("field") in SPOTIFY_IDENTITY_FIELDS]
+
+def personnel_is_explicitly_uncredited(track):
+    variant=str(track.get("variant") or "").casefold()
+    is_variant=(variant in UNATTRIBUTED_VARIANTS or variant.startswith("take ")
+                or variant.startswith("vocal overdub"))
+    return bool(track.get("is_bonus") and is_variant
+                and track.get("personnel_status")=="not_separately_credited")
+
+
 
 def norm(value: str) -> str:
     value = unicodedata.normalize("NFKD", value.casefold())
@@ -652,6 +667,14 @@ def spotify_album_id(release: dict[str, Any]) -> str | None:
     return None
 
 
+def spotify_album_id_for_release(release: dict[str, Any], album: dict[str, Any],
+                               release_id: str, seed_release_id: str) -> str | None:
+    """Prefer pinned Spotify IDs over incidental MusicBrainz URL relationships."""
+    if release_id == seed_release_id:
+        return album.get("spotify_album_id") or spotify_album_id(release)
+    return (album.get("edition_spotify_album_ids") or {}).get(release_id) or spotify_album_id(release)
+
+
 def fetch_spotify_album(album_id: str) -> list[dict[str, Any]]:
     url = f"https://open.spotify.com/embed/album/{album_id}?utm_source=generator&theme=0"
     response = requests.get(url, headers={
@@ -1132,14 +1155,31 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                 if checkpoint:
                     checkpoint.save(report,"person_enrichment",people_cache)
     print(f"[stage:person_enrichment] Complete; {len(report.get('tracks', []))} recordings", flush=True)
+    # Some later-edition alternate takes have no take-specific performer credits
+    # in MusicBrainz or the cited release notes. Leave personnel unset rather than
+    # copying an unverified lineup from the original take; record that decision.
+    for track in report["tracks"]:
+        variant=str(track.get("variant") or "").casefold()
+        uncredited_variant=(variant in UNATTRIBUTED_VARIANTS or variant.startswith("take ")
+                            or variant.startswith("vocal overdub"))
+        if track.get("is_bonus") and uncredited_variant and not track.get("personnel"):
+            track["personnel_status"]="not_separately_credited"
+            track["personnel_note"]="No take-specific performer/instrument credits were found in the consulted release/recording records; personnel deliberately left unassigned."
+            track.setdefault("sources",[]).append({
+                "field":"personnel","source":"MusicBrainz release/recording records",
+                "url":f'https://musicbrainz.org/release/{track.get("bonus_release_id")}',
+                "locator":"No take-specific performer credits found; no lineup inferred"})
+            report["missing"]=[item for item in report.get("missing",[]) if not (
+                item.get("field")=="personnel" and item.get("track")==track.get("title"))]
+        elif track.get("personnel"):
+            track["personnel_status"]="credited"
     if checkpoint:
         checkpoint.save(report, "person_enrichment", people_cache, stage_complete=True)
-    metadata_fields=set(REQUIRED_METADATA)
-    metadata_gaps=[m for m in report["missing"] if m.get("field") in metadata_fields or m.get("field")=="original_track_count"]
+    spotify_identity_gaps=spotify_matching_metadata_gaps(report["missing"])
     if checkpoint and checkpoint.is_stage_complete("spotify_matching") and spotify_stage_is_complete(report):
         print("[checkpoint] Reusing completed Spotify matching stage", flush=True)
     else:
-        if not metadata_gaps and any(not t.get("spotify_track_id") for t in report["tracks"]):
+        if not spotify_identity_gaps and any(not t.get("spotify_track_id") for t in report["tracks"]):
             print("[stage:spotify_matching] Starting album embed and API matching", flush=True)
             if checkpoint:
                 checkpoint.save(report,"spotify_matching",people_cache)
@@ -1155,7 +1195,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                 try:
                     print(f"[stage:spotify_matching] Checking MusicBrainz release embed {release_id}",flush=True)
                     release_obj=release if release_id==release.get("id") else mb.release(release_id)
-                    album_spotify_id=spotify_album_id(release_obj) or (album.get("spotify_album_id") if release_id==release.get("id") else None) or (album.get("edition_spotify_album_ids") or {}).get(release_id)
+                    album_spotify_id=spotify_album_id_for_release(release_obj,album,release_id,release.get("id"))
                     if not album_spotify_id:
                         report["attempts"].append(source_record("MusicBrainz URL relationships","spotify_track_id","no Spotify album URL relationship",f"https://musicbrainz.org/release/{release_id}"))
                         continue
@@ -1205,15 +1245,15 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                 if checkpoint:
                     checkpoint.save(report,"spotify_matching",people_cache)
                 print(f"[stage:spotify_matching] Finished {track.get('title')}: {'matched' if track.get('spotify_track_id') else 'unmatched'}",flush=True)
-        elif metadata_gaps:
-            report["attempts"].append(source_record("Spotify album embed","spotify_track_id","not searched because required metadata is incomplete"))
+        elif spotify_identity_gaps:
+            report["attempts"].append(source_record("Spotify album embed","spotify_track_id","not searched because Spotify identity metadata is incomplete"))
         # Tier 2b: if MusicBrainz relationships and known-release embeds did not
         # resolve every track, search once for the exact Spotify album, then fetch
         # its tracklist in one paginated API request. Keep the existing embed path
         # ahead of this and per-track hierarchical search behind it.
         unresolved_after_embeds = [t for t in report["tracks"] if not t.get("spotify_track_id")]
         spotify_batch_rate_limited = False
-        if unresolved_after_embeds and not metadata_gaps:
+        if unresolved_after_embeds and not spotify_identity_gaps:
             try:
                 token = spotify_token()
                 spotify_album, album_diagnostics = spotify_search_album(
@@ -1243,7 +1283,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
         # Tier 3: Spotify Web API search. This is deliberately lazy: only request
         # an API token after MusicBrainz relations and release embeds failed.
         unresolved_spotify = ([t for t in report["tracks"] if not t.get("spotify_track_id")]
-                              if not metadata_gaps else [])
+                              if not spotify_identity_gaps else [])
         if unresolved_spotify and spotify_batch_rate_limited:
             for track in unresolved_spotify:
                 track["spotify_search"] = {"strategy": "hierarchical", "status": "not_run",
@@ -1288,7 +1328,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                     track["spotify_search"] = {"strategy": "hierarchical", "status": "not_run",
                         "reason": f"Spotify API authentication unavailable: {type(exc).__name__}: {exc}"}
 
-        if not metadata_gaps:
+        if not spotify_identity_gaps:
             for override in album.get("spotify_track_id_overrides",[]):
                 track=next((x for x in report["tracks"] if x.get("recording_mbid")==override.get("recording_mbid")),None)
                 spotify_id=str(override.get("spotify_track_id") or "")
