@@ -94,7 +94,7 @@ def browse_release_group(mb,group_id):
     return all_releases
 
 def is_mix_title(title):
-    return bool(re.search(r"(?:original\s+)?(?:mono|stereo)\s+reference\s+master|5\.[01]\s*mix|stereo\s+mix|mono\s+mix|alternate\s+mix|different\s+mix|pitch[- ]corrected|remaster(?:ed)?)",str(title or ""),re.I))
+    return bool(re.search(r"(?:original\s+)?(?:mono|stereo)\s+reference\s+master|5\.[01]\s*mix|stereo\s+mix|mono\s+mix|alternate\s+mix|different\s+mix|pitch[- ]corrected|remaster(?:ed)?",str(title or ""),re.I))
 
 def earlier_independent_release_appearances(mb,recording_id,album_release_group_id,
                                             original_release_id,edition_date):
