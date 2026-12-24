@@ -148,8 +148,14 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
             variant = "breakdown"
     raw = re.sub(r"\s*[-–—]\s*instrumental\s*$", "", raw, flags=re.I)
     key = norm(raw)
+    # A Love Supreme appears under both "Part I: Acknowledgment" and
+    # "A Love Supreme, Pt. I - Acknowledgement" across editions.
+    key = re.sub(r"^a love supreme pt (?:i|ii|iii|iv|1|2|3|4)\\s+", "", key)
+    key = re.sub(r"^part (?:i|ii|iii|iv|1|2|3|4)\\s+", "", key)
+    key = re.sub(r"^introduction by andre francis$", "introduction", key)
+    key = re.sub(r"\\backnowledgement\\b", "acknowledgment", key)
     key = {"better get hit in your soul": "better git it in your soul"}.get(key, key)
-    key = re.sub(r"\bcolours\b", "colors", key)
+    key = re.sub(r"\\bcolours\\b", "colors", key)
     return key, variant
 
 def duration_compatible(a: int | None, b: int | None, tolerance_ms: int = 2000) -> bool:
@@ -902,12 +908,11 @@ def match_spotify_album_track(track: dict[str, Any], candidates: list[dict[str, 
         difference=abs(int(duration_a)-int(duration_b)) if duration_a is not None and duration_b is not None else None
         position_match=index==position and (difference is None or difference<=60000)
         same_variant=norm(candidate_variant or "")==norm(target_variant or "")
-        # Spotify album embeds sometimes omit "(Live)" from the track title.
-        # The curated release position plus a near-exact duration safely
-        # identifies that live performance without conflating alternate takes.
-        live_position_variant_match=(target_variant=="live" and
-            index==position and difference is not None and difference<=2000)
-        title_ok=candidate_key==target_key and (same_variant or live_position_variant_match)
+        # A pinned edition's exact track position plus a near-exact duration
+        # can resolve different labels for the same recording (e.g. "Breakdown"
+        # versus "Take 6/Breakdown") without matching a different performance.
+        position_variant_match=(index==position and difference is not None and difference<=2000)
+        title_ok=candidate_key==target_key and (same_variant or position_variant_match)
         if not title_ok:
             continue
         candidate_artists=[norm(x.get("name","")) for x in candidate.get("artists",[]) if isinstance(x,dict)]
