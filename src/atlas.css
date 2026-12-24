@@ -153,7 +153,7 @@
 
 /* Final compact layout refinements. */
 .atlas-column-header,.atlas-track-row{
-  grid-template-columns:minmax(230px,2.05fr) minmax(250px,2fr) 54px minmax(135px,1.05fr) minmax(120px,.95fr);
+  grid-template-columns:minmax(230px,2.05fr) minmax(250px,2fr) 54px minmax(135px,1.05fr) minmax(120px,.95fr) minmax(110px,.85fr);
 }
 .atlas-track-heading{gap:0}
 .atlas-track-number{min-width:0;margin-right:.28em}
@@ -165,7 +165,7 @@
 .atlas-personnel-entry .atlas-filter-link{font-size:inherit}
 .atlas-personnel-entry .atlas-instrument-name{display:inline;color:#63736d;font-size:inherit;font-weight:500;text-transform:none;letter-spacing:0;text-align:left}
 @media(max-width:560px){
-  .atlas-column-header,.atlas-track-row{grid-template-columns:minmax(210px,2fr) minmax(230px,1.9fr) 50px minmax(125px,1fr) minmax(110px,.9fr)}
+  .atlas-column-header,.atlas-track-row{grid-template-columns:minmax(210px,2fr) minmax(230px,1.9fr) 50px minmax(125px,1fr) minmax(110px,.9fr) minmax(105px,.85fr)}
   .atlas-track-heading{gap:0}
   .atlas-track-number{min-width:0;margin-right:.28em}
   .atlas-inline-play{padding:3px 6px;font-size:9px}
@@ -203,3 +203,7 @@
 .atlas-artist-album-cell .atlas-album-title-link{
   font-style:italic!important;
 }
+
+
+/* Keep the recording date as its own final catalogue column. */
+.atlas-recording-date-cell{font-variant-numeric:tabular-nums;white-space:nowrap}

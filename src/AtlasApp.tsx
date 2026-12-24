@@ -186,8 +186,8 @@ export default function AtlasApp() {
       <div className="atlas-table-scroll">
         <div className="atlas-table">
           <div className="atlas-column-header" role="row">
-            <div>TRACK NAME</div><div>ARTIST, ALBUM, RECORDING DATE</div><div>DURATION</div>
-            <div>COMPOSER</div><div>LYRICIST</div>
+            <div>TRACK NAME</div><div>ARTIST, ALBUM, RELEASE DATE</div><div>DURATION</div>
+            <div>COMPOSER</div><div>LYRICIST</div><div>RECORDING DATE</div>
           </div>
           {visibleAlbums.map(({ album, visibleTracks }) => (
             <section className="atlas-album" key={album.id}>
@@ -270,6 +270,11 @@ export default function AtlasApp() {
                         {peopleList(recording.lyricist).length ? peopleList(recording.lyricist).map((person, i) => <span className="atlas-credit-person" key={person.name + "-" + i}>
                           {i > 0 && ", "}<FilterLink label={formatPerson(person)} kind="lyricist" value={person.name} onFilter={setFilter} /></span>)
                           : <span className="atlas-muted">—</span>}
+                      </div>
+                      <div className="atlas-table-cell atlas-recording-date-cell">
+                        {recording.recordingDate && recording.recordingDate !== "not found yet"
+                          ? recording.recordingDate
+                          : <span className="atlas-muted">not found yet</span>}
                       </div>
 
                     </div>
