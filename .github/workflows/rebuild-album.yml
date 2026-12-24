@@ -157,7 +157,9 @@ jobs:
         if: success() && steps.request.outputs.publish_to_site == 'true' && steps.request.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          ALBUM_ID: ${{ steps.request.outputs.album_id }}
           RESEARCH_RUN_ID: ${{ github.run_id }}
+          AUTO_ADVANCE: ${{ steps.request.outputs.auto_advance }}
         run: |
           python - <<'PY'
           import json, os
@@ -171,7 +173,7 @@ jobs:
           if not marker.get("publish_to_site"):
               raise SystemExit("Pending-publication marker does not request a site deployment.")
           PY
-          gh workflow run deploy.yml --ref main
+          gh workflow run deploy.yml --ref main -f album_id="$ALBUM_ID" -f research_run_id="$RESEARCH_RUN_ID" -f auto_advance="$AUTO_ADVANCE"
       - name: Preserve failed album evidence and dispatch the next queued album
         if: failure() && steps.request.outputs.skip != 'true' && steps.request.outputs.album_id != ''
         env:
