@@ -543,6 +543,10 @@ def spotify_api_get(url: str, token: str, params: dict[str, Any] | None = None) 
     response = None
     for attempt in range(3):
         response = requests.get(url, params=params, headers=headers, timeout=15)
+        if response.status_code == 403 and attempt == 0:
+            print(f"[Spotify] HTTP 403 for {url}; one short retry before falling back", flush=True)
+            time.sleep(1)
+            continue
         if response.status_code == 429:
             reason = spotify_rate_limit_reason(response)
             delay = spotify_retry_after(response, 1)
@@ -892,11 +896,22 @@ def spotify_album_id_for_release(release: dict[str, Any], album: dict[str, Any],
 
 def fetch_spotify_album(album_id: str) -> list[dict[str, Any]]:
     url = f"https://open.spotify.com/embed/album/{album_id}?utm_source=generator&theme=0"
-    response = requests.get(url, headers={
-        "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
-        "Accept":"text/html,application/xhtml+xml,*/*",
-    }, timeout=35)
-    response.raise_for_status()
+    response = None
+    for attempt in range(2):
+        response = requests.get(url, headers={
+            "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
+            "Accept":"text/html,application/xhtml+xml,*/*",
+        }, timeout=15)
+        if response.status_code == 403 and attempt == 0:
+            time.sleep(1)
+            continue
+        if response.status_code in (500, 502, 503, 504) and attempt == 0:
+            time.sleep(1)
+            continue
+        response.raise_for_status()
+        break
+    if response is None:
+        raise RuntimeError("Spotify album embed request returned no response")
     parser = ScriptParser()
     parser.feed(response.text)
     found = {}
