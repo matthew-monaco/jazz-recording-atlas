@@ -17,6 +17,16 @@ class RebuildAlbumTests(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertEqual(normalize_song_title(source), (norm(expected), None))
 
+    def test_spotify_matching_does_not_require_personnel_metadata(self):
+        missing = [{"field":"personnel"},{"field":"composer"},{"field":"title"}]
+        self.assertEqual(spotify_matching_metadata_gaps(missing), [{"field":"title"}])
+
+    def test_uncredited_alternate_take_is_explicit_not_inferred(self):
+        track={"is_bonus":True,"variant":"alternate take","personnel_status":"not_separately_credited"}
+        self.assertTrue(personnel_is_explicitly_uncredited(track))
+        track["variant"]="live in Juan-les-Pins"
+        self.assertFalse(personnel_is_explicitly_uncredited(track))
+
     def test_rvg_remaster_suffix_after_slash_preserves_alternate_take(self):
         self.assertEqual(
             normalize_song_title("Totem Pole - Alternate Take / Remastered 1999/Rudy Van Gelder Edition"),
