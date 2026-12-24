@@ -6,11 +6,13 @@
     "musicbrainz_release_group_id": "24d2fedc-7976-3b88-bb91-b49a05f26e55",
     "musicbrainz_release_id": "f2e6c9fa-32ac-4981-add6-fd219e816a9a",
     "expected_original_tracks": 5,
-    "notes": "Original Blue Note BLP 4157 programme; five tracks. Seed release is a five-track Blue Note issue in the same release group; confirm original US mono/stereo issue and keep later bonus track versions separate.",
+    "notes": "Original Blue Note BLP 4157 programme; five tracks. Seed release is a five-track Blue Note issue in the same release group; confirm original US mono/stereo issue and keep later bonus track versions separate. Use the verified Spotify Rudy Van Gelder Edition embed for the five original studio performances; the sixth track is an alternate take and is not part of the original programme.",
     "source_urls": [
       "https://musicbrainz.org/release-group/24d2fedc-7976-3b88-bb91-b49a05f26e55",
-      "https://musicbrainz.org/release/f2e6c9fa-32ac-4981-add6-fd219e816a9a"
-    ]
+      "https://musicbrainz.org/release/f2e6c9fa-32ac-4981-add6-fd219e816a9a",
+      "https://open.spotify.com/album/1n1trPeeY9Q5H4eLbbHHRg"
+    ],
+    "spotify_album_id": "1n1trPeeY9Q5H4eLbbHHRg"
   },
   "musicbrainz_release_id": "f2e6c9fa-32ac-4981-add6-fd219e816a9a",
   "original_release": {
@@ -20,7 +22,7 @@
     "artist": "Lee Morgan",
     "release_group_id": "24d2fedc-7976-3b88-bb91-b49a05f26e55"
   },
-  "research_started": "2026-12-24T00:03:25.200105+00:00",
+  "research_started": "2026-12-24T00:40:19.664478+00:00",
   "tracks": [
     {
       "title": "The Sidewinder",
@@ -1689,12 +1691,12 @@
       "note": "Set GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX to enable one 60-second query per missing field."
     },
     {
-      "source": "MusicBrainz URL relationships",
+      "source": "Spotify album embed",
       "field": "spotify_track_id",
-      "outcome": "no Spotify album URL relationship",
-      "url": "https://musicbrainz.org/release/f2e6c9fa-32ac-4981-add6-fd219e816a9a",
-      "note": null,
-      "checked_at": "2026-12-24T00:03:48.256597+00:00"
+      "outcome": "album embed retrieved",
+      "url": "https://open.spotify.com/album/1n1trPeeY9Q5H4eLbbHHRg",
+      "note": "6 embedded tracks from MusicBrainz release f2e6c9fa-32ac-4981-add6-fd219e816a9a",
+      "checked_at": "2026-12-24T00:40:32.813284+00:00"
     },
     {
       "source": "MusicBrainz URL relationships",
@@ -1702,7 +1704,7 @@
       "outcome": "no Spotify album URL relationship",
       "url": "https://musicbrainz.org/release/9215868b-5756-4ba7-b9e5-29302e1fe25e",
       "note": null,
-      "checked_at": "2026-12-24T00:03:49.676698+00:00"
+      "checked_at": "2026-12-24T00:40:33.388186+00:00"
     },
     {
       "source": "MusicBrainz URL relationships",
@@ -1710,7 +1712,7 @@
       "outcome": "no Spotify album URL relationship",
       "url": "https://musicbrainz.org/release/4c52752f-b6df-4456-aac8-b63a15023390",
       "note": null,
-      "checked_at": "2026-12-24T00:03:51.398081+00:00"
+      "checked_at": "2026-12-24T00:40:36.523145+00:00"
     },
     {
       "source": "MusicBrainz URL relationships",
@@ -1718,15 +1720,15 @@
       "outcome": "no Spotify album URL relationship",
       "url": "https://musicbrainz.org/release/6b09dbc1-b4be-4fb9-9996-886b32852a19",
       "note": null,
-      "checked_at": "2026-12-24T00:03:54.275459+00:00"
+      "checked_at": "2026-12-24T00:40:37.945202+00:00"
     },
     {
       "source": "Spotify Web API album lookup",
       "field": "spotify_track_id",
       "outcome": "rate_limited",
       "url": "https://api.spotify.com/v1/search",
-      "note": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.spotify.com/v1/search?q=album%3A%22The+Sidewinder%22+artist%3A%22Lee+Morgan%22&type=album&limit=10",
-      "checked_at": "2026-12-24T00:04:04.797716+00:00"
+      "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=11373s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
+      "checked_at": "2026-12-24T00:40:38.135930+00:00"
     }
   ],
   "missing": [
@@ -1769,5 +1771,5 @@
   },
   "google_leads": [],
   "publication_ready": false,
-  "research_finished": "2026-12-24T00:04:04.797763+00:00"
+  "research_finished": "2026-12-24T00:40:38.135981+00:00"
 }
