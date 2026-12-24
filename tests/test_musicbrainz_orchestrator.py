@@ -46,10 +46,13 @@ class OrchestratorCliTests(unittest.TestCase):
    recmap=csvfile("recmap.csv",["recording_mbid","canonical_recording_mbid","canonical_release_mbid"],[{"recording_mbid":rec,"canonical_recording_mbid":canon,"canonical_release_mbid":rid}])
    release=p/"release.jsonl"
    release.write_text(json.dumps({"id":rid,"title":"Album","release-group":{"id":rg,"title":"Album"},
-    "media":[{"position":1,"track-count":1,"tracks":[{"id":"track-1","position":1,"title":"Tune","recording":{"id":rec,"title":"Tune","length":120000}}]}]})+"\n")
+    "media":[{"position":1,"track-count":1,"tracks":[{"id":"track-1","position":1,"title":"Tune","recording":{"id":rec,"title":"Tune","length":120000}}]}]})+"
+")
    workdump=p/"work.jsonl"; artistdump=p/"artist.jsonl"
-   workdump.write_text(json.dumps({"id":"work-1","title":"Tune","relations":[{"type":"composer","target-type":"artist","direction":"backward","artist":{"id":"artist-1","name":"Composer"}}]})+"\n")
-   artistdump.write_text(json.dumps({"id":"artist-1","name":"Composer"})+"\n")
+   workdump.write_text(json.dumps({"id":"work-1","title":"Tune","relations":[{"type":"composer","target-type":"artist","direction":"backward","artist":{"id":"artist-1","name":"Composer"}}]})+"
+")
+   artistdump.write_text(json.dumps({"id":"artist-1","name":"Composer"})+"
+")
    pgrel=csvfile("pgrel.csv",["release_mbid","title","release_group_mbid","date","country_id","status_id","barcode","track_count"],
     [{"release_mbid":rid,"title":"Album","release_group_mbid":rg,"date":"1959","track_count":1}])
    pgtrk=csvfile("pgtrk.csv",["release_mbid","medium_position","format_id","medium_title","medium_track_count","track_position","printed_track_number","track_title","track_mbid","recording_mbid","recording_title","recording_length_ms"],
@@ -61,17 +64,21 @@ class OrchestratorCliTests(unittest.TestCase):
    self.assertEqual(first["stages"]["canonical_index"],"rebuilt")
    self.assertEqual(first["postgresql_crosscheck"]["matched"],1)
    album=json.loads(Path(first["final_album_review_file"]).read_text().splitlines()[0])
-   self.assertEqual(album["review_unit"],"album_family")\n   self.assertEqual(album["edition_count"],1)\n   self.assertEqual(album["editions"][0]["release_mbid"],rid)
+   self.assertEqual(album["review_unit"],"album_family")
+   self.assertEqual(album["edition_count"],1)
+   self.assertEqual(album["editions"][0]["release_mbid"],rid)
    self.assertEqual(album["postgresql_crosscheck"]["status"],"matched")
    second=run(args)
    self.assertTrue(all(v=="reused" for v in second["stages"].values()))
-   artistdump.write_text(json.dumps({"id":"artist-1","name":"Composer Revised"})+"\n")
+   artistdump.write_text(json.dumps({"id":"artist-1","name":"Composer Revised"})+"
+")
    third=run(args)
    self.assertEqual(third["stages"]["canonical_index"],"reused")
    self.assertEqual(third["stages"]["entity_graph"],"rebuilt")
    self.assertEqual(third["stages"]["release_bundles"],"reused")
    self.assertEqual(third["stages"]["album_enrichment"],"rebuilt")
    self.assertEqual(third["stages"]["postgresql_stage"],"reused")
-   self.assertEqual(third["stages"]["postgresql_parity_audit"],"reused")\n   self.assertEqual(third["stages"]["album_families"],"reused")
+   self.assertEqual(third["stages"]["postgresql_parity_audit"],"reused")
+   self.assertEqual(third["stages"]["album_families"],"reused")
 
 if __name__=="__main__":unittest.main()
