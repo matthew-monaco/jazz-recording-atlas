@@ -1709,6 +1709,12 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
             track["lyricist_status"]="credited"
         else:
             track["lyricist_status"]=lyricist_overrides.get(norm(track.get("title","")),"unknown")
+            if track["lyricist_status"] in {"instrumental","no_lyrics","no_lyricist","not_applicable","confirmed_none"}:
+                track.setdefault("sources",[]).append({
+                    "field":"lyricist_status","source":"Curated track-content review",
+                    "url":album.get("lyricist_status_source_url") or album.get("official_metadata_url"),
+                    "locator":"Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
+                })
             if track["lyricist_status"]=="unknown" and not any(
                 item.get("field")=="lyricist_status" and norm(item.get("track",""))==norm(track.get("title",""))
                 for item in report["missing"]):
