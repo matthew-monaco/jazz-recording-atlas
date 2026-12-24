@@ -1277,7 +1277,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
         # Tier 3: Spotify Web API search. This is deliberately lazy: only request
         # an API token after MusicBrainz relations and release embeds failed.
         unresolved_spotify = ([t for t in report["tracks"] if not t.get("spotify_track_id")]
-                              if not metadata_gaps else [])
+                              if not spotify_identity_gaps else [])
         if unresolved_spotify and spotify_batch_rate_limited:
             for track in unresolved_spotify:
                 track["spotify_search"] = {"strategy": "hierarchical", "status": "not_run",
