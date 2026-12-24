@@ -73,8 +73,24 @@ def norm(value: str) -> str:
 def normalize_song_title(title: str) -> tuple[str, str | None]:
     """Return composition lookup key and preserved version/arrangement qualifier."""
     raw = title.strip()
-    raw = re.sub(r"\s*[-–—]\s*remaster(?:ed)?\s*\d{4}\s*/\s*rudy van gelder edition\s*$", "", raw, flags=re.I)
-    raw = re.sub(r"\s*(?:\(|\[)?(?:5\.0 mix|5\.1 mix|stereo mix|mono mix|pitch-corrected|previously unreleased|remaster(?:ed)?|\d{4} remaster(?:ed)?)(?:\)|\])?\s*$","",raw,flags=re.I)
+    # Spotify often appends edition/mastering metadata to the composition title.
+    # Remove only known terminal production labels; keep musical identity labels
+    # such as live, alternate take, take number, instrumental and intro intact.
+    suffix_patterns = (
+        r"\s*[-–—]\s*remaster(?:ed)?\s*\d{4}\s*/\s*rudy van gelder edition\s*$",
+        r"\s*(?:[-–—:]\s*)?(?:\(|\[)?\s*(?:\d{4}\s+)?(?:digital\s+)?remaster(?:ed)?(?:\s+\d{4})?\s*(?:\)|\])?\s*$",
+        r"\s*[-–—:]\s*(?:\d{4}\s+)?(?:mono|stereo)\s+(?:mix|master)\s*$",
+        r"\s*\((?:deluxe|expanded|anniversary|legacy)\s+edition\)\s*$",
+        r"\s*[-–—:]\s*(?:5\.0|5\.1)\s+mix\s*$",
+        r"\s*\((?:pitch-corrected|previously unreleased)\)\s*$",
+    )
+    changed = True
+    while changed:
+        changed = False
+        for pattern in suffix_patterns:
+            cleaned = re.sub(pattern, "", raw, flags=re.I)
+            if cleaned != raw:
+                raw, changed = cleaned.strip(), True
     variant = None
     match = TAKE_RE.search(raw)
     if match:
@@ -1225,7 +1241,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                 token = spotify_token()
                 for track in unresolved_spotify:
                     try:
-                        spotify_id, diagnostics = spotify_search_hierarchical(track, token, max_tiers=2)
+                        spotify_id, diagnostics = spotify_search_hierarchical(track, token, max_tiers=6)
                         track["spotify_search"] = diagnostics
                         report["attempts"].append(source_record(
                             "Spotify Web API search", "spotify_track_id",
