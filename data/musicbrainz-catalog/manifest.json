@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-24T17:40:56.426413+00:00",
+  "fetched_at": "2026-12-24T17:47:28.514459+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,10 +14,10 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 176,
-  "fetched_count": 24,
-  "reused_count": 152,
-  "release_count": 176,
+  "seed_release_count": 192,
+  "fetched_count": 16,
+  "reused_count": 176,
+  "release_count": 192,
   "releases": [
     {
       "release_mbid": "0008f765-032b-46cd-ab69-2220edab1837",
@@ -162,7 +162,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c24d2f2fdcadd860b96749e83c48e2192ddf918f06807fcaa752e6ade28905eb",
       "response_path": "releases/05343c29-ab6e-42ac-8cf4-8a15956054a1.json",
       "musicbrainz_title": "DB III",
@@ -263,7 +263,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a84cc9453b36c25835fa6759c379d52097b1bd1a8647695b5c157463da8b9ada",
       "response_path": "releases/06d5917b-6972-44fc-99a7-b1e8da02a3c3.json",
       "musicbrainz_title": "Guitarra Galáctica",
@@ -394,7 +394,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d9fd0d73b815b9a41bbcd90626555a88522d63936f74945d22ce48d61f6cb064",
       "response_path": "releases/0c015c5d-17f1-4b4c-a0c4-ccb4b17eb184.json",
       "musicbrainz_title": "Free Spirit",
@@ -535,7 +535,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "922e40cc252daee005e6b7d46d5e36c086fbf0fc6f27d1d22dcbfaee99a28d7f",
       "response_path": "releases/0f8d80c5-f851-4ec8-b294-364f561970c5.json",
       "musicbrainz_title": "Vanessa",
@@ -838,7 +838,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "380cb1f8f404a6183afac37f538b574b1d238f1bbcfe8ed4da4daf09805dfffe",
       "response_path": "releases/1fb58a29-a3ac-48e1-8d5e-4e1fa3655fe2.json",
       "musicbrainz_title": "Infinite",
@@ -849,6 +849,36 @@
       "media_count": 1,
       "observed_track_count": 5,
       "expected_track_count": 5
+    },
+    {
+      "release_mbid": "2668fb8e-36c9-494e-8e63-1a9b4a258708",
+      "album_title": "The Gadd Gang",
+      "artist": "",
+      "seed_release_year": "1986",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2668fb8e-36c9-494e-8e63-1a9b4a258708",
+      "discovery": {
+        "release_group_mbid": "e476848e-6670-48a4-9795-56d09d4684ef",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ad59a1a4438dbb742d863c76de37e10707c083342a2b5e1ae6705f3a7ff526e7",
+      "response_path": "releases/2668fb8e-36c9-494e-8e63-1a9b4a258708.json",
+      "musicbrainz_title": "The Gadd Gang",
+      "musicbrainz_date": "1986",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "XE",
+      "release_group_mbid": "e476848e-6670-48a4-9795-56d09d4684ef",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
     },
     {
       "release_mbid": "2671da88-8051-4f34-9745-8548a3aab125",
@@ -940,6 +970,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "27e20fc5-ee46-43b6-afbd-ea7a78bc7217",
+      "album_title": "All Good Things",
+      "artist": "",
+      "seed_release_year": "1992",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/27e20fc5-ee46-43b6-afbd-ea7a78bc7217",
+      "discovery": {
+        "release_group_mbid": "20e21dd8-31ed-4dd2-8d82-58495993048a",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "edc06dddb1a646272e5d614e6cc37b0d1244dd2472413c83d5c2b03cf3e2f9bd",
+      "response_path": "releases/27e20fc5-ee46-43b6-afbd-ea7a78bc7217.json",
+      "musicbrainz_title": "All Good Things",
+      "musicbrainz_date": "1992",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "20e21dd8-31ed-4dd2-8d82-58495993048a",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "29ad0ae2-60af-477f-8319-19ff70707ab1",
       "album_title": "PDX Soul",
       "artist": "",
@@ -957,7 +1017,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b925181a1ccb86a5220970bfade7d9beb8f9021b083a278d245f82d64177e178",
       "response_path": "releases/29ad0ae2-60af-477f-8319-19ff70707ab1.json",
       "musicbrainz_title": "PDX Soul",
@@ -1025,7 +1085,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f473c7782a15c4219a4dfd147d8b9d0167c11cbd57e7e8cf097babf1af08f3dd",
       "response_path": "releases/2b11262c-a094-43a0-9248-8037252ecac6.json",
       "musicbrainz_title": "More Than Yesterday",
@@ -1304,7 +1364,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0839e552c209782d38b92475ed9075a37871d91d9ef3638d386e9d2948374642",
       "response_path": "releases/38796b8b-5d2b-4b68-8405-4ca9498bc5ea.json",
       "musicbrainz_title": "The Best of Pieces of a Dream",
@@ -1676,7 +1736,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d29c04b5bc8f8ffae253f7553b8c14a41eedf335995de89d19152bc2889f8aaa",
       "response_path": "releases/4945df4c-74b7-405a-9980-189177599a77.json",
       "musicbrainz_title": "For Beginners",
@@ -2466,7 +2526,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "8bf9e970f3bcac68b86ce70b5e4f37c1792b5f150f4b70a2f2359c1ce7db0c8b",
       "response_path": "releases/65d77aa3-b115-4555-bf57-76ef9c527f98.json",
       "musicbrainz_title": "André Heller Poetic Sound - Music for Lovers and Loosers",
@@ -2477,6 +2537,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "65dbcaeb-1c1c-4c6e-b4ba-eb91dc64f06f",
+      "album_title": "Straight Ahead... Ride for Tone!",
+      "artist": "",
+      "seed_release_year": "2007",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/65dbcaeb-1c1c-4c6e-b4ba-eb91dc64f06f",
+      "discovery": {
+        "release_group_mbid": "a5213de9-369e-4946-b2b6-dfdb26f308d6",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e2f46c0f90cb1b6dbb59ac9625a983a347f6d0aa6b4aabbf3a2e1a3871774c60",
+      "response_path": "releases/65dbcaeb-1c1c-4c6e-b4ba-eb91dc64f06f.json",
+      "musicbrainz_title": "Straight Ahead... Ride for Tone!",
+      "musicbrainz_date": "2007",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "a5213de9-369e-4946-b2b6-dfdb26f308d6",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
     },
     {
       "release_mbid": "6892d1c5-6953-46d0-8a46-20574183d1c1",
@@ -2496,7 +2586,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b116b99b28dc519791a79c4fe2ed5582d81753efe31e3f9dacdd55aa4843accd",
       "response_path": "releases/6892d1c5-6953-46d0-8a46-20574183d1c1.json",
       "musicbrainz_title": "Great Symbolisms",
@@ -2600,7 +2690,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f861becb44083e79e57e3a3421436b26277fe460e9af2018bf12fc412fd3a3e6",
       "response_path": "releases/6bc36ff4-8b42-439e-a2e0-0d84633ccb67.json",
       "musicbrainz_title": "4 + 20",
@@ -2862,6 +2952,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "79ba1f29-adf0-4792-b2de-f3897dfc1e02",
+      "album_title": "Free Flight: The Ron Mathewson Tapes Vol. 3",
+      "artist": "",
+      "seed_release_year": "2020-05-29",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/79ba1f29-adf0-4792-b2de-f3897dfc1e02",
+      "discovery": {
+        "release_group_mbid": "8d9b4f2f-883a-432f-9ce0-ed2247e7a584",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d71fd2419508004a6544768a57bc50d22cfd94bcfea79d881945734f5590f889",
+      "response_path": "releases/79ba1f29-adf0-4792-b2de-f3897dfc1e02.json",
+      "musicbrainz_title": "Free Flight: The Ron Mathewson Tapes Vol. 3",
+      "musicbrainz_date": "2020-05-29",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "8d9b4f2f-883a-432f-9ce0-ed2247e7a584",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "7ae29d51-4bb5-41e3-8a29-d66b85118187",
       "album_title": "Please Refrain From Fronting",
       "artist": "",
@@ -2879,7 +2999,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "67d7b3dd8762d9666a2bdc1c306bd62e6ee07a4dbe4adfb279935c8216967375",
       "response_path": "releases/7ae29d51-4bb5-41e3-8a29-d66b85118187.json",
       "musicbrainz_title": "Please Refrain From Fronting",
@@ -3086,6 +3206,36 @@
       "expected_track_count": 21
     },
     {
+      "release_mbid": "8291ae64-7e85-4191-abdd-9b15d198845f",
+      "album_title": "Stories - Lands, Men & Goods",
+      "artist": "",
+      "seed_release_year": "2017",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8291ae64-7e85-4191-abdd-9b15d198845f",
+      "discovery": {
+        "release_group_mbid": "6f36d2cc-3c85-437b-9578-a203a7a23c28",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8cc71d67fe00b05e53a5981c8b572bea6c5beae8d49de01476be1840d3288ff3",
+      "response_path": "releases/8291ae64-7e85-4191-abdd-9b15d198845f.json",
+      "musicbrainz_title": "Stories - Lands, Men & Goods",
+      "musicbrainz_date": "2017",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "IT",
+      "release_group_mbid": "6f36d2cc-3c85-437b-9578-a203a7a23c28",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "84344007-833b-4a2d-addd-c1003c947812",
       "album_title": "Odyssey of the Oblong Square",
       "artist": "",
@@ -3103,7 +3253,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a91d06155d477a9c285e0f6c46fad8ced8fa959aded7109d2909e71990f20f71",
       "response_path": "releases/84344007-833b-4a2d-addd-c1003c947812.json",
       "musicbrainz_title": "Odyssey of the Oblong Square",
@@ -3193,7 +3343,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5f024c6b0b4cfbbddf1ea13336ad0ecbae8a2dfbd5756c3a8cc918b9f49e865f",
       "response_path": "releases/88cf9ad8-b8f7-4646-8e04-d6489c31d385.json",
       "musicbrainz_title": "Don’t Cry for No Hipster",
@@ -3373,7 +3523,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b327b1919ec2eefc45f239e69ce03a23c02ae81c18f16f2a99f5e25fe46ddff3",
       "response_path": "releases/8f51db5c-5d25-47d4-b445-ba9176b3bb3e.json",
       "musicbrainz_title": "Chapter Two: Hasta Siempre",
@@ -3411,6 +3561,66 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "CA",
       "release_group_mbid": "1f9ce3b6-2e2a-4de2-94eb-157662568bd8",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
+      "release_mbid": "90522a19-e858-44a9-aaef-a706abaf4d50",
+      "album_title": "Twin Danger",
+      "artist": "",
+      "seed_release_year": "2015-06-25",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/90522a19-e858-44a9-aaef-a706abaf4d50",
+      "discovery": {
+        "release_group_mbid": "684faa3d-8cea-495b-8dd4-a668fdcdc95c",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9cc58abd4d07af520386e0e6df7914f0b3189d8080c327d61dbdac2c29d78ee4",
+      "response_path": "releases/90522a19-e858-44a9-aaef-a706abaf4d50.json",
+      "musicbrainz_title": "Twin Danger",
+      "musicbrainz_date": "2015-06-25",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "684faa3d-8cea-495b-8dd4-a668fdcdc95c",
+      "media_count": 1,
+      "observed_track_count": 13,
+      "expected_track_count": 13
+    },
+    {
+      "release_mbid": "9158088e-6b7b-4a44-b2be-eb70ee134e94",
+      "album_title": "Fresh",
+      "artist": "",
+      "seed_release_year": "2014-09-12",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/9158088e-6b7b-4a44-b2be-eb70ee134e94",
+      "discovery": {
+        "release_group_mbid": "ceba3cb2-a244-48ba-940a-674bc9301eb5",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9935bcda45dcc64c8cc78ba73721a33ee27b306d998663accc217ac9bdd36759",
+      "response_path": "releases/9158088e-6b7b-4a44-b2be-eb70ee134e94.json",
+      "musicbrainz_title": "Fresh",
+      "musicbrainz_date": "2014-09-12",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "XE",
+      "release_group_mbid": "ceba3cb2-a244-48ba-940a-674bc9301eb5",
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
@@ -3457,6 +3667,66 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "97dc4df2-6978-4a44-97fd-ef4c85688a8f",
+      "album_title": "NO SMOKING",
+      "artist": "",
+      "seed_release_year": "1978",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/97dc4df2-6978-4a44-97fd-ef4c85688a8f",
+      "discovery": {
+        "release_group_mbid": "2c6abb09-865c-44db-b036-61bc512128d4",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "973873d26f945833c303efcb64b9fa1ad63fc936f627a9a64e3579e0b266f721",
+      "response_path": "releases/97dc4df2-6978-4a44-97fd-ef4c85688a8f.json",
+      "musicbrainz_title": "NO SMOKING",
+      "musicbrainz_date": "1978",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "JP",
+      "release_group_mbid": "2c6abb09-865c-44db-b036-61bc512128d4",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
+      "release_mbid": "97e764dd-af4e-46b4-afbb-5e4aec2beb79",
+      "album_title": "Resilience",
+      "artist": "",
+      "seed_release_year": "2015",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/97e764dd-af4e-46b4-afbb-5e4aec2beb79",
+      "discovery": {
+        "release_group_mbid": "29b460c6-f2fd-4bd6-8f56-098f06d39db3",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d4a54e12b205f9927aff8c3abc42510f5de14b9914db4d1da73592810d15c2eb",
+      "response_path": "releases/97e764dd-af4e-46b4-afbb-5e4aec2beb79.json",
+      "musicbrainz_title": "Resilience",
+      "musicbrainz_date": "2015",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "29b460c6-f2fd-4bd6-8f56-098f06d39db3",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "993d1d88-e991-4666-9d34-82f6a8def514",
       "album_title": "Green Tea & Crocodiles",
       "artist": "",
@@ -3474,7 +3744,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "de49b2970b313d17faf59378c80aaf5dcbaa98e5962481942b9a801472c292ce",
       "response_path": "releases/993d1d88-e991-4666-9d34-82f6a8def514.json",
       "musicbrainz_title": "Green Tea & Crocodiles",
@@ -3717,7 +3987,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "855a9f3a0f6febe6c3504ec4bae2f1ae60cba27189f10b3383cbb0da9e015635",
       "response_path": "releases/a3429008-9cd4-4395-8cdc-5642a53ed0cc.json",
       "musicbrainz_title": "Delicious Jazz, Volume 1: As You Like It",
@@ -3875,6 +4145,36 @@
       "expected_track_count": 5
     },
     {
+      "release_mbid": "aff74ba8-4163-4072-88b5-b3c4196723ac",
+      "album_title": "DUALITY: Particles & Waves",
+      "artist": "",
+      "seed_release_year": "2017-07-21",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/aff74ba8-4163-4072-88b5-b3c4196723ac",
+      "discovery": {
+        "release_group_mbid": "d7b3b3ce-232a-4e44-89df-0eb9aa873564",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0340621faae8a5f51fe7d0e3d12679132853229ada57a402c147dfe51b809da2",
+      "response_path": "releases/aff74ba8-4163-4072-88b5-b3c4196723ac.json",
+      "musicbrainz_title": "DUALITY: Particles & Waves",
+      "musicbrainz_date": "2017-07-21",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "XW",
+      "release_group_mbid": "d7b3b3ce-232a-4e44-89df-0eb9aa873564",
+      "media_count": 1,
+      "observed_track_count": 15,
+      "expected_track_count": 15
+    },
+    {
       "release_mbid": "b067252e-7f2d-4ed6-a628-27fa873b1bfe",
       "album_title": "Finger Poppin'",
       "artist": "Horace Silver Quintet",
@@ -3928,7 +4228,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "322e3e9353386fcb060514d09909804b60448bd0ddbfd7a48b96fc510b7698ed",
       "response_path": "releases/b0c5330e-ea70-4c10-b4cc-f8789b5ef22a.json",
       "musicbrainz_title": "Kiwi",
@@ -3969,6 +4269,36 @@
       "media_count": 1,
       "observed_track_count": 14,
       "expected_track_count": 14
+    },
+    {
+      "release_mbid": "b1d36eb8-a0c1-4b4d-bfbc-f98934e0b3c7",
+      "album_title": "One Life Left",
+      "artist": "",
+      "seed_release_year": "2012-03-29",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b1d36eb8-a0c1-4b4d-bfbc-f98934e0b3c7",
+      "discovery": {
+        "release_group_mbid": "33ebede7-c1ef-494a-86f5-aea2443d37ae",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e340f33ae118875314d97d1e29ec839df4210832cd8252777367a39514807355",
+      "response_path": "releases/b1d36eb8-a0c1-4b4d-bfbc-f98934e0b3c7.json",
+      "musicbrainz_title": "One Life Left",
+      "musicbrainz_date": "2012-03-29",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "RO",
+      "release_group_mbid": "33ebede7-c1ef-494a-86f5-aea2443d37ae",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "b5697d5a-762a-407b-8211-4f2dfd562f8e",
@@ -4018,7 +4348,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "434dd19165744d8ff719c84a7dbde636233042b6544c8654306c74d80b4278e7",
       "response_path": "releases/b70312ca-087d-4147-9128-d4630fa12295.json",
       "musicbrainz_title": "Being The Point",
@@ -4215,6 +4545,36 @@
       "expected_track_count": 5
     },
     {
+      "release_mbid": "bc819c6b-d517-4d2a-a4d1-0c9051f64bd1",
+      "album_title": "Duets",
+      "artist": "",
+      "seed_release_year": "2015-03-22",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/bc819c6b-d517-4d2a-a4d1-0c9051f64bd1",
+      "discovery": {
+        "release_group_mbid": "415453fc-81a0-4763-be2c-f14588db8152",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3480a0ed09558e433e2b44322b54d8800d72c87606ddc3ea31afdf4e582ac534",
+      "response_path": "releases/bc819c6b-d517-4d2a-a4d1-0c9051f64bd1.json",
+      "musicbrainz_title": "Duets",
+      "musicbrainz_date": "2015-03-22",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "415453fc-81a0-4763-be2c-f14588db8152",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "bf057102-717b-435a-a740-f6bd709e0fd9",
       "album_title": "Indestructible",
       "artist": "Art Blakey & The Jazz Messengers",
@@ -4278,6 +4638,36 @@
       "expected_track_count": 5
     },
     {
+      "release_mbid": "c2966a0c-48dd-4190-9a31-e444a9b97cb6",
+      "album_title": "Doky Brothers",
+      "artist": "",
+      "seed_release_year": "1995",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c2966a0c-48dd-4190-9a31-e444a9b97cb6",
+      "discovery": {
+        "release_group_mbid": "0e000805-6772-4663-97a3-6fd3d43d6587",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "dd0976340f529f390bda2fb69cdd07e0ae491a68bcc3edc9b2849a2bd1cb533c",
+      "response_path": "releases/c2966a0c-48dd-4190-9a31-e444a9b97cb6.json",
+      "musicbrainz_title": "Doky Brothers",
+      "musicbrainz_date": "1995",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DK",
+      "release_group_mbid": "0e000805-6772-4663-97a3-6fd3d43d6587",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "c4c56bb5-5efc-4f94-8a6b-067f73ab71d3",
       "album_title": "When Summer Comes",
       "artist": "",
@@ -4295,7 +4685,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "aed621ca9b85e2ce7aa218a7c194ebefd13bde4a046479c45f8b734f03a7e29e",
       "response_path": "releases/c4c56bb5-5efc-4f94-8a6b-067f73ab71d3.json",
       "musicbrainz_title": "When Summer Comes",
@@ -4664,7 +5054,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d1c9e252ff311f62010072392d56830096ab723b70c74240f6cc0996f560a3fa",
       "response_path": "releases/d7ca5571-36b8-4671-90b7-4a3fd4fddb18.json",
       "musicbrainz_title": "Among Friends",
@@ -4675,6 +5065,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "d93e5813-5d04-4a85-b004-4430e450e1a3",
+      "album_title": "2",
+      "artist": "",
+      "seed_release_year": "1997",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d93e5813-5d04-4a85-b004-4430e450e1a3",
+      "discovery": {
+        "release_group_mbid": "ff76709e-feb2-45e2-aefc-a16483258dcd",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8d87a6f8455964a58b1acdbd00981007c53d30adf591c1901365f7b7e1c4e0b1",
+      "response_path": "releases/d93e5813-5d04-4a85-b004-4430e450e1a3.json",
+      "musicbrainz_title": "2",
+      "musicbrainz_date": "1997",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DK",
+      "release_group_mbid": "ff76709e-feb2-45e2-aefc-a16483258dcd",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "df1ad050-46ff-4422-9f38-5704f9a2d68d",
@@ -5013,6 +5433,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "e92da69a-277d-42b0-85af-8ec0f74585ee",
+      "album_title": "Deeper Roots",
+      "artist": "",
+      "seed_release_year": "1975",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e92da69a-277d-42b0-85af-8ec0f74585ee",
+      "discovery": {
+        "release_group_mbid": "133223d1-35c0-40b0-9925-3b8c88a03dde",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "aaabbfc9f46d2ac16eb52a1e27b156ddd360da8ed506248468da86f2ac1a2b19",
+      "response_path": "releases/e92da69a-277d-42b0-85af-8ec0f74585ee.json",
+      "musicbrainz_title": "Deeper Roots",
+      "musicbrainz_date": "1975",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "ZA",
+      "release_group_mbid": "133223d1-35c0-40b0-9925-3b8c88a03dde",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "ea206bc8-9025-4256-94eb-9a5aa29a7146",
       "album_title": "Walking The Corner Vol. 1",
       "artist": "",
@@ -5041,6 +5491,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "ebea75e4-f1c4-4595-b35d-728e6d7f71fd",
+      "album_title": "Diggin' on Blue",
+      "artist": "",
+      "seed_release_year": "1999-10-27",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ebea75e4-f1c4-4595-b35d-728e6d7f71fd",
+      "discovery": {
+        "release_group_mbid": "60094845-c939-4767-acaa-11356c347fae",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:46:02.344586+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ad9aaf4e5231d6e4cd52c5bf81588a0fca5225b995530db61be22e45680b37f9",
+      "response_path": "releases/ebea75e4-f1c4-4595-b35d-728e6d7f71fd.json",
+      "musicbrainz_title": "Diggin' on Blue",
+      "musicbrainz_date": "1999-10-27",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "JP",
+      "release_group_mbid": "60094845-c939-4767-acaa-11356c347fae",
+      "media_count": 1,
+      "observed_track_count": 1,
+      "expected_track_count": 1
     },
     {
       "release_mbid": "ed25245c-83ca-4294-bf46-9f29c57b3098",
@@ -5214,7 +5694,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "66a5e356c2f2f48e15c279a58c1376acd0b96fddb55d362f3774c3c608598ce7",
       "response_path": "releases/f378b45f-8c1e-4a0d-b67b-7e6287461bb3.json",
       "musicbrainz_title": "Rapid Transit",
@@ -5333,7 +5813,7 @@
         "discovered_at": "2026-12-24T17:38:54.115828+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "dcfc1b34ada6a7068a2471f00a80fe4a8a5f51f5cbebfadd2ffaa2141fb70bca",
       "response_path": "releases/f72163f4-d1c5-45bb-9a44-e13b2ee53ee8.json",
       "musicbrainz_title": "Golden Spheres",
