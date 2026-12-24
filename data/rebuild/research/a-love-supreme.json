@@ -1156,18 +1156,23 @@
   "spotify_catalogue_checks": [
     {
       "checked_at": "2026-12-23",
-      "source": "Spotify public album listing",
-      "album_title": "A Love Supreme",
+      "source": "Spotify public album listing, cross-checked against AllMusic and Qobuz catalogue metadata",
+      "spotify_album_title": "A Love Supreme",
       "artist": "John Coltrane",
-      "album_url": "https://open.spotify.com/album/1OltVOupLa4URzHIcUo9nb",
-      "displayed_release_year": 2006,
-      "displayed_label": "Passport Audio",
+      "spotify_album_url": "https://open.spotify.com/album/1OltVOupLa4URzHIcUo9nb",
+      "underlying_release_title": "A Love Supreme Live in Concert",
+      "release_year": 2006,
+      "label": "Passport Audio",
       "displayed_track_count": 2,
       "combined_track_title": "Part 3: Pursuance; Part 4: Psalm",
       "combined_track_duration": "21:34",
-      "finding": "A combined Pursuance/Psalm Spotify track listing exists.",
-      "identity_assessment": "Not verified as the original 1965 Impulse! studio recording: the Spotify listing is a 2006 two-track Passport Audio issue and its 21:34 duration differs from the original LP side-B programme.",
-      "atlas_decision": "Do not assign a Spotify track ID to the original combined LP recording from this listing. Keep spotify_track_id unset until the exact recording is verified."
+      "recording_identity": "Live concert performance, not the 1964 studio recording on the original 1965 Impulse! LP.",
+      "corroborating_sources": [
+        "https://www.allmusic.com/album/a-love-supreme-live-in-concert-mw0000656301",
+        "https://www.qobuz.com/se-en/album/a-love-supreme-john-coltrane/j4ac4elrwn3ab"
+      ],
+      "finding": "A combined Pursuance/Psalm Spotify listing exists, but it is the live-in-concert performance.",
+      "atlas_decision": "Do not assign this Spotify track to the original studio recording. Keep spotify_track_id unset unless an exact Spotify listing for the 1964 studio performance is verified."
     }
   ]
 }
