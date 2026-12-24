@@ -17,6 +17,7 @@ on:
   pull_request:
     paths:
       - "scripts/build_musicbrainz_canonical_index.py"
+      - "scripts/audit_musicbrainz_album_tracklists.py"
       - "scripts/build_musicbrainz_album_families.py"
       - "scripts/validate_musicbrainz_dump_inputs.py"
       - "scripts/ingest_musicbrainz_*.py"
