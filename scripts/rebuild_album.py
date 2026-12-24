@@ -29,8 +29,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 MB_API = "https://musicbrainz.org/ws/2"
 UA = "JazzRecordingAtlas/1.0 (https://github.com/matthew-monaco/jazz-recording-atlas)"
-TAKE_RE = re.compile(r"\s*(?:\(|\[)?\s*(?:take|tk\.?|alternate take|alt\.? take)\s*#?\s*\d*[a-z]?\s*(?:\)|\])?\s*$", re.I)
-VARIANT_RE = re.compile(r"\s*(?:[,–—-]|\(|\[)\s*(piano intro|intro|alternate version|false start|studio sequence(?:\s+\d+)?|live(?:\s+at\s+[^)\]]+|\s+version)?|outtake)\s*(?:\)|\])?\s*$", re.I)
+TAKE_RE = re.compile(r"\s*[\(\[]\s*(?:take|tk\.?|alternate take|alt\.? take)\s*#?\s*\d+[a-z]?(?:\s*/\s*(?:alternate|breakdown(?:\s+with\s+studio\s+dialogue)?|false\s+start))?\s*[\)\]]\s*$", re.I)
+VARIANT_RE = re.compile(r"\s*(?:[,–—-]|\(|\[)\s*(piano intro|intro|alternate|alternative|alt\.?|alternate version|vocal overdub\s*\d+|undubbed version|breakdown(?:\s+with\s+studio\s+dialogue)?|false start|studio sequence(?:\s+\d+)?|live(?:\s+(?:at|in)\s+[^)\]]+|\s+version)?|outtake)\s*(?:\)|\])?\s*$", re.I)
 SPOTIFY_ID_RE = re.compile(r"^[A-Za-z0-9]{22}$")
 SPOTIFY_MAX_INLINE_RETRY_AFTER_SECONDS = 120
 
@@ -79,6 +79,7 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
     suffix_patterns = (
         r"\s*[-–—]\s*remaster(?:ed)?\s*\d{4}\s*/\s*rudy van gelder edition\s*$",
         r"\s*(?:[-–—:]\s*)?(?:\(|\[)?\s*(?:\d{4}\s+)?(?:digital\s+)?remaster(?:ed)?(?:\s+\d{4})?\s*(?:\)|\])?\s*$",
+        r"\s*[\(\[]\s*(?:original\s+)?(?:mono|stereo)\s+reference\s+master\s*[\)\]]\s*$",
         r"\s*[-–—:]\s*(?:\d{4}\s+)?(?:mono|stereo)\s+(?:mix|master)\s*$",
         r"\s*[\(\[]\s*(?:mono|stereo)\s+(?:mix|master)\s*[\)\]]\s*$",
         r"\s*\((?:deluxe|expanded|anniversary|legacy)\s+edition\)\s*$",
@@ -552,11 +553,14 @@ def spotify_candidate_identity(track: dict[str, Any], candidate: dict[str, Any])
                              "duration_delta_ms": duration_delta, "album_match": album_ok}
 
 
-def spotify_search_hierarchical(track: dict[str, Any], token: str, max_tiers: int = 6) -> tuple[str | None, dict[str, Any]]:
+def spotify_search_hierarchical(track: dict[str, Any], token: str, max_tiers: int | None = None) -> tuple[str | None, dict[str, Any]]:
     """Run increasingly broad Spotify searches, stopping at the first unambiguous tier."""
     headers = {"Authorization": "Bearer " + token, "User-Agent": UA}
     diagnostics = {"strategy": "hierarchical", "queries": [], "status": "no_match"}
-    for tier, query in spotify_search_query_tiers(track)[:max_tiers]:
+    tiers = spotify_search_query_tiers(track)
+    if max_tiers is not None:
+        tiers = tiers[:max_tiers]
+    for tier, query in tiers:
         payload = spotify_api_get(
             "https://api.spotify.com/v1/search", token,
             {"q": query, "type": "track", "limit": 10})
@@ -1068,7 +1072,8 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
     else:
         if group_id:
             from scripts.rebuild_editions import discover_release_history
-            history=discover_release_history(mb,group_id,release.get("id"),report["tracks"],release_date,album["title"],album_artist,album.get("edition_release_ids",[]))
+            original_info=report.get("original_release") or {}
+            history=discover_release_history(mb,group_id,original_info.get("id") or release.get("id"),report["tracks"],original_info.get("date") or release_date,album["title"],album_artist,album.get("edition_release_ids",[]))
             report["release_history"]={"release_count":history["release_count"],"qualifying_release_count":history["qualifying_release_count"],
                 "curated_edition_ids":history["curated_edition_ids"],"bonus_track_candidates":history["bonus_track_candidates"],"duplicate_candidates":history["duplicate_candidates"],"excluded_candidates":history["excluded_candidates"]}
             for track in report["tracks"]:
@@ -1243,7 +1248,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                 token = spotify_token()
                 for track in unresolved_spotify:
                     try:
-                        spotify_id, diagnostics = spotify_search_hierarchical(track, token, max_tiers=6)
+                        spotify_id, diagnostics = spotify_search_hierarchical(track, token)
                         track["spotify_search"] = diagnostics
                         report["attempts"].append(source_record(
                             "Spotify Web API search", "spotify_track_id",
