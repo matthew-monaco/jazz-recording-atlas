@@ -10,7 +10,16 @@
     "source_urls": [
       "https://musicbrainz.org/release-group/5879cfca-e1d0-3ef4-8014-3b284832ed18",
       "https://musicbrainz.org/release/59105e60-a6f7-4a86-aaab-2c4f02ddb4f8"
-    ]
+    ],
+    "lyricist_status_source_url": "https://www.qobuz.com/us-en/album/the-shape-of-jazz-to-come-ornette-coleman/0603497920310",
+    "lyricist_status_overrides": {
+      "Lonely Woman": "instrumental",
+      "Eventually": "instrumental",
+      "Peace": "instrumental",
+      "Focus on Sanity": "instrumental",
+      "Congeniality": "instrumental",
+      "Chronology": "instrumental"
+    }
   },
   "musicbrainz_release_id": "59105e60-a6f7-4a86-aaab-2c4f02ddb4f8",
   "original_release": {
@@ -424,8 +433,16 @@
           "source": "Spotify Web API album tracklist",
           "url": "https://open.spotify.com/track/23aDP04QX8MAHA99FLaPtN",
           "locator": "Spotify album tracklist position 1"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-shape-of-jazz-to-come-ornette-coleman/0603497920310",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
-      ]
+      ],
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Eventually",
@@ -796,8 +813,16 @@
           "source": "Spotify Web API album tracklist",
           "url": "https://open.spotify.com/track/4m4CTIkJedguy5kK4tLPC0",
           "locator": "Spotify album tracklist position 2"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-shape-of-jazz-to-come-ornette-coleman/0603497920310",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
-      ]
+      ],
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Peace",
@@ -1158,8 +1183,16 @@
           "source": "Spotify Web API album tracklist",
           "url": "https://open.spotify.com/track/4TrzjMsOnd1KWkWrsDRB3u",
           "locator": "Spotify album tracklist position 3"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-shape-of-jazz-to-come-ornette-coleman/0603497920310",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
-      ]
+      ],
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Focus on Sanity",
@@ -1530,8 +1563,16 @@
           "source": "Spotify Web API album tracklist",
           "url": "https://open.spotify.com/track/59OezEtep4hCy0n62Z3js5",
           "locator": "Spotify album tracklist position 4"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-shape-of-jazz-to-come-ornette-coleman/0603497920310",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
-      ]
+      ],
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Congeniality",
@@ -1902,8 +1943,16 @@
           "source": "Spotify Web API album tracklist",
           "url": "https://open.spotify.com/track/20cLrU1NlLJlOhPO3CkX9G",
           "locator": "Spotify album tracklist position 5"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-shape-of-jazz-to-come-ornette-coleman/0603497920310",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
-      ]
+      ],
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Chronology",
@@ -2274,8 +2323,16 @@
           "source": "Spotify Web API album tracklist",
           "url": "https://open.spotify.com/track/14FkDSrkQPko4YMhx6dLI2",
           "locator": "Spotify album tracklist position 6"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-shape-of-jazz-to-come-ornette-coleman/0603497920310",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
-      ]
+      ],
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     }
   ],
   "attempts": [
@@ -2315,6 +2372,14 @@
       "url": "https://open.spotify.com/album/2iPH3iUmpa9ufIpwY76keF",
       "note": "{\"matched\": [{\"title\": \"Lonely Woman\", \"spotify_track_id\": \"23aDP04QX8MAHA99FLaPtN\"}, {\"title\": \"Eventually\", \"spotify_track_id\": \"4m4CTIkJedguy5kK4tLPC0\"}, {\"title\": \"Peace\", \"spotify_track_id\": \"4TrzjMsOnd1KWkWrsDRB3u\"}, {\"title\": \"Focus on Sanity\", \"spotify_track_id\": \"59OezEtep4hCy0n62Z3js5\"}, {\"title\": \"Congeniality\", \"spotify_track_id\": \"20cLrU1NlLJlOhPO3CkX9G\"}, {\"title\": \"Chronology\", \"spotify_track_id\": \"14FkDSrkQPko4YMhx6dLI2\"}], \"album_track_count\": 6}",
       "checked_at": "2026-12-23T23:50:31.662512+00:00"
+    },
+    {
+      "source": "Spotify matching",
+      "field": "spotify_track_id",
+      "outcome": "not searched because Spotify identifiers are optional",
+      "url": null,
+      "note": "Existing Spotify IDs are retained; no new Spotify lookups were made.",
+      "checked_at": "2026-12-24T05:45:01.023202+00:00"
     }
   ],
   "missing": [],
