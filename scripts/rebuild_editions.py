@@ -24,7 +24,7 @@ def title_parts(title):
         raw=re.sub(r"\s*(?:\(|\[)?"+mix_pattern+r"(?:\)|\])?\s*$","",raw,flags=re.I)
     patterns=[
         r"\s*[\(\[]\s*(take\s*#?\s*\d+[a-z]?(?:\s*/\s*(?:alternate|breakdown(?:\s+with\s+studio\s+dialogue)?|false\s+start))?)\s*[\)\]]\s*$",
-        r"\s*[\(\[]\s*(alternate|alternative|alt\.?)(?:\s+take)?\s*[\)\]]\s*$",
+        r"\s*[\(\[]\s*(alternate|alternative|alt\.?)(?:\s+take)?(?:\s*#?\s*\d+[a-z]?)?\s*[\)\]]\s*$",
         r"\s*[\(\[]\s*(vocal\s+overdub\s*\d+|undubbed\s+version|breakdown(?:\s+with\s+studio\s+dialogue)?|false\s+start|outtake)\s*[\)\]]\s*$",
         r"\s*(?:[,–—-])\s*(piano intro|intro|alternate version)\s*$",
         r"\s*[\(\[]\s*(live(?:\s+(?:at|in)\s+[^)\]]+|\s+version)?)\s*[\)\]]\s*$",
