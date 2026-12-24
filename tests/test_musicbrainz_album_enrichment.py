@@ -88,7 +88,7 @@ class AlbumEnrichmentTests(unittest.TestCase):
                     "id": "performer-1",
                     "name": "Performer",
                     "life-span": {"begin": "1920", "end": "1990", "ended": True},
-                }) + "\\n")
+                }) + "\n")
 
             database = root / "entities.sqlite"
             ingest([("work", work_file), ("artist", artist_file)], database)
