@@ -45,8 +45,13 @@ def enrich(album_db,canonical_db,album):
    track["recording_personnel_relationship_claims"]=personnel
    # Work links are discovered from either side because some release/recording docs omit them.
    work_links=relations(album_db,"(source_type='recording' AND source_mbid=? AND target_type='work') OR (source_type='work' AND target_type='recording' AND target_mbid=?)",(recid,recid))
-   work_ids=sorted({r["target_mbid"] if r["source_type"]=="recording" else r["source_mbid"] for r in work_links if r["target_mbid"] if r["source_type"]=="recording"} |
-                   {r["source_mbid"] for r in work_links if r["source_type"]=="work"})
+   work_id_set=set()
+   for link in work_links:
+    if link["source_type"]=="recording" and link["target_type"]=="work" and link["target_mbid"]:
+     work_id_set.add(link["target_mbid"])
+    elif link["source_type"]=="work" and link["target_type"]=="recording":
+     work_id_set.add(link["source_mbid"])
+   work_ids=sorted(work_id_set)
    work_candidates=[]
    for wid in work_ids:
     w=entity(album_db,"work",wid)
