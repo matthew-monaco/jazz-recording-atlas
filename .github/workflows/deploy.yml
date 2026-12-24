@@ -88,25 +88,25 @@ jobs:
               output.write(f"has_catalog={'true' if has_catalog else 'false'}\n")
           PY
       - name: Install frontend dependencies
-        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true'
+        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
         run: npm install
       - name: Typecheck and build
-        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true'
+        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
         run: npm run build
       - uses: actions/configure-pages@v5
-        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true'
+        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
       - uses: actions/upload-pages-artifact@v3
-        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true'
+        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
         with:
           name: github-pages-${{ github.run_attempt }}
           path: dist
       - id: deployment
-        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true'
+        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
       - name: Advance queue only after successful live deployment
-        if: github.event_name == 'workflow_run' && steps.deployment.outcome == 'success' && steps.queue.outputs.paused != 'true'
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && steps.deployment.outcome == 'success' && steps.queue.outputs.paused != 'true'
         env:
           RESEARCH_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
@@ -149,17 +149,16 @@ jobs:
           done
           echo "Could not commit queue advancement after live deployment."
           exit 1
-      - name: Skip failed album and dispatch the next queue item
+      - name: Pause queue after failed research; preserve album for retry
         if: github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'cancelled') && steps.queue.outputs.paused != 'true'
         env:
           RESEARCH_RUN_ID: ${{ github.event.workflow_run.id }}
           RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           # Resolve the failed album from the exact commit that launched that run.
-          # The live dispatch file may already point at the next album.
           git show "$RUN_HEAD_SHA:data/rebuild/dispatch.json" > "$RUNNER_TEMP/failed-dispatch.json"
           ALBUM_ID="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["album_id"])' "$RUNNER_TEMP/failed-dispatch.json")"
-          python scripts/skip_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID"
+          python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data/rebuild/
@@ -167,16 +166,16 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
-            python scripts/skip_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID"
+            python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID"
             git add -A data/rebuild/
             git diff --cached --quiet && exit 0
-            git commit -m "Skip failed album and preserve partial research"
+            git commit -m "Pause queue after failed album research"
             if git push origin "HEAD:main"; then
               exit 0
             fi
             sleep $((attempt * 2))
           done
-          echo "Could not commit failed-album handoff after five attempts."
+          echo "Could not pause queue after failed album research."
           exit 1
       - name: Resolve next album handoff
         id: handoff
