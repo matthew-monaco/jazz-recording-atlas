@@ -98,6 +98,33 @@ class RebuildAlbumTests(unittest.TestCase):
         self.assertEqual(normalize_song_title("Moment’s Notice (alternate take 4)"),
                          normalize_song_title("Moment's Notice - Alternate Take 4"))
 
+    def test_expanded_edition_variant_suffixes_keep_performance_identity(self):
+        cases = [
+            ("Acknowledgement (Vocal Overdub 2)", "a love supreme pt i acknowledgement", "vocal overdub 2"),
+            ("Resolution (Take 4/Alternate)", "a love supreme pt ii resolution", "take 4"),
+            ("Resolution (Take 6/Breakdown)", "a love supreme pt ii resolution", "take 6"),
+            ("Psalm (Undubbed Version)", "a love supreme pt iv psalm", "undubbed version"),
+            ("Bird Calls (Alternate)", "bird calls", "alternate take"),
+            ("Acknowledgement (Take 3/Breakdown With Studio Dialogue)", "acknowledgement", "take 3"),
+        ]
+        for source, expected_key, expected_variant in cases:
+            with self.subTest(source=source):
+                key, variant = normalize_song_title(source)
+                self.assertEqual(key, expected_key)
+                self.assertEqual(variant, expected_variant)
+
+    def test_original_mono_reference_master_is_a_mix_not_a_new_take(self):
+        self.assertEqual(normalize_song_title("Pursuance (Original Mono Reference Master)"),
+                         ("pursuance", None))
+
+    def test_spotify_query_tiers_are_not_truncated_by_multiple_isrcs(self):
+        track = {"title":"Resolution","artist":"John Coltrane","primary_release_title":"A Love Supreme",
+                 "isrcs":["USFI86500001","USFI86500002","USFI86500001"]}
+        tiers = spotify_search_query_tiers(track)
+        self.assertEqual(len([x for x in tiers if x[0].startswith("isrc_")]), 2)
+        self.assertEqual([name for name, _ in tiers[-3:]],
+                         ["title_album","broad_title_artist","title_only"])
+
     def test_remaster_suffix_is_not_a_new_composition(self):
         self.assertEqual(normalize_song_title("So What (5.0 mix)"), ("so what", None))
 
