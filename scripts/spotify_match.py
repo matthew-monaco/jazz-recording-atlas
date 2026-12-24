@@ -17,7 +17,13 @@ from typing import Any
 
 import requests
 
-from scripts.rebuild_album import spotify_search_query_tiers, spotify_candidate_identity
+try:
+    from scripts.rebuild_album import spotify_search_query_tiers, spotify_candidate_identity
+except ModuleNotFoundError as exc:
+    if exc.name != "scripts":
+        raise
+    # Direct script execution puts the scripts directory, not the repository root, on sys.path.
+    from rebuild_album import spotify_search_query_tiers, spotify_candidate_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://api.spotify.com/v1"
