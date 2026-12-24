@@ -191,9 +191,6 @@ def validate_report(report: dict[str, Any]) -> list[str]:
                 errors.append(f"{prefix}: missing/invalid duration")
         except (TypeError, ValueError):
             errors.append(f"{prefix}: invalid duration")
-        spotify_id=text(track.get("spotify_track_id"))
-        if spotify_id and not SPOTIFY_ID_RE.fullmatch(spotify_id):
-            errors.append(f"{prefix}: invalid optional Spotify ID")
     return errors
 
 
