@@ -45,14 +45,22 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def download(url: str, destination: Path) -> None:
+def download(url: str, destination: Path, expected_sha256: str | None = None) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     if destination.is_file() and destination.stat().st_size:
-        print(f"Already downloaded: {destination}")
-        return
-    print(f"Downloading {url}")
+        if expected_sha256 is None or sha256(destination) == expected_sha256:
+            print(f"Already downloaded: {destination}")
+            return
+        print(f"Existing file failed checksum; resuming/replacing: {destination}")
+    partial = destination.with_name(destination.name + ".partial")
+    if destination.is_file():
+        destination.replace(partial)
+    print(f"Downloading/resuming {url}")
     run(["curl", "--fail", "--location", "--retry", "10", "--retry-all-errors",
-         "--continue-at", "-", "--output", str(destination), url])
+         "--continue-at", "-", "--output", str(partial), url])
+    if expected_sha256:
+        verify(partial, expected_sha256)
+    partial.replace(destination)
 
 
 def load_sha256sums(url: str) -> dict[str, str]:
@@ -132,8 +140,7 @@ def main() -> int:
         if not expected:
             raise RuntimeError(f"SHA256SUMS does not contain {filename}")
         archive = archive_dir / filename
-        download(f"{JSON_BASE}/{filename}", archive)
-        verify(archive, expected)
+        download(f"{JSON_BASE}/{filename}", archive, expected)
         extract_json(archive, member, json_dir / member)
 
     canonical_archive = archive_dir / "musicbrainz-canonical-dump-20261217-080003.tar.zst"
