@@ -71,7 +71,7 @@ class PublishedCatalogTests(unittest.TestCase):
         for recording in uncredited:
             self.assertEqual(recording["personnel"],[])
             self.assertTrue(recording.get("personnelNote"))
-            self.assertIn("no lineup inferred",recording["personnelNote"].casefold())
+            self.assertIn("deliberately left unassigned",recording["personnelNote"].casefold())
 
     def test_catalog_has_no_user_facing_review_status_vocabulary(self):
         forbidden = {"pending", "verified", "reviewstatus", "publicationstatus"}
