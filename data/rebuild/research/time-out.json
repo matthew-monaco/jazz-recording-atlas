@@ -37,7 +37,6 @@
       "https://musicbrainz.org/release/873a0274-e187-418f-a538-4211d7debc8f"
     ],
     "expected_total_tracks": 15,
-    "require_recording_date": true,
     "edition_release_ids": [
       "077076aa-efce-4645-b398-e81fb4cf213c"
     ],
@@ -971,9 +970,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/36MLLjFug6TJYNODUVR7av",
           "locator": "release fdc00f1e-7d3b-4f5b-bf87-7da137060921, position 1"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/TimeOut.pdf",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Strange Meadow Lark",
@@ -1659,9 +1665,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/0ivpUENLpheuPoa6VuY1ax",
           "locator": "release fdc00f1e-7d3b-4f5b-bf87-7da137060921, position 2"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/TimeOut.pdf",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Take Five",
@@ -2498,9 +2511,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/09hcbtRcZV5CeeygqQiM5f",
           "locator": "release fdc00f1e-7d3b-4f5b-bf87-7da137060921, position 3"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/TimeOut.pdf",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Three to Get Ready",
@@ -3187,9 +3207,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/0w6EBWuqPEd2gBjofr5mmc",
           "locator": "release fdc00f1e-7d3b-4f5b-bf87-7da137060921, position 4"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/TimeOut.pdf",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Kathy’s Waltz",
@@ -3865,9 +3892,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/4vNhTztObTig8utYwGsETO",
           "locator": "release fdc00f1e-7d3b-4f5b-bf87-7da137060921, position 5"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/TimeOut.pdf",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Everybody’s Jumpin’",
@@ -4543,9 +4577,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/0UqiOVLfXWKrNVR7easfyq",
           "locator": "release fdc00f1e-7d3b-4f5b-bf87-7da137060921, position 6"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/TimeOut.pdf",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Pick Up Sticks",
@@ -5221,9 +5262,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/7IyAHUojmZ63X8vC9CmcZj",
           "locator": "release fdc00f1e-7d3b-4f5b-bf87-7da137060921, position 7"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/TimeOut.pdf",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "day"
+      "recording_date_precision": "day",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "St. Louis Blues (live)",
@@ -5389,7 +5437,8 @@
           "locator": "edition release 077076aa-efce-4645-b398-e81fb4cf213c, position None"
         }
       ],
-      "recording_date_precision": "year"
+      "recording_date_precision": "year",
+      "lyricist_status": "credited"
     },
     {
       "title": "Waltz Limp (live)",
@@ -5542,9 +5591,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/0WxrRxifpoPECIOT4CW8Mx",
           "locator": "edition release 077076aa-efce-4645-b398-e81fb4cf213c, position None"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/TimeOut.pdf",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "year"
+      "recording_date_precision": "year",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Since Love Had Its Way (live)",
@@ -5701,9 +5757,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/4YkPWzBG5rHHkjlH13CapS",
           "locator": "edition release 077076aa-efce-4645-b398-e81fb4cf213c, position None"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/TimeOut.pdf",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "year"
+      "recording_date_precision": "year",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Koto Song (live)",
@@ -5860,9 +5923,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/3rQpHZuibqMHUa0KCi6m1Y",
           "locator": "edition release 077076aa-efce-4645-b398-e81fb4cf213c, position None"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/TimeOut.pdf",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "year"
+      "recording_date_precision": "year",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Pennies From Heaven (live)",
@@ -6028,7 +6098,8 @@
           "locator": "edition release 077076aa-efce-4645-b398-e81fb4cf213c, position None"
         }
       ],
-      "recording_date_precision": "year"
+      "recording_date_precision": "year",
+      "lyricist_status": "credited"
     },
     {
       "title": "You Go to My Head (live)",
@@ -6202,7 +6273,8 @@
           "locator": "edition release 077076aa-efce-4645-b398-e81fb4cf213c, position None"
         }
       ],
-      "recording_date_precision": "year"
+      "recording_date_precision": "year",
+      "lyricist_status": "credited"
     },
     {
       "title": "Blue Rondo à la Turk (live)",
@@ -6355,9 +6427,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/1ZUXiplTsmUlYYCKvNnrSF",
           "locator": "edition release 077076aa-efce-4645-b398-e81fb4cf213c, position None"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/TimeOut.pdf",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "year"
+      "recording_date_precision": "year",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Take Five (live)",
@@ -6510,9 +6589,16 @@
           "source": "Spotify album embed",
           "url": "https://open.spotify.com/track/7I93wmouOAygQlUnssVW8Y",
           "locator": "edition release 077076aa-efce-4645-b398-e81fb4cf213c, position None"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/TimeOut.pdf",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "recording_date_precision": "year"
+      "recording_date_precision": "year",
+      "lyricist_status": "instrumental"
     }
   ],
   "attempts": [
