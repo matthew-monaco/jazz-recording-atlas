@@ -32,7 +32,7 @@ class MusicBrainzDumpTests(unittest.TestCase):
             rec="33333333-3333-4333-8333-333333333333"; canon="44444444-4444-4444-8444-444444444444"
             (p/"release.jsonl").write_text(json.dumps({"id":rid,"title":"Album","release-group":{"id":rg},
               "media":[{"position":1,"track-count":1,"tracks":[{"id":"trk","position":1,"number":"1","title":"Tune",
-              "recording":{"id":rec,"length":100000}}]}]})+"\\n")
+              "recording":{"id":rec,"length":100000}}]}]})+"\n")
             def write(name,fields,rows):
                 path=p/name
                 with path.open("w",newline="") as f:
