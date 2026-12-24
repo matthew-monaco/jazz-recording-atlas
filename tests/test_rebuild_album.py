@@ -7,6 +7,7 @@ class RebuildAlbumTests(unittest.TestCase):
     def test_spotify_title_normalization_strips_mastering_and_edition_suffixes(self):
         cases = [
             ("Totem Pole", "Totem Pole - Remastered 1999/Rudy Van Gelder Edition"),
+            ("Totem Pole - Alternate Take", "Totem Pole - Alternate Take / Remastered 1999/Rudy Van Gelder Edition"),
             ("Blue Train", "Blue Train (2017 Remastered)"),
             ("Giant Steps", "Giant Steps - 2009 Remaster"),
             ("So What", "So What (Stereo Mix)"),
