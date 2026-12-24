@@ -40,7 +40,7 @@ class AlbumEnrichmentTests(unittest.TestCase):
                         ],
                     }],
                 }],
-            }) + "\\n", encoding="utf-8")
+            }) + "\n", encoding="utf-8")
 
             work_file = root / "work.jsonl"
             work_file.write_text(json.dumps({
@@ -60,7 +60,7 @@ class AlbumEnrichmentTests(unittest.TestCase):
                         "recording": {"id": recording_id, "title": "Tune"},
                     },
                 ],
-            }) + "\\n", encoding="utf-8")
+            }) + "\n", encoding="utf-8")
 
             artist_file = root / "artist.jsonl"
             artist_file.write_text(json.dumps({
@@ -80,7 +80,7 @@ class AlbumEnrichmentTests(unittest.TestCase):
                         "instrument": {"id": "piano", "name": "Piano"},
                     },
                 ],
-            }) + "\\n", encoding="utf-8")
+            }) + "\n", encoding="utf-8")
 
             database = root / "entities.sqlite"
             ingest([("work", work_file), ("artist", artist_file)], database)
