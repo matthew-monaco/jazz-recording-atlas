@@ -84,6 +84,24 @@ class ExportRebuildCatalogTests(unittest.TestCase):
         catalog=build_catalog([data])
         self.assertEqual(catalog["recordings"][0]["personnel"][0]["instruments"],["trumpet","flugelhorn","cornet","soprano saxophone","bass clarinet"])
 
+    def test_explicitly_uncredited_alternate_take_is_publishable_and_labeled(self):
+        data=report()
+        track=data["tracks"][0]
+        track.update({
+            "is_bonus":True,
+            "variant":"alternate take",
+            "from_release_label":"2009 50th Anniversary Edition",
+            "personnel":[],
+            "personnel_status":"not_separately_credited",
+            "personnel_note":"No take-specific performer credits were found; no lineup inferred.",
+        })
+        self.assertEqual(validate_report(data),[])
+        catalog=build_catalog([data])
+        recording=catalog["recordings"][0]
+        self.assertEqual(recording["personnel"],[])
+        self.assertEqual(recording["personnelStatus"],"not_separately_credited")
+        self.assertIn("no lineup inferred",recording["personnelNote"])
+
     def test_rejects_people_without_life_dates(self):
         data=report()
         data["tracks"][0]["personnel"][0]["life_dates"]=None
