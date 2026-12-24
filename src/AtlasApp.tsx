@@ -96,7 +96,7 @@ function matchesFilter(recording: Recording, filter: Filter | null): boolean {
       .some((person) => person.name.toLocaleLowerCase() === value);
   }
 }
-function FilterLink({ label, kind, value, onFilter }: {
+function FilterLink({ label, kind, value, onFilter, className }: {
   label: string; kind: Filter["kind"]; value: string; onFilter: (filter: Filter) => void; className?: string;
 }) {
   return <button className={className ?? "atlas-filter-link"} type="button" onClick={() => onFilter({ kind, value })}>{label}</button>;
