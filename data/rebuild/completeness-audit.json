@@ -1,11 +1,12 @@
 {
-  "reports": 20,
+  "reports": 21,
   "tiers": {
     "0": 5,
     "2": 2,
     "3": 3,
     "6": 2,
     "7": 1,
+    "10": 1,
     "18": 1,
     "26": 1,
     "33": 1,
@@ -15,10 +16,10 @@
     "341": 1
   },
   "missing_field_counts": {
-    "composer": 103,
+    "composer": 106,
     "composer_life_dates": 10,
     "lyricist_life_dates": 22,
-    "lyricist_status": 374,
+    "lyricist_status": 381,
     "personnel": 262,
     "personnel_instrument": 20,
     "personnel_life_dates": 42
@@ -4241,6 +4242,65 @@
         {
           "field": "lyricist_status",
           "track": "One for Daddy‐O",
+          "person": ""
+        }
+      ]
+    },
+    {
+      "id": "sonny-rollins-night-village-vanguard",
+      "title": "A Night at the Village Vanguard",
+      "artist": "Sonny Rollins",
+      "missing_requirement_count": 10,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "lyricist_status",
+          "track": "A Night in Tunisia",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Night in Tunisia (evening take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Four",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Introduction",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Introduction",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Woody ’n’ You",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Introduction",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Introduction",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Sonnymoon for Two",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Striver’s Row",
           "person": ""
         }
       ]
