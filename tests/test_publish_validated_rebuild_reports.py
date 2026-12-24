@@ -32,6 +32,13 @@ class PublicationGateTests(unittest.TestCase):
     def test_complete_report_passes(self):
         self.assertEqual(publication_blockers(complete_report()), [])
 
+    def test_documented_no_lyricist_status_can_replace_lyricist_credit_source(self):
+        report = complete_report()
+        report["album"]["lyricist_status_source_url"] = "https://example.org/liner-notes"
+        report["tracks"][0]["lyricist_status"] = "instrumental"
+        report["tracks"][0]["sources"] = [item for item in report["tracks"][0]["sources"] if item["field"] != "lyricist"]
+        self.assertEqual(publication_blockers(report), [])
+
     def test_incomplete_report_is_held(self):
         report = complete_report()
         report["tracks"][0]["personnel"] = []

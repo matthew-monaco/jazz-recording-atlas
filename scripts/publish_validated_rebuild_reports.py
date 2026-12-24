@@ -36,9 +36,17 @@ def publication_blockers(report: dict) -> list[str]:
     for index, track in enumerate(report.get("tracks") or [], 1):
         prefix = f"Track {index} ({track.get('title') or 'untitled'})"
         fields = {str(item.get("field") or "") for item in (track.get("sources") or []) if isinstance(item, dict)}
-        missing = sorted(REQUIRED_TRACK_SOURCES - fields)
+        missing = set(REQUIRED_TRACK_SOURCES - fields)
+        no_lyricist_statuses = {"instrumental", "no_lyrics", "no_lyricist", "not_applicable", "confirmed_none"}
+        if (
+            "lyricist" in missing
+            and not track.get("lyricist")
+            and str(track.get("lyricist_status") or "").casefold() in no_lyricist_statuses
+            and album.get("lyricist_status_source_url")
+        ):
+            missing.remove("lyricist")
         if missing:
-            blockers.append(f"{prefix}: missing field-level source evidence for {', '.join(missing)}.")
+            blockers.append(f"{prefix}: missing field-level source evidence for {', '.join(sorted(missing))}.")
         for role in ("composer", "lyricist", "personnel"):
             people = track.get(role) or []
             if isinstance(people, dict):
