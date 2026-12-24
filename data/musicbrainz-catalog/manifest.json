@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-24T17:54:01.134613+00:00",
+  "fetched_at": "2026-12-24T18:00:59.735182+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,10 +14,10 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 208,
-  "fetched_count": 16,
-  "reused_count": 192,
-  "release_count": 208,
+  "seed_release_count": 230,
+  "fetched_count": 22,
+  "reused_count": 208,
+  "release_count": 230,
   "releases": [
     {
       "release_mbid": "0008f765-032b-46cd-ab69-2220edab1837",
@@ -362,7 +362,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "72974a284b54d29dffb044abcb4844faeb17e7be5dd1ef8337dde91d9ae85a8a",
       "response_path": "releases/0bc080fb-7e3a-471b-9f3b-421b208efc4a.json",
       "musicbrainz_title": "Swing Strings System",
@@ -565,7 +565,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "783320f597e9f527e1b03d110bfe15ca5f29df84c054a8017927a1d273cf10e3",
       "response_path": "releases/0db075bf-de03-476e-a763-ec15826b73f6.json",
       "musicbrainz_title": "Malagasy",
@@ -731,6 +731,36 @@
       "expected_track_count": 4
     },
     {
+      "release_mbid": "161278b0-5bd5-4377-8099-db75eaacebc7",
+      "album_title": "Live at the Panafrican Festival",
+      "artist": "",
+      "seed_release_year": "1971",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/161278b0-5bd5-4377-8099-db75eaacebc7",
+      "discovery": {
+        "release_group_mbid": "4a96462e-5029-4cf3-984d-03a92b65b068",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "43f9916cb2a0b1452175434dfbd57cf464b84d2ec3c1a2719fe651296b00865e",
+      "response_path": "releases/161278b0-5bd5-4377-8099-db75eaacebc7.json",
+      "musicbrainz_title": "Live at the Panafrican Festival",
+      "musicbrainz_date": "1971",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "4a96462e-5029-4cf3-984d-03a92b65b068",
+      "media_count": 1,
+      "observed_track_count": 3,
+      "expected_track_count": 3
+    },
+    {
       "release_mbid": "1643a7d1-8e3b-4bb6-b91c-2144824babe6",
       "album_title": "Just Chillin'",
       "artist": "",
@@ -759,6 +789,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "18c99797-80c0-4ec7-a0c5-1a9df40b731d",
+      "album_title": "Moonlighting",
+      "artist": "",
+      "seed_release_year": "1986",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/18c99797-80c0-4ec7-a0c5-1a9df40b731d",
+      "discovery": {
+        "release_group_mbid": "0aae0387-5076-3ea8-a0df-6e8275def26f",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7c6910b8ba8fe3ecf2ab57ecb7df80847f15a70e6a9497d854c067ae86f12771",
+      "response_path": "releases/18c99797-80c0-4ec7-a0c5-1a9df40b731d.json",
+      "musicbrainz_title": "Moonlighting",
+      "musicbrainz_date": "1986",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0aae0387-5076-3ea8-a0df-6e8275def26f",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "1a39cb34-f0c7-461f-87dd-427d517fdd4a",
@@ -819,6 +879,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "1c680c77-6f86-4b4d-aa12-935146d1273e",
+      "album_title": "A Paradise in the Hold",
+      "artist": "",
+      "seed_release_year": "2025-02-28",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1c680c77-6f86-4b4d-aa12-935146d1273e",
+      "discovery": {
+        "release_group_mbid": "c755a9c9-b442-4cb5-a735-c8a66534996e",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "48296f350515411c2a058a51c3a105c0c500fa206f7a458d5e71629dffdc566c",
+      "response_path": "releases/1c680c77-6f86-4b4d-aa12-935146d1273e.json",
+      "musicbrainz_title": "A Paradise in the Hold",
+      "musicbrainz_date": "2025-02-28",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "c755a9c9-b442-4cb5-a735-c8a66534996e",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "1d35083c-0e63-471f-9165-abbed5640671",
@@ -928,7 +1018,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "8e8ea710f39e4b1ed4fe374141e5e8c990f778014f90b92454ad2efb5d851282",
       "response_path": "releases/2254f28c-cbd3-4e15-bce4-51303d08b2f0.json",
       "musicbrainz_title": "Frisson as Usual",
@@ -936,6 +1026,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "XW",
       "release_group_mbid": "81036f30-da15-49c7-a6b5-21ac3a943c92",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "246c3f1e-9c3d-429e-a07b-e869d65f0209",
+      "album_title": "Nim Quartet",
+      "artist": "",
+      "seed_release_year": "2018-01-10",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/246c3f1e-9c3d-429e-a07b-e869d65f0209",
+      "discovery": {
+        "release_group_mbid": "fb96e3e8-dcc6-4d61-8ff9-c3daac2d3c57",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "05b7e9a3d014649d6f4e4478f6368b415f62199948d4081c71b52e39744abf57",
+      "response_path": "releases/246c3f1e-9c3d-429e-a07b-e869d65f0209.json",
+      "musicbrainz_title": "Nim Quartet",
+      "musicbrainz_date": "2018-01-10",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "fb96e3e8-dcc6-4d61-8ff9-c3daac2d3c57",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -1358,7 +1478,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "eaef85d6da32853a3d836a609f4d64d10282fd959a65ba026911a5d886bea346",
       "response_path": "releases/35136f42-a2bb-45ae-9fac-6b6a2c3a6eec.json",
       "musicbrainz_title": "Myriad",
@@ -1467,6 +1587,36 @@
       "expected_track_count": 11
     },
     {
+      "release_mbid": "38648efc-5f0d-47ae-bce0-b23547341447",
+      "album_title": "Earth Wind and Wonder Volume 2",
+      "artist": "",
+      "seed_release_year": "2023-06-16",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/38648efc-5f0d-47ae-bce0-b23547341447",
+      "discovery": {
+        "release_group_mbid": "42560f46-9ce6-4432-a8ed-db715c2709e4",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0eadf237c1a7884bf6f22e95551b20b1bfb3441af5127bd7608ef3f40941bf27",
+      "response_path": "releases/38648efc-5f0d-47ae-bce0-b23547341447.json",
+      "musicbrainz_title": "Earth Wind and Wonder Volume 2",
+      "musicbrainz_date": "2023-06-16",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "XW",
+      "release_group_mbid": "42560f46-9ce6-4432-a8ed-db715c2709e4",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "38796b8b-5d2b-4b68-8405-4ca9498bc5ea",
       "album_title": "The Best of Pieces of a Dream",
       "artist": "",
@@ -1514,7 +1664,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "131f9e88fe77ae0460e1c31ffdb0265382975c6dae46ea62a7997e5df8778e45",
       "response_path": "releases/39d733bd-bc2b-4a7e-b2ad-6d806788e324.json",
       "musicbrainz_title": "Back to Europe",
@@ -1830,6 +1980,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "46a385b0-d21c-4455-ab67-441a9a4eb0c4",
+      "album_title": "Albore",
+      "artist": "",
+      "seed_release_year": "2016-04-11",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/46a385b0-d21c-4455-ab67-441a9a4eb0c4",
+      "discovery": {
+        "release_group_mbid": "5410d0f6-3991-44fd-998e-175ae55b94fe",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f0dd03440152ba6f93cf368d7e0bf66db6339e06cdd778b7992d61deef86df93",
+      "response_path": "releases/46a385b0-d21c-4455-ab67-441a9a4eb0c4.json",
+      "musicbrainz_title": "Albore",
+      "musicbrainz_date": "2016-04-11",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "5410d0f6-3991-44fd-998e-175ae55b94fe",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "47873c43-4337-4d3b-9bf2-959f85a7cec1",
       "album_title": "In a Silent Way",
       "artist": "Miles Davis",
@@ -1950,7 +2130,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1b1478404c1b3a46793fc1e8dff5d02ca99ddb5abd411af48c39643e694408a3",
       "response_path": "releases/4af14950-8f6c-423d-b71f-3255ba7718f1.json",
       "musicbrainz_title": "Intrigue With Soul",
@@ -2021,6 +2201,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "4e791635-2e7c-4c28-88a5-94768c5f7f05",
+      "album_title": "Hot Sax on the Boardwalk",
+      "artist": "",
+      "seed_release_year": "2022-07-31",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4e791635-2e7c-4c28-88a5-94768c5f7f05",
+      "discovery": {
+        "release_group_mbid": "1dd45cdc-65ef-4f64-8d6b-94b1be6919a0",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a63858cbb85bf85116ad76f506b482784e440e2e17f719284122bf8a988f8bd2",
+      "response_path": "releases/4e791635-2e7c-4c28-88a5-94768c5f7f05.json",
+      "musicbrainz_title": "Hot Sax on the Boardwalk",
+      "musicbrainz_date": "2022-07-31",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1dd45cdc-65ef-4f64-8d6b-94b1be6919a0",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
     },
     {
       "release_mbid": "4efb0872-1bb1-375d-bae7-7a39f5f52018",
@@ -2489,7 +2699,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "67e5fe773c8211799c18a2b96850b5db14e918eb7ab31b9ae574a48354fe8f72",
       "response_path": "releases/5d259b26-7f15-4e2c-aaff-e414976e66ef.json",
       "musicbrainz_title": "Molòn Labè (Come and Get Them!)",
@@ -2500,6 +2710,66 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "5e328a22-1998-417b-b878-43ffa45f991f",
+      "album_title": "Jungle Fever",
+      "artist": "",
+      "seed_release_year": "1978",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/5e328a22-1998-417b-b878-43ffa45f991f",
+      "discovery": {
+        "release_group_mbid": "4d7833f3-a817-3f07-a321-e8ace91c2c0f",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "97977e16c05ce9e0cfd6cfa4665457a3534f83976354c895610a8db6e4e8ba43",
+      "response_path": "releases/5e328a22-1998-417b-b878-43ffa45f991f.json",
+      "musicbrainz_title": "Jungle Fever",
+      "musicbrainz_date": "1978",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4d7833f3-a817-3f07-a321-e8ace91c2c0f",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "5f646f8b-2425-4bbf-9fb8-c5924adde418",
+      "album_title": "Drifting",
+      "artist": "",
+      "seed_release_year": "2025-02-07",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/5f646f8b-2425-4bbf-9fb8-c5924adde418",
+      "discovery": {
+        "release_group_mbid": "82391b4c-cb91-4c12-927b-b93de2beb328",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ce69f3dfb871dd5ee22caf88b71f6761ee079e7c703aba11e53a34c82c8c2dc6",
+      "response_path": "releases/5f646f8b-2425-4bbf-9fb8-c5924adde418.json",
+      "musicbrainz_title": "Drifting",
+      "musicbrainz_date": "2025-02-07",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "82391b4c-cb91-4c12-927b-b93de2beb328",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
     },
     {
       "release_mbid": "5facc827-7435-4454-9bfd-05b9fb09eb4c",
@@ -2796,7 +3066,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d596d7246bcc8aa9d1f67380c51f4e3dc32f831c0724377e3cd68ab480c17a45",
       "response_path": "releases/6729913d-c3a1-4d4c-a543-2b0ceb8c9b8f.json",
       "musicbrainz_title": "Coaxial",
@@ -2960,7 +3230,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6c3f2e364b0f6224eb7f403c2c8db28b80ae5656c2a115c7b384d8dcb7bc6b80",
       "response_path": "releases/6cdf8b37-8f78-46b1-868b-00811732c299.json",
       "musicbrainz_title": "El Gran Gotzilla",
@@ -3056,7 +3326,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "11aa26211bf34e1d9d0cd43d45e238722e5872888f09d6efecfdfdee08b099b9",
       "response_path": "releases/722b4644-a62d-4873-984f-2c56f9d37456.json",
       "musicbrainz_title": "Original Album Classics",
@@ -3157,6 +3427,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "7652c3b6-bd87-4f1a-bec7-ac588c9051a6",
+      "album_title": "Change of Scenes",
+      "artist": "",
+      "seed_release_year": "2011",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7652c3b6-bd87-4f1a-bec7-ac588c9051a6",
+      "discovery": {
+        "release_group_mbid": "63f1a6f2-c674-45bf-8896-de417c24efa5",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ac4059f0a7eb31d3c1363bc7eeeeed6fde344bdecb24605568a1e6e2243f6cc5",
+      "response_path": "releases/7652c3b6-bd87-4f1a-bec7-ac588c9051a6.json",
+      "musicbrainz_title": "Change of Scenes",
+      "musicbrainz_date": "2011",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "IT",
+      "release_group_mbid": "63f1a6f2-c674-45bf-8896-de417c24efa5",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "7665c119-6f02-4ab8-b0ff-96eda5782e6a",
@@ -3596,6 +3896,36 @@
       "expected_track_count": 18
     },
     {
+      "release_mbid": "86d07144-86c5-4112-bfbf-f3d30562e97b",
+      "album_title": "Diggin’ on Blue: Mixed by DJ Krush & Muro",
+      "artist": "",
+      "seed_release_year": "2019-07-24",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/86d07144-86c5-4112-bfbf-f3d30562e97b",
+      "discovery": {
+        "release_group_mbid": "1c9f2a0a-d4c2-44db-91b9-665707ead91d",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "832da3050cd1de0736456d700759883f45227961d5aba4a8da012ab3c36d4ec8",
+      "response_path": "releases/86d07144-86c5-4112-bfbf-f3d30562e97b.json",
+      "musicbrainz_title": "Diggin’ on Blue: Mixed by DJ Krush & Muro",
+      "musicbrainz_date": "2019-07-24",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "JP",
+      "release_group_mbid": "1c9f2a0a-d4c2-44db-91b9-665707ead91d",
+      "media_count": 2,
+      "observed_track_count": 45,
+      "expected_track_count": 45
+    },
+    {
       "release_mbid": "870731d7-c145-4832-87a8-c07619c0f479",
       "album_title": "In Japan",
       "artist": "",
@@ -3624,6 +3954,36 @@
       "media_count": 1,
       "observed_track_count": 4,
       "expected_track_count": 4
+    },
+    {
+      "release_mbid": "871001e3-d7d0-4965-be4d-16d8f4f1b8ef",
+      "album_title": "Music Over the Ruins",
+      "artist": "",
+      "seed_release_year": "2018-10-04",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/871001e3-d7d0-4965-be4d-16d8f4f1b8ef",
+      "discovery": {
+        "release_group_mbid": "e566e906-548a-4513-9401-cda0138213bb",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b3167c8380a792abfec5d47c9f801e0a04dc051c0c68a44ab61befc4484e55fb",
+      "response_path": "releases/871001e3-d7d0-4965-be4d-16d8f4f1b8ef.json",
+      "musicbrainz_title": "Music Over the Ruins",
+      "musicbrainz_date": "2018-10-04",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "BE",
+      "release_group_mbid": "e566e906-548a-4513-9401-cda0138213bb",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "88cf9ad8-b8f7-4646-8e04-d6489c31d385",
@@ -3926,6 +4286,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "915d9227-8a07-4b91-a4dd-fa1f73e23047",
+      "album_title": "2015-10-29: Ampere, Munich, Germany",
+      "artist": "",
+      "seed_release_year": "2015",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/915d9227-8a07-4b91-a4dd-fa1f73e23047",
+      "discovery": {
+        "release_group_mbid": "30c64138-f3d9-4936-bc64-f152998b2ac1",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c426aa6ee173229008a736e80a64b33b35c22b732c4920a4344d97a89c927759",
+      "response_path": "releases/915d9227-8a07-4b91-a4dd-fa1f73e23047.json",
+      "musicbrainz_title": "2015-10-29: Ampere, Munich, Germany",
+      "musicbrainz_date": "2015",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "XW",
+      "release_group_mbid": "30c64138-f3d9-4936-bc64-f152998b2ac1",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "928c547b-c0cb-420c-8233-a4b3df2b5727",
       "album_title": "Study in Brown",
       "artist": "Clifford Brown & Max Roach",
@@ -4106,7 +4496,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "dbe62972dbb3f9be921ac991770d6500e82623a1168e80bc402ba26943b8ea3d",
       "response_path": "releases/999c56b8-2093-4db0-9b4a-d028978487f3.json",
       "musicbrainz_title": "Handmade",
@@ -4237,6 +4627,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "a0af4cee-339c-4fc1-86f1-5999acc2c6c4",
+      "album_title": "Babylon",
+      "artist": "",
+      "seed_release_year": "2008",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a0af4cee-339c-4fc1-86f1-5999acc2c6c4",
+      "discovery": {
+        "release_group_mbid": "a33d4c3e-a389-496d-8492-4caa9d8f043e",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1aab3c821753d1e1a90aa8aaba974159d76e707b86256f8a5df87783e71801c9",
+      "response_path": "releases/a0af4cee-339c-4fc1-86f1-5999acc2c6c4.json",
+      "musicbrainz_title": "Babylon",
+      "musicbrainz_date": "2008",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "PT",
+      "release_group_mbid": "a33d4c3e-a389-496d-8492-4caa9d8f043e",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
     },
     {
       "release_mbid": "a23d1413-72f1-4658-80b7-c933906a17a2",
@@ -4377,7 +4797,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a30462429d76abb0b0674e86c840b76a1fdf8b639cdc83d36ae0c6f56895127e",
       "response_path": "releases/a74353bd-b799-4632-8e64-84ef800627c9.json",
       "musicbrainz_title": "Mythos - Metamorphosis",
@@ -4661,6 +5081,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "b2907e7b-9853-4312-8617-955d1a4d0f20",
+      "album_title": "It’s a Fact",
+      "artist": "",
+      "seed_release_year": "1982-03",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b2907e7b-9853-4312-8617-955d1a4d0f20",
+      "discovery": {
+        "release_group_mbid": "15dbb6c6-ea8e-4ea6-9942-970c81c4ff7b",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0911ccfc40b9a3f0768a36e964b5db97f38eb7813921c9252abaef775e963c9d",
+      "response_path": "releases/b2907e7b-9853-4312-8617-955d1a4d0f20.json",
+      "musicbrainz_title": "It’s a Fact",
+      "musicbrainz_date": "1982-03",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "15dbb6c6-ea8e-4ea6-9942-970c81c4ff7b",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "b5697d5a-762a-407b-8211-4f2dfd562f8e",
       "album_title": "London/Paris",
       "artist": "",
@@ -4783,6 +5233,66 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "b8634af0-a273-4274-ba13-9e06c8fdf13d",
+      "album_title": "Yollar (Roads) - Jazz Compositions On Themes By Azerbaijan Composers",
+      "artist": "",
+      "seed_release_year": "2008",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b8634af0-a273-4274-ba13-9e06c8fdf13d",
+      "discovery": {
+        "release_group_mbid": "376c2445-a1fd-49ee-abaa-49153dff45d7",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9d57687c18f5d52f0dbb18d22b83c8fb9342baabe547b1598f3f9490de3da077",
+      "response_path": "releases/b8634af0-a273-4274-ba13-9e06c8fdf13d.json",
+      "musicbrainz_title": "Yollar (Roads) - Jazz Compositions On Themes By Azerbaijan Composers",
+      "musicbrainz_date": "2008",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": null,
+      "release_group_mbid": "376c2445-a1fd-49ee-abaa-49153dff45d7",
+      "media_count": 2,
+      "observed_track_count": 28,
+      "expected_track_count": 28
+    },
+    {
+      "release_mbid": "b86e1971-33b0-4b39-83e5-fd480594810b",
+      "album_title": "We've Only Just Begun",
+      "artist": "",
+      "seed_release_year": "1972",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b86e1971-33b0-4b39-83e5-fd480594810b",
+      "discovery": {
+        "release_group_mbid": "331ce9a2-4a62-3b68-a47d-b3defbb9b0ac",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1bc700c896136aac3ae608e53f2ca8ea4f6a96ba536fecec8a87355b97b61f7c",
+      "response_path": "releases/b86e1971-33b0-4b39-83e5-fd480594810b.json",
+      "musicbrainz_title": "We've Only Just Begun",
+      "musicbrainz_date": "1972",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "331ce9a2-4a62-3b68-a47d-b3defbb9b0ac",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "b8ed6df5-8f0b-4ad7-b9ec-e6914fb3a2c0",
@@ -4952,7 +5462,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "8eceec61e43808a035462988047f9116f8b57db7acadf27d1658ce55e2657cfe",
       "response_path": "releases/bdab1eda-d0ed-4bb2-a489-b8641810db44.json",
       "musicbrainz_title": "Triple Libra",
@@ -5015,7 +5525,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "eaea07f22fcc2c39ba25e65e8a43f3f2895d6c7088222e0d87fd359d64139fe1",
       "response_path": "releases/c1094d3b-f6ca-4a0c-bde9-3ab028940d88.json",
       "musicbrainz_title": "Hands",
@@ -5215,6 +5725,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "cb6fc5d3-edad-4ffc-a80a-d671b1207efd",
+      "album_title": "Black Fire",
+      "artist": "",
+      "seed_release_year": "1976",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/cb6fc5d3-edad-4ffc-a80a-d671b1207efd",
+      "discovery": {
+        "release_group_mbid": "0accd9d8-4d3e-4c99-b74e-0fe7d6870153",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1b19ca007b2165c6c563605e6f99971ace9a3102efc21d3ed435d28cd3299dbe",
+      "response_path": "releases/cb6fc5d3-edad-4ffc-a80a-d671b1207efd.json",
+      "musicbrainz_title": "Black Fire",
+      "musicbrainz_date": "1976",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "ZA",
+      "release_group_mbid": "0accd9d8-4d3e-4c99-b74e-0fe7d6870153",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "cc5e221c-a8ff-4462-8c75-4579621eb91b",
       "album_title": "The Blue Man",
       "artist": "",
@@ -5333,6 +5873,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "d2275fbd-c419-4170-9551-1692edd0095b",
+      "album_title": "Repetitions (Letters to Krzysztof Komeda)",
+      "artist": "",
+      "seed_release_year": "2017-06-17",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d2275fbd-c419-4170-9551-1692edd0095b",
+      "discovery": {
+        "release_group_mbid": "f14d13ac-741e-463d-a887-adaca63baaf8",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5515bf79344c8592ba1640cca724f5209a5fb7af00f4df6975585d4520229892",
+      "response_path": "releases/d2275fbd-c419-4170-9551-1692edd0095b.json",
+      "musicbrainz_title": "Repetitions (Letters to Krzysztof Komeda)",
+      "musicbrainz_date": "2017-06-17",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "XW",
+      "release_group_mbid": "f14d13ac-741e-463d-a887-adaca63baaf8",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
     },
     {
       "release_mbid": "d29cdb86-5c12-4107-8408-6efab3749b26",
@@ -5763,6 +6333,36 @@
       "expected_track_count": 22
     },
     {
+      "release_mbid": "e339cb4b-8432-49c3-8378-744f66315ca0",
+      "album_title": "Seclused in Light",
+      "artist": "",
+      "seed_release_year": "2022-03-25",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e339cb4b-8432-49c3-8378-744f66315ca0",
+      "discovery": {
+        "release_group_mbid": "9daf0efa-25ec-48b0-a426-48ad2abb8665",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "34841fcdaf1e9c7d0448d49d958150a9a33e112a2172a14aed6b2bc7f89a9f6e",
+      "response_path": "releases/e339cb4b-8432-49c3-8378-744f66315ca0.json",
+      "musicbrainz_title": "Seclused in Light",
+      "musicbrainz_date": "2022-03-25",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "XW",
+      "release_group_mbid": "9daf0efa-25ec-48b0-a426-48ad2abb8665",
+      "media_count": 1,
+      "observed_track_count": 16,
+      "expected_track_count": 16
+    },
+    {
       "release_mbid": "e38ba71d-0ea4-4d23-a1ea-298ed8831b89",
       "album_title": "...As Promised",
       "artist": "",
@@ -5821,6 +6421,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "e62bc137-3c90-48d7-95eb-ddd688728222",
+      "album_title": "Zbigniew Namysłowski",
+      "artist": "",
+      "seed_release_year": "1977",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e62bc137-3c90-48d7-95eb-ddd688728222",
+      "discovery": {
+        "release_group_mbid": "098d8104-a068-4e58-920e-2291ce6f885c",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f9ef18bb6d7d7eeb6a2a40b5b66ca2f87e4187ba98eb9394ecbcffcbe542f95f",
+      "response_path": "releases/e62bc137-3c90-48d7-95eb-ddd688728222.json",
+      "musicbrainz_title": "Zbigniew Namysłowski",
+      "musicbrainz_date": "1977",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "PL",
+      "release_group_mbid": "098d8104-a068-4e58-920e-2291ce6f885c",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "e7e4d0ca-aff5-4e3c-abe8-56497d9fc769",
@@ -5941,6 +6571,36 @@
       "media_count": 1,
       "observed_track_count": 1,
       "expected_track_count": 1
+    },
+    {
+      "release_mbid": "ece035f3-6382-49c5-87ca-a0091a73b3a6",
+      "album_title": "Milestones",
+      "artist": "",
+      "seed_release_year": "2005",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ece035f3-6382-49c5-87ca-a0091a73b3a6",
+      "discovery": {
+        "release_group_mbid": "8d9dda1e-b55b-49b2-beca-c447d9502afd",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T17:59:06.965488+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d0986a1168cd8e764229e69ec9b960a92d5ef9a6801193fe67261dfcc42567d0",
+      "response_path": "releases/ece035f3-6382-49c5-87ca-a0091a73b3a6.json",
+      "musicbrainz_title": "Milestones",
+      "musicbrainz_date": "2005",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "AU",
+      "release_group_mbid": "8d9dda1e-b55b-49b2-beca-c447d9502afd",
+      "media_count": 2,
+      "observed_track_count": 32,
+      "expected_track_count": 32
     },
     {
       "release_mbid": "ed25245c-83ca-4294-bf46-9f29c57b3098",
@@ -6328,7 +6988,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "44c8c6c21c1de1d32e243b287f43c9ec6a9a32b715f4c0859c3f5bd727b5bbbf",
       "response_path": "releases/fd2f3823-23ae-4b49-8321-0d70ca5e01c8.json",
       "musicbrainz_title": "Sounds Zila",
@@ -6388,7 +7048,7 @@
         "discovered_at": "2026-12-24T17:52:32.881160+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7916b0e9162ec733c02bf18752ba51a02be8c3bf8984cdf8de43b3fac31e9e78",
       "response_path": "releases/fddb5399-e9df-41e4-8fb2-16586b21ca7f.json",
       "musicbrainz_title": "Lip Service",
