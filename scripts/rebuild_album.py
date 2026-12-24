@@ -85,15 +85,15 @@ def norm(value: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", value))
 
 
-def normalize_song_title(title: str) -> tuple[str, str | None]:
-    """Return composition lookup key and preserved version/arrangement qualifier."""
-    raw = title.strip()
-    # Spotify often appends edition/mastering metadata to the composition title.
-    # Remove only known terminal production labels; keep musical identity labels
-    # such as live, alternate take, take number, instrumental and intro intact.
+def strip_production_suffixes(title: str) -> str:
+    """Remove mastering/edition labels without removing performance identity."""
+    raw = str(title or "").strip()
     suffix_patterns = (
         r"\s*[-–—]\s*remaster(?:ed)?\s*\d{4}\s*/\s*rudy van gelder edition\s*$",
         r"\s*/\s*remaster(?:ed)?\s*\d{4}\s*/\s*rudy van gelder edition\s*$",
+        r"\s*[-–—]\s*rudy van gelder edition\s*/\s*remaster(?:ed)?\s*\d{4}\s*$",
+        r"\s*[-–—]\s*rudy van gelder edition(?:\s*/\s*remaster(?:ed)?(?:\s*\d{4})?)?\s*$",
+        r"\s*[-–—]\s*rudy van gelder remaster(?:ed)?(?:\s+\d{4})?\s*$",
         r"\s*(?:[-–—:]\s*)?(?:\(|\[)?\s*(?:\d{4}\s+)?(?:digital\s+)?remaster(?:ed)?(?:\s+\d{4})?\s*(?:\)|\])?\s*$",
         r"\s*[\(\[]\s*(?:original\s+)?(?:mono|stereo)\s+reference\s+master\s*[\)\]]\s*$",
         r"\s*[-–—:]\s*(?:\d{4}\s+)?(?:mono|stereo)\s+(?:mix|master)\s*$",
@@ -110,6 +110,26 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
             cleaned = re.sub(pattern, "", raw, flags=re.I)
             if cleaned != raw:
                 raw, changed = cleaned.strip(), True
+    return raw
+
+
+def spotify_title_query_forms(title: str) -> list[str]:
+    """Search raw and normalized title spellings without erasing take identity."""
+    raw = str(title or "").strip()
+    cleaned = strip_production_suffixes(raw)
+    forms = [raw, cleaned]
+    key, variant = normalize_song_title(cleaned) if cleaned else ("", None)
+    if key:
+        forms.append(key)
+    if variant:
+        forms.append(f"{key} {variant}")
+    seen = set()
+    return [x for x in forms if x and not (norm(x) in seen or seen.add(norm(x)))]
+
+
+def normalize_song_title(title: str) -> tuple[str, str | None]:
+    """Return composition lookup key and preserved version/arrangement qualifier."""
+    raw = strip_production_suffixes(title)
     variant = None
     match = TAKE_RE.search(raw)
     if match:
@@ -118,8 +138,6 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
         match = VARIANT_RE.search(raw)
         if match:
             variant, raw = norm(match.group(1)), raw[:match.start()].strip()
-    # MusicBrainz may title the same take "alternate take 4" while Spotify
-    # shortens it to "take 4". Canonicalize both labels before matching.
     if variant:
         take_match = re.search(r"(?:alternate\s+)?take\s*#?\s*(\d+[a-z]?)", variant, re.I)
         if take_match:
@@ -130,12 +148,9 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
             variant = "breakdown"
     raw = re.sub(r"\s*[-–—]\s*instrumental\s*$", "", raw, flags=re.I)
     key = norm(raw)
-    # Spotify catalogue spellings differ from the title used by the original
-    # Columbia LP for these two Mingus Ah Um performances.
     key = {"better get hit in your soul": "better git it in your soul"}.get(key, key)
     key = re.sub(r"\bcolours\b", "colors", key)
     return key, variant
-
 
 def duration_compatible(a: int | None, b: int | None, tolerance_ms: int = 2000) -> bool:
     return a is not None and b is not None and abs(int(a) - int(b)) <= tolerance_ms
