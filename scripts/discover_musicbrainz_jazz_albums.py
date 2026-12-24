@@ -66,12 +66,19 @@ def discover(output_dir: Path, groups_per_run: int = 25, interval: float = 1.1) 
     added = inspected = 0
     now = datetime.now(timezone.utc).isoformat()
 
+    failures = []
     for group in groups:
         group_id = group.get("id")
         if not group_id or group_id in known_groups:
             continue
         inspected += 1
-        lookup = request_json(f"{API}release-group/{group_id}?{urlencode({'inc':'releases','fmt':'json'})}", interval=interval)
+        try:
+            lookup = request_json(f"{API}release-group/{group_id}?{urlencode({'inc':'releases','fmt':'json'})}", interval=interval)
+        except Exception as exc:
+            failure = {"release_group_mbid": group_id, "error": f"{type(exc).__name__}: {exc}", "failed_at": now}
+            failures.append(failure)
+            print(f"discovery lookup failed; skipping group {group_id}: {failure['error']}", flush=True)
+            continue
         releases = lookup.get("releases") or []
         official = [r for r in releases if str(r.get("status") or "").casefold() == "official" and r.get("id")]
         if not official:
@@ -112,13 +119,14 @@ def discover(output_dir: Path, groups_per_run: int = 25, interval: float = 1.1) 
         "groups_returned": len(groups),
         "groups_inspected": inspected,
         "candidates_added": added,
+        "failures": failures,
     }
     queue["updated_at"] = now
     queue["candidate_count"] = len(queue["candidates"])
     atomic_json(queue_path, queue)
     atomic_json(state_path, state)
     return {"groups_returned": len(groups), "groups_inspected": inspected, "candidates_added": added,
-            "candidate_count": len(queue["candidates"]), "next_offset": next_offset, "query": QUERY}
+            "candidate_count": len(queue["candidates"]), "next_offset": next_offset, "query": QUERY, "failures": failures}
 
 
 def main() -> int:
@@ -129,7 +137,21 @@ def main() -> int:
     args = parser.parse_args()
     if not 1 <= args.groups_per_run <= 100 or args.request_interval < 1.0:
         parser.error("groups-per-run must be 1..100 and request-interval at least 1.0")
-    print(json.dumps(discover(args.output_dir, args.groups_per_run, args.request_interval), indent=2))
+    try:
+        result = discover(args.output_dir, args.groups_per_run, args.request_interval)
+    except Exception as exc:
+        # Search endpoint outage: preserve a durable diagnostic and allow the
+        # enclosing workflow to continue processing the existing discovery queue.
+        failure = {
+            "component": "musicbrainz_discovery_search",
+            "error": f"{type(exc).__name__}: {exc}",
+            "failed_at": datetime.now(timezone.utc).isoformat(),
+            "retry_policy": "retry on the next collection cycle",
+        }
+        atomic_json(args.output_dir / "discovery-last-failure.json", failure)
+        print(json.dumps({"discovery_status": "failed_skipped", **failure}, indent=2), flush=True)
+        return 0
+    print(json.dumps(result, indent=2))
     return 0
 
 
