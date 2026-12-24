@@ -215,9 +215,13 @@ def build_candidates(directory: Path) -> dict[str, Any]:
                 for row in session_rows.get(rid, []) if row.get("context_begin_year")
             ]
         if primary:
-            album["candidate_original_track_order"] = [
-                rid for _, _, rid in sorted(primary["tracks"]) if rid in album["tracks"]
-            ]
+            ordered = []
+            seen = set()
+            for _, _, rid in sorted(primary["tracks"]):
+                if rid in album["tracks"] and rid not in seen:
+                    ordered.append(rid)
+                    seen.add(rid)
+            album["candidate_original_track_order"] = ordered
         else:
             album["candidate_original_track_order"] = []
         primary_ids = set(album["candidate_original_track_order"])
