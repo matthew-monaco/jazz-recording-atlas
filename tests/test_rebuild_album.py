@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 from pathlib import Path
 
-from scripts.rebuild_album import MusicBrainz, normalize_song_title, spotify_title_query_forms, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, spotify_search_items, spotify_search_hierarchical, spotify_search_album, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after, spotify_stage_is_complete, spotify_album_id_for_release, spotify_matching_metadata_gaps, personnel_is_explicitly_uncredited
+from scripts.rebuild_album import MusicBrainz, MusicBrainzRateLimitDeferred, normalize_song_title, spotify_title_query_forms, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, spotify_search_items, spotify_search_hierarchical, spotify_search_album, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after, spotify_stage_is_complete, spotify_album_id_for_release, spotify_matching_metadata_gaps, personnel_is_explicitly_uncredited
 
 
 class RebuildAlbumTests(unittest.TestCase):
@@ -163,6 +163,16 @@ class RebuildAlbumTests(unittest.TestCase):
         self.assertGreaterEqual(len(mb.calls),3)
         self.assertTrue(all(call[1]["limit"]==100 for call in mb.calls))
         self.assertTrue(all("release-events" in call[1]["inc"] for call in mb.calls))
+
+    def test_musicbrainz_long_retry_after_is_deferred_without_sleeping(self):
+        mb=MusicBrainz(pause=0)
+        response=unittest.mock.Mock(status_code=429,headers={"Retry-After":"3600"})
+        mb.session.get=unittest.mock.Mock(return_value=response)
+        with patch("scripts.rebuild_album.time.sleep") as sleep:
+            with self.assertRaises(MusicBrainzRateLimitDeferred):
+                mb.get("/release",{"query":"release:Blue Train"})
+        self.assertEqual(mb.session.get.call_count,1)
+        sleep.assert_not_called()
 
     def test_musicbrainz_release_search_pages_beyond_first_hundred_results(self):
         class PagedMusicBrainz(MusicBrainz):
