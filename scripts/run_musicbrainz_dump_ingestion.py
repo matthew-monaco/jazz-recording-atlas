@@ -12,6 +12,7 @@ from scripts.enrich_musicbrainz_album_bundles import run as enrich_albums
 from scripts.ingest_musicbrainz_postgres_exports import ingest as ingest_postgres
 from scripts.audit_musicbrainz_postgres_parity import run as audit_postgres
 from scripts.build_musicbrainz_album_families import build as build_album_families
+from scripts.audit_musicbrainz_album_tracklists import run as audit_tracklists
 
 def sha(path):
  h=hashlib.sha256()
@@ -48,6 +49,7 @@ def run(args):
  release_bundles=work/"release-bundles.jsonl";enriched=work/"album-review-enriched.jsonl"
  audited=work/"album-review-postgres-audited.jsonl"
  family_file=work/"album-families-review.jsonl";family_index=work/"album-families.sqlite"
+ tracklist_file=work/"album-families-tracklist-audited.jsonl"
  canonical,canonical_state=cached_stage(cache_path,cache,"canonical-index",
   [args.canonical_metadata,args.canonical_release_map,args.canonical_recording_map],[canonical_db],
   lambda:build_canonical(args.canonical_metadata,args.canonical_release_map,args.canonical_recording_map,canonical_db),
@@ -88,8 +90,12 @@ def run(args):
   lambda:build_album_families(family_input,family_file,family_index),
   implementation_files=[ROOT/"scripts/build_musicbrainz_album_families.py"])
  manifest["album_families"]=families;manifest["stages"]["album_families"]=family_state
+ tracklist_audit,tracklist_state=cached_stage(cache_path,cache,"tracklist-audit",[family_file],[tracklist_file],
+  lambda:audit_tracklists(family_file,tracklist_file),
+  implementation_files=[ROOT/"scripts/audit_musicbrainz_album_tracklists.py"])
+ manifest["tracklist_audit"]=tracklist_audit;manifest["stages"]["tracklist_audit"]=tracklist_state
  manifest["release_level_review_file"]=str(family_input)
- manifest["final_album_review_file"]=str(family_file)
+ manifest["final_album_review_file"]=str(tracklist_file)
  manifest_path=work/"ingestion-manifest.json"
  manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  return {"manifest":str(manifest_path),"final_album_review_file":manifest["final_album_review_file"],
