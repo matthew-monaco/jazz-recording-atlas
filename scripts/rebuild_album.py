@@ -1078,7 +1078,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
         if group_id:
             from scripts.rebuild_editions import discover_release_history
             original_info=report.get("original_release") or {}
-            history=discover_release_history(mb,group_id,original_info.get("id") or release.get("id"),report["tracks"],original_info.get("date") or release_date,album["title"],album_artist,album.get("edition_release_ids",[]))
+            history=discover_release_history(mb,group_id,original_info.get("id") or release.get("id"),report["tracks"],original_info.get("date") or release_date,album["title"],album_artist,album.get("edition_release_ids",[]),album.get("excluded_medium_titles",[]))
             report["release_history"]={"release_count":history["release_count"],"qualifying_release_count":history["qualifying_release_count"],
                 "curated_edition_ids":history["curated_edition_ids"],"bonus_track_candidates":history["bonus_track_candidates"],"duplicate_candidates":history["duplicate_candidates"],"excluded_candidates":history["excluded_candidates"]}
             for track in report["tracks"]:
