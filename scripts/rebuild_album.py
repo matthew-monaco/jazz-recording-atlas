@@ -907,6 +907,13 @@ def fetch_spotify_album(album_id: str) -> list[dict[str, Any]]:
             continue
         for item in spotify_track_objects(payload):
             found[item["id"]] = item
+    # The dedicated embed parser is a second extraction strategy for Spotify
+    # page builds that serialize track objects outside the primary parser's
+    # expected shape. Both parsers read the same official album embed response.
+    if not found:
+        from scripts.spotify_album_embed_match import parse_album
+        for item in parse_album(response.text):
+            found[item["id"]] = item
     return list(found.values())
 
 
