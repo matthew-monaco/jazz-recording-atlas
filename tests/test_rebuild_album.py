@@ -243,6 +243,39 @@ class RebuildAlbumTests(unittest.TestCase):
                 self.assertEqual(match_spotify_album_track(track, [candidate], index, "Lee Morgan"),
                                  candidate["id"])
 
+    def test_a_love_supreme_movement_prefixes_and_spelling_normalize_across_editions(self):
+        cases=[
+            ("Part 1: Acknowledgment (alternate take)",
+             "A Love Supreme, Pt. I - Acknowledgement (alternate take)"),
+            ("Part 2: Resolution (breakdown)",
+             "A Love Supreme Pt. II - Resolution (Take 6/Breakdown)"),
+            ("Part 3: Pursuance (live)",
+             "A Love Supreme Pt. III - Pursuance (Live in Juan-les-Pins)"),
+            ("Part 4: Psalm", "A Love Supreme Pt. IV - Psalm"),
+        ]
+        for left,right in cases:
+            with self.subTest(left=left,right=right):
+                self.assertEqual(normalize_song_title(left)[0],normalize_song_title(right)[0])
+
+    def test_a_love_supreme_spoken_intro_title_aliases_canonicalize(self):
+        self.assertEqual(normalize_song_title("Introduction by André Francis")[0],
+                         normalize_song_title("Introduction - Live in Juan-les-Pins, France/1965")[0])
+
+    def test_pinned_album_position_and_near_exact_duration_resolve_version_label_differences(self):
+        track={"title":"Part 2: Resolution (Breakdown)","duration_ms":142000,
+               "artist_credits":[{"name":"John Coltrane"}]}
+        candidate={"id":"E"*22,"name":"A Love Supreme Pt. II - Resolution (Take 6/Breakdown)",
+                   "duration_ms":142000,"artists":[{"name":"John Coltrane"}]}
+        self.assertEqual(match_spotify_album_track(track,[candidate],6,"John Coltrane"),"E"*22)
+        self.assertIsNone(match_spotify_album_track(track,[candidate],5,"John Coltrane"))
+
+    def test_pinned_album_position_and_duration_resolve_spoken_intro_title_alias(self):
+        track={"title":"Introduction by André Francis","duration_ms":73000,
+               "artist_credits":[{"name":"André Francis"}]}
+        candidate={"id":"F"*22,"name":"Introduction - Live in Juan-les-Pins, France/1965",
+                   "duration_ms":73000,"artists":[{"name":"André Francis"}]}
+        self.assertEqual(match_spotify_album_track(track,[candidate],5,"John Coltrane"),"F"*22)
+
     def test_mingus_spotify_title_aliases_match_original_lp_recordings(self):
         self.assertEqual(normalize_song_title("Better Get Hit In Your Soul - Instrumental"),
                          ("better git it in your soul", None))
