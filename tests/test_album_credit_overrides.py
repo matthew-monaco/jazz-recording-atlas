@@ -32,6 +32,8 @@ class AlbumCreditOverrideTests(unittest.TestCase):
                         {"name": "Miles Davis", "instruments": ["trumpet"]},
                         {"name": "Symphony Sid Torin", "instruments": ["other vocals"]},
                     ],
+                    "personnel_status": "not_separately_credited",
+                    "personnel_note": "Stale unassigned note.",
                 },
                 {"title": "Darn That Dream", "composer": [], "personnel": [{"name": "Kenny Hagood", "instruments": []}]},
             ],
@@ -68,6 +70,8 @@ class AlbumCreditOverrideTests(unittest.TestCase):
         self.assertEqual([p["name"] for p in spoken["personnel"]], ["Symphony Sid Torin"])
         self.assertEqual(spoken["composer_status"], "not_a_composition")
         self.assertEqual(spoken["composer"], [])
+        self.assertEqual(spoken["personnel_status"], "credited")
+        self.assertNotIn("personnel_note", spoken)
         self.assertEqual(report["tracks"][2]["personnel"][0]["instruments"], ["vocals"])
         self.assertEqual(report["missing"], [])
 
