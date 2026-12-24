@@ -10,6 +10,8 @@ on:
       - "data/rebuild/queue.json"
       - "data/rebuild/bulk-candidates.json"
       - "data/rebuild/album-priority-ranking.json"
+      - "archive/catalog-pre-pilot/**"
+      - "scripts/build_legacy_release_candidates.py"
       - ".github/workflows/rank-albums.yml"
   workflow_dispatch:
 
@@ -33,21 +35,24 @@ jobs:
           python-version: "3.12"
       - name: Refresh exact completeness audit
         run: python scripts/audit_rebuild_completeness.py
+      - name: Build provisional release candidates from archived evidence
+        run: python scripts/build_legacy_release_candidates.py
       - name: Rank all known album candidates
         run: |
           python scripts/rank_album_candidates.py \
             --reports-dir data/rebuild/research \
             --bulk-candidates data/rebuild/bulk-candidates.json \
+            --legacy-candidates data/rebuild/legacy-release-candidates.json \
             --queue data/rebuild/queue.json \
             --output data/rebuild/album-priority-ranking.json
       - name: Commit refreshed ranking
         run: |
-          if git diff --quiet -- data/rebuild/completeness-audit.json data/rebuild/album-priority-ranking.json; then
+          if git diff --quiet -- data/rebuild/completeness-audit.json data/rebuild/legacy-release-candidates.json data/rebuild/album-priority-ranking.json; then
             echo "Ranking is already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/rebuild/completeness-audit.json data/rebuild/album-priority-ranking.json
+          git add data/rebuild/completeness-audit.json data/rebuild/legacy-release-candidates.json data/rebuild/album-priority-ranking.json
           git commit -m "Refresh album metadata priority ranking"
           git push
