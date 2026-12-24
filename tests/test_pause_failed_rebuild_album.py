@@ -31,6 +31,12 @@ class PauseFailedRebuildAlbumTests(unittest.TestCase):
         updated,_=pause_failed_album(queue,state,"mingus-ah-um",12345)
         self.assertEqual(updated["consecutive_failures"],1)
 
+    def test_publication_failure_is_distinguished_from_research_failure(self):
+        queue={"albums":[{"id":"mingus-ah-um"}]}
+        state={"retry_queue":[],"failed":[],"completed":[],"consecutive_failures":0}
+        updated,_=pause_failed_album(queue,state,"mingus-ah-um",98765,"publication")
+        self.assertIn("Publication/deployment validation failed",updated["pause_reason"])
+
     def test_unknown_album_is_rejected(self):
         with self.assertRaises(ValueError):
             pause_failed_album({"albums":[{"id":"mingus-ah-um"}]},{},"waltz-for-debby",12345)

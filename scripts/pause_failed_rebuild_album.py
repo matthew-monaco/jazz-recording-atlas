@@ -10,7 +10,7 @@ from typing import Any
 
 
 def pause_failed_album(queue: dict[str, Any], state: dict[str, Any], current_album_id: str,
-                      research_run_id: int) -> tuple[dict[str, Any], dict[str, Any]]:
+                      research_run_id: int, failure_stage: str = "research") -> tuple[dict[str, Any], dict[str, Any]]:
     albums = queue.get("albums", []) or []
     ids = [str(album.get("id")) for album in albums if album.get("id")]
     if current_album_id not in ids:
@@ -27,8 +27,9 @@ def pause_failed_album(queue: dict[str, Any], state: dict[str, Any], current_alb
     retry_queue = [x for x in (state.get("retry_queue", []) or []) if x != current_album_id]
     state["retry_queue"] = [current_album_id, *retry_queue]
     state["queue_paused"] = True
+    stage_label = "publication/deployment validation" if failure_stage == "publication" else "research"
     state["pause_reason"] = (
-        f"Research run {research_run_id} failed for {current_album_id}; "
+        f"{stage_label.capitalize()} failed for {current_album_id} (research run {research_run_id}); "
         "diagnose the failure before retrying or advancing."
     )
     state["last_failed_album"] = current_album_id
@@ -51,12 +52,13 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--research-run-id", type=int, required=True)
     parser.add_argument("--album-id", required=True, help="Album id from the failed run's original dispatch snapshot")
+    parser.add_argument("--failure-stage", choices=("research", "publication"), default="research")
     args = parser.parse_args()
 
     base = Path("data/rebuild")
     queue = json.loads((base / "queue.json").read_text(encoding="utf-8"))
     state = json.loads((base / "state.json").read_text(encoding="utf-8"))
-    state, dispatch = pause_failed_album(queue, state, args.album_id, args.research_run_id)
+    state, dispatch = pause_failed_album(queue, state, args.album_id, args.research_run_id, args.failure_stage)
 
     report_path = base / "research" / f"{args.album_id}.json"
     checkpoint_path = base / "checkpoints" / f"{args.album_id}.json"
@@ -67,6 +69,7 @@ def main() -> None:
         "album_id": args.album_id,
         "research_run_id": args.research_run_id,
         "status": "failed_paused_for_review",
+        "failure_stage": args.failure_stage,
         "recorded_at": datetime.now(timezone.utc).isoformat(),
         "partial_research_report": str(report_path) if report_path.exists() else None,
         "resumable_checkpoint": str(checkpoint_path) if checkpoint_path.exists() else None,

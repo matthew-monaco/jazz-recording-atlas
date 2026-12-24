@@ -149,16 +149,18 @@ jobs:
           done
           echo "Could not commit queue advancement after live deployment."
           exit 1
-      - name: Pause queue after failed research; preserve album for retry
-        if: github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'cancelled') && steps.queue.outputs.paused != 'true'
+      - name: Pause queue after failed research or publication; preserve album for retry
+        if: github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'cancelled' || (github.event.workflow_run.conclusion == 'success' && failure())) && steps.queue.outputs.paused != 'true'
         env:
           RESEARCH_RUN_ID: ${{ github.event.workflow_run.id }}
           RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RESEARCH_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
         run: |
           # Resolve the failed album from the exact commit that launched that run.
           git show "$RUN_HEAD_SHA:data/rebuild/dispatch.json" > "$RUNNER_TEMP/failed-dispatch.json"
           ALBUM_ID="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["album_id"])' "$RUNNER_TEMP/failed-dispatch.json")"
-          python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID"
+          if [ "$RESEARCH_CONCLUSION" = "success" ]; then FAILURE_STAGE=publication; else FAILURE_STAGE=research; fi
+          python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID" --failure-stage "$FAILURE_STAGE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data/rebuild/
@@ -166,10 +168,11 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
-            python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID"
+            if [ "$RESEARCH_CONCLUSION" = "success" ]; then FAILURE_STAGE=publication; else FAILURE_STAGE=research; fi
+            python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID" --failure-stage "$FAILURE_STAGE"
             git add -A data/rebuild/
             git diff --cached --quiet && exit 0
-            git commit -m "Pause queue after failed album research"
+            git commit -m "Pause queue after failed album pipeline"
             if git push origin "HEAD:main"; then
               exit 0
             fi
