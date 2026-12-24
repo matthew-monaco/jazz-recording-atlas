@@ -100,6 +100,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reports-dir", type=Path, default=Path("data/rebuild/research"))
     parser.add_argument("--bulk-candidates", type=Path)
+    parser.add_argument("--queue", type=Path, default=Path("data/rebuild/queue.json"))
     parser.add_argument("--output", type=Path, default=Path("data/rebuild/album-priority-ranking.json"))
     args = parser.parse_args()
 
@@ -114,6 +115,14 @@ def main() -> int:
         x["title"].casefold(),
         x["id"],
     ))
+    queue_items = load_json(args.queue).get("albums", []) if args.queue.exists() else []
+    assessed_ids = {item["id"] for item in ranked}
+    unassessed = [{
+        "id": item.get("id", ""), "title": item.get("title", ""),
+        "artist": item.get("artist", ""),
+        "status": "unassessed_no_research_report",
+        "reason": "No current track-level research report; completeness cannot be scored without evidence.",
+    } for item in queue_items if item.get("id") not in assessed_ids]
     tiers: dict[str, int] = {}
     for item in ranked:
         key = str(item["missing_requirement_count"])
@@ -124,7 +133,10 @@ def main() -> int:
         "publication_policy": "Whole album only. Spotify ID and recording date are optional. Lyricist absence must be explicitly confirmed. Composer, performer and applicable lyricist life dates are required. Personnel must be evidenced at track level.",
         "ranking_method": "Ascending exact count of missing individual requirements; then descending completion percentage; then deterministic title/id.",
         "candidate_count": len(ranked),
+        "queue_target_count": len(queue_items),
+        "unassessed_queue_target_count": len(unassessed),
         "ranked_album_candidates": ranked,
+        "unassessed_queue_targets": unassessed,
         "missing_requirement_tiers": tiers,
         "scope_note": "Only reports and optional bulk candidate file present at run time are ranked. Queue entries without evidence reports are not assigned speculative completeness scores.",
     }
@@ -132,6 +144,8 @@ def main() -> int:
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "candidate_count": len(ranked),
+        "queue_target_count": len(queue_items),
+        "unassessed_queue_target_count": len(unassessed),
         "missing_requirement_tiers": tiers,
         "top_candidates": [
             {k: item[k] for k in ("id", "title", "artist", "missing_requirement_count", "completion_percent")}
