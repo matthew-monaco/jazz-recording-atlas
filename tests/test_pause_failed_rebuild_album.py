@@ -24,6 +24,20 @@ class PauseFailedRebuildAlbumTests(unittest.TestCase):
         self.assertEqual(dispatch["album_id"],"")
         self.assertFalse(dispatch["auto_advance"])
 
+    def test_late_duplicate_failure_does_not_undo_completed_album_or_next_dispatch(self):
+        queue={"albums":[{"id":"the-sidewinder"},{"id":"a-love-supreme"}]}
+        state={"completed":["the-sidewinder"],"failed":["the-sidewinder"],
+               "retry_queue":["a-love-supreme"],"queue_paused":False,
+               "consecutive_failures":0}
+        current_dispatch={"album_id":"a-love-supreme","publish_to_site":True,"auto_advance":True}
+        updated,dispatch=pause_failed_album(
+            queue,state,"the-sidewinder",99999,"publication",current_dispatch)
+        self.assertIn("the-sidewinder",updated["completed"])
+        self.assertNotIn("the-sidewinder",updated["failed"])
+        self.assertEqual(updated["retry_queue"],["a-love-supreme"])
+        self.assertFalse(updated["queue_paused"])
+        self.assertIsNone(dispatch)
+
     def test_same_failed_run_is_counted_once(self):
         queue={"albums":[{"id":"mingus-ah-um"}]}
         state={"retry_queue":[],"failed":[],"completed":[],"consecutive_failures":1,
