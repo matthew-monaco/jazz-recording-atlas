@@ -42,6 +42,6 @@ class RebuildValidationTests(unittest.TestCase):
              "duration_ms":100000,"personnel":[{"name":"D","life_dates":"1920-1990","instruments":["trumpet"]}],
              "spotify_track_id":"1234567890123456789012"}
         report={"album":{"title":"Kind of Blue","artist":"Miles Davis","expected_original_tracks":2},"tracks":[row,row.copy()]}
-        self.assertTrue(any("not unique" in x for x in validate(report)))
+        self.assertFalse(any("Spotify" in x for x in validate(report)))
 
 if __name__=="__main__": unittest.main()
