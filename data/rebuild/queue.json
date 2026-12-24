@@ -702,8 +702,25 @@
       "id": "louis-armstrong-complete-hot-five-hot-seven",
       "title": "The Complete Hot Five and Hot Seven Recordings",
       "artist": "Louis Armstrong",
-      "queue_status": "candidate_pending_musicbrainz_resolution",
-      "notes": "Approved next-batch candidate (Penguin 1001 Jazz Albums guide reference). Before activation, verify the exact MusicBrainz release group, chosen original/defining release, original-program track count, and edition scope. Do not infer or fabricate identifiers or track counts."
+      "queue_status": "candidate_metadata_partially_resolved",
+      "notes": "Edition and 93-track scope verified; exact MusicBrainz release-group and release UUIDs remain unresolved. Do not activate until both are confirmed.",
+      "research_evidence": {
+        "edition": "Columbia/Legacy 2000 four-CD box set, catalog C4K 63527, barcode 074646352724",
+        "confirmed_original_program_track_count": 93,
+        "disc_track_counts": [
+          25,
+          21,
+          23,
+          24
+        ],
+        "sources": [
+          "https://musicbrainz.org/label/011d1192-6f65-45bd-85c4-0400dd45693e?page=208",
+          "https://music.apple.com/us/album/the-complete-hot-five-hot-seven-recordings/477023849",
+          "https://www.qobuz.com/gb-en/album/the-complete-hot-five-hot-seven-recordings-4cd-louis-armstrong/0888880074003",
+          "https://www.allmusic.com/album/the-complete-hot-five-and-hot-seven-recordings-columbia-legacy--mw0000254142"
+        ],
+        "notes": "Identified the intended four-disc 2000 Columbia/Legacy edition, not the separate 2003 Volume 1/2/3 releases. MusicBrainz label discography independently lists the 2000 US C4K 63527 edition as 4xCD with 25+21+23+24 tracks. Apple Music and Qobuz independently identify the 2000 four-disc set as 93 tracks. Exact MusicBrainz release and release-group UUIDs still need confirmation from MusicBrainz before activation; do not substitute volume UUIDs."
+      }
     },
     {
       "id": "duke-ellington-never-no-lament",
