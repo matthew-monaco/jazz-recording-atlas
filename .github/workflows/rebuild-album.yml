@@ -139,8 +139,8 @@ jobs:
       - name: Dispatch deployment after successful research
         if: success() && steps.request.outputs.publish_to_site == 'true' && steps.request.outputs.skip != 'true'
         env:
-          GH_TOKEN: \${{ github.token }}
-          RESEARCH_RUN_ID: \${{ github.run_id }}
+          GH_TOKEN: ${{ github.token }}
+          RESEARCH_RUN_ID: ${{ github.run_id }}
         run: |
           python - <<'PY'
           import json, os
