@@ -703,10 +703,10 @@
       "title": "The Complete Hot Five and Hot Seven Recordings",
       "artist": "Louis Armstrong",
       "queue_status": "configured",
-      "notes": "Configured against the exact 2000 US Columbia/Legacy four-CD edition (C4K 63527), not the separate 2003 volume releases. MusicBrainz release group and release are pinned; four disc counts are 25+21+23+24 (93 total).",
+      "notes": "Configured against the exact 2000 US Columbia/Legacy four-CD edition (C4K 63527), not the separate 2003 volume releases. MusicBrainz release group and release are pinned; four disc counts are 25+21+23+24 (93 total). MusicBrainz's 93 numbered track positions include two explicit [silence] placeholders (disc 3 track 23 and disc 4 track 24), which the research engine correctly excludes from the 91 audio-track catalogue. Validation counts playable/audio tracks, so the configured expected counts are 91, not 93.",
       "research_evidence": {
         "edition": "Columbia/Legacy 2000 four-CD box set, catalog C4K 63527, barcode 074646352724",
-        "confirmed_original_program_track_count": 93,
+        "confirmed_original_program_track_count": 91,
         "disc_track_counts": [
           25,
           21,
@@ -723,12 +723,17 @@
         ],
         "notes": "Exact MusicBrainz release group lists the official US 2000 Columbia/Legacy C4K 63527 4xCD release, 25+21+23+24 tracks. The linked MusicBrainz release record confirms the selected release and full multi-disc tracklist. Apple Music and Qobuz corroborate the 93-song box set. Separate 2003 Volume 1/2/3 releases are not substituted.",
         "musicbrainz_release_group_id": "78b00b36-8cb8-3ae5-86f9-04ed4bae3029",
-        "musicbrainz_release_id": "0b255446-20d8-3a8a-86ac-e8df5678b72e"
+        "musicbrainz_release_id": "0b255446-20d8-3a8a-86ac-e8df5678b72e",
+        "musicbrainz_numbered_track_positions": 93,
+        "non_audio_placeholders": [
+          "Disc 3, track 23: [silence]",
+          "Disc 4, track 24: [silence]"
+        ]
       },
       "musicbrainz_release_group_id": "78b00b36-8cb8-3ae5-86f9-04ed4bae3029",
       "musicbrainz_release_id": "0b255446-20d8-3a8a-86ac-e8df5678b72e",
-      "expected_original_tracks": 93,
-      "expected_total_tracks": 93
+      "expected_original_tracks": 91,
+      "expected_total_tracks": 91
     },
     {
       "id": "duke-ellington-never-no-lament",
