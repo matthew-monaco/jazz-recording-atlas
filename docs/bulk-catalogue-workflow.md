@@ -59,7 +59,7 @@ From the Atlas repository:
 ```bash
 python scripts/build_bulk_album_candidates.py \
   --evidence-dir /path/to/musicbrainz-evidence \
-  --output data/rebuild/bulk-candidates.json
+  --output /path/to/atlas-bulk-candidates.json
 ```
 
 The builder groups appearances by MusicBrainz release-group ID, preserves the
