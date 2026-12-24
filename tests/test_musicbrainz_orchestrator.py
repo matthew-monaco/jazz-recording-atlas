@@ -77,7 +77,8 @@ class OrchestratorCliTests(unittest.TestCase):
    second=run(args)
    self.assertTrue(all(v=="reused" for v in second["stages"].values()))
    artistdump.write_text(json.dumps({"id":"artist-1","name":"Composer Revised"})+"\n")
-   args.preflight_report=None\n   third=run(args)
+   args.preflight_report=None
+   third=run(args)
    self.assertEqual(third["stages"]["canonical_index"],"reused")
    self.assertEqual(third["stages"]["entity_graph"],"rebuilt")
    self.assertEqual(third["stages"]["release_bundles"],"reused")
