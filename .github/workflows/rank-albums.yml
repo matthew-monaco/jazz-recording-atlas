@@ -2,7 +2,7 @@ name: Refresh album priority ranking
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/15 * * * *"
   push:
     branches: [main]
     paths:
