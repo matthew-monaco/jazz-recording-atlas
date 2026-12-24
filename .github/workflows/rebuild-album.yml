@@ -31,7 +31,7 @@ permissions:
 concurrency:
   # Serialize album research against the shared Spotify API and prevent duplicate
   # concurrent queue items from racing to publish.
-  group: clean-album-research
+  group: atlas-catalog-pipeline
   cancel-in-progress: false
 
 jobs:
@@ -46,6 +46,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Refresh queue state from current main
+        run: |
+          git fetch origin main
+          for path in data/rebuild/queue.json data/rebuild/state.json data/rebuild/dispatch.json data/rebuild/pending-publication.json data/rebuild/start.json; do
+            if git cat-file -e "origin/main:$path" 2>/dev/null; then
+              mkdir -p "$(dirname "$path")"
+              git show "origin/main:$path" > "$path"
+            else
+              rm -f "$path"
+            fi
+          done
       - name: Resolve album request
         id: request
         env:
