@@ -148,6 +148,10 @@ def validate_report(report: dict[str, Any]) -> list[str]:
         if not YEAR_RE.fullmatch(text(track.get("earliest_release_year"))):
             errors.append(f"{prefix}: missing/invalid earliest release year")
         composer = track.get("composer")
+        lyricists=track.get("lyricist") or []
+        lyricist_status=text(track.get("lyricist_status")).casefold()
+        if not lyricists and lyricist_status not in {"instrumental","no_lyrics","no_lyricist","not_applicable","confirmed_none"}:
+            errors.append(f"{prefix}: lyricist status is unknown; confirm lyricist or document instrumental/no-lyrics status")
         variant=str(track.get("variant") or "").casefold()
         explicitly_not_composed=(variant=="spoken introduction"
             and track.get("composer_status")=="not_a_composition"
@@ -176,8 +180,9 @@ def validate_report(report: dict[str, Any]) -> list[str]:
                 errors.append(f"{prefix}: missing/invalid duration")
         except (TypeError, ValueError):
             errors.append(f"{prefix}: invalid duration")
-        if not SPOTIFY_ID_RE.fullmatch(text(track.get("spotify_track_id"))):
-            errors.append(f"{prefix}: missing/invalid Spotify ID")
+        spotify_id=text(track.get("spotify_track_id"))
+        if spotify_id and not SPOTIFY_ID_RE.fullmatch(spotify_id):
+            errors.append(f"{prefix}: invalid optional Spotify ID")
     return errors
 
 
@@ -197,6 +202,7 @@ def normalize_recording(track: dict[str, Any]) -> dict[str, Any]:
         "composerStatus": track.get("composer_status") or None,
         "composerNote": text(track.get("composer_note")) or None,
         "lyricist": people(track.get("lyricist")),
+        "lyricistStatus": track.get("lyricist_status") or None,
         "durationMs": int(track.get("duration_ms") or 0),
         "personnel": people(track.get("personnel"), personnel=True),
         "personnelStatus": track.get("personnel_status") or None,
