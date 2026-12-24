@@ -46,7 +46,7 @@ jobs:
               raise SystemExit("No valid MusicBrainz release IDs found in curated batch manifests")
           PY
       - name: Test API ingestion and resume behavior
-        run: python -m unittest tests.test_musicbrainz_catalog_api -v
+        run: python -m unittest discover -s tests -p 'test_musicbrainz_catalog_api.py' -v
       - name: Fetch curated MusicBrainz release records
         env:
           RELEASE_LIMIT: ${{ github.event.inputs.limit || '0' }}
