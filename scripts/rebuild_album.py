@@ -1202,6 +1202,7 @@ def apply_credit_overrides(album, report):
     composer_overrides={norm(title):value for title,value in (album.get("composer_overrides") or {}).items()}
     lyricist_overrides={norm(title):value for title,value in (album.get("lyricist_overrides") or {}).items()}
     personnel_replace_overrides={norm(title):value for title,value in (album.get("personnel_replace_overrides") or {}).items()}
+    personnel_recording_overrides=album.get("personnel_recording_overrides") or {}
     composer_replace_overrides={norm(title):value for title,value in (album.get("composer_replace_overrides") or {}).items()}
     personnel_instrument_overrides={norm(title):value for title,value in (album.get("personnel_instrument_overrides") or {}).items()}
     non_composition_overrides={norm(title):value for title,value in (album.get("non_composition_overrides") or {}).items()}
@@ -1223,6 +1224,7 @@ def apply_credit_overrides(album, report):
         if key in composer_note_overrides:
             track["composer_note"]=str(composer_note_overrides[key])
         add_people(track,"personnel",personnel_overrides.get(key),personnel_source,personnel_url)
+        add_people(track,"personnel",personnel_recording_overrides.get(track.get("recording_mbid")),personnel_source,personnel_url)
         add_people(track,"composer",composer_overrides.get(key), "Curated composer credits", album.get("composer_source_url"))
         add_people(track,"lyricist",lyricist_overrides.get(key), "Curated lyricist credits", album.get("lyricist_source_url"))
         for person in track.get("personnel",[]):
