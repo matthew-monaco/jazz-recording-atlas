@@ -25,6 +25,33 @@ def relations(db,where,params):
           "ended":bool(r[9]),"relationship":json.loads(r[10]),"source_file":r[11],"source_sha256":r[12]}
          for r in db.execute("SELECT source_type,source_mbid,relationship_type,target_type,target_mbid,direction,attributes_json,begin_date,end_date,ended,relationship_json,source_file,source_sha256 FROM mb_relationship WHERE "+where,params)]
 
+def attach_artist_metadata(db, claims):
+    """Attach artist identity and life dates without inferring a track credit."""
+    enriched = []
+    for claim in claims:
+        item = dict(claim)
+        artist_mbid = item.get("target_mbid")
+        artist = entity(db, "artist", artist_mbid) if item.get("target_type") == "artist" and artist_mbid else None
+        if artist:
+            data = artist["data"]
+            life_span = data.get("life-span") or {}
+            item["artist_entity"] = {
+                "mbid": artist_mbid,
+                "name": data.get("name"),
+                "sort_name": data.get("sort-name"),
+                "type": data.get("type"),
+                "life_span": {
+                    "begin": life_span.get("begin"),
+                    "end": life_span.get("end"),
+                    "ended": life_span.get("ended"),
+                },
+                "source_file": artist["source_file"],
+                "source_sha256": artist["source_sha256"],
+            }
+        enriched.append(item)
+    return enriched
+
+
 def embedded_recording_relationships(recording_mbid, raw_relations):
     """Normalize relationships embedded directly on a release-dump recording."""
     targets = ("artist", "work", "recording", "release", "release-group", "instrument", "label", "place", "event", "series")
@@ -80,7 +107,7 @@ def enrich(album_db,canonical_db,album):
    embedded=embedded_recording_relationships(recid,track.get("recording_relationships"))
    personnel=relations(album_db,"(source_type='recording' AND source_mbid=? AND target_type='artist') OR (source_type='artist' AND target_type='recording' AND target_mbid=?)",(recid,recid))
    embedded_personnel=[r for r in embedded if r["target_type"]=="artist"]
-   track["recording_personnel_relationship_claims"]=embedded_personnel+personnel
+   track["recording_personnel_relationship_claims"]=attach_artist_metadata(album_db,embedded_personnel+personnel)
    # Prefer recording-level relationships embedded in the release dump, then supplement
    # with the explicit reverse-side relationship graph from artist/work entity dumps.
    work_links=[r for r in embedded if r["target_type"]=="work"]
@@ -97,9 +124,14 @@ def enrich(album_db,canonical_db,album):
     w=entity(album_db,"work",wid)
     if not w: continue
     wd=w["data"]
-    credits=relations(album_db,"source_type='work' AND source_mbid=? AND target_type='artist'",(wid,))
+    credits=attach_artist_metadata(album_db,relations(album_db,"source_type='work' AND source_mbid=? AND target_type='artist'",(wid,)))
+    lyricist_claims=[r for r in credits if "lyricist" in str(r.get("relationship_type") or "").casefold()]
+    composer_claims=[r for r in credits if "composer" in str(r.get("relationship_type") or "").casefold()]
     work_candidates.append({"work_mbid":wid,"title":wd.get("title"),"work_type":wd.get("type"),
-      "artist_relationship_claims":credits,"recording_work_relationship_claims":[r for r in work_links if r["source_mbid"]==wid or r["target_mbid"]==wid],
+      "artist_relationship_claims":credits,
+      "composer_credit_status":"relationship_claim_found" if composer_claims else "no_composer_relationship_found_in_staged_entities",
+      "lyricist_credit_status":"relationship_claim_found" if lyricist_claims else "no_lyricist_relationship_found_in_staged_entities",
+      "recording_work_relationship_claims":[r for r in work_links if r["source_mbid"]==wid or r["target_mbid"]==wid],
       "source_file":w["source_file"],"source_sha256":w["source_sha256"]})
    track["work_candidates"]=work_candidates
    track["work_link_status"]="linked" if work_candidates else "no_work_link_found_in_staged_entities"
