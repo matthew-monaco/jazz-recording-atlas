@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Build a broad, provisional release-candidate ranking from the archived Atlas recording shards.
+
+These are MusicBrainz release editions, not verified release groups. The builder
+never invents album-family links or claims that an observed tracklist is complete.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+from typing import Any
+
+
+def mbid(record: dict[str, Any]) -> str:
+    for item in record.get("externalIdentifiers") or []:
+        if item.get("namespace") == "musicbrainz-recording":
+            return str(item.get("value") or "")
+    return ""
+
+
+def people_for_work(record: dict[str, Any], role: str) -> list[dict[str, Any]]:
+    found = []
+    for work in record.get("works") or []:
+        for credit in work.get("credits") or []:
+            if str(credit.get("role") or "").casefold() == role:
+                found.append({
+                    "name": credit.get("name") or "",
+                    "life_dates": credit.get("lifeDates") or "",
+                    "person_id": credit.get("personId") or "",
+                    "source_status": credit.get("sourceStatus") or "candidate",
+                    "work": work.get("title") or "",
+                })
+    unique = {}
+    for person in found:
+        key = person["person_id"] or person["name"].casefold()
+        if key:
+            unique[key] = person
+    return list(unique.values())
+
+
+def personnel_for_record(record: dict[str, Any]) -> list[dict[str, Any]]:
+    result = []
+    for credit in record.get("credits") or []:
+        if str(credit.get("creditType") or "").casefold() != "performer":
+            continue
+        result.append({
+            "name": credit.get("name") or "",
+            "life_dates": credit.get("lifeDates") or "",
+            "instruments": credit.get("instruments") or [],
+            "person_id": credit.get("personId") or "",
+            "source_status": credit.get("sourceStatus") or "candidate",
+        })
+    return result
+
+
+def missing_for_track(track: dict[str, Any]) -> list[dict[str, str]]:
+    missing = []
+    title = track.get("title") or "Untitled track"
+    for field in ("title", "artist", "duration_ms", "earliest_release_year"):
+        if not track.get(field):
+            missing.append({"track": title, "field": field})
+    composers = track.get("composers") or []
+    lyricists = track.get("lyricists") or []
+    personnel = track.get("personnel") or []
+    if not composers:
+        missing.append({"track": title, "field": "composer"})
+    if not lyricists:
+        missing.append({"track": title, "field": "lyricist_status"})
+    if not personnel:
+        missing.append({"track": title, "field": "personnel"})
+    for role, people in (("composer", composers), ("lyricist", lyricists), ("personnel", personnel)):
+        for person in people:
+            name = str(person.get("name") or "").strip()
+            if not person.get("life_dates") and name.casefold() not in {"traditional", "anonymous"}:
+                missing.append({"track": title, "field": role + "_life_dates", "person": name or "(unnamed)"})
+            if role == "personnel" and not person.get("instruments"):
+                missing.append({"track": title, "field": "personnel_instrument", "person": name or "(unnamed)"})
+    return missing
+
+
+def build(shards: list[Path], minimum_tracks: int = 3) -> dict[str, Any]:
+    releases: dict[str, dict[str, Any]] = {}
+    for shard in sorted(shards):
+        payload = json.loads(shard.read_text(encoding="utf-8"))
+        for record in payload:
+            recording_id = mbid(record)
+            if not recording_id:
+                continue
+            composers = people_for_work(record, "composer")
+            lyricists = people_for_work(record, "lyricist")
+            personnel = personnel_for_record(record)
+            artist_credits = record.get("artistCredits") or []
+            track_artist = "; ".join(x.get("name", "") for x in artist_credits if x.get("name"))
+            duration = record.get("durationSeconds")
+            try:
+                duration_ms = int(float(duration) * 1000) if duration else None
+            except (TypeError, ValueError):
+                duration_ms = None
+            earliest = ((record.get("earliestReleaseDate") or {}).get("value") or "")
+            for appearance in record.get("releaseAppearances") or []:
+                release_id = str(appearance.get("releaseId") or "")
+                if not release_id:
+                    continue
+                album = releases.setdefault(release_id, {
+                    "id": release_id, "title": appearance.get("title") or "",
+                    "artist": "; ".join(x.get("name", "") for x in appearance.get("artistCredits") or [] if x.get("name")),
+                    "dates": set(), "formats": set(), "labels": set(), "tracks": {},
+                })
+                if appearance.get("date"):
+                    album["dates"].add(str(appearance["date"]))
+                if appearance.get("format"):
+                    album["formats"].add(str(appearance["format"]))
+                if appearance.get("label"):
+                    album["labels"].add(str(appearance["label"]))
+                album["tracks"].setdefault(recording_id, {
+                    "recording_mbid": recording_id,
+                    "title": appearance.get("trackTitle") or record.get("title") or "",
+                    "artist": track_artist,
+                    "duration_ms": duration_ms,
+                    "earliest_release_year": earliest[:4] if len(earliest) >= 4 else "",
+                    "composers": composers,
+                    "lyricists": lyricists,
+                    "personnel": personnel,
+                    "disc_number": appearance.get("discNumber"),
+                    "track_number": appearance.get("trackNumber"),
+                    "source_status": "candidate",
+                })
+    candidates = []
+    for album in releases.values():
+        tracks = list(album["tracks"].values())
+        artist = album.get("artist") or ""
+        if len(tracks) < minimum_tracks or not album.get("title") or not artist:
+            continue
+        if re.search(r"\\bvarious artists\\b", artist, re.I):
+            continue
+        missing = []
+        for track in tracks:
+            missing.extend(missing_for_track(track))
+        dates = sorted(album["dates"])
+        by_disc: dict[str, set[int]] = defaultdict(set)
+        position_unknown = False
+        for track in tracks:
+            disc, number = track.get("disc_number"), track.get("track_number")
+            try:
+                by_disc[str(disc or 1)].add(int(number))
+            except (TypeError, ValueError):
+                position_unknown = True
+        gaps = []
+        for disc, positions in by_disc.items():
+            if positions:
+                gaps.extend({"disc": disc, "position": n} for n in range(min(positions), max(positions) + 1) if n not in positions)
+        missing_tracks = len(gaps)
+        coverage = "incomplete" if missing_tracks else "unknown"
+        candidates.append({
+            "id": album["id"], "title": album["title"], "artist": artist,
+            "source_type": "legacy_musicbrainz_release_candidate",
+            "candidate_type": "release_edition_not_verified_release_group",
+            "track_count": len(tracks),
+            "track_coverage_status": coverage,
+            "expected_track_count": None,
+            "missing_track_count": missing_tracks if missing_tracks else None,
+            "track_position_gaps": gaps,
+            "track_position_data_incomplete": position_unknown,
+            "missing_requirement_count": len(missing),
+            "required_slot_count": max(3 + 7 * len(tracks), len(missing)),
+            "completion_percent": round(100 * (max(3 + 7 * len(tracks), len(missing)) - len(missing)) / max(3 + 7 * len(tracks), len(missing)), 2),
+            "publishable_by_metadata": False,
+            "missing_field_counts": dict(sorted({field: sum(1 for item in missing if item["field"] == field) for field in {item["field"] for item in missing}}.items())),
+            "missing": missing,
+            "candidate_release_dates": dates,
+            "formats": sorted(album["formats"]),
+            "labels": sorted(album["labels"]),
+            "chronology_status": "release_edition_only_requires_release_group_family_and_original_issue_verification",
+        })
+    candidates.sort(key=lambda x: (x["track_coverage_status"] != "unknown", x["missing_requirement_count"], -x["completion_percent"], x["title"].casefold(), x["id"]))
+    return {
+        "schema_version": 1,
+        "source": "archive/catalog-pre-pilot/recordings-*.json",
+        "candidate_count": len(candidates),
+        "minimum_observed_recordings_per_release": minimum_tracks,
+        "scope_note": "Provisional release editions. They are not verified album release groups; no expected total track count is inferred. Internal gaps in observed disc/track numbering are flagged. No composer, lyricist, personnel, or biography data is inferred beyond the recording-level evidence present in the archive.",
+        "candidates": candidates,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--shards-dir", type=Path, default=Path("archive/catalog-pre-pilot"))
+    parser.add_argument("--minimum-tracks", type=int, default=3)
+    parser.add_argument("--output", type=Path, default=Path("data/rebuild/legacy-release-candidates.json"))
+    args = parser.parse_args()
+    result = build(list(args.shards_dir.glob("recordings-*.json")), args.minimum_tracks)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    print(json.dumps({"candidate_count": result["candidate_count"], "output": str(args.output)}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
