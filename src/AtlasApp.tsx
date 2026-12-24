@@ -101,6 +101,14 @@ function FilterLink({ label, kind, value, onFilter }: {
 }) {
   return <button className="atlas-filter-link" type="button" onClick={() => onFilter({ kind, value })}>{label}</button>;
 }
+function formatDuration(durationMs: number): string {
+  if (!Number.isFinite(durationMs) || durationMs <= 0) return "not found yet";
+  const totalSeconds = Math.floor(durationMs / 1000);
+  const seconds = String(totalSeconds % 60).padStart(2, "0");
+  const minutes = Math.floor(totalSeconds / 60);
+  if (minutes >= 60) return Math.floor(minutes / 60) + ":" + String(minutes % 60).padStart(2, "0") + ":" + seconds;
+  return minutes + ":" + seconds;
+}
 function displayCredit(value: unknown): string {
   if (typeof value === "string") return value;
   if (Array.isArray(value)) return value.map((item) => {
@@ -178,8 +186,8 @@ export default function AtlasApp() {
       <div className="atlas-table-scroll">
         <div className="atlas-table">
           <div className="atlas-column-header" role="row">
-            <div>TRACK NAME</div><div>ARTIST</div><div>ALBUM AND RELEASE YEAR</div>
-            <div>COMPOSER</div><div>LYRICIST</div><div>RECORDING DATE</div><div aria-label="Playback"></div>
+            <div>TRACK NAME</div><div>ARTIST, ALBUM, RECORDING DATE</div><div>DURATION</div>
+            <div>COMPOSER</div><div>LYRICIST</div><div aria-label="Playback"></div>
           </div>
           {visibleAlbums.map(({ album, visibleTracks }) => (
             <section className="atlas-album" key={album.id}>
@@ -244,12 +252,12 @@ export default function AtlasApp() {
                           })() : <span className="atlas-muted">{recording.personnelStatus === "not_separately_credited" ? (recording.personnelNote || "No separate personnel credits listed") : "not found yet"}</span>}
                         </div>
                       </div>
-                      <div className="atlas-table-cell">
-                        <FilterLink label={recording.artist} kind="artist" value={recording.artist} onFilter={setFilter} />
+                      <div className="atlas-table-cell atlas-artist-album-cell">
+                        <FilterLink label={recording.artist} kind="artist" value={recording.artist} onFilter={setFilter} />, <em><FilterLink label={recording.primaryReleaseTitle} kind="primaryAlbum" value={recording.primaryReleaseTitle} onFilter={setFilter} /></em>
+                        <span className="atlas-release-year"> ({recording.earliestReleaseYear ? <FilterLink label={recording.earliestReleaseYear} kind="releaseYear" value={recording.earliestReleaseYear} onFilter={setFilter} /> : "year unknown"})</span>
                       </div>
-                      <div className="atlas-table-cell">
-                        <FilterLink label={recording.primaryReleaseTitle} kind="primaryAlbum" value={recording.primaryReleaseTitle} onFilter={setFilter} />
-                        <span className="atlas-release-year"> · <FilterLink label={recording.earliestReleaseYear} kind="releaseYear" value={recording.earliestReleaseYear} onFilter={setFilter} /></span>
+                      <div className="atlas-table-cell atlas-duration-cell">
+                        <FilterLink label={formatDuration(recording.durationMs)} kind="duration" value={String(recording.durationMs)} onFilter={setFilter} />
                       </div>
                       <div className="atlas-table-cell">
                         {peopleList(recording.composer).length ? peopleList(recording.composer).map((person, i) => <span className="atlas-credit-person" key={person.name + "-" + i}>
@@ -260,9 +268,6 @@ export default function AtlasApp() {
                         {peopleList(recording.lyricist).length ? peopleList(recording.lyricist).map((person, i) => <span className="atlas-credit-person" key={person.name + "-" + i}>
                           {i > 0 && ", "}<FilterLink label={formatPerson(person)} kind="lyricist" value={person.name} onFilter={setFilter} /></span>)
                           : <span className="atlas-muted">—</span>}
-                      </div>
-                      <div className="atlas-table-cell">
-                        <FilterLink label={recording.recordingDate || "not found yet"} kind="recordingDate" value={recording.recordingDate || "not found yet"} onFilter={setFilter} />
                       </div>
                       <div className="atlas-table-play">
                         <button className="atlas-play" type="button" onClick={() => setPlayer(recording)}
