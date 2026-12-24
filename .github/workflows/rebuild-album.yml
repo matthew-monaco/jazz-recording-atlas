@@ -62,7 +62,7 @@ jobs:
         env:
           INPUT_ALBUM_ID: ${{ inputs.album_id || '' }}
           INPUT_PUBLISH_TO_SITE: ${{ inputs.publish_to_site }}
-          INPUT_AUTO_ADVANCE: ${{ inputs.auto_advance || 'true' }}
+          INPUT_AUTO_ADVANCE: ${{ toJSON(inputs.auto_advance) }}
         run: python scripts/resolve_rebuild_request.py
       - name: Install research dependencies
         if: steps.request.outputs.skip != 'true'
