@@ -7,7 +7,7 @@ type Appearance = { title: string; date?: string; year: string; format?: string 
 type Recording = {
   id: string; title: string; compositionKey: string; variantLabel?: string | null;
   artist: string; artistNames: string[]; primaryReleaseTitle: string; earliestReleaseYear: string;
-  composer: Person[] | string; lyricist: Person[] | string; durationMs: number;
+  composer: Person[] | string; composerStatus?: string | null; composerNote?: string | null; lyricist: Person[] | string; durationMs: number;
   personnel: Person[] | string; personnelStatus?: string | null; personnelNote?: string | null; recordingDate: string; spotifyTrackId: string;
   releaseAppearances: Appearance[]; producer?: unknown; label?: unknown; isrcs?: string[];
   sources?: { field?: string; source?: string; url?: string; locator?: string }[];
@@ -193,8 +193,9 @@ export default function AtlasApp() {
                   <div className="atlas-field"><span className="atlas-field-label">Album and release year</span>
                     <div className="atlas-field-value"><FilterLink label={recording.primaryReleaseTitle} kind="primaryAlbum" value={recording.primaryReleaseTitle} onFilter={setFilter} />, <FilterLink label={recording.earliestReleaseYear} kind="releaseYear" value={recording.earliestReleaseYear} onFilter={setFilter} /></div></div>
                   <div className="atlas-field"><span className="atlas-field-label">Composer</span><div className="atlas-field-value">
-                    {peopleList(recording.composer).map((person, i) => <span key={person.name + "-" + i}>{i > 0 && ", "}
-                      <FilterLink label={formatPerson(person)} kind="composer" value={person.name} onFilter={setFilter} /></span>)}
+                    {peopleList(recording.composer).length ? peopleList(recording.composer).map((person, i) => <span key={person.name + "-" + i}>{i > 0 && ", "}
+                      <FilterLink label={formatPerson(person)} kind="composer" value={person.name} onFilter={setFilter} /></span>)
+                      : <span className="atlas-muted">{recording.composerNote || "not found yet"}</span>}
                   </div></div>
                   <div className="atlas-field"><span className="atlas-field-label">Lyricist</span><div className="atlas-field-value">
                     {peopleList(recording.lyricist).length ? peopleList(recording.lyricist).map((person, i) =>
