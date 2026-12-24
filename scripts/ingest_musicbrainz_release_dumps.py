@@ -47,19 +47,19 @@ def normalize_release(raw, release_maps, recording_maps):
             cmap = recording_maps.get(recid, {})
             tracks.append({
                 "track_mbid": t.get("id"), "position": t.get("position"), "number": t.get("number"),
-                "title": t.get("title") or rec.get("title") or "", "recording_mbid": recid or None,
+                "title": t.get("title") or rec.get("title") or "", "track_artist_credit": credit(t.get("artist-credit")), "recording_mbid": recid or None,
                 "recording_length_ms": rec.get("length"), "recording_artist_credit": credit(rec.get("artist-credit")),
                 "canonical_recording_mbid_candidate": cmap.get("canonical_recording_mbid"),
                 "canonical_release_mbid_candidate": cmap.get("canonical_release_mbid"),
                 "recording_relationships": rec.get("relations") or []
             })
         media.append({"position": medium.get("position", i), "format": medium.get("format"),
-                      "track_count_reported": medium.get("track-count"), "tracks": tracks})
+                      "title": medium.get("title"), "track_count_reported": medium.get("track-count"), "tracks": tracks})
     rmap = release_maps.get(rid, {})
     reported = [m.get("track_count_reported") for m in media]
     expected = sum(int(x) for x in reported) if reported and all(str(x or "").isdigit() for x in reported) else None
     return {
-        "review_unit": "album", "release_mbid": rid, "release_group_mbid": rg.get("id") or rmap.get("release_group_mbid"),
+        "review_unit": "album", "release_mbid": rid, "release_group_mbid": rg.get("id") or rmap.get("release_group_mbid"), "release_group_title": rg.get("title"),\n        "release_group_primary_type": rg.get("primary-type"), "release_group_secondary_types": rg.get("secondary-types") or [],
         "title": raw.get("title") or "", "release_artist_credit": credit(raw.get("artist-credit")),
         "edition_date": raw.get("date"), "country": raw.get("country"), "status": raw.get("status"),
         "barcode": raw.get("barcode"), "labels": [
