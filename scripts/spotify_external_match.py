@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import re
+import time
 from typing import Any
 from urllib.parse import urlparse
 
@@ -88,8 +89,31 @@ def provider_identity_ok(track: dict[str, Any], candidate: dict[str, Any]) -> tu
 
 def _get_json(session: requests.Session, url: str, headers: dict[str, str],
               params: dict[str, str] | None = None) -> dict[str, Any]:
-    response = session.get(url, headers=headers, params=params, timeout=25)
-    response.raise_for_status()
+    response = None
+    for attempt in range(2):
+        try:
+            response = session.get(url, headers=headers, params=params, timeout=12)
+        except requests.RequestException:
+            if attempt == 0:
+                time.sleep(1)
+                continue
+            raise
+        if response.status_code == 403 or response.status_code in (500, 502, 503, 504):
+            if attempt == 0:
+                time.sleep(1)
+                continue
+        if response.status_code == 429:
+            try:
+                delay = max(0.0, float(response.headers.get("Retry-After", "0")))
+            except (TypeError, ValueError):
+                delay = 0.0
+            if attempt == 0 and delay <= 3:
+                time.sleep(delay)
+                continue
+        response.raise_for_status()
+        break
+    if response is None:
+        raise requests.RequestException("provider request returned no response")
     payload = response.json()
     if not isinstance(payload, dict):
         raise ValueError("provider returned a non-object response")
@@ -119,24 +143,25 @@ def sonovault_candidate(session: requests.Session, track: dict[str, Any],
     # Search by artist/title when MusicBrainz has no ISRC for this recording.
     # Sonovault returns recording metadata; only strict title/artist/duration
     # matches are followed through to its Spotify cross-platform link resolver.
-    search = _get_json(session, f"{base}/search", headers, {
-        "artist": str(track.get("artist") or ""),
-        "title": str(track.get("title") or ""),
-        "limit": "20",
-    })
-    for candidate in search.get("results", []) if isinstance(search.get("results"), list) else []:
-        ok, reason = provider_identity_ok(track, candidate)
-        if not ok:
-            continue
-        sonovault_id = candidate.get("id")
-        if sonovault_id is None:
-            continue
-        links = _get_json(session, f"{base}/links", headers, {"id": str(sonovault_id)})
-        spotify_id = find_spotify_id(links)
-        if spotify_id:
-            diagnostics.update(status="matched", spotify_track_id=spotify_id,
-                               lookup={"method": "artist_title_search", "identity_reason": reason})
-            return spotify_id, diagnostics
+    if not (track.get("isrcs") or []):
+        search = _get_json(session, f"{base}/search", headers, {
+            "artist": str(track.get("artist") or ""),
+            "title": str(track.get("title") or ""),
+            "limit": "10",
+        })
+        for candidate in search.get("results", []) if isinstance(search.get("results"), list) else []:
+            ok, reason = provider_identity_ok(track, candidate)
+            if not ok:
+                continue
+            sonovault_id = candidate.get("id")
+            if sonovault_id is None:
+                continue
+            links = _get_json(session, f"{base}/links", headers, {"id": str(sonovault_id)})
+            spotify_id = find_spotify_id(links)
+            if spotify_id:
+                diagnostics.update(status="matched", spotify_track_id=spotify_id,
+                                   lookup={"method": "artist_title_search", "identity_reason": reason})
+                return spotify_id, diagnostics
 
     mbid = str(track.get("recording_mbid") or "").strip()
     if mbid and not track.get("isrcs"):
