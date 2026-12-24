@@ -4,8 +4,8 @@ from scripts.rebuild_editions import discover_release_history, title_parts
 def artist_credit(name):
     return [{"name":name,"artist":{"name":name}}]
 
-def track(rid,title,position,live=False):
-    recording={"id":rid,"title":title,"artist-credit":artist_credit("Miles Davis")}
+def track(rid,title,position,live=False,artist_name="Miles Davis"):
+    recording={"id":rid,"title":title,"artist-credit":artist_credit(artist_name)}
     if live: recording["relations"]=[{"type":"live recording of"}]
     return {"recording":recording,"position":str(position)}
 
@@ -154,11 +154,11 @@ class EditionHistoryTests(unittest.TestCase):
     def test_live_and_studio_media_are_not_mistaken_for_companion_albums(self):
         originals=[{"recording_mbid":"one","title":"Acknowledgement"},
                    {"recording_mbid":"two","title":"Resolution"}]
-        studio=[track("one","Acknowledgement",1),track("two","Resolution",2)]
-        live=[track("intro","Introduction (live)",1,live=True),
-              track("live-one","Acknowledgement (live)",2,live=True),
-              track("interlude","Interlude 1 (live)",3,live=True),
-              track("live-two","Resolution (live)",4,live=True)]
+        studio=[track("one","Acknowledgement",1,artist_name="John Coltrane"),track("two","Resolution",2,artist_name="John Coltrane")]
+        live=[track("intro","Introduction (live)",1,live=True,artist_name="John Coltrane"),
+              track("live-one","Acknowledgement (live)",2,live=True,artist_name="John Coltrane"),
+              track("interlude","Interlude 1 (live)",3,live=True,artist_name="John Coltrane"),
+              track("live-two","Resolution (live)",4,live=True,artist_name="John Coltrane")]
         class ExpandedLive:
             def get(self,path,params):
                 return {"release-count":1,"releases":[
