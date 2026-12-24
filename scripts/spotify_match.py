@@ -17,6 +17,8 @@ from typing import Any
 
 import requests
 
+from scripts.rebuild_album import spotify_search_query_tiers, spotify_candidate_identity
+
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://api.spotify.com/v1"
 TOKEN_URL = "https://accounts.spotify.com/api/token"
@@ -97,9 +99,16 @@ def spotify_get(
                 response.raise_for_status()
             retry_after = response.headers.get("Retry-After", "1")
             try:
-                delay = max(1.0, float(retry_after))
-            except ValueError:
-                delay = 1.0
+                delay = max(0.0, float(retry_after))
+            except (TypeError, ValueError):
+                from email.utils import parsedate_to_datetime
+                try:
+                    retry_at = parsedate_to_datetime(retry_after)
+                    if retry_at.tzinfo is None:
+                        retry_at = retry_at.replace(tzinfo=timezone.utc)
+                    delay = max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds())
+                except (TypeError, ValueError, OverflowError):
+                    delay = float(2 ** attempt)
             time.sleep(delay)
             continue
         if response.status_code in {500, 502, 503, 504} and attempt < max_retries:
@@ -249,73 +258,89 @@ def match_one(
 ) -> dict[str, Any]:
     artists = [name.strip() for name in (row["artist_names"] or "").split(",") if name.strip()]
     isrcs = [value.strip().upper() for value in (row["isrcs"] or "").split(",") if value.strip()]
-    isrc_query = query_for_isrc(isrcs[0]) if isrcs else None
-    title_query = query_for(row["canonical_title"], artists)
-    request_query = isrc_query or title_query
-    response = spotify_get(
-        session, f"{API}/search", headers,
-        {"q": request_query, "type": "track", "limit": 10},
-    )
-    items = response.json().get("tracks", {}).get("items", [])
-    time.sleep(pause)
-
-    # ISRC search is preferred when MusicBrainz already supplies one.
-    # Fall back to title/artist search only when the ISRC query has no results.
-    if not items and isrcs:
-        request_query = title_query
+    track = {
+        "title": row["canonical_title"], "artist": artists[0] if artists else "",
+        "artist_credits": [{"name": name} for name in artists],
+        "duration_ms": row["duration_ms"], "isrcs": isrcs,
+    }
+    tiers = spotify_search_query_tiers(track)
+    now = datetime.now(timezone.utc).isoformat()
+    attempted = []
+    best_review = None
+    for tier, request_query in tiers:
         response = spotify_get(
             session, f"{API}/search", headers,
-            {"q": request_query, "type": "track", "limit": 10},
+            {"q": request_query, "type": "track", "limit": 50},
         )
         items = response.json().get("tracks", {}).get("items", [])
+        attempted.append({"tier": tier, "query": request_query, "results": len(items)})
         time.sleep(pause)
-    query = f"{isrc_query} -> {title_query}" if isrc_query and request_query == title_query else request_query
+        if not items:
+            continue
 
-    scored = sorted(
-        ((score_track(
-            {"title": row["canonical_title"], "duration_ms": row["duration_ms"], "artists": artists},
-            item,
-        ), item) for item in items),
-        key=lambda pair: pair[0],
-        reverse=True,
-    )
-    now = datetime.now(timezone.utc).isoformat()
-    if not scored:
+        accepted = []
+        for candidate in items:
+            is_match, score, evidence = spotify_candidate_identity(track, candidate)
+            if is_match:
+                accepted.append((score, candidate, evidence))
+        accepted.sort(key=lambda x: x[0], reverse=True)
+        if not accepted:
+            # Keep a fuzzy suggestion for human review, but never promote it.
+            fuzzy = sorted(((score_track(
+                {"title": row["canonical_title"], "duration_ms": row["duration_ms"], "artists": artists},
+                item), item) for item in items), key=lambda x: x[0], reverse=True)
+            if fuzzy and (best_review is None or fuzzy[0][0] > best_review[0]):
+                best_review = (fuzzy[0][0], fuzzy[0][1], request_query)
+            continue
+
+        if len(accepted) > 1:
+            score, candidate, evidence = accepted[0]
+            return {
+                "status": "needs_review", "trackId": candidate.get("id"),
+                "uri": candidate.get("uri"),
+                "url": (candidate.get("external_urls") or {}).get("spotify"),
+                "score": round(score / 175.0, 4), "matchedAt": now,
+                "query": request_query,
+                "notes": f"Multiple Spotify recordings satisfy normalized title, artist and duration; ambiguous. Evidence: {evidence}",
+            }
+
+        score, candidate, evidence = accepted[0]
+        candidate_isrc = str((candidate.get("external_ids") or {}).get("isrc") or "").upper()
+        isrc_match = bool(isrcs and candidate_isrc and candidate_isrc in isrcs)
+        if isrcs and not isrc_match:
+            return {
+                "status": "needs_review", "trackId": candidate.get("id"),
+                "uri": candidate.get("uri"),
+                "url": (candidate.get("external_urls") or {}).get("spotify"),
+                "score": round(score / 175.0, 4), "matchedAt": now,
+                "query": request_query,
+                "notes": "Title, artist, variant and duration align, but Spotify did not expose a matching ISRC; exact recording identity remains unverified.",
+            }
         return {
-            "status": "not_found", "matchedAt": now, "query": query,
-            "notes": "No Spotify tracks returned for the MusicBrainz ISRC or title/artist query.",
+            "status": "matched", "trackId": candidate.get("id"),
+            "uri": candidate.get("uri"),
+            "url": (candidate.get("external_urls") or {}).get("spotify"),
+            "score": round(score / 175.0, 4), "matchedAt": now,
+            "query": request_query,
+            "notes": "Exact MusicBrainz ISRC plus normalized title/artist/variant/duration."
+                    if isrc_match else
+                    "Unique normalized title/artist/variant and near-identical duration match.",
         }
-    best_score, best = scored[0]
-    second_score = scored[1][0] if len(scored) > 1 else 0.0
-    candidate_isrc = str((best.get("external_ids") or {}).get("isrc") or "").upper()
-    isrc_match = bool(isrcs and candidate_isrc and candidate_isrc == isrcs[0])
-    threshold = 0.88 if isrc_match else 0.92
-    margin = 0.02 if isrc_match else 0.035
-    # When MusicBrainz provides an ISRC, title/artist similarity alone cannot
-    # prove that Spotify returned the same recording/version. Keep non-exact
-    # ISRC candidates in review even when their textual score is very high.
-    if best_score >= threshold and best_score - second_score >= margin and (not isrcs or isrc_match):
-        status = "matched"
-    elif best_score >= 0.55:
-        status = "needs_review"
-    else:
-        status = "not_found"
-    rationale = (
-        "Exact MusicBrainz ISRC plus title/artist/duration score."
-        if isrc_match else
-        "Title/artist/duration score; automatic match requires >= 0.92 and a 0.035 lead."
-    )
-    return {
-        "status": status,
-        "trackId": best.get("id"),
-        "uri": best.get("uri"),
-        "url": (best.get("external_urls") or {}).get("spotify"),
-        "score": round(best_score, 4),
-        "matchedAt": now,
-        "query": query,
-        "notes": rationale,
-    }
 
+    if best_review:
+        score, candidate, query = best_review
+        return {
+            "status": "needs_review", "trackId": candidate.get("id"),
+            "uri": candidate.get("uri"),
+            "url": (candidate.get("external_urls") or {}).get("spotify"),
+            "score": round(score, 4), "matchedAt": now, "query": query,
+            "notes": "Fuzzy suggestion only; it failed strict recording identity checks. No automatic Spotify ID assigned.",
+        }
+    return {
+        "status": "not_found", "matchedAt": now,
+        "query": json.dumps(attempted, ensure_ascii=False),
+        "notes": "No Spotify candidate passed normalized title, artist, variant and duration checks.",
+    }
 
 def run_matching(
     db: sqlite3.Connection, session: requests.Session, token: str,
