@@ -256,7 +256,7 @@ class MusicBrainz:
         hits, attempts = {}, []
         for tier, query in unique_queries:
             result = self.get("/release", {"query": query, "limit": 100,
-                                           "inc": "artist-credits+release-events"})
+                                           "inc": "artist-credits+release-events+labels"})
             rows = result.get("releases", []) or []
             attempts.append({"tier": tier, "query": query, "result_count": len(rows)})
             for row in rows:
