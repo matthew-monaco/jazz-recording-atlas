@@ -1152,5 +1152,22 @@
   },
   "google_leads": [],
   "publication_ready": false,
-  "research_finished": "2026-12-24T00:10:04.761562+00:00"
+  "research_finished": "2026-12-24T00:10:04.761562+00:00",
+  "spotify_catalogue_checks": [
+    {
+      "checked_at": "2026-12-23",
+      "source": "Spotify public album listing",
+      "album_title": "A Love Supreme",
+      "artist": "John Coltrane",
+      "album_url": "https://open.spotify.com/album/1OltVOupLa4URzHIcUo9nb",
+      "displayed_release_year": 2006,
+      "displayed_label": "Passport Audio",
+      "displayed_track_count": 2,
+      "combined_track_title": "Part 3: Pursuance; Part 4: Psalm",
+      "combined_track_duration": "21:34",
+      "finding": "A combined Pursuance/Psalm Spotify track listing exists.",
+      "identity_assessment": "Not verified as the original 1965 Impulse! studio recording: the Spotify listing is a 2006 two-track Passport Audio issue and its 21:34 duration differs from the original LP side-B programme.",
+      "atlas_decision": "Do not assign a Spotify track ID to the original combined LP recording from this listing. Keep spotify_track_id unset until the exact recording is verified."
+    }
+  ]
 }
