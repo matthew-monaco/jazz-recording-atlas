@@ -118,13 +118,31 @@ class RebuildQueueAutomationTests(unittest.TestCase):
         self.assertEqual(updated["retry_queue"],["giant-steps"])
         self.assertEqual(dispatch["album_id"],"giant-steps")
 
-    def test_three_consecutive_recovery_failures_pause_queue(self):
+    def test_three_consecutive_failures_still_advance_to_next_album(self):
         state={"next_album_index":3,"completed":["kind-of-blue","time-out"],
                "failed":["blue-train","giant-steps"],"retry_queue":["blue-train","giant-steps"],
                "consecutive_failures":2}
         updated,dispatch=skip_failed_album(self.queue,state,"blue-train",12345)
-        self.assertTrue(updated["queue_paused"])
+        self.assertFalse(updated.get("queue_paused",False))
+        self.assertEqual(updated["retry_queue"],["giant-steps"])
+        self.assertEqual(dispatch["album_id"],"giant-steps")
+
+    def test_late_duplicate_failure_does_not_undo_completed_album_or_dispatch(self):
+        state={"next_album_index":3,"completed":["kind-of-blue","time-out","blue-train"],
+               "failed":["blue-train"],"retry_queue":["giant-steps"]}
+        updated,dispatch=skip_failed_album(self.queue,state,"blue-train",12345)
+        self.assertIn("blue-train",updated["completed"])
+        self.assertNotIn("blue-train",updated["failed"])
+        self.assertEqual(updated["retry_queue"],["giant-steps"])
         self.assertIsNone(dispatch)
+
+    def test_same_failed_run_is_counted_once(self):
+        state={"next_album_index":2,"completed":["kind-of-blue","time-out"],
+               "failed":[],"retry_queue":[],"consecutive_failures":1,
+               "last_counted_failure_run_id":12345}
+        updated,dispatch=skip_failed_album(self.queue,state,"blue-train",12345)
+        self.assertEqual(updated["consecutive_failures"],1)
+        self.assertEqual(dispatch["album_id"],"giant-steps")
 
     def test_prepare_resume_retries_failed_albums_in_original_queue_order(self):
         state={"next_album_index":4,"completed":["kind-of-blue","time-out"],
