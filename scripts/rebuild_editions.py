@@ -207,8 +207,6 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
         edition=edition_label(release)
         appearance={"release_id":release.get("id"),"title":release.get("title"),"date":date,
                     "year":year,"edition_type":edition}
-        matched_indices=set(programme_matches)
-        last_original_index=max(matched_indices)
         for index,row in enumerate(rows):
             rid=row["recording_mbid"]
             track_appearance={**appearance,"disc_number":row["disc_number"],
@@ -235,9 +233,11 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
                             "reason":"mix/master variant could not be mapped unambiguously to an original track",
                             "release_appearances":[]})["release_appearances"].append(track_appearance)
                 continue
-            # Only material after the complete original programme can be an addition.
-            if index<=last_original_index:
-                continue
+            # A curated expanded edition may interleave alternate takes and new
+            # performances among the original tracks. Original-programme matching
+            # above identifies the original recordings; any other distinct recording
+            # on this explicitly curated edition can be an addition regardless of
+            # its position in the edition's track order.
             # Unreviewed release editions may document appearances of original MBIDs,
             # but cannot introduce new recordings into this album's programme.
             if release.get("id") not in curated_ids:
