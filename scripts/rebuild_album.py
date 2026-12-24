@@ -80,6 +80,7 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
         r"\s*[-–—]\s*remaster(?:ed)?\s*\d{4}\s*/\s*rudy van gelder edition\s*$",
         r"\s*(?:[-–—:]\s*)?(?:\(|\[)?\s*(?:\d{4}\s+)?(?:digital\s+)?remaster(?:ed)?(?:\s+\d{4})?\s*(?:\)|\])?\s*$",
         r"\s*[-–—:]\s*(?:\d{4}\s+)?(?:mono|stereo)\s+(?:mix|master)\s*$",
+        r"\s*[\(\[]\s*(?:mono|stereo)\s+(?:mix|master)\s*[\)\]]\s*$",
         r"\s*\((?:deluxe|expanded|anniversary|legacy)\s+edition\)\s*$",
         r"\s*[-–—:]\s*(?:5\.0|5\.1)\s+mix\s*$",
         r"\s*\((?:pitch-corrected|previously unreleased)\)\s*$",
