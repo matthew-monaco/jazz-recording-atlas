@@ -41,7 +41,7 @@ class AdvanceRebuildQueueTests(unittest.TestCase):
     def test_completed_priority_items_are_removed(self):
         state = {
             "completed": ["priority"],
-            "next_album_index": 0,
+            "next_album_index": 2,
             "retry_queue": [],
             "priority_queue": ["priority"],
         }
