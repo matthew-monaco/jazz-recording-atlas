@@ -868,6 +868,18 @@ def spotify_album_id(release: dict[str, Any]) -> str | None:
     return None
 
 
+def spotify_release_ids_for_album(report: dict[str, Any], album: dict[str, Any],
+                                  seed_release_id: str) -> list[str]:
+    release_ids = [seed_release_id]
+    release_ids.extend(album.get("edition_release_ids", []) or [])
+    for candidate in (report.get("release_history") or {}).get("bonus_track_candidates", []):
+        release_ids.append(candidate.get("first_release_id"))
+        release_ids.extend(x.get("release_id") for x in candidate.get("release_appearances", [])[:2])
+    for track in report.get("tracks", []):
+        release_ids.extend(x.get("release_id") for x in track.get("release_appearances", [])[:1])
+    return list(dict.fromkeys(x for x in release_ids if x))
+
+
 def spotify_album_id_for_release(release: dict[str, Any], album: dict[str, Any],
                                release_id: str, seed_release_id: str) -> str | None:
     """Prefer pinned Spotify IDs over incidental MusicBrainz URL relationships."""
@@ -1394,18 +1406,9 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
             if checkpoint:
                 checkpoint.save(report,"spotify_matching",people_cache)
             spotify_embeds={}
-            release_ids=[release.get("id")]+list(album.get("edition_release_ids",[]))
-            # Fetch Spotify album embeds for every edition discovered by the release-group scan.
-            for candidate in (report.get("release_history") or {}).get("bonus_track_candidates",[]):
-                release_ids.append(candidate.get("first_release_id"))
-                release_ids.extend(x.get("release_id") for x in candidate.get("release_appearances",[])[:2])
-            for track in report["tracks"]:
-                release_ids.extend(x.get("release_id") for x in track.get("release_appearances",[])[:1])
-            # Always fetch the explicitly curated later-edition embeds too.
-            # A track's earliest appearance may be on a different release than
-            # the Spotify edition that carries the same exact recording.
-            release_ids.extend(album.get("edition_release_ids", []) or [])
-            for release_id in dict.fromkeys(x for x in release_ids if x):
+            # Fetch first-appearance, alternate-edition, and curated release embeds.
+            release_ids=spotify_release_ids_for_album(report,album,release.get("id"))
+            for release_id in release_ids:
                 try:
                     print(f"[stage:spotify_matching] Checking MusicBrainz release embed {release_id}",flush=True)
                     release_obj=release if release_id==release.get("id") else mb.release(release_id)
