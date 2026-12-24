@@ -22,10 +22,12 @@ def stage_cache(path):
  try:return json.loads(path.read_text(encoding="utf-8"))
  except (FileNotFoundError,json.JSONDecodeError):return {}
 
-def cached_stage(cache_path,cache,name,inputs,outputs,operation):
+def cached_stage(cache_path,cache,name,inputs,outputs,operation,parameters=None,implementation_files=None):
  fingerprints=[{"path":str(p),"sha256":sha(p)} for p in inputs]
+ implementation=[{"path":str(p),"sha256":sha(p)} for p in (implementation_files or [])]
+ parameters=parameters or {}
  prior=cache.get(name,{})
- if prior.get("inputs")==fingerprints and len(outputs)==len(prior.get("outputs",[])):
+ if prior.get("inputs")==fingerprints and prior.get("parameters")==parameters and prior.get("implementation")==implementation and len(outputs)==len(prior.get("outputs",[])):
   valid=True
   for output,record in zip(outputs,prior["outputs"]):
    if not output.is_file() or str(output)!=record.get("path") or sha(output)!=record.get("sha256"):
@@ -34,7 +36,7 @@ def cached_stage(cache_path,cache,name,inputs,outputs,operation):
  result=operation()
  missing=[str(p) for p in outputs if not p.is_file()]
  if missing:raise RuntimeError(f"{name} did not produce expected outputs: {missing}")
- cache[name]={"inputs":fingerprints,"outputs":[{"path":str(p),"sha256":sha(p)} for p in outputs],"result":result}
+ cache[name]={"inputs":fingerprints,"parameters":parameters,"implementation":implementation,"outputs":[{"path":str(p),"sha256":sha(p)} for p in outputs],"result":result}
  cache_path.write_text(json.dumps(cache,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
  return result,"rebuilt"
 
@@ -46,15 +48,19 @@ def run(args):
  audited=work/"album-review-postgres-audited.jsonl"
  canonical,canonical_state=cached_stage(cache_path,cache,"canonical-index",
   [args.canonical_metadata,args.canonical_release_map,args.canonical_recording_map],[canonical_db],
-  lambda:build_canonical(args.canonical_metadata,args.canonical_release_map,args.canonical_recording_map,canonical_db))
+  lambda:build_canonical(args.canonical_metadata,args.canonical_release_map,args.canonical_recording_map,canonical_db),
+  implementation_files=[ROOT/"scripts/build_musicbrainz_canonical_index.py"])
  entities,entity_state=cached_stage(cache_path,cache,"entity-graph",
-  [p for _,p in args.entity_inputs],[entity_db],lambda:ingest_entities(args.entity_inputs,entity_db))
+  [p for _,p in args.entity_inputs],[entity_db],lambda:ingest_entities(args.entity_inputs,entity_db),parameters={"entity_types":[kind for kind,_ in args.entity_inputs]},
+  implementation_files=[ROOT/"scripts/ingest_musicbrainz_entity_dumps.py"])
  releases,release_state=cached_stage(cache_path,cache,"release-bundles",
   [args.release_jsonl,canonical_db],[release_bundles],
-  lambda:ingest_releases(args.release_jsonl,None,None,release_bundles,canonical_index=canonical_db))
+  lambda:ingest_releases(args.release_jsonl,None,None,release_bundles,canonical_index=canonical_db),
+  implementation_files=[ROOT/"scripts/ingest_musicbrainz_release_dumps.py"])
  enrichment,enrichment_state=cached_stage(cache_path,cache,"album-enrichment",
   [release_bundles,entity_db,canonical_db],[enriched],
-  lambda:enrich_albums(release_bundles,entity_db,enriched,canonical_db))
+  lambda:enrich_albums(release_bundles,entity_db,enriched,canonical_db),
+  implementation_files=[ROOT/"scripts/enrich_musicbrainz_album_bundles.py"])
  manifest={"pipeline":"musicbrainz-three-source-album-ingestion","snapshot_cache_version":1,
   "stages":{"canonical_index":canonical_state,"entity_graph":entity_state,"release_bundles":release_state,"album_enrichment":enrichment_state},
   "canonical":canonical,"entities":entities,"releases":releases,"enrichment":enrichment,
@@ -66,9 +72,11 @@ def run(args):
  if args.postgres_release_csv and args.postgres_track_csv:
   postgres,postgres_state=cached_stage(cache_path,cache,"postgresql-stage",
    [args.postgres_release_csv,args.postgres_track_csv],[pgdb],
-   lambda:ingest_postgres(args.postgres_release_csv,args.postgres_track_csv,pgdb))
+   lambda:ingest_postgres(args.postgres_release_csv,args.postgres_track_csv,pgdb),
+   implementation_files=[ROOT/"scripts/ingest_musicbrainz_postgres_exports.py"])
   audit,audit_state=cached_stage(cache_path,cache,"postgresql-parity-audit",
-   [enriched,pgdb],[audited],lambda:audit_postgres(enriched,pgdb,audited))
+   [enriched,pgdb],[audited],lambda:audit_postgres(enriched,pgdb,audited),
+   implementation_files=[ROOT/"scripts/audit_musicbrainz_postgres_parity.py"])
   manifest["postgresql"]=postgres;manifest["postgresql_audit"]=audit
   manifest["stages"]["postgresql_stage"]=postgres_state;manifest["stages"]["postgresql_parity_audit"]=audit_state
   manifest["final_album_review_file"]=str(audited)
