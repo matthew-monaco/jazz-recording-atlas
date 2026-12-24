@@ -145,33 +145,30 @@ jobs:
           done
           echo "Could not commit queue advancement after live deployment."
           exit 1
-      - name: Pause queue after failed publication; preserve album for retry
+      - name: Preserve failed publication evidence and dispatch the next queued album
         if: github.event_name == 'workflow_dispatch' && failure() && steps.queue.outputs.paused != 'true'
         run: |
           if [ ! -f data/rebuild/pending-publication.json ]; then
-            echo "No pending album publication marker; no rebuild queue pause is needed."
+            echo "No pending album publication marker; no rebuild queue handoff is needed."
             exit 0
           fi
           RESEARCH_RUN_ID="$(python -c 'import json; print(json.load(open("data/rebuild/pending-publication.json"))["research_run_id"])')"
           ALBUM_ID="$(python -c 'import json; print(json.load(open("data/rebuild/pending-publication.json"))["album_id"])')"
-          python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID" --failure-stage publication
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/rebuild/
-          git diff --cached --quiet && exit 0
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
-            python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID" --failure-stage publication
+            python scripts/skip_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID" --failure-stage publication
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A data/rebuild/
             git diff --cached --quiet && exit 0
-            git commit -m "Pause queue after failed album publication"
+            git commit -m "Preserve failed publication and advance rebuild queue"
             if git push origin "HEAD:main"; then
               exit 0
             fi
             sleep $((attempt * 2))
           done
-          echo "Could not pause queue after failed album research."
+          echo "Could not preserve failed publication and advance queue after five attempts."
           exit 1
       - name: Preserve current site until first catalog refresh
         if: steps.catalog.outputs.has_catalog != 'true'
