@@ -1,5 +1,5 @@
 import unittest
-from scripts.export_rebuild_catalog import build_catalog, validate_report
+from scripts.export_rebuild_catalog import build_catalog, validate_report, merge_recording
 
 
 def report(album_id="kind-of-blue",recording_id="rec-1",title="So What",bonus=False):
@@ -25,6 +25,24 @@ def report(album_id="kind-of-blue",recording_id="rec-1",title="So What",bonus=Fa
 
 
 class ExportRebuildCatalogTests(unittest.TestCase):
+    def test_reviewed_statuses_replace_stale_catalogue_flags(self):
+        existing = {
+            "id": "rec-1",
+            "personnelStatus": "not_separately_credited",
+            "personnelNote": "Old note claiming no take-specific credits.",
+            "lyricistStatus": "unknown",
+        }
+        incoming = {
+            "id": "rec-1",
+            "personnelStatus": "credited",
+            "personnelNote": None,
+            "lyricistStatus": "instrumental",
+        }
+        merged = merge_recording(existing, incoming)
+        self.assertEqual(merged["personnelStatus"], "credited")
+        self.assertNotIn("personnelNote", merged)
+        self.assertEqual(merged["lyricistStatus"], "instrumental")
+
     def test_exports_recordings_once_and_keeps_album_track_context(self):
         first=report()
         second=report(album_id="another-album",recording_id="rec-1",bonus=True)
