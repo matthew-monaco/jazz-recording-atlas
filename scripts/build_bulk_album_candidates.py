@@ -59,8 +59,17 @@ def unique_people(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     result = {}
     for row in rows:
         key = row.get("musicbrainz_artist_id") or (row.get("name") or "").casefold()
-        if key and key not in result:
+        if not key:
+            continue
+        if key not in result:
             result[key] = row
+        else:
+            current = result[key]
+            current["instrument_candidates"] = list(dict.fromkeys(
+                (current.get("instrument_candidates") or []) + (row.get("instrument_candidates") or [])
+            ))
+            if not current.get("life_dates") and row.get("life_dates"):
+                current.update({k: row.get(k) for k in ("birth_year","death_year","life_dates")})
     return list(result.values())
 
 
@@ -118,6 +127,9 @@ def build_candidates(directory: Path) -> dict[str, Any]:
     session_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in read_csv(directory, "musicbrainz_recording_session_context"):
         session_rows[row.get("recording_mbid", "")].append(row)
+    direct_instrument_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in read_csv(directory, "musicbrainz_recording_instruments"):
+        direct_instrument_rows[row.get("recording_mbid", "")].append(row)
 
     albums: dict[str, dict[str, Any]] = {}
     for appearance in read_csv(directory, "musicbrainz_recording_release_appearances"):
@@ -152,7 +164,7 @@ def build_candidates(directory: Path) -> dict[str, Any]:
             "artist": appearance.get("track_artist_credit") or "",
             "duration_ms": None, "primary_release_title": "", "earliest_release_year": "",
             "composer": [], "composers": [], "lyricists": [], "lyricist_status": "unknown",
-            "personnel_candidates": [], "recording_date_candidates": [],
+            "personnel_candidates": [], "direct_instrument_candidates": [], "recording_date_candidates": [],
             "spotify_track_ids": [], "release_appearances": [],
         })
         track["release_appearances"].append({
@@ -206,6 +218,12 @@ def build_candidates(directory: Path) -> dict[str, Any]:
                 candidate["source_url"] = row.get("musicbrainz_source_url") or ""
                 track["personnel_candidates"].append(candidate)
             track["personnel_candidates"] = unique_people(track["personnel_candidates"])
+            track["direct_instrument_candidates"] = [
+                {"instrument_mbid":row.get("instrument_mbid"),"instrument":row.get("instrument_name"),
+                 "relationship_type":row.get("relationship_type"),"relationship_row_id":row.get("musicbrainz_relationship_row_id"),
+                 "source_url":row.get("musicbrainz_source_url")}
+                for row in direct_instrument_rows.get(rid, []) if row.get("instrument_name")
+            ]
             track["spotify_track_ids"] = list(dict.fromkeys(
                 str(x.get("spotify_track_id") or x.get("spotify_url") or "").strip()
                 for x in spotify_rows.get(rid, []) if x.get("spotify_track_id") or x.get("spotify_url")
