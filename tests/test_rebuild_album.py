@@ -100,12 +100,12 @@ class RebuildAlbumTests(unittest.TestCase):
 
     def test_expanded_edition_variant_suffixes_keep_performance_identity(self):
         cases = [
-            ("Acknowledgement (Vocal Overdub 2)", "a love supreme pt i acknowledgement", "vocal overdub 2"),
-            ("Resolution (Take 4/Alternate)", "a love supreme pt ii resolution", "take 4"),
-            ("Resolution (Take 6/Breakdown)", "a love supreme pt ii resolution", "take 6"),
-            ("Psalm (Undubbed Version)", "psalm", "undubbed version"),
+            ("A Love Supreme, Pt. I - Acknowledgement (Vocal Overdub 2)", "a love supreme pt i acknowledgement", "vocal overdub 2"),
+            ("A Love Supreme, Pt. II - Resolution (Take 4/Alternate)", "a love supreme pt ii resolution", "take 4"),
+            ("A Love Supreme, Pt. II - Resolution (Take 6/Breakdown)", "a love supreme pt ii resolution", "take 6"),
+            ("A Love Supreme, Pt. IV - Psalm (Undubbed Version)", "a love supreme pt iv psalm", "undubbed version"),
             ("Bird Calls (Alternate)", "bird calls", "alternate take"),
-            ("Acknowledgement (Take 3/Breakdown With Studio Dialogue)", "acknowledgement", "take 3"),
+            ("A Love Supreme, Pt. I - Acknowledgement (Take 3/Breakdown With Studio Dialogue)", "a love supreme pt i acknowledgement", "take 3"),
         ]
         for source, expected_key, expected_variant in cases:
             with self.subTest(source=source):
