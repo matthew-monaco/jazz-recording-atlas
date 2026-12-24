@@ -20,5 +20,8 @@ class AlbumEnrichmentTests(unittest.TestCase):
    album=json.loads(out.read_text().splitlines()[0]); track=album["media"][0]["tracks"][0]
    self.assertEqual(stats["albums_enriched"],1); self.assertEqual(len(track["work_candidates"]),1)
    self.assertEqual(track["work_candidates"][0]["work_mbid"],work)
-   self.assertEqual(len(track["recording_personnel_relationship_claims"]),0)
+   self.assertEqual(len(track["recording_personnel_relationship_claims"]),1)
+   self.assertEqual(track["recording_personnel_relationship_claims"][0]["target_mbid"],"performer-1")
+   self.assertEqual(track["recording_personnel_relationship_claims"][0]["source"],"embedded_release_dump_recording")
+   self.assertEqual(track["personnel_relationship_status"],"direct_recording_relationships_found")
 if __name__=="__main__":unittest.main()
