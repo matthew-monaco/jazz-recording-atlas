@@ -64,6 +64,7 @@ class OrchestratorCliTests(unittest.TestCase):
    self.assertEqual(album["review_unit"],"album_family")
    self.assertEqual(album["edition_count"],1)
    self.assertEqual(album["editions"][0]["release_mbid"],rid)
+   self.assertEqual(album["editions"][0]["tracklist_audit"]["status"],"source_count_and_positions_consistent")
    self.assertEqual(album["editions"][0]["postgresql_crosscheck"]["status"],"matched")
    second=run(args)
    self.assertTrue(all(v=="reused" for v in second["stages"].values()))
