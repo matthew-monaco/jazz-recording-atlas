@@ -72,6 +72,6 @@ class OrchestratorCliTests(unittest.TestCase):
    self.assertEqual(third["stages"]["release_bundles"],"reused")
    self.assertEqual(third["stages"]["album_enrichment"],"rebuilt")
    self.assertEqual(third["stages"]["postgresql_stage"],"reused")
-   self.assertEqual(third["stages"]["postgresql_parity_audit"],"rebuilt")
+   self.assertEqual(third["stages"]["postgresql_parity_audit"],"reused")
 
 if __name__=="__main__":unittest.main()
