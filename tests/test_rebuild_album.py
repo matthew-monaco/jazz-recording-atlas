@@ -229,7 +229,7 @@ class RebuildAlbumTests(unittest.TestCase):
         tiers = spotify_search_query_tiers(track)
         self.assertEqual(len([x for x in tiers if x[0].startswith("isrc_")]), 2)
         self.assertEqual([name for name, _ in tiers[-3:]],
-                         ["title_album","broad_title_artist","title_only"])
+                         ["raw_album","broad_title_artist","title_only"])
 
     def test_remaster_suffix_is_not_a_new_composition(self):
         self.assertEqual(normalize_song_title("So What (5.0 mix)"), ("so what", None))
@@ -351,14 +351,14 @@ class RebuildAlbumTests(unittest.TestCase):
         tiers=spotify_search_query_tiers({"title":"Autumn Leaves","artist":"Cannonball Adderley",
             "primary_release_title":"Somethin' Else"})
         self.assertEqual([x[0] for x in tiers],
-            ["exact_title_artist","title_album","broad_title_artist","title_only"])
+            ["raw_primary","raw_album","broad_title_artist","title_only"])
 
     def test_spotify_search_uses_musicbrainz_isrc_before_title_fallbacks(self):
         tiers=spotify_search_query_tiers({"title":"Better Git It in Your Soul",
             "artist":"Charles Mingus","primary_release_title":"Mingus Ah Um",
             "isrcs":["USSM15900027","invalid","USSM15900027"]})
         self.assertEqual(tiers[0],("isrc_USSM15900027","isrc:USSM15900027"))
-        self.assertEqual(tiers[1][0],"exact_title_artist")
+        self.assertEqual(tiers[1][0],"raw_primary")
         self.assertEqual(len([x for x in tiers if x[0].startswith("isrc_")]),1)
 
     def test_spotify_candidate_requires_artist_title_variant_and_duration(self):
