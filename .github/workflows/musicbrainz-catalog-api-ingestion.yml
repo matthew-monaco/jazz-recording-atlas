@@ -2,7 +2,6 @@ name: MusicBrainz curated catalog API ingestion
 
 on:
   schedule:
-    # Start a fresh six-hour collection window four times per day.
     - cron: "15 1,7,13,19 * * *"
   workflow_dispatch:
     inputs:
@@ -16,8 +15,10 @@ on:
       - "scripts/ingest_musicbrainz_catalog_api.py"
       - "scripts/discover_musicbrainz_jazz_albums.py"
       - "scripts/build_musicbrainz_api_album_families.py"
+      - "scripts/publish_validated_rebuild_reports.py"
       - "tests/test_musicbrainz_jazz_album_discovery.py"
       - "tests/test_musicbrainz_api_album_families.py"
+      - "tests/test_publish_validated_rebuild_reports.py"
       - ".github/workflows/musicbrainz-catalog-api-ingestion.yml"
       - "data/album-pipeline/batch-*.json"
 
@@ -31,7 +32,6 @@ concurrency:
 jobs:
   ingest:
     runs-on: ubuntu-latest
-    # GitHub-hosted jobs have a six-hour ceiling. Reserve ten minutes for clean shutdown.
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -55,10 +55,13 @@ jobs:
       - name: Compile and test catalog pipeline
         run: |
           set -euo pipefail
-          python -m py_compile scripts/ingest_musicbrainz_catalog_api.py scripts/discover_musicbrainz_jazz_albums.py scripts/build_musicbrainz_api_album_families.py
+          python -m py_compile scripts/ingest_musicbrainz_catalog_api.py scripts/discover_musicbrainz_jazz_albums.py scripts/build_musicbrainz_api_album_families.py scripts/publish_validated_rebuild_reports.py
           python -m unittest discover -s tests -p 'test_musicbrainz_catalog_api.py' -v
           python -m unittest discover -s tests -p 'test_musicbrainz_jazz_album_discovery.py' -v
           python -m unittest discover -s tests -p 'test_musicbrainz_api_album_families.py' -v
+          python -m unittest discover -s tests -p 'test_publish_validated_rebuild_reports.py' -v
+          python -m unittest discover -s tests -p 'test_export_rebuild_catalog.py' -v
+          python -m unittest discover -s tests -p 'test_rebuild*.py' -v
       - name: Repeatedly discover, ingest, organize, and save
         env:
           RELEASE_LIMIT: ${{ github.event.inputs.limit || '0' }}
@@ -66,35 +69,47 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
           SESSION_START=$(date +%s)
           SESSION_BUDGET_SECONDS=21000
           CYCLE=0
-
           while (( $(date +%s) - SESSION_START < SESSION_BUDGET_SECONDS )); do
             CYCLE=$((CYCLE + 1))
             echo "========== COLLECTION CYCLE ${CYCLE} =========="
-            echo "Refreshing main before cycle."
             git pull --rebase origin main
-
             echo "Discovering up to 25 additional jazz-tagged album groups."
             python scripts/discover_musicbrainz_jazz_albums.py --groups-per-run 25
-
             echo "Fetching curated and discovered release records."
             python scripts/ingest_musicbrainz_catalog_api.py --limit "$RELEASE_LIMIT"
-
             echo "Building album-family and track-level review dataset."
             python scripts/build_musicbrainz_api_album_families.py
-
-            git add data/musicbrainz-catalog/
+            echo "Publishing only reports that pass the complete Atlas quality gate."
+            python scripts/publish_validated_rebuild_reports.py
+            git add data/musicbrainz-catalog/ data/rebuild/publication-gate.json data/rebuild/published/catalog.json src/atlas-catalog.json
             if git diff --cached --quiet; then
-              echo "Cycle ${CYCLE}: no new catalog data to commit."
+              echo "Cycle ${CYCLE}: no new catalog or publication data to commit."
             else
               git commit -m "Ingest MusicBrainz catalog cycle ${CYCLE}"
-              git push origin HEAD:main
-              echo "Cycle ${CYCLE}: catalog data committed."
+              PUSHED=false
+              for attempt in 1 2 3 4 5; do
+                if git push origin HEAD:main; then
+                  PUSHED=true
+                  break
+                fi
+                echo "Push attempt ${attempt} lost a race; rebasing onto latest main."
+                git fetch origin main
+                if ! git rebase origin/main; then
+                  git rebase --abort || true
+                  echo "Rebase conflict while integrating concurrent main changes."
+                  exit 1
+                fi
+                sleep $((attempt * 2))
+              done
+              if [ "$PUSHED" != "true" ]; then
+                echo "Could not save collection cycle after five push attempts."
+                exit 1
+              fi
+              echo "Cycle ${CYCLE}: catalog and eligible publication data committed."
             fi
-
             NOW=$(date +%s)
             ELAPSED=$((NOW - SESSION_START))
             REMAINING=$((SESSION_BUDGET_SECONDS - ELAPSED))
@@ -102,16 +117,17 @@ jobs:
               echo "Less than five minutes remain; ending session cleanly."
               break
             fi
-            echo "Cycle ${CYCLE} complete. Waiting exactly five minutes before the next discovery."
+            echo "Cycle ${CYCLE} complete. Waiting five minutes before the next discovery."
             sleep 300
           done
-
           echo "Collection session finished after ${CYCLE} complete cycle(s)."
-      - name: Upload final ingestion manifest
+      - name: Upload final ingestion manifest and publication gate
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: musicbrainz-curated-catalog-${{ github.run_id }}
-          path: data/musicbrainz-catalog/manifest.json
+          path: |
+            data/musicbrainz-catalog/manifest.json
+            data/rebuild/publication-gate.json
           if-no-files-found: warn
           retention-days: 30
