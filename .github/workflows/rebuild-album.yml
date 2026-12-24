@@ -24,8 +24,8 @@ on:
       - "data/rebuild/queue.json"
       - "data/rebuild/dispatch.json"
   schedule:
-    # GITHUB_TOKEN pushes do not trigger another workflow run. Poll the durable
-    # dispatch file as a fallback for handoffs.
+    # Safety-net only: normal queue handoffs use workflow_dispatch immediately
+    # from the deployment workflow after publication or failure handling completes.
     - cron: "*/30 * * * *"
 
 permissions:
