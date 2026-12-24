@@ -17,7 +17,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: atlas-catalog-pipeline
   cancel-in-progress: false
 jobs:
   verify-and-deploy:
@@ -124,15 +124,9 @@ jobs:
           marker = json.loads(marker_path.read_text(encoding="utf-8"))
           dispatch_path = Path("data/rebuild/dispatch.json")
           dispatch = json.loads(dispatch_path.read_text(encoding="utf-8")) if dispatch_path.exists() else {}
-          # A durable queue dispatch is authoritative for queue-managed work.
-          # This also repairs runs launched just before the dispatch flag was fixed.
-          queue_handoff = (
-              dispatch.get("album_id") == marker.get("album_id")
-              and bool(dispatch.get("auto_advance"))
-          )
-          should_advance = bool(marker.get("publish_to_site")) and (
-              bool(marker.get("auto_advance")) or queue_handoff
-          )
+          # The research run's marker is authoritative. A stale dispatch file
+          # must never override an explicit manual "do not advance" request.
+          should_advance = bool(marker.get("publish_to_site")) and bool(marker.get("auto_advance"))
           if should_advance:
               subprocess.run(
                   [sys.executable, "scripts/advance_rebuild_queue.py", "--album-id", marker["album_id"]],
