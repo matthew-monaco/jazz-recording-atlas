@@ -37,7 +37,7 @@ def cached_stage(cache_path,cache,name,inputs,outputs,operation,parameters=None,
  missing=[str(p) for p in outputs if not p.is_file()]
  if missing:raise RuntimeError(f"{name} did not produce expected outputs: {missing}")
  cache[name]={"inputs":fingerprints,"parameters":parameters,"implementation":implementation,"outputs":[{"path":str(p),"sha256":sha(p)} for p in outputs],"result":result}
- cache_path.write_text(json.dumps(cache,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+ cache_path.write_text(json.dumps(cache,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  return result,"rebuilt"
 
 def run(args):
@@ -83,7 +83,7 @@ def run(args):
  elif args.postgres_release_csv or args.postgres_track_csv:raise ValueError("provide both --postgres-release-csv and --postgres-track-csv")
  else:manifest["final_album_review_file"]=str(enriched)
  manifest_path=work/"ingestion-manifest.json"
- manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+ manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  return {"manifest":str(manifest_path),"final_album_review_file":manifest["final_album_review_file"],
   "release_count":releases["release_entities_processed"],"entity_count":entities["entity_count"],
   "canonical_recording_map_count":canonical["rows_loaded"]["recording_redirects"],"stages":manifest["stages"],
