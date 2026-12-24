@@ -23,10 +23,6 @@ on:
     paths:
       - "data/rebuild/queue.json"
       - "data/rebuild/dispatch.json"
-  schedule:
-    # Safety-net only: the normal handoff is the dispatch.json push written
-    # after a successful live deployment; this schedule catches a missed push.
-    - cron: "*/30 * * * *"
 
 permissions:
   contents: write
