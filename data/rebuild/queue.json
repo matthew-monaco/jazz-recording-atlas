@@ -868,8 +868,24 @@
       "id": "art-tatum-pablo-solo-masterpieces",
       "title": "The Complete Pablo Solo Masterpieces",
       "artist": "Art Tatum",
-      "queue_status": "candidate_pending_musicbrainz_resolution",
-      "notes": "Approved next-batch candidate (Penguin 1001 Jazz Albums guide reference). Before activation, verify the exact MusicBrainz release group, chosen original/defining release, original-program track count, and edition scope. Do not infer or fabricate identifiers or track counts."
+      "queue_status": "configured",
+      "notes": "Pinned to the official US 1991 Pablo 7-CD box, 7PACD-4404-2. MusicBrainz disc counts 18 + 17 + 16 + 18 + 15 + 20 + 21 = 125 tracks.",
+      "musicbrainz_release_group_id": "cded5179-17dc-3dfe-9fe1-e80218e26455",
+      "musicbrainz_release_id": "e0196a3c-bd36-4277-ab05-6e7d8342b4d7",
+      "expected_original_tracks": 125,
+      "expected_total_tracks": 125,
+      "original_release": {
+        "country": "US",
+        "release_year": 1991,
+        "label": "Pablo",
+        "catalog_number": "7PACD-4404-2",
+        "format": "7×CD",
+        "barcode": "025218440424"
+      },
+      "source_urls": [
+        "https://musicbrainz.org/release-group/cded5179-17dc-3dfe-9fe1-e80218e26455",
+        "https://musicbrainz.org/release/e0196a3c-bd36-4277-ab05-6e7d8342b4d7"
+      ]
     },
     {
       "id": "charlie-parker-with-strings-master-takes",
@@ -948,22 +964,70 @@
       "id": "ellington-newport-1956-complete",
       "title": "Ellington at Newport 1956 (Complete)",
       "artist": "Duke Ellington",
-      "queue_status": "candidate_pending_musicbrainz_resolution",
-      "notes": "Approved next-batch candidate (Penguin 1001 Jazz Albums guide reference). Before activation, verify the exact MusicBrainz release group, chosen original/defining release, original-program track count, and edition scope. Do not infer or fabricate identifiers or track counts."
+      "queue_status": "configured",
+      "notes": "Pinned to the US 1999 Legacy complete 2-CD edition C2K 64932. MusicBrainz lists 21 + 19 = 40 tracks. This is the expanded complete concert presentation, not the shorter original LP programme.",
+      "musicbrainz_release_group_id": "1ea27f5f-c222-38af-b21a-2daa71157c96",
+      "musicbrainz_release_id": "b63bf645-3615-4639-9ea2-3e715d47f4b3",
+      "expected_original_tracks": 40,
+      "expected_total_tracks": 40,
+      "original_release": {
+        "country": "US",
+        "release_year": 1999,
+        "label": "Legacy",
+        "catalog_number": "C2K 64932",
+        "format": "2×CD",
+        "barcode": "074646493229"
+      },
+      "source_urls": [
+        "https://musicbrainz.org/release-group/1ea27f5f-c222-38af-b21a-2daa71157c96",
+        "https://musicbrainz.org/release/b63bf645-3615-4639-9ea2-3e715d47f4b3"
+      ]
     },
     {
       "id": "thelonious-monk-brilliant-corners",
       "title": "Brilliant Corners",
       "artist": "Thelonious Monk",
-      "queue_status": "candidate_pending_musicbrainz_resolution",
-      "notes": "Approved next-batch candidate (Penguin 1001 Jazz Albums guide reference). Before activation, verify the exact MusicBrainz release group, chosen original/defining release, original-program track count, and edition scope. Do not infer or fabricate identifiers or track counts."
+      "queue_status": "configured",
+      "notes": "Pinned to the official US Original Jazz Classics CD OJCCD-026-2 (1987), representing the original five-track Brilliant Corners programme.",
+      "musicbrainz_release_group_id": "764d0d9e-68b1-39fe-b1d1-eda104926777",
+      "musicbrainz_release_id": "2d997503-c56a-428b-91c0-24100de8e35e",
+      "expected_original_tracks": 5,
+      "expected_total_tracks": 5,
+      "original_release": {
+        "country": "US",
+        "release_year": 1987,
+        "label": "Original Jazz Classics",
+        "catalog_number": "OJCCD-026-2",
+        "format": "CD",
+        "barcode": "025218002622"
+      },
+      "source_urls": [
+        "https://musicbrainz.org/release-group/764d0d9e-68b1-39fe-b1d1-eda104926777",
+        "https://musicbrainz.org/release/2d997503-c56a-428b-91c0-24100de8e35e"
+      ]
     },
     {
       "id": "sonny-rollins-night-village-vanguard",
       "title": "A Night at the Village Vanguard",
       "artist": "Sonny Rollins",
-      "queue_status": "candidate_pending_musicbrainz_resolution",
-      "notes": "Approved next-batch candidate (Penguin 1001 Jazz Albums guide reference). Before activation, verify the exact MusicBrainz release group, chosen original/defining release, original-program track count, and edition scope. Do not infer or fabricate identifiers or track counts."
+      "queue_status": "configured",
+      "notes": "Pinned to the 1999 Blue Note RVG complete 2-CD reissue, 9 + 9 = 18 tracks. This group intentionally consolidates the three original Village Vanguard volumes into the later complete presentation.",
+      "musicbrainz_release_group_id": "b86cd1e4-97e6-4d9c-9326-b32efe4e2e7d",
+      "musicbrainz_release_id": "67e10617-82c8-4222-9d5e-57d34259abee",
+      "expected_original_tracks": 18,
+      "expected_total_tracks": 18,
+      "original_release": {
+        "country": "XE",
+        "release_year": 1999,
+        "label": "Blue Note",
+        "catalog_number": "7243 4 99795 2 9",
+        "format": "2×CD",
+        "barcode": "724349979529"
+      },
+      "source_urls": [
+        "https://musicbrainz.org/release-group/b86cd1e4-97e6-4d9c-9326-b32efe4e2e7d",
+        "https://musicbrainz.org/release/67e10617-82c8-4222-9d5e-57d34259abee"
+      ]
     },
     {
       "id": "ahmad-jamal-at-pershing",
