@@ -562,17 +562,22 @@ def spotify_search_album(title: str, artist: str, expected_track_count: int,
                          token: str) -> tuple[dict[str, Any] | None, dict[str, Any]]:
     """Search raw and normalized title forms, then aggregate before selecting."""
     all_items, queries = {}, []
+    query_pages = []
     for title_form in spotify_title_query_forms(title):
         query = f'album:"{title_form}" artist:"{artist}"'
         queries.append(query)
-        payload = spotify_api_get("https://api.spotify.com/v1/search", token,
-                                  {"q": query, "type": "album", "limit": 50})
-        for item in payload.get("albums", {}).get("items", []):
+        items, page_info = spotify_search_items(query, "album", token)
+        query_pages.append({"query": query, **page_info})
+        if page_info["truncated"]:
+            return None, {"strategy": "multi_tier_album_search", "queries": query_pages,
+                          "result_count": len(all_items) + len(items),
+                          "status": "incomplete_search"}
+        for item in items:
             if item.get("id"):
                 all_items[item["id"]] = item
     album, diagnostics = select_spotify_album_candidate(
         list(all_items.values()), title, artist, expected_track_count)
-    diagnostics.update({"strategy": "multi_tier_album_search", "queries": queries,
+    diagnostics.update({"strategy": "multi_tier_album_search", "queries": query_pages,
                         "result_count": len(all_items)})
     return album, diagnostics
 
@@ -705,6 +710,35 @@ def spotify_candidate_identity(track: dict[str, Any], candidate: dict[str, Any])
                              "album_match": album_ok}
 
 
+def spotify_search_items(query: str, search_type: str, token: str,
+                         max_results: int = 200) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Page Spotify search results; never treat a truncated result window as unique."""
+    result_key = "tracks" if search_type == "track" else "albums"
+    items, offset, total, truncated = [], 0, None, False
+    while offset < max_results:
+        payload = spotify_api_get("https://api.spotify.com/v1/search", token,
+            {"q": query, "type": search_type, "limit": 50, "offset": offset})
+        result = payload.get(result_key, {}) or {}
+        page = result.get("items", []) or []
+        items.extend(page)
+        if result.get("total") is not None:
+            total = int(result["total"])
+        offset += len(page)
+        has_next = bool(result.get("next"))
+        if not page:
+            break
+        if total is not None and offset >= total:
+            break
+        if not has_next and (total is None or offset >= total):
+            break
+        if offset >= max_results:
+            truncated = True
+            break
+    if total is not None and len(items) < total:
+        truncated = True
+    return items, {"total": total, "retrieved": len(items), "truncated": truncated}
+
+
 def spotify_search_hierarchical(track: dict[str, Any], token: str, max_tiers: int | None = None) -> tuple[str | None, dict[str, Any]]:
     """Run increasingly broad Spotify searches, stopping at the first unambiguous tier."""
     headers = {"Authorization": "Bearer " + token, "User-Agent": UA}
@@ -713,21 +747,22 @@ def spotify_search_hierarchical(track: dict[str, Any], token: str, max_tiers: in
     if max_tiers is not None:
         tiers = tiers[:max_tiers]
     for tier, query in tiers:
-        payload = spotify_api_get(
-            "https://api.spotify.com/v1/search", token,
-            {"q": query, "type": "track", "limit": 10})
-        candidates = payload.get("tracks", {}).get("items", [])
+        candidates, page_info = spotify_search_items(query, "track", token)
+        diagnostics["queries"].append({"tier": tier, "query": query, **page_info})
+        if page_info["truncated"]:
+            diagnostics["status"] = "incomplete_search"
+            diagnostics["incomplete_tier"] = tier
+            return None, diagnostics
         ranked = []
         for candidate in candidates:
             accepted, score, evidence = spotify_candidate_identity(track, candidate)
             if accepted and SPOTIFY_ID_RE.fullmatch(str(candidate.get("id") or "")):
                 ranked.append((score, candidate, evidence))
-        diagnostics["queries"].append({"tier": tier, "query": query,
-            "candidate_count": len(candidates),
-            "accepted_candidates": [{"id": c.get("id"), "title": c.get("name"),
+        diagnostics["queries"][-1]["candidate_count"] = len(candidates)
+        diagnostics["queries"][-1]["accepted_candidates"] = [{"id": c.get("id"), "title": c.get("name"),
                 "artists": [a.get("name") for a in c.get("artists", []) if isinstance(a, dict)],
                 "duration_ms": c.get("duration_ms"), "score": score, **evidence}
-                for score, c, evidence in ranked]})
+                for score, c, evidence in ranked]
         if len(ranked) == 1:
             diagnostics["status"] = "matched"
             diagnostics["matched_tier"] = tier
