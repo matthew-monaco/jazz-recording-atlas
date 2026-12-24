@@ -234,7 +234,7 @@ export default function AtlasApp() {
                   <div className="atlas-field atlas-personnel"><span className="atlas-field-label">Personnel</span><div className="atlas-field-value atlas-personnel-groups">
                     {peopleList(recording.personnel).length ? (() => {
                       const groups = new Map<string, { label: string; order: number; people: Person[] }>();
-                      const classify = (raw: string) => {
+                      const classify = (raw: string): [string, number] => {
                         const value = raw.toLocaleLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
                         if (/bass clarinet/.test(value)) return ["Bass clarinet", 2];
                         if (/\bflute\b|piccolo/.test(value)) return ["Flute", 0];
