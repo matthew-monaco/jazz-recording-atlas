@@ -85,7 +85,8 @@ def run(args):
   [release_bundles,entity_db,canonical_db],[enriched],
   lambda:enrich_albums(release_bundles,entity_db,enriched,canonical_db),
   implementation_files=[ROOT/"scripts/enrich_musicbrainz_album_bundles.py"])
- manifest={"pipeline":"musicbrainz-three-source-album-ingestion","snapshot_cache_version":1,\n  "snapshot_label":getattr(args,"snapshot_label",None) or (preflight or {}).get("snapshot_label"),"preflight_report":preflight,
+ manifest={"pipeline":"musicbrainz-three-source-album-ingestion","snapshot_cache_version":1,
+  "snapshot_label":getattr(args,"snapshot_label",None) or (preflight or {}).get("snapshot_label"),"preflight_report":preflight,
   "stages":{"canonical_index":canonical_state,"entity_graph":entity_state,"release_bundles":release_state,"album_enrichment":enrichment_state},
   "canonical":canonical,"entities":entities,"releases":releases,"enrichment":enrichment,
   "inputs":{"canonical_metadata":{"path":str(args.canonical_metadata),"sha256":sha(args.canonical_metadata)},
@@ -128,7 +129,8 @@ def main():
  p.add_argument("--canonical-metadata",type=Path,required=True);p.add_argument("--canonical-release-map",type=Path,required=True)
  p.add_argument("--canonical-recording-map",type=Path,required=True);p.add_argument("--release-jsonl",type=Path,required=True)
  p.add_argument("--entity-input",action="append",required=True,metavar="TYPE=PATH")
- p.add_argument("--postgres-release-csv",type=Path);p.add_argument("--postgres-track-csv",type=Path);p.add_argument("--work-dir",type=Path,required=True)\n p.add_argument("--snapshot-label");p.add_argument("--preflight-report",type=Path,help="Require exact source files and SHA-256 hashes from a ready preflight report")
+ p.add_argument("--postgres-release-csv",type=Path);p.add_argument("--postgres-track-csv",type=Path);p.add_argument("--work-dir",type=Path,required=True)
+ p.add_argument("--snapshot-label");p.add_argument("--preflight-report",type=Path,help="Require exact source files and SHA-256 hashes from a ready preflight report")
  a=p.parse_args();inputs=[]
  for item in a.entity_input:
   if "=" not in item:p.error("--entity-input must be TYPE=PATH")
