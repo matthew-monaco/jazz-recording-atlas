@@ -132,6 +132,26 @@ class EditionHistoryTests(unittest.TestCase):
         self.assertEqual(len(result["bonus_track_candidates"][0]["release_appearances"]),2)
         self.assertEqual(result["duplicate_candidates"],[])
 
+    def test_original_track_matches_take_numbered_release_recording_when_mbid_differs(self):
+        original=[{"recording_mbid":"original-waltz","title":"Waltz for Debby"}]
+        rows=[
+            track("edition-take-2","Waltz for Debby (take 2)",1,artist_name="Bill Evans Trio"),
+            track("edition-take-1","Waltz for Debby (take 1)",2,artist_name="Bill Evans Trio"),
+        ]
+        class WaltzTakeEdition:
+            def get(self,path,params):
+                return {"release-count":1,"releases":[{
+                    "id":"expanded","title":"Waltz for Debby","date":"1990-01-01",
+                    "artist-credit":artist_credit("Bill Evans Trio"),
+                    "media":[{"tracks":rows}]
+                }]}
+        result=discover_release_history(WaltzTakeEdition(),"group","original",original,
+            "1962-06-25","Waltz for Debby","Bill Evans Trio",["expanded"])
+        self.assertEqual(
+            [x["recording_mbid"] for x in result["bonus_track_candidates"]],
+            ["edition-take-1"],
+        )
+
     def test_curated_edition_keeps_alternate_takes_interleaved_with_original_programme(self):
         titles=["My Foolish Heart","Waltz for Debby","Detour Ahead","My Romance","Some Other Time","Milestones"]
         originals=[{"recording_mbid":f"original-{i}","title":title} for i,title in enumerate(titles)]
