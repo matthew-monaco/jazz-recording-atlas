@@ -7,6 +7,7 @@ never invents album-family links or claims that an observed tracklist is complet
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 import unicodedata
@@ -84,10 +85,15 @@ def missing_for_track(track: dict[str, Any]) -> list[dict[str, str]]:
 
 def build(shards: list[Path], minimum_tracks: int = 3) -> dict[str, Any]:
     releases: dict[str, dict[str, Any]] = {}
+    source_recording_ids: set[str] = set()
+    source_rows = 0
     for shard in sorted(shards):
         payload = json.loads(shard.read_text(encoding="utf-8"))
+        source_rows += len(payload)
         for record in payload:
             recording_id = mbid(record)
+            if recording_id:
+                source_recording_ids.add(recording_id)
             if not recording_id:
                 continue
             composers = people_for_work(record, "composer")
@@ -199,8 +205,19 @@ def build(shards: list[Path], minimum_tracks: int = 3) -> dict[str, Any]:
          re.sub(r"\s+", " ", unicodedata.normalize("NFKC", item["artist"]).casefold()).strip())
         for item in candidates
     }
+    missing_totals: dict[str, int] = defaultdict(int)
+    coverage_totals: dict[str, int] = defaultdict(int)
+    for candidate in candidates:
+        coverage_totals[candidate["track_coverage_status"]] += 1
+        for field, count in candidate["missing_field_counts"].items():
+            missing_totals[field] += count
     return {
         "schema_version": 1,
+        "source_shard_count": len(shards),
+        "source_record_rows": source_rows,
+        "unique_source_recordings": len(source_recording_ids),
+        "coverage_counts": dict(sorted(coverage_totals.items())),
+        "missing_requirement_totals": dict(sorted(missing_totals.items())),
         "source": "archive/catalog-pre-pilot/recordings-*.json",
         "candidate_count": len(candidates),
         "provisional_exact_title_artist_family_count": len(family_keys),
@@ -215,11 +232,40 @@ def main() -> int:
     parser.add_argument("--shards-dir", type=Path, default=Path("archive/catalog-pre-pilot"))
     parser.add_argument("--minimum-tracks", type=int, default=3)
     parser.add_argument("--output", type=Path, default=Path("data/rebuild/legacy-release-candidates.json"))
+    parser.add_argument("--csv-output", type=Path, default=Path("data/rebuild/legacy-release-candidates.csv"))
     args = parser.parse_args()
     result = build(list(args.shards_dir.glob("recordings-*.json")), args.minimum_tracks)
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    result["candidates"].sort(key=lambda x: (
+        x["track_coverage_status"] != "unknown",
+        x["missing_requirement_count"],
+        -x["completion_percent"],
+        x["title"].casefold(),
+        x["id"],
+    ))
+    result["ranked_candidates"] = [
+        {"rank": i, **candidate} for i, candidate in enumerate(result["candidates"], 1)
+    ]
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"candidate_count": result["candidate_count"], "output": str(args.output)}, indent=2))
+    args.csv_output.parent.mkdir(parents=True, exist_ok=True)
+    columns = ["rank", "id", "title", "artist", "candidate_release_year", "track_count",
+               "track_coverage_status", "missing_track_count", "missing_requirement_count",
+               "required_slot_count", "completion_percent", "missing_field_counts"]
+    with args.csv_output.open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns)
+        writer.writeheader()
+        for row in result["ranked_candidates"]:
+            writer.writerow({key: json.dumps(row.get(key), ensure_ascii=False) if key == "missing_field_counts" else row.get(key, "") for key in columns})
+    print(json.dumps({
+        "source_shards": result["source_shard_count"],
+        "source_record_rows": result["source_record_rows"],
+        "unique_source_recordings": result["unique_source_recordings"],
+        "candidate_count": result["candidate_count"],
+        "coverage_counts": result["coverage_counts"],
+        "missing_requirement_totals": result["missing_requirement_totals"],
+        "json_output": str(args.output),
+        "csv_output": str(args.csv_output),
+    }, indent=2))
     return 0
 
 
