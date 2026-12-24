@@ -53,8 +53,9 @@ def run(input_path:Path,output_path:Path):
     else:anomalous+=1
    family["tracklist_audit"]={"edition_count":len(results),
     "editions_source_consistent":sum(x["status"]=="source_count_and_positions_consistent" for x in results),
-    "editions_with_anomalies":sum(x["status"]=="tracklist_anomalies" for x in results),
+    "editions_with_anomalies":sum(x["status"] not in {"source_count_and_positions_consistent","expected_count_unknown"} for x in results),
     "editions_with_unknown_expected_count":sum(x["status"]=="expected_count_unknown" for x in results),
+    "editions_without_media":sum(x["status"]=="no_media_records" for x in results),
     "publication_status":"requires_human_historical_tracklist_verification"}
    dst.write(json.dumps(family,ensure_ascii=False,separators=(",",":"))+"\n");families+=1
  return {"album_families":families,"release_editions":editions,"editions_source_consistent":consistent,
