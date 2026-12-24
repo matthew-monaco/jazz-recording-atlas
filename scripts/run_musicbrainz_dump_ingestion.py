@@ -56,12 +56,12 @@ def verify_preflight(report_path,args):
   raise ValueError(f"preflight source set mismatch; missing={sorted(set(expected)-set(actual))}, extra={sorted(set(actual)-set(expected))}")
  changed=[name for name,path in actual.items() if expected[name].get("sha256")!=sha(path)]
  if changed:raise ValueError(f"preflight SHA-256 mismatch for sources: {sorted(changed)}")
- if args.snapshot_label and report.get("snapshot_label")!=args.snapshot_label:
+ if getattr(args,"snapshot_label",None) and report.get("snapshot_label")!=args.snapshot_label:
   raise ValueError("orchestrator snapshot label does not match preflight report")
  return {"path":str(report_path),"sha256":sha(report_path),"snapshot_label":report.get("snapshot_label")}
 
 def run(args):
- preflight=verify_preflight(args.preflight_report,args) if args.preflight_report else None
+ preflight_path=getattr(args,"preflight_report",None)\n preflight=verify_preflight(preflight_path,args) if preflight_path else None
  work=args.work_dir;work.mkdir(parents=True,exist_ok=True)
  cache_path=work/"stage-cache.json";cache=stage_cache(cache_path)
  canonical_db=work/"canonical.sqlite";entity_db=work/"entities.sqlite";pgdb=work/"postgres.sqlite"
@@ -84,7 +84,7 @@ def run(args):
   [release_bundles,entity_db,canonical_db],[enriched],
   lambda:enrich_albums(release_bundles,entity_db,enriched,canonical_db),
   implementation_files=[ROOT/"scripts/enrich_musicbrainz_album_bundles.py"])
- manifest={"pipeline":"musicbrainz-three-source-album-ingestion","snapshot_cache_version":1,\n  "snapshot_label":args.snapshot_label or (preflight or {}).get("snapshot_label"),"preflight_report":preflight,
+ manifest={"pipeline":"musicbrainz-three-source-album-ingestion","snapshot_cache_version":1,\n  "snapshot_label":getattr(args,"snapshot_label",None) or (preflight or {}).get("snapshot_label"),"preflight_report":preflight,
   "stages":{"canonical_index":canonical_state,"entity_graph":entity_state,"release_bundles":release_state,"album_enrichment":enrichment_state},
   "canonical":canonical,"entities":entities,"releases":releases,"enrichment":enrichment,
   "inputs":{"canonical_metadata":{"path":str(args.canonical_metadata),"sha256":sha(args.canonical_metadata)},
