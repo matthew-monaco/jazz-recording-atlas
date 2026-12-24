@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Rank album candidates by distance from Atlas's whole-album publication gate.
+
+Research reports are audited against the strict publication contract. Optional
+Spotify IDs and recording dates never affect rank. Bulk MusicBrainz candidates
+are accepted as discovery candidates only; their earliest release date remains
+a candidate, not a verified original chronology.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Any
+
+from audit_rebuild_completeness import missing_requirements
+
+
+def load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def report_rank(path: Path) -> dict[str, Any]:
+    report = load_json(path)
+    album = report.get("album") or {}
+    tracks = report.get("tracks") or []
+    missing = missing_requirements(report)
+    required = max(len(missing), 0)
+    # Count every applicable publication slot, including every person's bio
+    # dates and every performer's instrument. This makes percentages comparable
+    # across albums of different lengths.
+    slots = 3  # album artist, album title, non-empty album tracklist
+    for track in tracks:
+        slots += 7  # artist, release title/year, duration, composer, lyricist status, personnel
+        composer = track.get("composer") or []
+        lyricist = track.get("lyricist") or []
+        personnel = track.get("personnel") or []
+        if isinstance(composer, dict): composer = [composer]
+        if isinstance(lyricist, dict): lyricist = [lyricist]
+        if isinstance(personnel, dict): personnel = [personnel]
+        for role, people in (("composer", composer), ("lyricist", lyricist), ("personnel", personnel)):
+            for person in people if isinstance(people, list) else []:
+                if not isinstance(person, dict):
+                    continue
+                if str(person.get("name") or "").casefold() not in {"traditional", "anonymous"}:
+                    slots += 1  # life dates
+                if role == "personnel":
+                    slots += 1  # track-specific instrument
+    return {
+        "id": album.get("id") or path.stem,
+        "title": album.get("title") or path.stem,
+        "artist": album.get("artist") or "",
+        "source_type": "researched_album_report",
+        "track_count": len(tracks),
+        "missing_requirement_count": len(missing),
+        "required_slot_count": slots,
+        "completion_percent": round(100 * (slots - len(missing)) / slots, 2) if slots else 0.0,
+        "publishable_by_metadata": not missing,
+        "missing_field_counts": _field_counts(missing),
+        "missing": missing,
+        "report_path": str(path),
+    }
+
+
+def _field_counts(missing: list[dict[str, Any]]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for item in missing:
+        field = str(item.get("field") or "unknown")
+        counts[field] = counts.get(field, 0) + 1
+    return dict(sorted(counts.items()))
+
+
+def bulk_rank(path: Path) -> list[dict[str, Any]]:
+    payload = load_json(path)
+    albums = payload.get("albums", []) if isinstance(payload, dict) else []
+    ranked = []
+    for album in albums:
+        missing = album.get("missing_requirements") or []
+        tracks = album.get("tracks") or []
+        total_slots = max(len(missing), 3 + 7 * len(tracks))
+        ranked.append({
+            "id": album.get("id") or album.get("release_group_mbid") or "",
+            "title": album.get("title") or "",
+            "artist": album.get("artist") or "",
+            "source_type": "musicbrainz_bulk_candidate",
+            "track_count": len(tracks),
+            "missing_requirement_count": len(missing),
+            "required_slot_count": total_slots,
+            "completion_percent": round(100 * (total_slots - len(missing)) / total_slots, 2) if total_slots else 0.0,
+            "publishable_by_metadata": False,
+            "missing_field_counts": _field_counts(missing),
+            "missing": missing,
+            "candidate_original_release_date": album.get("earliest_release_date_candidate") or "",
+            "chronology_status": "candidate_only_requires_Atlas_release_family_verification",
+        })
+    return ranked
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reports-dir", type=Path, default=Path("data/rebuild/research"))
+    parser.add_argument("--bulk-candidates", type=Path)
+    parser.add_argument("--output", type=Path, default=Path("data/rebuild/album-priority-ranking.json"))
+    args = parser.parse_args()
+
+    ranked = [report_rank(path) for path in sorted(args.reports_dir.glob("*.json"))]
+    if args.bulk_candidates and args.bulk_candidates.exists():
+        ranked.extend(bulk_rank(args.bulk_candidates))
+    # Exact missing requirement count is primary. Completion percentage breaks
+    # ties across different album sizes; title/id make ordering deterministic.
+    ranked.sort(key=lambda x: (
+        x["missing_requirement_count"],
+        -x["completion_percent"],
+        x["title"].casefold(),
+        x["id"],
+    ))
+    tiers: dict[str, int] = {}
+    for item in ranked:
+        key = str(item["missing_requirement_count"])
+        tiers[key] = tiers.get(key, 0) + 1
+    result = {
+        "schema_version": 1,
+        "generated_by": "scripts/rank_album_candidates.py",
+        "publication_policy": "Whole album only. Spotify ID and recording date are optional. Lyricist absence must be explicitly confirmed. Composer, performer and applicable lyricist life dates are required. Personnel must be evidenced at track level.",
+        "ranking_method": "Ascending exact count of missing individual requirements; then descending completion percentage; then deterministic title/id.",
+        "candidate_count": len(ranked),
+        "ranked_album_candidates": ranked,
+        "missing_requirement_tiers": tiers,
+        "scope_note": "Only reports and optional bulk candidate file present at run time are ranked. Queue entries without evidence reports are not assigned speculative completeness scores.",
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "candidate_count": len(ranked),
+        "missing_requirement_tiers": tiers,
+        "top_candidates": [
+            {k: item[k] for k in ("id", "title", "artist", "missing_requirement_count", "completion_percent")}
+            for item in ranked[:10]
+        ],
+        "output": str(args.output),
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
