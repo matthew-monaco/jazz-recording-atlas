@@ -156,10 +156,14 @@ jobs:
         env:
           ALBUM_ID: ${{ steps.request.outputs.album_id }}
           RESEARCH_RUN_ID: ${{ github.run_id }}
+          VALIDATION_OUTCOME: ${{ steps.validate.outcome }}
         run: |
           FAILURE_STAGE="$(python - <<'PY'
           import json, os
           from pathlib import Path
+          if os.environ.get("VALIDATION_OUTCOME") == "failure":
+              print("validation")
+              raise SystemExit(0)
           path = Path("data/rebuild/pending-publication.json")
           if path.exists():
               marker = json.loads(path.read_text(encoding="utf-8"))
