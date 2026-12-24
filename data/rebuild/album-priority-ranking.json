@@ -1,0 +1,6458 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-24",
+  "source_files": [
+    "data/rebuild/completeness-audit.json",
+    "data/rebuild/queue.json"
+  ],
+  "ranking_method": "Ascending exact count of missing individual publication requirements. Completion percentages intentionally omitted until denominators can be derived from full report payloads. Queue entries without a research report are kept in a separate unassessed section, never assigned a guessed score.",
+  "policy": "Whole albums only. Spotify ID and recording date are optional; lyricist absence must be explicitly confirmed.",
+  "assessed_report_count": 31,
+  "queue_target_count": 60,
+  "unassessed_queue_target_count": 29,
+  "ranked_album_candidates": [
+    {
+      "id": "ahmad-jamal-at-pershing",
+      "title": "At the Pershing",
+      "artist": "Ahmad Jamal",
+      "missing_requirement_count": 0,
+      "publishable_by_metadata": true,
+      "missing": [],
+      "status": "metadata_complete_pending_validation",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {}
+    },
+    {
+      "id": "blue-train",
+      "title": "Blue Train",
+      "artist": "John Coltrane",
+      "missing_requirement_count": 0,
+      "publishable_by_metadata": true,
+      "missing": [],
+      "status": "metadata_complete_pending_validation",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {}
+    },
+    {
+      "id": "thelonious-monk-brilliant-corners",
+      "title": "Brilliant Corners",
+      "artist": "Thelonious Monk",
+      "missing_requirement_count": 0,
+      "publishable_by_metadata": true,
+      "missing": [],
+      "status": "metadata_complete_pending_validation",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {}
+    },
+    {
+      "id": "giant-steps",
+      "title": "Giant Steps",
+      "artist": "John Coltrane",
+      "missing_requirement_count": 0,
+      "publishable_by_metadata": true,
+      "missing": [],
+      "status": "metadata_complete_pending_validation",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {}
+    },
+    {
+      "id": "kind-of-blue",
+      "title": "Kind of Blue",
+      "artist": "Miles Davis",
+      "missing_requirement_count": 0,
+      "publishable_by_metadata": true,
+      "missing": [],
+      "status": "metadata_complete_pending_validation",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {}
+    },
+    {
+      "id": "mingus-ah-um",
+      "title": "Mingus Ah Um",
+      "artist": "Charles Mingus",
+      "missing_requirement_count": 0,
+      "publishable_by_metadata": true,
+      "missing": [],
+      "status": "metadata_complete_pending_validation",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {}
+    },
+    {
+      "id": "somethin-else",
+      "title": "Somethin’ Else",
+      "artist": "Cannonball Adderley",
+      "missing_requirement_count": 0,
+      "publishable_by_metadata": true,
+      "missing": [],
+      "status": "metadata_complete_pending_validation",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {}
+    },
+    {
+      "id": "bud-powell-amazing-bud-powell",
+      "title": "The Amazing Bud Powell",
+      "artist": "Bud Powell",
+      "missing_requirement_count": 0,
+      "publishable_by_metadata": true,
+      "missing": [],
+      "status": "metadata_complete_pending_validation",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {}
+    },
+    {
+      "id": "shape-of-jazz-to-come",
+      "title": "The Shape of Jazz to Come",
+      "artist": "Ornette Coleman",
+      "missing_requirement_count": 0,
+      "publishable_by_metadata": true,
+      "missing": [],
+      "status": "metadata_complete_pending_validation",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {}
+    },
+    {
+      "id": "the-sidewinder",
+      "title": "The Sidewinder",
+      "artist": "Lee Morgan",
+      "missing_requirement_count": 0,
+      "publishable_by_metadata": true,
+      "missing": [],
+      "status": "metadata_complete_pending_validation",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {}
+    },
+    {
+      "id": "time-out",
+      "title": "Time Out",
+      "artist": "The Dave Brubeck Quartet",
+      "missing_requirement_count": 0,
+      "publishable_by_metadata": true,
+      "missing": [],
+      "status": "metadata_complete_pending_validation",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {}
+    },
+    {
+      "id": "waltz-for-debby",
+      "title": "Waltz for Debby",
+      "artist": "Bill Evans Trio",
+      "missing_requirement_count": 0,
+      "publishable_by_metadata": true,
+      "missing": [],
+      "status": "metadata_complete_pending_validation",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {}
+    },
+    {
+      "id": "miles-davis-birth-of-the-cool",
+      "title": "Birth of the Cool",
+      "artist": "Miles Davis",
+      "missing_requirement_count": 2,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "composer",
+          "track": "Symphony Sid Announces the Band (live)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Symphony Sid Introduction (live)",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "composer": 2
+      }
+    },
+    {
+      "id": "sonny-rollins-saxophone-colossus",
+      "title": "Saxophone Colossus",
+      "artist": "Sonny Rollins",
+      "missing_requirement_count": 3,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "lyricist_status",
+          "track": "St. Thomas",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Strode Rode",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Blue 7",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "lyricist_status": 3
+      }
+    },
+    {
+      "id": "eric-dolphy-out-to-lunch",
+      "title": "Out to Lunch!",
+      "artist": "Eric Dolphy",
+      "missing_requirement_count": 5,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "lyricist_status",
+          "track": "Hat and Beard",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Something Sweet, Something Tender",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Gazzelloni",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Out to Lunch",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Straight Up and Down",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "lyricist_status": 5
+      }
+    },
+    {
+      "id": "oliver-nelson-blues-abstract-truth",
+      "title": "The Blues and the Abstract Truth",
+      "artist": "Oliver Nelson",
+      "missing_requirement_count": 6,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "lyricist_status",
+          "track": "Stolen Moments",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Hoe-Down",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Cascades",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Yearnin'",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Butch and Butch",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Teenie's Blues",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "lyricist_status": 6
+      }
+    },
+    {
+      "id": "yusef-lateef-eastern-sounds",
+      "title": "Eastern Sounds",
+      "artist": "Yusef Lateef",
+      "missing_requirement_count": 8,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "lyricist_status",
+          "track": "The Plum Blossom",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Blues for the Orient",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Chinq Miau",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Snafu",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Purple Flower",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Love Theme From “The Robe”",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Love Theme From “The Robe”",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "The Three Faces of Balal",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "lyricist_status": 7,
+        "composer": 1
+      }
+    },
+    {
+      "id": "sonny-rollins-night-village-vanguard",
+      "title": "A Night at the Village Vanguard",
+      "artist": "Sonny Rollins",
+      "missing_requirement_count": 10,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "lyricist_status",
+          "track": "A Night in Tunisia",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Night in Tunisia (evening take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Four",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Introduction",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Introduction",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Woody ’n’ You",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Introduction",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Introduction",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Sonnymoon for Two",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Striver’s Row",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "lyricist_status": 7,
+        "composer": 3
+      }
+    },
+    {
+      "id": "sun-ra-jazz-in-silhouette",
+      "title": "Jazz in Silhouette",
+      "artist": "Sun Ra",
+      "missing_requirement_count": 13,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "composer",
+          "track": "Hours After",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Hours After",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Horoscope",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Horoscope",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Images",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Images",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Blues at Midnight",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Enlightenment",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Enlightenment",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Saturn",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Velvet",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Velvet",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Ancient Ethiopia",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "composer": 5,
+        "lyricist_status": 8
+      }
+    },
+    {
+      "id": "roland-kirk-we-free-kings",
+      "title": "We Free Kings",
+      "artist": "Rahsaan Roland Kirk",
+      "missing_requirement_count": 16,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "composer",
+          "track": "Three for the Festival",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Three for the Festival",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "A Sack Full of Soul",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Sack Full of Soul",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "The Haunted Melody",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "The Haunted Melody",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Blues for Alice (alternative take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Blues for Alice (master take)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "We Free Kings",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "We Free Kings",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "You Did It, You Did It",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "You Did It, You Did It",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Some Kind of Love",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Some Kind of Love",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "My Delight",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "My Delight",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "composer": 7,
+        "lyricist_status": 9
+      }
+    },
+    {
+      "id": "art-pepper-meets-rhythm-section",
+      "title": "Meets the Rhythm Section",
+      "artist": "Art Pepper",
+      "missing_requirement_count": 18,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "composer",
+          "track": "You'd Be So Nice To Come Home To",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "You'd Be So Nice To Come Home To",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Red Pepper Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Red Pepper Blues",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Imagination",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Imagination",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Waltz Me Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Waltz Me Blues",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Straight Life",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Straight Life",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Jazz Me Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Jazz Me Blues",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Tin Tin Deo",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Tin Tin Deo",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Star Eyes",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Star Eyes",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Birks Works",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Birks Works",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "composer": 9,
+        "lyricist_status": 9
+      }
+    },
+    {
+      "id": "bill-evans-village-vanguard-1961",
+      "title": "The Complete Village Vanguard Recordings, 1961",
+      "artist": "Bill Evans",
+      "missing_requirement_count": 22,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "composer",
+          "track": "Spoken introduction",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Spoken introduction",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Spoken introduction",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Gloria’s Step (take 1, interrupted)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Announcement and intermission",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Announcement and intermission",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Announcement and intermission",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Solar",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Gloria’s Step (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Detour Ahead (take 1)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Discussing repertoire",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Discussing repertoire",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Discussing repertoire",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Waltz for Debby (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Milestones",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Detour Ahead (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Gloria’s Step (take 3)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Waltz for Debby (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Jade Visions (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Jade Visions (take 2)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "… A few final bars",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "… A few final bars",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "composer": 4,
+        "lyricist_status": 15,
+        "personnel": 3
+      }
+    },
+    {
+      "id": "max-roach-we-insist",
+      "title": "We Insist! Freedom Now Suite",
+      "artist": "Max Roach",
+      "missing_requirement_count": 23,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "composer",
+          "track": "Driva’ Man",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Driva’ Man",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Driva’ Man",
+          "person": "James Schenck"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Driva’ Man",
+          "person": "Abbey Lincoln"
+        },
+        {
+          "field": "composer",
+          "track": "Freedom Day",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Freedom Day",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Freedom Day",
+          "person": "James Schenck"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Freedom Day",
+          "person": "Abbey Lincoln"
+        },
+        {
+          "field": "composer",
+          "track": "Triptych: Prayer / Protest / Peace",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Triptych: Prayer / Protest / Peace",
+          "person": ""
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Triptych: Prayer / Protest / Peace",
+          "person": "Abbey Lincoln"
+        },
+        {
+          "field": "composer",
+          "track": "All Africa",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "All Africa",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "All Africa",
+          "person": "Michael Olatunji"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "All Africa",
+          "person": "James Schenck"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "All Africa",
+          "person": "Tomas du Vall"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "All Africa",
+          "person": "Abbey Lincoln"
+        },
+        {
+          "field": "composer",
+          "track": "Tears for Johannesburg",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Tears for Johannesburg",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Tears for Johannesburg",
+          "person": "Michael Olatunji"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Tears for Johannesburg",
+          "person": "James Schenck"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Tears for Johannesburg",
+          "person": "Tomas du Vall"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Tears for Johannesburg",
+          "person": "Abbey Lincoln"
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "composer": 5,
+        "lyricist_status": 5,
+        "personnel_life_dates": 8,
+        "personnel_instrument": 5
+      }
+    },
+    {
+      "id": "billie-holiday-collection-volume-2",
+      "title": "The Billie Holiday Collection: Volume 2",
+      "artist": "Billie Holiday",
+      "missing_requirement_count": 26,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "personnel",
+          "track": "That's Life I Guess",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "I Can't Give You Anything But Love",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "He Ain't Got Rhythm",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "This Year's Kisses",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Why Was I Born?",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "I Must Have That Man",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "My Last Affair",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "My Last Affair",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "My Last Affair",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Moanin' Low",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Let's Call The Whole Thing Off",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "They Can't Take That Away From Me",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "I'll Get By (As Long As I Have You)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "I'll Get By (As Long As I Have You)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "I'll Get By (As Long As I Have You)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Mean To Me",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Foolin' Myself",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Foolin' Myself",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Easy Living",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "I'll Never Be The Same",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Without Your Love",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Without Your Love",
+          "person": ""
+        },
+        {
+          "field": "composer_life_dates",
+          "track": "Without Your Love",
+          "person": "Fred Stryker"
+        },
+        {
+          "field": "personnel",
+          "track": "Who Wants Love?",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Trav'lin' All Alone",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Trav'lin' All Alone",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "personnel": 18,
+        "composer": 3,
+        "lyricist_status": 4,
+        "composer_life_dates": 1
+      }
+    },
+    {
+      "id": "a-love-supreme",
+      "title": "A Love Supreme",
+      "artist": "John Coltrane",
+      "missing_requirement_count": 33,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. I — Acknowledgement",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. II — Resolution",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. III — Pursuance",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. IV — Psalm",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Introduction by André Francis",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Part 1: Acknowledgment (live)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Part 2: Resolution (live)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Part 3: Pursuance (live)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Part 4: Psalm (live)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Part 2: Resolution (alternate take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Part 2: Resolution (Breakdown)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Part 1: Acknowledgment (alternate take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Part 1: Acknowledgment (alternate take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. I - Acknowledgement (vocal Overdub 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. I - Acknowledgement (vocal Overdub 3)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. IV - Psalm (Undubbed version)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "A Love Supreme, Pt. IV - Psalm (Undubbed version)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. I - Acknowledgement (take 1/alternate)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. I - Acknowledgement (take 2/alternate)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. I - Acknowledgement (take 3/Breakdown with studio dialogue)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. I - Acknowledgement (take 4/alternate)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. I - Acknowledgement (take 5/False Start)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. I - Acknowledgement (take 6/alternate)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Introduction (live in Juan-Les-Pins, France/1965)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Introduction (live in Juan-Les-Pins, France/1965)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. I: Acknowledgement (live in Seattle / 1965)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Interlude 1 (live in Seattle / 1965)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. II: Resolution (live in Seattle / 1965)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Interlude 2 (live in Seattle / 1965)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. III: Pursuance (live in Seattle / 1965)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Interlude 3 (live in Seattle / 1965)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Interlude 4 (live in Seattle / 1965)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Love Supreme, Pt. IV: Psalm (live in Seattle / 1965)",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "lyricist_status": 31,
+        "personnel": 1,
+        "composer": 1
+      }
+    },
+    {
+      "id": "ellington-newport-1956-complete",
+      "title": "Ellington at Newport 1956 (Complete)",
+      "artist": "Duke Ellington",
+      "missing_requirement_count": 88,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "personnel_life_dates",
+          "track": "Star Spangled Banner",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Father Norman O’Connor Introduces Duke & The Orchestra / Duke Introduces Tune & Anderson, Jackson & Procope",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Father Norman O’Connor Introduces Duke & The Orchestra / Duke Introduces Tune & Anderson, Jackson & Procope",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Father Norman O’Connor Introduces Duke & The Orchestra / Duke Introduces Tune & Anderson, Jackson & Procope",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Black and Tan Fantasy",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Black and Tan Fantasy",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Duke Introduces Cook & Tune",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Duke Introduces Cook & Tune",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Duke Introduces Cook & Tune",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Tea for Two",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Duke & Band Leave Stage / Father Norman O’Connor Talks About the Festival",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Duke & Band Leave Stage / Father Norman O’Connor Talks About the Festival",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Duke & Band Leave Stage / Father Norman O’Connor Talks About the Festival",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Take the “A” Train",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Duke Announces Strayhorn’s A Train & Nance / Duke Introduces Festival Suite, Part 1 & Hamilton",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Duke Announces Strayhorn’s A Train & Nance / Duke Introduces Festival Suite, Part 1 & Hamilton",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Duke Announces Strayhorn’s A Train & Nance / Duke Introduces Festival Suite, Part 1 & Hamilton",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Part I: Festival Junction (live)",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Part I: Festival Junction (live)",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Duke Announces Soloists, Introduces Part II (live)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Duke Announces Soloists, Introduces Part II (live)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Duke Announces Soloists, Introduces Part II (live)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Part II: Blues to Be There (live)",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Part II: Blues to Be There (live)",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Duke Announces Nance & Precope, Introduces Part III (live)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Duke Announces Nance & Precope, Introduces Part III (live)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Duke Announces Nance & Precope, Introduces Part III (live)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Part III: Newport Up (live)",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Part III: Newport Up (live)",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Duke Announces Hamilton, Gonsalves & Terry / Duke Introduces Carney & Tune",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Duke Announces Hamilton, Gonsalves & Terry / Duke Introduces Carney & Tune",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Duke Announces Hamilton, Gonsalves & Terry / Duke Introduces Carney & Tune",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Sophisticated Lady (live)",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Duke Announces Grissom & Tune (live)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Duke Announces Grissom & Tune (live)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Duke Announces Grissom & Tune (live)",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Day In, Day Out (live)",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Duke Introduces Tune(s) and Paul Gonsalves Interludes (live)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Duke Introduces Tune(s) and Paul Gonsalves Interludes (live)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Duke Introduces Tune(s) and Paul Gonsalves Interludes (live)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Diminuendo in Blue and Crescendo in Blue (live)",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Diminuendo in Blue and Crescendo in Blue (live)",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Announcements, Pandemonium (live)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Announcements, Pandemonium (live)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Announcements, Pandemonium (live)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "[silence]",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "[silence]",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "[silence]",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Duke Introduces Johnny Hodges",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Duke Introduces Johnny Hodges",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Duke Introduces Johnny Hodges",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I Got It Bad (and That Ain’t Good) (live)",
+          "person": "John Sanders"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Jeep’s Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Jeep’s Blues",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Duke Calms Crowd, Introduces Nance & Tune",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Duke Calms Crowd, Introduces Nance & Tune",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Duke Calms Crowd, Introduces Nance & Tune",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Tulip or Turnip",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Riot Prevention",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Riot Prevention",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Riot Prevention",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Skin Deep",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Skin Deep",
+          "person": "John Sanders"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Mood Indigo",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Studio Concert (excerpts)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Studio Concert (excerpts)",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Studio Concert (excerpts)",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Father Norman O’Connor Introduces Duke Ellington / Duke Introduces New Work, Part I & Hamilton (production)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Father Norman O’Connor Introduces Duke Ellington / Duke Introduces New Work, Part I & Hamilton (production)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Father Norman O’Connor Introduces Duke Ellington / Duke Introduces New Work, Part I & Hamilton (production)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Part I: Festival Junction (production)",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Part I: Festival Junction (production)",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Duke Announces Soloists, Introduces Part II (production)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Duke Announces Soloists, Introduces Part II (production)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Duke Announces Soloists, Introduces Part II (production)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Part II: Blues to Be There (production)",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Part II: Blues to Be There (production)",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Duke Announces Nance & Procope, Introduces Part III (production)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Duke Announces Nance & Procope, Introduces Part III (production)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Duke Announces Nance & Procope, Introduces Part III (production)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Part III: Newport Up (production)",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Part III: Newport Up (production)",
+          "person": "John Sanders"
+        },
+        {
+          "field": "composer",
+          "track": "Duke Announces Hamilton, Gonsalves & Terry / pause / Duke Introduces Johnny Hodges (production)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Duke Announces Hamilton, Gonsalves & Terry / pause / Duke Introduces Johnny Hodges (production)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Duke Announces Hamilton, Gonsalves & Terry / pause / Duke Introduces Johnny Hodges (production)",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I Got It Bad (and That Ain’t Good) (production)",
+          "person": "John Sanders"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Jeep’s Blues (studio)",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Jeep’s Blues (studio)",
+          "person": "John Sanders"
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "personnel_life_dates": 21,
+        "composer": 19,
+        "lyricist_status": 30,
+        "personnel": 18
+      }
+    },
+    {
+      "id": "count-basie-original-american-decca-recordings",
+      "title": "The Original American Decca Recordings",
+      "artist": "Count Basie",
+      "missing_requirement_count": 119,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "personnel_life_dates",
+          "track": "Honeysuckle Rose",
+          "person": "Joe Keyes"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Honeysuckle Rose",
+          "person": "Carl Smith"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Pennies From Heaven",
+          "person": "Joe Keyes"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Pennies From Heaven",
+          "person": "Carl Smith"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Pennies From Heaven",
+          "person": "Jimmy Rushing"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Swinging at the Daisy Chain",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Swinging at the Daisy Chain",
+          "person": "Joe Keyes"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Swinging at the Daisy Chain",
+          "person": "Carl Smith"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Roseland Shuffle",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Roseland Shuffle",
+          "person": "Joe Keyes"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Roseland Shuffle",
+          "person": "Carl Smith"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Exactly Like You",
+          "person": "Jimmy Rushing"
+        },
+        {
+          "field": "composer",
+          "track": "Boo Hoo",
+          "person": ""
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Boo Hoo",
+          "person": "Jimmy Rushing"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Boogie Woogie (I May Be Wrong)",
+          "person": "Jimmy Rushing"
+        },
+        {
+          "field": "personnel",
+          "track": "Smarty (You Know It All)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "One O'Clock Jump",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "One O'Clock Jump",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Listen My Children (And You Shall Hear)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "John's Idea",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "John's Idea",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Good Morning Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Good Morning Blues",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Our Love Was Meant to Be",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Our Love Was Meant to Be",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Time Out",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Time Out",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Topsy",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Topsy",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "I Keep Remembering",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Out the Window",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Out the Window",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Don't You Miss Your Baby",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Don't You Miss Your Baby",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Let Me Dream",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Let Me Dream",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Good Morning Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Good Morning Blues",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Georgiana",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Georgiana",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Blues in the Dark",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Every Tub",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Now Will You Be Good",
+          "person": ""
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "Now Will You Be Good",
+          "person": "Harry Jentes"
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "Now Will You Be Good",
+          "person": "Arthur Terker"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Swingin' the Blues",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Mama Don't Want No Peas 'n' Rice 'n' Coconut",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Mama Don't Want No Peas 'n' Rice 'n' Coconut",
+          "person": ""
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "Mama Don't Want No Peas 'n' Rice 'n' Coconut",
+          "person": "L. Charles"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Blue and Sentimental",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Doggin' Around",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Stop Beatin' Round the Mulberry Bush",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Stop Beatin' Round the Mulberry Bush",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "London Bridge Is Falling Down",
+          "person": ""
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "London Bridge Is Falling Down",
+          "person": "Tot Seymour"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Texas Shuffle",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Texas Shuffle",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Jumpin' at the Woodside",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "How Long Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "The Dirty Dozens",
+          "person": ""
+        },
+        {
+          "field": "composer_life_dates",
+          "track": "The Dirty Dozens",
+          "person": "Rufus Perryman"
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "The Dirty Dozens",
+          "person": "Rufus Perryman"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Hey Lawdy Mama",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Hey Lawdy Mama",
+          "person": ""
+        },
+        {
+          "field": "composer_life_dates",
+          "track": "Hey Lawdy Mama",
+          "person": "Long “Cleve” Reed"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "The Fives",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "The Fives",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Boogie Woogie",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Boogie Woogie",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Dark Rapture",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Dark Rapture",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Shorty George",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Shorty George",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "The Blues I Like to Hear",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "The Blues I Like to Hear",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Do You Wanna Jump, Children?",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Do You Wanna Jump, Children?",
+          "person": ""
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "Do You Wanna Jump, Children?",
+          "person": "Victor Selsman"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Panassie Stomp",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Panassie Stomp",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Stop Beatin' Round the Mulberry Bush",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Stop Beatin' Round the Mulberry Bush",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "My Heart Belongs to Daddy",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Sing for Your Supper",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Oh! Red",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Oh! Red",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Fare Thee Honey, Fare Thee Well",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Fare Thee Honey, Fare Thee Well",
+          "person": ""
+        },
+        {
+          "field": "composer_life_dates",
+          "track": "Fare Thee Honey, Fare Thee Well",
+          "person": "John Akers"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Dupree Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Dupree Blues",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "When the Sun Goes Down",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "When the Sun Goes Down",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "When the Sun Goes Down",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Red Wagon",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "You Can Depend on Me",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "You Can Depend on Me",
+          "person": ""
+        },
+        {
+          "field": "composer_life_dates",
+          "track": "You Can Depend on Me",
+          "person": "Louis Dunlap"
+        },
+        {
+          "field": "personnel",
+          "track": "Cherokee, Part 1",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Cherokee, Part 2",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Blame It on My Last Affair",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Blame It on My Last Affair",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Jive at Five",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Jive at Five",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Thursday",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Thursday",
+          "person": ""
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "Thursday",
+          "person": "Louis Haber"
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "Thursday",
+          "person": "Dorothy Sachs"
+        },
+        {
+          "field": "composer",
+          "track": "Evil Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Evil Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Oh, Lady Be Good",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Fare Thee Honey, Fare Thee Well",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Fare Thee Honey, Fare Thee Well",
+          "person": ""
+        },
+        {
+          "field": "composer_life_dates",
+          "track": "Fare Thee Honey, Fare Thee Well",
+          "person": "John Akers"
+        },
+        {
+          "field": "composer",
+          "track": "When the Sun Goes Down",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "When the Sun Goes Down",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "When the Sun Goes Down",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Blame It on My Last Affair",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Blame It on My Last Affair",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "personnel_life_dates": 8,
+        "personnel_instrument": 4,
+        "lyricist_status": 27,
+        "composer": 19,
+        "personnel": 48,
+        "lyricist_life_dates": 8,
+        "composer_life_dates": 5
+      }
+    },
+    {
+      "id": "duke-ellington-never-no-lament",
+      "title": "Never No Lament",
+      "artist": "Duke Ellington",
+      "missing_requirement_count": 124,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "composer",
+          "track": "You, You Darlin’",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "You, You Darlin’",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Jack the Bear",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Ko‐Ko",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Morning Glory",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "So Far, So Good",
+          "person": ""
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "So Far, So Good",
+          "person": "Eddie White"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "So Far, So Good",
+          "person": "Ivie Anderson"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Conga Brava",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Conga Brava",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Concerto for Cootie",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Concerto for Cootie",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Me and You",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Dusk",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Dusk",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bojangles",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Portrait of Bert Williams",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "A Portrait of Bert Williams",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Blue Goose",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Harlem Air‐Shaft",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "At a Dixie Roadhouse Diner",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "All Too Soon",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Rumpus in Richmond",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Rumpus in Richmond",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "My Greatest Mistake",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "My Greatest Mistake",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Sepia Panorama",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Sepia Panorama",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "There Shall Be No Night",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "There Shall Be No Night",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Five O’Clock Whistle",
+          "person": ""
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "Five O’Clock Whistle",
+          "person": "Gene Irwin"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Five O’Clock Whistle",
+          "person": "Wardell Jones"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Five O’Clock Whistle",
+          "person": "Ivie Anderson"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "The Flaming Sword",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "The Flaming Sword",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Warm Valley",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Warm Valley",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Across the Track Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Across the Track Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Chloe (Song of the Swamp)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "I Never Felt This Way Before",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "I Never Felt This Way Before",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "The Sidewalks of New York",
+          "person": ""
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Flamingo",
+          "person": "Herb Jeffries"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "The Girl in My Dreams Tries to Look Like You",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "The Girl in My Dreams Tries to Look Like You",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Jumpin’ Punkins",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Jumpin’ Punkins",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "John Hardy’s Wife",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "John Hardy’s Wife",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Blue Serge",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Blue Serge",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "After All",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "After All",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bakiff",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Bakiff",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Are You Sticking?",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Are You Sticking?",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Just A‐Sittin’ and A‐Rockin’",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "The Giddybug Gallop",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "The Giddybug Gallop",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Pitter Panther Patter",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Pitter Panther Patter",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Pitter Panther Patter",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Body and Soul",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Mr. J.B. Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Mr. J.B. Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Mr. J.B. Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Ko‐Ko (alternate take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bojangles (alternate take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Sepia Panorama (alternate take)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Sepia Panorama (alternate take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Jumpin’ Punkins (alternate take)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Jumpin’ Punkins (alternate take)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Jump for Joy (alternate take)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Jump for Joy (alternate take)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Chocolate Shake",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Chocolate Shake",
+          "person": ""
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "I Got It Bad (and That Ain’t Good)",
+          "person": "Ivie Anderson"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Clementine",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Clementine",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "The Brown‐Skin Gal (in the Calico Gown)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "The Brown‐Skin Gal (in the Calico Gown)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "The Brown‐Skin Gal (in the Calico Gown)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Jump for Joy",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Jump for Joy",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Moon Over Cuba",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Moon Over Cuba",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Five O’Clock Drag",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Five O’Clock Drag",
+          "person": ""
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Rocks in My Bed",
+          "person": "Ivie Anderson"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Bli‐Blip",
+          "person": "Ray Nance"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Raincheck",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Raincheck",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "What Good Would It Do?",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "What Good Would It Do?",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "I Don’t Know What Kind of Blues I Got",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Chelsea Bridge",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Chelsea Bridge",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Perdido",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "“C” Jam Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "“C” Jam Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Moon Mist",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Moon Mist",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "What Am I Here For?",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "I Don’t Mind",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "I Don’t Mind",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Someone",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "My Little Brown Book",
+          "person": ""
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "My Little Brown Book",
+          "person": "Herb Jeffries"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Main Stem",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Main Stem",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Johnny Come Lately",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Johnny Come Lately",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Hayfoot, Strawfoot",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Hayfoot, Strawfoot",
+          "person": ""
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "Hayfoot, Strawfoot",
+          "person": "Paul McGrane"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Sentimental Lady",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Sentimental Lady",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "A Slip of the Lip (Can Sink a Ship)",
+          "person": ""
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "A Slip of the Lip (Can Sink a Ship)",
+          "person": "Ray Nance"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Sherman Shuffle",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Sherman Shuffle",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "composer": 15,
+        "personnel": 51,
+        "lyricist_status": 46,
+        "lyricist_life_dates": 3,
+        "personnel_instrument": 8,
+        "personnel_life_dates": 1
+      }
+    },
+    {
+      "id": "louis-armstrong-complete-hot-five-hot-seven",
+      "title": "The Complete Hot Five and Hot Seven Recordings",
+      "artist": "Louis Armstrong",
+      "missing_requirement_count": 140,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "lyricist_status",
+          "track": "Gut Bucket Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "My Heart",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Yes! I’m in the Barrel",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Come Back, Sweet Papa",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Georgia Grind",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Cornet Chop Suey",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Oriental Strut",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "You’re Next",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "You’re Next",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Muskrat Ramble",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Don’t Forget to Mess Around",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "I’m Gonna Gitcha",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "I’m Gonna Gitcha",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Droppin’ Shucks",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Who’sit",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "King of the Zulus",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "King of the Zulus",
+          "person": "Clarence Babcock"
+        },
+        {
+          "field": "composer",
+          "track": "Big Fat Ma and Skinny Pa",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Big Fat Ma and Skinny Pa",
+          "person": "Clarence Babcock"
+        },
+        {
+          "field": "composer",
+          "track": "Lonesome Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Lonesome Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Sweet Little Papa",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Jazz Lips",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Skid‐Dat‐De‐Dat",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Big Butter and Egg Man",
+          "person": ""
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "Big Butter and Egg Man",
+          "person": "Percy Venable"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Big Butter and Egg Man",
+          "person": "May Alix"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Sunset Cafe Stomp",
+          "person": ""
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Sunset Cafe Stomp",
+          "person": "May Alix"
+        },
+        {
+          "field": "composer",
+          "track": "You Made Me Love You",
+          "person": ""
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "You Made Me Love You",
+          "person": "Percy Venable"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "You Made Me Love You",
+          "person": "Hy Clark"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Irish Black Bottom",
+          "person": ""
+        },
+        {
+          "field": "composer_life_dates",
+          "track": "Irish Black Bottom",
+          "person": "Percy Venable"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Irish Black Bottom",
+          "person": "Hy Clark"
+        },
+        {
+          "field": "composer",
+          "track": "[silence]",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "[silence]",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "[silence]",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Put ’em Down Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Ory’s Creole Trombone",
+          "person": ""
+        },
+        {
+          "field": "composer_life_dates",
+          "track": "The Last Time",
+          "person": "Bill Ewing"
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "The Last Time",
+          "person": "Bill Ewing"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Struttin’ With Some Barbecue",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Got No Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Got No Blues",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "I’m Not Rough",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Hotter Than That",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Savoy Blues",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "He Likes It Slow",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "He Likes It Slow",
+          "person": "Butterbeans"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "He Likes It Slow",
+          "person": "Butterbeans"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "He Likes It Slow",
+          "person": "Butterbeans and Susie"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "He Likes It Slow",
+          "person": "Butterbeans and Susie"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "He Likes It Slow",
+          "person": "Susie Hawthorne"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "He Likes It Slow",
+          "person": "Susie Hawthorne"
+        },
+        {
+          "field": "composer",
+          "track": "Gambler’s Dream",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Gambler’s Dream",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Sunshine Baby",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Sunshine Baby",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Adam and Eve Had the Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Adam and Eve Had the Blues",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Put It Where I Can Get It",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Put It Where I Can Get It",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Wash Woman Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Wash Woman Blues",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "I’ve Stopped My Man",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "I’ve Stopped My Man",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Georgia Bo Bo",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Georgia Bo Bo",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Georgia Bo Bo",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Drop That Sack (common take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Drop That Sack (common take)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Drop That Sack (rare take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Drop That Sack (rare take)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Drop That Sack (rare take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Cornet Chop Suey (in E flat)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "[silence]",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "[silence]",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "[silence]",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Willie the Weeper",
+          "person": ""
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "Willie the Weeper",
+          "person": "Marty Bloom"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Willie the Weeper",
+          "person": "Pete Briggs"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Willie the Weeper",
+          "person": "Louis Armstrong and His Hot Seven"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Willie the Weeper",
+          "person": "Louis Armstrong and His Hot Seven"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Wild Man Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Wild Man Blues",
+          "person": "Pete Briggs"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Alligator Crawl",
+          "person": "Pete Briggs"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Alligator Crawl",
+          "person": "Louis Armstrong and His Hot Seven"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Alligator Crawl",
+          "person": "Louis Armstrong and His Hot Seven"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Potato Head Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Potato Head Blues",
+          "person": "Pete Briggs"
+        },
+        {
+          "field": "composer",
+          "track": "Melancholy Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "Melancholy Blues",
+          "person": "Marty Bloom"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Melancholy Blues",
+          "person": "Pete Briggs"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Weary Blues",
+          "person": "Pete Briggs"
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "Twelfth Street Rag",
+          "person": "James S. Sumner"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Twelfth Street Rag",
+          "person": "Pete Briggs"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Keyhole Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Keyhole Blues",
+          "person": "Pete Briggs"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "S.O.L. Blues",
+          "person": "Pete Briggs"
+        },
+        {
+          "field": "composer",
+          "track": "Gully Low Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Gully Low Blues",
+          "person": "Pete Briggs"
+        },
+        {
+          "field": "composer_life_dates",
+          "track": "That’s When I’ll Come Back to You",
+          "person": "Fred Biggs"
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "That’s When I’ll Come Back to You",
+          "person": "Fred Biggs"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "That’s When I’ll Come Back to You",
+          "person": "Pete Briggs"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Chicago Breakdown",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Chicago Breakdown",
+          "person": "Rip Bassett"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Chicago Breakdown",
+          "person": "Pete Briggs"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Chicago Breakdown",
+          "person": "Joe Walker"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "New Orleans Stomp",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Wild Man Blues (common take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Wild Man Blues (rare take)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Melancholy Blues (common take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "Melancholy Blues (common take)",
+          "person": "Marty Bloom"
+        },
+        {
+          "field": "composer",
+          "track": "Melancholy Blues (rare take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "Melancholy Blues (rare take)",
+          "person": "Marty Bloom"
+        },
+        {
+          "field": "composer",
+          "track": "Too Busy",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Was It a Dream?",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Was It a Dream?",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Skip the Gutter",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Monday Date",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Don’t Jive Me",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "West End Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Sugar Foot Strut",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Two Deuces",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Knee Drops",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "No (Papa, No)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "No (Papa, No)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "No One Else but You",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Save It, Pretty Mama",
+          "person": ""
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "Save It, Pretty Mama",
+          "person": "Paul Denniker"
+        },
+        {
+          "field": "composer_life_dates",
+          "track": "St. James Infirmary",
+          "person": "[traditional]"
+        },
+        {
+          "field": "lyricist_life_dates",
+          "track": "St. James Infirmary",
+          "person": "[traditional]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Tight Like This",
+          "person": "Louis Armstrong and His Savoy Ballroom Five"
+        },
+        {
+          "field": "personnel_instrument",
+          "track": "Tight Like This",
+          "person": "Louis Armstrong and His Savoy Ballroom Five"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Weather Bird",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "I Can’t Give You Anything but Love (common take)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "I Can’t Give You Anything but Love (rare take)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Mahogany Hall Stomp",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Knockin’ a Jug",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "lyricist_status": 51,
+        "composer": 36,
+        "personnel_life_dates": 24,
+        "lyricist_life_dates": 11,
+        "personnel_instrument": 8,
+        "composer_life_dates": 4,
+        "personnel": 6
+      }
+    },
+    {
+      "id": "charlie-parker-with-strings-master-takes",
+      "title": "Charlie Parker with Strings: The Master Takes",
+      "artist": "Charlie Parker",
+      "missing_requirement_count": 157,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "personnel_life_dates",
+          "track": "Just Friends",
+          "person": "Myor Rosen"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Everything Happens to Me",
+          "person": "Myor Rosen"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "April in Paris",
+          "person": "Myor Rosen"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Summertime",
+          "person": "Myor Rosen"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I Didn't Know What Time It Was",
+          "person": "Myor Rosen"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "If I Should Lose You",
+          "person": "Myor Rosen"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Dancing in the Dark",
+          "person": "Eddie Brown"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Dancing in the Dark",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Dancing in the Dark",
+          "person": "Howard Kay"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Dancing in the Dark",
+          "person": "Harry Melnikoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Dancing in the Dark",
+          "person": "Verlye Mills"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Dancing in the Dark",
+          "person": "Sam Rand"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Dancing in the Dark",
+          "person": "Zelly Smirnoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Dancing in the Dark",
+          "person": "Isadore Zir"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Dancing in the Dark",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Out of Nowhere",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Out of Nowhere",
+          "person": "Eddie Brown"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Out of Nowhere",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Out of Nowhere",
+          "person": "Howard Kay"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Out of Nowhere",
+          "person": "Harry Melnikoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Out of Nowhere",
+          "person": "Verlye Mills"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Out of Nowhere",
+          "person": "Sam Rand"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Out of Nowhere",
+          "person": "Zelly Smirnoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Out of Nowhere",
+          "person": "Isadore Zir"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Laura",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Laura",
+          "person": "Eddie Brown"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Laura",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Laura",
+          "person": "Howard Kay"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Laura",
+          "person": "Harry Melnikoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Laura",
+          "person": "Verlye Mills"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Laura",
+          "person": "Sam Rand"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Laura",
+          "person": "Zelly Smirnoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Laura",
+          "person": "Isadore Zir"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "East of the Sun (and West of the Moon)",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "East of the Sun (and West of the Moon)",
+          "person": "Eddie Brown"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "East of the Sun (and West of the Moon)",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "East of the Sun (and West of the Moon)",
+          "person": "Howard Kay"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "East of the Sun (and West of the Moon)",
+          "person": "Harry Melnikoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "East of the Sun (and West of the Moon)",
+          "person": "Verlye Mills"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "East of the Sun (and West of the Moon)",
+          "person": "Sam Rand"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "East of the Sun (and West of the Moon)",
+          "person": "Zelly Smirnoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "East of the Sun (and West of the Moon)",
+          "person": "Isadore Zir"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "They Can't Take That Away From Me",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "They Can't Take That Away From Me",
+          "person": "Eddie Brown"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "They Can't Take That Away From Me",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "They Can't Take That Away From Me",
+          "person": "Howard Kay"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "They Can't Take That Away From Me",
+          "person": "Harry Melnikoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "They Can't Take That Away From Me",
+          "person": "Verlye Mills"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "They Can't Take That Away From Me",
+          "person": "Sam Rand"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "They Can't Take That Away From Me",
+          "person": "Zelly Smirnoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "They Can't Take That Away From Me",
+          "person": "Isadore Zir"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love",
+          "person": "Eddie Brown"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love",
+          "person": "Howard Kay"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love",
+          "person": "Harry Melnikoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love",
+          "person": "Verlye Mills"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love",
+          "person": "Sam Rand"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love",
+          "person": "Zelly Smirnoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love",
+          "person": "Isadore Zir"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'm in the Mood for Love",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'm in the Mood for Love",
+          "person": "Eddie Brown"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'm in the Mood for Love",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'm in the Mood for Love",
+          "person": "Howard Kay"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'm in the Mood for Love",
+          "person": "Harry Melnikoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'm in the Mood for Love",
+          "person": "Verlye Mills"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'm in the Mood for Love",
+          "person": "Sam Rand"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'm in the Mood for Love",
+          "person": "Zelly Smirnoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'm in the Mood for Love",
+          "person": "Isadore Zir"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'll Remember April",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'll Remember April",
+          "person": "Eddie Brown"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'll Remember April",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'll Remember April",
+          "person": "Howard Kay"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'll Remember April",
+          "person": "Harry Melnikoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'll Remember April",
+          "person": "Verlye Mills"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'll Remember April",
+          "person": "Sam Rand"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'll Remember April",
+          "person": "Zelly Smirnoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "I'll Remember April",
+          "person": "Isadore Zir"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "What Is This Thing Called Love?",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "What Is This Thing Called Love?",
+          "person": "Ted Blume"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "What Is This Thing Called Love?",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "What Is This Thing Called Love?",
+          "person": "Stan Karpenia"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "What Is This Thing Called Love?",
+          "person": "Tommy Mace"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "What Is This Thing Called Love?",
+          "person": "Wallace McManus"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "What Is This Thing Called Love?",
+          "person": "Dave Uchitel"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "April in Paris (take 2)",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "April in Paris (take 2)",
+          "person": "Ted Blume"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "April in Paris (take 2)",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "April in Paris (take 2)",
+          "person": "Stan Karpenia"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "April in Paris (take 2)",
+          "person": "Tommy Mace"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "April in Paris (take 2)",
+          "person": "Wallace McManus"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "April in Paris (take 2)",
+          "person": "Dave Uchitel"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Repetition (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition (take 2)",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition (take 2)",
+          "person": "Ted Blume"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition (take 2)",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition (take 2)",
+          "person": "Stan Karpenia"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition (take 2)",
+          "person": "Tommy Mace"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition (take 2)",
+          "person": "Wallace McManus"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition (take 2)",
+          "person": "Dave Uchitel"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love (take 2)",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love (take 2)",
+          "person": "Ted Blume"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love (take 2)",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love (take 2)",
+          "person": "Stan Karpenia"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love (take 2)",
+          "person": "Tommy Mace"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love (take 2)",
+          "person": "Wallace McManus"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Easy to Love (take 2)",
+          "person": "Dave Uchitel"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Rocker",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Rocker",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Rocker",
+          "person": "Ted Blume"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Rocker",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Rocker",
+          "person": "Stan Karpenia"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Rocker",
+          "person": "Tommy Mace"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Rocker",
+          "person": "Wallace McManus"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Rocker",
+          "person": "Dave Uchitel"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Temptation",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Temptation",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Temptation",
+          "person": "Verlye Mills"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Temptation",
+          "person": "Hank Ross"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Temptation",
+          "person": "Sylvan Shulman"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Temptation",
+          "person": "Murray Williams"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Temptation",
+          "person": "Jack Zayde"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Lover",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Lover",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Lover",
+          "person": "Verlye Mills"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Lover",
+          "person": "Hank Ross"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Lover",
+          "person": "Sylvan Shulman"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Lover",
+          "person": "Murray Williams"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Lover",
+          "person": "Jack Zayde"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Autumn in New York",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Autumn in New York",
+          "person": "Verlye Mills"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Autumn in New York",
+          "person": "Hank Ross"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Autumn in New York",
+          "person": "Sylvan Shulman"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Autumn in New York",
+          "person": "Murray Williams"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Autumn in New York",
+          "person": "Jack Zayde"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Autumn in New York",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Stella by Starlight",
+          "person": "[unknown]"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Stella by Starlight",
+          "person": "Sam Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Stella by Starlight",
+          "person": "Verlye Mills"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Stella by Starlight",
+          "person": "Hank Ross"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Stella by Starlight",
+          "person": "Sylvan Shulman"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Stella by Starlight",
+          "person": "Murray Williams"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Stella by Starlight",
+          "person": "Jack Zayde"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Repetition",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition",
+          "person": "Joe Benaventi"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition",
+          "person": "Sammy Caplan"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition",
+          "person": "Manny Fidler"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition",
+          "person": "Diego Iborra"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition",
+          "person": "Vincent Jacobs"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition",
+          "person": "Harry Kaltzman"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition",
+          "person": "Pete Mondello"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition",
+          "person": "Nat Nathanson"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition",
+          "person": "Fred Ruzilla"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition",
+          "person": "Sonny Salad"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition",
+          "person": "Zelly Smirnoff"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition",
+          "person": "Bart Varsalona"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Repetition",
+          "person": "Murray Williams"
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "personnel_life_dates": 154,
+        "lyricist_status": 3
+      }
+    },
+    {
+      "id": "charlie-parker-complete-savoy-dial",
+      "title": "The Complete Savoy and Dial Studio Recordings",
+      "artist": "Charlie Parker",
+      "missing_requirement_count": 341,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "composer",
+          "track": "Tiny's Tempo",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Tiny's Tempo",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "I'll Always Love You Just the Same",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Romance Without Finance",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Romance Without Finance",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Red Cross",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Red Cross",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Tiny's Tempo (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Tiny's Tempo (take 1)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Tiny's Tempo (take 2)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "I'll Always Love You Just the Same (take 1)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Romance Without Finance (take 1)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Romance Without Finance (take 2)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Romance Without Finance (take 3)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Romance Without Finance (take 4)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Red Cross (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Groovin' High",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "All the Things You Are",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Dizzy Atmosphere",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Salt Peanuts",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Salt Peanuts",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Shaw 'Nuff",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Shaw 'Nuff",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Lover Man",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Lover Man",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Hot House",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Hot House",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Warmin' Up a Riff",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Billie's Bounce",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Now's the Time",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Now's the Time",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Thrivin' From a Riff",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Thrivin' From a Riff",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Meandering",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Meandering",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Koko",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Koko",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Billie's Bounce (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Billie's Bounce (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Billie's Bounce (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Billie's Bounce (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Billie's Bounce (take 3)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Billie's Bounce (take 3)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Billie's Bounce (take 4)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Now's the Time (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Now's the Time (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Now's the Time (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Now's the Time (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Now's the Time (take 3)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Now's the Time (take 3)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Thrivin' From a Riff (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Thrivin' From a Riff (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Thrivin' From a Riff (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Thrivin' From a Riff (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Koko (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Koko (take 1)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Dizzy's Boogie",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Dizzy's Boogie",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Flat Foot Floogie",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Flat Foot Floogie",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Poppity Pop",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Poppity Pop",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Slim's Jam",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Slim's Jam",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Dizzy's Boogie (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Dizzy's Boogie (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Flat Foot Floogie (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Flat Foot Floogie (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Diggin' Diz",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Moose the Mooche",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Moose the Mooche",
+          "person": "Vic McMillan"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Yardbird Suite",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Yardbird Suite",
+          "person": "Vic McMillan"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Ornithology",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Ornithology",
+          "person": "Vic McMillan"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Night in Tunisia",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "A Night in Tunisia",
+          "person": "Vic McMillan"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Moose the Mooche (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Moose the Mooche (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Moose the Mooche (take 3)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Moose the Mooche (take 3)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Yardbird Suite (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Ornithology (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Ornithology (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Ornithology (take 3) (Bird Lore)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Ornithology (take 3) (Bird Lore)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Night in Tunisia (take 1) (a.k.a. The Famous Alto Break)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "A Night in Tunisia (take 1) (a.k.a. The Famous Alto Break)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "A Night in Tunisia (take 4)",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "A Night in Tunisia (take 4)",
+          "person": "Vic McMillan"
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Max Making Wax",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Max Making Wax",
+          "person": "Jimmy Bunn"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Max Making Wax",
+          "person": "Bob Kesterson"
+        },
+        {
+          "field": "composer",
+          "track": "Lover Man",
+          "person": ""
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Lover Man",
+          "person": "Jimmy Bunn"
+        },
+        {
+          "field": "personnel_life_dates",
+          "track": "Lover Man",
+          "person": "Bob Kesterson"
+        },
+        {
+          "field": "personnel",
+          "track": "The Gypsy",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bebop",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Bebop",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Blues on the Sofa (Blues #1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Blues on the Sofa (Blues #1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Blues on the Sofa (Blues #1)",
+          "person": ""
+        },
+        {
+          "field": "composer",
+          "track": "Kopely Plaza Blues (Blues #2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Kopely Plaza Blues (Blues #2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Kopely Plaza Blues (Blues #2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Yardbird Suite",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Lullaby in Rhythm, Part 1",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Lullaby in Rhythm, Part 2",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Home Cooking II: Cherokee",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Home Cooking II: Cherokee",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Home Cooking III: I Got Rhythm",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Home Cooking I: Opus",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Home Cooking I: Opus",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "This Is Always",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Dark Shadows",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Dark Shadows",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bird's Nest",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Cool Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Dark Shadows (take A)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Dark Shadows (take B)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Dark Shadows (take D)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bird's Nest (take A)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Bird's Nest (take A)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bird's Nest (take B)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Cool Blues (take A) (Hot Blues / Blowtop Blues)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Cool Blues (take A) (Hot Blues / Blowtop Blues)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Cool Blues (take B) (Blowtop Blues)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Cool Blues (take D)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Relaxin' at Camarillo",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Cheers",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Carvin' the Bird",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Stupendous",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Relaxin' at Camarillo (take A)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Relaxin' at Camarillo (take A)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Relaxin' at Camarillo (take D)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Relaxin' at Camarillo (take D)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Relaxin' at Camarillo (take E)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Relaxin' at Camarillo (take E)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Cheers (take A)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Cheers (take B)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Cheers (take B)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Cheers (take C)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Cheers (take C)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Carvin' the Bird (take A)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Carvin' the Bird (take A)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Stupendous (take B)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Stupendous (take B)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Donna Lee",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Chasin' the Bird",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Cheryl",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Cheryl",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Buzzy",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Donna Lee (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Donna Lee (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Donna Lee (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Donna Lee (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Donna Lee (take 3)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Donna Lee (take 3)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Donna Lee (take 4)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Donna Lee (take 4)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Chasin' the Bird (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Chasin' the Bird (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Chasin' the Bird (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Chasin' the Bird (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Chasin' the Bird (take 3)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Chasin' the Bird (take 3)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Buzzy (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Buzzy (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Buzzy (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Buzzy (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Buzzy (take 3)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Buzzy (take 3)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Buzzy (take 4)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Buzzy (take 4)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Milestones",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Little Willie Leaps",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Half Nelson",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Sippin' at Bells",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Sippin' at Bells",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Milestones (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Milestones (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Milestones (take 3)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Milestones (take 3)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Little Willie Leaps (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Little Willie Leaps (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Little Willie Leaps (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Little Willie Leaps (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Half Nelson (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Half Nelson (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Sippin' at Bells (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Sippin' at Bells (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Sippin' at Bells (take 3)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Sippin' at Bells (take 3)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Sippin' at Bells (take 4)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Sippin' at Bells (take 4)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Dexterity",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bongo Bop",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Dewey Square",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "The Hymn",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bird of Paradise",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Dexterity (take A)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bongo Bop (take B)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Dewey Square (take A)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Dewey Square (take B)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "The Hymn (take A)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bird of Paradise (take A)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bird of Paradise (take B)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bird Feathers",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Scrapple From the Apple",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "My Old Flame",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Klactoveesedstene (take B)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Scrapple From the Apple (take B)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Scrapple From the Apple (take B)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Out of Nowhere (take A)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Out of Nowhere (take C)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Drifting on a Reed",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Drifting on a Reed",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Quasimado",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Quasimado",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Charlie's Wig",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bongo Beep",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Bongo Beep",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Crazeology",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Drifting on a Reed (take B)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Drifting on a Reed (take B)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Drifting on a Reed (take D)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Drifting on a Reed (take D)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Quasimado (take A)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Quasimado (take A)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Charlie's Wig (take B)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Charlie's Wig (take B)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Charlie's Wig (take D)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Charlie's Wig (take D)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bongo Beep (take B)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Bongo Beep (take B)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Crazeology (take A)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Crazeology (take A)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Crazeology (take B)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Crazeology (take B)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Crazeology (take C)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Crazeology (take C)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "How Deep Is the Ocean? (take B)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Another Hair Do",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bluebird",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Klaunstance",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bird Gets the Worm",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Another Hair Do (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Another Hair Do (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Another Hair Do (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Another Hair Do (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Another Hair Do (take 3)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Another Hair Do (take 3)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bluebird (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Bluebird (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bird Gets the Worm (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Bird Gets the Worm (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Bird Gets the Worm (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Bird Gets the Worm (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Barbados",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Ah-Leu-Cha",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Ah-Leu-Cha",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Constellation",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Parker's Mood",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Barbados (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Barbados (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Barbados (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Barbados (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Barbados (take 3)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Barbados (take 3)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Au-Leu-Cha (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Au-Leu-Cha (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Constellation (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Constellation (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Constellation (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Constellation (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Constellation (take 3)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Constellation (take 3)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Constellation (take 4)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Constellation (take 4)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Parker's Mood (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Parker's Mood (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Parker's Mood (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Parker's Mood (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Parker's Mood (take 3)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Parker's Mood (take 3)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Parker's Mood (take 4)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Parker's Mood (take 4)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Perhaps",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Marmaduke",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Steeplechase",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Steeplechase",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Merry Go Round",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Merry Go Round",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Perhaps (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Perhaps (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Perhaps (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Perhaps (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Perhaps (take 3)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Perhaps (take 3)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Perhaps (take 4)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Perhaps (take 4)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Perhaps (take 5)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Perhaps (take 5)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Perhaps (take 6)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Perhaps (take 6)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Marmaduke (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Marmaduke (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Marmaduke (take 2)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Marmaduke (take 2)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Marmaduke (take 3)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Marmaduke (take 3)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Marmaduke (take 4)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Marmaduke (take 4)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Marmaduke (take 5)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Marmaduke (take 5)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Marmaduke (take 6)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Marmaduke (take 6)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Marmaduke (take 7)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Marmaduke (take 7)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Marmaduke (take 8)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Marmaduke (take 8)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Marmaduke (take 9)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Marmaduke (take 9)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Marmaduke (take 10)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Marmaduke (take 10)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Marmaduke (take 11)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Marmaduke (take 11)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Merry Go Round (take 1)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Merry Go Round (take 1)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Slam Slam Blues",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Congo Blues",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Hallelujah (take E)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Slam Slam Blues (take A)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Congo Blues (take AA)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Congo Blues (take AA)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Congo Blues (take BB)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Congo Blues (take BB)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Congo Blues (take A)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Congo Blues (take A)",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Congo Blues (take B)",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Congo Blues (take B)",
+          "person": ""
+        }
+      ],
+      "status": "researched_incomplete",
+      "source_type": "research_report",
+      "completion_percent": null,
+      "missing_field_counts": {
+        "composer": 18,
+        "personnel": 138,
+        "lyricist_status": 176,
+        "personnel_life_dates": 9
+      }
+    }
+  ],
+  "unassessed_queue_targets": [
+    {
+      "id": "thelonious-monk-genius-modern-music",
+      "title": "Genius of Modern Music: Volumes 1 & 2",
+      "artist": "Thelonious Monk",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "art-tatum-pablo-solo-masterpieces",
+      "title": "The Complete Pablo Solo Masterpieces",
+      "artist": "Art Tatum",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "clifford-brown-memorial-album",
+      "title": "Memorial Album",
+      "artist": "Clifford Brown",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "charles-mingus-pithecanthropus-erectus",
+      "title": "Pithecanthropus Erectus",
+      "artist": "Charles Mingus",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "joe-henderson-page-one",
+      "title": "Page One",
+      "artist": "Joe Henderson",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "andrew-hill-point-of-departure",
+      "title": "Point of Departure",
+      "artist": "Andrew Hill",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "albert-ayler-spiritual-unity",
+      "title": "Spiritual Unity",
+      "artist": "Albert Ayler",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "wayne-shorter-speak-no-evil",
+      "title": "Speak No Evil",
+      "artist": "Wayne Shorter",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "herbie-hancock-maiden-voyage",
+      "title": "Maiden Voyage",
+      "artist": "Herbie Hancock",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "john-coltrane-ascension",
+      "title": "Ascension",
+      "artist": "John Coltrane",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "sun-ra-magic-city",
+      "title": "The Magic City",
+      "artist": "Sun Ra",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "miles-davis-in-a-silent-way",
+      "title": "In a Silent Way",
+      "artist": "Miles Davis",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "pharoah-sanders-karma",
+      "title": "Karma",
+      "artist": "Pharoah Sanders",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "art-ensemble-jackson-message-folks",
+      "title": "A Jackson in Your House / Message to Our Folks",
+      "artist": "Art Ensemble of Chicago",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "dave-holland-conference-birds",
+      "title": "Conference of the Birds",
+      "artist": "Dave Holland",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "mahavishnu-inner-mounting-flame",
+      "title": "The Inner Mounting Flame",
+      "artist": "Mahavishnu Orchestra",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "herbie-hancock-head-hunters",
+      "title": "Head Hunters",
+      "artist": "Herbie Hancock",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "keith-jarrett-koln-concert",
+      "title": "The Köln Concert",
+      "artist": "Keith Jarrett",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "weather-report-mysterious-traveller",
+      "title": "Mysterious Traveller",
+      "artist": "Weather Report",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "jaco-pastorius",
+      "title": "Jaco Pastorius",
+      "artist": "Jaco Pastorius",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "pat-metheny-bright-size-life",
+      "title": "Bright Size Life",
+      "artist": "Pat Metheny",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "jan-garbarek-dis",
+      "title": "Dis",
+      "artist": "Jan Garbarek",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "air-air-time",
+      "title": "Air Time",
+      "artist": "Air",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "lester-bowie-great-pretender",
+      "title": "The Great Pretender",
+      "artist": "Lester Bowie",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "keith-jarrett-standards-volume-1",
+      "title": "Standards, Volume 1",
+      "artist": "Keith Jarrett",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "branford-marsalis-scenes-in-city",
+      "title": "Scenes in the City",
+      "artist": "Branford Marsalis",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "charlie-haden-quartet-west",
+      "title": "Quartet West",
+      "artist": "Charlie Haden",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "brad-mehldau-art-of-trio-volume-2",
+      "title": "The Art of the Trio: Volume 2 – Live at the Village Vanguard",
+      "artist": "Brad Mehldau",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    },
+    {
+      "id": "maria-schneider-concert-in-garden",
+      "title": "Concert in the Garden",
+      "artist": "Maria Schneider",
+      "status": "unassessed_no_research_report",
+      "reason": "No current track-level research report; completeness cannot be scored without evidence."
+    }
+  ]
+}
