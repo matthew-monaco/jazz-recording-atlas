@@ -24,7 +24,7 @@ class MusicBrainzSnapshotPipelineTests(unittest.TestCase):
                 path.write_text("fixture\n", encoding="utf-8")
                 paths[key] = str(path)
             entity_inputs = {}
-            for kind in ("release-group", "artist", "work", "instrument"):
+            for kind in ("release-group", "artist", "recording", "work", "instrument"):
                 path = inputs / f"{kind}.jsonl"
                 path.write_text('{"id":"fixture"}\n', encoding="utf-8")
                 entity_inputs[kind] = str(path)
