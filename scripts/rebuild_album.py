@@ -1243,6 +1243,36 @@ def apply_credit_overrides(album, report):
             )]
 
 
+def apply_lyricist_status_overrides(album, report):
+    overrides={norm(k):str(v).casefold() for k,v in (album.get("lyricist_status_overrides") or {}).items()}
+    missing=report.setdefault("missing",[])
+    for track in report.get("tracks",[]):
+        if track.get("lyricist"):
+            track["lyricist_status"]="credited"
+            continue
+        status=overrides.get(norm(track.get("title","")),"unknown")
+        track["lyricist_status"]=status
+        if status in {"instrumental","no_lyrics","no_lyricist","not_applicable","confirmed_none"}:
+            source={"field":"lyricist_status","source":"Curated track-content review",
+                    "url":album.get("lyricist_status_source_url") or album.get("official_metadata_url"),
+                    "locator":"Track reviewed as instrumental/no-lyrics; no lyricist credit applies."}
+            track.setdefault("sources",[])
+            if source not in track["sources"]:
+                track["sources"].append(source)
+            missing[:]=[item for item in missing if not (
+                item.get("field")=="lyricist_status"
+                and norm(item.get("track",""))==norm(track.get("title",""))
+            )]
+        elif status=="unknown" and not any(
+            item.get("field")=="lyricist_status"
+            and norm(item.get("track",""))==norm(track.get("title",""))
+            for item in missing
+        ):
+            missing.append({"track":track.get("title"),"field":"lyricist_status",
+                            "reason":"no lyricist credit found, but absence has not been confirmed"})
+    report["publication_ready"]=not missing
+
+
 def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoint=None) -> dict[str, Any]:
     print(f"[research] Starting {album.get('title')} by {album.get('artist')}", flush=True)
     mb = MusicBrainz()
@@ -1464,6 +1494,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                     "status": "not_run",
                     "reason": "Spotify IDs are optional for Atlas publication."
                 }
+        apply_lyricist_status_overrides(album, report)
         if checkpoint:
             checkpoint.save(report, "spotify_matching", people_cache, stage_complete=True)
     else:
@@ -1748,29 +1779,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
             if SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id") or ""))}
         report["spotify_missing"]=[{"track":track.get("title"),"field":"spotify_track_id","reason":"not found; optional metadata only"}
             for track in report["tracks"] if not SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id") or ""))]
-        lyricist_overrides={norm(k):str(v).casefold() for k,v in (album.get("lyricist_status_overrides") or {}).items()}
-        for track in report["tracks"]:
-            if track.get("lyricist"):
-                track["lyricist_status"]="credited"
-            else:
-                track["lyricist_status"]=lyricist_overrides.get(norm(track.get("title","")),"unknown")
-                if track["lyricist_status"] in {"instrumental","no_lyrics","no_lyricist","not_applicable","confirmed_none"}:
-                    track.setdefault("sources",[]).append({
-                        "field":"lyricist_status","source":"Curated track-content review",
-                        "url":album.get("lyricist_status_source_url") or album.get("official_metadata_url"),
-                        "locator":"Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
-                    })
-                    report["missing"] = [
-                        item for item in report.get("missing", [])
-                        if not (item.get("field") == "lyricist_status"
-                                and norm(item.get("track","")) == norm(track.get("title","")))
-                    ]
-                if track["lyricist_status"]=="unknown" and not any(
-                    item.get("field")=="lyricist_status" and norm(item.get("track",""))==norm(track.get("title",""))
-                    for item in report["missing"]):
-                    report["missing"].append({"track":track.get("title"),"field":"lyricist_status",
-                        "reason":"no lyricist credit found, but absence has not been confirmed"})
-        report["publication_ready"]=not report["missing"]
+        apply_lyricist_status_overrides(album, report)
         report["research_finished"] = datetime.now(timezone.utc).isoformat()
         report["publication_ready"] = report["publication_ready"]
         print(f"[stage:spotify_matching] Complete; {sum(bool(t.get('spotify_track_id')) for t in report['tracks'])}/{len(report['tracks'])} tracks matched", flush=True)
