@@ -121,15 +121,39 @@ export default function AtlasApp() {
   const [activeFilter, setActiveFilter] = useState<Filter | null>(null);
   const [showFlagged, setShowFlagged] = useState(false);
   const [player, setPlayer] = useState<Recording | null>(null);
-  const visibleAlbums = useMemo(() => catalog.albums.map((album) => {
-    const visibleTracks = album.tracklist.flatMap((entry) => {
+  const matchingTracks = useMemo(() => catalog.albums.flatMap((album) =>
+    album.tracklist.flatMap((entry) => {
       const recording = recordingsById.get(entry.recordingId);
       if (!recording || (!showFlagged && (entry.flags?.length ?? 0) > 0) || !matchesFilter(recording, activeFilter) || !matchesSearch(recording, album, query.trim())) return [];
-      return [{ entry, recording }];
-    });
-    return { album, visibleTracks };
-  }).filter((item) => item.visibleTracks.length > 0), [query, activeFilter, showFlagged]);
-  const setFilter = (filter: Filter) => { setActiveFilter(filter); setQuery(""); };
+      return [{ album, entry, recording }];
+    })
+  ), [query, activeFilter, showFlagged]);
+  const pageSize = 100;
+  const pageCount = Math.max(1, Math.ceil(matchingTracks.length / pageSize));
+  const currentPage = Math.min(page, pageCount);
+  const pageTracks = matchingTracks.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const visibleAlbums = useMemo(() => {
+    const grouped = new Map<string, { album: Album; visibleTracks: { entry: AlbumTrack; recording: Recording }[] }>();
+    for (const item of pageTracks) {
+      const group = grouped.get(item.album.id) ?? { album: item.album, visibleTracks: [] };
+      group.visibleTracks.push({ entry: item.entry, recording: item.recording });
+      grouped.set(item.album.id, group);
+    }
+    return [...grouped.values()];
+  }, [pageTracks]);
+  const setFilter = (filter: Filter) => { setActiveFilter(filter); setQuery(""); setPage(1); };
+  const pagination = (className = "") => pageCount > 1 ? (
+    <nav className={"atlas-pagination " + className} aria-label="Track pages">
+      <span>Tracks {(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, matchingTracks.length)} of {matchingTracks.length}</span>
+      <div>
+        <button type="button" onClick={() => setPage(1)} disabled={currentPage === 1} aria-label="First page">«</button>
+        <button type="button" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={currentPage === 1}>Previous</button>
+        <strong>Page {currentPage} of {pageCount}</strong>
+        <button type="button" onClick={() => setPage((value) => Math.min(pageCount, value + 1))} disabled={currentPage === pageCount}>Next</button>
+        <button type="button" onClick={() => setPage(pageCount)} disabled={currentPage === pageCount} aria-label="Last page">»</button>
+      </div>
+    </nav>
+  ) : null;
 
   return (
     <main className="atlas-shell">
@@ -144,15 +168,16 @@ export default function AtlasApp() {
 
       <section className="atlas-controls" aria-label="Catalogue search and filters">
         <input aria-label="Search the catalogue" value={query}
-          onChange={(event) => { setQuery(event.target.value); setActiveFilter(null); }}
+          onChange={(event) => { setQuery(event.target.value); setActiveFilter(null); setPage(1); }}
           placeholder="Search songs, artists, composers, lyricists, musicians…" />
         {(query || activeFilter) && <button className="atlas-clear" type="button"
           onClick={() => { setQuery(""); setActiveFilter(null); }}>Clear filter</button>}
         {activeFilter && <span className="atlas-filter-state">Filtered by {activeFilter.kind}: {activeFilter.value}</span>}
-        <label className="atlas-toggle"><input type="checkbox" checked={showFlagged} onChange={(event) => setShowFlagged(event.target.checked)} /> Show incomplete / non-standard tracks</label>
+        <label className="atlas-toggle"><input type="checkbox" checked={showFlagged} onChange={(event) => { setShowFlagged(event.target.checked); setPage(1); }} /> Show incomplete / non-standard tracks</label>
       </section>
 
       {visibleAlbums.length === 0 && <p className="atlas-empty">No recordings match this search.</p>}
+      {pagination("atlas-pagination-top")}
 
       {visibleAlbums.map(({ album, visibleTracks }) => (
         <section className="atlas-album" key={album.id}>
@@ -205,15 +230,49 @@ export default function AtlasApp() {
                   </div></div>
                   <div className="atlas-field"><span className="atlas-field-label">Duration</span>
                     <div className="atlas-field-value atlas-tabular"><FilterLink label={formatDuration(recording.durationMs)} kind="duration" value={String(recording.durationMs)} onFilter={setFilter} /></div></div>
-                  <div className="atlas-field atlas-personnel"><span className="atlas-field-label">Personnel</span><div className="atlas-field-value">
-                    {peopleList(recording.personnel).length ? peopleList(recording.personnel).map((person, i) =>
-                      <span key={person.name + "-" + i}>{i > 0 && "; "}
-                        <FilterLink label={formatPerson(person)} kind="person" value={person.name} onFilter={setFilter} />
-                        {instrumentNames(person.instruments).length ? <>{", "}{instrumentNames(person.instruments).map((instrument, j) =>
-                          <span key={instrument + "-" + j}>{j > 0 && ", "}
-                            <FilterLink label={instrument} kind="instrument" value={instrument} onFilter={setFilter} /></span>)}</> : null}
-                      </span>)
-                      : <span className="atlas-muted">{recording.personnelStatus === "not_separately_credited" ? (recording.personnelNote || "No separate personnel credits listed") : "not found yet"}</span>}
+                  <div className="atlas-field atlas-personnel"><span className="atlas-field-label">Personnel</span><div className="atlas-field-value atlas-personnel-groups">
+                    {peopleList(recording.personnel).length ? (() => {
+                      const groups = new Map<string, { label: string; order: number; people: Person[] }>();
+                      const classify = (raw: string) => {
+                        const value = raw.toLocaleLowerCase().replace(/[_-]+/g, " ").replace(/\\s+/g, " ").trim();
+                        if (/bass clarinet/.test(value)) return ["Bass clarinet", 2];
+                        if (/\\bflute\\b|piccolo/.test(value)) return ["Flute", 0];
+                        if (/\\bclarinet\\b/.test(value)) return ["Clarinet", 1];
+                        if (/soprano sax/.test(value)) return ["Soprano saxophone", 3];
+                        if (/alto sax/.test(value)) return ["Alto saxophone", 4];
+                        if (/tenor sax/.test(value)) return ["Tenor saxophone", 5];
+                        if (/baritone sax/.test(value)) return ["Baritone saxophone", 6];
+                        if (/french horn|\bhorn\b/.test(value)) return ["French horn", 7];
+                        if (/trumpet|cornet|flugelhorn/.test(value)) return ["Trumpet", 8];
+                        if (/trombone/.test(value)) return ["Trombone", 9];
+                        if (/\\btuba\\b/.test(value)) return ["Tuba", 10];
+                        if (/\\bpiano\\b/.test(value)) return ["Piano", 11];
+                        if (/keyboard|organ|harpsichord|celesta|synthesizer|clavinet|electric piano/.test(value)) return ["Other keyboard", 12];
+                        if (/guitar/.test(value)) return ["Guitar", 13];
+                        if (/bass/.test(value)) return ["Bass", 14];
+                        if (/\\bdrums?\\b/.test(value)) return ["Drums", 15];
+                        if (/percussion|vibraphone|marimba|xylophone|conga|bongo|timpani/.test(value)) return ["Other percussion", 16];
+                        return [raw.trim() || "Unspecified", 17];
+                      };
+                      for (const person of peopleList(recording.personnel)) {
+                        const instruments = instrumentNames(person.instruments);
+                        for (const instrument of instruments.length ? instruments : ["Unspecified"]) {
+                          const [label, order] = classify(instrument);
+                          const group = groups.get(label) ?? { label, order, people: [] };
+                          if (!group.people.some((item) => item.name === person.name)) group.people.push(person);
+                          groups.set(label, group);
+                        }
+                      }
+                      return [...groups.values()].sort((a, b) => a.order - b.order || a.label.localeCompare(b.label)).map((group) =>
+                        <div className="atlas-personnel-row" key={group.label}>
+                          <span className="atlas-instrument-name">{group.label}</span>
+                          <div className="atlas-personnel-names">{group.people.map((person, index) =>
+                            <div key={person.name + "-" + index}>
+                              <FilterLink label={formatPerson(person)} kind="person" value={person.name} onFilter={setFilter} />
+                              {instrumentNames(person.instruments).length > 1 && <span className="atlas-person-extra"> · {instrumentNames(person.instruments).filter((instrument) => classify(instrument)[0] !== group.label).join(", ")}</span>}
+                            </div>)}</div>
+                        </div>);
+                    })() : <span className="atlas-muted">{recording.personnelStatus === "not_separately_credited" ? (recording.personnelNote || "No separate personnel credits listed") : "not found yet"}</span>}
                   </div></div>
                   <div className="atlas-field"><span className="atlas-field-label">Recording date</span>
                     <div className="atlas-field-value"><FilterLink label={recording.recordingDate || "not found yet"} kind="recordingDate" value={recording.recordingDate || "not found yet"} onFilter={setFilter} /></div></div>
@@ -256,6 +315,7 @@ export default function AtlasApp() {
         </section>
       ))}
 
+      {pagination("atlas-pagination-bottom")}
       <footer className="atlas-footer">
         <span>Recording is the database unit; album editions provide the browsing context.</span>
         <span>{catalog.recordings.length} unique recording records</span>
