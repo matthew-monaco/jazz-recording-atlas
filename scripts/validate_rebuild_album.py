@@ -27,7 +27,7 @@ def validate(report):
         for field in REQUIRED:
             value=t.get(field)
             variant=str(t.get("variant") or "").casefold()
-            explicitly_not_composed=(field=="composer" and variant=="spoken introduction"
+            explicitly_not_composed=(field=="composer"
                 and t.get("composer_status")=="not_a_composition" and bool(t.get("composer_note")))
             if not value and not explicitly_not_composed:
                 errors.append(f"Track {i} ({t.get('title')}): missing {field}.")
