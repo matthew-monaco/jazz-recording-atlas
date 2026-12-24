@@ -8,6 +8,7 @@ from scripts.validate_rebuild_album import validate
 
 def sample_report(track):
     return {
+        "album":{"title":"Mingus Ah Um","artist":"Charles Mingus"},
         "tracks": [track],
         "release_history": {"bonus_track_candidates": [], "duplicate_candidates": []},
         "original_track_count": 0,
