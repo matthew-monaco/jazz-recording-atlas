@@ -8,7 +8,7 @@ type Recording = {
   id: string; title: string; compositionKey: string; variantLabel?: string | null;
   artist: string; artistNames: string[]; primaryReleaseTitle: string; earliestReleaseYear: string;
   composer: Person[] | string; lyricist: Person[] | string; durationMs: number;
-  personnel: Person[] | string; recordingDate: string; spotifyTrackId: string;
+  personnel: Person[] | string; personnelStatus?: string | null; personnelNote?: string | null; recordingDate: string; spotifyTrackId: string;
   releaseAppearances: Appearance[]; producer?: unknown; label?: unknown; isrcs?: string[];
   sources?: { field?: string; source?: string; url?: string; locator?: string }[];
 };
@@ -212,7 +212,7 @@ export default function AtlasApp() {
                           <span key={instrument + "-" + j}>{j > 0 && ", "}
                             <FilterLink label={instrument} kind="instrument" value={instrument} onFilter={setFilter} /></span>)}</> : null}
                       </span>)
-                      : <span className="atlas-muted">not found yet</span>}
+                      : <span className="atlas-muted">{recording.personnelStatus === "not_separately_credited" ? (recording.personnelNote || "No separate personnel credits listed") : "not found yet"}</span>}
                   </div></div>
                   <div className="atlas-field"><span className="atlas-field-label">Recording date</span>
                     <div className="atlas-field-value"><FilterLink label={recording.recordingDate || "not found yet"} kind="recordingDate" value={recording.recordingDate || "not found yet"} onFilter={setFilter} /></div></div>
