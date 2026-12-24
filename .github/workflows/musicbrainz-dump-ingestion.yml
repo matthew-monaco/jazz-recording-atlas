@@ -12,6 +12,7 @@ on:
       - "scripts/enrich_musicbrainz_album_bundles.py"
       - "scripts/audit_musicbrainz_postgres_parity.py"
       - "scripts/run_musicbrainz_dump_ingestion.py"
+      - "scripts/download_musicbrainz_snapshots.py"
       - "tests/test_musicbrainz_*.py"
       - ".github/workflows/musicbrainz-dump-ingestion.yml"
   pull_request:
@@ -44,5 +45,7 @@ jobs:
           python-version: "3.12"
       - name: Install Python dependencies
         run: python -m pip install -r requirements.txt
+      - name: Compile bulk snapshot downloader
+        run: python -m py_compile scripts/download_musicbrainz_snapshots.py
       - name: Run MusicBrainz dump ingestion tests
         run: python -m unittest discover -s tests -p 'test_musicbrainz_*.py' -v
