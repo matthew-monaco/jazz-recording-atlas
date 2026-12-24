@@ -38,6 +38,15 @@ jobs:
         run: python scripts/download_musicbrainz_snapshots.py --root "$MUSICBRAINZ_DATA_ROOT"
       - name: Run preflight and album-first ingestion
         run: python scripts/run_musicbrainz_snapshot_pipeline.py --root "$MUSICBRAINZ_DATA_ROOT"
+      - name: Remove obsolete extracted snapshots after successful ingestion
+        if: success()
+        run: |
+          set -euo pipefail
+          json_snapshot="$(python -c 'import json,os; print(json.load(open(os.path.join(os.environ["MUSICBRAINZ_DATA_ROOT"], "download-manifest.json")))["json_snapshot"])')"
+          canonical_snapshot="$(python -c 'import json,os; print(json.load(open(os.path.join(os.environ["MUSICBRAINZ_DATA_ROOT"], "download-manifest.json")))["canonical_snapshot"])')"
+          find "$MUSICBRAINZ_DATA_ROOT" -mindepth 1 -maxdepth 1 -type d -name 'json-*' ! -name "json-$json_snapshot" -exec rm -rf -- {} +
+          find "$MUSICBRAINZ_DATA_ROOT" -mindepth 1 -maxdepth 1 -type d -name 'canonical-*' ! -name "canonical-$canonical_snapshot" -exec rm -rf -- {} +
+          find "$MUSICBRAINZ_DATA_ROOT/archives" -maxdepth 1 -type f -name 'musicbrainz-canonical-dump-*.tar.zst' ! -name "musicbrainz-canonical-dump-$canonical_snapshot.tar.zst" -delete
       - name: Upload compact ingestion summary
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
