@@ -74,14 +74,8 @@ def missing_requirements(report: dict[str, Any]) -> list[dict[str, str]]:
             add("lyricist_status", title)
 
         personnel = _people(track.get("personnel"))
-        variant = str(track.get("variant") or "").casefold()
-        explicitly_uncredited = bool(
-            track.get("is_bonus")
-            and track.get("personnel_status") == "not_separately_credited"
-            and (variant in {"alternate take", "undubbed version", "breakdown", "false start"}
-                 or variant.startswith(("take ", "vocal overdub")))
-        )
-        if not personnel and not explicitly_uncredited:
+        personnel = _people(track.get("personnel"))
+        if not personnel:
             add("personnel", title)
 
         for role, people in (("composer", composer), ("lyricist", lyricists), ("personnel", personnel)):
