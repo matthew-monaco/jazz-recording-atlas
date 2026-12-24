@@ -4,6 +4,32 @@ from scripts.rebuild_album import normalize_song_title, duration_compatible, nor
 
 
 class RebuildAlbumTests(unittest.TestCase):
+    def test_spotify_title_normalization_strips_mastering_and_edition_suffixes(self):
+        cases = [
+            ("Totem Pole", "Totem Pole - Remastered 1999/Rudy Van Gelder Edition"),
+            ("Blue Train", "Blue Train (2017 Remastered)"),
+            ("Giant Steps", "Giant Steps - 2009 Remaster"),
+            ("So What", "So What (Stereo Mix)"),
+            ("Take Five", "Take Five (Deluxe Edition)"),
+            ("Acknowledgement", "Acknowledgement - 5.1 Mix"),
+        ]
+        for expected, source in cases:
+            with self.subTest(source=source):
+                self.assertEqual(normalize_song_title(source), (norm(expected), None))
+
+    def test_spotify_search_query_tiers_include_all_fallbacks_and_dedupe_isrc(self):
+        track = {
+            "title": "Pursuance",
+            "artist": "John Coltrane",
+            "primary_release_title": "A Love Supreme",
+            "isrcs": ["USFI86500001", "USFI86500001", "invalid"],
+        }
+        tiers = spotify_search_query_tiers(track)
+        self.assertEqual(tiers[0], ("isrc_USFI86500001", "isrc:USFI86500001"))
+        self.assertEqual([name for name, _ in tiers],
+                         ["isrc_USFI86500001", "exact_title_artist", "title_album",
+                          "broad_title_artist", "title_only"])
+
     def test_rudy_van_gelder_spotify_titles_match_original_sidewinder_tracks(self):
         titles = [
             ("Totem Pole", "Totem Pole - Remastered 1999/Rudy Van Gelder Edition", 614946, 614000),
