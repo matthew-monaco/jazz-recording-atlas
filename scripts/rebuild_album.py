@@ -179,6 +179,10 @@ def flatten_credit(credits: list[dict[str, Any]]) -> str:
     return "".join(x["name"] + x.get("joinphrase", "") for x in credits).strip()
 
 
+class MusicBrainzRateLimitDeferred(RuntimeError):
+    """A long MusicBrainz Retry-After must be deferred, not slept through inline."""
+
+
 class MusicBrainz:
     def __init__(self, pause: float = 1.1):
         self.session = requests.Session()
@@ -219,6 +223,10 @@ class MusicBrainz:
                                 delay = max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds())
                             except (TypeError, ValueError, OverflowError):
                                 pass
+                    if delay > 120:
+                        raise MusicBrainzRateLimitDeferred(
+                            f"MusicBrainz {path} rate-limited; retry after {delay:g}s."
+                        )
                     print(f"[MusicBrainz] Respecting Retry-After/backoff for {delay:.1f}s", flush=True)
                     time.sleep(delay)
                     continue
