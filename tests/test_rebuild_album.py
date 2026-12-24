@@ -266,15 +266,20 @@ class RebuildAlbumTests(unittest.TestCase):
                "artist_credits":[{"name":"John Coltrane"}]}
         candidate={"id":"E"*22,"name":"A Love Supreme Pt. II - Resolution (Take 6/Breakdown)",
                    "duration_ms":142000,"artists":[{"name":"John Coltrane"}]}
-        self.assertEqual(match_spotify_album_track(track,[candidate],6,"John Coltrane"),"E"*22)
-        self.assertIsNone(match_spotify_album_track(track,[candidate],5,"John Coltrane"))
+        filler=[{"id":str(i)*22,"name":f"Other track {i}","duration_ms":100000,
+                  "artists":[{"name":"John Coltrane"}]} for i in range(1,6)]
+        embed=filler+[candidate]
+        self.assertEqual(match_spotify_album_track(track,embed,6,"John Coltrane"),"E"*22)
+        self.assertIsNone(match_spotify_album_track(track,embed,5,"John Coltrane"))
 
     def test_pinned_album_position_and_duration_resolve_spoken_intro_title_alias(self):
         track={"title":"Introduction by André Francis","duration_ms":73000,
                "artist_credits":[{"name":"André Francis"}]}
         candidate={"id":"F"*22,"name":"Introduction - Live in Juan-les-Pins, France/1965",
                    "duration_ms":73000,"artists":[{"name":"André Francis"}]}
-        self.assertEqual(match_spotify_album_track(track,[candidate],5,"John Coltrane"),"F"*22)
+        filler=[{"id":str(i)*22,"name":f"Other track {i}","duration_ms":100000,
+                  "artists":[{"name":"André Francis"}]} for i in range(1,5)]
+        self.assertEqual(match_spotify_album_track(track,filler+[candidate],5,"John Coltrane"),"F"*22)
 
     def test_mingus_spotify_title_aliases_match_original_lp_recordings(self):
         self.assertEqual(normalize_song_title("Better Get Hit In Your Soul - Instrumental"),
