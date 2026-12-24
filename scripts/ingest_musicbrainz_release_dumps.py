@@ -1,18 +1,38 @@
 #!/usr/bin/env python3
 """Stream MusicBrainz release JSONL into album-first bundles with canonical crosswalks."""
 from __future__ import annotations
-import argparse, csv, json, sqlite3
+import argparse, csv, gzip, json, shutil, sqlite3, subprocess
 from pathlib import Path
 from typing import Any, Iterable
 
+def open_json_text(path: Path):
+    if path.suffix == ".xz":
+        if not shutil.which("xz"): raise RuntimeError("xz executable required for .xz input")
+        proc=subprocess.Popen(["xz","-dc",str(path)],stdout=subprocess.PIPE,text=True,encoding="utf-8")
+        assert proc.stdout is not None
+        return proc.stdout,proc
+    if path.suffix == ".zst":
+        if not shutil.which("zstd"): raise RuntimeError("zstd executable required for .zst input")
+        proc=subprocess.Popen(["zstd","-dc",str(path)],stdout=subprocess.PIPE,text=True,encoding="utf-8")
+        assert proc.stdout is not None
+        return proc.stdout,proc
+    if path.suffix == ".gz": return gzip.open(path,"rt",encoding="utf-8"),None
+    return path.open(encoding="utf-8"),None
+
 def jsonl(path: Path) -> Iterable[dict[str, Any]]:
-    with path.open(encoding="utf-8") as f:
-        for n, line in enumerate(f, 1):
+    stream,proc=open_json_text(path)
+    try:
+        for n,line in enumerate(stream,1):
             if line.strip():
-                try: value = json.loads(line)
+                try: value=json.loads(line)
                 except json.JSONDecodeError as e: raise ValueError(f"{path}:{n}: {e}") from e
-                if not isinstance(value, dict): raise ValueError(f"{path}:{n}: expected object")
+                if not isinstance(value,dict): raise ValueError(f"{path}:{n}: expected object")
                 yield value
+    finally:
+        stream.close()
+        if proc:
+            code=proc.wait()
+            if code: raise RuntimeError(f"decompression failed for {path}: {code}")
 
 def csv_rows(path: Path):
     with path.open(encoding="utf-8-sig", newline="") as f:
