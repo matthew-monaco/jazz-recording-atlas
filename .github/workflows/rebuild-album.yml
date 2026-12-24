@@ -81,6 +81,7 @@ jobs:
         if: steps.request.outputs.skip != 'true'
         env:
           ALBUM_ID: ${{ steps.request.outputs.album_id }}
+          ATLAS_SKIP_SPOTIFY_LOOKUPS: "true"
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
