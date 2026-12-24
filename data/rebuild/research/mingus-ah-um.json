@@ -6,15 +6,29 @@
     "musicbrainz_release_group_id": "48ec720b-2fc2-35dd-8130-5b186c4abcbc",
     "musicbrainz_release_id": "f9754b8f-15ae-45bf-9cc4-603e925fee04",
     "expected_original_tracks": 9,
-    "notes": "Original 1959 Columbia stereo CS 8171 programme; nine original tracks. Distinguish later editions with three bonus tracks and alternate material. Use the verified Spotify embed for the 1959 studio album; first nine tracks are the original programme, followed by later additions. Use the Spotify listing whose first nine track durations match the original LP edits; avoid the longer unedited reissue versions.",
+    "notes": "Original 1959 Columbia stereo CS 8171 programme; nine original tracks. Distinguish later editions with three bonus tracks and alternate material. Use the verified Spotify embed for the 1959 studio album; first nine tracks are the original programme, followed by later additions. Use the Spotify listing whose first nine track durations match the original LP edits; avoid the longer unedited reissue versions. Curated 1999 bonus-track and 2009 50th-anniversary releases; on the 2009 two-album set, only Mingus Ah Um's own medium and alternate takes of its compositions belong here, not the companion Mingus Dynasty programme.",
     "source_urls": [
       "https://musicbrainz.org/release-group/48ec720b-2fc2-35dd-8130-5b186c4abcbc",
       "https://musicbrainz.org/release/f9754b8f-15ae-45bf-9cc4-603e925fee04",
       "https://open.spotify.com/album/7pojWP7x9uEFSJgw765khA",
-      "https://open.spotify.com/album/4Z8nWz3dGybOP7lhMZpcOo"
+      "https://open.spotify.com/album/4Z8nWz3dGybOP7lhMZpcOo",
+      "https://musicbrainz.org/release/858b263f-5aa2-34a7-ae53-6c7d14c34066",
+      "https://musicbrainz.org/release/3e74eb20-af1e-43bd-bbf3-06131aee6546",
+      "https://open.spotify.com/album/397b6NnWGX63r9LHQPF2cC"
     ],
     "wikipedia_url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
-    "spotify_album_id": "4Z8nWz3dGybOP7lhMZpcOo"
+    "spotify_album_id": "4Z8nWz3dGybOP7lhMZpcOo",
+    "edition_release_ids": [
+      "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+      "3e74eb20-af1e-43bd-bbf3-06131aee6546"
+    ],
+    "edition_spotify_album_ids": {
+      "858b263f-5aa2-34a7-ae53-6c7d14c34066": "7pojWP7x9uEFSJgw765khA",
+      "3e74eb20-af1e-43bd-bbf3-06131aee6546": "397b6NnWGX63r9LHQPF2cC"
+    },
+    "excluded_medium_titles": [
+      "Mingus Dynasty"
+    ]
   },
   "musicbrainz_release_id": "f9754b8f-15ae-45bf-9cc4-603e925fee04",
   "original_release": {
@@ -24,7 +38,7 @@
     "artist": "Charles Mingus",
     "release_group_id": "48ec720b-2fc2-35dd-8130-5b186c4abcbc"
   },
-  "research_started": "2026-12-24T00:33:45.118631+00:00",
+  "research_started": "2026-12-24T01:02:22.973377+00:00",
   "tracks": [
     {
       "title": "Better Git It in Your Soul",
@@ -150,7 +164,7 @@
         "USSM15900027",
         "USSM15900735"
       ],
-      "spotify_track_id": "0mbJqo6y9E3d57fhvYQKyT",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -505,19 +519,8 @@
           "source": "Wikipedia track-indexed recording note",
           "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
           "locator": "track 1"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/0mbJqo6y9E3d57fhvYQKyT",
-          "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 1"
         }
-      ],
-      "spotify_search": {
-        "strategy": "hierarchical",
-        "status": "not_run",
-        "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-      }
+      ]
     },
     {
       "title": "Goodbye Pork Pie Hat",
@@ -617,7 +620,7 @@
       "isrcs": [
         "USSM15900021"
       ],
-      "spotify_track_id": "5eKnpzuUKdgjAKqEpWtbwD",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -1002,12 +1005,6 @@
           "source": "Wikipedia track-indexed recording note",
           "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
           "locator": "track 2"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/5eKnpzuUKdgjAKqEpWtbwD",
-          "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 2"
         }
       ]
     },
@@ -1131,7 +1128,7 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": "4FGv56aPO9C1rcPDdvNz8l",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -1416,12 +1413,6 @@
           "source": "Wikipedia track-indexed recording note",
           "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
           "locator": "track 3"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/4FGv56aPO9C1rcPDdvNz8l",
-          "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 3"
         }
       ]
     },
@@ -1548,7 +1539,7 @@
         "USSM15900029",
         "USSM15900732"
       ],
-      "spotify_track_id": "1dLb36wK59q5QgGCZE9YyK",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -1843,19 +1834,8 @@
           "source": "Wikipedia track-indexed recording note",
           "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
           "locator": "track 4"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/1dLb36wK59q5QgGCZE9YyK",
-          "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 4"
         }
-      ],
-      "spotify_search": {
-        "strategy": "hierarchical",
-        "status": "not_run",
-        "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-      }
+      ]
     },
     {
       "title": "Open Letter to Duke",
@@ -1977,7 +1957,7 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": "2gFBaR1YsD54R0jpwSNzcs",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -2238,12 +2218,6 @@
           "source": "Wikipedia track-indexed recording note",
           "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
           "locator": "track 5"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/2gFBaR1YsD54R0jpwSNzcs",
-          "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 5"
         }
       ]
     },
@@ -2355,7 +2329,7 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": "0DIQNz84XpsUaDE0z1z1eP",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -2622,12 +2596,6 @@
           "source": "Wikipedia track-indexed recording note",
           "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
           "locator": "track 6"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/0DIQNz84XpsUaDE0z1z1eP",
-          "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 6"
         }
       ]
     },
@@ -2754,7 +2722,7 @@
         "USSM15900028",
         "USSM15900729"
       ],
-      "spotify_track_id": "7DoBL69h4MBOiq5bRvMBzp",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -3049,12 +3017,6 @@
           "source": "Wikipedia track-indexed recording note",
           "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
           "locator": "track 7"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/7DoBL69h4MBOiq5bRvMBzp",
-          "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 7"
         }
       ]
     },
@@ -3178,7 +3140,7 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": "0WXNk1DvDdPJFFGZLMRtX5",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -3439,12 +3401,6 @@
           "source": "Wikipedia track-indexed recording note",
           "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
           "locator": "track 8"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/0WXNk1DvDdPJFFGZLMRtX5",
-          "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 8"
         }
       ]
     },
@@ -3568,7 +3524,7 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": "6gK2KADphfKnwsrxT3XFYe",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -3841,17 +3797,1179 @@
           "source": "Wikipedia track-indexed recording note",
           "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
           "locator": "track 9"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/6gK2KADphfKnwsrxT3XFYe",
-          "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 9"
         }
       ]
+    },
+    {
+      "title": "Pedal Point Blues",
+      "position": 10,
+      "disc_number": 1,
+      "composition_key": "pedal point blues",
+      "variant": null,
+      "artist": "Charles Mingus",
+      "artist_credits": [
+        {
+          "name": "Charles Mingus",
+          "mbid": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+          "entity_type": "Person",
+          "joinphrase": ""
+        }
+      ],
+      "recording_mbid": "d8023c06-6efc-40a3-ba4a-01002372d777",
+      "duration_ms": 390733,
+      "primary_release_title": "Nostalgia in Times Square: The Immortal 1959 Sessions",
+      "earliest_release_year": "1979",
+      "recording_date": "1959-05-05",
+      "composer": [
+        {
+          "name": "Charles Mingus",
+          "mbid": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+          "source": "MusicBrainz",
+          "birth_year": "1922",
+          "death_year": "1979",
+          "wikidata_id": "Q107432",
+          "life_dates": "1922-1979",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+        }
+      ],
+      "lyricist": [],
+      "personnel": [
+        {
+          "name": "Booker Ervin",
+          "mbid": "26608e21-906d-4d33-b910-685553120062",
+          "instruments": [
+            "tenor saxophone"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1930",
+          "death_year": "1970",
+          "wikidata_id": "Q892998",
+          "life_dates": "1930-1970",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q892998"
+        },
+        {
+          "name": "Shafi Hadi",
+          "mbid": "0f1f92fa-dc0f-4bfd-9050-7d6e14961302",
+          "instruments": [
+            "tenor saxophone"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1929",
+          "death_year": "1976",
+          "wikidata_id": "Q339620",
+          "life_dates": "1929-1976",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q339620"
+        },
+        {
+          "name": "John Handy",
+          "mbid": "aaa9ddcf-0257-4e0a-ba4c-15993c8c0015",
+          "instruments": [
+            "alto saxophone"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1933",
+          "death_year": null,
+          "wikidata_id": "Q1700362",
+          "life_dates": "1933-",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q1700362"
+        },
+        {
+          "name": "Jimmy Knepper",
+          "mbid": "4c43836c-a57c-4817-a6be-44f404507f2a",
+          "instruments": [
+            "trombone"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1927",
+          "death_year": "2003",
+          "wikidata_id": "Q666088",
+          "life_dates": "1927-2003",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q666088"
+        },
+        {
+          "name": "Charles Mingus",
+          "mbid": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+          "instruments": [
+            "double bass",
+            "piano"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1922",
+          "death_year": "1979",
+          "wikidata_id": "Q107432",
+          "life_dates": "1922-1979",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+        },
+        {
+          "name": "Horace Parlan",
+          "mbid": "72ebac7b-e29d-4cd6-8ce4-36465b907ce9",
+          "instruments": [
+            "piano"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1931",
+          "death_year": "2017",
+          "wikidata_id": "Q1627905",
+          "life_dates": "1931-2017",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q1627905"
+        },
+        {
+          "name": "Dannie Richmond",
+          "mbid": "216cb4cd-fc7e-4504-b24a-74b27c397091",
+          "instruments": [
+            "drums (drum set)"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1931",
+          "death_year": "1988",
+          "wikidata_id": "Q327096",
+          "life_dates": "1931-1988",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q327096"
+        }
+      ],
+      "isrcs": [
+        "USSM15900747"
+      ],
+      "spotify_track_id": null,
+      "release_appearances": [
+        {
+          "title": "Nostalgia in Times Square: The Immortal 1959 Sessions",
+          "date": "1979",
+          "release_mbid": "f2af1eb3-464e-4da1-9342-e9550a6ecf24",
+          "release_id": "f2af1eb3-464e-4da1-9342-e9550a6ecf24"
+        },
+        {
+          "title": "Nostalgia in Times Square",
+          "date": "1980-03",
+          "release_mbid": "5916a290-f36c-4fff-b916-eb582b4485ba",
+          "release_id": "5916a290-f36c-4fff-b916-eb582b4485ba"
+        },
+        {
+          "title": "The Complete 1959 CBS Charles Mingus Sessions",
+          "date": "1993",
+          "release_mbid": "62f5a29d-3791-4dc3-bcf6-a9ed18ba916b",
+          "release_id": "62f5a29d-3791-4dc3-bcf6-a9ed18ba916b"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "1998",
+          "release_mbid": "faedd2e4-57c4-4de0-afe5-822f25e0cb4d",
+          "release_id": "faedd2e4-57c4-4de0-afe5-822f25e0cb4d"
+        },
+        {
+          "title": "The Complete 1959 Columbia Recordings",
+          "date": "1998",
+          "release_mbid": "341ef59b-bcdb-43f8-aac6-dfa027fc94d5",
+          "release_id": "341ef59b-bcdb-43f8-aac6-dfa027fc94d5"
+        },
+        {
+          "title": "The Complete 1959 Columbia Recordings",
+          "date": "1998",
+          "release_mbid": "15099e0f-4688-4ab9-8371-9419044dd29a",
+          "release_id": "15099e0f-4688-4ab9-8371-9419044dd29a"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "1999-02-08",
+          "release_mbid": "dd5c5b56-e7a7-466c-b636-33ea1b02b47c",
+          "release_id": "dd5c5b56-e7a7-466c-b636-33ea1b02b47c"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "1999-02-09",
+          "release_mbid": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+          "release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066"
+        },
+        {
+          "release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+          "title": "Mingus Ah Um",
+          "date": "1999-02-09",
+          "year": "1999",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 10,
+          "spotify_position": 10
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "1999-02-16",
+          "release_mbid": "92502471-de7b-38a9-9eef-153df8bdc557",
+          "release_id": "92502471-de7b-38a9-9eef-153df8bdc557"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2007",
+          "release_mbid": "a2166879-5f32-4dab-88c8-3e693d585ab3",
+          "release_id": "a2166879-5f32-4dab-88c8-3e693d585ab3"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597",
+          "release_id": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+          "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05",
+          "release_id": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05"
+        },
+        {
+          "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "year": "2009",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 10,
+          "spotify_position": 10
+        },
+        {
+          "title": "Original Album Classics",
+          "date": "2010",
+          "release_mbid": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9",
+          "release_id": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9"
+        },
+        {
+          "title": "The Perfect Jazz Collection II",
+          "date": "2010",
+          "release_mbid": "3a21cd92-a35f-42b2-a3d7-0c2f168a6217",
+          "release_id": "3a21cd92-a35f-42b2-a3d7-0c2f168a6217"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2010-03-26",
+          "release_mbid": "6f30bc35-3a18-4cb1-b1e7-10172677a834",
+          "release_id": "6f30bc35-3a18-4cb1-b1e7-10172677a834"
+        },
+        {
+          "title": "Perfect Jazz Collection II",
+          "date": "2011-07-11",
+          "release_mbid": "7149fb41-e425-4654-bb3c-f73d4e595757",
+          "release_id": "7149fb41-e425-4654-bb3c-f73d4e595757"
+        },
+        {
+          "title": "The Complete Columbia & RCA Albums Collection",
+          "date": "2012-07-27",
+          "release_mbid": "c1d0ab17-ce41-41af-a946-1b2dd80715ea",
+          "release_id": "c1d0ab17-ce41-41af-a946-1b2dd80715ea"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2021-07-02",
+          "release_mbid": "edc2815e-52a3-454d-834c-e408dee84f09",
+          "release_id": "edc2815e-52a3-454d-834c-e408dee84f09"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "",
+          "release_mbid": "79e92f3a-1360-4a95-8926-3c600c73c69a",
+          "release_id": "79e92f3a-1360-4a95-8926-3c600c73c69a"
+        }
+      ],
+      "is_bonus": true,
+      "from_release_label": "from 1999 rerelease",
+      "first_appearance_year": "1999",
+      "bonus_release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+      "sources": [
+        {
+          "field": "title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/d8023c06-6efc-40a3-ba4a-01002372d777"
+        },
+        {
+          "field": "bonus_appearance",
+          "source": "MusicBrainz release edition",
+          "url": "https://musicbrainz.org/release/858b263f-5aa2-34a7-ae53-6c7d14c34066"
+        },
+        {
+          "field": "recording_date",
+          "source": "Wikipedia track-indexed recording note",
+          "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
+          "locator": "track 10"
+        }
+      ]
+    },
+    {
+      "title": "GG Train",
+      "position": 11,
+      "disc_number": 1,
+      "composition_key": "gg train",
+      "variant": null,
+      "artist": "Charles Mingus",
+      "artist_credits": [
+        {
+          "name": "Charles Mingus",
+          "mbid": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+          "entity_type": "Person",
+          "joinphrase": ""
+        }
+      ],
+      "recording_mbid": "b908b1a0-1409-4f14-87a5-75886f914775",
+      "duration_ms": 279640,
+      "primary_release_title": "Nostalgia in Times Square: The Immortal 1959 Sessions",
+      "earliest_release_year": "1979",
+      "recording_date": "1959-05-12",
+      "composer": [
+        {
+          "name": "Charles Mingus",
+          "mbid": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+          "source": "MusicBrainz",
+          "birth_year": "1922",
+          "death_year": "1979",
+          "wikidata_id": "Q107432",
+          "life_dates": "1922-1979",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+        }
+      ],
+      "lyricist": [],
+      "personnel": [
+        {
+          "name": "Willie Dennis",
+          "mbid": "46f5ea60-f443-4635-a98d-e8390e18fd75",
+          "instruments": [
+            "trombone"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1926",
+          "death_year": "1965",
+          "wikidata_id": "Q2581428",
+          "life_dates": "1926-1965",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q2581428"
+        },
+        {
+          "name": "Booker Ervin",
+          "mbid": "26608e21-906d-4d33-b910-685553120062",
+          "instruments": [
+            "tenor saxophone"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1930",
+          "death_year": "1970",
+          "wikidata_id": "Q892998",
+          "life_dates": "1930-1970",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q892998"
+        },
+        {
+          "name": "Shafi Hadi",
+          "mbid": "0f1f92fa-dc0f-4bfd-9050-7d6e14961302",
+          "instruments": [
+            "tenor saxophone"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1929",
+          "death_year": "1976",
+          "wikidata_id": "Q339620",
+          "life_dates": "1929-1976",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q339620"
+        },
+        {
+          "name": "John Handy",
+          "mbid": "aaa9ddcf-0257-4e0a-ba4c-15993c8c0015",
+          "instruments": [
+            "alto saxophone"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1933",
+          "death_year": null,
+          "wikidata_id": "Q1700362",
+          "life_dates": "1933-",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q1700362"
+        },
+        {
+          "name": "Charles Mingus",
+          "mbid": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+          "instruments": [
+            "double bass"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1922",
+          "death_year": "1979",
+          "wikidata_id": "Q107432",
+          "life_dates": "1922-1979",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+        },
+        {
+          "name": "Horace Parlan",
+          "mbid": "72ebac7b-e29d-4cd6-8ce4-36465b907ce9",
+          "instruments": [
+            "piano"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1931",
+          "death_year": "2017",
+          "wikidata_id": "Q1627905",
+          "life_dates": "1931-2017",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q1627905"
+        },
+        {
+          "name": "Dannie Richmond",
+          "mbid": "216cb4cd-fc7e-4504-b24a-74b27c397091",
+          "instruments": [
+            "drums (drum set)"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1931",
+          "death_year": "1988",
+          "wikidata_id": "Q327096",
+          "life_dates": "1931-1988",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q327096"
+        }
+      ],
+      "isrcs": [
+        "USSM15900748"
+      ],
+      "spotify_track_id": null,
+      "release_appearances": [
+        {
+          "title": "Nostalgia in Times Square: The Immortal 1959 Sessions",
+          "date": "1979",
+          "release_mbid": "f2af1eb3-464e-4da1-9342-e9550a6ecf24",
+          "release_id": "f2af1eb3-464e-4da1-9342-e9550a6ecf24"
+        },
+        {
+          "title": "Nostalgia in Times Square",
+          "date": "1980-03",
+          "release_mbid": "5916a290-f36c-4fff-b916-eb582b4485ba",
+          "release_id": "5916a290-f36c-4fff-b916-eb582b4485ba"
+        },
+        {
+          "title": "The Complete 1959 CBS Charles Mingus Sessions",
+          "date": "1993",
+          "release_mbid": "62f5a29d-3791-4dc3-bcf6-a9ed18ba916b",
+          "release_id": "62f5a29d-3791-4dc3-bcf6-a9ed18ba916b"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "1998",
+          "release_mbid": "faedd2e4-57c4-4de0-afe5-822f25e0cb4d",
+          "release_id": "faedd2e4-57c4-4de0-afe5-822f25e0cb4d"
+        },
+        {
+          "title": "The Complete 1959 Columbia Recordings",
+          "date": "1998",
+          "release_mbid": "341ef59b-bcdb-43f8-aac6-dfa027fc94d5",
+          "release_id": "341ef59b-bcdb-43f8-aac6-dfa027fc94d5"
+        },
+        {
+          "title": "The Complete 1959 Columbia Recordings",
+          "date": "1998",
+          "release_mbid": "15099e0f-4688-4ab9-8371-9419044dd29a",
+          "release_id": "15099e0f-4688-4ab9-8371-9419044dd29a"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "1999-02-08",
+          "release_mbid": "dd5c5b56-e7a7-466c-b636-33ea1b02b47c",
+          "release_id": "dd5c5b56-e7a7-466c-b636-33ea1b02b47c"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "1999-02-09",
+          "release_mbid": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+          "release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066"
+        },
+        {
+          "release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+          "title": "Mingus Ah Um",
+          "date": "1999-02-09",
+          "year": "1999",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 11,
+          "spotify_position": 11
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "1999-02-16",
+          "release_mbid": "92502471-de7b-38a9-9eef-153df8bdc557",
+          "release_id": "92502471-de7b-38a9-9eef-153df8bdc557"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2007",
+          "release_mbid": "a2166879-5f32-4dab-88c8-3e693d585ab3",
+          "release_id": "a2166879-5f32-4dab-88c8-3e693d585ab3"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597",
+          "release_id": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+          "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05",
+          "release_id": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05"
+        },
+        {
+          "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "year": "2009",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 11,
+          "spotify_position": 11
+        },
+        {
+          "title": "Original Album Classics",
+          "date": "2010",
+          "release_mbid": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9",
+          "release_id": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9"
+        },
+        {
+          "title": "The Perfect Jazz Collection II",
+          "date": "2010",
+          "release_mbid": "3a21cd92-a35f-42b2-a3d7-0c2f168a6217",
+          "release_id": "3a21cd92-a35f-42b2-a3d7-0c2f168a6217"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2010-03-26",
+          "release_mbid": "6f30bc35-3a18-4cb1-b1e7-10172677a834",
+          "release_id": "6f30bc35-3a18-4cb1-b1e7-10172677a834"
+        },
+        {
+          "title": "Perfect Jazz Collection II",
+          "date": "2011-07-11",
+          "release_mbid": "7149fb41-e425-4654-bb3c-f73d4e595757",
+          "release_id": "7149fb41-e425-4654-bb3c-f73d4e595757"
+        },
+        {
+          "title": "The Complete Columbia & RCA Albums Collection",
+          "date": "2012-07-27",
+          "release_mbid": "c1d0ab17-ce41-41af-a946-1b2dd80715ea",
+          "release_id": "c1d0ab17-ce41-41af-a946-1b2dd80715ea"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2021-07-02",
+          "release_mbid": "edc2815e-52a3-454d-834c-e408dee84f09",
+          "release_id": "edc2815e-52a3-454d-834c-e408dee84f09"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "",
+          "release_mbid": "79e92f3a-1360-4a95-8926-3c600c73c69a",
+          "release_id": "79e92f3a-1360-4a95-8926-3c600c73c69a"
+        }
+      ],
+      "is_bonus": true,
+      "from_release_label": "from 1999 rerelease",
+      "first_appearance_year": "1999",
+      "bonus_release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+      "sources": [
+        {
+          "field": "title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/b908b1a0-1409-4f14-87a5-75886f914775"
+        },
+        {
+          "field": "bonus_appearance",
+          "source": "MusicBrainz release edition",
+          "url": "https://musicbrainz.org/release/858b263f-5aa2-34a7-ae53-6c7d14c34066"
+        },
+        {
+          "field": "recording_date",
+          "source": "Wikipedia track-indexed recording note",
+          "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
+          "locator": "track 11"
+        }
+      ]
+    },
+    {
+      "title": "Girl of My Dreams",
+      "position": 12,
+      "disc_number": 1,
+      "composition_key": "girl of my dreams",
+      "variant": null,
+      "artist": "Charles Mingus",
+      "artist_credits": [
+        {
+          "name": "Charles Mingus",
+          "mbid": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+          "entity_type": "Person",
+          "joinphrase": ""
+        }
+      ],
+      "recording_mbid": "6938deda-6659-4ed3-ba14-6d4bd07b9c45",
+      "duration_ms": 248093,
+      "primary_release_title": "Nostalgia in Times Square: The Immortal 1959 Sessions",
+      "earliest_release_year": "1979",
+      "recording_date": "1959-05-12",
+      "composer": [
+        {
+          "name": "Charles Clapp",
+          "mbid": "dccc5ea0-5de4-4bd6-b665-d0e837bfb7e6",
+          "source": "MusicBrainz",
+          "birth_year": "1959",
+          "death_year": null,
+          "wikidata_id": "Q5076283",
+          "life_dates": "1959-",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q5076283"
+        }
+      ],
+      "lyricist": [
+        {
+          "name": "Charles Clapp",
+          "mbid": "dccc5ea0-5de4-4bd6-b665-d0e837bfb7e6",
+          "source": "MusicBrainz",
+          "birth_year": "1959",
+          "death_year": null,
+          "wikidata_id": "Q5076283",
+          "life_dates": "1959-",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q5076283"
+        }
+      ],
+      "personnel": [
+        {
+          "name": "Willie Dennis",
+          "mbid": "46f5ea60-f443-4635-a98d-e8390e18fd75",
+          "instruments": [
+            "trombone"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1926",
+          "death_year": "1965",
+          "wikidata_id": "Q2581428",
+          "life_dates": "1926-1965",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q2581428"
+        },
+        {
+          "name": "Booker Ervin",
+          "mbid": "26608e21-906d-4d33-b910-685553120062",
+          "instruments": [
+            "tenor saxophone"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1930",
+          "death_year": "1970",
+          "wikidata_id": "Q892998",
+          "life_dates": "1930-1970",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q892998"
+        },
+        {
+          "name": "Shafi Hadi",
+          "mbid": "0f1f92fa-dc0f-4bfd-9050-7d6e14961302",
+          "instruments": [
+            "alto saxophone"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1929",
+          "death_year": "1976",
+          "wikidata_id": "Q339620",
+          "life_dates": "1929-1976",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q339620"
+        },
+        {
+          "name": "John Handy",
+          "mbid": "aaa9ddcf-0257-4e0a-ba4c-15993c8c0015",
+          "instruments": [
+            "alto saxophone"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1933",
+          "death_year": null,
+          "wikidata_id": "Q1700362",
+          "life_dates": "1933-",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q1700362"
+        },
+        {
+          "name": "Charles Mingus",
+          "mbid": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+          "instruments": [
+            "double bass"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1922",
+          "death_year": "1979",
+          "wikidata_id": "Q107432",
+          "life_dates": "1922-1979",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+        },
+        {
+          "name": "Horace Parlan",
+          "mbid": "72ebac7b-e29d-4cd6-8ce4-36465b907ce9",
+          "instruments": [
+            "piano"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1931",
+          "death_year": "2017",
+          "wikidata_id": "Q1627905",
+          "life_dates": "1931-2017",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q1627905"
+        },
+        {
+          "name": "Dannie Richmond",
+          "mbid": "216cb4cd-fc7e-4504-b24a-74b27c397091",
+          "instruments": [
+            "drums (drum set)"
+          ],
+          "source": "MusicBrainz",
+          "birth_year": "1931",
+          "death_year": "1988",
+          "wikidata_id": "Q327096",
+          "life_dates": "1931-1988",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q327096"
+        }
+      ],
+      "isrcs": [
+        "USSM15900749"
+      ],
+      "spotify_track_id": null,
+      "release_appearances": [
+        {
+          "title": "Nostalgia in Times Square: The Immortal 1959 Sessions",
+          "date": "1979",
+          "release_mbid": "f2af1eb3-464e-4da1-9342-e9550a6ecf24",
+          "release_id": "f2af1eb3-464e-4da1-9342-e9550a6ecf24"
+        },
+        {
+          "title": "Nostalgia in Times Square",
+          "date": "1980-03",
+          "release_mbid": "5916a290-f36c-4fff-b916-eb582b4485ba",
+          "release_id": "5916a290-f36c-4fff-b916-eb582b4485ba"
+        },
+        {
+          "title": "The Complete 1959 CBS Charles Mingus Sessions",
+          "date": "1993",
+          "release_mbid": "62f5a29d-3791-4dc3-bcf6-a9ed18ba916b",
+          "release_id": "62f5a29d-3791-4dc3-bcf6-a9ed18ba916b"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "1998",
+          "release_mbid": "faedd2e4-57c4-4de0-afe5-822f25e0cb4d",
+          "release_id": "faedd2e4-57c4-4de0-afe5-822f25e0cb4d"
+        },
+        {
+          "title": "The Complete 1959 Columbia Recordings",
+          "date": "1998",
+          "release_mbid": "15099e0f-4688-4ab9-8371-9419044dd29a",
+          "release_id": "15099e0f-4688-4ab9-8371-9419044dd29a"
+        },
+        {
+          "title": "The Complete 1959 Columbia Recordings",
+          "date": "1998",
+          "release_mbid": "341ef59b-bcdb-43f8-aac6-dfa027fc94d5",
+          "release_id": "341ef59b-bcdb-43f8-aac6-dfa027fc94d5"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "1999-02-08",
+          "release_mbid": "dd5c5b56-e7a7-466c-b636-33ea1b02b47c",
+          "release_id": "dd5c5b56-e7a7-466c-b636-33ea1b02b47c"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "1999-02-09",
+          "release_mbid": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+          "release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066"
+        },
+        {
+          "release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+          "title": "Mingus Ah Um",
+          "date": "1999-02-09",
+          "year": "1999",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 12,
+          "spotify_position": 12
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "1999-02-16",
+          "release_mbid": "92502471-de7b-38a9-9eef-153df8bdc557",
+          "release_id": "92502471-de7b-38a9-9eef-153df8bdc557"
+        },
+        {
+          "title": "Cool 13: Rêve",
+          "date": "2004",
+          "release_mbid": "85304a10-5f79-4c26-8cbd-c8436256c52e",
+          "release_id": "85304a10-5f79-4c26-8cbd-c8436256c52e"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2007",
+          "release_mbid": "a2166879-5f32-4dab-88c8-3e693d585ab3",
+          "release_id": "a2166879-5f32-4dab-88c8-3e693d585ab3"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597",
+          "release_id": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+          "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05",
+          "release_id": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05"
+        },
+        {
+          "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "year": "2009",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 12,
+          "spotify_position": 12
+        },
+        {
+          "title": "Original Album Classics",
+          "date": "2010",
+          "release_mbid": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9",
+          "release_id": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9"
+        },
+        {
+          "title": "The Perfect Jazz Collection II",
+          "date": "2010",
+          "release_mbid": "3a21cd92-a35f-42b2-a3d7-0c2f168a6217",
+          "release_id": "3a21cd92-a35f-42b2-a3d7-0c2f168a6217"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2010-03-26",
+          "release_mbid": "6f30bc35-3a18-4cb1-b1e7-10172677a834",
+          "release_id": "6f30bc35-3a18-4cb1-b1e7-10172677a834"
+        },
+        {
+          "title": "Perfect Jazz Collection II",
+          "date": "2011-07-11",
+          "release_mbid": "7149fb41-e425-4654-bb3c-f73d4e595757",
+          "release_id": "7149fb41-e425-4654-bb3c-f73d4e595757"
+        },
+        {
+          "title": "The Complete Columbia & RCA Albums Collection",
+          "date": "2012-07-27",
+          "release_mbid": "c1d0ab17-ce41-41af-a946-1b2dd80715ea",
+          "release_id": "c1d0ab17-ce41-41af-a946-1b2dd80715ea"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2021-07-02",
+          "release_mbid": "edc2815e-52a3-454d-834c-e408dee84f09",
+          "release_id": "edc2815e-52a3-454d-834c-e408dee84f09"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "",
+          "release_mbid": "79e92f3a-1360-4a95-8926-3c600c73c69a",
+          "release_id": "79e92f3a-1360-4a95-8926-3c600c73c69a"
+        }
+      ],
+      "is_bonus": true,
+      "from_release_label": "from 1999 rerelease",
+      "first_appearance_year": "1999",
+      "bonus_release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+      "sources": [
+        {
+          "field": "title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/6938deda-6659-4ed3-ba14-6d4bd07b9c45"
+        },
+        {
+          "field": "bonus_appearance",
+          "source": "MusicBrainz release edition",
+          "url": "https://musicbrainz.org/release/858b263f-5aa2-34a7-ae53-6c7d14c34066"
+        },
+        {
+          "field": "recording_date",
+          "source": "Wikipedia track-indexed recording note",
+          "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
+          "locator": "track 12"
+        }
+      ]
+    },
+    {
+      "title": "Bird Calls (alternate)",
+      "position": 13,
+      "disc_number": 1,
+      "composition_key": "bird calls",
+      "variant": "alternate take",
+      "artist": "Charles Mingus",
+      "artist_credits": [
+        {
+          "name": "Charles Mingus",
+          "mbid": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+          "entity_type": "Person",
+          "joinphrase": ""
+        }
+      ],
+      "recording_mbid": "93df5518-734f-4fb7-907d-372683bd431d",
+      "duration_ms": 294000,
+      "primary_release_title": "Mingus Ah Um",
+      "earliest_release_year": "2009",
+      "recording_date": "not found yet",
+      "composer": [
+        {
+          "name": "Charles Mingus",
+          "mbid": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+          "source": "MusicBrainz",
+          "birth_year": "1922",
+          "death_year": "1979",
+          "wikidata_id": "Q107432",
+          "life_dates": "1922-1979",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+        }
+      ],
+      "lyricist": [],
+      "personnel": [],
+      "isrcs": [
+        "USSM15900752"
+      ],
+      "spotify_track_id": null,
+      "release_appearances": [
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+          "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05",
+          "release_id": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597",
+          "release_id": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597"
+        },
+        {
+          "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "year": "2009",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 13,
+          "spotify_position": 13
+        },
+        {
+          "title": "Original Album Classics",
+          "date": "2010",
+          "release_mbid": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9",
+          "release_id": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9"
+        }
+      ],
+      "is_bonus": true,
+      "from_release_label": "from 2009 rerelease",
+      "first_appearance_year": "2009",
+      "bonus_release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+      "sources": [
+        {
+          "field": "title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/93df5518-734f-4fb7-907d-372683bd431d"
+        },
+        {
+          "field": "bonus_appearance",
+          "source": "MusicBrainz release edition",
+          "url": "https://musicbrainz.org/release/3e74eb20-af1e-43bd-bbf3-06131aee6546"
+        }
+      ],
+      "album_recording_date_lead": "May 5, 1959"
+    },
+    {
+      "title": "Better Git It in Your Soul (alternate)",
+      "position": 14,
+      "disc_number": 2,
+      "composition_key": "better git it in your soul",
+      "variant": "alternate take",
+      "artist": "Charles Mingus",
+      "artist_credits": [
+        {
+          "name": "Charles Mingus",
+          "mbid": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+          "entity_type": "Person",
+          "joinphrase": ""
+        }
+      ],
+      "recording_mbid": "850d4df7-1f66-40bf-b57a-ec8cd427e7fb",
+      "duration_ms": 510000,
+      "primary_release_title": "Mingus Ah Um",
+      "earliest_release_year": "2009",
+      "recording_date": "not found yet",
+      "composer": [
+        {
+          "name": "Charles Mingus",
+          "mbid": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+          "source": "MusicBrainz",
+          "birth_year": "1922",
+          "death_year": "1979",
+          "wikidata_id": "Q107432",
+          "life_dates": "1922-1979",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+        }
+      ],
+      "lyricist": [],
+      "personnel": [],
+      "isrcs": [
+        "USSM15900751"
+      ],
+      "spotify_track_id": null,
+      "release_appearances": [
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+          "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597",
+          "release_id": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597"
+        },
+        {
+          "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "year": "2009",
+          "edition_type": "rerelease",
+          "disc_number": 2,
+          "track_number": 1,
+          "spotify_position": 14
+        }
+      ],
+      "is_bonus": true,
+      "from_release_label": "from 2009 rerelease",
+      "first_appearance_year": "2009",
+      "bonus_release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+      "sources": [
+        {
+          "field": "title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/850d4df7-1f66-40bf-b57a-ec8cd427e7fb"
+        },
+        {
+          "field": "bonus_appearance",
+          "source": "MusicBrainz release edition",
+          "url": "https://musicbrainz.org/release/3e74eb20-af1e-43bd-bbf3-06131aee6546"
+        }
+      ],
+      "album_recording_date_lead": "May 5, 1959"
+    },
+    {
+      "title": "Jelly Roll (alternate)",
+      "position": 15,
+      "disc_number": 2,
+      "composition_key": "jelly roll",
+      "variant": "alternate take",
+      "artist": "Charles Mingus",
+      "artist_credits": [
+        {
+          "name": "Charles Mingus",
+          "mbid": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+          "entity_type": "Person",
+          "joinphrase": ""
+        }
+      ],
+      "recording_mbid": "9f8792af-8829-40d1-87c6-a18a768165a4",
+      "duration_ms": 401000,
+      "primary_release_title": "Mingus Ah Um",
+      "earliest_release_year": "2009",
+      "recording_date": "not found yet",
+      "composer": [
+        {
+          "name": "Charles Mingus",
+          "mbid": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+          "source": "MusicBrainz",
+          "birth_year": "1922",
+          "death_year": "1979",
+          "wikidata_id": "Q107432",
+          "life_dates": "1922-1979",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q107432"
+        }
+      ],
+      "lyricist": [],
+      "personnel": [],
+      "isrcs": [
+        "USSM15900753"
+      ],
+      "spotify_track_id": null,
+      "release_appearances": [
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+          "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05",
+          "release_id": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05"
+        },
+        {
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "release_mbid": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597",
+          "release_id": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597"
+        },
+        {
+          "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+          "title": "Mingus Ah Um",
+          "date": "2009",
+          "year": "2009",
+          "edition_type": "rerelease",
+          "disc_number": 2,
+          "track_number": 2,
+          "spotify_position": 15
+        }
+      ],
+      "is_bonus": true,
+      "from_release_label": "from 2009 rerelease",
+      "first_appearance_year": "2009",
+      "bonus_release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+      "sources": [
+        {
+          "field": "title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/9f8792af-8829-40d1-87c6-a18a768165a4"
+        },
+        {
+          "field": "bonus_appearance",
+          "source": "MusicBrainz release edition",
+          "url": "https://musicbrainz.org/release/3e74eb20-af1e-43bd-bbf3-06131aee6546"
+        }
+      ],
+      "album_recording_date_lead": "May 5, 1959"
     }
   ],
   "attempts": [
+    {
+      "source": "Discogs",
+      "field": "required metadata",
+      "outcome": "unavailable",
+      "url": null,
+      "note": "401 Client Error: Unauthorized for url: https://api.discogs.com/database/search?type=release&release_title=Mingus+Ah+Um&artist=Charles+Mingus&per_page=5"
+    },
     {
       "source": "Wikipedia",
       "field": "track-indexed personnel and session dates",
@@ -3868,45 +4986,104 @@
     {
       "source": "Spotify album embed",
       "field": "spotify_track_id",
-      "outcome": "album embed retrieved",
-      "url": "https://open.spotify.com/album/4Z8nWz3dGybOP7lhMZpcOo",
-      "note": "9 embedded tracks from MusicBrainz release f9754b8f-15ae-45bf-9cc4-603e925fee04",
-      "checked_at": "2026-12-24T00:34:08.489579+00:00"
-    },
-    {
-      "source": "MusicBrainz URL relationships",
-      "field": "spotify_track_id",
-      "outcome": "no Spotify album URL relationship",
-      "url": "https://musicbrainz.org/release/96c5cc73-798b-49d8-9708-51fcaf81931a",
+      "outcome": "not searched because required metadata is incomplete",
+      "url": null,
       "note": null,
-      "checked_at": "2026-12-24T00:34:08.975216+00:00"
-    },
-    {
-      "source": "Spotify Web API album lookup",
-      "field": "spotify_track_id",
-      "outcome": "rate_limited",
-      "url": "https://api.spotify.com/v1/search",
-      "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=11762s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
-      "checked_at": "2026-12-24T00:34:09.282709+00:00"
-    },
-    {
-      "source": "Spotify album embed",
-      "field": "spotify_track_id",
-      "outcome": "album embed retrieved",
-      "url": "https://open.spotify.com/album/4Z8nWz3dGybOP7lhMZpcOo",
-      "note": "9 embedded tracks from MusicBrainz release f9754b8f-15ae-45bf-9cc4-603e925fee04",
-      "checked_at": "2026-12-24T00:36:57.688761+00:00"
-    },
-    {
-      "source": "MusicBrainz URL relationships",
-      "field": "spotify_track_id",
-      "outcome": "no Spotify album URL relationship",
-      "url": "https://musicbrainz.org/release/96c5cc73-798b-49d8-9708-51fcaf81931a",
-      "note": null,
-      "checked_at": "2026-12-24T00:36:59.333359+00:00"
+      "checked_at": "2026-12-24T01:03:03.524669+00:00"
     }
   ],
-  "missing": [],
+  "missing": [
+    {
+      "track": "Bird Calls (alternate)",
+      "field": "personnel",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "Better Git It in Your Soul (alternate)",
+      "field": "personnel",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "Jelly Roll (alternate)",
+      "field": "personnel",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "Better Git It in Your Soul",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Goodbye Pork Pie Hat",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Boogie Stop Shuffle",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Self-Portrait in Three Colors",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Open Letter to Duke",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Bird Calls",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Fables of Faubus",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Pussy Cat Dues",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Jelly Roll",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Pedal Point Blues",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "GG Train",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Girl of My Dreams",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Bird Calls (alternate)",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Better Git It in Your Soul (alternate)",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Jelly Roll (alternate)",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    }
+  ],
   "sources": {
     "musicbrainz_release": "f9754b8f-15ae-45bf-9cc4-603e925fee04"
   },
@@ -3914,8 +5091,624 @@
   "release_history": {
     "release_count": 28,
     "qualifying_release_count": 24,
-    "curated_edition_ids": [],
-    "bonus_track_candidates": [],
+    "curated_edition_ids": [
+      "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+      "858b263f-5aa2-34a7-ae53-6c7d14c34066"
+    ],
+    "bonus_track_candidates": [
+      {
+        "recording_mbid": "d8023c06-6efc-40a3-ba4a-01002372d777",
+        "title": "Pedal Point Blues",
+        "duration_ms": 390733,
+        "first_appearance_year": "1999",
+        "first_appearance_label": "from 1999 rerelease",
+        "first_release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+        "first_release_title": "Mingus Ah Um",
+        "first_release_date": "1999-02-09",
+        "release_appearances": [
+          {
+            "title": "Nostalgia in Times Square: The Immortal 1959 Sessions",
+            "date": "1979",
+            "release_mbid": "f2af1eb3-464e-4da1-9342-e9550a6ecf24",
+            "release_id": "f2af1eb3-464e-4da1-9342-e9550a6ecf24"
+          },
+          {
+            "title": "Nostalgia in Times Square",
+            "date": "1980-03",
+            "release_mbid": "5916a290-f36c-4fff-b916-eb582b4485ba",
+            "release_id": "5916a290-f36c-4fff-b916-eb582b4485ba"
+          },
+          {
+            "title": "The Complete 1959 CBS Charles Mingus Sessions",
+            "date": "1993",
+            "release_mbid": "62f5a29d-3791-4dc3-bcf6-a9ed18ba916b",
+            "release_id": "62f5a29d-3791-4dc3-bcf6-a9ed18ba916b"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "1998",
+            "release_mbid": "faedd2e4-57c4-4de0-afe5-822f25e0cb4d",
+            "release_id": "faedd2e4-57c4-4de0-afe5-822f25e0cb4d"
+          },
+          {
+            "title": "The Complete 1959 Columbia Recordings",
+            "date": "1998",
+            "release_mbid": "341ef59b-bcdb-43f8-aac6-dfa027fc94d5",
+            "release_id": "341ef59b-bcdb-43f8-aac6-dfa027fc94d5"
+          },
+          {
+            "title": "The Complete 1959 Columbia Recordings",
+            "date": "1998",
+            "release_mbid": "15099e0f-4688-4ab9-8371-9419044dd29a",
+            "release_id": "15099e0f-4688-4ab9-8371-9419044dd29a"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "1999-02-08",
+            "release_mbid": "dd5c5b56-e7a7-466c-b636-33ea1b02b47c",
+            "release_id": "dd5c5b56-e7a7-466c-b636-33ea1b02b47c"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "1999-02-09",
+            "release_mbid": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+            "release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066"
+          },
+          {
+            "release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+            "title": "Mingus Ah Um",
+            "date": "1999-02-09",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 10,
+            "spotify_position": 10
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "1999-02-16",
+            "release_mbid": "92502471-de7b-38a9-9eef-153df8bdc557",
+            "release_id": "92502471-de7b-38a9-9eef-153df8bdc557"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2007",
+            "release_mbid": "a2166879-5f32-4dab-88c8-3e693d585ab3",
+            "release_id": "a2166879-5f32-4dab-88c8-3e693d585ab3"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597",
+            "release_id": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+            "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05",
+            "release_id": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05"
+          },
+          {
+            "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 10,
+            "spotify_position": 10
+          },
+          {
+            "title": "Original Album Classics",
+            "date": "2010",
+            "release_mbid": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9",
+            "release_id": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9"
+          },
+          {
+            "title": "The Perfect Jazz Collection II",
+            "date": "2010",
+            "release_mbid": "3a21cd92-a35f-42b2-a3d7-0c2f168a6217",
+            "release_id": "3a21cd92-a35f-42b2-a3d7-0c2f168a6217"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2010-03-26",
+            "release_mbid": "6f30bc35-3a18-4cb1-b1e7-10172677a834",
+            "release_id": "6f30bc35-3a18-4cb1-b1e7-10172677a834"
+          },
+          {
+            "title": "Perfect Jazz Collection II",
+            "date": "2011-07-11",
+            "release_mbid": "7149fb41-e425-4654-bb3c-f73d4e595757",
+            "release_id": "7149fb41-e425-4654-bb3c-f73d4e595757"
+          },
+          {
+            "title": "The Complete Columbia & RCA Albums Collection",
+            "date": "2012-07-27",
+            "release_mbid": "c1d0ab17-ce41-41af-a946-1b2dd80715ea",
+            "release_id": "c1d0ab17-ce41-41af-a946-1b2dd80715ea"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2021-07-02",
+            "release_mbid": "edc2815e-52a3-454d-834c-e408dee84f09",
+            "release_id": "edc2815e-52a3-454d-834c-e408dee84f09"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "",
+            "release_mbid": "79e92f3a-1360-4a95-8926-3c600c73c69a",
+            "release_id": "79e92f3a-1360-4a95-8926-3c600c73c69a"
+          }
+        ],
+        "artist": "Charles Mingus",
+        "variant": null,
+        "disc_number": 1,
+        "track_number": 10,
+        "spotify_position": 10
+      },
+      {
+        "recording_mbid": "b908b1a0-1409-4f14-87a5-75886f914775",
+        "title": "GG Train",
+        "duration_ms": 279640,
+        "first_appearance_year": "1999",
+        "first_appearance_label": "from 1999 rerelease",
+        "first_release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+        "first_release_title": "Mingus Ah Um",
+        "first_release_date": "1999-02-09",
+        "release_appearances": [
+          {
+            "title": "Nostalgia in Times Square: The Immortal 1959 Sessions",
+            "date": "1979",
+            "release_mbid": "f2af1eb3-464e-4da1-9342-e9550a6ecf24",
+            "release_id": "f2af1eb3-464e-4da1-9342-e9550a6ecf24"
+          },
+          {
+            "title": "Nostalgia in Times Square",
+            "date": "1980-03",
+            "release_mbid": "5916a290-f36c-4fff-b916-eb582b4485ba",
+            "release_id": "5916a290-f36c-4fff-b916-eb582b4485ba"
+          },
+          {
+            "title": "The Complete 1959 CBS Charles Mingus Sessions",
+            "date": "1993",
+            "release_mbid": "62f5a29d-3791-4dc3-bcf6-a9ed18ba916b",
+            "release_id": "62f5a29d-3791-4dc3-bcf6-a9ed18ba916b"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "1998",
+            "release_mbid": "faedd2e4-57c4-4de0-afe5-822f25e0cb4d",
+            "release_id": "faedd2e4-57c4-4de0-afe5-822f25e0cb4d"
+          },
+          {
+            "title": "The Complete 1959 Columbia Recordings",
+            "date": "1998",
+            "release_mbid": "341ef59b-bcdb-43f8-aac6-dfa027fc94d5",
+            "release_id": "341ef59b-bcdb-43f8-aac6-dfa027fc94d5"
+          },
+          {
+            "title": "The Complete 1959 Columbia Recordings",
+            "date": "1998",
+            "release_mbid": "15099e0f-4688-4ab9-8371-9419044dd29a",
+            "release_id": "15099e0f-4688-4ab9-8371-9419044dd29a"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "1999-02-08",
+            "release_mbid": "dd5c5b56-e7a7-466c-b636-33ea1b02b47c",
+            "release_id": "dd5c5b56-e7a7-466c-b636-33ea1b02b47c"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "1999-02-09",
+            "release_mbid": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+            "release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066"
+          },
+          {
+            "release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+            "title": "Mingus Ah Um",
+            "date": "1999-02-09",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 11,
+            "spotify_position": 11
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "1999-02-16",
+            "release_mbid": "92502471-de7b-38a9-9eef-153df8bdc557",
+            "release_id": "92502471-de7b-38a9-9eef-153df8bdc557"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2007",
+            "release_mbid": "a2166879-5f32-4dab-88c8-3e693d585ab3",
+            "release_id": "a2166879-5f32-4dab-88c8-3e693d585ab3"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597",
+            "release_id": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+            "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05",
+            "release_id": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05"
+          },
+          {
+            "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 11,
+            "spotify_position": 11
+          },
+          {
+            "title": "Original Album Classics",
+            "date": "2010",
+            "release_mbid": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9",
+            "release_id": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9"
+          },
+          {
+            "title": "The Perfect Jazz Collection II",
+            "date": "2010",
+            "release_mbid": "3a21cd92-a35f-42b2-a3d7-0c2f168a6217",
+            "release_id": "3a21cd92-a35f-42b2-a3d7-0c2f168a6217"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2010-03-26",
+            "release_mbid": "6f30bc35-3a18-4cb1-b1e7-10172677a834",
+            "release_id": "6f30bc35-3a18-4cb1-b1e7-10172677a834"
+          },
+          {
+            "title": "Perfect Jazz Collection II",
+            "date": "2011-07-11",
+            "release_mbid": "7149fb41-e425-4654-bb3c-f73d4e595757",
+            "release_id": "7149fb41-e425-4654-bb3c-f73d4e595757"
+          },
+          {
+            "title": "The Complete Columbia & RCA Albums Collection",
+            "date": "2012-07-27",
+            "release_mbid": "c1d0ab17-ce41-41af-a946-1b2dd80715ea",
+            "release_id": "c1d0ab17-ce41-41af-a946-1b2dd80715ea"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2021-07-02",
+            "release_mbid": "edc2815e-52a3-454d-834c-e408dee84f09",
+            "release_id": "edc2815e-52a3-454d-834c-e408dee84f09"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "",
+            "release_mbid": "79e92f3a-1360-4a95-8926-3c600c73c69a",
+            "release_id": "79e92f3a-1360-4a95-8926-3c600c73c69a"
+          }
+        ],
+        "artist": "Charles Mingus",
+        "variant": null,
+        "disc_number": 1,
+        "track_number": 11,
+        "spotify_position": 11
+      },
+      {
+        "recording_mbid": "6938deda-6659-4ed3-ba14-6d4bd07b9c45",
+        "title": "Girl of My Dreams",
+        "duration_ms": 248093,
+        "first_appearance_year": "1999",
+        "first_appearance_label": "from 1999 rerelease",
+        "first_release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+        "first_release_title": "Mingus Ah Um",
+        "first_release_date": "1999-02-09",
+        "release_appearances": [
+          {
+            "title": "Nostalgia in Times Square: The Immortal 1959 Sessions",
+            "date": "1979",
+            "release_mbid": "f2af1eb3-464e-4da1-9342-e9550a6ecf24",
+            "release_id": "f2af1eb3-464e-4da1-9342-e9550a6ecf24"
+          },
+          {
+            "title": "Nostalgia in Times Square",
+            "date": "1980-03",
+            "release_mbid": "5916a290-f36c-4fff-b916-eb582b4485ba",
+            "release_id": "5916a290-f36c-4fff-b916-eb582b4485ba"
+          },
+          {
+            "title": "The Complete 1959 CBS Charles Mingus Sessions",
+            "date": "1993",
+            "release_mbid": "62f5a29d-3791-4dc3-bcf6-a9ed18ba916b",
+            "release_id": "62f5a29d-3791-4dc3-bcf6-a9ed18ba916b"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "1998",
+            "release_mbid": "faedd2e4-57c4-4de0-afe5-822f25e0cb4d",
+            "release_id": "faedd2e4-57c4-4de0-afe5-822f25e0cb4d"
+          },
+          {
+            "title": "The Complete 1959 Columbia Recordings",
+            "date": "1998",
+            "release_mbid": "15099e0f-4688-4ab9-8371-9419044dd29a",
+            "release_id": "15099e0f-4688-4ab9-8371-9419044dd29a"
+          },
+          {
+            "title": "The Complete 1959 Columbia Recordings",
+            "date": "1998",
+            "release_mbid": "341ef59b-bcdb-43f8-aac6-dfa027fc94d5",
+            "release_id": "341ef59b-bcdb-43f8-aac6-dfa027fc94d5"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "1999-02-08",
+            "release_mbid": "dd5c5b56-e7a7-466c-b636-33ea1b02b47c",
+            "release_id": "dd5c5b56-e7a7-466c-b636-33ea1b02b47c"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "1999-02-09",
+            "release_mbid": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+            "release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066"
+          },
+          {
+            "release_id": "858b263f-5aa2-34a7-ae53-6c7d14c34066",
+            "title": "Mingus Ah Um",
+            "date": "1999-02-09",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 12,
+            "spotify_position": 12
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "1999-02-16",
+            "release_mbid": "92502471-de7b-38a9-9eef-153df8bdc557",
+            "release_id": "92502471-de7b-38a9-9eef-153df8bdc557"
+          },
+          {
+            "title": "Cool 13: Rêve",
+            "date": "2004",
+            "release_mbid": "85304a10-5f79-4c26-8cbd-c8436256c52e",
+            "release_id": "85304a10-5f79-4c26-8cbd-c8436256c52e"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2007",
+            "release_mbid": "a2166879-5f32-4dab-88c8-3e693d585ab3",
+            "release_id": "a2166879-5f32-4dab-88c8-3e693d585ab3"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597",
+            "release_id": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+            "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05",
+            "release_id": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05"
+          },
+          {
+            "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 12,
+            "spotify_position": 12
+          },
+          {
+            "title": "Original Album Classics",
+            "date": "2010",
+            "release_mbid": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9",
+            "release_id": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9"
+          },
+          {
+            "title": "The Perfect Jazz Collection II",
+            "date": "2010",
+            "release_mbid": "3a21cd92-a35f-42b2-a3d7-0c2f168a6217",
+            "release_id": "3a21cd92-a35f-42b2-a3d7-0c2f168a6217"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2010-03-26",
+            "release_mbid": "6f30bc35-3a18-4cb1-b1e7-10172677a834",
+            "release_id": "6f30bc35-3a18-4cb1-b1e7-10172677a834"
+          },
+          {
+            "title": "Perfect Jazz Collection II",
+            "date": "2011-07-11",
+            "release_mbid": "7149fb41-e425-4654-bb3c-f73d4e595757",
+            "release_id": "7149fb41-e425-4654-bb3c-f73d4e595757"
+          },
+          {
+            "title": "The Complete Columbia & RCA Albums Collection",
+            "date": "2012-07-27",
+            "release_mbid": "c1d0ab17-ce41-41af-a946-1b2dd80715ea",
+            "release_id": "c1d0ab17-ce41-41af-a946-1b2dd80715ea"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2021-07-02",
+            "release_mbid": "edc2815e-52a3-454d-834c-e408dee84f09",
+            "release_id": "edc2815e-52a3-454d-834c-e408dee84f09"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "",
+            "release_mbid": "79e92f3a-1360-4a95-8926-3c600c73c69a",
+            "release_id": "79e92f3a-1360-4a95-8926-3c600c73c69a"
+          }
+        ],
+        "artist": "Charles Mingus",
+        "variant": null,
+        "disc_number": 1,
+        "track_number": 12,
+        "spotify_position": 12
+      },
+      {
+        "recording_mbid": "93df5518-734f-4fb7-907d-372683bd431d",
+        "title": "Bird Calls (alternate)",
+        "duration_ms": 294000,
+        "first_appearance_year": "2009",
+        "first_appearance_label": "from 2009 rerelease",
+        "first_release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+        "first_release_title": "Mingus Ah Um",
+        "first_release_date": "2009",
+        "release_appearances": [
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+            "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05",
+            "release_id": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597",
+            "release_id": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597"
+          },
+          {
+            "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 13,
+            "spotify_position": 13
+          },
+          {
+            "title": "Original Album Classics",
+            "date": "2010",
+            "release_mbid": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9",
+            "release_id": "e51d9ea5-94e2-4b97-a6cb-f38397879dd9"
+          }
+        ],
+        "artist": "Charles Mingus",
+        "variant": "alternate take",
+        "disc_number": 1,
+        "track_number": 13,
+        "spotify_position": 13
+      },
+      {
+        "recording_mbid": "850d4df7-1f66-40bf-b57a-ec8cd427e7fb",
+        "title": "Better Git It in Your Soul (alternate)",
+        "duration_ms": 510000,
+        "first_appearance_year": "2009",
+        "first_appearance_label": "from 2009 rerelease",
+        "first_release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+        "first_release_title": "Mingus Ah Um",
+        "first_release_date": "2009",
+        "release_appearances": [
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+            "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597",
+            "release_id": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597"
+          },
+          {
+            "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 2,
+            "track_number": 1,
+            "spotify_position": 14
+          }
+        ],
+        "artist": "Charles Mingus",
+        "variant": "alternate take",
+        "disc_number": 2,
+        "track_number": 1,
+        "spotify_position": 14
+      },
+      {
+        "recording_mbid": "9f8792af-8829-40d1-87c6-a18a768165a4",
+        "title": "Jelly Roll (alternate)",
+        "duration_ms": 401000,
+        "first_appearance_year": "2009",
+        "first_appearance_label": "from 2009 rerelease",
+        "first_release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+        "first_release_title": "Mingus Ah Um",
+        "first_release_date": "2009",
+        "release_appearances": [
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+            "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05",
+            "release_id": "dfbcddd3-8b92-4bfc-9249-00ae9c896c05"
+          },
+          {
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "release_mbid": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597",
+            "release_id": "68d4b9e2-2ce9-4ac1-88b5-80d2f92c1597"
+          },
+          {
+            "release_id": "3e74eb20-af1e-43bd-bbf3-06131aee6546",
+            "title": "Mingus Ah Um",
+            "date": "2009",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 2,
+            "track_number": 2,
+            "spotify_position": 15
+          }
+        ],
+        "artist": "Charles Mingus",
+        "variant": "alternate take",
+        "disc_number": 2,
+        "track_number": 2,
+        "spotify_position": 15
+      }
+    ],
     "duplicate_candidates": [],
     "excluded_candidates": [],
     "merged_duplicate_candidates": []
@@ -3923,7 +5716,26 @@
   "album_metadata": {
     "wikipedia_source_url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um"
   },
-  "google_leads": [],
-  "publication_ready": true,
-  "research_finished": "2026-12-24T00:36:59.342665+00:00"
+  "google_leads": [
+    {
+      "track": "Bird Calls (alternate)",
+      "field": "personnel",
+      "time_limit_seconds": 15,
+      "results": []
+    },
+    {
+      "track": "Better Git It in Your Soul (alternate)",
+      "field": "personnel",
+      "time_limit_seconds": 15,
+      "results": []
+    },
+    {
+      "track": "Jelly Roll (alternate)",
+      "field": "personnel",
+      "time_limit_seconds": 15,
+      "results": []
+    }
+  ],
+  "publication_ready": false,
+  "research_finished": "2026-12-24T01:03:03.524697+00:00"
 }
