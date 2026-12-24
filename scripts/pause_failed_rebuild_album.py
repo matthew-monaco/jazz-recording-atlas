@@ -85,7 +85,11 @@ def main() -> None:
         "resumable_checkpoint": str(checkpoint_path) if checkpoint_path.exists() else None,
         "checkpoint_preserved": checkpoint_path.exists(),
         "people_cache_preserved": people_path.exists(),
-        "note": "The failed album remains first in retry_queue. Partial report, checkpoint and people cache are preserved; no next album was dispatched.",
+        "note": (
+            "A later duplicate failure was superseded by the successful publication; completed state and next dispatch were preserved."
+            if was_completed else
+            "The failed album remains first in retry_queue. Partial report, checkpoint and people cache are preserved; no next album was dispatched."
+        ),
     }
     (failure_dir / f"{args.album_id}-run-{args.research_run_id}.json").write_text(
         json.dumps(failure_record, indent=2) + "\n", encoding="utf-8")
