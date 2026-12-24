@@ -276,13 +276,21 @@ class MusicBrainz:
         ranked = []
         for release in hits.values():
             credit_text = flatten_credit(safe_artist_credit(release.get("artist-credit")))
-            title_match = norm(release.get("title", "")) in {norm(x) for x in titles}
+            release_title_key, release_title_variant = normalize_song_title(str(release.get("title") or ""))
+            title_match = any(
+                (release_title_key, norm(release_title_variant or "")) ==
+                (normalize_song_title(x)[0], norm(normalize_song_title(x)[1] or ""))
+                for x in titles
+            )
             artist_key = norm(credit_text)
             artist_match = bool(artist_key and (
                 artist_key == norm(artist) or norm(artist) in artist_key or artist_key in norm(artist)))
             if not title_match or not artist_match:
                 continue
-            date = str(release.get("date") or "")
+            event_rows = release.get("release-events") or []
+            event_dates = [str(x.get("date")) for x in event_rows
+                           if isinstance(x, dict) and x.get("date")]
+            date = str(release.get("date") or (min(event_dates) if event_dates else ""))
             try:
                 year = int(date[:4])
             except (TypeError, ValueError):
@@ -292,7 +300,17 @@ class MusicBrainz:
                 score += max(-30, 35 - 10 * abs(target_year - year))
             elif target_year:
                 score -= 15
-            if target_country and str(release.get("country") or "").casefold() == target_country:
+            event_countries = []
+            for event in event_rows:
+                if not isinstance(event, dict):
+                    continue
+                area = event.get("area") or {}
+                if isinstance(area, dict):
+                    event_countries.extend(str(x).casefold() for x in (area.get("iso-3166-1-codes") or []))
+                    if area.get("name"):
+                        event_countries.append(str(area["name"]).casefold())
+            release_country = str(release.get("country") or "").casefold()
+            if target_country and (release_country == target_country or target_country in event_countries):
                 score += 15
             label_rows = release.get("label-info") or []
             labels = [norm((x.get("label") or {}).get("name") or "") for x in label_rows if isinstance(x, dict)]
