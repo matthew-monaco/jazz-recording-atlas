@@ -1,8 +1,8 @@
 {
-  "reports": 21,
+  "reports": 22,
   "tiers": {
     "0": 11,
-    "2": 1,
+    "2": 2,
     "3": 1,
     "10": 1,
     "18": 1,
@@ -14,10 +14,10 @@
     "341": 1
   },
   "missing_field_counts": {
-    "composer": 106,
+    "composer": 107,
     "composer_life_dates": 10,
     "lyricist_life_dates": 22,
-    "lyricist_status": 354,
+    "lyricist_status": 355,
     "personnel": 262,
     "personnel_instrument": 20,
     "personnel_life_dates": 42
@@ -193,6 +193,25 @@
         {
           "field": "lyricist_status",
           "track": "A Love Supreme, Pt. IV: Psalm (live in Seattle / 1965)",
+          "person": ""
+        }
+      ]
+    },
+    {
+      "id": "ahmad-jamal-at-pershing",
+      "title": "At the Pershing",
+      "artist": "Ahmad Jamal",
+      "missing_requirement_count": 2,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "composer",
+          "track": "(Put Another Nickel in) Music Music Music",
+          "person": ""
+        },
+        {
+          "field": "lyricist_status",
+          "track": "Woody’n You",
           "person": ""
         }
       ]
