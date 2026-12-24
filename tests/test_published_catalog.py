@@ -30,7 +30,11 @@ class PublishedCatalogTests(unittest.TestCase):
             self.assertRegex(recording["earliestReleaseYear"], r"^\d{4}$")
             self.assertTrue(recording["composer"])
             self.assertGreater(recording["durationMs"], 0)
-            self.assertTrue(recording["personnel"])
+            if recording.get("personnelStatus") == "not_separately_credited":
+                self.assertEqual(recording["personnel"], [])
+                self.assertTrue(recording.get("personnelNote"))
+            else:
+                self.assertTrue(recording["personnel"])
             self.assertRegex(recording["spotifyTrackId"], r"^[A-Za-z0-9]{22}$")
             spotify_ids.append(recording["spotifyTrackId"])
             for role in ("composer", "lyricist", "personnel"):
@@ -59,6 +63,15 @@ class PublishedCatalogTests(unittest.TestCase):
         self.assertTrue(any(title.startswith("So What (Live at Kurhaus") for title in titles))
         self.assertTrue(any(title == "Flamenco Sketches (alternate take)" for title in titles))
         self.assertFalse(any("5.0 mix" in title.casefold() for title in titles))
+
+    def test_uncredited_alternate_takes_are_explicitly_labeled(self):
+        uncredited=[x for x in self.recordings.values()
+                    if x.get("personnelStatus")=="not_separately_credited"]
+        self.assertTrue(uncredited)
+        for recording in uncredited:
+            self.assertEqual(recording["personnel"],[])
+            self.assertTrue(recording.get("personnelNote"))
+            self.assertIn("no lineup inferred",recording["personnelNote"].casefold())
 
     def test_catalog_has_no_user_facing_review_status_vocabulary(self):
         forbidden = {"pending", "verified", "reviewstatus", "publicationstatus"}
