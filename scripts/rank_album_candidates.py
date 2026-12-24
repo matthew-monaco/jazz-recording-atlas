@@ -36,7 +36,7 @@ def track_coverage(album: dict[str, Any], tracks: list[dict[str, Any]]) -> dict[
     if expected is None or expected <= 0:
         return {"track_coverage_status": "unknown", "expected_track_count": None,
                 "track_count": actual, "missing_track_count": None, "track_count_basis": None}
-    return {"track_coverage_status": "complete" if actual >= expected else "incomplete",
+    return {"track_coverage_status": ("complete" if basis == "expected_total_tracks" else "minimum_met") if actual >= expected else "incomplete",
             "expected_track_count": expected, "track_count": actual,
             "missing_track_count": max(0, expected - actual), "track_count_basis": basis}
 
@@ -131,7 +131,7 @@ def main() -> int:
         ranked.extend(bulk_rank(args.bulk_candidates))
     # Complete track coverage outranks unknown coverage; known short tracklists
     # rank last. Within a coverage tier, metadata gaps determine the priority.
-    coverage_order = {"complete": 0, "unknown": 1, "incomplete": 2}
+    coverage_order = {"complete": 0, "minimum_met": 1, "unknown": 2, "incomplete": 3}
     ranked.sort(key=lambda x: (
         coverage_order.get(x.get("track_coverage_status", "unknown"), 1),
         x.get("missing_track_count") if x.get("missing_track_count") is not None else 0,
@@ -156,14 +156,14 @@ def main() -> int:
         "schema_version": 1,
         "generated_by": "scripts/rank_album_candidates.py",
         "publication_policy": "Whole album only. Spotify ID and recording date are optional. Lyricist absence must be explicitly confirmed. Composer, performer and applicable lyricist life dates are required. Personnel must be evidenced at track level.",
-        "ranking_method": "Known complete track coverage first, then unknown coverage, then known incomplete tracklists (fewest missing tracks first within that group). Within each coverage tier: ascending exact count of missing individual metadata requirements, then descending completion percentage, then deterministic title/id.",
+        "ranking_method": "Verified full track coverage first, then original-program minimum met, then unknown coverage, then known incomplete tracklists (fewest missing tracks first within that group). Within each coverage tier: ascending exact count of missing individual metadata requirements, then descending completion percentage, then deterministic title/id.",
         "candidate_count": len(ranked),
         "queue_target_count": len(queue_items),
         "unassessed_queue_target_count": len(unassessed),
         "ranked_album_candidates": ranked,
         "unassessed_queue_targets": unassessed,
         "missing_requirement_tiers": tiers,
-        "scope_note": "Only reports and optional bulk candidate file present at run time are ranked. Track coverage is checked against expected_total_tracks when known, otherwise expected_original_tracks as a minimum only. Bulk candidates without a verified expected track count remain coverage-unknown. Queue entries without evidence reports are not assigned speculative completeness scores.",
+        "scope_note": "Only reports and optional bulk candidate file present at run time are ranked. Track coverage is complete only when expected_total_tracks is met. Meeting expected_original_tracks alone is minimum_met, not proof of a complete expanded edition. Bulk candidates without a verified expected track count remain coverage-unknown. Queue entries without evidence reports are not assigned speculative completeness scores.",
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
