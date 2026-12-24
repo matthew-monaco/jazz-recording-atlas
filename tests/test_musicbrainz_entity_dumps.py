@@ -18,8 +18,8 @@ class EntityDumpTests(unittest.TestCase):
  def test_new_snapshot_replaces_old_entities_instead_of_accumulating_stale_rows(self):
   with tempfile.TemporaryDirectory() as d:
    p=Path(d); first=p/"first.jsonl"; second=p/"second.jsonl"; db=p/"stage.sqlite"
-   first.write_text(json.dumps({"id":"artist-old","name":"Old"})+"\\n")
-   second.write_text(json.dumps({"id":"artist-new","name":"New"})+"\\n")
+   first.write_text(json.dumps({"id":"artist-old","name":"Old"})+"\n")
+   second.write_text(json.dumps({"id":"artist-new","name":"New"})+"\n")
    ingest([("artist",first)],db)
    ingest([("artist",second)],db)
    con=sqlite3.connect(db)
