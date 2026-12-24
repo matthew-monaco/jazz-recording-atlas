@@ -10,8 +10,6 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/ingest_musicbrainz_catalog_api.py"
-      - "tests/test_musicbrainz_catalog_api.py"
       - ".github/workflows/musicbrainz-catalog-api-ingestion.yml"
       - "data/album-pipeline/batch-*.json"
 
