@@ -2,12 +2,9 @@
 
 This stages the official MusicBrainz JSON dump and canonical redirect data for the album-first ingestion pipeline. It deliberately keeps bulk data outside Git.
 
-## Snapshot pair
+## Snapshot selection
 
-- JSON dump: `20261223-001001` (23 December 2026)
-- Canonical dump: `20261217-080003` (17 December 2026)
-
-These are the latest available directories checked when this procedure was prepared, but they are **not the same snapshot date**. The pipeline manifest records both dates; canonical mappings are best-effort cross-snapshot helpers, not proof of synchronization.
+The downloader resolves the current JSON snapshot from the official `LATEST` marker and selects the newest canonical archive directory at run time. The reference URLs below show the pair available when this runbook was prepared (JSON `20261223-001001`, canonical `20261217-080003`). They are **not the same snapshot date**. The pipeline manifest records both actual dates; canonical mappings are best-effort cross-snapshot helpers, not proof of synchronization.
 
 Official sources:
 - [MusicBrainz JSON dump documentation](https://musicbrainz.org/doc/Development/JSON_Data_Dumps)
@@ -25,7 +22,7 @@ Install `curl`, `tar`, `xz`, and `zstd`, then from the repository root run:
 python scripts/download_musicbrainz_snapshots.py
 ```
 
-The downloader resumes partial downloads with curl, verifies every JSON archive against the publisher's SHA-256 manifest, extracts only the entity members the current pipeline consumes, extracts the three canonical CSVs, and writes `data/raw/musicbrainz/download-manifest.json`. Re-running it skips already present downloads and extracted files; remove a damaged file to force it to be fetched again.
+The downloader resumes partial downloads with curl, verifies every JSON archive against the publisher's SHA-256 manifest, extracts the release, release-group, recording, artist, work, and instrument entity members consumed by the pipeline, extracts the three canonical CSVs, and writes `data/raw/musicbrainz/download-manifest.json`. Re-running it skips verified downloads and extractions using archive checksums and extraction-provenance sidecars. Corrupt extracted files are automatically rebuilt.
 
 All archives and extracted files live under `data/raw/musicbrainz/`. Do not commit this directory. The JSON archive checksums are verified against the upstream SHA256SUMS. The canonical archive's SHA-256 is recorded locally; this script does not claim upstream signature verification for that archive.
 
@@ -34,6 +31,6 @@ All archives and extracted files live under `data/raw/musicbrainz/`. Do not comm
 After staging, use the exact paths recorded in `download-manifest.json` with:
 
 - `scripts/validate_musicbrainz_dump_inputs.py` to produce a preflight report.
-- `scripts/run_musicbrainz_dump_ingestion.py` with that report, the four entity inputs, the release JSONL, and a persistent work directory.
+- `scripts/run_musicbrainz_dump_ingestion.py` with that report, the five entity inputs, the release JSONL, and a persistent work directory.
 
 Do not publish the resulting album review file automatically. Tracklist audits and human source verification remain required, and no album is publishable merely because its track positions are sequential.
