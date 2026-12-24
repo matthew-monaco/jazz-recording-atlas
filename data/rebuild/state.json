@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "next_album_index": 8,
+  "next_album_index": 9,
   "completed": [
     "kind-of-blue",
     "time-out",
@@ -11,13 +11,15 @@
   ],
   "failed": [
     "mingus-ah-um",
-    "the-sidewinder"
+    "the-sidewinder",
+    "a-love-supreme"
   ],
   "last_successful_album": "shape-of-jazz-to-come",
   "last_successful_research_run_id": 51370773740,
-  "last_failed_album": "the-sidewinder",
-  "last_failed_research_run_id": 51469227325,
-  "queue_paused": false,
+  "last_failed_album": "a-love-supreme",
+  "last_failed_research_run_id": 51470249432,
+  "queue_paused": true,
   "retry_queue": [],
-  "consecutive_failures": 2
+  "consecutive_failures": 3,
+  "pause_reason": "Three consecutive research failures during recovery; pause for another pipeline review."
 }
