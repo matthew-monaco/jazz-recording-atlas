@@ -11,6 +11,14 @@ def source_stream(path: Path):
         proc=subprocess.Popen(["xz","-dc",str(path)],stdout=subprocess.PIPE,text=True,encoding="utf-8")
         assert proc.stdout is not None
         return proc.stdout,proc
+    if path.suffix == ".zst":
+        if not shutil.which("zstd"): raise RuntimeError("zstd executable required for .zst input")
+        proc=subprocess.Popen(["zstd","-dc",str(path)],stdout=subprocess.PIPE,text=True,encoding="utf-8")
+        assert proc.stdout is not None
+        return proc.stdout,proc
+    if path.suffix == ".gz":
+        import gzip
+        return gzip.open(path,"rt",encoding="utf-8"),None
     return path.open(encoding="utf-8"),None
 
 def sha256(path: Path):
@@ -57,9 +65,10 @@ def ingest(inputs: list[tuple[str,Path]], database: Path, batch_size: int=2000):
         con.executescript("""
         CREATE TABLE IF NOT EXISTS mb_entity(entity_type TEXT NOT NULL,mbid TEXT NOT NULL,payload_json TEXT NOT NULL,source_file TEXT NOT NULL,source_sha256 TEXT NOT NULL,PRIMARY KEY(entity_type,mbid));
         CREATE TABLE IF NOT EXISTS mb_relationship(source_type TEXT NOT NULL,source_mbid TEXT NOT NULL,relationship_type TEXT NOT NULL,target_type TEXT NOT NULL,target_mbid TEXT NOT NULL,direction TEXT NOT NULL,attributes_json TEXT NOT NULL,begin_date TEXT,end_date TEXT,ended INTEGER NOT NULL,relationship_json TEXT NOT NULL,source_file TEXT NOT NULL,source_sha256 TEXT NOT NULL,PRIMARY KEY(source_type,source_mbid,relationship_type,target_type,target_mbid,direction,attributes_json,begin_date,end_date,source_file));
-        CREATE INDEX IF NOT EXISTS idx_mb_entity_mbid ON mb_entity(mbid);
-        CREATE INDEX IF NOT EXISTS idx_mb_relationship_target ON mb_relationship(target_type,target_mbid);
-        CREATE INDEX IF NOT EXISTS idx_mb_relationship_source ON mb_relationship(source_type,source_mbid);
+        DROP TABLE IF EXISTS mb_entity_stage;
+        DROP TABLE IF EXISTS mb_relationship_stage;
+        CREATE TABLE mb_entity_stage(entity_type TEXT NOT NULL,mbid TEXT NOT NULL,payload_json TEXT NOT NULL,source_file TEXT NOT NULL,source_sha256 TEXT NOT NULL,PRIMARY KEY(entity_type,mbid));
+        CREATE TABLE mb_relationship_stage(source_type TEXT NOT NULL,source_mbid TEXT NOT NULL,relationship_type TEXT NOT NULL,target_type TEXT NOT NULL,target_mbid TEXT NOT NULL,direction TEXT NOT NULL,attributes_json TEXT NOT NULL,begin_date TEXT,end_date TEXT,ended INTEGER NOT NULL,relationship_json TEXT NOT NULL,source_file TEXT NOT NULL,source_sha256 TEXT NOT NULL,PRIMARY KEY(source_type,source_mbid,relationship_type,target_type,target_mbid,direction,attributes_json,begin_date,end_date,source_file));
         """)
         for entity_type,path in inputs:
             digest=sha256(path); entities=[]; relations=[]; count=0; rel_count=0
@@ -71,13 +80,28 @@ def ingest(inputs: list[tuple[str,Path]], database: Path, batch_size: int=2000):
                 for rel in relationship_rows(entity_type,obj):
                     relations.append((*rel,str(path),digest)); rel_count+=1
                 if len(entities)>=batch_size:
-                    con.executemany("INSERT OR REPLACE INTO mb_entity VALUES(?,?,?,?,?)",entities); entities.clear()
+                    con.executemany("INSERT OR REPLACE INTO mb_entity_stage VALUES(?,?,?,?,?)",entities); entities.clear()
                 if len(relations)>=batch_size:
-                    con.executemany("INSERT OR REPLACE INTO mb_relationship VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",relations); relations.clear()
-            if entities: con.executemany("INSERT OR REPLACE INTO mb_entity VALUES(?,?,?,?,?)",entities)
-            if relations: con.executemany("INSERT OR REPLACE INTO mb_relationship VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",relations)
+                    con.executemany("INSERT OR REPLACE INTO mb_relationship_stage VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",relations); relations.clear()
+            if entities: con.executemany("INSERT OR REPLACE INTO mb_entity_stage VALUES(?,?,?,?,?)",entities)
+            if relations: con.executemany("INSERT OR REPLACE INTO mb_relationship_stage VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",relations)
             con.commit()
             summary[entity_type]={"entities":count,"relationships":rel_count,"source":str(path),"sha256":digest}
+        con.executescript("""
+        BEGIN IMMEDIATE;
+        DROP TABLE IF EXISTS mb_entity_old;
+        DROP TABLE IF EXISTS mb_relationship_old;
+        ALTER TABLE mb_entity RENAME TO mb_entity_old;
+        ALTER TABLE mb_relationship RENAME TO mb_relationship_old;
+        ALTER TABLE mb_entity_stage RENAME TO mb_entity;
+        ALTER TABLE mb_relationship_stage RENAME TO mb_relationship;
+        DROP TABLE mb_entity_old;
+        DROP TABLE mb_relationship_old;
+        CREATE INDEX idx_mb_entity_mbid ON mb_entity(mbid);
+        CREATE INDEX idx_mb_relationship_target ON mb_relationship(target_type,target_mbid);
+        CREATE INDEX idx_mb_relationship_source ON mb_relationship(source_type,source_mbid);
+        COMMIT;
+        """)
         return {"database":str(database),"sources":summary,"entity_count":con.execute("SELECT COUNT(*) FROM mb_entity").fetchone()[0],
                 "relationship_count":con.execute("SELECT COUNT(*) FROM mb_relationship").fetchone()[0],
                 "policy":"original_mbids_and_relationship_assertions_preserved_no_inferred_credits"}
