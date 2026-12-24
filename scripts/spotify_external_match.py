@@ -110,6 +110,28 @@ def sonovault_candidate(session: requests.Session, track: dict[str, Any],
         if spotify_id and ok:
             diagnostics.update(status="matched", spotify_track_id=spotify_id)
             return spotify_id, diagnostics
+    # Search by artist/title when MusicBrainz has no ISRC for this recording.
+    # Sonovault returns recording metadata; only strict title/artist/duration
+    # matches are followed through to its Spotify cross-platform link resolver.
+    search = _get_json(session, f"{base}/search", headers, {
+        "artist": str(track.get("artist") or ""),
+        "title": str(track.get("title") or ""),
+        "limit": "20",
+    })
+    for candidate in search.get("results", []) if isinstance(search.get("results"), list) else []:
+        ok, reason = provider_identity_ok(track, candidate)
+        if not ok:
+            continue
+        sonovault_id = candidate.get("id")
+        if sonovault_id is None:
+            continue
+        links = _get_json(session, f"{base}/links", headers, {"id": str(sonovault_id)})
+        spotify_id = find_spotify_id(links)
+        if spotify_id:
+            diagnostics.update(status="matched", spotify_track_id=spotify_id,
+                               lookup={"method": "artist_title_search", "identity_reason": reason})
+            return spotify_id, diagnostics
+
     mbid = str(track.get("recording_mbid") or "").strip()
     if mbid and not track.get("isrcs"):
         links = _get_json(session, f"{base}/links", headers, {"musicbrainz_id": mbid})
