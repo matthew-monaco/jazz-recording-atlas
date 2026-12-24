@@ -67,9 +67,9 @@
 .atlas-field-label{margin-bottom:3px}
 .atlas-field-value{font-size:11.5px;line-height:1.4}
 .atlas-personnel-groups{display:flex;flex-direction:column;gap:3px;font-size:10.5px;line-height:1.3}
-.atlas-personnel-row{display:grid;grid-template-columns:minmax(112px, .34fr) minmax(0,1fr);gap:8px;align-items:start;padding:2px 0;border-bottom:1px solid #f0eee8}
+.atlas-personnel-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px, .34fr);gap:8px;align-items:start;padding:2px 0;border-bottom:1px solid #f0eee8}
 .atlas-personnel-row:last-child{border-bottom:0}
-.atlas-instrument-name{color:#63736d;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.055em;padding-top:1px}
+.atlas-instrument-name{color:#63736d;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.055em;padding-top:1px;text-align:right}
 .atlas-personnel-names{display:flex;flex-direction:column;gap:2px;color:#35464a}
 .atlas-person-extra{color:#89938d;font-size:9px}
 .atlas-pagination{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 14px;padding:9px 12px;border:1px solid #e0ded7;border-radius:9px;background:#fffefa;color:#65736e;font-size:11px}
@@ -89,8 +89,8 @@
   .atlas-field-label{font-size:8px;margin-bottom:2px}
   .atlas-personnel{grid-column:span 2}
   .atlas-personnel-groups{font-size:10px;line-height:1.25;gap:2px}
-  .atlas-personnel-row{grid-template-columns:94px minmax(0,1fr);gap:6px;padding:1px 0}
-  .atlas-instrument-name{font-size:8px}
+  .atlas-personnel-row{grid-template-columns:minmax(0,1fr) 94px;gap:6px;padding:1px 0}
+  .atlas-instrument-name{font-size:8px;text-align:right}
   .atlas-person-extra{font-size:8px}
   .atlas-pagination{align-items:flex-start;flex-direction:column;gap:8px;padding:8px 9px}
   .atlas-pagination>div{width:100%;justify-content:space-between;gap:4px}
@@ -125,8 +125,8 @@
 .atlas-table-play{display:flex;justify-content:flex-end;padding-top:0}
 .atlas-table-play .atlas-play{padding:5px 8px;font-size:10px}
 .atlas-personnel-groups{gap:2px;margin-top:5px;font-size:9.5px;line-height:1.22}
-.atlas-personnel-row{grid-template-columns:84px minmax(0,1fr);gap:5px;padding:1px 0;border-bottom:0}
-.atlas-instrument-name{font-size:8px;letter-spacing:.035em}
+.atlas-personnel-row{grid-template-columns:minmax(0,1fr) 84px;gap:5px;padding:1px 0;border-bottom:0}
+.atlas-instrument-name{font-size:8px;letter-spacing:.035em;text-align:right}
 .atlas-personnel-names{gap:1px}
 .atlas-personnel-names .atlas-filter-link{font-size:9.5px;line-height:1.2}
 .atlas-person-extra{font-size:8px}
@@ -144,7 +144,7 @@
   .atlas-track-title-wrap .atlas-filter-link{font-size:13px}
   .atlas-table-cell{font-size:10px}
   .atlas-personnel-groups{font-size:9px}
-  .atlas-personnel-row{grid-template-columns:78px minmax(0,1fr)}
+  .atlas-personnel-row{grid-template-columns:minmax(0,1fr) 78px}
   .atlas-personnel-names .atlas-filter-link{font-size:9px}
   .atlas-more{right:11px;bottom:6px}
   .atlas-more[open] .atlas-more-grid{grid-template-columns:1fr}
