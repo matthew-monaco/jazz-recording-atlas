@@ -90,6 +90,9 @@ jobs:
           MUSICFETCH_API_KEY: ${{ secrets.MUSICFETCH_API_KEY }}
         timeout-minutes: 18
         run: python -u scripts/rebuild_album.py --album-id "$ALBUM_ID"
+      - name: Refresh per-field completeness audit
+        if: always()
+        run: python scripts/audit_rebuild_completeness.py --directory data/rebuild/research --output data/rebuild/completeness-audit.json
       - name: Enforce complete album publication requirements
         id: validate
         if: success() && steps.request.outputs.skip != 'true'
