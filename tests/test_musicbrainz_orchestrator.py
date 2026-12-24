@@ -61,7 +61,7 @@ class OrchestratorCliTests(unittest.TestCase):
    self.assertEqual(first["stages"]["canonical_index"],"rebuilt")
    self.assertEqual(first["postgresql_crosscheck"]["matched"],1)
    album=json.loads(Path(first["final_album_review_file"]).read_text().splitlines()[0])
-   self.assertEqual(album["review_unit"],"album")
+   self.assertEqual(album["review_unit"],"album_family")\n   self.assertEqual(album["edition_count"],1)\n   self.assertEqual(album["editions"][0]["release_mbid"],rid)
    self.assertEqual(album["postgresql_crosscheck"]["status"],"matched")
    second=run(args)
    self.assertTrue(all(v=="reused" for v in second["stages"].values()))
@@ -72,6 +72,6 @@ class OrchestratorCliTests(unittest.TestCase):
    self.assertEqual(third["stages"]["release_bundles"],"reused")
    self.assertEqual(third["stages"]["album_enrichment"],"rebuilt")
    self.assertEqual(third["stages"]["postgresql_stage"],"reused")
-   self.assertEqual(third["stages"]["postgresql_parity_audit"],"reused")
+   self.assertEqual(third["stages"]["postgresql_parity_audit"],"reused")\n   self.assertEqual(third["stages"]["album_families"],"reused")
 
 if __name__=="__main__":unittest.main()
