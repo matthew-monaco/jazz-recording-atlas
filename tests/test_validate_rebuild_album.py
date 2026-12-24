@@ -39,8 +39,9 @@ def sample_track(**updates):
 
 
 class ValidateUncreditedAlternatePersonnelTests(unittest.TestCase):
-    def test_explicitly_uncredited_alternate_take_can_pass(self):
-        self.assertEqual(validate(sample_report(sample_track())), [])
+    def test_explicitly_uncredited_alternate_take_still_needs_track_personnel(self):
+        errors=validate(sample_report(sample_track()))
+        self.assertTrue(any("missing personnel" in error for error in errors))
 
     def test_spoken_introduction_can_explicitly_have_no_composer(self):
         track=sample_track(
