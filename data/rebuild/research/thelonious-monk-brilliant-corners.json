@@ -20,7 +20,13 @@
     "source_urls": [
       "https://musicbrainz.org/release-group/764d0d9e-68b1-39fe-b1d1-eda104926777",
       "https://musicbrainz.org/release/2d997503-c56a-428b-91c0-24100de8e35e"
-    ]
+    ],
+    "lyricist_status_source_url": "https://www.qobuz.com/us-en/album/brilliant-corners-thelonious-monk/s4pultp7vuiaa",
+    "lyricist_status_overrides": {
+      "Brilliant Corners": "instrumental",
+      "Ba-lue Bolivar Ba-lues-are": "instrumental",
+      "Bemsha Swing": "instrumental"
+    }
   },
   "musicbrainz_release_id": "2d997503-c56a-428b-91c0-24100de8e35e",
   "original_release": {
@@ -420,6 +426,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "33a93b7a-8494-40ac-bed5-8460f2deb8d7"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/brilliant-corners-thelonious-monk/s4pultp7vuiaa",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
       "personnel_status": "credited",
@@ -428,7 +440,7 @@
         "status": "not_run",
         "reason": "Spotify IDs are optional for Atlas publication."
       },
-      "lyricist_status": "unknown"
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Ba-lue Bolivar Ba-lues-are",
@@ -788,6 +800,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "abc9a680-5792-47fa-8d25-8759addfe005"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/brilliant-corners-thelonious-monk/s4pultp7vuiaa",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
       "personnel_status": "credited",
@@ -796,7 +814,7 @@
         "status": "not_run",
         "reason": "Spotify IDs are optional for Atlas publication."
       },
-      "lyricist_status": "unknown"
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Pannonica",
@@ -1917,6 +1935,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "c124794b-c70c-4f31-89e6-d3bc3373e885"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/brilliant-corners-thelonious-monk/s4pultp7vuiaa",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
       "personnel_status": "credited",
@@ -1925,7 +1949,7 @@
         "status": "not_run",
         "reason": "Spotify IDs are optional for Atlas publication."
       },
-      "lyricist_status": "unknown"
+      "lyricist_status": "instrumental"
     }
   ],
   "attempts": [
@@ -1949,25 +1973,17 @@
       "url": null,
       "note": "Existing Spotify IDs are retained; no new Spotify lookups were made.",
       "checked_at": "2026-12-24T05:33:24.832778+00:00"
-    }
-  ],
-  "missing": [
-    {
-      "track": "Brilliant Corners",
-      "field": "lyricist_status",
-      "reason": "no lyricist credit found, but absence has not been confirmed"
     },
     {
-      "track": "Ba-lue Bolivar Ba-lues-are",
-      "field": "lyricist_status",
-      "reason": "no lyricist credit found, but absence has not been confirmed"
-    },
-    {
-      "track": "Bemsha Swing",
-      "field": "lyricist_status",
-      "reason": "no lyricist credit found, but absence has not been confirmed"
+      "source": "Spotify matching",
+      "field": "spotify_track_id",
+      "outcome": "not searched because Spotify identifiers are optional",
+      "url": null,
+      "note": "Existing Spotify IDs are retained; no new Spotify lookups were made.",
+      "checked_at": "2026-12-24T05:49:21.085258+00:00"
     }
   ],
+  "missing": [],
   "sources": {
     "musicbrainz_release": "2d997503-c56a-428b-91c0-24100de8e35e"
   },
@@ -1985,5 +2001,5 @@
     "wikipedia_source_url": "https://en.wikipedia.org/wiki/Brilliant_Corners"
   },
   "google_leads": [],
-  "publication_ready": false
+  "publication_ready": true
 }
