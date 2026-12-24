@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.rebuild_album import normalize_song_title, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after, spotify_stage_is_complete
+from scripts.rebuild_album import normalize_song_title, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after, spotify_stage_is_complete, spotify_album_id_for_release, spotify_matching_metadata_gaps, personnel_is_explicitly_uncredited
 
 
 class RebuildAlbumTests(unittest.TestCase):
