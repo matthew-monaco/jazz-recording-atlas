@@ -7,7 +7,8 @@
     "edition_history",
     "secondary_enrichment",
     "person_enrichment",
-    "research_complete"
+    "research_complete",
+    "spotify_matching"
   ],
   "stage": "research_complete",
   "report": {
@@ -555,7 +556,7 @@
         "isrcs": [
           "USBN29801032"
         ],
-        "spotify_track_id": null,
+        "spotify_track_id": "782py08Vd3JdBAP79X0FSz",
         "release_appearances": [
           {
             "title": "The Sidewinder",
@@ -754,6 +755,12 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "b1a75c9f-2ba0-48fb-8744-ae679d74ebb9"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/782py08Vd3JdBAP79X0FSz",
+            "locator": "release f2e6c9fa-32ac-4981-add6-fd219e816a9a, position 2"
           }
         ],
         "spotify_search": {
@@ -860,7 +867,7 @@
         "isrcs": [
           "USBN29801033"
         ],
-        "spotify_track_id": null,
+        "spotify_track_id": "00dDsLgxoPzhbPD3owDfwT",
         "release_appearances": [
           {
             "title": "The Sidewinder",
@@ -1069,6 +1076,12 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "786aa4a9-3208-4e61-a50c-28f0d7dd8363"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/00dDsLgxoPzhbPD3owDfwT",
+            "locator": "release f2e6c9fa-32ac-4981-add6-fd219e816a9a, position 3"
           }
         ],
         "spotify_search": {
@@ -1175,7 +1188,7 @@
         "isrcs": [
           "USBN29801034"
         ],
-        "spotify_track_id": null,
+        "spotify_track_id": "57abY9xX9SVdfjn0vydx0t",
         "release_appearances": [
           {
             "title": "The Sidewinder",
@@ -1374,6 +1387,12 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "07fb6f0c-ad8c-43a0-966e-02b3ea5abf94"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/57abY9xX9SVdfjn0vydx0t",
+            "locator": "release f2e6c9fa-32ac-4981-add6-fd219e816a9a, position 4"
           }
         ],
         "spotify_search": {
@@ -1480,7 +1499,7 @@
         "isrcs": [
           "USBN29801035"
         ],
-        "spotify_track_id": null,
+        "spotify_track_id": "4oLmztYOcw02rDTUe7dfNO",
         "release_appearances": [
           {
             "title": "The Sidewinder",
@@ -1679,6 +1698,12 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "0a1d9218-a80c-4861-a8d1-f28a98864b5a"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/4oLmztYOcw02rDTUe7dfNO",
+            "locator": "release f2e6c9fa-32ac-4981-add6-fd219e816a9a, position 5"
           }
         ],
         "spotify_search": {
@@ -1741,30 +1766,41 @@
         "url": "https://api.spotify.com/v1/search",
         "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=11373s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
         "checked_at": "2026-12-24T00:40:38.135930+00:00"
+      },
+      {
+        "source": "Spotify album embed",
+        "field": "spotify_track_id",
+        "outcome": "album embed retrieved",
+        "url": "https://open.spotify.com/album/1n1trPeeY9Q5H4eLbbHHRg",
+        "note": "6 embedded tracks from MusicBrainz release f2e6c9fa-32ac-4981-add6-fd219e816a9a",
+        "checked_at": "2026-12-24T00:42:51.142229+00:00"
+      },
+      {
+        "source": "MusicBrainz URL relationships",
+        "field": "spotify_track_id",
+        "outcome": "no Spotify album URL relationship",
+        "url": "https://musicbrainz.org/release/9215868b-5756-4ba7-b9e5-29302e1fe25e",
+        "note": null,
+        "checked_at": "2026-12-24T00:42:52.336656+00:00"
+      },
+      {
+        "source": "MusicBrainz URL relationships",
+        "field": "spotify_track_id",
+        "outcome": "no Spotify album URL relationship",
+        "url": "https://musicbrainz.org/release/4c52752f-b6df-4456-aac8-b63a15023390",
+        "note": null,
+        "checked_at": "2026-12-24T00:42:56.239292+00:00"
+      },
+      {
+        "source": "MusicBrainz URL relationships",
+        "field": "spotify_track_id",
+        "outcome": "no Spotify album URL relationship",
+        "url": "https://musicbrainz.org/release/6b09dbc1-b4be-4fb9-9996-886b32852a19",
+        "note": null,
+        "checked_at": "2026-12-24T00:43:00.178370+00:00"
       }
     ],
-    "missing": [
-      {
-        "track": "Totem Pole",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Gary’s Notebook",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Boy, What a Night",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Hocus-Pocus",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      }
-    ],
+    "missing": [],
     "sources": {
       "musicbrainz_release": "f2e6c9fa-32ac-4981-add6-fd219e816a9a"
     },
@@ -1782,8 +1818,8 @@
       "wikipedia_source_url": "https://en.wikipedia.org/wiki/The_Sidewinder"
     },
     "google_leads": [],
-    "publication_ready": false,
-    "research_finished": "2026-12-24T00:40:38.135981+00:00"
+    "publication_ready": true,
+    "research_finished": "2026-12-24T00:43:00.193548+00:00"
   },
-  "updated_at": "2026-12-24T00:40:38.142249+00:00"
+  "updated_at": "2026-12-24T00:43:00.197690+00:00"
 }
