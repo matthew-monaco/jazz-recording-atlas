@@ -150,12 +150,12 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
     key = norm(raw)
     # A Love Supreme appears under both "Part I: Acknowledgment" and
     # "A Love Supreme, Pt. I - Acknowledgement" across editions.
-    key = re.sub(r"^a love supreme pt (?:i|ii|iii|iv|1|2|3|4)\\s+", "", key)
-    key = re.sub(r"^part (?:i|ii|iii|iv|1|2|3|4)\\s+", "", key)
+    key = re.sub(r"^a love supreme pt (?:i|ii|iii|iv|1|2|3|4)\s+", "", key)
+    key = re.sub(r"^part (?:i|ii|iii|iv|1|2|3|4)\s+", "", key)
     key = re.sub(r"^introduction by andre francis$", "introduction", key)
-    key = re.sub(r"\\backnowledgement\\b", "acknowledgment", key)
+    key = re.sub(r"\backnowledgement\b", "acknowledgment", key)
     key = {"better get hit in your soul": "better git it in your soul"}.get(key, key)
-    key = re.sub(r"\\bcolours\\b", "colors", key)
+    key = re.sub(r"\bcolours\b", "colors", key)
     return key, variant
 
 def duration_compatible(a: int | None, b: int | None, tolerance_ms: int = 2000) -> bool:
