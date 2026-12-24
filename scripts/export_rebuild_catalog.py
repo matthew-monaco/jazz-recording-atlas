@@ -124,6 +124,10 @@ def validate_report(report: dict[str, Any]) -> list[str]:
     if report.get("release_history", {}).get("duplicate_candidates"):
         errors.append("unresolved duplicate recording candidates remain")
     album = report.get("album") or {}
+    if not text(album.get("title")):
+        errors.append("album is missing its title")
+    if not text(album.get("artist")):
+        errors.append("album is missing its artist")
     expected = album.get("expected_total_tracks")
     tracks = report.get("tracks") or []
     if expected is not None and len(tracks) != int(expected):
@@ -168,13 +172,20 @@ def validate_report(report: dict[str, Any]) -> list[str]:
             errors.append(f"{prefix}: missing personnel")
         for role in ("composer", "lyricist", "personnel"):
             people_value = track.get(role) or []
+            if isinstance(people_value, dict):
+                people_value = [people_value]
             if isinstance(people_value, list):
                 for person in people_value:
                     if not isinstance(person, dict):
+                        errors.append(f"{prefix}: invalid {role} person entry")
                         continue
                     person_name = text(person.get("name")).casefold()
-                    if person_name not in {"traditional", "anonymous", "unknown", "not found yet"} and not text(person.get("life_dates")):
+                    if not person_name:
+                        errors.append(f"{prefix}: missing person name for {role}")
+                    if person_name not in {"traditional", "anonymous"} and not text(person.get("life_dates")):
                         errors.append(f"{prefix}: missing life dates for {role} {person.get('name')}")
+                    if role == "personnel" and not instrument_names(person.get("instruments") or person.get("instrument")):
+                        errors.append(f"{prefix}: missing instrument for personnel {person.get('name')}")
         try:
             if int(track.get("duration_ms") or 0) <= 0:
                 errors.append(f"{prefix}: missing/invalid duration")
@@ -208,7 +219,7 @@ def normalize_recording(track: dict[str, Any]) -> dict[str, Any]:
         "personnelStatus": track.get("personnel_status") or None,
         "personnelNote": text(track.get("personnel_note")) or None,
         "recordingDate": text(track.get("recording_date")) or "not found yet",
-        "spotifyTrackId": text(track.get("spotify_track_id")),
+        "spotifyTrackId": text(track.get("spotify_track_id")) if SPOTIFY_ID_RE.fullmatch(text(track.get("spotify_track_id"))) else "",
         "releaseAppearances": appearance_list(track),
         "producer": track.get("producer") or track.get("producers") or [],
         "label": track.get("label") or track.get("labels") or [],
@@ -220,7 +231,7 @@ def normalize_recording(track: dict[str, Any]) -> dict[str, Any]:
 
 def merge_recording(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
     for field in ("title", "compositionKey", "variantLabel", "artist", "primaryReleaseTitle",
-                  "earliestReleaseYear", "primaryReleaseDate", "recordingDate", "spotifyTrackId", "composerStatus", "composerNote", "personnelStatus", "personnelNote"):
+                  "earliestReleaseYear", "primaryReleaseDate", "recordingDate", "spotifyTrackId", "composerStatus", "composerNote", "lyricistStatus", "personnelStatus", "personnelNote"):
         if not existing.get(field) and incoming.get(field):
             existing[field] = incoming[field]
     try:
