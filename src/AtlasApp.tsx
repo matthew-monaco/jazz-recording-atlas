@@ -97,9 +97,9 @@ function matchesFilter(recording: Recording, filter: Filter | null): boolean {
   }
 }
 function FilterLink({ label, kind, value, onFilter }: {
-  label: string; kind: Filter["kind"]; value: string; onFilter: (filter: Filter) => void;
+  label: string; kind: Filter["kind"]; value: string; onFilter: (filter: Filter) => void; className?: string;
 }) {
-  return <button className="atlas-filter-link" type="button" onClick={() => onFilter({ kind, value })}>{label}</button>;
+  return <button className={className ?? "atlas-filter-link"} type="button" onClick={() => onFilter({ kind, value })}>{label}</button>;
 }
 function formatDuration(durationMs: number): string {
   if (!Number.isFinite(durationMs) || durationMs <= 0) return "not found yet";
@@ -255,7 +255,7 @@ export default function AtlasApp() {
                       </div>
                       </div>
                       <div className="atlas-table-cell atlas-artist-album-cell">
-                        <FilterLink label={recording.artist} kind="artist" value={recording.artist} onFilter={setFilter} />, <em><FilterLink label={recording.primaryReleaseTitle} kind="primaryAlbum" value={recording.primaryReleaseTitle} onFilter={setFilter} /></em>
+                        <FilterLink label={recording.artist} kind="artist" value={recording.artist} onFilter={setFilter} />, <em><FilterLink className="atlas-filter-link atlas-album-title-link" label={recording.primaryReleaseTitle} kind="primaryAlbum" value={recording.primaryReleaseTitle} onFilter={setFilter} /></em>
                         <span className="atlas-release-year"> ({recording.earliestReleaseYear ? <FilterLink label={recording.earliestReleaseYear} kind="releaseYear" value={recording.earliestReleaseYear} onFilter={setFilter} /> : "year unknown"})</span>
                       </div>
                       <div className="atlas-table-cell atlas-duration-cell">
