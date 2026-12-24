@@ -14,7 +14,7 @@ def report(album_id="kind-of-blue",recording_id="rec-1",title="So What",bonus=Fa
             "artist":"Miles Davis","artist_credits":[{"name":"Miles Davis"}],
             "primary_release_title":"Kind of Blue","earliest_release_year":"1959",
             "primary_release_date":"1959-08-17","composer":[{"name":"Miles Davis","life_dates":"1926-1991"}],
-            "lyricist":[],"duration_ms":545000,
+            "lyricist":[],"lyricist_status":"instrumental","duration_ms":545000,
             "personnel":[{"name":"Miles Davis","life_dates":"1926-1991","instruments":["trumpet"]}],
             "recording_date":"1959-03-02","spotify_track_id":"1234567890123456789012",
             "is_bonus":bonus,"from_release_label":"from 2008 rerelease" if bonus else None,
@@ -64,6 +64,16 @@ class ExportRebuildCatalogTests(unittest.TestCase):
         self.assertTrue(any("Spotify ID" in x for x in validate_report(data)))
         data["publication_ready"]=False
         self.assertTrue(any("publication-ready" in x for x in validate_report(data)))
+    def test_unknown_lyricist_status_blocks_publication(self):
+        data=report()
+        data["tracks"][0]["lyricist_status"]="unknown"
+        self.assertTrue(any("lyricist status is unknown" in x for x in validate_report(data)))
+
+    def test_missing_spotify_does_not_block_publication(self):
+        data=report()
+        data["tracks"][0]["spotify_track_id"]=""
+        self.assertEqual(validate_report(data),[])
+
     def test_rejects_unknown_track_flags(self):
         data=report()
         data["tracks"][0]["flags"]=["not-a-real-flag"]
