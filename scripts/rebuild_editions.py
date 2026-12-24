@@ -263,7 +263,11 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
                     "release_appearances":[]})["release_appearances"].append(track_appearance)
                 continue
             # Alternate takes, intros, outtakes and genuinely new songs are distinct tracks.
-            track_artist=norm(row.get("artist") or "")
+            # MusicBrainz often omits a track-level artist credit when every
+            # track inherits the release artist. Use that release-level credit as
+            # the fallback; curated edition membership and album-family matching
+            # still constrain which new recordings can be attached.
+            track_artist=norm(row.get("artist") or credit_text(release.get("artist-credit")) or "")
             album_artist_norm=norm(album_artist)
             title_l=norm(row["title"])
             # Curated deluxe/live editions may include a separately credited
