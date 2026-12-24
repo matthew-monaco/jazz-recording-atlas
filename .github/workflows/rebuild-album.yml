@@ -29,8 +29,8 @@ permissions:
   actions: write
 
 concurrency:
-  # Give each dispatched queue item its own slot. A wedged prior run must not
-  # block the durable queue handoff from starting the next album.
+  # Serialize album research against the shared Spotify API and prevent duplicate
+  # concurrent queue items from racing to publish.
   group: clean-album-research
   cancel-in-progress: false
 
