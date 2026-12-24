@@ -132,6 +132,35 @@ class EditionHistoryTests(unittest.TestCase):
         self.assertEqual(len(result["bonus_track_candidates"][0]["release_appearances"]),2)
         self.assertEqual(result["duplicate_candidates"],[])
 
+    def test_curated_edition_keeps_alternate_takes_interleaved_with_original_programme(self):
+        titles=["My Foolish Heart","Waltz for Debby","Detour Ahead","My Romance","Some Other Time","Milestones"]
+        originals=[{"recording_mbid":f"original-{i}","title":title} for i,title in enumerate(titles)]
+        rows=[
+            track("original-0","My Foolish Heart",1,artist_name="Bill Evans Trio"),
+            track("original-1","Waltz for Debby (take 2)",2,artist_name="Bill Evans Trio"),
+            track("bonus-waltz","Waltz for Debby (take 1)",3,artist_name="Bill Evans Trio"),
+            track("original-2","Detour Ahead (take 2)",4,artist_name="Bill Evans Trio"),
+            track("bonus-detour","Detour Ahead (take 1)",5,artist_name="Bill Evans Trio"),
+            track("original-3","My Romance (take 1)",6,artist_name="Bill Evans Trio"),
+            track("bonus-romance","My Romance (take 2)",7,artist_name="Bill Evans Trio"),
+            track("original-4","Some Other Time",8,artist_name="Bill Evans Trio"),
+            track("original-5","Milestones",9,artist_name="Bill Evans Trio"),
+            track("bonus-porgy","I Loves You, Porgy",10,artist_name="Bill Evans Trio"),
+        ]
+        class WaltzForDebbyExpanded:
+            def get(self,path,params):
+                return {"release-count":1,"releases":[{
+                    "id":"expanded","title":"Waltz for Debby","date":"1990-01-01",
+                    "artist-credit":artist_credit("Bill Evans Trio"),
+                    "media":[{"tracks":rows}]
+                }]}
+        result=discover_release_history(WaltzForDebbyExpanded(),"group","original",originals,
+            "1962-06-25","Waltz for Debby","Bill Evans Trio",["expanded"])
+        self.assertEqual(
+            {x["recording_mbid"] for x in result["bonus_track_candidates"]},
+            {"bonus-waltz","bonus-detour","bonus-romance","bonus-porgy"},
+        )
+
     def test_earlier_independent_album_appearance_still_belongs_in_later_expanded_tracklist(self):
         titles=["So What","Freddie Freeloader","Blue in Green","All Blues","Flamenco Sketches"]
         originals=[{"recording_mbid":f"original-{i}","title":title} for i,title in enumerate(titles)]
