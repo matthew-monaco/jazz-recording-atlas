@@ -11,6 +11,22 @@ on:
       - "assets/**"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
+    inputs:
+      album_id:
+        description: "Album whose research result is being published"
+        required: false
+        type: string
+        default: ""
+      research_run_id:
+        description: "Research workflow run that produced the catalogue update"
+        required: false
+        type: string
+        default: ""
+      auto_advance:
+        description: "Continue to the next queued album after publication"
+        required: false
+        type: boolean
+        default: false
 permissions:
   actions: write
   contents: write
@@ -108,38 +124,31 @@ jobs:
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
       - name: Advance queue only after successful live deployment
-        if: github.event_name == 'workflow_dispatch' && steps.deployment.outcome == 'success' && steps.queue.outputs.paused != 'true'
+        if: github.event_name == 'workflow_dispatch' && steps.deployment.outcome == 'success' && steps.queue.outputs.paused != 'true' && inputs.album_id != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          ALBUM_ID: ${{ inputs.album_id }}
+          RESEARCH_RUN_ID: ${{ inputs.research_run_id }}
+          AUTO_ADVANCE: ${{ inputs.auto_advance }}
         run: |
           python - <<'PY'
           import json, os, subprocess, sys
           from pathlib import Path
 
-          marker_path = Path("data/rebuild/pending-publication.json")
-          if not marker_path.exists():
-              print("No pending publication marker; no queue advancement is needed.")
-              raise SystemExit(0)
-
-          marker = json.loads(marker_path.read_text(encoding="utf-8"))
-          # Consume only the start marker that belongs to this publication. A newer
-          # request committed while this run was active must remain untouched.
+          album_id = os.environ["ALBUM_ID"]
+          run_id = os.environ.get("RESEARCH_RUN_ID") or None
+          auto_advance = os.environ.get("AUTO_ADVANCE", "").lower() == "true"
           start_path = Path("data/rebuild/start.json")
           if start_path.exists():
               try:
                   start_marker = json.loads(start_path.read_text(encoding="utf-8"))
               except (OSError, ValueError, TypeError):
                   start_marker = {}
-              if start_marker.get("album_id") == marker.get("album_id"):
+              if start_marker.get("album_id") == album_id:
                   start_path.unlink()
-          dispatch_path = Path("data/rebuild/dispatch.json")
-          dispatch = json.loads(dispatch_path.read_text(encoding="utf-8")) if dispatch_path.exists() else {}
-          # The research run's marker is authoritative. A stale dispatch file
-          # must never override an explicit manual "do not advance" request.
-          should_advance = bool(marker.get("publish_to_site")) and bool(marker.get("auto_advance"))
-          if should_advance:
+          if auto_advance:
               subprocess.run(
-                  [sys.executable, "scripts/advance_rebuild_queue.py", "--album-id", marker["album_id"]],
+                  [sys.executable, "scripts/advance_rebuild_queue.py", "--album-id", album_id],
                   check=True,
               )
           else:
@@ -147,11 +156,18 @@ jobs:
           state_path = Path("data/rebuild/state.json")
           if state_path.exists():
               state = json.loads(state_path.read_text(encoding="utf-8"))
-              state["last_successful_album"] = marker["album_id"]
-              state["last_successful_research_run_id"] = marker.get("research_run_id")
+              state["last_successful_album"] = album_id
+              if run_id:
+                  state["last_successful_research_run_id"] = int(run_id)
               state_path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
-
-          marker_path.unlink()
+          marker_path = Path("data/rebuild/pending-publication.json")
+          if marker_path.exists():
+              try:
+                  marker = json.loads(marker_path.read_text(encoding="utf-8"))
+              except (OSError, ValueError, TypeError):
+                  marker = {}
+              if marker.get("album_id") == album_id:
+                  marker_path.unlink()
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -163,11 +179,11 @@ jobs:
             git rebase origin/main
             if git push origin "HEAD:main"; then
               NEXT_ALBUM_ID="$(python -c 'import json; from pathlib import Path; p=Path("data/rebuild/dispatch.json"); print(json.loads(p.read_text())["album_id"] if p.exists() else "")')"
-              if [ -n "$NEXT_ALBUM_ID" ]; then
+              if [ "$AUTO_ADVANCE" = "true" ] && [ -n "$NEXT_ALBUM_ID" ]; then
                 gh workflow run rebuild-album.yml --ref main -f album_id="$NEXT_ALBUM_ID" -f auto_advance=true -f publish_to_site=true
                 echo "Explicitly dispatched next album after publication: $NEXT_ALBUM_ID"
               else
-                echo "No configured next album; queue remains stopped."
+                echo "Automatic advance disabled or no configured next album; queue remains stopped."
               fi
               exit 0
             fi
@@ -176,17 +192,13 @@ jobs:
           echo "Could not commit queue advancement after live deployment."
           exit 1
       - name: Preserve failed publication evidence and dispatch the next queued album
-        if: github.event_name == 'workflow_dispatch' && failure() && steps.queue.outputs.paused != 'true'
+        if: github.event_name == 'workflow_dispatch' && failure() && steps.queue.outputs.paused != 'true' && inputs.album_id != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          ALBUM_ID: ${{ inputs.album_id }}
+          RESEARCH_RUN_ID: ${{ inputs.research_run_id }}
+          AUTO_ADVANCE: ${{ inputs.auto_advance }}
         run: |
-          if [ ! -f data/rebuild/pending-publication.json ]; then
-            echo "No pending album publication marker; no rebuild queue handoff is needed."
-            exit 0
-          fi
-          RESEARCH_RUN_ID="$(python -c 'import json; print(json.load(open("data/rebuild/pending-publication.json"))["research_run_id"])')"
-          ALBUM_ID="$(python -c 'import json; print(json.load(open("data/rebuild/pending-publication.json"))["album_id"])')"
-          AUTO_ADVANCE="$(python -c 'import json; print(str(bool(json.load(open("data/rebuild/pending-publication.json")).get("auto_advance"))).lower())')"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
