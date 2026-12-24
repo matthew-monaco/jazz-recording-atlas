@@ -1,0 +1,40 @@
+name: Schedule latest MusicBrainz snapshot ingestion
+
+on:
+  schedule:
+    - cron: "0 20 * * 3,6"
+
+permissions:
+  actions: write
+  administration: read
+
+concurrency:
+  group: musicbrainz-snapshot-scheduler
+  cancel-in-progress: false
+
+jobs:
+  dispatch-if-large-runner-online:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch ingestion only when the persistent runner is online
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          runners="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/$REPOSITORY/actions/runners?per_page=100")"
+          if ! jq -e '[.runners[] | select(.status == "online") | select(any(.labels[]; .name == "musicbrainz-large-disk"))] | length > 0' <<< "$runners" >/dev/null; then
+            echo "No online musicbrainz-large-disk runner; skipping this schedule without queuing a blocked job."
+            exit 0
+          fi
+          curl --fail --silent --show-error --request POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/$REPOSITORY/actions/workflows/musicbrainz-full-snapshot-ingestion.yml/dispatches" \
+            --data '{"ref":"main"}'
+          echo "Dispatched latest MusicBrainz snapshot ingestion."
