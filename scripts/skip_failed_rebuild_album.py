@@ -79,7 +79,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--research-run-id", type=int, required=True)
     parser.add_argument("--album-id", help="Album id from the failed run's original dispatch snapshot")
-    parser.add_argument("--failure-stage", choices=("research", "publication"), default="research")
+    parser.add_argument("--failure-stage", choices=("research", "validation", "publication"), default="research")
     args = parser.parse_args()
 
     base = Path("data/rebuild")
