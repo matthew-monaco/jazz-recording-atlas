@@ -1,0 +1,51 @@
+name: MusicBrainz full snapshot ingestion (large-disk runner)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: musicbrainz-full-snapshot-ingestion
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: [self-hosted, linux, x64, musicbrainz-large-disk]
+    timeout-minutes: 360
+    env:
+      MUSICBRAINZ_DATA_ROOT: /mnt/jazz-recording-atlas/data/raw/musicbrainz
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Verify large-disk runner prerequisites
+        run: |
+          set -euo pipefail
+          for command in curl tar xz zstd; do command -v "$command"; done
+          mkdir -p "$MUSICBRAINZ_DATA_ROOT"
+          free_gib="$(df -BG "$MUSICBRAINZ_DATA_ROOT" | awk 'NR==2 {gsub(/G/, "", $4); print $4}')"
+          echo "Free space: ${free_gib} GiB"
+          if [ "$free_gib" -lt 400 ]; then
+            echo "At least 400 GiB free is required on the persistent volume."
+            exit 1
+          fi
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Download and verify official snapshots
+        run: python scripts/download_musicbrainz_snapshots.py --root "$MUSICBRAINZ_DATA_ROOT"
+      - name: Run preflight and album-first ingestion
+        run: python scripts/run_musicbrainz_snapshot_pipeline.py --root "$MUSICBRAINZ_DATA_ROOT"
+      - name: Upload compact ingestion summary
+        if: always() && hashFiles('/mnt/jazz-recording-atlas/data/raw/musicbrainz/run-summary.json') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: musicbrainz-ingestion-summary-${{ github.run_id }}
+          path: |
+            /mnt/jazz-recording-atlas/data/raw/musicbrainz/run-summary.json
+            /mnt/jazz-recording-atlas/data/raw/musicbrainz/preflight-report.json
+            /mnt/jazz-recording-atlas/data/raw/musicbrainz/work/ingestion-manifest.json
+          if-no-files-found: warn
+          retention-days: 30
