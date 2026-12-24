@@ -1231,8 +1231,12 @@ def apply_credit_overrides(album, report):
         add_people(track,"personnel",personnel_recording_overrides.get(track.get("recording_mbid")),personnel_source,personnel_url)
         add_people(track,"composer",composer_overrides.get(key), "Curated composer credits", album.get("composer_source_url"))
         add_people(track,"lyricist",lyricist_overrides.get(key), "Curated lyricist credits", album.get("lyricist_source_url"))
+        instrument_map={
+            norm(name):values
+            for name,values in personnel_instrument_overrides.get(key,{}).items()
+        }
         for person in track.get("personnel",[]):
-            instruments=personnel_instrument_overrides.get(key,{}).get(norm(person.get("name","")))
+            instruments=instrument_map.get(norm(person.get("name","")))
             if instruments:
                 person["instruments"]=list(instruments)
                 missing[:] = [item for item in missing if not (
