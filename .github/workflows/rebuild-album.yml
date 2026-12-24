@@ -29,9 +29,9 @@ permissions:
   actions: write
 
 concurrency:
-  # Spotify applies limits across the developer app/account. Serialize album
-  # research so concurrent jobs cannot create a burst against the shared API.
-  group: clean-album-research
+  # Give each dispatched queue item its own slot. A wedged prior run must not
+  # block the durable queue handoff from starting the next album.
+  group: clean-album-research-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
