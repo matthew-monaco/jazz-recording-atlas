@@ -3866,9 +3866,78 @@
       "url": "https://api.spotify.com/v1/search",
       "note": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.spotify.com/v1/search?q=album%3A%22Mingus+Ah+Um%22+artist%3A%22Charles+Mingus%22&type=album&limit=10",
       "checked_at": "2026-12-23T23:52:28.742295+00:00"
+    },
+    {
+      "source": "MusicBrainz URL relationships",
+      "field": "spotify_track_id",
+      "outcome": "no Spotify album URL relationship",
+      "url": "https://musicbrainz.org/release/f9754b8f-15ae-45bf-9cc4-603e925fee04",
+      "note": null,
+      "checked_at": "2026-12-24T00:29:25.369360+00:00"
+    },
+    {
+      "source": "MusicBrainz URL relationships",
+      "field": "spotify_track_id",
+      "outcome": "no Spotify album URL relationship",
+      "url": "https://musicbrainz.org/release/96c5cc73-798b-49d8-9708-51fcaf81931a",
+      "note": null,
+      "checked_at": "2026-12-24T00:29:26.836237+00:00"
+    },
+    {
+      "source": "Spotify Web API album lookup",
+      "field": "spotify_track_id",
+      "outcome": "rate_limited",
+      "url": "https://api.spotify.com/v1/search",
+      "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=12044s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
+      "checked_at": "2026-12-24T00:29:27.060127+00:00"
     }
   ],
   "missing": [
+    {
+      "track": "Better Git It in Your Soul",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Goodbye Pork Pie Hat",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Boogie Stop Shuffle",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Self-Portrait in Three Colors",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Open Letter to Duke",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Bird Calls",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Fables of Faubus",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Pussy Cat Dues",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
+    {
+      "track": "Jelly Roll",
+      "field": "spotify_track_id",
+      "reason": "not found in the album-level Spotify lookup"
+    },
     {
       "track": "Better Git It in Your Soul",
       "field": "spotify_track_id",
@@ -3978,5 +4047,5 @@
   },
   "google_leads": [],
   "publication_ready": false,
-  "research_finished": "2026-12-24T00:23:42.593560+00:00"
+  "research_finished": "2026-12-24T00:29:27.060225+00:00"
 }
