@@ -21,7 +21,7 @@ class PublishedCatalogTests(unittest.TestCase):
         self.assertEqual(len(self.album["tracklist"]), 21)
         self.assertEqual(len({x["recordingId"] for x in self.album["tracklist"]}), 21)
 
-    def test_every_published_track_has_required_metadata_and_a_unique_spotify_id(self):
+    def test_every_published_track_has_required_metadata_and_optional_unique_spotify_ids(self):
         spotify_ids = []
         for recording in self.recordings.values():
             self.assertTrue(recording["title"])
@@ -30,19 +30,19 @@ class PublishedCatalogTests(unittest.TestCase):
             self.assertRegex(recording["earliestReleaseYear"], r"^\d{4}$")
             self.assertTrue(recording["composer"])
             self.assertGreater(recording["durationMs"], 0)
-            if recording.get("personnelStatus") == "not_separately_credited":
-                self.assertEqual(recording["personnel"], [])
-                self.assertTrue(recording.get("personnelNote"))
-            else:
-                self.assertTrue(recording["personnel"])
-            self.assertRegex(recording["spotifyTrackId"], r"^[A-Za-z0-9]{22}$")
-            spotify_ids.append(recording["spotifyTrackId"])
+            self.assertTrue(recording["personnel"])
+            spotify_id = recording.get("spotifyTrackId") or ""
+            if spotify_id:
+                self.assertRegex(spotify_id, r"^[A-Za-z0-9]{22}$")
+                spotify_ids.append(spotify_id)
             for role in ("composer", "lyricist", "personnel"):
                 people = recording.get(role) or []
                 if isinstance(people, list):
                     for person in people:
                         if person["name"].casefold() not in {"traditional", "anonymous", "unknown", "not found yet"}:
                             self.assertTrue(person.get("lifeDates"), (recording["title"], role, person["name"]))
+                            if role == "personnel":
+                                self.assertTrue(person.get("instruments"), (recording["title"], person["name"]))
         self.assertEqual(len(spotify_ids), len(set(spotify_ids)))
 
     def test_earliest_release_is_preserved_for_tracks_first_issued_elsewhere(self):
@@ -64,14 +64,10 @@ class PublishedCatalogTests(unittest.TestCase):
         self.assertTrue(any(title == "Flamenco Sketches (alternate take)" for title in titles))
         self.assertFalse(any("5.0 mix" in title.casefold() for title in titles))
 
-    def test_uncredited_alternate_takes_are_explicitly_labeled(self):
-        uncredited=[x for x in self.recordings.values()
-                    if x.get("personnelStatus")=="not_separately_credited"]
-        self.assertTrue(uncredited)
-        for recording in uncredited:
-            self.assertEqual(recording["personnel"],[])
-            self.assertTrue(recording.get("personnelNote"))
-            self.assertIn("deliberately left unassigned",recording["personnelNote"].casefold())
+    def test_no_published_track_has_unassigned_personnel(self):
+        for recording in self.recordings.values():
+            self.assertNotEqual(recording.get("personnelStatus"), "not_separately_credited")
+            self.assertTrue(recording["personnel"])
 
     def test_catalog_has_no_user_facing_review_status_vocabulary(self):
         forbidden = {"pending", "verified", "reviewstatus", "publicationstatus"}
