@@ -62,3 +62,23 @@ The validator checks file presence/non-emptiness, required CSV headers, duplicat
 The final `album-families-tracklist-audited.jsonl` adds edition-by-edition diagnostics. For every medium it compares MusicBrainz's reported track count with the number of supplied track records and checks missing, duplicate, and out-of-range numeric positions. Unknown expected counts and absent media are explicit statuses.
 
 A consistent count and position sequence is only a source-data consistency signal. It is not proof that a historical original pressing's tracklist is correct, nor that the album is complete for publication. The output therefore always retains `requires_human_historical_tracklist_verification`; it never marks an album publishable based on numbering alone. Tracklist diagnostics do not merge bonus tracks into the original edition.
+
+To bind the expensive run to that exact validated file set, pass the generated report to the orchestrator:
+
+    python scripts/run_musicbrainz_dump_ingestion.py \
+      --canonical-metadata /data/canonical_musicbrainz_data.csv.zst \
+      --canonical-release-map /data/canonical_release_redirect.csv.zst \
+      --canonical-recording-map /data/canonical_recording_redirect.csv.zst \
+      --release-jsonl /data/mbdump/release \
+      --entity-input release-group=/data/mbdump/release-group \
+      --entity-input work=/data/mbdump/work \
+      --entity-input artist=/data/mbdump/artist \
+      --entity-input instrument=/data/mbdump/instrument \
+      --entity-input label=/data/mbdump/label \
+      --postgres-release-csv /data/musicbrainz-release-export.csv \
+      --postgres-track-csv /data/musicbrainz-release-track-export.csv \
+      --snapshot-label musicbrainz-2026-12-24 \
+      --preflight-report data/staging/musicbrainz-preflight.json \
+      --work-dir data/staging/musicbrainz-2026-12-24
+
+When a preflight report is supplied, the orchestrator checks the complete source-name set and every SHA-256 value before starting. A changed file, omitted source, added source, or mismatched snapshot label stops the run before any ingestion stage begins.
