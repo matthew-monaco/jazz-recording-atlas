@@ -34,7 +34,7 @@ def audit_edition(edition):
  known_expected=all(x["reported_track_count"] is not None for x in media_results)
  return {"media":media_results,"reported_track_count_total":sum(x["reported_track_count"] for x in media_results if x["reported_track_count"] is not None) if known_expected else None,
   "observed_track_count_total":sum(x["observed_track_count"] for x in media_results),
-  "status":"source_count_and_positions_consistent" if media_results and not issues else ("expected_count_unknown" if not known_expected else "tracklist_anomalies"),
+  "status":"no_media_records" if not media_results else ("source_count_and_positions_consistent" if not issues else ("expected_count_unknown" if not known_expected else "tracklist_anomalies")),
   "issues":issues,"publication_status":"requires_human_historical_tracklist_verification"}
 
 def run(input_path:Path,output_path:Path):
