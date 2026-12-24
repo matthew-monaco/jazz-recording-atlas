@@ -58,6 +58,39 @@ def artist_similarity(target: list[str], candidate: list[dict[str, Any]]) -> flo
     return sum(scores) / len(scores)
 
 
+def spotify_search_all(
+    session: requests.Session, query: str, headers: dict[str, str], *,
+    max_results: int = 200,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Page search results and flag incomplete windows instead of guessing uniqueness."""
+    items, offset, total, truncated = [], 0, None, False
+    while offset < max_results:
+        response = spotify_get(
+            session, f"{API}/search", headers,
+            {"q": query, "type": "track", "limit": 50, "offset": offset},
+        )
+        result = response.json().get("tracks", {}) or {}
+        page = result.get("items", []) or []
+        has_next = bool(result.get("next"))
+        items.extend(page)
+        if result.get("total") is not None:
+            total = int(result["total"])
+        offset += len(page)
+        if not page:
+            truncated = has_next or (total is not None and offset < total)
+            break
+        if total is not None and offset >= total:
+            break
+        if not has_next and total is None:
+            break
+        if offset >= max_results:
+            truncated = True
+            break
+    if total is not None and len(items) < total:
+        truncated = True
+    return items, {"total": total, "retrieved": len(items), "truncated": truncated}
+
+
 def score_track(recording: dict[str, Any], candidate: dict[str, Any]) -> float:
     title_score = similarity(recording["title"], candidate.get("name", ""))
     artist_score = artist_similarity(recording.get("artists", []), candidate.get("artists", []))
@@ -297,13 +330,14 @@ def match_one(
     attempted = []
     best_review = None
     for tier, request_query in tiers:
-        response = spotify_get(
-            session, f"{API}/search", headers,
-            {"q": request_query, "type": "track", "limit": 50},
-        )
-        items = response.json().get("tracks", {}).get("items", [])
-        attempted.append({"tier": tier, "query": request_query, "results": len(items)})
+        items, page_info = spotify_search_all(session, request_query, headers)
+        attempted.append({"tier": tier, "query": request_query, **page_info})
         time.sleep(pause)
+        if page_info["truncated"]:
+            return {
+                "status": "needs_review", "matchedAt": now, "query": request_query,
+                "notes": "Spotify search result window was truncated; no unique recording ID assigned.",
+            }
         if not items:
             continue
 
