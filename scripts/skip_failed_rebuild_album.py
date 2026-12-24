@@ -117,6 +117,14 @@ def main() -> None:
     state, next_dispatch = skip_failed_album(queue, state, album_id, args.research_run_id)
     if not was_completed:
         (base / "state.json").write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+        start_path = base / "start.json"
+        if start_path.exists():
+            try:
+                start_marker = json.loads(start_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError, TypeError):
+                start_marker = {}
+            if start_marker.get("album_id") == album_id:
+                start_path.unlink()
         if args.failure_stage == "publication":
             pending_path = base / "pending-publication.json"
             if pending_path.exists():
