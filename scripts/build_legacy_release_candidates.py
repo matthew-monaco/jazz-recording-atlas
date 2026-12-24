@@ -175,8 +175,13 @@ def build(shards: list[Path], minimum_tracks: int = 3) -> dict[str, Any]:
                 gaps.extend({"disc": disc, "position": n} for n in range(min(positions), max(positions) + 1) if n not in positions)
         missing_tracks = len(gaps)
         coverage = "incomplete" if missing_tracks else "unknown"
+        # Keep the review unit album-first: every observed recording, its credits,
+        # position, and its own missing requirements travel inside the album record.
+        for track in tracks:
+            track["missing_requirements"] = missing_for_track(track)
         candidates.append({
             "id": album["id"], "title": album["title"], "artist": artist,
+            "review_unit": "album",
             "source_type": "legacy_musicbrainz_release_candidate",
             "candidate_type": "release_edition_not_verified_release_group",
             "track_count": len(tracks),
@@ -191,6 +196,12 @@ def build(shards: list[Path], minimum_tracks: int = 3) -> dict[str, Any]:
             "publishable_by_metadata": False,
             "missing_field_counts": dict(sorted({field: sum(1 for item in missing if item["field"] == field) for field in {item["field"] for item in missing}}.items())),
             "missing": missing,
+            "tracks": sorted(tracks, key=lambda track: (
+                int(track.get("disc_number") or 1) if str(track.get("disc_number") or "1").isdigit() else 1,
+                int(track.get("track_number") or 0) if str(track.get("track_number") or "0").isdigit() else 0,
+                track.get("title", "").casefold(),
+                track.get("recording_mbid", ""),
+            )),
             "candidate_release_dates": dates,
             "candidate_release_year": min((d[:4] for d in dates if len(d) >= 4), default=""),
             "original_release_year_status": "unverified_candidate_dates_only" if dates else "missing",
