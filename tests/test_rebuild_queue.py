@@ -46,6 +46,30 @@ class RebuildQueueAutomationTests(unittest.TestCase):
         state={"next_album_index":4,"completed":["kind-of-blue","time-out","blue-train","giant-steps"]}
         self.assertTrue(resolve_request(self.queue,state)["skip"])
 
+    def test_stale_push_dispatch_skips_failed_album_and_uses_next_pending(self):
+        state={"next_album_index":2,"completed":["kind-of-blue","time-out"],
+               "failed":["blue-train"],"retry_queue":[]}
+        result=resolve_request(self.queue,state,
+            {"album_id":"blue-train","publish_to_site":True,"auto_advance":True},
+            event_name="push")
+        self.assertEqual(result["album_id"],"giant-steps")
+        self.assertFalse(result["skip"])
+
+    def test_stale_push_dispatch_skips_completed_album(self):
+        state={"next_album_index":1,"completed":["kind-of-blue","time-out"],"failed":[]}
+        result=resolve_request(self.queue,state,
+            {"album_id":"kind-of-blue","publish_to_site":True,"auto_advance":True},
+            event_name="push")
+        self.assertTrue(result["skip"])
+
+    def test_manual_dispatch_can_explicitly_retry_failed_album(self):
+        state={"next_album_index":2,"completed":["kind-of-blue","time-out"],
+               "failed":["blue-train"],"retry_queue":[]}
+        result=resolve_request(self.queue,state,
+            event_name="workflow_dispatch",inputs={"album_id":"blue-train"})
+        self.assertEqual(result["album_id"],"blue-train")
+        self.assertFalse(result["skip"])
+
     def test_unconfigured_album_is_rejected_before_research(self):
         queue={"albums":[{"id":"giant-steps","musicbrainz_release_group_id":None,"musicbrainz_release_id":None,"expected_original_tracks":7}]}
         with self.assertRaisesRegex(ValueError, "not configured"):
