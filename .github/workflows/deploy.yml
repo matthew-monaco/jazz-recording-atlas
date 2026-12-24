@@ -10,6 +10,7 @@ on:
     types: [completed]
     branches: [main]
 permissions:
+  actions: write
   contents: write
   pages: write
   id-token: write
@@ -177,6 +178,41 @@ jobs:
           done
           echo "Could not commit failed-album handoff after five attempts."
           exit 1
+      - name: Resolve next album handoff
+        id: handoff
+        if: github.event_name == 'workflow_run'
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          state_path = Path("data/rebuild/state.json")
+          dispatch_path = Path("data/rebuild/dispatch.json")
+          state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
+          dispatch = json.loads(dispatch_path.read_text(encoding="utf-8")) if dispatch_path.exists() else {}
+          album_id = str(dispatch.get("album_id", "")).strip()
+          enabled = bool(album_id and not state.get("queue_paused")
+                         and dispatch.get("publish_to_site") and dispatch.get("auto_advance"))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"dispatch={'true' if enabled else 'false'}\\n")
+              output.write(f"album_id={album_id}\\n")
+          if enabled:
+              print(f"Ready to immediately dispatch next album: {album_id}")
+          elif state.get("queue_paused"):
+              print("Queue is paused; no next album will be dispatched.")
+          else:
+              print("No eligible next dispatch is recorded; queue is complete, blocked, or manual-only.")
+          PY
+      - name: Immediately dispatch the next album
+        if: steps.handoff.outputs.dispatch == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALBUM_ID: ${{ steps.handoff.outputs.album_id }}
+        run: |
+          gh workflow run rebuild-album.yml --ref main \\
+            -f album_id="$ALBUM_ID" \\
+            -f publish_to_site=true \\
+            -f auto_advance=true
+          echo "Dispatched next album immediately: $ALBUM_ID"
       - name: Preserve current site until first catalog refresh
         if: steps.catalog.outputs.has_catalog != 'true'
         run: echo "No committed catalog yet; skipping Pages deployment so the currently published site remains available."
