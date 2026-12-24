@@ -63,7 +63,13 @@ def download(url: str, destination: Path, expected_sha256: str | None = None) ->
     run(["curl", "--fail", "--location", "--retry", "10", "--retry-all-errors",
          "--continue-at", "-", "--output", str(partial), url])
     if expected_sha256:
-        verify(partial, expected_sha256)
+        try:
+            verify(partial, expected_sha256)
+        except RuntimeError:
+            # A full-length but corrupt partial cannot be repaired by HTTP range resume.
+            # Remove it so the next run starts a clean transfer rather than repeating failure.
+            partial.unlink(missing_ok=True)
+            raise
     partial.replace(destination)
 
 
