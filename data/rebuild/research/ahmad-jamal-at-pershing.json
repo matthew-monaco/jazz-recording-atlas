@@ -20,7 +20,36 @@
       "https://musicbrainz.org/release-group/0a8e97fd-457c-30bc-938a-2fba79cb04e7",
       "https://musicbrainz.org/release/0008f765-032b-46cd-ab69-2220edab1837",
       "https://ahmadjamal.com/discography-"
-    ]
+    ],
+    "composer_source_url": "https://musicbrainz.org/release/0008f765-032b-46cd-ab69-2220edab1837",
+    "composer_overrides": {
+      "(Put Another Nickel in) Music Music Music": [
+        {
+          "name": "Bernie Baum",
+          "mbid": "e4134e99-ea11-4c4b-a9fe-274eb2663aa4",
+          "wikidata_id": "Q4894335",
+          "birth_year": 1929,
+          "death_year": 1993,
+          "life_dates": "1929-1993",
+          "life_dates_source": "Wikidata",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q4894335"
+        },
+        {
+          "name": "Stephan Weiss",
+          "mbid": "484ae6fe-b113-49d5-844e-9f9c4b039593",
+          "wikidata_id": "Q23645760",
+          "birth_year": 1899,
+          "death_year": 1984,
+          "life_dates": "1899-1984",
+          "life_dates_source": "Wikidata",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q23645760"
+        }
+      ]
+    },
+    "lyricist_status_source_url": "https://musicbrainz.org/release/0008f765-032b-46cd-ab69-2220edab1837",
+    "lyricist_status_overrides": {
+      "Woody’n You": "instrumental"
+    }
   },
   "musicbrainz_release_id": "0008f765-032b-46cd-ab69-2220edab1837",
   "original_release": {
@@ -826,7 +855,30 @@
       "primary_release_id": "0008f765-032b-46cd-ab69-2220edab1837",
       "earliest_release_year": "1958",
       "recording_date": "not found yet",
-      "composer": [],
+      "composer": [
+        {
+          "name": "Bernie Baum",
+          "mbid": "e4134e99-ea11-4c4b-a9fe-274eb2663aa4",
+          "wikidata_id": "Q4894335",
+          "birth_year": 1929,
+          "death_year": 1993,
+          "life_dates": "1929-1993",
+          "life_dates_source": "Wikidata",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q4894335",
+          "source": "Curated composer credits"
+        },
+        {
+          "name": "Stephan Weiss",
+          "mbid": "484ae6fe-b113-49d5-844e-9f9c4b039593",
+          "wikidata_id": "Q23645760",
+          "birth_year": 1899,
+          "death_year": 1984,
+          "life_dates": "1899-1984",
+          "life_dates_source": "Wikidata",
+          "life_dates_source_url": "https://www.wikidata.org/wiki/Q23645760",
+          "source": "Curated composer credits"
+        }
+      ],
       "lyricist": [
         {
           "name": "Bernie Baum",
@@ -1068,6 +1120,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "49500d8e-99e0-4418-915e-9256efa8904c"
+        },
+        {
+          "field": "composer",
+          "source": "Curated composer credits",
+          "url": "https://musicbrainz.org/release/0008f765-032b-46cd-ab69-2220edab1837",
+          "locator": "source-backed album-specific credit override"
         }
       ],
       "personnel_status": "credited",
@@ -1837,6 +1895,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "2fb44ca7-1833-4f7e-be93-2370276a8c9a"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://musicbrainz.org/release/0008f765-032b-46cd-ab69-2220edab1837",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
       "personnel_status": "credited",
@@ -1845,7 +1909,7 @@
         "status": "not_run",
         "reason": "Spotify IDs are optional for Atlas publication."
       },
-      "lyricist_status": "unknown"
+      "lyricist_status": "instrumental"
     },
     {
       "title": "What’s New",
@@ -2152,20 +2216,25 @@
       "url": null,
       "note": "Existing Spotify IDs are retained; no new Spotify lookups were made.",
       "checked_at": "2026-12-24T05:53:17.180748+00:00"
-    }
-  ],
-  "missing": [
-    {
-      "track": "(Put Another Nickel in) Music Music Music",
-      "field": "composer",
-      "reason": "not found after source waterfall"
     },
     {
-      "track": "Woody’n You",
-      "field": "lyricist_status",
-      "reason": "no lyricist credit found, but absence has not been confirmed"
+      "source": "Curated composer credits",
+      "field": "composer",
+      "outcome": "filled missing track credits",
+      "url": "https://musicbrainz.org/release/0008f765-032b-46cd-ab69-2220edab1837",
+      "note": "Bernie Baum, Stephan Weiss",
+      "checked_at": "2026-12-24T05:59:50.884050+00:00"
+    },
+    {
+      "source": "Spotify matching",
+      "field": "spotify_track_id",
+      "outcome": "not searched because Spotify identifiers are optional",
+      "url": null,
+      "note": "Existing Spotify IDs are retained; no new Spotify lookups were made.",
+      "checked_at": "2026-12-24T05:59:50.891806+00:00"
     }
   ],
+  "missing": [],
   "sources": {
     "musicbrainz_release": "0008f765-032b-46cd-ab69-2220edab1837"
   },
@@ -2190,5 +2259,5 @@
       "results": []
     }
   ],
-  "publication_ready": false
+  "publication_ready": true
 }
