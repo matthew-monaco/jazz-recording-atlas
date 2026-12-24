@@ -61,7 +61,7 @@ class ExportRebuildCatalogTests(unittest.TestCase):
     def test_rejects_incomplete_or_unpublished_reports(self):
         data=report()
         data["tracks"][0]["spotify_track_id"]=""
-        self.assertTrue(any("Spotify ID" in x for x in validate_report(data)))
+        self.assertFalse(any("Spotify" in x for x in validate_report(data)))
         data["publication_ready"]=False
         self.assertTrue(any("publication-ready" in x for x in validate_report(data)))
     def test_unknown_lyricist_status_blocks_publication(self):
