@@ -163,13 +163,8 @@ def validate_report(report: dict[str, Any]) -> list[str]:
         if (not composer or composer == "not found yet") and not explicitly_not_composed:
             errors.append(f"{prefix}: missing composer")
         personnel = track.get("personnel")
-        variant=str(track.get("variant") or "").casefold()
-        explicitly_uncredited=(track.get("is_bonus")
-            and track.get("personnel_status")=="not_separately_credited"
-            and (variant in {"alternate take","undubbed version","breakdown","false start"}
-                 or variant.startswith(("take ","vocal overdub"))))
-        if (not personnel or personnel == "not found yet") and not explicitly_uncredited:
-            errors.append(f"{prefix}: missing personnel")
+        if not personnel or personnel == "not found yet":
+            errors.append(f"{prefix}: missing track-specific personnel")
         for role in ("composer", "lyricist", "personnel"):
             people_value = track.get(role) or []
             if isinstance(people_value, dict):
