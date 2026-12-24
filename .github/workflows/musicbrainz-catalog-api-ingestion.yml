@@ -50,7 +50,8 @@ jobs:
       - name: Compile catalog API ingester
         run: python -m py_compile scripts/ingest_musicbrainz_catalog_api.py
       - name: Test API ingestion and resume behavior
-        run: python -m unittest discover -s tests -p 'test_musicbrainz_catalog_api.py' -v
+        run: |
+          python -m unittest discover -s tests -p 'test_musicbrainz_catalog_api.py' -v
           python -m unittest discover -s tests -p 'test_musicbrainz_jazz_album_discovery.py' -v
       - name: Discover the next batch of jazz-tagged album candidates
         run: |
