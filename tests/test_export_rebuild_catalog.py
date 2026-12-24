@@ -102,6 +102,22 @@ class ExportRebuildCatalogTests(unittest.TestCase):
         self.assertEqual(recording["personnelStatus"],"not_separately_credited")
         self.assertIn("no lineup inferred",recording["personnelNote"])
 
+    def test_spoken_introduction_exports_explicit_no_composer_note(self):
+        data=report()
+        track=data["tracks"][0]
+        track.update({
+            "is_bonus":True,"variant":"spoken introduction",
+            "from_release_label":"2002 Deluxe Edition","first_appearance_year":"2002",
+            "composer":[],"composer_status":"not_a_composition",
+            "composer_note":"Spoken introduction, not a musical composition; no composer is assigned.",
+            "personnel":[{"name":"André Francis","instruments":["spoken introduction"]}],
+        })
+        self.assertEqual(validate_report(data),[])
+        recording=build_catalog([data])["recordings"][0]
+        self.assertEqual(recording["composer"],[])
+        self.assertEqual(recording["composerStatus"],"not_a_composition")
+        self.assertIn("not a musical composition",recording["composerNote"])
+
     def test_rejects_people_without_life_dates(self):
         data=report()
         data["tracks"][0]["personnel"][0]["life_dates"]=None
