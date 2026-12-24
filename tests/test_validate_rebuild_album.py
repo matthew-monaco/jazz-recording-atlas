@@ -48,7 +48,7 @@ class ValidateUncreditedAlternatePersonnelTests(unittest.TestCase):
             composer=[],composer_status="not_a_composition",
             composer_note="Spoken introduction, not a musical composition; no composer is assigned.",
             lyricist_status="not_applicable",
-            personnel=[{"name":"André Francis","instruments":["spoken introduction"]}],
+            personnel=[{"name":"André Francis","life_dates":"1925-2019","instruments":["spoken introduction"]}],
             personnel_status=None,personnel_note=None,
         )
         self.assertEqual(validate(sample_report(track)),[])
