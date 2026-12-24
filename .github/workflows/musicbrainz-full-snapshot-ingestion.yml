@@ -2,6 +2,10 @@ name: MusicBrainz full snapshot ingestion (large-disk runner)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/musicbrainz-full-snapshot-ingestion.yml"
 
 permissions:
   contents: read
