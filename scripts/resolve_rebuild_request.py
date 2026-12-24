@@ -28,10 +28,13 @@ def next_pending_album(queue: dict[str, Any], state: dict[str, Any]) -> str | No
     while index < len(albums) and albums[index].get("id") in completed: index += 1
     return albums[index].get("id") if index < len(albums) else None
 
-def resolve_request(queue, state, dispatch=None, event_name="push", inputs=None):
+def resolve_request(queue, state, dispatch=None, event_name="push", inputs=None,
+                    pending_publication=None):
     inputs = inputs or {}
     ids = {str(a.get("id")) for a in queue.get("albums", []) if a.get("id")}
-    if state.get("queue_paused"):
+    if state.get("queue_paused") or (pending_publication or {}).get("album_id"):
+        # A researched album must finish its live deployment before another
+        # request can start or overwrite the single pending-publication marker.
         return {"album_id":"", "publish_to_site":False, "auto_advance":False, "skip":True}
     if event_name == "workflow_run":
         # Legacy workflow_run-triggered jobs may already be queued behind a stale lock.
@@ -66,10 +69,12 @@ def main():
     state = json.loads(Path("data/rebuild/state.json").read_text(encoding="utf-8"))
     path = Path("data/rebuild/dispatch.json")
     dispatch = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    pending_path = Path("data/rebuild/pending-publication.json")
+    pending = json.loads(pending_path.read_text(encoding="utf-8")) if pending_path.exists() else None
     result = resolve_request(queue, state, dispatch, os.environ.get("GITHUB_EVENT_NAME","push"), {
         "album_id":os.environ.get("INPUT_ALBUM_ID",""),
         "publish_to_site":os.environ.get("INPUT_PUBLISH_TO_SITE","true"),
-        "auto_advance":os.environ.get("INPUT_AUTO_ADVANCE","false")})
+        "auto_advance":os.environ.get("INPUT_AUTO_ADVANCE","false")}, pending)
     lines = [f"{k}={str(v).lower() if isinstance(v,bool) else v}" for k,v in result.items()]
     output = os.environ.get("GITHUB_OUTPUT")
     if output:
