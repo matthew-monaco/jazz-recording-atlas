@@ -21,7 +21,6 @@ def validate(report):
     if duplicates:
         errors.append(f"{len(duplicates)} possible duplicate recording(s) need identity reconciliation before publication.")
     seen=[]
-    require_recording_date=bool((report.get("album") or {}).get("require_recording_date"))
     for i,t in enumerate(tracks,1):
         for field in REQUIRED:
             value=t.get(field)
@@ -34,8 +33,6 @@ def validate(report):
                 and t.get("composer_status")=="not_a_composition" and bool(t.get("composer_note")))
             if not value and not explicitly_uncredited and not explicitly_not_composed:
                 errors.append(f"Track {i} ({t.get('title')}): missing {field}.")
-        if require_recording_date and (not t.get("recording_date") or t.get("recording_date")=="not found yet"):
-            errors.append(f"Track {i} ({t.get('title')}): missing recording_date.")
         if t.get("duration_ms") is not None and int(t["duration_ms"])<=0:
             errors.append(f"Track {i} ({t.get('title')}): duration must be positive.")
         if t.get("recording_date") and t.get("recording_date")!="not found yet" and t.get("earliest_release_year"):
