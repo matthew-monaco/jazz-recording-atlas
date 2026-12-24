@@ -118,10 +118,24 @@ def bulk_rank(path: Path) -> list[dict[str, Any]]:
     return ranked
 
 
+def legacy_rank(path: Path) -> list[dict[str, Any]]:
+    payload = load_json(path)
+    candidates = payload.get("candidates", []) if isinstance(payload, dict) else []
+    ranked = []
+    for candidate in candidates:
+        ranked.append({
+            **candidate,
+            "source_type": "legacy_musicbrainz_release_candidate",
+            "publishable_by_metadata": False,
+        })
+    return ranked
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reports-dir", type=Path, default=Path("data/rebuild/research"))
     parser.add_argument("--bulk-candidates", type=Path)
+    parser.add_argument("--legacy-candidates", type=Path)
     parser.add_argument("--queue", type=Path, default=Path("data/rebuild/queue.json"))
     parser.add_argument("--output", type=Path, default=Path("data/rebuild/album-priority-ranking.json"))
     args = parser.parse_args()
@@ -129,6 +143,8 @@ def main() -> int:
     ranked = [report_rank(path) for path in sorted(args.reports_dir.glob("*.json"))]
     if args.bulk_candidates and args.bulk_candidates.exists():
         ranked.extend(bulk_rank(args.bulk_candidates))
+    if args.legacy_candidates and args.legacy_candidates.exists():
+        ranked.extend(legacy_rank(args.legacy_candidates))
     # Complete track coverage outranks unknown coverage; known short tracklists
     # rank last. Within a coverage tier, metadata gaps determine the priority.
     coverage_order = {"complete": 0, "minimum_met": 1, "unknown": 2, "incomplete": 3}
@@ -158,12 +174,13 @@ def main() -> int:
         "publication_policy": "Whole album only. Spotify ID and recording date are optional. Lyricist absence must be explicitly confirmed. Composer, performer and applicable lyricist life dates are required. Personnel must be evidenced at track level.",
         "ranking_method": "Verified full track coverage first, then original-program minimum met, then unknown coverage, then known incomplete tracklists (fewest missing tracks first within that group). Within each coverage tier: ascending exact count of missing individual metadata requirements, then descending completion percentage, then deterministic title/id.",
         "candidate_count": len(ranked),
+        "candidate_counts_by_source": {source: sum(1 for item in ranked if item.get("source_type") == source) for source in sorted({item.get("source_type", "unknown") for item in ranked})},
         "queue_target_count": len(queue_items),
         "unassessed_queue_target_count": len(unassessed),
         "ranked_album_candidates": ranked,
         "unassessed_queue_targets": unassessed,
         "missing_requirement_tiers": tiers,
-        "scope_note": "Only reports and optional bulk candidate file present at run time are ranked. Track coverage is complete only when expected_total_tracks is met. Meeting expected_original_tracks alone is minimum_met, not proof of a complete expanded edition. Bulk candidates without a verified expected track count remain coverage-unknown. Queue entries without evidence reports are not assigned speculative completeness scores.",
+        "scope_note": "Research reports, optional bulk MusicBrainz candidates, and optional legacy release candidates present at run time are ranked. Track coverage is complete only when expected_total_tracks is met. Meeting expected_original_tracks alone is minimum_met, not proof of a complete expanded edition. Bulk candidates without a verified expected track count remain coverage-unknown. Queue entries without evidence reports are not assigned speculative completeness scores.",
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
