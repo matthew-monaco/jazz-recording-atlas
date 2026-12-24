@@ -667,6 +667,14 @@ def spotify_album_id(release: dict[str, Any]) -> str | None:
     return None
 
 
+def spotify_album_id_for_release(release: dict[str, Any], album: dict[str, Any],
+                               release_id: str, seed_release_id: str) -> str | None:
+    """Prefer pinned Spotify IDs over incidental MusicBrainz URL relationships."""
+    if release_id == seed_release_id:
+        return album.get("spotify_album_id") or spotify_album_id(release)
+    return (album.get("edition_spotify_album_ids") or {}).get(release_id) or spotify_album_id(release)
+
+
 def fetch_spotify_album(album_id: str) -> list[dict[str, Any]]:
     url = f"https://open.spotify.com/embed/album/{album_id}?utm_source=generator&theme=0"
     response = requests.get(url, headers={
@@ -1187,7 +1195,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                 try:
                     print(f"[stage:spotify_matching] Checking MusicBrainz release embed {release_id}",flush=True)
                     release_obj=release if release_id==release.get("id") else mb.release(release_id)
-                    album_spotify_id=spotify_album_id(release_obj) or (album.get("spotify_album_id") if release_id==release.get("id") else None) or (album.get("edition_spotify_album_ids") or {}).get(release_id)
+                    album_spotify_id=spotify_album_id_for_release(release_obj,album,release_id,release.get("id"))
                     if not album_spotify_id:
                         report["attempts"].append(source_record("MusicBrainz URL relationships","spotify_track_id","no Spotify album URL relationship",f"https://musicbrainz.org/release/{release_id}"))
                         continue
