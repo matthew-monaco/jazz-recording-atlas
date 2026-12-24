@@ -170,3 +170,23 @@
   .atlas-track-number{min-width:0;margin-right:.28em}
   .atlas-inline-play{padding:3px 6px;font-size:9px}
 }
+
+
+/* Compact inline playback and place metadata disclosure alongside the
+   final personnel line instead of below the track. */
+.atlas-inline-play{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:0!important;height:19px!important;min-height:19px!important;
+  padding:1px 5px!important;margin:0 0 0 3px!important;border:0!important;border-radius:4px!important;
+  font-size:8px!important;line-height:1!important;gap:3px!important;vertical-align:middle;
+}
+.atlas-inline-play span{font-size:7px!important;line-height:1}
+.atlas-personnel-more-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:12px}
+.atlas-personnel-more-row>.atlas-personnel-groups{min-width:0}
+.atlas-personnel-more-row>.atlas-more{position:relative;right:auto;bottom:auto;align-self:end;margin:0 0 1px;white-space:nowrap}
+.atlas-personnel-more-row>.atlas-more[open]{position:absolute;right:10px;bottom:7px;width:min(680px,calc(100% - 20px));margin:0}
+.atlas-track{padding-bottom:9px}
+@media(max-width:560px){
+  .atlas-inline-play{height:18px!important;min-height:18px!important;padding:1px 4px!important;font-size:7.5px!important}
+  .atlas-personnel-more-row{column-gap:7px}
+}
