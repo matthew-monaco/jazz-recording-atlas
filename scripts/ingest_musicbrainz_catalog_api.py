@@ -131,6 +131,7 @@ def run(manifest_dir: Path, output_dir: Path, limit: int = 0, request_interval: 
     releases_dir.mkdir(parents=True, exist_ok=True)
     index = []
     fetched = reused = 0
+    failures = []
     last_request = 0.0
 
     for number, seed in enumerate(seeds, 1):
@@ -145,16 +146,26 @@ def run(manifest_dir: Path, output_dir: Path, limit: int = 0, request_interval: 
             wait = request_interval - (time.monotonic() - last_request)
             if last_request and wait > 0:
                 time.sleep(wait)
-            raw = fetch_release(mbid)
-            last_request = time.monotonic()
             try:
+                raw = fetch_release(mbid)
+                last_request = time.monotonic()
                 payload = json.loads(raw)
-            except json.JSONDecodeError as exc:
-                raise RuntimeError(f"MusicBrainz returned invalid JSON for {mbid}") from exc
-            if payload.get("id") != mbid:
-                raise RuntimeError(f"MusicBrainz response ID mismatch for {mbid}")
-            if not isinstance(payload.get("media"), list):
-                raise RuntimeError(f"MusicBrainz response has no media/tracklist for {mbid}")
+                if payload.get("id") != mbid:
+                    raise RuntimeError(f"MusicBrainz response ID mismatch for {mbid}")
+                if not isinstance(payload.get("media"), list):
+                    raise RuntimeError(f"MusicBrainz response has no media/tracklist for {mbid}")
+            except Exception as exc:
+                failure = {
+                    "release_mbid": mbid,
+                    "album_title": seed.get("album_title"),
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "failed_at": datetime.now(timezone.utc).isoformat(),
+                    "retry_policy": "retry on a later collection cycle; continue with remaining releases",
+                }
+                failures.append(failure)
+                index.append({**seed, "fetch_state": "failed_skipped", "failure": failure})
+                print(f"[{number}/{len(seeds)}] FAILED/SKIPPED: {seed.get('album_title')} ({mbid}): {failure['error']}", flush=True)
+                continue
             digest = sha256_bytes(raw)
             temporary = target.with_suffix(".json.partial")
             temporary.write_bytes(raw)
@@ -192,6 +203,8 @@ def run(manifest_dir: Path, output_dir: Path, limit: int = 0, request_interval: 
         "seed_release_count": len(seeds),
         "fetched_count": fetched,
         "reused_count": reused,
+        "failed_skipped_count": len(failures),
+        "failures": failures,
         "release_count": len(index),
         "releases": index,
         "scope_note": "This is a curated release subset, not a complete MusicBrainz database dump.",
@@ -207,7 +220,8 @@ def run(manifest_dir: Path, output_dir: Path, limit: int = 0, request_interval: 
         "release_count": len(index),
         "fetched_count": fetched,
         "reused_count": reused,
-        "total_tracks_observed": sum(item["observed_track_count"] for item in index),
+        "failed_skipped_count": len(failures),
+        "total_tracks_observed": sum(item.get("observed_track_count", 0) for item in index),
         "output_bytes": sum(p.stat().st_size for p in releases_dir.glob("*.json")),
     }
 
