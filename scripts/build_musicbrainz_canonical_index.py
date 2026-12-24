@@ -97,11 +97,6 @@ def build(metadata: Path, release_map: Path, recording_map: Path, db_path: Path,
         con.commit()
         # Build indexes after the bulk load, then atomically swap staged tables into place.
         con.executescript("""
-        CREATE INDEX idx_canonical_metadata_stage_recording ON canonical_metadata_stage(recording_mbid);
-        CREATE INDEX idx_canonical_metadata_stage_release ON canonical_metadata_stage(release_mbid);
-        CREATE INDEX idx_canonical_metadata_stage_lookup ON canonical_metadata_stage(combined_lookup);
-        CREATE INDEX idx_canonical_release_stage_group ON canonical_release_stage(release_group_mbid);
-        CREATE INDEX idx_canonical_recording_stage_target ON canonical_recording_stage(canonical_recording_mbid);
         BEGIN IMMEDIATE;
         DROP TABLE IF EXISTS canonical_metadata_old;
         DROP TABLE IF EXISTS canonical_release_old;
@@ -115,6 +110,11 @@ def build(metadata: Path, release_map: Path, recording_map: Path, db_path: Path,
         DROP TABLE canonical_metadata_old;
         DROP TABLE canonical_release_old;
         DROP TABLE canonical_recording_old;
+        CREATE INDEX idx_canonical_metadata_recording ON canonical_metadata(recording_mbid);
+        CREATE INDEX idx_canonical_metadata_release ON canonical_metadata(release_mbid);
+        CREATE INDEX idx_canonical_metadata_lookup ON canonical_metadata(combined_lookup);
+        CREATE INDEX idx_canonical_release_group ON canonical_release_redirect(release_group_mbid);
+        CREATE INDEX idx_canonical_recording_target ON canonical_recording_redirect(canonical_recording_mbid);
         COMMIT;
         """)
         return {"rows_loaded":counts,"database":str(db_path),"source_sha256":{
