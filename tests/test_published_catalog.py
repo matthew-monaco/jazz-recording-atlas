@@ -56,6 +56,29 @@ class PublishedCatalogTests(unittest.TestCase):
         self.assertEqual(len(album["tracklist"]), 8)
         self.assertTrue(all(not x["isBonus"] for x in album["tracklist"]))
 
+    def test_sidewinder_uses_1964_original_programme_and_one_later_bonus_take(self):
+        album = next(x for x in self.catalog["albums"] if x["id"] == "the-sidewinder")
+        self.assertEqual(album["originalReleaseYear"], "1964")
+        self.assertEqual(album["originalTrackCount"], 5)
+        self.assertEqual(len(album["tracklist"]), 6)
+        self.assertTrue(all(not x["isBonus"] for x in album["tracklist"][:5]))
+        self.assertTrue(album["tracklist"][5]["isBonus"])
+
+    def test_brilliant_corners_uses_1957_original_five_track_programme(self):
+        album = next(x for x in self.catalog["albums"] if x["id"] == "thelonious-monk-brilliant-corners")
+        self.assertEqual(album["originalReleaseYear"], "1957")
+        self.assertEqual(album["originalTrackCount"], 5)
+        self.assertEqual(len(album["tracklist"]), 5)
+        self.assertTrue(all(not x["isBonus"] for x in album["tracklist"]))
+
+    def test_waltz_for_debby_uses_1962_original_and_four_later_bonus_tracks(self):
+        album = next(x for x in self.catalog["albums"] if x["id"] == "waltz-for-debby")
+        self.assertEqual(album["originalReleaseYear"], "1962")
+        self.assertEqual(album["originalTrackCount"], 6)
+        self.assertEqual(len(album["tracklist"]), 10)
+        self.assertTrue(all(not x["isBonus"] for x in album["tracklist"][:6]))
+        self.assertTrue(all(x["isBonus"] for x in album["tracklist"][6:]))
+
     def test_birth_of_the_cool_uses_1957_original_programme_and_later_bonus_tracks(self):
         album = next(x for x in self.catalog["albums"] if x["id"] == "miles-davis-birth-of-the-cool")
         self.assertEqual(album["title"], "Birth of the Cool")
