@@ -1,0 +1,75 @@
+name: MusicBrainz curated catalog API ingestion
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Maximum releases to fetch (0 means all curated seeds)"
+        required: false
+        default: "0"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/ingest_musicbrainz_catalog_api.py"
+      - "tests/test_musicbrainz_catalog_api.py"
+      - ".github/workflows/musicbrainz-catalog-api-ingestion.yml"
+      - "data/album-pipeline/batch-*.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: musicbrainz-curated-catalog-api-ingestion
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Verify available disk and seed count
+        run: |
+          set -euo pipefail
+          df -h .
+          python - <<'PY'
+          from pathlib import Path
+          from scripts.ingest_musicbrainz_catalog_api import load_seeds
+          seeds = load_seeds(Path("data/album-pipeline"))
+          print(f"Curated unique MusicBrainz releases: {len(seeds)}")
+          if not seeds:
+              raise SystemExit("No valid MusicBrainz release IDs found in curated batch manifests")
+          PY
+      - name: Test API ingestion and resume behavior
+        run: python -m unittest tests.test_musicbrainz_catalog_api -v
+      - name: Fetch curated MusicBrainz release records
+        env:
+          RELEASE_LIMIT: ${{ github.event.inputs.limit || '0' }}
+        run: |
+          set -euo pipefail
+          python scripts/ingest_musicbrainz_catalog_api.py --limit "$RELEASE_LIMIT"
+      - name: Commit fetched catalog data to GitHub
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/musicbrainz-catalog/
+          if git diff --cached --quiet; then
+            echo "No new MusicBrainz catalog data to commit."
+          else
+            git commit -m "Ingest curated MusicBrainz release records"
+            git push origin HEAD:main
+          fi
+      - name: Upload ingestion manifest
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: musicbrainz-curated-catalog-${{ github.run_id }}
+          path: data/musicbrainz-catalog/manifest.json
+          if-no-files-found: warn
+          retention-days: 30
