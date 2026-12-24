@@ -162,8 +162,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
-            if [ "$RESEARCH_CONCLUSION" = "success" ]; then FAILURE_STAGE=publication; else FAILURE_STAGE=research; fi
-            python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID" --failure-stage "$FAILURE_STAGE"
+            python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID" --failure-stage publication
             git add -A data/rebuild/
             git diff --cached --quiet && exit 0
             git commit -m "Pause queue after failed album publication"
