@@ -19,10 +19,11 @@
   "last_successful_research_run_id": 51475826301,
   "last_failed_album": "mingus-ah-um",
   "last_failed_research_run_id": 51478550095,
-  "queue_paused": false,
+  "queue_paused": true,
   "retry_queue": [
     "the-sidewinder",
     "a-love-supreme"
   ],
-  "consecutive_failures": 1
+  "consecutive_failures": 0,
+  "pause_reason": "Pause after the failed Mingus run auto-dispatched Sidewinder; repair handoff so retries advance only after successful publication."
 }
