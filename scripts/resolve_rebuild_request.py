@@ -19,13 +19,14 @@ def album_is_configured(album: dict[str, Any]) -> bool:
 def next_pending_album(queue: dict[str, Any], state: dict[str, Any]) -> str | None:
     albums = queue.get("albums", []) or []
     completed = set(state.get("completed", []) or [])
+    failed = set(state.get("failed", []) or [])
     ids = {str(album.get("id")) for album in albums if album.get("id")}
     # Explicit recovery queue takes priority over untouched albums.
     for album_id in state.get("retry_queue", []) or []:
         if album_id in ids and album_id not in completed:
             return album_id
     index = max(0, int(state.get("next_album_index", 0) or 0))
-    while index < len(albums) and albums[index].get("id") in completed: index += 1
+    while index < len(albums) and (albums[index].get("id") in completed or albums[index].get("id") in failed): index += 1
     return albums[index].get("id") if index < len(albums) else None
 
 def resolve_request(queue, state, dispatch=None, event_name="push", inputs=None,
