@@ -32,7 +32,7 @@ The cache is a performance optimization, not a source of truth. Keep each work d
 
 ## Album-family review output
 
-The final review artifact is now `album-families-review.jsonl`: one JSON object per exact MusicBrainz release-group ID. Each family contains its release editions, with the original disc and track structures retained inside each edition. A release without a release-group ID remains a singleton family keyed by its release MBID. Title/artist similarity is not used to merge families.
+The intermediate family artifact is `album-families-review.jsonl`; the orchestrator's final review artifact is `album-families-tracklist-audited.jsonl`: one JSON object per exact MusicBrainz release-group ID. Each family contains its release editions, with the original disc and track structures retained inside each edition. A release without a release-group ID remains a singleton family keyed by its release MBID. Title/artist similarity is not used to merge families.
 
 The optional PostgreSQL parity audit remains at the release-edition level, before family assembly, so each edition can be reconciled independently. The family output then nests those audited edition records. A canonical representative release is exposed only as a candidate when all editions agree on one candidate ID; it is never used to replace edition IDs or collapse tracklists.
 
