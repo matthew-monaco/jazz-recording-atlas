@@ -1628,6 +1628,44 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                     "https://open.spotify.com/search/",
                     f"{type(exc).__name__}: {exc}"))
 
+        # Tier 5: optional cross-catalogue ISRC/MBID resolvers. These providers
+        # can return Spotify IDs even while Spotify's own API is quota-limited.
+        # Their IDs are accepted only after the adapter verifies title, artist,
+        # ISRC (when present), and duration; MBID-only links remain review leads.
+        unresolved_external = [t for t in report["tracks"] if not t.get("spotify_track_id")]
+        if unresolved_external and not spotify_identity_gaps:
+            try:
+                from scripts.spotify_external_match import external_spotify_candidates
+                for track in unresolved_external:
+                    diagnostics = external_spotify_candidates(track)
+                    track["spotify_external_matches"] = diagnostics
+                    for result in diagnostics:
+                        outcome = result.get("status", "unknown")
+                        report["attempts"].append(source_record(
+                            f"Spotify cross-catalogue {result.get('provider', 'provider')}",
+                            "spotify_track_id", outcome,
+                            "https://api.sonovault.now/v1/tracks/links"
+                            if result.get("provider") == "sonovault"
+                            else "https://api.musicfetch.io/isrc",
+                            json.dumps(result, ensure_ascii=False)))
+                        candidate_id = result.get("spotify_track_id")
+                        if candidate_id and SPOTIFY_ID_RE.fullmatch(str(candidate_id)):
+                            track["spotify_track_id"] = candidate_id
+                            track.setdefault("sources", []).append({
+                                "field": "spotify_track_id",
+                                "source": f"Verified {result.get('provider')} cross-catalogue match",
+                                "url": f"https://open.spotify.com/track/{candidate_id}",
+                                "locator": result.get("lookup", {}).get("identity_reason", "Provider identity verified"),
+                            })
+                            break
+                    if checkpoint:
+                        checkpoint.save(report, "spotify_matching", people_cache)
+            except Exception as exc:
+                report["attempts"].append(source_record(
+                    "Spotify cross-catalogue providers", "spotify_track_id", "unavailable",
+                    "https://api.sonovault.now/v1/tracks/links",
+                    f"{type(exc).__name__}: {exc}"))
+
         if not spotify_identity_gaps:
             for override in album.get("spotify_track_id_overrides",[]):
                 track=next((x for x in report["tracks"] if x.get("recording_mbid")==override.get("recording_mbid")),None)
