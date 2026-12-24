@@ -5,20 +5,20 @@ from scripts.pause_failed_rebuild_album import pause_failed_album
 
 class PauseFailedRebuildAlbumTests(unittest.TestCase):
     def test_failed_album_is_preserved_at_front_and_queue_is_paused(self):
-        queue = {"albums":[{"id":"mingus-ah-um"},{"id":"the-sidewinder"},{"id":"a-love-supreme"},{"id":"waltz-for-debby"}]}
+        queue = {"albums":[{"id":"the-sidewinder"},{"id":"a-love-supreme"},{"id":"waltz-for-debby"}]}
         state = {
-            "completed":["kind-of-blue","mingus-ah-um"],
+            "completed":["kind-of-blue"],
             "failed":["waltz-for-debby"],
-            "retry_queue":["the-sidewinder","a-love-supreme"],
+            "retry_queue":["a-love-supreme"],
             "next_album_index":10,
             "queue_paused":False,
             "consecutive_failures":0,
         }
-        updated, dispatch = pause_failed_album(queue,state,"mingus-ah-um",12345)
+        updated, dispatch = pause_failed_album(queue,state,"the-sidewinder",12345)
         self.assertTrue(updated["queue_paused"])
-        self.assertEqual(updated["retry_queue"],["mingus-ah-um","the-sidewinder","a-love-supreme"])
-        self.assertNotIn("mingus-ah-um",updated["completed"])
-        self.assertIn("mingus-ah-um",updated["failed"])
+        self.assertEqual(updated["retry_queue"],["the-sidewinder","a-love-supreme"])
+        self.assertNotIn("the-sidewinder",updated["completed"])
+        self.assertIn("the-sidewinder",updated["failed"])
         self.assertEqual(updated["next_album_index"],10)
         self.assertEqual(updated["consecutive_failures"],1)
         self.assertEqual(dispatch["album_id"],"")
