@@ -71,6 +71,7 @@ def run(root: Path) -> dict:
         "tracks_enriched": manifest["enrichment"]["tracks_enriched"],
         "tracks_with_work_candidates": manifest["enrichment"]["tracks_with_work_candidates"],
         "tracks_with_direct_personnel_relationships": manifest["enrichment"]["tracks_with_direct_personnel_relationships"],
+        "track_instrument_attribute_matches": manifest["enrichment"]["instrument_attribute_matches"],
         "album_family_count": manifest["album_families"].get("album_families"),
         "tracklist_audit": manifest["tracklist_audit"],
         "publication": "not_published_human_verification_required",
