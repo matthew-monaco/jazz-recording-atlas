@@ -6,14 +6,15 @@
     "musicbrainz_release_group_id": "48ec720b-2fc2-35dd-8130-5b186c4abcbc",
     "musicbrainz_release_id": "f9754b8f-15ae-45bf-9cc4-603e925fee04",
     "expected_original_tracks": 9,
-    "notes": "Original 1959 Columbia stereo CS 8171 programme; nine original tracks. Distinguish later editions with three bonus tracks and alternate material. Use the verified Spotify embed for the 1959 studio album; first nine tracks are the original programme, followed by later additions.",
+    "notes": "Original 1959 Columbia stereo CS 8171 programme; nine original tracks. Distinguish later editions with three bonus tracks and alternate material. Use the verified Spotify embed for the 1959 studio album; first nine tracks are the original programme, followed by later additions. Use the Spotify listing whose first nine track durations match the original LP edits; avoid the longer unedited reissue versions.",
     "source_urls": [
       "https://musicbrainz.org/release-group/48ec720b-2fc2-35dd-8130-5b186c4abcbc",
       "https://musicbrainz.org/release/f9754b8f-15ae-45bf-9cc4-603e925fee04",
-      "https://open.spotify.com/album/7pojWP7x9uEFSJgw765khA"
+      "https://open.spotify.com/album/7pojWP7x9uEFSJgw765khA",
+      "https://open.spotify.com/album/4Z8nWz3dGybOP7lhMZpcOo"
     ],
     "wikipedia_url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
-    "spotify_album_id": "7pojWP7x9uEFSJgw765khA"
+    "spotify_album_id": "4Z8nWz3dGybOP7lhMZpcOo"
   },
   "musicbrainz_release_id": "f9754b8f-15ae-45bf-9cc4-603e925fee04",
   "original_release": {
@@ -23,7 +24,7 @@
     "artist": "Charles Mingus",
     "release_group_id": "48ec720b-2fc2-35dd-8130-5b186c4abcbc"
   },
-  "research_started": "2026-12-24T00:31:38.441781+00:00",
+  "research_started": "2026-12-24T00:33:45.118631+00:00",
   "tracks": [
     {
       "title": "Better Git It in Your Soul",
@@ -149,7 +150,7 @@
         "USSM15900027",
         "USSM15900735"
       ],
-      "spotify_track_id": "16nJl8NnriCJxraco5Zssm",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -504,14 +505,13 @@
           "source": "Wikipedia track-indexed recording note",
           "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
           "locator": "track 1"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/16nJl8NnriCJxraco5Zssm",
-          "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 1"
         }
-      ]
+      ],
+      "spotify_search": {
+        "strategy": "hierarchical",
+        "status": "not_run",
+        "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
+      }
     },
     {
       "title": "Goodbye Pork Pie Hat",
@@ -611,7 +611,7 @@
       "isrcs": [
         "USSM15900021"
       ],
-      "spotify_track_id": "3PJMsxg6rz9FOo6xNiASXz",
+      "spotify_track_id": "5eKnpzuUKdgjAKqEpWtbwD",
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -1000,7 +1000,7 @@
         {
           "field": "spotify_track_id",
           "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/3PJMsxg6rz9FOo6xNiASXz",
+          "url": "https://open.spotify.com/track/5eKnpzuUKdgjAKqEpWtbwD",
           "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 2"
         }
       ]
@@ -1125,7 +1125,7 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": null,
+      "spotify_track_id": "4FGv56aPO9C1rcPDdvNz8l",
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -1410,13 +1410,14 @@
           "source": "Wikipedia track-indexed recording note",
           "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
           "locator": "track 3"
+        },
+        {
+          "field": "spotify_track_id",
+          "source": "Spotify album embed",
+          "url": "https://open.spotify.com/track/4FGv56aPO9C1rcPDdvNz8l",
+          "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 3"
         }
-      ],
-      "spotify_search": {
-        "strategy": "hierarchical",
-        "status": "not_run",
-        "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-      }
+      ]
     },
     {
       "title": "Self-Portrait in Three Colors",
@@ -1541,7 +1542,7 @@
         "USSM15900029",
         "USSM15900732"
       ],
-      "spotify_track_id": "38C8v33eis3fa4hLf0dl8Z",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -1836,14 +1837,13 @@
           "source": "Wikipedia track-indexed recording note",
           "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
           "locator": "track 4"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/38C8v33eis3fa4hLf0dl8Z",
-          "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 4"
         }
-      ]
+      ],
+      "spotify_search": {
+        "strategy": "hierarchical",
+        "status": "not_run",
+        "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
+      }
     },
     {
       "title": "Open Letter to Duke",
@@ -1965,7 +1965,7 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": "2wHIDNvfYyZWPpMqX3fDE4",
+      "spotify_track_id": "2gFBaR1YsD54R0jpwSNzcs",
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -2230,7 +2230,7 @@
         {
           "field": "spotify_track_id",
           "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/2wHIDNvfYyZWPpMqX3fDE4",
+          "url": "https://open.spotify.com/track/2gFBaR1YsD54R0jpwSNzcs",
           "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 5"
         }
       ]
@@ -2343,7 +2343,7 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": null,
+      "spotify_track_id": "0DIQNz84XpsUaDE0z1z1eP",
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -2610,13 +2610,14 @@
           "source": "Wikipedia track-indexed recording note",
           "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
           "locator": "track 6"
+        },
+        {
+          "field": "spotify_track_id",
+          "source": "Spotify album embed",
+          "url": "https://open.spotify.com/track/0DIQNz84XpsUaDE0z1z1eP",
+          "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 6"
         }
-      ],
-      "spotify_search": {
-        "strategy": "hierarchical",
-        "status": "not_run",
-        "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-      }
+      ]
     },
     {
       "title": "Fables of Faubus",
@@ -2741,7 +2742,7 @@
         "USSM15900028",
         "USSM15900729"
       ],
-      "spotify_track_id": "5RWzKLxXVzkJQ702yWfp1w",
+      "spotify_track_id": "7DoBL69h4MBOiq5bRvMBzp",
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -3040,7 +3041,7 @@
         {
           "field": "spotify_track_id",
           "source": "Spotify album embed",
-          "url": "https://open.spotify.com/track/5RWzKLxXVzkJQ702yWfp1w",
+          "url": "https://open.spotify.com/track/7DoBL69h4MBOiq5bRvMBzp",
           "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 7"
         }
       ]
@@ -3165,7 +3166,7 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": null,
+      "spotify_track_id": "0WXNk1DvDdPJFFGZLMRtX5",
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -3426,13 +3427,14 @@
           "source": "Wikipedia track-indexed recording note",
           "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
           "locator": "track 8"
+        },
+        {
+          "field": "spotify_track_id",
+          "source": "Spotify album embed",
+          "url": "https://open.spotify.com/track/0WXNk1DvDdPJFFGZLMRtX5",
+          "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 8"
         }
-      ],
-      "spotify_search": {
-        "strategy": "hierarchical",
-        "status": "not_run",
-        "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-      }
+      ]
     },
     {
       "title": "Jelly Roll",
@@ -3554,7 +3556,7 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": null,
+      "spotify_track_id": "6gK2KADphfKnwsrxT3XFYe",
       "release_appearances": [
         {
           "title": "Mingus Ah Um",
@@ -3827,13 +3829,14 @@
           "source": "Wikipedia track-indexed recording note",
           "url": "https://en.wikipedia.org/wiki/Mingus_Ah_Um",
           "locator": "track 9"
+        },
+        {
+          "field": "spotify_track_id",
+          "source": "Spotify album embed",
+          "url": "https://open.spotify.com/track/6gK2KADphfKnwsrxT3XFYe",
+          "locator": "release f9754b8f-15ae-45bf-9cc4-603e925fee04, position 9"
         }
-      ],
-      "spotify_search": {
-        "strategy": "hierarchical",
-        "status": "not_run",
-        "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-      }
+      ]
     }
   ],
   "attempts": [
@@ -3854,9 +3857,9 @@
       "source": "Spotify album embed",
       "field": "spotify_track_id",
       "outcome": "album embed retrieved",
-      "url": "https://open.spotify.com/album/7pojWP7x9uEFSJgw765khA",
-      "note": "12 embedded tracks from MusicBrainz release f9754b8f-15ae-45bf-9cc4-603e925fee04",
-      "checked_at": "2026-12-24T00:32:03.877285+00:00"
+      "url": "https://open.spotify.com/album/4Z8nWz3dGybOP7lhMZpcOo",
+      "note": "9 embedded tracks from MusicBrainz release f9754b8f-15ae-45bf-9cc4-603e925fee04",
+      "checked_at": "2026-12-24T00:34:08.489579+00:00"
     },
     {
       "source": "MusicBrainz URL relationships",
@@ -3864,35 +3867,25 @@
       "outcome": "no Spotify album URL relationship",
       "url": "https://musicbrainz.org/release/96c5cc73-798b-49d8-9708-51fcaf81931a",
       "note": null,
-      "checked_at": "2026-12-24T00:32:05.689190+00:00"
+      "checked_at": "2026-12-24T00:34:08.975216+00:00"
     },
     {
       "source": "Spotify Web API album lookup",
       "field": "spotify_track_id",
       "outcome": "rate_limited",
       "url": "https://api.spotify.com/v1/search",
-      "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=11885s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
-      "checked_at": "2026-12-24T00:32:06.069638+00:00"
+      "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=11762s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
+      "checked_at": "2026-12-24T00:34:09.282709+00:00"
     }
   ],
   "missing": [
     {
-      "track": "Boogie Stop Shuffle",
+      "track": "Better Git It in Your Soul",
       "field": "spotify_track_id",
       "reason": "not found in the album-level Spotify lookup"
     },
     {
-      "track": "Bird Calls",
-      "field": "spotify_track_id",
-      "reason": "not found in the album-level Spotify lookup"
-    },
-    {
-      "track": "Pussy Cat Dues",
-      "field": "spotify_track_id",
-      "reason": "not found in the album-level Spotify lookup"
-    },
-    {
-      "track": "Jelly Roll",
+      "track": "Self-Portrait in Three Colors",
       "field": "spotify_track_id",
       "reason": "not found in the album-level Spotify lookup"
     }
@@ -3915,5 +3908,5 @@
   },
   "google_leads": [],
   "publication_ready": false,
-  "research_finished": "2026-12-24T00:32:06.069704+00:00"
+  "research_finished": "2026-12-24T00:34:09.282777+00:00"
 }
