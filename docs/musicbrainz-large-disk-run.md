@@ -13,7 +13,11 @@ A workflow is provided at **Actions → MusicBrainz full snapshot ingestion (lar
 
 The workflow downloads and verifies the JSON archives, stages the canonical CSVs, performs full-stream preflight, runs the resumable album-first pipeline, and saves a small run summary as a GitHub Actions artifact. Bulk source data and SQLite work files remain on the persistent runner volume and are never committed or uploaded as a huge artifact.
 
-The runner is an execution environment, not a data source. It must be registered with this repository or organization and online before the manual workflow can start. No paid hosted runner or cloud resource is provisioned by this repository.
+The runner is an execution environment, not a data source. It must be registered with this repository or organization and online before the ingestion job can start. No paid hosted runner or cloud resource is provisioned by this repository.
+
+## Automatic refresh schedule
+
+The downloader discovers the current JSON snapshot from the official `LATEST` marker and the newest canonical snapshot from the official canonical-data index; snapshot dates are recorded separately because the two feeds update on different schedules. A scheduler checks for an online `musicbrainz-large-disk` runner every Wednesday and Saturday at 20:00 UTC and dispatches the ingestion workflow only when that runner is online. If it is offline, the scheduler exits cleanly instead of leaving a blocked job queued. After a successful refresh, obsolete extracted snapshots are removed to preserve disk space. This means ingestion and refreshes proceed without a manual workflow click once the persistent runner has been registered and remains available.
 
 ## Manual command-line equivalent
 
