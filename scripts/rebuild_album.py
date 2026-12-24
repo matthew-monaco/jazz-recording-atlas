@@ -206,7 +206,20 @@ class MusicBrainz:
                 if response.status_code in (429, 503, 500, 502, 504):
                     if attempt == 5:
                         response.raise_for_status()
-                    delay = min(60, float(response.headers.get("Retry-After", 2 ** attempt)))
+                    raw_retry = response.headers.get("Retry-After")
+                    delay = float(2 ** attempt)
+                    if raw_retry:
+                        try:
+                            delay = max(0.0, float(raw_retry))
+                        except (TypeError, ValueError):
+                            try:
+                                retry_at = parsedate_to_datetime(raw_retry)
+                                if retry_at.tzinfo is None:
+                                    retry_at = retry_at.replace(tzinfo=timezone.utc)
+                                delay = max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds())
+                            except (TypeError, ValueError, OverflowError):
+                                pass
+                    print(f"[MusicBrainz] Respecting Retry-After/backoff for {delay:.1f}s", flush=True)
                     time.sleep(delay)
                     continue
                 response.raise_for_status()
@@ -222,27 +235,92 @@ class MusicBrainz:
                 time.sleep(delay)
         raise RuntimeError(f"MusicBrainz request failed: {url}: {last_error}")
 
-    def find_release(self, title: str, artist: str) -> dict[str, Any]:
-        query = f'release:"{title}" AND artist:"{artist}"'
-        result = self.get("/release", {"query": query, "limit": 10})
-        releases = result.get("releases", [])
-        if not releases:
-            raise RuntimeError(f"No MusicBrainz release search result for {title} / {artist}")
-        # Prefer an exact normalized title + artist-credit match, then earliest date.
+    def find_release(self, title: str, artist: str,
+                     album: dict[str, Any] | None = None) -> dict[str, Any]:
+        """Search multiple MusicBrainz query forms and reject unresolved edition ambiguity."""
+        album = album or {}
+        aliases = album.get("musicbrainz_release_title_aliases", []) or []
+        titles = [title, *[str(x) for x in aliases if x]]
+        query_tiers = []
+        for candidate_title in titles:
+            query_tiers.extend([
+                ("exact_title_artist", f'release:"{candidate_title}" AND artist:"{artist}"'),
+                ("title_artist", f'release:{candidate_title} AND artist:"{artist}"'),
+                ("exact_title", f'release:"{candidate_title}"'),
+            ])
+        unique_queries, seen_queries = [], set()
+        for tier, query in query_tiers:
+            if query.casefold() not in seen_queries:
+                seen_queries.add(query.casefold())
+                unique_queries.append((tier, query))
+        hits, attempts = {}, []
+        for tier, query in unique_queries:
+            result = self.get("/release", {"query": query, "limit": 100,
+                                           "inc": "artist-credits+release-events"})
+            rows = result.get("releases", []) or []
+            attempts.append({"tier": tier, "query": query, "result_count": len(rows)})
+            for row in rows:
+                if row.get("id"):
+                    hits[row["id"]] = row
+        if not hits:
+            raise RuntimeError(f"No MusicBrainz release search result for {title} / {artist}; queries={attempts}")
+
+        original = album.get("original_release") or {}
+        target_year = original.get("release_year") or album.get("release_year")
+        try:
+            target_year = int(str(target_year)[:4]) if target_year else None
+        except (TypeError, ValueError):
+            target_year = None
+        target_country = str(original.get("country") or "").casefold()
+        target_label, target_catalog = norm(original.get("label") or ""), norm(original.get("catalog_number") or "")
         ranked = []
-        for release in releases:
-            credits = safe_artist_credit(release.get("artist-credit"))
-            credit_text = flatten_credit(credits)
-            score = (norm(release.get("title", "")) == norm(title)) * 4
-            score += (norm(credit_text) == norm(artist)) * 3
-            score += bool(release.get("date")) * 1
-            ranked.append((score, release.get("date") or "9999", release))
-        ranked.sort(key=lambda x: (-x[0], x[1]))
-        return ranked[0][2]
+        for release in hits.values():
+            credit_text = flatten_credit(safe_artist_credit(release.get("artist-credit")))
+            title_match = norm(release.get("title", "")) in {norm(x) for x in titles}
+            artist_key = norm(credit_text)
+            artist_match = bool(artist_key and (
+                artist_key == norm(artist) or norm(artist) in artist_key or artist_key in norm(artist)))
+            if not title_match or not artist_match:
+                continue
+            date = str(release.get("date") or "")
+            try:
+                year = int(date[:4])
+            except (TypeError, ValueError):
+                year = None
+            score = 100
+            if target_year and year:
+                score += max(-30, 35 - 10 * abs(target_year - year))
+            elif target_year:
+                score -= 15
+            if target_country and str(release.get("country") or "").casefold() == target_country:
+                score += 15
+            label_rows = release.get("label-info") or []
+            labels = [norm((x.get("label") or {}).get("name") or "") for x in label_rows if isinstance(x, dict)]
+            catalogs = [norm(x.get("catalog-number") or "") for x in label_rows if isinstance(x, dict)]
+            if target_label and any(target_label == x or target_label in x or x in target_label for x in labels if x):
+                score += 15
+            if target_catalog and target_catalog in catalogs:
+                score += 25
+            ranked.append((score, year or 9999, release))
+        ranked.sort(key=lambda x: (-x[0], x[1], str(x[2].get("id") or "")))
+        if not ranked:
+            raise RuntimeError(f"MusicBrainz returned results, but none matched exact title and artist credit for {title} / {artist}")
+        best_score = ranked[0][0]
+        best = [row for score, _, row in ranked if score == best_score]
+        if len(best) != 1:
+            summary = [{"id": row.get("id"), "title": row.get("title"), "date": row.get("date"),
+                        "country": row.get("country"), "score": score}
+                       for score, _, row in ranked[:10]]
+            raise RuntimeError(f"Ambiguous MusicBrainz release match for {title} / {artist}; refusing to guess: {summary}")
+        selected = best[0]
+        selected["search_diagnostics"] = {"strategy": "multi_tier_exact_artist_edition_ranked",
+            "queries": attempts, "candidate_count": len(hits), "target_year": target_year,
+            "selected_score": best_score}
+        return selected
 
     def release(self, mbid: str) -> dict[str, Any]:
         return self.get(f"/release/{mbid}", {
-            "inc": "recordings+artist-credits+labels+release-groups+url-rels+release-group-level-rels+recording-level-rels+work-rels+work-level-rels+artist-rels+isrcs"
+            "inc": "recordings+artist-credits+labels+release-events+release-groups+url-rels+release-group-level-rels+recording-level-rels+work-rels+work-level-rels+artist-rels+isrcs"
         })
 
     def recording(self, mbid: str) -> dict[str, Any]:
@@ -994,7 +1072,7 @@ def apply_credit_overrides(album, report):
 def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoint=None) -> dict[str, Any]:
     print(f"[research] Starting {album.get('title')} by {album.get('artist')}", flush=True)
     mb = MusicBrainz()
-    searched = {"id": album["musicbrainz_release_id"]} if album.get("musicbrainz_release_id") else mb.find_release(album["title"], album["artist"])
+    searched = {"id": album["musicbrainz_release_id"]} if album.get("musicbrainz_release_id") else mb.find_release(album["title"], album["artist"], album)
     print(f"[research] Fetching MusicBrainz release {searched['id']}", flush=True)
     release = mb.release(searched["id"])
     print(f"[research] Loaded release metadata; building track report", flush=True)
