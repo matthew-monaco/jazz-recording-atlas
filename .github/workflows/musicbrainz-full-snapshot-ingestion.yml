@@ -39,7 +39,7 @@ jobs:
       - name: Run preflight and album-first ingestion
         run: python scripts/run_musicbrainz_snapshot_pipeline.py --root "$MUSICBRAINZ_DATA_ROOT"
       - name: Upload compact ingestion summary
-        if: always() && hashFiles('/mnt/jazz-recording-atlas/data/raw/musicbrainz/run-summary.json') != ''
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: musicbrainz-ingestion-summary-${{ github.run_id }}
