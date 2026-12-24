@@ -154,6 +154,7 @@ jobs:
         env:
           RESEARCH_RUN_ID: ${{ github.event.workflow_run.id }}
           RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RESEARCH_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
         run: |
           # Resolve the failed album from the exact commit that launched that run.
           git show "$RUN_HEAD_SHA:data/rebuild/dispatch.json" > "$RUNNER_TEMP/failed-dispatch.json"
