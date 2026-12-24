@@ -1,6 +1,6 @@
 # Running the full MusicBrainz snapshot ingestion
 
-The complete snapshot cannot safely run on a standard GitHub-hosted runner: the compressed JSON archives alone are about 25 GB, and extraction plus SQLite indexes and intermediate review files require substantially more room. The staging downloader now refuses to start with less than **300 GiB free**; a persistent volume around **400 GiB or larger** is the practical target.
+The complete snapshot cannot safely run on a standard GitHub-hosted runner: the compressed JSON archives alone are about 25 GB, and extraction plus SQLite indexes and intermediate review files require substantially more room. The workflow requires at least **400 GiB free** on the persistent volume; the downloader also checks its own minimum free-space threshold before extraction. a persistent volume around **400 GiB or larger** is the practical target.
 
 ## Automated run on a large-disk runner
 
