@@ -178,7 +178,7 @@ def build(shards: list[Path], minimum_tracks: int = 3) -> dict[str, Any]:
         })
     candidates.sort(key=lambda x: (x["track_coverage_status"] != "unknown", x["missing_requirement_count"], -x["completion_percent"], x["title"].casefold(), x["id"]))
     family_keys = {
-        (re.sub(r"\\s+", " ", unicodedata.normalize("NFKC", item["title"]).casefold()).strip(),
+        (re.sub(r"\s+", " ", unicodedata.normalize("NFKC", item["title"]).casefold()).strip(),
          re.sub(r"\\s+", " ", unicodedata.normalize("NFKC", item["artist"]).casefold()).strip())
         for item in candidates
     }
