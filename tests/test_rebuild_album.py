@@ -162,7 +162,7 @@ class RebuildAlbumTests(unittest.TestCase):
         self.assertEqual(selected["id"],"original")
         self.assertGreaterEqual(len(mb.calls),3)
         self.assertTrue(all(call[1]["limit"]==100 for call in mb.calls))
-        self.assertTrue(all("release-events" in call[1]["inc"] for call in mb.calls))
+        self.assertTrue(all("labels" in call[1]["inc"] for call in mb.calls))
 
     def test_musicbrainz_long_retry_after_is_deferred_without_sleeping(self):
         mb=MusicBrainz(pause=0)
