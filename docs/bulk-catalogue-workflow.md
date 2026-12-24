@@ -76,7 +76,7 @@ python scripts/audit_rebuild_completeness.py \
   --output /path/to/atlas-completeness-audit.json
 ```
 
-The result is a **research queue**, not a publishable catalogue. MusicBrainz artist
+The same audit is refreshed automatically by every album research workflow and committed at `data/rebuild/completeness-audit.json`. It groups candidates by the number of missing individual required fields and lists the exact track/person/field gaps. The result is a **research queue**, not a publishable catalogue. MusicBrainz artist
 credits are not complete session personnel; recording-to-artist relationships are
 not proof that every person played on every take; relationship attributes require
 interpretation; MusicBrainz first-release dates are candidates, not proof of the
