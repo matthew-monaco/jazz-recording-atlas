@@ -1218,6 +1218,10 @@ def apply_credit_overrides(album, report):
         if key in personnel_replace_overrides:
             track["personnel"]=[]
             add_people(track,"personnel",personnel_replace_overrides[key],personnel_source,personnel_url)
+            missing[:] = [item for item in missing if not (
+                norm(item.get("track","")) == norm(track.get("title",""))
+                and item.get("field") == "personnel"
+            )]
         if key in composer_replace_overrides:
             track["composer"]=[]
             add_people(track,"composer",composer_replace_overrides[key],"Curated composer credits",album.get("composer_source_url"))
