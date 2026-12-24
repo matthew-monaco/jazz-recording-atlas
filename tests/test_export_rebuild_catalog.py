@@ -109,6 +109,16 @@ class ExportRebuildCatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_catalog([data])
 
+    def test_documented_non_composition_exports_without_variant_flag(self):
+        data=sample_report()
+        track=data["tracks"][0]
+        track.update({"composer":[],"composer_status":"not_a_composition",
+                      "composer_note":"Spoken announcement, not a musical composition."})
+        self.assertEqual(validate_report(data),[])
+        catalog=build_catalog([data])
+        self.assertEqual(catalog["recordings"][0]["composer"],[])
+        self.assertEqual(catalog["recordings"][0]["composerStatus"],"not_a_composition")
+
     def test_spoken_introduction_exports_explicit_no_composer_note(self):
         data=report()
         track=data["tracks"][0]
