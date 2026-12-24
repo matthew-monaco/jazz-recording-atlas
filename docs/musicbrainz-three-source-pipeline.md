@@ -56,3 +56,9 @@ Before starting the expensive index and relationship imports, run the input vali
       --report data/staging/musicbrainz-preflight.json
 
 The validator checks file presence/non-emptiness, required CSV headers, duplicate or missing entity types, JSONL samples, full compressed-stream readability, and SHA-256 fingerprints. It records row counts and input provenance in a preflight report. It does not claim to prove that independently downloaded files share one upstream snapshot; retain the upstream download timestamps/metadata alongside the report. Run the orchestrator only after preflight reports `ready_for_ingestion`.
+
+## Tracklist diagnostics
+
+The final `album-families-tracklist-audited.jsonl` adds edition-by-edition diagnostics. For every medium it compares MusicBrainz's reported track count with the number of supplied track records and checks missing, duplicate, and out-of-range numeric positions. Unknown expected counts and absent media are explicit statuses.
+
+A consistent count and position sequence is only a source-data consistency signal. It is not proof that a historical original pressing's tracklist is correct, nor that the album is complete for publication. The output therefore always retains `requires_human_historical_tracklist_verification`; it never marks an album publishable based on numbering alone. Tracklist diagnostics do not merge bonus tracks into the original edition.
