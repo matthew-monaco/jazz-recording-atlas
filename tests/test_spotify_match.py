@@ -133,6 +133,24 @@ class SpotifyMatchingTests(unittest.TestCase):
         self.assertEqual(result["status"], "matched")
         self.assertIn("Exact MusicBrainz ISRC", result["notes"])
 
+    def test_default_matcher_pages_search_results_before_auto_matching(self):
+        row={"id":"paged","canonical_title":"Totem Pole","duration_ms":614946,
+             "artist_names":"Lee Morgan","isrcs":""}
+        first=[{"id":f"other-{i}","name":f"Other Track {i}","duration_ms":614946,
+                "artists":[{"name":"Lee Morgan"}]} for i in range(50)]
+        target={"id":"spotify-target","name":"Totem Pole","duration_ms":622000,
+                "artists":[{"name":"Lee Morgan"}],"external_ids":{}}
+        pages=[Mock(),Mock()]
+        pages[0].json.return_value={"tracks":{"items":first,"total":51,"next":"next"}}
+        pages[1].json.return_value={"tracks":{"items":[target],"total":51,"next":None}}
+        with patch("scripts.spotify_match.spotify_get",side_effect=pages) as get:
+            with patch("scripts.spotify_match.time.sleep"):
+                result=match_one(Mock(),{},row,pause=0)
+        self.assertEqual(result["status"],"matched")
+        self.assertEqual(result["trackId"],"spotify-target")
+        self.assertEqual(get.call_count,2)
+        self.assertEqual(get.call_args_list[1].args[3]["offset"],50)
+
     def test_default_matcher_searches_rvg_suffix_normalized_title(self):
         row = {
             "id": "rvg", "canonical_title": "Totem Pole - Rudy Van Gelder Edition / Remastered 1999",
