@@ -10,6 +10,9 @@ REQUIRED=("title","artist","primary_release_title","earliest_release_year","comp
 def validate(report):
     errors=[]
     tracks=report.get("tracks",[])
+    album=report.get("album") or {}
+    if not str(album.get("title") or "").strip(): errors.append("Album is missing its title.")
+    if not str(album.get("artist") or "").strip(): errors.append("Album is missing its artist.")
     if not tracks: errors.append("Album has no tracks.")
     bonus=(report.get("release_history") or {}).get("bonus_track_candidates",[])
     candidate_ids={x.get("recording_mbid") for x in bonus}
