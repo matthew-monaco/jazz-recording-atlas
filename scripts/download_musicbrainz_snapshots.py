@@ -113,7 +113,7 @@ def write_extraction_stamp(destination: Path, archive_sha256: str, member: str) 
         "archive_sha256": archive_sha256,
         "member": member,
         "output_sha256": sha256(destination),
-    }, indent=2) + "\\n", encoding="utf-8")
+    }, indent=2) + "\n", encoding="utf-8")
     temporary_stamp.replace(stamp)
 
 
