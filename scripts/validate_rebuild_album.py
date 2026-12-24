@@ -27,13 +27,9 @@ def validate(report):
         for field in REQUIRED:
             value=t.get(field)
             variant=str(t.get("variant") or "").casefold()
-            explicitly_uncredited=(field=="personnel" and t.get("is_bonus")
-                and t.get("personnel_status")=="not_separately_credited"
-                and (variant in {"alternate take","undubbed version","breakdown","false start"}
-                     or variant.startswith(("take ","vocal overdub"))))
             explicitly_not_composed=(field=="composer" and variant=="spoken introduction"
                 and t.get("composer_status")=="not_a_composition" and bool(t.get("composer_note")))
-            if not value and not explicitly_uncredited and not explicitly_not_composed:
+            if not value and not explicitly_not_composed:
                 errors.append(f"Track {i} ({t.get('title')}): missing {field}.")
         if t.get("duration_ms") is not None and int(t["duration_ms"])<=0:
             errors.append(f"Track {i} ({t.get('title')}): duration must be positive.")
