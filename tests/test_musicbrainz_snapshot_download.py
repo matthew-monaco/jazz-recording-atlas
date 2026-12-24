@@ -35,6 +35,58 @@ class MusicBrainzSnapshotDownloaderTests(unittest.TestCase):
             self.assertEqual(destination.read_bytes(), payload)
             self.assertFalse(partial.exists())
 
+    def test_json_extraction_is_atomic_and_records_source_provenance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "release.tar.xz"
+            archive.write_bytes(b"archive")
+            destination = root / "release.jsonl"
+
+            def extract(command, *, check, stdout):
+                stdout.write(b'{"id":"fixture"}\\n')
+
+            with patch.object(downloader.subprocess, "run", side_effect=extract) as run:
+                downloader.extract_json(archive, "mbdump/release", destination, "a" * 64)
+            run.assert_called_once()
+            self.assertEqual(destination.read_bytes(), b'{"id":"fixture"}\\n')
+            self.assertFalse(destination.with_name(destination.name + ".partial").exists())
+            self.assertTrue(downloader.extraction_is_current(destination, "a" * 64, "mbdump/release"))
+
+    def test_json_extraction_replaces_corrupt_or_wrong_snapshot_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "release.tar.xz"
+            archive.write_bytes(b"archive")
+            destination = root / "release.jsonl"
+            destination.write_bytes(b"stale data")
+            downloader.write_extraction_stamp(destination, "b" * 64, "mbdump/release")
+
+            def extract(command, *, check, stdout):
+                stdout.write(b'{"id":"new"}\\n')
+
+            with patch.object(downloader.subprocess, "run", side_effect=extract) as run:
+                downloader.extract_json(archive, "mbdump/release", destination, "a" * 64)
+            run.assert_called_once()
+            self.assertEqual(destination.read_bytes(), b'{"id":"new"}\\n')
+            self.assertTrue(downloader.extraction_is_current(destination, "a" * 64, "mbdump/release"))
+
+    def test_failed_json_extraction_does_not_leave_a_trusted_destination(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "release.tar.xz"
+            archive.write_bytes(b"archive")
+            destination = root / "release.jsonl"
+
+            def fail(command, *, check, stdout):
+                stdout.write(b"truncated")
+                raise downloader.subprocess.CalledProcessError(2, command)
+
+            with patch.object(downloader.subprocess, "run", side_effect=fail):
+                with self.assertRaises(downloader.subprocess.CalledProcessError):
+                    downloader.extract_json(archive, "mbdump/release", destination, "a" * 64)
+            self.assertFalse(destination.exists())
+            self.assertFalse(destination.with_name(destination.name + ".partial").exists())
+
     def test_existing_verified_archive_is_not_downloaded_again(self):
         payload = b"verified snapshot archive"
         expected = hashlib.sha256(payload).hexdigest()
