@@ -134,15 +134,35 @@ def enrich(album_db,canonical_db,album,instruments=None):
     if not track.get("recording_length_ms") and recording_data.get("length"):
      track["recording_length_ms"]=recording_data.get("length")
     embedded+=embedded_recording_relationships(recid,recording_data.get("relations"),"recording_entity_dump")
-   personnel=relations(album_db,"(source_type='recording' AND source_mbid=? AND target_type='artist') OR (source_type='artist' AND target_type='recording' AND target_mbid=?)",(recid,recid))
+   reverse_personnel=relations(album_db,"source_type='artist' AND target_type='recording' AND target_mbid=?",(recid,))
+   for claim in reverse_personnel:
+    artist_mbid=claim["source_mbid"]
+    claim["original_source_type"]="artist"
+    claim["original_source_mbid"]=artist_mbid
+    claim["source_type"]="recording"
+    claim["source_mbid"]=recid
+    claim["target_type"]="artist"
+    claim["target_mbid"]=artist_mbid
+    claim["source"]="artist_entity_reverse_relationship"
    embedded_personnel=[r for r in embedded if r["target_type"]=="artist"]
-   track["recording_personnel_relationship_claims"]=attach_artist_metadata(album_db,embedded_personnel+personnel)
+   personnel_claims=embedded_personnel+reverse_personnel
+   unique_personnel={}
+   for claim in personnel_claims:
+    key=(claim.get("target_mbid"),claim.get("relationship_type"),tuple(claim.get("attributes") or []),claim.get("begin"),claim.get("end"))
+    if key not in unique_personnel:
+     claim["corroborating_sources"]=[]
+     unique_personnel[key]=claim
+    unique_personnel[key]["corroborating_sources"].append({
+     "source":claim.get("source") or "entity_relationship_graph",
+     "source_file":claim.get("source_file"),
+     "source_sha256":claim.get("source_sha256")})
+   track["recording_personnel_relationship_claims"]=attach_artist_metadata(album_db,list(unique_personnel.values()))
    for claim in track["recording_personnel_relationship_claims"]:
     claim["instrument_attribute_matches"]=[instruments[a.strip().casefold()] for a in claim.get("attributes") or [] if instruments and isinstance(a,str) and a.strip().casefold() in instruments]
    # Prefer recording-level relationships embedded in the release dump, then supplement
    # with the explicit reverse-side relationship graph from artist/work entity dumps.
    work_links=[r for r in embedded if r["target_type"]=="work"]
-   work_links+=relations(album_db,"(source_type='recording' AND source_mbid=? AND target_type='work') OR (source_type='work' AND target_type='recording' AND target_mbid=?)",(recid,recid))
+   work_links+=relations(album_db,"source_type='work' AND target_type='recording' AND target_mbid=?",(recid,))
    work_id_set=set()
    for link in work_links:
     if link["source_type"]=="recording" and link["target_type"]=="work" and link["target_mbid"]:
