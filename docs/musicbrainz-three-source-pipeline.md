@@ -21,3 +21,11 @@ Example after downloading and extracting the current MusicBrainz datasets:
 All large databases, source dumps, and generated JSONL files remain local under the work directory and must not be committed. The ingestion manifest records source paths and SHA-256 digests plus entity counts and cross-check results. The final output is one JSON object per release/album, with nested media and tracks, canonical representative suggestions, work and personnel relationship claims, and optional independent PostgreSQL parity diagnostics.
 
 The PostgreSQL export CSVs must be generated from an isolated import of the full MusicBrainz PostgreSQL dump using scripts/musicbrainz_postgres_exports.sql. JSON dumps and canonical data alone are useful without PostgreSQL, but the PostgreSQL cross-check is the third independent ingestion layer.
+
+## Resumability and snapshot safety
+
+The orchestrator keeps `stage-cache.json` in the work directory. Each stage is keyed by SHA-256 fingerprints of its inputs and SHA-256 fingerprints of its outputs. An unchanged stage is reused only when every expected output still exists and its content hash matches. A changed input, missing output, or modified output forces that stage to rebuild; downstream stages then rebuild because their input fingerprints changed.
+
+The entity graph importer builds replacement tables separately and swaps them into place only after every supplied entity dump has been read successfully. This removes stale entities and relationships from the prior snapshot instead of silently accumulating records across dump dates. The swap is transactional. Release and entity JSONL readers support plain text, gzip, xz and zstd inputs (xz/zstd require their command-line decompressors).
+
+The cache is a performance optimization, not a source of truth. Keep each work directory associated with one explicit snapshot set; preserve the source dump files and the generated ingestion manifest. To force a complete rebuild, remove `stage-cache.json` (the derived databases and output files can also be removed). Never mix entity files from different dump dates in one invocation.
