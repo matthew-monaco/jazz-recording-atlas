@@ -235,12 +235,11 @@ export default function AtlasApp() {
                             }
                             return [...groups.values()].sort((a, b) => a.order - b.order || a.label.localeCompare(b.label)).map((group) =>
                               <div className="atlas-personnel-row" key={group.label}>
-                                <span className="atlas-instrument-name">{group.label}</span>
                                 <div className="atlas-personnel-names">{group.people.map((person, index) =>
                                   <div key={person.name + "-" + index}>
                                     <FilterLink label={formatPerson(person)} kind="person" value={person.name} onFilter={setFilter} />
-                                    {instrumentNames(person.instruments).length > 1 && <span className="atlas-person-extra"> · {instrumentNames(person.instruments).filter((instrument) => classify(instrument)[0] !== group.label).join(", ")}</span>}
                                   </div>)}</div>
+                                <span className="atlas-instrument-name">{group.label}</span>
                               </div>);
                           })() : <span className="atlas-muted">{recording.personnelStatus === "not_separately_credited" ? (recording.personnelNote || "No separate personnel credits listed") : "not found yet"}</span>}
                         </div>
