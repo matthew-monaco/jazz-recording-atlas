@@ -83,6 +83,7 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
         r"\s*[\(\[]\s*(?:mono|stereo)\s+(?:mix|master)\s*[\)\]]\s*$",
         r"\s*\((?:deluxe|expanded|anniversary|legacy)\s+edition\)\s*$",
         r"\s*[-–—:]\s*(?:5\.0|5\.1)\s+mix\s*$",
+        r"\s*[\(\[]\s*(?:5\.0|5\.1)\s+mix\s*[\)\]]\s*$",
         r"\s*\((?:pitch-corrected|previously unreleased)\)\s*$",
     )
     changed = True
