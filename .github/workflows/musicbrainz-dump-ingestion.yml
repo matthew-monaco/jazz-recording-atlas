@@ -27,6 +27,9 @@ on:
       - "scripts/enrich_musicbrainz_album_bundles.py"
       - "scripts/audit_musicbrainz_postgres_parity.py"
       - "scripts/run_musicbrainz_dump_ingestion.py"
+      - "scripts/download_musicbrainz_snapshots.py"
+      - "scripts/run_musicbrainz_snapshot_pipeline.py"
+      - ".github/workflows/musicbrainz-full-snapshot-ingestion.yml"
       - "tests/test_musicbrainz_*.py"
       - ".github/workflows/musicbrainz-dump-ingestion.yml"
 
