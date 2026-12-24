@@ -27,13 +27,16 @@ def skip_failed_album(queue: dict[str, Any], state: dict[str, Any], current_albu
         # A delayed duplicate failure must never undo a successful publication.
         state["failed"] = [x for x in (state.get("failed", []) or []) if x != current_album_id]
         state["retry_queue"] = [x for x in (state.get("retry_queue", []) or []) if x != current_album_id]
+        state["priority_queue"] = [x for x in (state.get("priority_queue", []) or []) if x != current_album_id]
         return state, None
 
     state["last_failed_album"] = current_album_id
     state["last_failed_research_run_id"] = research_run_id
 
     retry_queue = [x for x in (state.get("retry_queue", []) or []) if x != current_album_id]
+    priority_queue = [x for x in (state.get("priority_queue", []) or []) if x != current_album_id]
     state["retry_queue"] = retry_queue
+    state["priority_queue"] = priority_queue
     if int(state.get("last_counted_failure_run_id", -1) or -1) != research_run_id:
         state["consecutive_failures"] = int(state.get("consecutive_failures", 0) or 0) + 1
     state["last_counted_failure_run_id"] = research_run_id
@@ -50,6 +53,8 @@ def skip_failed_album(queue: dict[str, Any], state: dict[str, Any], current_albu
 
     if retry_queue:
         next_id = retry_queue[0]
+    elif priority_queue:
+        next_id = priority_queue[0]
     elif index < len(ids):
         next_id = ids[index]
     else:
