@@ -2,7 +2,7 @@
 """Download and stage the official MusicBrainz JSON and canonical snapshots.
 
 Archives and extracted data stay under data/raw/musicbrainz (git-ignored).
-Requires curl, tar, xz, zstd, and at least 300 GiB free disk space.
+Requires curl, tar, xz, zstd, and at least 400 GiB free disk space.
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ CANONICAL_FILES = {
     "canonical_release_redirect.csv": "canonical_release_redirect.csv",
     "canonical_recording_redirect.csv": "canonical_recording_redirect.csv",
 }
-MIN_FREE_BYTES = 300 * 1024**3
+MIN_FREE_BYTES = 400 * 1024**3
 
 
 def run(command: list[str], *, capture: bool = False) -> str:
@@ -200,7 +200,7 @@ def main() -> int:
     root.mkdir(parents=True, exist_ok=True)
     free = shutil.disk_usage(root).free
     if not args.skip_space_check and free < MIN_FREE_BYTES:
-        parser.error(f"{free / 1024**3:.1f} GiB free; at least 300 GiB is required by this conservative preflight. "
+        parser.error(f"{free / 1024**3:.1f} GiB free; at least 400 GiB is required by this conservative preflight. "
                      "Use a disk with more capacity or explicitly pass --skip-space-check.")
     json_snapshot, canonical_snapshot = discover_latest_snapshots()
     json_base = f"{JSON_INDEX}{json_snapshot}"
