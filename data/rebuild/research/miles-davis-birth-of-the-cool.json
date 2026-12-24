@@ -43,6 +43,85 @@
       "S’il vous plaît (live)": "instrumental",
       "Moon Dreams (live)": "instrumental",
       "Budo (Hallucination) (live)": "no_lyrics"
+    },
+    "composer_source_url": "https://api.pageplace.de/preview/DT0400.9781317228400_A30632898/preview-9781317228400_A30632898.pdf#page=20",
+    "personnel_source_url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+    "composer_replace_overrides": {
+      "Boplicity": [
+        {
+          "name": "Miles Davis",
+          "mbid": "561d854a-6a28-4aa7-8c99-323e6ce46c2a",
+          "birth_year": "1926",
+          "death_year": "1991",
+          "life_dates": "1926-1991",
+          "wikidata_id": "Q93341"
+        },
+        {
+          "name": "Gil Evans",
+          "mbid": "83b1d510-c4ae-485b-91bf-c69b63044dd6",
+          "birth_year": "1912",
+          "death_year": "1988",
+          "life_dates": "1912-1988",
+          "wikidata_id": "Q348477"
+        }
+      ]
+    },
+    "composer_note_overrides": {
+      "Boplicity": "The original songwriter credit 'Cleo Henry' is a documented pseudonym of Miles Davis; the composition was co-written by Miles Davis and Gil Evans."
+    },
+    "personnel_replace_overrides": {
+      "Symphony Sid Announces the Band (live)": [
+        {
+          "name": "Symphony Sid Torin",
+          "mbid": "c1d7f3c7-ed3f-4152-ad60-706a20b64156",
+          "birth_year": "1909",
+          "death_year": "1984",
+          "life_dates": "1909-1984",
+          "wikidata_id": "Q360429",
+          "instruments": [
+            "spoken word"
+          ]
+        }
+      ],
+      "Symphony Sid Introduction (live)": [
+        {
+          "name": "Symphony Sid Torin",
+          "mbid": "c1d7f3c7-ed3f-4152-ad60-706a20b64156",
+          "birth_year": "1909",
+          "death_year": "1984",
+          "life_dates": "1909-1984",
+          "wikidata_id": "Q360429",
+          "instruments": [
+            "spoken word"
+          ]
+        }
+      ]
+    },
+    "personnel_recording_overrides": {
+      "3e1fe074-596d-4f1d-a05d-7b8710f4fcef": [
+        {
+          "name": "Symphony Sid Torin",
+          "mbid": "c1d7f3c7-ed3f-4152-ad60-706a20b64156",
+          "birth_year": "1909",
+          "death_year": "1984",
+          "life_dates": "1909-1984",
+          "wikidata_id": "Q360429",
+          "instruments": [
+            "spoken word narrator"
+          ]
+        }
+      ]
+    },
+    "personnel_instrument_overrides": {
+      "Darn That Dream": {
+        "Kenny Hagood": [
+          "vocals"
+        ]
+      }
+    },
+    "non_composition_overrides": {
+      "Symphony Sid Announces the Band (live)": "Spoken-word band announcement, not a musical composition; no composer applies.",
+      "Symphony Sid Introduction (live)": "Spoken-word band introduction, not a musical composition; no composer applies."
     }
   },
   "musicbrainz_release_id": "a089bc8b-1890-4270-b75b-0acaf6493e93",
@@ -53,7 +132,7 @@
     "artist": "Miles Davis",
     "release_group_id": "903d5fe8-ab43-33b2-9411-6738af50de19"
   },
-  "research_started": "2026-12-24T05:15:37.827013+00:00",
+  "research_started": "2026-12-24T05:21:30.389049+00:00",
   "tracks": [
     {
       "title": "Move",
@@ -431,9 +510,16 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "dad947fe-fcf9-4358-87f9-5238524ff3cb"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "personnel_status": "credited"
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Jeru",
@@ -811,9 +897,16 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "8b349e4f-dc7a-4eb0-84b9-924554dea663"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "personnel_status": "credited"
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Moon Dreams",
@@ -1200,9 +1293,16 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "786e74ba-93d2-4c7c-8eed-3e39c6bdd59c"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "personnel_status": "credited"
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Venus de Milo",
@@ -1580,9 +1680,16 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "e69c7c4d-417e-485b-bf19-94778fee3ab7"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "personnel_status": "credited"
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Budo",
@@ -1969,9 +2076,16 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "fd2724c6-e5b3-4b89-8111-41e905db5568"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "personnel_status": "credited"
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Deception",
@@ -2349,9 +2463,16 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "da4013ce-ea94-4069-9a38-5b5b58118c26"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "personnel_status": "credited"
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Godchild",
@@ -2729,9 +2850,16 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "84748f07-5454-43c0-978c-d120b7985119"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "personnel_status": "credited"
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Boplicity",
@@ -2756,21 +2884,22 @@
       "recording_date": "not found yet",
       "composer": [
         {
-          "name": "Gil Evans",
-          "mbid": "83b1d510-c4ae-485b-91bf-c69b63044dd6",
-          "source": "MusicBrainz",
-          "birth_year": "1912",
-          "death_year": "1988",
-          "wikidata_id": "Q348477",
-          "life_dates": "1912-1988"
+          "name": "Miles Davis",
+          "mbid": "561d854a-6a28-4aa7-8c99-323e6ce46c2a",
+          "birth_year": "1926",
+          "death_year": "1991",
+          "life_dates": "1926-1991",
+          "wikidata_id": "Q93341",
+          "source": "Curated composer credits"
         },
         {
-          "name": "Cleo Henry",
-          "mbid": "8dddb806-0971-4968-ac1d-68340402cd94",
-          "source": "MusicBrainz",
-          "birth_year": null,
-          "death_year": null,
-          "wikidata_id": "Q5131635"
+          "name": "Gil Evans",
+          "mbid": "83b1d510-c4ae-485b-91bf-c69b63044dd6",
+          "birth_year": "1912",
+          "death_year": "1988",
+          "life_dates": "1912-1988",
+          "wikidata_id": "Q348477",
+          "source": "Curated composer credits"
         }
       ],
       "lyricist": [],
@@ -3126,9 +3255,23 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "837acfc4-34d2-44a0-946a-eda7e77f7094"
+        },
+        {
+          "field": "composer",
+          "source": "Curated composer credits",
+          "url": "https://api.pageplace.de/preview/DT0400.9781317228400_A30632898/preview-9781317228400_A30632898.pdf#page=20",
+          "locator": "source-backed album-specific credit override"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "personnel_status": "credited"
+      "composer_note": "The original songwriter credit 'Cleo Henry' is a documented pseudonym of Miles Davis; the composition was co-written by Miles Davis and Gil Evans.",
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Rocker",
@@ -3506,9 +3649,16 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "136a1c2e-fe52-413a-a4d8-b745afae3d37"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "personnel_status": "credited"
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Israel",
@@ -3885,9 +4035,16 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "0937db83-6a5a-4871-a3ec-536cb3adca88"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "personnel_status": "credited"
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Rouge",
@@ -4265,9 +4422,16 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "11ae3c6a-8ca9-453d-b0ef-1bac810b5de4"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "personnel_status": "credited"
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Darn That Dream",
@@ -4424,7 +4588,9 @@
         {
           "name": "Kenny Hagood",
           "mbid": "2951f582-4ebe-4bb0-9884-43b3d0f2ef80",
-          "instruments": [],
+          "instruments": [
+            "vocals"
+          ],
           "source": "MusicBrainz",
           "birth_year": "1926",
           "death_year": "1989",
@@ -4673,7 +4839,8 @@
           "id": "d99203c2-a6b1-49aa-b5a8-96dd1d281049"
         }
       ],
-      "personnel_status": "credited"
+      "personnel_status": "credited",
+      "lyricist_status": "credited"
     },
     {
       "title": "Birth of the Cool Theme (live)",
@@ -4922,6 +5089,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "a46e9a31-3fca-4691-89f1-e9867ce464b5"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
       "personnel_status": "credited",
@@ -4929,7 +5102,8 @@
         "strategy": "skipped_optional",
         "status": "not_run",
         "reason": "Spotify IDs are optional for Atlas publication."
-      }
+      },
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Symphony Sid Announces the Band (live)",
@@ -4956,124 +5130,16 @@
       "lyricist": [],
       "personnel": [
         {
-          "name": "Bill Barber",
-          "mbid": "7a5bb66a-37f4-4410-bcda-36f1e3bf7b37",
-          "instruments": [
-            "tuba"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1920",
-          "death_year": "2007",
-          "wikidata_id": "Q183196",
-          "life_dates": "1920-2007"
-        },
-        {
-          "name": "Junior Collins",
-          "mbid": "4e33c02c-3bc3-426e-8b56-f51fc562a0cf",
-          "instruments": [
-            "French horn"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1927",
-          "death_year": "1976",
-          "wikidata_id": "Q3430103",
-          "life_dates": "1927-1976"
-        },
-        {
-          "name": "Miles Davis",
-          "mbid": "561d854a-6a28-4aa7-8c99-323e6ce46c2a",
-          "instruments": [
-            "trumpet"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1926",
-          "death_year": "1991",
-          "wikidata_id": "Q93341",
-          "life_dates": "1926-1991"
-        },
-        {
-          "name": "Lee Konitz",
-          "mbid": "9136db51-46ba-4208-afd6-7753fb0739aa",
-          "instruments": [
-            "alto saxophone"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1927",
-          "death_year": "2020",
-          "wikidata_id": "Q453393",
-          "life_dates": "1927-2020"
-        },
-        {
-          "name": "John Lewis",
-          "mbid": "be347fef-e406-4c1b-8698-669d71b68bc5",
-          "instruments": [
-            "piano"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1920",
-          "death_year": "2001",
-          "wikidata_id": "Q353943",
-          "life_dates": "1920-2001"
-        },
-        {
-          "name": "Al McKibbon",
-          "mbid": "6d7dfa8c-cc5e-4bdb-bb48-99f6e5cb1e97",
-          "instruments": [
-            "bass"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1919",
-          "death_year": "2005",
-          "wikidata_id": "Q720184",
-          "life_dates": "1919-2005"
-        },
-        {
-          "name": "Gerry Mulligan",
-          "mbid": "68f19808-1f7b-46d4-bd1d-71aaf0f6b267",
-          "instruments": [
-            "baritone saxophone"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1927",
-          "death_year": "1996",
-          "wikidata_id": "Q156535",
-          "life_dates": "1927-1996"
-        },
-        {
-          "name": "Max Roach",
-          "mbid": "0b6aea55-d855-4a33-ae08-b0280dd28684",
-          "instruments": [
-            "drums (drum set)"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1924",
-          "death_year": "2007",
-          "wikidata_id": "Q175899",
-          "life_dates": "1924-2007"
-        },
-        {
-          "name": "Mike Zwerin",
-          "mbid": "30f7e08d-e1e3-4655-95a3-7eda8f668906",
-          "instruments": [
-            "trombone"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1930",
-          "death_year": "2010",
-          "wikidata_id": "Q489252",
-          "life_dates": "1930-2010"
-        },
-        {
           "name": "Symphony Sid Torin",
           "mbid": "c1d7f3c7-ed3f-4152-ad60-706a20b64156",
-          "instruments": [
-            "other vocals"
-          ],
-          "source": "MusicBrainz",
           "birth_year": "1909",
           "death_year": "1984",
+          "life_dates": "1909-1984",
           "wikidata_id": "Q360429",
-          "life_dates": "1909-1984"
+          "instruments": [
+            "spoken word"
+          ],
+          "source": "Curated session personnel credits"
         }
       ],
       "isrcs": [],
@@ -5162,14 +5228,29 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "7cc4b59d-aa08-4093-973c-f015150b8590"
+        },
+        {
+          "field": "personnel",
+          "source": "Curated session personnel credits",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "source-backed album-specific credit override"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
+      "composer_status": "not_a_composition",
+      "composer_note": "Spoken-word band announcement, not a musical composition; no composer applies.",
       "personnel_status": "credited",
       "spotify_search": {
         "strategy": "skipped_optional",
         "status": "not_run",
         "reason": "Spotify IDs are optional for Atlas publication."
-      }
+      },
+      "lyricist_status": "no_lyrics"
     },
     {
       "title": "Move (live)",
@@ -5418,6 +5499,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "e363f730-f2de-4563-9ddb-a94621a8c844"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
       "personnel_status": "credited",
@@ -5425,7 +5512,8 @@
         "strategy": "skipped_optional",
         "status": "not_run",
         "reason": "Spotify IDs are optional for Atlas publication."
-      }
+      },
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Why Do I Love You (live)",
@@ -5727,7 +5815,8 @@
           "id": "88e1325a-97dd-42f1-8cae-28153769647e"
         }
       ],
-      "personnel_status": "credited"
+      "personnel_status": "credited",
+      "lyricist_status": "credited"
     },
     {
       "title": "Godchild (live)",
@@ -5974,6 +6063,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "17d2f66e-2ba3-4c6f-b651-73ad9ad2bb67"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
       "personnel_status": "credited",
@@ -5981,7 +6076,8 @@
         "strategy": "skipped_optional",
         "status": "not_run",
         "reason": "Spotify IDs are optional for Atlas publication."
-      }
+      },
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Symphony Sid Introduction (live)",
@@ -6008,124 +6104,16 @@
       "lyricist": [],
       "personnel": [
         {
-          "name": "Bill Barber",
-          "mbid": "7a5bb66a-37f4-4410-bcda-36f1e3bf7b37",
-          "instruments": [
-            "tuba"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1920",
-          "death_year": "2007",
-          "wikidata_id": "Q183196",
-          "life_dates": "1920-2007"
-        },
-        {
-          "name": "Junior Collins",
-          "mbid": "4e33c02c-3bc3-426e-8b56-f51fc562a0cf",
-          "instruments": [
-            "French horn"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1927",
-          "death_year": "1976",
-          "wikidata_id": "Q3430103",
-          "life_dates": "1927-1976"
-        },
-        {
-          "name": "Miles Davis",
-          "mbid": "561d854a-6a28-4aa7-8c99-323e6ce46c2a",
-          "instruments": [
-            "trumpet"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1926",
-          "death_year": "1991",
-          "wikidata_id": "Q93341",
-          "life_dates": "1926-1991"
-        },
-        {
-          "name": "Lee Konitz",
-          "mbid": "9136db51-46ba-4208-afd6-7753fb0739aa",
-          "instruments": [
-            "alto saxophone"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1927",
-          "death_year": "2020",
-          "wikidata_id": "Q453393",
-          "life_dates": "1927-2020"
-        },
-        {
-          "name": "John Lewis",
-          "mbid": "be347fef-e406-4c1b-8698-669d71b68bc5",
-          "instruments": [
-            "piano"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1920",
-          "death_year": "2001",
-          "wikidata_id": "Q353943",
-          "life_dates": "1920-2001"
-        },
-        {
-          "name": "Al McKibbon",
-          "mbid": "6d7dfa8c-cc5e-4bdb-bb48-99f6e5cb1e97",
-          "instruments": [
-            "bass"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1919",
-          "death_year": "2005",
-          "wikidata_id": "Q720184",
-          "life_dates": "1919-2005"
-        },
-        {
-          "name": "Gerry Mulligan",
-          "mbid": "68f19808-1f7b-46d4-bd1d-71aaf0f6b267",
-          "instruments": [
-            "baritone saxophone"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1927",
-          "death_year": "1996",
-          "wikidata_id": "Q156535",
-          "life_dates": "1927-1996"
-        },
-        {
-          "name": "Max Roach",
-          "mbid": "0b6aea55-d855-4a33-ae08-b0280dd28684",
-          "instruments": [
-            "drums (drum set)"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1924",
-          "death_year": "2007",
-          "wikidata_id": "Q175899",
-          "life_dates": "1924-2007"
-        },
-        {
-          "name": "Mike Zwerin",
-          "mbid": "30f7e08d-e1e3-4655-95a3-7eda8f668906",
-          "instruments": [
-            "trombone"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1930",
-          "death_year": "2010",
-          "wikidata_id": "Q489252",
-          "life_dates": "1930-2010"
-        },
-        {
           "name": "Symphony Sid Torin",
           "mbid": "c1d7f3c7-ed3f-4152-ad60-706a20b64156",
-          "instruments": [
-            "other vocals"
-          ],
-          "source": "MusicBrainz",
           "birth_year": "1909",
           "death_year": "1984",
+          "life_dates": "1909-1984",
           "wikidata_id": "Q360429",
-          "life_dates": "1909-1984"
+          "instruments": [
+            "spoken word"
+          ],
+          "source": "Curated session personnel credits"
         }
       ],
       "isrcs": [],
@@ -6214,14 +6202,29 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "a01aa85f-b8fb-4bcd-a762-e46af11f2d99"
+        },
+        {
+          "field": "personnel",
+          "source": "Curated session personnel credits",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "source-backed album-specific credit override"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
+      "composer_status": "not_a_composition",
+      "composer_note": "Spoken-word band introduction, not a musical composition; no composer applies.",
       "personnel_status": "credited",
       "spotify_search": {
         "strategy": "skipped_optional",
         "status": "not_run",
         "reason": "Spotify IDs are optional for Atlas publication."
-      }
+      },
+      "lyricist_status": "no_lyrics"
     },
     {
       "title": "S’il vous plaît (live)",
@@ -6478,9 +6481,16 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "26ba5e6f-9941-42c2-b913-cee7b8f97c75"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "personnel_status": "credited"
+      "personnel_status": "credited",
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Moon Dreams (live)",
@@ -6742,6 +6752,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "3b5a281e-608f-4703-bf61-bb80977e2b06"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
       "personnel_status": "credited",
@@ -6749,7 +6765,8 @@
         "strategy": "skipped_optional",
         "status": "not_run",
         "reason": "Spotify IDs are optional for Atlas publication."
-      }
+      },
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Budo (Hallucination) (live)",
@@ -6901,6 +6918,18 @@
           "death_year": "2010",
           "wikidata_id": "Q489252",
           "life_dates": "1930-2010"
+        },
+        {
+          "name": "Symphony Sid Torin",
+          "mbid": "c1d7f3c7-ed3f-4152-ad60-706a20b64156",
+          "birth_year": "1909",
+          "death_year": "1984",
+          "life_dates": "1909-1984",
+          "wikidata_id": "Q360429",
+          "instruments": [
+            "spoken word narrator"
+          ],
+          "source": "Curated session personnel credits"
         }
       ],
       "isrcs": [
@@ -7013,9 +7042,22 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "3e1fe074-596d-4f1d-a05d-7b8710f4fcef"
+        },
+        {
+          "field": "personnel",
+          "source": "Curated session personnel credits",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "source-backed album-specific credit override"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "personnel_status": "credited"
+      "personnel_status": "credited",
+      "lyricist_status": "no_lyrics"
     },
     {
       "title": "Darn That Dream (live)",
@@ -7297,7 +7339,8 @@
         "strategy": "skipped_optional",
         "status": "not_run",
         "reason": "Spotify IDs are optional for Atlas publication."
-      }
+      },
+      "lyricist_status": "credited"
     },
     {
       "title": "Move (live)",
@@ -7552,6 +7595,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "392a73b8-b7fc-493a-9b54-3de4ab605db1"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
       "personnel_status": "credited",
@@ -7559,7 +7608,8 @@
         "strategy": "skipped_optional",
         "status": "not_run",
         "reason": "Spotify IDs are optional for Atlas publication."
-      }
+      },
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Moon Dreams (live)",
@@ -7817,6 +7867,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "692cc1f1-a90d-41d9-a9e3-2b16605598ae"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
       "personnel_status": "credited",
@@ -7824,7 +7880,8 @@
         "strategy": "skipped_optional",
         "status": "not_run",
         "reason": "Spotify IDs are optional for Atlas publication."
-      }
+      },
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Budo (Hallucination) (live)",
@@ -8082,6 +8139,12 @@
           "field": "recording_identity",
           "source": "MusicBrainz",
           "id": "027e76d0-77cf-4cdc-b5f4-492790c3395e"
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
       "personnel_status": "credited",
@@ -8089,7 +8152,8 @@
         "strategy": "skipped_optional",
         "status": "not_run",
         "reason": "Spotify IDs are optional for Atlas publication."
-      }
+      },
+      "lyricist_status": "no_lyrics"
     }
   ],
   "attempts": [
@@ -8114,26 +8178,47 @@
       "note": "Set GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX to enable one 60-second query per missing field."
     },
     {
+      "source": "Curated composer credits",
+      "field": "composer",
+      "outcome": "filled missing track credits",
+      "url": "https://api.pageplace.de/preview/DT0400.9781317228400_A30632898/preview-9781317228400_A30632898.pdf#page=20",
+      "note": "Miles Davis, Gil Evans",
+      "checked_at": "2026-12-24T05:22:34.137449+00:00"
+    },
+    {
+      "source": "Curated session personnel credits",
+      "field": "personnel",
+      "outcome": "filled missing track credits",
+      "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+      "note": "Symphony Sid Torin",
+      "checked_at": "2026-12-24T05:22:34.137610+00:00"
+    },
+    {
+      "source": "Curated session personnel credits",
+      "field": "personnel",
+      "outcome": "filled missing track credits",
+      "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+      "note": "Symphony Sid Torin",
+      "checked_at": "2026-12-24T05:22:34.137714+00:00"
+    },
+    {
+      "source": "Curated session personnel credits",
+      "field": "personnel",
+      "outcome": "filled missing track credits",
+      "url": "https://www.qobuz.com/us-en/album/the-complete-birth-of-the-cool-miles-davis/hpfgkvvp9x2hc",
+      "note": "Symphony Sid Torin",
+      "checked_at": "2026-12-24T05:22:34.137812+00:00"
+    },
+    {
       "source": "Spotify matching",
       "field": "spotify_track_id",
       "outcome": "not searched because Spotify identifiers are optional",
       "url": null,
       "note": "Existing Spotify IDs are retained; no new Spotify lookups were made.",
-      "checked_at": "2026-12-24T05:16:54.618336+00:00"
+      "checked_at": "2026-12-24T05:22:36.041364+00:00"
     }
   ],
-  "missing": [
-    {
-      "track": "Symphony Sid Announces the Band (live)",
-      "field": "composer",
-      "reason": "not found after source waterfall"
-    },
-    {
-      "track": "Symphony Sid Introduction (live)",
-      "field": "composer",
-      "reason": "not found after source waterfall"
-    }
-  ],
+  "missing": [],
   "sources": {
     "musicbrainz_release": "a089bc8b-1890-4270-b75b-0acaf6493e93"
   },
@@ -8164,5 +8249,5 @@
       "results": []
     }
   ],
-  "publication_ready": false
+  "publication_ready": true
 }
