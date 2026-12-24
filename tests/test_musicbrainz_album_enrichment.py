@@ -26,12 +26,6 @@ class AlbumEnrichmentTests(unittest.TestCase):
                         "title": "Tune",
                         "recording_relationships": [
                             {
-                                "type": "performance",
-                                "target-type": "work",
-                                "direction": "forward",
-                                "work": {"id": work_id, "title": "Tune"},
-                            },
-                            {
                                 "type": "performer",
                                 "attributes": ["Piano"],
                                 "target-type": "artist",
@@ -93,9 +87,21 @@ class AlbumEnrichmentTests(unittest.TestCase):
 
             instrument_file = root / "instrument.jsonl"
             instrument_file.write_text(json.dumps({"id": "instrument-piano", "name": "Piano"}) + "\n", encoding="utf-8")
+            recording_file = root / "recording.jsonl"
+            recording_file.write_text(json.dumps({
+                "id": recording_id,
+                "title": "Tune",
+                "length": 210000,
+                "relations": [{
+                    "type": "performance",
+                    "target-type": "work",
+                    "direction": "forward",
+                    "work": {"id": work_id, "title": "Tune"},
+                }],
+            }) + "\n", encoding="utf-8")
 
             database = root / "entities.sqlite"
-            ingest([("work", work_file), ("artist", artist_file), ("instrument", instrument_file)], database)
+            ingest([("work", work_file), ("artist", artist_file), ("recording", recording_file), ("instrument", instrument_file)], database)
             output = root / "enriched.jsonl"
             stats = run(release, database, output)
 
@@ -104,6 +110,8 @@ class AlbumEnrichmentTests(unittest.TestCase):
             self.assertEqual(stats["albums_enriched"], 1)
             self.assertEqual(len(track["work_candidates"]), 1)
             self.assertEqual(track["work_candidates"][0]["work_mbid"], work_id)
+            self.assertEqual(track["work_candidates"][0]["recording_work_relationship_claims"][0]["source"], "recording_entity_dump")
+            self.assertEqual(track["recording_length_ms"], 210000)
             composer_claim = track["work_candidates"][0]["artist_relationship_claims"][0]
             self.assertEqual(composer_claim["artist_entity"]["life_span"]["begin"], "1900")
             self.assertEqual(track["work_candidates"][0]["lyricist_credit_status"], "no_lyricist_relationship_found_in_staged_entities")
