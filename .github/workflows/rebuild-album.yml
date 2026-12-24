@@ -30,6 +30,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   # Spotify applies limits across the developer app/account. Serialize album
@@ -135,6 +136,25 @@ jobs:
           done
           echo "Could not publish research log after five fetch/rebase/push attempts."
           exit 1
+      - name: Dispatch deployment after successful research
+        if: success() && steps.request.outputs.publish_to_site == 'true' && steps.request.outputs.skip != 'true'
+        env:
+          GH_TOKEN: \${{ github.token }}
+          RESEARCH_RUN_ID: \${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          marker_path = Path("data/rebuild/pending-publication.json")
+          if not marker_path.exists():
+              raise SystemExit("Successful publishable run has no pending-publication marker.")
+          marker = json.loads(marker_path.read_text(encoding="utf-8"))
+          if int(marker.get("research_run_id", -1)) != int(os.environ["RESEARCH_RUN_ID"]):
+              raise SystemExit("Pending-publication marker belongs to a different research run.")
+          if not marker.get("publish_to_site"):
+              raise SystemExit("Pending-publication marker does not request a site deployment.")
+          PY
+          gh workflow run deploy.yml --ref main
       - name: Explain research-only run
         if: success() && steps.request.outputs.publish_to_site != 'true' && steps.request.outputs.skip != 'true'
         run: echo "Research and validation completed; site catalogue export was intentionally skipped."
