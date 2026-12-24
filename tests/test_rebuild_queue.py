@@ -21,6 +21,15 @@ class RebuildQueueAutomationTests(unittest.TestCase):
     def test_missing_dispatch_uses_next_pending_album(self):
         self.assertEqual(resolve_request(self.queue,self.state)["album_id"],"blue-train")
 
+    def test_pending_publication_blocks_duplicate_research_requests(self):
+        pending={"album_id":"blue-train","research_run_id":987}
+        for event in ("push","schedule","workflow_dispatch"):
+            result=resolve_request(self.queue,self.state,
+                {"album_id":"blue-train","publish_to_site":True,"auto_advance":True},
+                event_name=event,pending_publication=pending)
+            self.assertTrue(result["skip"])
+            self.assertEqual(result["album_id"],"")
+
     def test_scheduled_poll_uses_existing_dispatch(self):
         r=resolve_request(self.queue,self.state,{"album_id":"blue-train","publish_to_site":True,"auto_advance":True},event_name="schedule")
         self.assertEqual(r,{"album_id":"blue-train","publish_to_site":True,"auto_advance":True,"skip":False})
