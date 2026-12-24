@@ -98,6 +98,14 @@ def validate(args):
  if release_count==0:raise ValueError("release dump contains no records")
  for item in sources:
   if item["bytes"]==0:raise ValueError(f"empty input file: {item['path']}")
+ if args.expected_lockfile:
+  expected=json.loads(args.expected_lockfile.read_text(encoding="utf-8"))
+  expected_map={x["name"]:x["sha256"] for x in expected.get("sources",[])}
+  actual_map={x["name"]:x["sha256"] for x in sources}
+  if expected_map!=actual_map:
+   missing=sorted(set(expected_map)-set(actual_map));extra=sorted(set(actual_map)-set(expected_map))
+   changed=sorted(k for k in set(expected_map)&set(actual_map) if expected_map[k]!=actual_map[k])
+   raise ValueError(f"input lockfile mismatch; missing={missing}, extra={extra}, changed={changed}")
  report={"status":"ready_for_ingestion","snapshot_label":args.snapshot_label,"sources":sources,
   "entity_types":sorted(seen),"postgresql_export_rows":postgres_rows,
   "checks":{"required_entity_dumps_present":True,"release_dump_nonempty":True,"compressed_streams_read_to_eof":True,
@@ -118,7 +126,9 @@ def main():
  p.add_argument("--entity-input",action="append",required=True,metavar="TYPE=PATH")
  p.add_argument("--postgres-release-csv",type=Path);p.add_argument("--postgres-track-csv",type=Path)
  p.add_argument("--snapshot-label",default=None);p.add_argument("--sample-records",type=int,default=100)
- p.add_argument("--report",type=Path);a=p.parse_args()
+ p.add_argument("--report",type=Path);p.add_argument("--expected-lockfile",type=Path,
+  help="Previously generated preflight report; all source names and SHA-256 values must match")
+ a=p.parse_args()
  if a.sample_records<1:p.error("--sample-records must be at least 1")
  a.entity_inputs=[]
  for value in a.entity_input:
