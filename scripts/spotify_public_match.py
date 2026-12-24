@@ -18,8 +18,16 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
+from email.utils import parsedate_to_datetime
 
 import requests
+
+try:
+    from scripts.rebuild_album import spotify_search_query_tiers, spotify_candidate_identity
+except ModuleNotFoundError as exc:
+    if exc.name != "scripts":
+        raise
+    from rebuild_album import spotify_search_query_tiers, spotify_candidate_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 SEARCH_URL = "https://open.spotify.com/search/"
@@ -103,6 +111,83 @@ def parse_candidates(html: str) -> list[dict[str, Any]]:
     return list(found.values())
 
 
+class PublicSearchDeferred(RuntimeError):
+    pass
+
+
+def retry_after_seconds(value: str | None, fallback: float) -> float:
+    if value:
+        try:
+            return max(0.0, float(value))
+        except (TypeError, ValueError):
+            try:
+                retry_at = parsedate_to_datetime(value)
+                if retry_at.tzinfo is None:
+                    retry_at = retry_at.replace(tzinfo=timezone.utc)
+                return max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds())
+            except (TypeError, ValueError, OverflowError):
+                pass
+    return max(0.0, fallback)
+
+
+def public_search_candidates(session: requests.Session, track: dict[str, Any],
+                             pause: float = 0.0) -> tuple[list[dict[str, Any]], list[str], bool]:
+    """Run shared ISRC/title/artist tiers and aggregate candidate IDs across pages."""
+    found, queries = {}, []
+    for tier, query in spotify_search_query_tiers(track):
+        url = SEARCH_URL + quote(query, safe="")
+        response = None
+        for attempt in range(3):
+            response = session.get(url, timeout=35)
+            if response.status_code == 429:
+                delay = retry_after_seconds(response.headers.get("Retry-After"), 2 ** attempt)
+                if delay > 120 or attempt == 2:
+                    raise PublicSearchDeferred(f"Spotify public search rate-limited; retry after {delay:g}s.")
+                time.sleep(delay)
+                continue
+            if response.status_code in (500, 502, 503, 504) and attempt < 2:
+                time.sleep(min(30, 2 ** attempt))
+                continue
+            response.raise_for_status()
+            break
+        if response is None or response.status_code == 429:
+            raise PublicSearchDeferred("Spotify public search exhausted bounded retries.")
+        candidates = parse_candidates(response.text)
+        queries.append(tier + ":" + query)
+        if len(candidates) >= 50:
+            return list(found.values()) + candidates, queries, True
+        for candidate in candidates:
+            found[candidate["id"]] = candidate
+        if pause:
+            time.sleep(pause)
+    return list(found.values()), queries, False
+
+
+def select_public_candidate(track: dict[str, Any],
+                            candidates: list[dict[str, Any]]) -> tuple[str | None, str, str]:
+    """Assign only one strict recording match; an unexposed ISRC stays review-only."""
+    accepted, isrc_unverified = [], False
+    wanted_isrcs = {str(x).upper() for x in (track.get("isrcs") or [])}
+    for candidate in candidates:
+        ok, _, evidence = spotify_candidate_identity(track, candidate)
+        if not ok:
+            continue
+        if wanted_isrcs:
+            candidate_isrc = str((candidate.get("external_ids") or {}).get("isrc") or "").upper()
+            if candidate_isrc not in wanted_isrcs:
+                isrc_unverified = True
+                continue
+        accepted.append(candidate)
+    unique = {x.get("id"): x for x in accepted if x.get("id")}
+    if len(unique) == 1:
+        return next(iter(unique)), "matched", "Unique strict title/variant/artist/duration match."
+    if len(unique) > 1:
+        return None, "needs_review", "Multiple Spotify recordings passed strict identity checks; ambiguous."
+    if isrc_unverified:
+        return None, "needs_review", "Recording metadata aligns, but Spotify did not expose a matching ISRC."
+    return None, "not_found", "No Spotify candidate passed strict recording identity checks."
+
+
 def candidate_score(row: sqlite3.Row, item: dict[str, Any]) -> tuple[float, bool]:
     title = norm(row["canonical_title"])
     got_title = norm(str(item.get("name") or ""))
@@ -133,7 +218,9 @@ def main() -> None:
     db.row_factory = sqlite3.Row
     rows = db.execute("""
         SELECT r.id,r.canonical_title,r.duration_ms,
-               GROUP_CONCAT(DISTINCT rac.credited_name) AS artist_names
+               GROUP_CONCAT(DISTINCT rac.credited_name) AS artist_names,
+               (SELECT GROUP_CONCAT(DISTINCT external_id) FROM recording_identifier_observation
+                WHERE recording_id=r.id AND namespace='isrc') AS isrcs
         FROM recording r LEFT JOIN recording_artist_credit rac ON rac.recording_id=r.id
         GROUP BY r.id ORDER BY r.canonical_title COLLATE NOCASE
     """).fetchall()
@@ -153,52 +240,39 @@ def main() -> None:
         old = matches.get(row["id"], {})
         if old.get("status") == "matched" and old.get("trackId"):
             continue
-        query = f'{row["canonical_title"]} {row["artist_names"] or ""}'
+        artists = [x.strip() for x in (row["artist_names"] or "").split(",") if x.strip()]
+        isrcs = [x.strip().upper() for x in (row["isrcs"] or "").split(",") if x.strip()] if "isrcs" in row.keys() else []
+        track = {"title":row["canonical_title"],"artist":artists[0] if artists else "",
+                 "artist_credits":[{"name":x} for x in artists],
+                 "duration_ms":row["duration_ms"],"isrcs":isrcs}
         try:
-            response = session.get(SEARCH_URL + quote(query), timeout=35)
-            response.raise_for_status()
-            candidates = parse_candidates(response.text)
-            scored = sorted(
-                ((candidate_score(row, item), item) for item in candidates),
-                key=lambda pair: pair[0][0], reverse=True,
-            )
+            candidates, queries, incomplete = public_search_candidates(session,track,args.pause)
             now = datetime.now(timezone.utc).isoformat()
-            if scored:
-                (score, exact), best = scored[0]
-                second = scored[1][0][0] if len(scored) > 1 else 0.0
-                if exact and score >= 0.99 and score - second >= 0.10:
-                    track_id = best["id"]
-                    matches[row["id"]] = {
-                        "status": "matched", "trackId": track_id,
-                        "uri": f"spotify:track:{track_id}",
-                        "url": f"https://open.spotify.com/track/{track_id}",
-                        "score": round(score, 4), "matchedAt": now,
-                        "query": f"Spotify public web search: {query}",
-                        "notes": "Exact normalized title and artist; Spotify public search result duration agrees within 12 seconds where available.",
-                    }
-                    accepted += 1
-                else:
-                    rejected += 1
-                    matches[row["id"]] = {
-                        "status": "not_found", "matchedAt": now,
-                        "query": f"Spotify public web search: {query}",
-                        "notes": "Spotify public search did not yield one unique candidate with exact title, artist, and compatible duration.",
-                    }
+            if incomplete:
+                status, track_id, note = "needs_review", None, "Spotify public search returned a truncated candidate window; no ID assigned."
+            else:
+                track_id, status, note = select_public_candidate(track,candidates)
+            if status == "matched" and track_id:
+                matches[row["id"]] = {
+                    "status":"matched","trackId":track_id,"uri":f"spotify:track:{track_id}",
+                    "url":f"https://open.spotify.com/track/{track_id}",
+                    "score":1.0,"matchedAt":now,"query":"Spotify public web search: " + " | ".join(queries),
+                    "notes":note,
+                }
+                accepted += 1
             else:
                 rejected += 1
                 matches[row["id"]] = {
-                    "status": "not_found", "matchedAt": now,
-                    "query": f"Spotify public web search: {query}",
-                    "notes": "No parseable Spotify track metadata in public search response.",
+                    "status":status,"matchedAt":now,
+                    "query":"Spotify public web search: " + " | ".join(queries),
+                    "notes":note,
                 }
-        except requests.RequestException as exc:
+        except (requests.RequestException, PublicSearchDeferred) as exc:
             errors += 1
-            print(f"Search request failed for {row['canonical_title']}: {exc}")
+            print(f"Search deferred/failed for {row['canonical_title']}: {exc}")
         payload["updatedAt"] = datetime.now(timezone.utc).isoformat()
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         cache_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        time.sleep(args.pause)
-
     print(json.dumps({
         "tracks": len(rows), "publicSearchAccepted": accepted,
         "publicSearchRejected": rejected, "requestErrors": errors,
