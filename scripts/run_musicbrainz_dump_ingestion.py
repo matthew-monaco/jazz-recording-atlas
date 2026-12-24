@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Orchestrate the three-source MusicBrainz dump pipeline into album review bundles."""
+"""Orchestrate a resumable, snapshot-aware MusicBrainz album ingestion pipeline."""
 from __future__ import annotations
 import argparse,hashlib,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))
+if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 from scripts.build_musicbrainz_canonical_index import build as build_canonical
 from scripts.ingest_musicbrainz_entity_dumps import ingest as ingest_entities
 from scripts.ingest_musicbrainz_release_dumps import ingest as ingest_releases
@@ -18,49 +18,78 @@ def sha(path):
   for b in iter(lambda:f.read(1024*1024),b""):h.update(b)
  return h.hexdigest()
 
+def stage_cache(path):
+ try:return json.loads(path.read_text(encoding="utf-8"))
+ except (FileNotFoundError,json.JSONDecodeError):return {}
+
+def cached_stage(cache_path,cache,name,inputs,outputs,operation):
+ fingerprints=[{"path":str(p),"sha256":sha(p)} for p in inputs]
+ prior=cache.get(name,{})
+ if prior.get("inputs")==fingerprints and len(outputs)==len(prior.get("outputs",[])):
+  valid=True
+  for output,record in zip(outputs,prior["outputs"]):
+   if not output.is_file() or str(output)!=record.get("path") or sha(output)!=record.get("sha256"):
+    valid=False;break
+  if valid:return prior["result"],"reused"
+ result=operation()
+ missing=[str(p) for p in outputs if not p.is_file()]
+ if missing:raise RuntimeError(f"{name} did not produce expected outputs: {missing}")
+ cache[name]={"inputs":fingerprints,"outputs":[{"path":str(p),"sha256":sha(p)} for p in outputs],"result":result}
+ cache_path.write_text(json.dumps(cache,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+ return result,"rebuilt"
+
 def run(args):
  work=args.work_dir;work.mkdir(parents=True,exist_ok=True)
- canonical_db=work/"canonical.sqlite";entity_db=work/"entities.sqlite"
+ cache_path=work/"stage-cache.json";cache=stage_cache(cache_path)
+ canonical_db=work/"canonical.sqlite";entity_db=work/"entities.sqlite";pgdb=work/"postgres.sqlite"
  release_bundles=work/"release-bundles.jsonl";enriched=work/"album-review-enriched.jsonl"
- canonical=build_canonical(args.canonical_metadata,args.canonical_release_map,args.canonical_recording_map,canonical_db)
- entities=ingest_entities(args.entity_inputs,entity_db)
- releases=ingest_releases(args.release_jsonl,None,None,release_bundles,canonical_index=canonical_db)
- enrichment=enrich_albums(release_bundles,entity_db,enriched,canonical_db)
- manifest={"pipeline":"musicbrainz-three-source-album-ingestion","canonical":canonical,"entities":entities,
-           "releases":releases,"enrichment":enrichment,"inputs":{
-             "canonical_metadata":{"path":str(args.canonical_metadata),"sha256":sha(args.canonical_metadata)},
-             "canonical_release_map":{"path":str(args.canonical_release_map),"sha256":sha(args.canonical_release_map)},
-             "canonical_recording_map":{"path":str(args.canonical_recording_map),"sha256":sha(args.canonical_recording_map)},
-             "release_jsonl":{"path":str(args.release_jsonl),"sha256":sha(args.release_jsonl)},
-             "entity_dumps":[{"type":kind,"path":str(path),"sha256":sha(path)} for kind,path in args.entity_inputs]}}
+ audited=work/"album-review-postgres-audited.jsonl"
+ canonical,canonical_state=cached_stage(cache_path,cache,"canonical-index",
+  [args.canonical_metadata,args.canonical_release_map,args.canonical_recording_map],[canonical_db],
+  lambda:build_canonical(args.canonical_metadata,args.canonical_release_map,args.canonical_recording_map,canonical_db))
+ entities,entity_state=cached_stage(cache_path,cache,"entity-graph",
+  [p for _,p in args.entity_inputs],[entity_db],lambda:ingest_entities(args.entity_inputs,entity_db))
+ releases,release_state=cached_stage(cache_path,cache,"release-bundles",
+  [args.release_jsonl,canonical_db],[release_bundles],
+  lambda:ingest_releases(args.release_jsonl,None,None,release_bundles,canonical_index=canonical_db))
+ enrichment,enrichment_state=cached_stage(cache_path,cache,"album-enrichment",
+  [release_bundles,entity_db,canonical_db],[enriched],
+  lambda:enrich_albums(release_bundles,entity_db,enriched,canonical_db))
+ manifest={"pipeline":"musicbrainz-three-source-album-ingestion","snapshot_cache_version":1,
+  "stages":{"canonical_index":canonical_state,"entity_graph":entity_state,"release_bundles":release_state,"album_enrichment":enrichment_state},
+  "canonical":canonical,"entities":entities,"releases":releases,"enrichment":enrichment,
+  "inputs":{"canonical_metadata":{"path":str(args.canonical_metadata),"sha256":sha(args.canonical_metadata)},
+   "canonical_release_map":{"path":str(args.canonical_release_map),"sha256":sha(args.canonical_release_map)},
+   "canonical_recording_map":{"path":str(args.canonical_recording_map),"sha256":sha(args.canonical_recording_map)},
+   "release_jsonl":{"path":str(args.release_jsonl),"sha256":sha(args.release_jsonl)},
+   "entity_dumps":[{"type":kind,"path":str(path),"sha256":sha(path)} for kind,path in args.entity_inputs]}}
  if args.postgres_release_csv and args.postgres_track_csv:
-  pgdb=work/"postgres.sqlite";pgout=work/"album-review-postgres-audited.jsonl"
-  manifest["postgresql"]=ingest_postgres(args.postgres_release_csv,args.postgres_track_csv,pgdb)
-  manifest["postgresql_audit"]=audit_postgres(enriched,pgdb,pgout)
-  manifest["final_album_review_file"]=str(pgout)
- elif args.postgres_release_csv or args.postgres_track_csv:
-  raise ValueError("provide both --postgres-release-csv and --postgres-track-csv")
+  postgres,postgres_state=cached_stage(cache_path,cache,"postgresql-stage",
+   [args.postgres_release_csv,args.postgres_track_csv],[pgdb],
+   lambda:ingest_postgres(args.postgres_release_csv,args.postgres_track_csv,pgdb))
+  audit,audit_state=cached_stage(cache_path,cache,"postgresql-parity-audit",
+   [enriched,pgdb],[audited],lambda:audit_postgres(enriched,pgdb,audited))
+  manifest["postgresql"]=postgres;manifest["postgresql_audit"]=audit
+  manifest["stages"]["postgresql_stage"]=postgres_state;manifest["stages"]["postgresql_parity_audit"]=audit_state
+  manifest["final_album_review_file"]=str(audited)
+ elif args.postgres_release_csv or args.postgres_track_csv:raise ValueError("provide both --postgres-release-csv and --postgres-track-csv")
  else:manifest["final_album_review_file"]=str(enriched)
  manifest_path=work/"ingestion-manifest.json"
- manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+ manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
  return {"manifest":str(manifest_path),"final_album_review_file":manifest["final_album_review_file"],
-         "release_count":releases["release_entities_processed"],"entity_count":entities["entity_count"],
-         "canonical_recording_map_count":canonical["rows_loaded"]["recording_redirects"],
-         "postgresql_crosscheck":manifest.get("postgresql_audit")}
+  "release_count":releases["release_entities_processed"],"entity_count":entities["entity_count"],
+  "canonical_recording_map_count":canonical["rows_loaded"]["recording_redirects"],"stages":manifest["stages"],
+  "postgresql_crosscheck":manifest.get("postgresql_audit")}
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
- p.add_argument("--canonical-metadata",type=Path,required=True)
- p.add_argument("--canonical-release-map",type=Path,required=True)
- p.add_argument("--canonical-recording-map",type=Path,required=True)
- p.add_argument("--release-jsonl",type=Path,required=True)
+ p.add_argument("--canonical-metadata",type=Path,required=True);p.add_argument("--canonical-release-map",type=Path,required=True)
+ p.add_argument("--canonical-recording-map",type=Path,required=True);p.add_argument("--release-jsonl",type=Path,required=True)
  p.add_argument("--entity-input",action="append",required=True,metavar="TYPE=PATH")
- p.add_argument("--postgres-release-csv",type=Path);p.add_argument("--postgres-track-csv",type=Path)
- p.add_argument("--work-dir",type=Path,required=True)
+ p.add_argument("--postgres-release-csv",type=Path);p.add_argument("--postgres-track-csv",type=Path);p.add_argument("--work-dir",type=Path,required=True)
  a=p.parse_args();inputs=[]
  for item in a.entity_input:
   if "=" not in item:p.error("--entity-input must be TYPE=PATH")
   kind,path=item.split("=",1);inputs.append((kind,Path(path)))
- a.entity_inputs=inputs
- print(json.dumps(run(a),indent=2))
+ a.entity_inputs=inputs;print(json.dumps(run(a),indent=2))
 if __name__=="__main__":main()
