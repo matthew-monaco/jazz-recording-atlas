@@ -1,7 +1,7 @@
 {
   "version": 1,
   "album_id": "a-love-supreme",
-  "album_fingerprint": "b2a4c12fb74a11def69df8777312c5e6ccd21cf578bf1f823d6a58a7c4796e9e",
+  "album_fingerprint": "397149fb14d226a75406cca6b87c65ecd4138f824fd5ee1e478423a7d2513c67",
   "status": "research_complete",
   "completed_stages": [
     "edition_history",
@@ -27,7 +27,8 @@
         "https://musicbrainz.org/release/5c2547ca-1c78-43b1-a499-065205e4b6e2",
         "https://open.spotify.com/album/5mHaZSJyH9DJcOlq1HVsjh",
         "https://open.spotify.com/album/2oYI2J7TMZPGvjSMRfVfDR",
-        "https://musicbrainz.org/release/eb5f77b4-1201-4df8-9d5c-76bc417ebd66"
+        "https://musicbrainz.org/release/eb5f77b4-1201-4df8-9d5c-76bc417ebd66",
+        "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle"
       ],
       "spotify_album_id": "7Eoz7hJvaX1eFkbpQxC5PA",
       "display_note": "The original LP combines Pursuance and Psalm as one continuous track.",
@@ -48,6 +49,65 @@
       "edition_spotify_album_ids": {
         "eb5f77b4-1201-4df8-9d5c-76bc417ebd66": "5mHaZSJyH9DJcOlq1HVsjh",
         "5c2547ca-1c78-43b1-a499-065205e4b6e2": "2oYI2J7TMZPGvjSMRfVfDR"
+      },
+      "composer_source_url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle",
+      "composer_overrides": {
+        "Interlude 1 (live in Seattle / 1965)": [
+          {
+            "name": "John Coltrane",
+            "source": "Wikipedia: A Love Supreme: Live in Seattle",
+            "source_url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle"
+          }
+        ],
+        "Interlude 2 (live in Seattle / 1965)": [
+          {
+            "name": "John Coltrane",
+            "source": "Wikipedia: A Love Supreme: Live in Seattle",
+            "source_url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle"
+          }
+        ],
+        "Interlude 3 (live in Seattle / 1965)": [
+          {
+            "name": "John Coltrane",
+            "source": "Wikipedia: A Love Supreme: Live in Seattle",
+            "source_url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle"
+          }
+        ],
+        "Interlude 4 (live in Seattle / 1965)": [
+          {
+            "name": "John Coltrane",
+            "source": "Wikipedia: A Love Supreme: Live in Seattle",
+            "source_url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle"
+          }
+        ]
+      },
+      "personnel_overrides": {
+        "Introduction by André Francis": [
+          {
+            "name": "André Francis",
+            "mbid": "eb2ad67b-9797-4675-a9d8-7c219c2f7353",
+            "life_dates": "1925-2019",
+            "life_dates_source_url": "https://www.wikidata.org/wiki/Q518545",
+            "instruments": [
+              "spoken introduction"
+            ],
+            "source": "MusicBrainz track artist credit",
+            "source_url": "https://musicbrainz.org/artist/eb2ad67b-9797-4675-a9d8-7c219c2f7353"
+          }
+        ],
+        "Introduction (live in Juan-Les-Pins, France/1965)": [
+          {
+            "name": "André Francis",
+            "mbid": "eb2ad67b-9797-4675-a9d8-7c219c2f7353",
+            "life_dates": "1925-2019",
+            "life_dates_source_url": "https://www.wikidata.org/wiki/Q518545",
+            "instruments": [
+              "spoken introduction"
+            ],
+            "source": "MusicBrainz track artist credit",
+            "source_url": "https://musicbrainz.org/artist/eb2ad67b-9797-4675-a9d8-7c219c2f7353"
+          }
+        ]
       }
     },
     "musicbrainz_release_id": "0f509273-ed3a-47f9-a615-a465f7f6b0b2",
@@ -58,13 +118,13 @@
       "artist": "John Coltrane",
       "release_group_id": "77cf47ba-58cd-3f3d-a5f9-79bf89860421"
     },
-    "research_started": "2026-12-24T01:45:52.305119+00:00",
+    "research_started": "2026-12-24T03:12:14.735709+00:00",
     "tracks": [
       {
         "title": "A Love Supreme, Pt. I — Acknowledgement",
         "position": 1,
         "disc_number": 1,
-        "composition_key": "a love supreme pt i acknowledgement",
+        "composition_key": "acknowledgment",
         "variant": null,
         "artist": "John Coltrane",
         "artist_credits": [
@@ -591,7 +651,7 @@
         "title": "A Love Supreme, Pt. II — Resolution",
         "position": 2,
         "disc_number": 1,
-        "composition_key": "a love supreme pt ii resolution",
+        "composition_key": "resolution",
         "variant": null,
         "artist": "John Coltrane",
         "artist_credits": [
@@ -1067,7 +1127,7 @@
         "title": "A Love Supreme, Pt. III — Pursuance",
         "position": 3,
         "disc_number": 1,
-        "composition_key": "a love supreme pt iii pursuance",
+        "composition_key": "pursuance",
         "variant": null,
         "artist": "John Coltrane",
         "artist_credits": [
@@ -1377,7 +1437,7 @@
         "title": "A Love Supreme, Pt. IV — Psalm",
         "position": 4,
         "disc_number": 1,
-        "composition_key": "a love supreme pt iv psalm",
+        "composition_key": "psalm",
         "variant": null,
         "artist": "John Coltrane",
         "artist_credits": [
@@ -1707,7 +1767,7 @@
         "title": "Introduction by André Francis",
         "position": 5,
         "disc_number": 2,
-        "composition_key": "introduction by andre francis",
+        "composition_key": "introduction",
         "variant": "spoken introduction",
         "artist": "André Francis",
         "artist_credits": [
@@ -1741,7 +1801,7 @@
           }
         ],
         "isrcs": [],
-        "spotify_track_id": null,
+        "spotify_track_id": "0L4o9dAzBA1MNg3tQ5IO4G",
         "release_appearances": [
           {
             "title": "A Love Supreme",
@@ -1792,21 +1852,30 @@
             "field": "bonus_appearance",
             "source": "MusicBrainz release edition",
             "url": "https://musicbrainz.org/release/eb5f77b4-1201-4df8-9d5c-76bc417ebd66"
+          },
+          {
+            "field": "composer",
+            "source": "MusicBrainz track title and artist credit",
+            "url": null,
+            "locator": "spoken introduction credited to the announcer"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/0L4o9dAzBA1MNg3tQ5IO4G",
+            "locator": "edition release eb5f77b4-1201-4df8-9d5c-76bc417ebd66, position None"
           }
         ],
         "album_recording_date_lead": "October 2, 1965",
-        "personnel_status": "credited",
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        "composer_status": "not_a_composition",
+        "composer_note": "Spoken introduction, not a musical composition; no composer is assigned.",
+        "personnel_status": "credited"
       },
       {
         "title": "Part 1: Acknowledgment (live)",
         "position": 6,
         "disc_number": 2,
-        "composition_key": "part 1 acknowledgment",
+        "composition_key": "acknowledgment",
         "variant": "live",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -1892,7 +1961,7 @@
         "isrcs": [
           "CH1322022618"
         ],
-        "spotify_track_id": null,
+        "spotify_track_id": "2GHypX1pDpg2HvFDKPGzmK",
         "release_appearances": [
           {
             "title": "A Love Supreme",
@@ -2041,21 +2110,22 @@
             "field": "bonus_appearance",
             "source": "MusicBrainz release edition",
             "url": "https://musicbrainz.org/release/eb5f77b4-1201-4df8-9d5c-76bc417ebd66"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/2GHypX1pDpg2HvFDKPGzmK",
+            "locator": "edition release eb5f77b4-1201-4df8-9d5c-76bc417ebd66, position None"
           }
         ],
         "album_recording_date_lead": "October 2, 1965",
-        "personnel_status": "credited",
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        "personnel_status": "credited"
       },
       {
         "title": "Part 2: Resolution (live)",
         "position": 7,
         "disc_number": 2,
-        "composition_key": "part 2 resolution",
+        "composition_key": "resolution",
         "variant": "live",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -2141,7 +2211,7 @@
         "isrcs": [
           "CH1322022619"
         ],
-        "spotify_track_id": null,
+        "spotify_track_id": "0vv39OLOVOYdK6kLJIFfmX",
         "release_appearances": [
           {
             "title": "A Love Supreme",
@@ -2242,21 +2312,22 @@
             "field": "bonus_appearance",
             "source": "MusicBrainz release edition",
             "url": "https://musicbrainz.org/release/eb5f77b4-1201-4df8-9d5c-76bc417ebd66"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/0vv39OLOVOYdK6kLJIFfmX",
+            "locator": "edition release eb5f77b4-1201-4df8-9d5c-76bc417ebd66, position None"
           }
         ],
         "album_recording_date_lead": "October 2, 1965",
-        "personnel_status": "credited",
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        "personnel_status": "credited"
       },
       {
         "title": "Part 3: Pursuance (live)",
         "position": 8,
         "disc_number": 2,
-        "composition_key": "part 3 pursuance",
+        "composition_key": "pursuance",
         "variant": "live",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -2342,7 +2413,7 @@
         "isrcs": [
           "CH1322022620"
         ],
-        "spotify_track_id": null,
+        "spotify_track_id": "4RP22qLkeidQOqj9nmmKoz",
         "release_appearances": [
           {
             "title": "A Love Supreme",
@@ -2443,21 +2514,22 @@
             "field": "bonus_appearance",
             "source": "MusicBrainz release edition",
             "url": "https://musicbrainz.org/release/eb5f77b4-1201-4df8-9d5c-76bc417ebd66"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/4RP22qLkeidQOqj9nmmKoz",
+            "locator": "edition release 5c2547ca-1c78-43b1-a499-065205e4b6e2, position None"
           }
         ],
         "album_recording_date_lead": "October 2, 1965",
-        "personnel_status": "credited",
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        "personnel_status": "credited"
       },
       {
         "title": "Part 4: Psalm (live)",
         "position": 9,
         "disc_number": 2,
-        "composition_key": "part 4 psalm",
+        "composition_key": "psalm",
         "variant": "live",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -2541,7 +2613,7 @@
           }
         ],
         "isrcs": [],
-        "spotify_track_id": null,
+        "spotify_track_id": "3uqik9vfvFdNq3kXrJ9v4M",
         "release_appearances": [
           {
             "title": "A Love Supreme",
@@ -2636,21 +2708,22 @@
             "field": "bonus_appearance",
             "source": "MusicBrainz release edition",
             "url": "https://musicbrainz.org/release/eb5f77b4-1201-4df8-9d5c-76bc417ebd66"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/3uqik9vfvFdNq3kXrJ9v4M",
+            "locator": "edition release eb5f77b4-1201-4df8-9d5c-76bc417ebd66, position None"
           }
         ],
         "album_recording_date_lead": "October 2, 1965",
-        "personnel_status": "credited",
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        "personnel_status": "credited"
       },
       {
         "title": "Part 2: Resolution (alternate take)",
         "position": 10,
         "disc_number": 2,
-        "composition_key": "part 2 resolution",
+        "composition_key": "resolution",
         "variant": "alternate take",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -2734,7 +2807,7 @@
           }
         ],
         "isrcs": [],
-        "spotify_track_id": null,
+        "spotify_track_id": "2EGfG6xYO6bDR6RKMbKKyG",
         "release_appearances": [
           {
             "title": "The Classic Quartet: The Complete Impulse! Studio Recordings",
@@ -2847,21 +2920,22 @@
             "field": "bonus_appearance",
             "source": "MusicBrainz release edition",
             "url": "https://musicbrainz.org/release/eb5f77b4-1201-4df8-9d5c-76bc417ebd66"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/2EGfG6xYO6bDR6RKMbKKyG",
+            "locator": "edition release eb5f77b4-1201-4df8-9d5c-76bc417ebd66, position None"
           }
         ],
         "album_recording_date_lead": "October 2, 1965",
-        "personnel_status": "credited",
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        "personnel_status": "credited"
       },
       {
         "title": "Part 2: Resolution (Breakdown)",
         "position": 11,
         "disc_number": 2,
-        "composition_key": "part 2 resolution",
+        "composition_key": "resolution",
         "variant": "breakdown",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -2945,7 +3019,7 @@
           }
         ],
         "isrcs": [],
-        "spotify_track_id": null,
+        "spotify_track_id": "1y1xEKvePoz2lAMpeqbe7n",
         "release_appearances": [
           {
             "title": "A Love Supreme",
@@ -3046,21 +3120,22 @@
             "field": "bonus_appearance",
             "source": "MusicBrainz release edition",
             "url": "https://musicbrainz.org/release/eb5f77b4-1201-4df8-9d5c-76bc417ebd66"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/1y1xEKvePoz2lAMpeqbe7n",
+            "locator": "edition release eb5f77b4-1201-4df8-9d5c-76bc417ebd66, position None"
           }
         ],
         "album_recording_date_lead": "October 2, 1965",
-        "personnel_status": "credited",
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        "personnel_status": "credited"
       },
       {
         "title": "Part 1: Acknowledgment (alternate take)",
         "position": 12,
         "disc_number": 2,
-        "composition_key": "part 1 acknowledgment",
+        "composition_key": "acknowledgment",
         "variant": "alternate take",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -3170,7 +3245,7 @@
           }
         ],
         "isrcs": [],
-        "spotify_track_id": null,
+        "spotify_track_id": "20Z2U8iZlhfD6IGcZRRUcu",
         "release_appearances": [
           {
             "title": "A Love Supreme",
@@ -3233,21 +3308,22 @@
             "field": "bonus_appearance",
             "source": "MusicBrainz release edition",
             "url": "https://musicbrainz.org/release/eb5f77b4-1201-4df8-9d5c-76bc417ebd66"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/20Z2U8iZlhfD6IGcZRRUcu",
+            "locator": "edition release eb5f77b4-1201-4df8-9d5c-76bc417ebd66, position None"
           }
         ],
         "album_recording_date_lead": "October 2, 1965",
-        "personnel_status": "credited",
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        "personnel_status": "credited"
       },
       {
         "title": "Part 1: Acknowledgment (alternate take)",
         "position": 13,
         "disc_number": 2,
-        "composition_key": "part 1 acknowledgment",
+        "composition_key": "acknowledgment",
         "variant": "alternate take",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -3357,7 +3433,7 @@
           }
         ],
         "isrcs": [],
-        "spotify_track_id": null,
+        "spotify_track_id": "2ebi6jMBQBKbVBbfmByt14",
         "release_appearances": [
           {
             "title": "A Love Supreme",
@@ -3420,21 +3496,22 @@
             "field": "bonus_appearance",
             "source": "MusicBrainz release edition",
             "url": "https://musicbrainz.org/release/eb5f77b4-1201-4df8-9d5c-76bc417ebd66"
+          },
+          {
+            "field": "spotify_track_id",
+            "source": "Spotify album embed",
+            "url": "https://open.spotify.com/track/2ebi6jMBQBKbVBbfmByt14",
+            "locator": "edition release eb5f77b4-1201-4df8-9d5c-76bc417ebd66, position None"
           }
         ],
         "album_recording_date_lead": "October 2, 1965",
-        "personnel_status": "credited",
-        "spotify_search": {
-          "strategy": "hierarchical",
-          "status": "not_run",
-          "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        "personnel_status": "credited"
       },
       {
         "title": "A Love Supreme, Pt. I - Acknowledgement (vocal Overdub 2)",
         "position": 7,
         "disc_number": 2,
-        "composition_key": "a love supreme pt i acknowledgement",
+        "composition_key": "acknowledgment",
         "variant": "vocal overdub 2",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -3588,7 +3665,7 @@
         "title": "A Love Supreme, Pt. I - Acknowledgement (vocal Overdub 3)",
         "position": 8,
         "disc_number": 2,
-        "composition_key": "a love supreme pt i acknowledgement",
+        "composition_key": "acknowledgment",
         "variant": "vocal overdub 3",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -3742,7 +3819,7 @@
         "title": "A Love Supreme, Pt. IV - Psalm (Undubbed version)",
         "position": 11,
         "disc_number": 2,
-        "composition_key": "a love supreme pt iv psalm",
+        "composition_key": "psalm",
         "variant": "undubbed version",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -3850,7 +3927,7 @@
         "title": "A Love Supreme, Pt. I - Acknowledgement (take 1/alternate)",
         "position": 12,
         "disc_number": 2,
-        "composition_key": "a love supreme pt i acknowledgement",
+        "composition_key": "acknowledgment",
         "variant": "take 1",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -4029,7 +4106,7 @@
         "title": "A Love Supreme, Pt. I - Acknowledgement (take 2/alternate)",
         "position": 13,
         "disc_number": 2,
-        "composition_key": "a love supreme pt i acknowledgement",
+        "composition_key": "acknowledgment",
         "variant": "take 2",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -4208,7 +4285,7 @@
         "title": "A Love Supreme, Pt. I - Acknowledgement (take 3/Breakdown with studio dialogue)",
         "position": 14,
         "disc_number": 2,
-        "composition_key": "a love supreme pt i acknowledgement",
+        "composition_key": "acknowledgment",
         "variant": "take 3",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -4387,7 +4464,7 @@
         "title": "A Love Supreme, Pt. I - Acknowledgement (take 4/alternate)",
         "position": 15,
         "disc_number": 2,
-        "composition_key": "a love supreme pt i acknowledgement",
+        "composition_key": "acknowledgment",
         "variant": "take 4",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -4566,7 +4643,7 @@
         "title": "A Love Supreme, Pt. I - Acknowledgement (take 5/False Start)",
         "position": 16,
         "disc_number": 2,
-        "composition_key": "a love supreme pt i acknowledgement",
+        "composition_key": "acknowledgment",
         "variant": "take 5",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -4745,7 +4822,7 @@
         "title": "A Love Supreme, Pt. I - Acknowledgement (take 6/alternate)",
         "position": 17,
         "disc_number": 2,
-        "composition_key": "a love supreme pt i acknowledgement",
+        "composition_key": "acknowledgment",
         "variant": "take 6",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -5034,7 +5111,7 @@
         "title": "A Love Supreme, Pt. I: Acknowledgement (live in Seattle / 1965)",
         "position": 10,
         "disc_number": 3,
-        "composition_key": "a love supreme pt i acknowledgement",
+        "composition_key": "acknowledgment",
         "variant": "live in seattle 1965",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -5259,7 +5336,17 @@
         "primary_release_title": "A Love Supreme: Live in Seattle",
         "earliest_release_year": "2021",
         "recording_date": "not found yet",
-        "composer": [],
+        "composer": [
+          {
+            "name": "John Coltrane",
+            "source": "Wikipedia: A Love Supreme: Live in Seattle",
+            "source_url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle",
+            "birth_year": "1926",
+            "death_year": "1967",
+            "wikidata_id": "Q7346",
+            "life_dates": "1926-1967"
+          }
+        ],
         "lyricist": [],
         "personnel": [
           {
@@ -5432,6 +5519,12 @@
             "field": "bonus_appearance",
             "source": "MusicBrainz release edition",
             "url": "https://musicbrainz.org/release/5c2547ca-1c78-43b1-a499-065205e4b6e2"
+          },
+          {
+            "field": "composer",
+            "source": "Curated composer credits",
+            "url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle",
+            "locator": "source-backed album-specific credit override"
           }
         ],
         "album_recording_date_lead": "October 2, 1965",
@@ -5441,7 +5534,7 @@
         "title": "A Love Supreme, Pt. II: Resolution (live in Seattle / 1965)",
         "position": 12,
         "disc_number": 3,
-        "composition_key": "a love supreme pt ii resolution",
+        "composition_key": "resolution",
         "variant": "live in seattle 1965",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -5666,7 +5759,17 @@
         "primary_release_title": "A Love Supreme: Live in Seattle",
         "earliest_release_year": "2021",
         "recording_date": "not found yet",
-        "composer": [],
+        "composer": [
+          {
+            "name": "John Coltrane",
+            "source": "Wikipedia: A Love Supreme: Live in Seattle",
+            "source_url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle",
+            "birth_year": "1926",
+            "death_year": "1967",
+            "wikidata_id": "Q7346",
+            "life_dates": "1926-1967"
+          }
+        ],
         "lyricist": [],
         "personnel": [
           {
@@ -5839,6 +5942,12 @@
             "field": "bonus_appearance",
             "source": "MusicBrainz release edition",
             "url": "https://musicbrainz.org/release/5c2547ca-1c78-43b1-a499-065205e4b6e2"
+          },
+          {
+            "field": "composer",
+            "source": "Curated composer credits",
+            "url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle",
+            "locator": "source-backed album-specific credit override"
           }
         ],
         "album_recording_date_lead": "October 2, 1965",
@@ -5848,7 +5957,7 @@
         "title": "A Love Supreme, Pt. III: Pursuance (live in Seattle / 1965)",
         "position": 14,
         "disc_number": 3,
-        "composition_key": "a love supreme pt iii pursuance",
+        "composition_key": "pursuance",
         "variant": "live in seattle 1965",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -6073,7 +6182,17 @@
         "primary_release_title": "A Love Supreme: Live in Seattle",
         "earliest_release_year": "2021",
         "recording_date": "not found yet",
-        "composer": [],
+        "composer": [
+          {
+            "name": "John Coltrane",
+            "source": "Wikipedia: A Love Supreme: Live in Seattle",
+            "source_url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle",
+            "birth_year": "1926",
+            "death_year": "1967",
+            "wikidata_id": "Q7346",
+            "life_dates": "1926-1967"
+          }
+        ],
         "lyricist": [],
         "personnel": [
           {
@@ -6246,6 +6365,12 @@
             "field": "bonus_appearance",
             "source": "MusicBrainz release edition",
             "url": "https://musicbrainz.org/release/5c2547ca-1c78-43b1-a499-065205e4b6e2"
+          },
+          {
+            "field": "composer",
+            "source": "Curated composer credits",
+            "url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle",
+            "locator": "source-backed album-specific credit override"
           }
         ],
         "album_recording_date_lead": "October 2, 1965",
@@ -6271,7 +6396,17 @@
         "primary_release_title": "A Love Supreme: Live in Seattle",
         "earliest_release_year": "2021",
         "recording_date": "not found yet",
-        "composer": [],
+        "composer": [
+          {
+            "name": "John Coltrane",
+            "source": "Wikipedia: A Love Supreme: Live in Seattle",
+            "source_url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle",
+            "birth_year": "1926",
+            "death_year": "1967",
+            "wikidata_id": "Q7346",
+            "life_dates": "1926-1967"
+          }
+        ],
         "lyricist": [],
         "personnel": [
           {
@@ -6444,6 +6579,12 @@
             "field": "bonus_appearance",
             "source": "MusicBrainz release edition",
             "url": "https://musicbrainz.org/release/5c2547ca-1c78-43b1-a499-065205e4b6e2"
+          },
+          {
+            "field": "composer",
+            "source": "Curated composer credits",
+            "url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle",
+            "locator": "source-backed album-specific credit override"
           }
         ],
         "album_recording_date_lead": "October 2, 1965",
@@ -6453,7 +6594,7 @@
         "title": "A Love Supreme, Pt. IV: Psalm (live in Seattle / 1965)",
         "position": 17,
         "disc_number": 3,
-        "composition_key": "a love supreme pt iv psalm",
+        "composition_key": "psalm",
         "variant": "live in seattle 1965",
         "artist": "John Coltrane",
         "artist_credits": [
@@ -6687,12 +6828,44 @@
         "note": "Set GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX to enable one 60-second query per missing field."
       },
       {
+        "source": "Curated composer credits",
+        "field": "composer",
+        "outcome": "filled missing track credits",
+        "url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle",
+        "note": "John Coltrane",
+        "checked_at": "2026-12-24T03:13:25.074935+00:00"
+      },
+      {
+        "source": "Curated composer credits",
+        "field": "composer",
+        "outcome": "filled missing track credits",
+        "url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle",
+        "note": "John Coltrane",
+        "checked_at": "2026-12-24T03:13:25.075036+00:00"
+      },
+      {
+        "source": "Curated composer credits",
+        "field": "composer",
+        "outcome": "filled missing track credits",
+        "url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle",
+        "note": "John Coltrane",
+        "checked_at": "2026-12-24T03:13:25.075154+00:00"
+      },
+      {
+        "source": "Curated composer credits",
+        "field": "composer",
+        "outcome": "filled missing track credits",
+        "url": "https://en.wikipedia.org/wiki/A_Love_Supreme:_Live_in_Seattle",
+        "note": "John Coltrane",
+        "checked_at": "2026-12-24T03:13:25.075213+00:00"
+      },
+      {
         "source": "Spotify album embed",
         "field": "spotify_track_id",
         "outcome": "album embed retrieved",
         "url": "https://open.spotify.com/album/7Eoz7hJvaX1eFkbpQxC5PA",
         "note": "4 embedded tracks from MusicBrainz release 0f509273-ed3a-47f9-a615-a465f7f6b0b2",
-        "checked_at": "2026-12-24T01:47:16.994620+00:00"
+        "checked_at": "2026-12-24T03:13:27.292209+00:00"
       },
       {
         "source": "Spotify album embed",
@@ -6700,7 +6873,7 @@
         "outcome": "album embed retrieved",
         "url": "https://open.spotify.com/album/5mHaZSJyH9DJcOlq1HVsjh",
         "note": "13 embedded tracks from MusicBrainz release eb5f77b4-1201-4df8-9d5c-76bc417ebd66",
-        "checked_at": "2026-12-24T01:47:18.908172+00:00"
+        "checked_at": "2026-12-24T03:13:29.436701+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -6708,7 +6881,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/15f4a77e-1299-4383-8adf-6195d157b6d0",
         "note": null,
-        "checked_at": "2026-12-24T01:47:20.415073+00:00"
+        "checked_at": "2026-12-24T03:13:31.460708+00:00"
       },
       {
         "source": "Spotify album embed",
@@ -6716,7 +6889,7 @@
         "outcome": "album embed retrieved",
         "url": "https://open.spotify.com/album/2oYI2J7TMZPGvjSMRfVfDR",
         "note": "30 embedded tracks from MusicBrainz release 5c2547ca-1c78-43b1-a499-065205e4b6e2",
-        "checked_at": "2026-12-24T01:47:22.343332+00:00"
+        "checked_at": "2026-12-24T03:13:33.279263+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -6724,7 +6897,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/c1358c7b-580e-4bf0-b348-820534ad957f",
         "note": null,
-        "checked_at": "2026-12-24T01:47:24.792257+00:00"
+        "checked_at": "2026-12-24T03:13:34.426467+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -6732,7 +6905,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/f2279cd0-69a5-4f55-81da-605a282b3663",
         "note": null,
-        "checked_at": "2026-12-24T01:47:26.261230+00:00"
+        "checked_at": "2026-12-24T03:13:37.020768+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -6740,7 +6913,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/fb072cc4-5113-499c-afc3-0bce2a334f3b",
         "note": null,
-        "checked_at": "2026-12-24T01:47:30.163405+00:00"
+        "checked_at": "2026-12-24T03:13:38.460648+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -6748,7 +6921,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/001d5f85-3997-4976-89f0-b3ca2d7dad7d",
         "note": null,
-        "checked_at": "2026-12-24T01:47:32.854568+00:00"
+        "checked_at": "2026-12-24T03:13:41.015434+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -6756,7 +6929,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/9932c604-a68d-4a09-baeb-4589bfba0ddb",
         "note": null,
-        "checked_at": "2026-12-24T01:47:34.923307+00:00"
+        "checked_at": "2026-12-24T03:13:43.218885+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -6764,7 +6937,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/b16d7b07-fe5f-4609-9d21-3502fc9d6403",
         "note": null,
-        "checked_at": "2026-12-24T01:47:36.602014+00:00"
+        "checked_at": "2026-12-24T03:13:44.683760+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -6772,7 +6945,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/864c53b8-47c8-458d-9f78-0d3f7be68d58",
         "note": null,
-        "checked_at": "2026-12-24T01:47:38.080731+00:00"
+        "checked_at": "2026-12-24T03:13:47.228971+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -6780,7 +6953,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/75a79676-af3d-4efa-a89d-ef613874f696",
         "note": null,
-        "checked_at": "2026-12-24T01:47:40.803782+00:00"
+        "checked_at": "2026-12-24T03:13:48.712964+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -6788,7 +6961,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/1e0f5d3d-bbee-407b-95d1-66d9a43a9c7f",
         "note": null,
-        "checked_at": "2026-12-24T01:47:42.332365+00:00"
+        "checked_at": "2026-12-24T03:13:51.308956+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -6796,7 +6969,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/246ce68b-b9c2-4556-b20b-f1d3b6a7ccaa",
         "note": null,
-        "checked_at": "2026-12-24T01:47:43.855351+00:00"
+        "checked_at": "2026-12-24T03:13:52.753171+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -6804,7 +6977,7 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/77d06b99-117a-3ba3-8230-69361ad7be91",
         "note": null,
-        "checked_at": "2026-12-24T01:47:46.529791+00:00"
+        "checked_at": "2026-12-24T03:13:55.338346+00:00"
       },
       {
         "source": "MusicBrainz URL relationships",
@@ -6812,92 +6985,22 @@
         "outcome": "no Spotify album URL relationship",
         "url": "https://musicbrainz.org/release/f0c080e2-6e96-4e0c-a8b5-30a86a8effc4",
         "note": null,
-        "checked_at": "2026-12-24T01:47:48.260139+00:00"
+        "checked_at": "2026-12-24T03:13:56.938322+00:00"
       },
       {
         "source": "Spotify Web API album lookup",
         "field": "spotify_track_id",
         "outcome": "rate_limited",
         "url": "https://api.spotify.com/v1/search",
-        "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=7343s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
-        "checked_at": "2026-12-24T01:47:48.760258+00:00"
+        "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=2174s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
+        "checked_at": "2026-12-24T03:13:57.417055+00:00"
       }
     ],
     "missing": [
       {
-        "track": "Introduction by André Francis",
-        "field": "composer",
-        "reason": "not found after source waterfall"
-      },
-      {
         "track": "Introduction (live in Juan-Les-Pins, France/1965)",
         "field": "composer",
         "reason": "not found after source waterfall"
-      },
-      {
-        "track": "Interlude 1 (live in Seattle / 1965)",
-        "field": "composer",
-        "reason": "not found after source waterfall"
-      },
-      {
-        "track": "Interlude 2 (live in Seattle / 1965)",
-        "field": "composer",
-        "reason": "not found after source waterfall"
-      },
-      {
-        "track": "Interlude 3 (live in Seattle / 1965)",
-        "field": "composer",
-        "reason": "not found after source waterfall"
-      },
-      {
-        "track": "Interlude 4 (live in Seattle / 1965)",
-        "field": "composer",
-        "reason": "not found after source waterfall"
-      },
-      {
-        "track": "Introduction by André Francis",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Part 1: Acknowledgment (live)",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Part 2: Resolution (live)",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Part 3: Pursuance (live)",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Part 4: Psalm (live)",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Part 2: Resolution (alternate take)",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Part 2: Resolution (Breakdown)",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Part 1: Acknowledgment (alternate take)",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
-      },
-      {
-        "track": "Part 1: Acknowledgment (alternate take)",
-        "field": "spotify_track_id",
-        "reason": "not found in the album-level Spotify lookup"
       },
       {
         "track": "A Love Supreme, Pt. I - Acknowledgement (take 1/alternate)",
@@ -8947,7 +9050,7 @@
         {
           "recording_mbid": "945bcf98-4fa5-4afe-942c-8936c3d80263",
           "title": "Part III - Pursuance (original Mono Reference Master)",
-          "reason": "no original recording met the conservative identity rules",
+          "reason": "arrangement/version qualifiers differ",
           "release_appearances": [
             {
               "release_id": "b16d7b07-fe5f-4609-9d21-3502fc9d6403",
@@ -8964,7 +9067,7 @@
         {
           "recording_mbid": "5108c81d-b559-4411-aa37-0b686922b094",
           "title": "Part IV - Psalm (original Mono Reference Master)",
-          "reason": "no original recording met the conservative identity rules",
+          "reason": "arrangement/version qualifiers differ",
           "release_appearances": [
             {
               "release_id": "b16d7b07-fe5f-4609-9d21-3502fc9d6403",
@@ -9032,7 +9135,7 @@
       }
     ],
     "publication_ready": false,
-    "research_finished": "2026-12-24T01:47:48.760448+00:00"
+    "research_finished": "2026-12-24T03:13:57.417336+00:00"
   },
-  "updated_at": "2026-12-24T01:47:48.774089+00:00"
+  "updated_at": "2026-12-24T03:13:57.430665+00:00"
 }
