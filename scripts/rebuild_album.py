@@ -615,55 +615,67 @@ def spotify_token() -> str:
 
 
 def spotify_search_query_tiers(track: dict[str, Any]) -> list[tuple[str, str]]:
-    """Cheap, highly constrained Spotify queries first; broaden only on failure."""
+    """ISRC-first search followed by raw, normalized, artist-credit and album-context tiers."""
     title = str(track.get("title") or "").strip()
-    artist = str(track.get("artist") or "").strip()
     album = str(track.get("primary_release_title") or track.get("album_title") or "").strip()
-    tiers = []
-    # MusicBrainz supplies recording-level ISRCs. Spotify still documents the
-    # isrc: track-search filter even though returned external_ids are deprecated.
+    artists = []
+    for value in [track.get("artist")] + [
+        x.get("name") for x in (track.get("artist_credits") or []) if isinstance(x, dict)
+    ]:
+        value = str(value or "").strip()
+        if value and norm(value) not in {norm(x) for x in artists}:
+            artists.append(value)
+    tiers, seen_isrcs = [], set()
     for isrc in track.get("isrcs", []) or []:
         value = str(isrc or "").strip().upper()
-        if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{3}[0-9]{7}", value):
+        if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{3}[0-9]{7}", value) and value not in seen_isrcs:
+            seen_isrcs.add(value)
             tiers.append((f"isrc_{value}", f"isrc:{value}"))
-    if title and artist:
-        tiers.append(("exact_title_artist", f'track:"{title}" artist:"{artist}"'))
-    if title and album:
-        tiers.append(("title_album", f'track:"{title}" album:"{album}"'))
-    if title and artist:
-        tiers.append(("broad_title_artist", f'{title} {artist}'))
+    for index, title_form in enumerate(spotify_title_query_forms(title)):
+        title_label = "raw" if index == 0 else f"normalized_{index}"
+        for artist_index, artist in enumerate(artists):
+            artist_label = "primary" if artist_index == 0 else f"credit_{artist_index}"
+            tiers.append((f"{title_label}_{artist_label}",
+                          f'track:"{title_form}" artist:"{artist}"'))
+        if album:
+            tiers.append((f"{title_label}_album", f'track:"{title_form}" album:"{album}"'))
+    if title and artists:
+        tiers.append(("broad_title_artist", f'{title} {artists[0]}'))
     if title:
         tiers.append(("title_only", f'track:"{title}"'))
-    # Keep deterministic order while avoiding duplicate API calls.
     seen = set()
     return [(name, query) for name, query in tiers
             if not (query.casefold() in seen or seen.add(query.casefold()))]
 
 
 def spotify_candidate_identity(track: dict[str, Any], candidate: dict[str, Any]) -> tuple[bool, int, dict[str, Any]]:
-    """Conservative recording-level check; never use title alone for auto-matching."""
+    """Require normalized title+variant, artist and near-identical duration."""
     target_key, target_variant = normalize_song_title(str(track.get("title") or ""))
     candidate_key, candidate_variant = normalize_song_title(str(candidate.get("name") or ""))
     title_ok = target_key == candidate_key and norm(target_variant or "") == norm(candidate_variant or "")
-    wanted_artist = norm(str(track.get("artist") or ""))
+    wanted_artists = [norm(str(track.get("artist") or ""))]
+    wanted_artists.extend(norm(str(x.get("name") or "")) for x in track.get("artist_credits", [])
+                           if isinstance(x, dict))
+    wanted_artists = [x for x in wanted_artists if x]
     candidate_artists = [norm(str(x.get("name") or "")) for x in candidate.get("artists", [])
-                         if isinstance(x, dict)]
-    artist_ok = bool(wanted_artist and any(
-        a and (a == wanted_artist or a in wanted_artist or wanted_artist in a)
-        for a in candidate_artists))
+                         if isinstance(x, dict) and x.get("name")]
+    artist_ok = bool(wanted_artists and candidate_artists and any(
+        wanted == actual or wanted in actual or actual in wanted
+        for wanted in wanted_artists for actual in candidate_artists))
     target_duration, candidate_duration = track.get("duration_ms"), candidate.get("duration_ms")
     duration_delta = (abs(int(target_duration) - int(candidate_duration))
                       if target_duration is not None and candidate_duration is not None else None)
-    duration_ok = duration_delta is not None and duration_delta <= 5000
+    tolerance = int(track.get("spotify_duration_tolerance_ms") or 10000)
+    duration_ok = duration_delta is not None and duration_delta <= tolerance
     album_name = norm(str(track.get("primary_release_title") or track.get("album_title") or ""))
     candidate_album = norm(str((candidate.get("album") or {}).get("name") or ""))
     album_ok = bool(album_name and candidate_album and album_name == candidate_album)
-    # A strong artist match plus near-identical duration is required. Album
-    # agreement adds confidence but cannot compensate for a different artist.
     accepted = title_ok and artist_ok and duration_ok
     score = (100 if title_ok else 0) + (35 if artist_ok else 0) + (25 if duration_ok else 0) + (15 if album_ok else 0)
-    return accepted, score, {"title_match": title_ok, "artist_match": artist_ok,
-                             "duration_delta_ms": duration_delta, "album_match": album_ok}
+    return accepted, score, {"title_match": title_ok, "target_variant": target_variant,
+                             "candidate_variant": candidate_variant, "artist_match": artist_ok,
+                             "duration_delta_ms": duration_delta, "duration_tolerance_ms": tolerance,
+                             "album_match": album_ok}
 
 
 def spotify_search_hierarchical(track: dict[str, Any], token: str, max_tiers: int | None = None) -> tuple[str | None, dict[str, Any]]:
