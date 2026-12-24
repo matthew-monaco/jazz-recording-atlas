@@ -193,8 +193,8 @@ jobs:
           enabled = bool(album_id and not state.get("queue_paused")
                          and dispatch.get("publish_to_site") and dispatch.get("auto_advance"))
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"dispatch={'true' if enabled else 'false'}\\n")
-              output.write(f"album_id={album_id}\\n")
+              output.write(f"dispatch={'true' if enabled else 'false'}\n")
+              output.write(f"album_id={album_id}\n")
           if enabled:
               print(f"Ready to immediately dispatch next album: {album_id}")
           elif state.get("queue_paused"):
