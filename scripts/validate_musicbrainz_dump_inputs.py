@@ -13,7 +13,7 @@ POSTGRES={
  "postgres_release":{"release_mbid","title","release_group_mbid","date","track_count"},
  "postgres_track":{"release_mbid","medium_position","track_position","track_title","track_mbid","recording_mbid","recording_title","recording_length_ms"},
 }
-REQUIRED_ENTITY_TYPES={"release-group","work","artist","instrument"}
+REQUIRED_ENTITY_TYPES={"release-group","work","artist","recording","instrument"}
 
 def digest(path):
  h=hashlib.sha256()
