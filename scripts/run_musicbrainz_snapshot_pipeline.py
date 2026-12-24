@@ -18,7 +18,7 @@ def pipeline_arguments(root: Path) -> tuple[list[str], list[str], str]:
     required = ("canonical_metadata", "canonical_release_map", "canonical_recording_map", "release_jsonl")
     missing = [key for key in required if not inputs.get(key)]
     entity_inputs = inputs.get("entity_inputs") or {}
-    required_entities = ("release-group", "artist", "work", "instrument")
+    required_entities = ("release-group", "artist", "recording", "work", "instrument")
     missing_entities = [key for key in required_entities if not entity_inputs.get(key)]
     if missing or missing_entities:
         raise ValueError(f"download manifest missing pipeline inputs: {missing}; entity inputs: {missing_entities}")
