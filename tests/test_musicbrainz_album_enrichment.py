@@ -66,6 +66,7 @@ class AlbumEnrichmentTests(unittest.TestCase):
             artist_file.write_text(json.dumps({
                 "id": composer_id,
                 "name": "Composer",
+                "life-span": {"begin": "1900", "end": "1980", "ended": True},
                 "relations": [
                     {
                         "type": "composer",
@@ -82,6 +83,13 @@ class AlbumEnrichmentTests(unittest.TestCase):
                 ],
             }) + "\n", encoding="utf-8")
 
+            with artist_file.open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps({
+                    "id": "performer-1",
+                    "name": "Performer",
+                    "life-span": {"begin": "1920", "end": "1990", "ended": True},
+                }) + "\\n")
+
             database = root / "entities.sqlite"
             ingest([("work", work_file), ("artist", artist_file)], database)
             output = root / "enriched.jsonl"
@@ -92,9 +100,13 @@ class AlbumEnrichmentTests(unittest.TestCase):
             self.assertEqual(stats["albums_enriched"], 1)
             self.assertEqual(len(track["work_candidates"]), 1)
             self.assertEqual(track["work_candidates"][0]["work_mbid"], work_id)
+            composer_claim = track["work_candidates"][0]["artist_relationship_claims"][0]
+            self.assertEqual(composer_claim["artist_entity"]["life_span"]["begin"], "1900")
+            self.assertEqual(track["work_candidates"][0]["lyricist_credit_status"], "no_lyricist_relationship_found_in_staged_entities")
             self.assertEqual(len(track["recording_personnel_relationship_claims"]), 1)
             self.assertEqual(track["recording_personnel_relationship_claims"][0]["target_mbid"], "performer-1")
             self.assertEqual(track["recording_personnel_relationship_claims"][0]["source"], "embedded_release_dump_recording")
+            self.assertEqual(track["recording_personnel_relationship_claims"][0]["artist_entity"]["life_span"]["end"], "1990")
             self.assertEqual(track["personnel_relationship_status"], "direct_recording_relationships_found")
 
 
