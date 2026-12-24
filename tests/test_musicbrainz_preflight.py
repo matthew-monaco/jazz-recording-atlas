@@ -17,14 +17,14 @@ class PreflightTests(unittest.TestCase):
    recmap=write_csv("rec.csv",["recording_mbid","canonical_recording_mbid","canonical_release_mbid"],[])
    release=p/"release.jsonl";release.write_text(json.dumps({"id":"release-1"})+"\n")
    entities=[]
-   for kind in ["release-group","work","artist","instrument"]:
+   for kind in ["release-group","work","artist","recording","instrument"]:
     path=p/(kind+".jsonl");path.write_text(json.dumps({"id":kind+"-1"})+"\n");entities.append((kind,path))
    args=SimpleNamespace(canonical_metadata=meta,canonical_release_map=relmap,canonical_recording_map=recmap,
     release_jsonl=release,entity_inputs=entities,postgres_release_csv=None,postgres_track_csv=None,
     snapshot_label="fixture",sample_records=1,report=p/"preflight.json")
    report=validate(args)
    self.assertEqual(report["status"],"ready_for_ingestion")
-   self.assertEqual(len(report["sources"]),8)
+   self.assertEqual(len(report["sources"]),9)
    self.assertTrue(args.report.exists())
    self.assertEqual(len(report["sources"][0]["sha256"]),64)
    args.expected_lockfile=args.report
