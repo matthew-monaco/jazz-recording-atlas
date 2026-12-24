@@ -60,7 +60,7 @@ def personnel_for_record(record: dict[str, Any]) -> list[dict[str, Any]]:
 def missing_for_track(track: dict[str, Any]) -> list[dict[str, str]]:
     missing = []
     title = track.get("title") or "Untitled track"
-    for field in ("title", "artist", "duration_ms", "earliest_release_year"):
+    for field in ("title", "duration_ms"):
         if not track.get(field):
             missing.append({"track": title, "field": field})
     composers = track.get("composers") or []
@@ -141,6 +141,20 @@ def build(shards: list[Path], minimum_tracks: int = 3) -> dict[str, Any]:
         for track in tracks:
             missing.extend(missing_for_track(track))
         dates = sorted(album["dates"])
+        # Edition dates are candidates only. The Atlas requires a verified
+        # earliest accepted/original issue year, which this dump cannot prove.
+        missing.append({"track": album["title"], "field": "verified_original_release_year"})
+        required_slots = 3 + 5 * len(tracks)
+        for track in tracks:
+            for role, people in (("composer", track.get("composers") or []),
+                                 ("lyricist", track.get("lyricists") or []),
+                                 ("personnel", track.get("personnel") or [])):
+                for person in people:
+                    name = str(person.get("name") or "").strip()
+                    if name.casefold() not in {"traditional", "anonymous"}:
+                        required_slots += 1
+                    if role == "personnel":
+                        required_slots += 1
         by_disc: dict[str, set[int]] = defaultdict(set)
         position_unknown = False
         for track in tracks:
@@ -166,12 +180,15 @@ def build(shards: list[Path], minimum_tracks: int = 3) -> dict[str, Any]:
             "track_position_gaps": gaps,
             "track_position_data_incomplete": position_unknown,
             "missing_requirement_count": len(missing),
-            "required_slot_count": max(3 + 7 * len(tracks), len(missing)),
-            "completion_percent": round(100 * (max(3 + 7 * len(tracks), len(missing)) - len(missing)) / max(3 + 7 * len(tracks), len(missing)), 2),
+            "required_slot_count": required_slots,
+            "completion_percent": round(100 * (required_slots - len(missing)) / required_slots, 2) if required_slots else 0.0,
             "publishable_by_metadata": False,
             "missing_field_counts": dict(sorted({field: sum(1 for item in missing if item["field"] == field) for field in {item["field"] for item in missing}}.items())),
             "missing": missing,
             "candidate_release_dates": dates,
+            "candidate_release_year": min((d[:4] for d in dates if len(d) >= 4), default=""),
+            "original_release_year_status": "unverified_candidate_dates_only" if dates else "missing",
+            "required_original_release_year_verified": False,
             "formats": sorted(album["formats"]),
             "labels": sorted(album["labels"]),
             "chronology_status": "release_edition_only_requires_release_group_family_and_original_issue_verification",
@@ -188,7 +205,7 @@ def build(shards: list[Path], minimum_tracks: int = 3) -> dict[str, Any]:
         "candidate_count": len(candidates),
         "provisional_exact_title_artist_family_count": len(family_keys),
         "minimum_observed_recordings_per_release": minimum_tracks,
-        "scope_note": "Provisional release editions. Exact normalized title+artist buckets indicate possible album families only and are not verified MusicBrainz release groups; no expected total track count is inferred. Internal gaps in observed disc/track numbering are flagged. No composer, lyricist, personnel, or biography data is inferred beyond the recording-level evidence present in the archive.",
+        "scope_note": "Ranks every qualifying release edition found in all supplied recording shards. Exact normalized title+artist buckets are possible families, not verified MusicBrainz release groups. No expected total track count is inferred. Internal disc/track-number gaps are flagged. Edition dates are candidates only; every release still lacks verified earliest accepted/original issue-year evidence. Requirement slots count track title, duration, composer, lyricist status, track-specific personnel, every applicable person life-date, every performer instrument, and the album's verified original release year. No metadata is inferred beyond supplied evidence.",
         "candidates": candidates,
     }
 
