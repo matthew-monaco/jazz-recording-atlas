@@ -149,7 +149,7 @@ jobs:
               state = json.loads(state_path.read_text(encoding="utf-8"))
               state["last_successful_album"] = marker["album_id"]
               state["last_successful_research_run_id"] = marker.get("research_run_id")
-              state_path.write_text(json.dumps(state, indent=2) + "\\n", encoding="utf-8")
+              state_path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
 
           marker_path.unlink()
           PY
