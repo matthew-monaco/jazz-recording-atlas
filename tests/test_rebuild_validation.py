@@ -20,7 +20,7 @@ class RebuildValidationTests(unittest.TestCase):
         base={"title":"A","artist":"B","primary_release_title":"Kind of Blue","earliest_release_year":"1959",
               "composer":[{"name":"C","life_dates":"1900-1980"}],"duration_ms":100000,
               "personnel":[{"name":"D","life_dates":"1920-1990","instruments":["trumpet"]}],
-              "spotify_track_id":"1234567890123456789012","recording_mbid":"original"}
+              "spotify_track_id":"1234567890123456789012","recording_mbid":"original","lyricist_status":"instrumental"}
         bonus=dict(base,title="Flamenco Sketches (alternate take)",spotify_track_id="2234567890123456789012",
                    recording_mbid="bonus",is_bonus=True,from_release_label="from 1997 rerelease",first_appearance_year="1997")
         report={"album":{"expected_original_tracks":1},"original_track_count":1,"tracks":[base,bonus],
