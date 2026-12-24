@@ -86,12 +86,10 @@ def main() -> None:
     queue = json.loads((base / "queue.json").read_text(encoding="utf-8"))
     state = json.loads((base / "state.json").read_text(encoding="utf-8"))
     dispatch_path = base / "dispatch.json"
-    if not dispatch_path.exists():
-        raise RuntimeError("Cannot identify failed album: data/rebuild/dispatch.json is missing")
-    dispatch = json.loads(dispatch_path.read_text(encoding="utf-8"))
+    dispatch = json.loads(dispatch_path.read_text(encoding="utf-8")) if dispatch_path.exists() else {}
     album_id = str(args.album_id or dispatch.get("album_id") or "").strip()
     if not album_id:
-        raise RuntimeError("Cannot identify failed album: dispatch.json has no album_id")
+        raise RuntimeError("Cannot identify failed album: pass --album-id or provide dispatch.json")
 
     report_path = base / "research" / f"{album_id}.json"
     checkpoint_path = base / "checkpoints" / f"{album_id}.json"
