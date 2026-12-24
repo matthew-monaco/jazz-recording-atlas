@@ -4,12 +4,14 @@
     "title": "Waltz for Debby",
     "artist": "Bill Evans Trio",
     "musicbrainz_release_group_id": "392e7fcf-5ae9-37f6-b8c9-57901cfbee1f",
-    "musicbrainz_release_id": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
+    "musicbrainz_release_id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
     "expected_original_tracks": 6,
-    "notes": "Original 1962 Riverside RLP-9399 programme; six original performances. Seed MusicBrainz release is a six-track Riverside reissue of that programme; exclude the ten-track expanded live CD from the original sequence.",
+    "notes": "Pinned to the original US Riverside RLP 399 12-inch LP (1962), six-track programme. The 1990 US CD release e791c133 adds four unique live takes/tracks; preserve those as bonus tracks, giving a ten-track complete album family.",
     "source_urls": [
       "https://musicbrainz.org/release-group/392e7fcf-5ae9-37f6-b8c9-57901cfbee1f",
-      "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617"
+      "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
+      "https://musicbrainz.org/release/ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
+      "https://musicbrainz.org/release/e791c133-bdda-434e-bc12-7ceb08de2701"
     ],
     "spotify_track_id_overrides": [
       {
@@ -49,22 +51,46 @@
         "source_locator": "Spotify artist track listing links Bill Evans Trio, Milestones; matches OJC Remaster album track 6 and 6:32 duration."
       }
     ],
-    "lyricist_status_source_url": "https://www.qobuz.com/us-en/album/waltz-for-debby-bill-evans-trio/0002521862102",
+    "lyricist_status_source_url": "https://musicbrainz.org/release/e791c133-bdda-434e-bc12-7ceb08de2701",
     "lyricist_status_overrides": {
       "Waltz for Debby": "instrumental",
+      "Waltz for Debby (take 1)": "instrumental",
+      "Waltz for Debby (take 2)": "instrumental",
       "Detour Ahead": "instrumental",
+      "Detour Ahead (take 1)": "instrumental",
+      "Detour Ahead (take 2)": "instrumental",
       "Milestones": "instrumental"
-    }
+    },
+    "expected_total_tracks": 10,
+    "edition_release_ids": [
+      "e791c133-bdda-434e-bc12-7ceb08de2701"
+    ],
+    "original_release": {
+      "country": "US",
+      "release_year": 1962,
+      "label": "Riverside",
+      "catalog_number": "RLP 399",
+      "format": "12\" vinyl"
+    },
+    "original_track_titles": [
+      "My Foolish Heart",
+      "Waltz for Debby",
+      "Detour Ahead",
+      "My Romance",
+      "Some Other Time",
+      "Milestones"
+    ],
+    "official_metadata_url": "https://musicbrainz.org/release/ec2c6ebc-7ef7-45e9-9a50-d59854daa88c"
   },
-  "musicbrainz_release_id": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
+  "musicbrainz_release_id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
   "original_release": {
-    "id": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
+    "id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
     "title": "Waltz for Debby",
-    "date": "2002",
-    "artist": "Bill Evans Trio",
+    "date": "1962",
+    "artist": "Bill Evans Trio with Scott LaFaro & Paul Motian",
     "release_group_id": "392e7fcf-5ae9-37f6-b8c9-57901cfbee1f"
   },
-  "research_started": "2026-12-24T03:44:50.539698+00:00",
+  "research_started": "2026-12-24T05:56:50.415359+00:00",
   "tracks": [
     {
       "title": "My Foolish Heart",
@@ -72,19 +98,31 @@
       "disc_number": 1,
       "composition_key": "my foolish heart",
       "variant": null,
-      "artist": "Bill Evans Trio",
+      "artist": "Bill Evans Trio with Scott LaFaro, Paul Motian",
       "artist_credits": [
         {
           "name": "Bill Evans Trio",
           "mbid": "d0630a08-3b40-4cb4-9f48-7d525262c1f6",
           "entity_type": "Group",
+          "joinphrase": " with "
+        },
+        {
+          "name": "Scott LaFaro",
+          "mbid": "97cc902a-2850-4db8-8218-186f3b5a1ea5",
+          "entity_type": "Person",
+          "joinphrase": ", "
+        },
+        {
+          "name": "Paul Motian",
+          "mbid": "9be59e25-f609-46b2-90cb-2db39b1a1910",
+          "entity_type": "Person",
           "joinphrase": ""
         }
       ],
-      "recording_mbid": "d29cffa0-b765-4ff3-85a5-95aa22ee58c4",
-      "duration_ms": 298000,
+      "recording_mbid": "0911d89c-2635-4ab1-ab45-b478884be364",
+      "duration_ms": 297373,
       "primary_release_title": "Waltz for Debby",
-      "primary_release_id": "b866e6df-abc3-48cd-9ecd-62acf6da47de",
+      "primary_release_id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
       "earliest_release_year": "1962",
       "recording_date": "not found yet",
       "composer": [
@@ -109,201 +147,53 @@
           "life_dates": "1901-1976"
         }
       ],
-      "personnel": [
-        {
-          "name": "Bill Evans",
-          "mbid": "8247a3f2-3a8e-4256-b322-6c57b03a4e36",
-          "instruments": [
-            "piano"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1929",
-          "death_year": "1980",
-          "wikidata_id": "Q208205",
-          "life_dates": "1929-1980"
-        },
-        {
-          "name": "Scott LaFaro",
-          "mbid": "97cc902a-2850-4db8-8218-186f3b5a1ea5",
-          "instruments": [
-            "double bass"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1936",
-          "death_year": "1961",
-          "wikidata_id": "Q707857",
-          "life_dates": "1936-1961"
-        },
-        {
-          "name": "Paul Motian",
-          "mbid": "9be59e25-f609-46b2-90cb-2db39b1a1910",
-          "instruments": [
-            "drums (drum set)"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1931",
-          "death_year": "2011",
-          "wikidata_id": "Q740581",
-          "life_dates": "1931-2011"
-        }
-      ],
-      "isrcs": [
-        "DEA319801340",
-        "USCHR1349178",
-        "USF186100091",
-        "USFI86100091"
-      ],
-      "spotify_track_id": "6J973mNweqCDzoGfl2v8SA",
+      "personnel": [],
+      "isrcs": [],
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Waltz for Debby",
           "date": "1962",
-          "release_mbid": "b866e6df-abc3-48cd-9ecd-62acf6da47de",
-          "release_id": "b866e6df-abc3-48cd-9ecd-62acf6da47de"
+          "release_mbid": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
+          "release_id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c"
         },
         {
+          "release_id": "a1dd240a-3860-4437-9cde-f8660b13f71d",
           "title": "Waltz for Debby",
           "date": "1986-02-21",
-          "release_mbid": "a1dd240a-3860-4437-9cde-f8660b13f71d",
-          "release_id": "a1dd240a-3860-4437-9cde-f8660b13f71d"
+          "year": "1986",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 1,
+          "spotify_position": 1
         },
         {
-          "title": "Waltz for Debby",
-          "date": "1990-10-17",
-          "release_mbid": "e791c133-bdda-434e-bc12-7ceb08de2701",
-          "release_id": "e791c133-bdda-434e-bc12-7ceb08de2701"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1992",
-          "release_mbid": "613d12f5-dc79-39a6-9e5e-6b969c221bd0",
-          "release_id": "613d12f5-dc79-39a6-9e5e-6b969c221bd0"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1997-05-28",
-          "release_mbid": "8b25c8ec-d2da-3ee2-882d-b46afc15b736",
-          "release_id": "8b25c8ec-d2da-3ee2-882d-b46afc15b736"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1997-07-16",
-          "release_mbid": "498a9d2f-3d06-30de-988c-25299e77d212",
-          "release_id": "498a9d2f-3d06-30de-988c-25299e77d212"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1998",
-          "release_mbid": "edab5df2-e1a2-4706-bb1f-cac2758ae384",
-          "release_id": "edab5df2-e1a2-4706-bb1f-cac2758ae384"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1998-03-30",
-          "release_mbid": "acf52ddc-8af3-4270-a213-83d238ac7da5",
-          "release_id": "acf52ddc-8af3-4270-a213-83d238ac7da5"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2000-08-01",
-          "release_mbid": "6999e623-c8d6-4b30-91a0-77abe0ca3ad9",
-          "release_id": "6999e623-c8d6-4b30-91a0-77abe0ca3ad9"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2000-10-10",
-          "release_mbid": "5b4ea2ee-6271-42f0-8e82-e71d223cf045",
-          "release_id": "5b4ea2ee-6271-42f0-8e82-e71d223cf045"
-        },
-        {
+          "release_id": "f6094787-97b0-444c-b322-7715cbabdadd",
           "title": "Waltz for Debby",
           "date": "2002",
-          "release_mbid": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
-          "release_id": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617"
+          "year": "2002",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 1,
+          "spotify_position": 1
+        },
+        {
+          "title": "Seven Classic Albums",
+          "date": "2012",
+          "release_mbid": "1ab6caf3-764c-4992-b41a-b5c1852bbaa0",
+          "release_id": "1ab6caf3-764c-4992-b41a-b5c1852bbaa0"
         },
         {
           "title": "Waltz for Debby",
-          "date": "2002",
-          "release_mbid": "8bd50dee-2673-4b76-80f0-68d430ac32ff",
-          "release_id": "8bd50dee-2673-4b76-80f0-68d430ac32ff"
+          "date": "2012",
+          "release_mbid": "bd3989fe-8900-4d90-965c-2477319b3e10",
+          "release_id": "bd3989fe-8900-4d90-965c-2477319b3e10"
         },
         {
-          "title": "Waltz for Debby",
-          "date": "2002",
-          "release_mbid": "f6094787-97b0-444c-b322-7715cbabdadd",
-          "release_id": "f6094787-97b0-444c-b322-7715cbabdadd"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2002-06-11",
-          "release_mbid": "4633a180-87f0-4ea9-b541-b1de2ecf71a3",
-          "release_id": "4633a180-87f0-4ea9-b541-b1de2ecf71a3"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2003",
-          "release_mbid": "553126d1-3cea-4b90-b6f3-14ace1e4d7c1",
-          "release_id": "553126d1-3cea-4b90-b6f3-14ace1e4d7c1"
-        },
-        {
-          "title": "The Complete Village Vanguard Recordings, 1961",
-          "date": "2005-09-13",
-          "release_mbid": "63893b9a-5eee-3a9b-9a96-5c9444052caf",
-          "release_id": "63893b9a-5eee-3a9b-9a96-5c9444052caf"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2005-12-07",
-          "release_mbid": "0527d4e9-908d-4a64-9b94-cc9f12081811",
-          "release_id": "0527d4e9-908d-4a64-9b94-cc9f12081811"
-        },
-        {
-          "title": "Waltz For Debby",
-          "date": "2006",
-          "release_mbid": "31bd794a-1eef-4ada-8217-4ba0854027db",
-          "release_id": "31bd794a-1eef-4ada-8217-4ba0854027db"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2006-07-26",
-          "release_mbid": "1d3321df-fc06-36d9-9ea5-cbc5d00184c2",
-          "release_id": "1d3321df-fc06-36d9-9ea5-cbc5d00184c2"
-        },
-        {
-          "title": "The Complete Live at the Village Vanguard 1961",
-          "date": "2006-09-21",
-          "release_mbid": "79de0cd3-cbb2-4a77-a693-81d7f26a307f",
-          "release_id": "79de0cd3-cbb2-4a77-a693-81d7f26a307f"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2006-09-27",
-          "release_mbid": "986bc833-562e-3044-bfb5-c26402405163",
-          "release_id": "986bc833-562e-3044-bfb5-c26402405163"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2009",
-          "release_mbid": "5e08ec59-6b9a-45c1-a8f6-b35847077099",
-          "release_id": "5e08ec59-6b9a-45c1-a8f6-b35847077099"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2010",
-          "release_mbid": "b4aeb1b3-f480-44e5-b178-2b8bb0f62d2e",
-          "release_id": "b4aeb1b3-f480-44e5-b178-2b8bb0f62d2e"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2010",
-          "release_mbid": "26ae4d61-1f60-41fc-96f2-ca506231aa86",
-          "release_id": "26ae4d61-1f60-41fc-96f2-ca506231aa86"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2012-10-01",
-          "release_mbid": "bf9be91d-968a-4903-9b97-d0bd8decb5a2",
-          "release_id": "bf9be91d-968a-4903-9b97-d0bd8decb5a2"
+          "title": "An Easy Introduction to Jazz: Top 18 Albums",
+          "date": "2013",
+          "release_mbid": "8ca730e0-d658-461a-9557-938a8d0b6e6c",
+          "release_id": "8ca730e0-d658-461a-9557-938a8d0b6e6c"
         },
         {
           "release_id": "b49755a1-d597-497a-82eb-e719af9aa4fc",
@@ -316,154 +206,88 @@
           "spotify_position": 1
         },
         {
-          "release_id": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34",
           "title": "Waltz for Debby",
           "date": "2017",
-          "year": "2017",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 1,
-          "spotify_position": 1
+          "release_mbid": "d1f95c58-c052-4944-8216-a1b2f59b47f0",
+          "release_id": "d1f95c58-c052-4944-8216-a1b2f59b47f0"
         },
         {
-          "release_id": "675106df-e375-47ba-a58c-85acf7a66a66",
           "title": "Waltz for Debby",
-          "date": "2019",
-          "year": "2019",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 1,
-          "spotify_position": 1
+          "date": "2017",
+          "release_mbid": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34",
+          "release_id": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34"
         },
         {
-          "release_id": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d",
+          "title": "Great Jazz Selection",
+          "date": "2017-12-22",
+          "release_mbid": "655ce9cd-1403-4894-857d-0819acef4de2",
+          "release_id": "655ce9cd-1403-4894-857d-0819acef4de2"
+        },
+        {
+          "title": "An Easy Introduction To Jazz - Top 18 Albums",
+          "date": "2018",
+          "release_mbid": "b9101c7c-a647-4252-ad1b-854c708d0cc3",
+          "release_id": "b9101c7c-a647-4252-ad1b-854c708d0cc3"
+        },
+        {
           "title": "Waltz for Debby",
           "date": "2022",
-          "year": "2022",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 1,
-          "spotify_position": 1
-        },
-        {
-          "release_id": "392d19cf-0ac1-4f8e-8d45-5809966b9c9c",
-          "title": "Waltz for Debby (live at the Village Vanguard / 1961)",
-          "date": "2023-07-07",
-          "year": "2023",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 1,
-          "spotify_position": 1
-        },
-        {
-          "release_id": "22123091-4fb2-4c54-aad0-73ef44be484b",
-          "title": "Waltz for Debby",
-          "date": "2023-08-25",
-          "year": "2023",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 1,
-          "spotify_position": 1
-        },
-        {
-          "release_id": "aa2ff64e-278f-49e1-9778-0628736873db",
-          "title": "Waltz for Debby",
-          "date": "2023-08-25",
-          "year": "2023",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 1,
-          "spotify_position": 1
+          "release_mbid": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d",
+          "release_id": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d"
         }
       ],
       "sources": [
         {
           "field": "title",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/d29cffa0-b765-4ff3-85a5-95aa22ee58c4"
+          "url": "https://musicbrainz.org/recording/0911d89c-2635-4ab1-ab45-b478884be364"
         },
         {
           "field": "artist",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
+          "url": "https://musicbrainz.org/release/ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
           "locator": "track artist credit"
         },
         {
           "field": "primary_release_title",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/d29cffa0-b765-4ff3-85a5-95aa22ee58c4",
+          "url": "https://musicbrainz.org/recording/0911d89c-2635-4ab1-ab45-b478884be364",
           "locator": "earliest linked release"
         },
         {
           "field": "earliest_release_year",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/d29cffa0-b765-4ff3-85a5-95aa22ee58c4",
+          "url": "https://musicbrainz.org/recording/0911d89c-2635-4ab1-ab45-b478884be364",
           "locator": "earliest linked release date"
         },
         {
           "field": "duration_ms",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/d29cffa0-b765-4ff3-85a5-95aa22ee58c4",
+          "url": "https://musicbrainz.org/recording/0911d89c-2635-4ab1-ab45-b478884be364",
           "locator": "recording length"
-        },
-        {
-          "field": "personnel",
-          "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/d29cffa0-b765-4ff3-85a5-95aa22ee58c4",
-          "locator": "performer and instrument relationships"
         },
         {
           "field": "composer",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/d29cffa0-b765-4ff3-85a5-95aa22ee58c4",
+          "url": "https://musicbrainz.org/recording/0911d89c-2635-4ab1-ab45-b478884be364",
           "locator": "linked work composer relationships"
         },
         {
           "field": "lyricist",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/d29cffa0-b765-4ff3-85a5-95aa22ee58c4",
+          "url": "https://musicbrainz.org/recording/0911d89c-2635-4ab1-ab45-b478884be364",
           "locator": "linked work lyricist relationships"
         },
         {
           "field": "recording_identity",
           "source": "MusicBrainz",
-          "id": "d29cffa0-b765-4ff3-85a5-95aa22ee58c4"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify track page",
-          "url": "https://open.spotify.com/track/6J973mNweqCDzoGfl2v8SA",
-          "locator": "Exact OJC Remaster album track 1, My Foolish Heart, 4:57; Spotify track page title/artist verified."
+          "id": "0911d89c-2635-4ab1-ab45-b478884be364"
         }
       ],
-      "personnel_status": "credited",
       "spotify_search": {
-        "strategy": "hierarchical",
+        "strategy": "skipped_optional",
         "status": "not_run",
-        "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-      },
-      "spotify_external_matches": [
-        {
-          "provider": "sonovault",
-          "status": "not_configured"
-        },
-        {
-          "provider": "musicfetch",
-          "status": "not_configured"
-        }
-      ],
-      "spotify_public_search": {
-        "strategy": "spotify_public_search",
-        "status": "not_found",
-        "queries": [
-          "isrc_DEA319801340:isrc:DEA319801340",
-          "isrc_USCHR1349178:isrc:USCHR1349178",
-          "isrc_USF186100091:isrc:USF186100091",
-          "isrc_USFI86100091:isrc:USFI86100091",
-          "raw_primary:track:\"My Foolish Heart\" artist:\"Bill Evans Trio\""
-        ],
-        "candidate_count": 0,
-        "note": "No Spotify candidate passed strict recording identity checks."
+        "reason": "Spotify IDs are optional for Atlas publication."
       },
       "lyricist_status": "credited"
     },
@@ -473,19 +297,31 @@
       "disc_number": 1,
       "composition_key": "waltz for debby",
       "variant": null,
-      "artist": "Bill Evans Trio",
+      "artist": "Bill Evans Trio with Scott LaFaro, Paul Motian",
       "artist_credits": [
         {
           "name": "Bill Evans Trio",
           "mbid": "d0630a08-3b40-4cb4-9f48-7d525262c1f6",
           "entity_type": "Group",
+          "joinphrase": " with "
+        },
+        {
+          "name": "Scott LaFaro",
+          "mbid": "97cc902a-2850-4db8-8218-186f3b5a1ea5",
+          "entity_type": "Person",
+          "joinphrase": ", "
+        },
+        {
+          "name": "Paul Motian",
+          "mbid": "9be59e25-f609-46b2-90cb-2db39b1a1910",
+          "entity_type": "Person",
           "joinphrase": ""
         }
       ],
-      "recording_mbid": "404c2404-588f-4afa-b6e9-1ddb43d12314",
-      "duration_ms": 414000,
+      "recording_mbid": "d31d4528-14cf-48d9-960d-6a07eae19760",
+      "duration_ms": 420000,
       "primary_release_title": "Waltz for Debby",
-      "primary_release_id": "b866e6df-abc3-48cd-9ecd-62acf6da47de",
+      "primary_release_id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
       "earliest_release_year": "1962",
       "recording_date": "not found yet",
       "composer": [
@@ -539,186 +375,164 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": "49H4LDNFE5BU7ZMIg8UsZy",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Waltz for Debby",
           "date": "1962",
-          "release_mbid": "b866e6df-abc3-48cd-9ecd-62acf6da47de",
-          "release_id": "b866e6df-abc3-48cd-9ecd-62acf6da47de"
+          "release_mbid": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
+          "release_id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c"
         },
         {
+          "release_id": "a1dd240a-3860-4437-9cde-f8660b13f71d",
           "title": "Waltz for Debby",
           "date": "1986-02-21",
-          "release_mbid": "a1dd240a-3860-4437-9cde-f8660b13f71d",
-          "release_id": "a1dd240a-3860-4437-9cde-f8660b13f71d"
+          "year": "1986",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 2,
+          "spotify_position": 2
         },
         {
-          "title": "Waltz for Debby",
-          "date": "1997-07-16",
-          "release_mbid": "498a9d2f-3d06-30de-988c-25299e77d212",
-          "release_id": "498a9d2f-3d06-30de-988c-25299e77d212"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2000-10-10",
-          "release_mbid": "5b4ea2ee-6271-42f0-8e82-e71d223cf045",
-          "release_id": "5b4ea2ee-6271-42f0-8e82-e71d223cf045"
-        },
-        {
+          "release_id": "f6094787-97b0-444c-b322-7715cbabdadd",
           "title": "Waltz for Debby",
           "date": "2002",
-          "release_mbid": "f6094787-97b0-444c-b322-7715cbabdadd",
-          "release_id": "f6094787-97b0-444c-b322-7715cbabdadd"
+          "year": "2002",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 2,
+          "spotify_position": 2
         },
         {
           "title": "Waltz for Debby",
-          "date": "2002",
-          "release_mbid": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
-          "release_id": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617"
+          "date": "2010",
+          "release_mbid": "b4aeb1b3-f480-44e5-b178-2b8bb0f62d2e",
+          "release_id": "b4aeb1b3-f480-44e5-b178-2b8bb0f62d2e"
         },
         {
+          "title": "Waltz for Debby",
+          "date": "2011",
+          "release_mbid": "a39be42d-1736-4298-8c79-c8e754b241e6",
+          "release_id": "a39be42d-1736-4298-8c79-c8e754b241e6"
+        },
+        {
+          "title": "Seven Classic Albums",
+          "date": "2012",
+          "release_mbid": "1ab6caf3-764c-4992-b41a-b5c1852bbaa0",
+          "release_id": "1ab6caf3-764c-4992-b41a-b5c1852bbaa0"
+        },
+        {
+          "title": "Waltz for Debby",
+          "date": "2012",
+          "release_mbid": "bd3989fe-8900-4d90-965c-2477319b3e10",
+          "release_id": "bd3989fe-8900-4d90-965c-2477319b3e10"
+        },
+        {
+          "title": "An Easy Introduction to Jazz: Top 18 Albums",
+          "date": "2013",
+          "release_mbid": "8ca730e0-d658-461a-9557-938a8d0b6e6c",
+          "release_id": "8ca730e0-d658-461a-9557-938a8d0b6e6c"
+        },
+        {
+          "release_id": "b49755a1-d597-497a-82eb-e719af9aa4fc",
           "title": "Waltz for Debby",
           "date": "2014",
-          "release_mbid": "b49755a1-d597-497a-82eb-e719af9aa4fc",
-          "release_id": "b49755a1-d597-497a-82eb-e719af9aa4fc"
+          "year": "2014",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 2,
+          "spotify_position": 2
         },
         {
-          "release_id": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34",
           "title": "Waltz for Debby",
           "date": "2017",
-          "year": "2017",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 2,
-          "spotify_position": 2
+          "release_mbid": "d1f95c58-c052-4944-8216-a1b2f59b47f0",
+          "release_id": "d1f95c58-c052-4944-8216-a1b2f59b47f0"
         },
         {
           "title": "Waltz for Debby",
-          "date": "2019",
-          "release_mbid": "675106df-e375-47ba-a58c-85acf7a66a66",
-          "release_id": "675106df-e375-47ba-a58c-85acf7a66a66"
+          "date": "2017",
+          "release_mbid": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34",
+          "release_id": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34"
         },
         {
-          "release_id": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d",
+          "title": "Great Jazz Selection",
+          "date": "2017-12-22",
+          "release_mbid": "655ce9cd-1403-4894-857d-0819acef4de2",
+          "release_id": "655ce9cd-1403-4894-857d-0819acef4de2"
+        },
+        {
+          "title": "An Easy Introduction To Jazz - Top 18 Albums",
+          "date": "2018",
+          "release_mbid": "b9101c7c-a647-4252-ad1b-854c708d0cc3",
+          "release_id": "b9101c7c-a647-4252-ad1b-854c708d0cc3"
+        },
+        {
           "title": "Waltz for Debby",
           "date": "2022",
-          "year": "2022",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 2,
-          "spotify_position": 2
-        },
-        {
-          "title": "Waltz for Debby (live at the Village Vanguard / 1961)",
-          "date": "2023-07-07",
-          "release_mbid": "392d19cf-0ac1-4f8e-8d45-5809966b9c9c",
-          "release_id": "392d19cf-0ac1-4f8e-8d45-5809966b9c9c"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2023-08-25",
-          "release_mbid": "22123091-4fb2-4c54-aad0-73ef44be484b",
-          "release_id": "22123091-4fb2-4c54-aad0-73ef44be484b"
-        },
-        {
-          "release_id": "aa2ff64e-278f-49e1-9778-0628736873db",
-          "title": "Waltz for Debby",
-          "date": "2023-08-25",
-          "year": "2023",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 2,
-          "spotify_position": 2
+          "release_mbid": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d",
+          "release_id": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d"
         }
       ],
       "sources": [
         {
           "field": "title",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/404c2404-588f-4afa-b6e9-1ddb43d12314"
+          "url": "https://musicbrainz.org/recording/d31d4528-14cf-48d9-960d-6a07eae19760"
         },
         {
           "field": "artist",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
+          "url": "https://musicbrainz.org/release/ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
           "locator": "track artist credit"
         },
         {
           "field": "primary_release_title",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/404c2404-588f-4afa-b6e9-1ddb43d12314",
+          "url": "https://musicbrainz.org/recording/d31d4528-14cf-48d9-960d-6a07eae19760",
           "locator": "earliest linked release"
         },
         {
           "field": "earliest_release_year",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/404c2404-588f-4afa-b6e9-1ddb43d12314",
+          "url": "https://musicbrainz.org/recording/d31d4528-14cf-48d9-960d-6a07eae19760",
           "locator": "earliest linked release date"
         },
         {
           "field": "duration_ms",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/404c2404-588f-4afa-b6e9-1ddb43d12314",
+          "url": "https://musicbrainz.org/recording/d31d4528-14cf-48d9-960d-6a07eae19760",
           "locator": "recording length"
         },
         {
           "field": "personnel",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/404c2404-588f-4afa-b6e9-1ddb43d12314",
+          "url": "https://musicbrainz.org/recording/d31d4528-14cf-48d9-960d-6a07eae19760",
           "locator": "performer and instrument relationships"
         },
         {
           "field": "composer",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/404c2404-588f-4afa-b6e9-1ddb43d12314",
+          "url": "https://musicbrainz.org/recording/d31d4528-14cf-48d9-960d-6a07eae19760",
           "locator": "linked work composer relationships"
         },
         {
           "field": "recording_identity",
           "source": "MusicBrainz",
-          "id": "404c2404-588f-4afa-b6e9-1ddb43d12314"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify track page",
-          "url": "https://open.spotify.com/track/49H4LDNFE5BU7ZMIg8UsZy",
-          "locator": "Spotify artist track listing links this exact Bill Evans Trio title, Waltz for Debby (Take 2) - Live; matches OJC Remaster album track 2 and 7:00 duration."
+          "id": "d31d4528-14cf-48d9-960d-6a07eae19760"
         },
         {
           "field": "lyricist_status",
           "source": "Curated track-content review",
-          "url": "https://www.qobuz.com/us-en/album/waltz-for-debby-bill-evans-trio/0002521862102",
+          "url": "https://musicbrainz.org/release/e791c133-bdda-434e-bc12-7ceb08de2701",
           "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
       "personnel_status": "credited",
       "spotify_search": {
-        "strategy": "hierarchical",
+        "strategy": "skipped_optional",
         "status": "not_run",
-        "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-      },
-      "spotify_external_matches": [
-        {
-          "provider": "sonovault",
-          "status": "not_configured"
-        },
-        {
-          "provider": "musicfetch",
-          "status": "not_configured"
-        }
-      ],
-      "spotify_public_search": {
-        "strategy": "spotify_public_search",
-        "status": "not_found",
-        "queries": [
-          "raw_primary:track:\"Waltz for Debby\" artist:\"Bill Evans Trio\"",
-          "raw_album:track:\"Waltz for Debby\" album:\"Waltz for Debby\"",
-          "broad_title_artist:Waltz for Debby Bill Evans Trio",
-          "title_only:track:\"Waltz for Debby\""
-        ],
-        "candidate_count": 0,
-        "note": "No Spotify candidate passed strict recording identity checks."
+        "reason": "Spotify IDs are optional for Atlas publication."
       },
       "lyricist_status": "instrumental"
     },
@@ -728,19 +542,31 @@
       "disc_number": 1,
       "composition_key": "detour ahead",
       "variant": null,
-      "artist": "Bill Evans Trio",
+      "artist": "Bill Evans Trio with Scott LaFaro, Paul Motian",
       "artist_credits": [
         {
           "name": "Bill Evans Trio",
           "mbid": "d0630a08-3b40-4cb4-9f48-7d525262c1f6",
           "entity_type": "Group",
+          "joinphrase": " with "
+        },
+        {
+          "name": "Scott LaFaro",
+          "mbid": "97cc902a-2850-4db8-8218-186f3b5a1ea5",
+          "entity_type": "Person",
+          "joinphrase": ", "
+        },
+        {
+          "name": "Paul Motian",
+          "mbid": "9be59e25-f609-46b2-90cb-2db39b1a1910",
+          "entity_type": "Person",
           "joinphrase": ""
         }
       ],
-      "recording_mbid": "51cf9acb-a0bf-4484-897e-921f311f596e",
-      "duration_ms": 455000,
+      "recording_mbid": "603bec95-6899-4544-8da2-ee72f3246357",
+      "duration_ms": 456840,
       "primary_release_title": "Waltz for Debby",
-      "primary_release_id": "b866e6df-abc3-48cd-9ecd-62acf6da47de",
+      "primary_release_id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
       "earliest_release_year": "1962",
       "recording_date": "not found yet",
       "composer": [
@@ -773,247 +599,181 @@
         }
       ],
       "lyricist": [],
-      "personnel": [
-        {
-          "name": "Bill Evans",
-          "mbid": "8247a3f2-3a8e-4256-b322-6c57b03a4e36",
-          "instruments": [
-            "piano"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1929",
-          "death_year": "1980",
-          "wikidata_id": "Q208205",
-          "life_dates": "1929-1980"
-        },
-        {
-          "name": "Scott LaFaro",
-          "mbid": "97cc902a-2850-4db8-8218-186f3b5a1ea5",
-          "instruments": [
-            "bass"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1936",
-          "death_year": "1961",
-          "wikidata_id": "Q707857",
-          "life_dates": "1936-1961"
-        },
-        {
-          "name": "Paul Motian",
-          "mbid": "9be59e25-f609-46b2-90cb-2db39b1a1910",
-          "instruments": [
-            "drums (drum set)"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1931",
-          "death_year": "2011",
-          "wikidata_id": "Q740581",
-          "life_dates": "1931-2011"
-        }
-      ],
+      "personnel": [],
       "isrcs": [],
-      "spotify_track_id": "5nDOHSm7jxDU1U9kFKVruH",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Waltz for Debby",
           "date": "1962",
-          "release_mbid": "b866e6df-abc3-48cd-9ecd-62acf6da47de",
-          "release_id": "b866e6df-abc3-48cd-9ecd-62acf6da47de"
+          "release_mbid": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
+          "release_id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c"
         },
         {
+          "release_id": "a1dd240a-3860-4437-9cde-f8660b13f71d",
           "title": "Waltz for Debby",
           "date": "1986-02-21",
-          "release_mbid": "a1dd240a-3860-4437-9cde-f8660b13f71d",
-          "release_id": "a1dd240a-3860-4437-9cde-f8660b13f71d"
+          "year": "1986",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 3,
+          "spotify_position": 3
         },
         {
-          "title": "Waltz for Debby",
-          "date": "1997-07-16",
-          "release_mbid": "498a9d2f-3d06-30de-988c-25299e77d212",
-          "release_id": "498a9d2f-3d06-30de-988c-25299e77d212"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2000-10-10",
-          "release_mbid": "5b4ea2ee-6271-42f0-8e82-e71d223cf045",
-          "release_id": "5b4ea2ee-6271-42f0-8e82-e71d223cf045"
-        },
-        {
+          "release_id": "f6094787-97b0-444c-b322-7715cbabdadd",
           "title": "Waltz for Debby",
           "date": "2002",
-          "release_mbid": "f6094787-97b0-444c-b322-7715cbabdadd",
-          "release_id": "f6094787-97b0-444c-b322-7715cbabdadd"
+          "year": "2002",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 3,
+          "spotify_position": 3
+        },
+        {
+          "title": "Seven Classic Albums",
+          "date": "2012",
+          "release_mbid": "1ab6caf3-764c-4992-b41a-b5c1852bbaa0",
+          "release_id": "1ab6caf3-764c-4992-b41a-b5c1852bbaa0"
         },
         {
           "title": "Waltz for Debby",
-          "date": "2002",
-          "release_mbid": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
-          "release_id": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617"
+          "date": "2012",
+          "release_mbid": "bd3989fe-8900-4d90-965c-2477319b3e10",
+          "release_id": "bd3989fe-8900-4d90-965c-2477319b3e10"
         },
         {
+          "title": "An Easy Introduction to Jazz: Top 18 Albums",
+          "date": "2013",
+          "release_mbid": "8ca730e0-d658-461a-9557-938a8d0b6e6c",
+          "release_id": "8ca730e0-d658-461a-9557-938a8d0b6e6c"
+        },
+        {
+          "release_id": "b49755a1-d597-497a-82eb-e719af9aa4fc",
           "title": "Waltz for Debby",
           "date": "2014",
-          "release_mbid": "b49755a1-d597-497a-82eb-e719af9aa4fc",
-          "release_id": "b49755a1-d597-497a-82eb-e719af9aa4fc"
+          "year": "2014",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 3,
+          "spotify_position": 3
         },
         {
-          "release_id": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34",
           "title": "Waltz for Debby",
           "date": "2017",
-          "year": "2017",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 3,
-          "spotify_position": 3
+          "release_mbid": "d1f95c58-c052-4944-8216-a1b2f59b47f0",
+          "release_id": "d1f95c58-c052-4944-8216-a1b2f59b47f0"
         },
         {
           "title": "Waltz for Debby",
-          "date": "2019",
-          "release_mbid": "675106df-e375-47ba-a58c-85acf7a66a66",
-          "release_id": "675106df-e375-47ba-a58c-85acf7a66a66"
+          "date": "2017",
+          "release_mbid": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34",
+          "release_id": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34"
         },
         {
-          "release_id": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d",
+          "title": "Great Jazz Selection",
+          "date": "2017-12-22",
+          "release_mbid": "655ce9cd-1403-4894-857d-0819acef4de2",
+          "release_id": "655ce9cd-1403-4894-857d-0819acef4de2"
+        },
+        {
+          "title": "An Easy Introduction To Jazz - Top 18 Albums",
+          "date": "2018",
+          "release_mbid": "b9101c7c-a647-4252-ad1b-854c708d0cc3",
+          "release_id": "b9101c7c-a647-4252-ad1b-854c708d0cc3"
+        },
+        {
           "title": "Waltz for Debby",
           "date": "2022",
-          "year": "2022",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 3,
-          "spotify_position": 3
-        },
-        {
-          "title": "Waltz for Debby (live at the Village Vanguard / 1961)",
-          "date": "2023-07-07",
-          "release_mbid": "392d19cf-0ac1-4f8e-8d45-5809966b9c9c",
-          "release_id": "392d19cf-0ac1-4f8e-8d45-5809966b9c9c"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2023-08-25",
-          "release_mbid": "22123091-4fb2-4c54-aad0-73ef44be484b",
-          "release_id": "22123091-4fb2-4c54-aad0-73ef44be484b"
-        },
-        {
-          "release_id": "aa2ff64e-278f-49e1-9778-0628736873db",
-          "title": "Waltz for Debby",
-          "date": "2023-08-25",
-          "year": "2023",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 3,
-          "spotify_position": 3
+          "release_mbid": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d",
+          "release_id": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d"
         }
       ],
       "sources": [
         {
           "field": "title",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/51cf9acb-a0bf-4484-897e-921f311f596e"
+          "url": "https://musicbrainz.org/recording/603bec95-6899-4544-8da2-ee72f3246357"
         },
         {
           "field": "artist",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
+          "url": "https://musicbrainz.org/release/ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
           "locator": "track artist credit"
         },
         {
           "field": "primary_release_title",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/51cf9acb-a0bf-4484-897e-921f311f596e",
+          "url": "https://musicbrainz.org/recording/603bec95-6899-4544-8da2-ee72f3246357",
           "locator": "earliest linked release"
         },
         {
           "field": "earliest_release_year",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/51cf9acb-a0bf-4484-897e-921f311f596e",
+          "url": "https://musicbrainz.org/recording/603bec95-6899-4544-8da2-ee72f3246357",
           "locator": "earliest linked release date"
         },
         {
           "field": "duration_ms",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/51cf9acb-a0bf-4484-897e-921f311f596e",
+          "url": "https://musicbrainz.org/recording/603bec95-6899-4544-8da2-ee72f3246357",
           "locator": "recording length"
-        },
-        {
-          "field": "personnel",
-          "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/51cf9acb-a0bf-4484-897e-921f311f596e",
-          "locator": "performer and instrument relationships"
         },
         {
           "field": "composer",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/51cf9acb-a0bf-4484-897e-921f311f596e",
+          "url": "https://musicbrainz.org/recording/603bec95-6899-4544-8da2-ee72f3246357",
           "locator": "linked work composer relationships"
         },
         {
           "field": "recording_identity",
           "source": "MusicBrainz",
-          "id": "51cf9acb-a0bf-4484-897e-921f311f596e"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify track page",
-          "url": "https://open.spotify.com/track/5nDOHSm7jxDU1U9kFKVruH",
-          "locator": "Spotify artist track listing links this exact Bill Evans Trio title, Detour Ahead (take 2); matches OJC Remaster album track 3 and 7:36 duration."
+          "id": "603bec95-6899-4544-8da2-ee72f3246357"
         },
         {
           "field": "lyricist_status",
           "source": "Curated track-content review",
-          "url": "https://www.qobuz.com/us-en/album/waltz-for-debby-bill-evans-trio/0002521862102",
+          "url": "https://musicbrainz.org/release/e791c133-bdda-434e-bc12-7ceb08de2701",
           "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "personnel_status": "credited",
       "spotify_search": {
-        "strategy": "hierarchical",
+        "strategy": "skipped_optional",
         "status": "not_run",
-        "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-      },
-      "spotify_external_matches": [
-        {
-          "provider": "sonovault",
-          "status": "not_configured"
-        },
-        {
-          "provider": "musicfetch",
-          "status": "not_configured"
-        }
-      ],
-      "spotify_public_search": {
-        "strategy": "spotify_public_search",
-        "status": "not_found",
-        "queries": [
-          "raw_primary:track:\"Detour Ahead\" artist:\"Bill Evans Trio\"",
-          "raw_album:track:\"Detour Ahead\" album:\"Waltz for Debby\"",
-          "broad_title_artist:Detour Ahead Bill Evans Trio",
-          "title_only:track:\"Detour Ahead\""
-        ],
-        "candidate_count": 0,
-        "note": "No Spotify candidate passed strict recording identity checks."
+        "reason": "Spotify IDs are optional for Atlas publication."
       },
       "lyricist_status": "instrumental"
     },
     {
       "title": "My Romance",
-      "position": 1,
-      "disc_number": 2,
+      "position": 4,
+      "disc_number": 1,
       "composition_key": "my romance",
       "variant": null,
-      "artist": "Bill Evans Trio",
+      "artist": "Bill Evans Trio with Scott LaFaro, Paul Motian",
       "artist_credits": [
         {
           "name": "Bill Evans Trio",
           "mbid": "d0630a08-3b40-4cb4-9f48-7d525262c1f6",
           "entity_type": "Group",
+          "joinphrase": " with "
+        },
+        {
+          "name": "Scott LaFaro",
+          "mbid": "97cc902a-2850-4db8-8218-186f3b5a1ea5",
+          "entity_type": "Person",
+          "joinphrase": ", "
+        },
+        {
+          "name": "Paul Motian",
+          "mbid": "9be59e25-f609-46b2-90cb-2db39b1a1910",
+          "entity_type": "Person",
           "joinphrase": ""
         }
       ],
-      "recording_mbid": "c5582512-4095-4607-ab96-32bdd9e6e358",
-      "duration_ms": 433000,
+      "recording_mbid": "d381d428-8caf-42b2-bcb2-5707e62cafdd",
+      "duration_ms": 431200,
       "primary_release_title": "Waltz for Debby",
-      "primary_release_id": "b866e6df-abc3-48cd-9ecd-62acf6da47de",
+      "primary_release_id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
       "earliest_release_year": "1962",
       "recording_date": "not found yet",
       "composer": [
@@ -1038,6 +798,232 @@
           "life_dates": "1895-1943"
         }
       ],
+      "personnel": [],
+      "isrcs": [],
+      "spotify_track_id": null,
+      "release_appearances": [
+        {
+          "title": "Waltz for Debby",
+          "date": "1962",
+          "release_mbid": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
+          "release_id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c"
+        },
+        {
+          "release_id": "a1dd240a-3860-4437-9cde-f8660b13f71d",
+          "title": "Waltz for Debby",
+          "date": "1986-02-21",
+          "year": "1986",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 4,
+          "spotify_position": 4
+        },
+        {
+          "release_id": "f6094787-97b0-444c-b322-7715cbabdadd",
+          "title": "Waltz for Debby",
+          "date": "2002",
+          "year": "2002",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 4,
+          "spotify_position": 4
+        },
+        {
+          "title": "Seven Classic Albums",
+          "date": "2012",
+          "release_mbid": "1ab6caf3-764c-4992-b41a-b5c1852bbaa0",
+          "release_id": "1ab6caf3-764c-4992-b41a-b5c1852bbaa0"
+        },
+        {
+          "title": "Waltz for Debby",
+          "date": "2012",
+          "release_mbid": "bd3989fe-8900-4d90-965c-2477319b3e10",
+          "release_id": "bd3989fe-8900-4d90-965c-2477319b3e10"
+        },
+        {
+          "title": "An Easy Introduction to Jazz: Top 18 Albums",
+          "date": "2013",
+          "release_mbid": "8ca730e0-d658-461a-9557-938a8d0b6e6c",
+          "release_id": "8ca730e0-d658-461a-9557-938a8d0b6e6c"
+        },
+        {
+          "release_id": "b49755a1-d597-497a-82eb-e719af9aa4fc",
+          "title": "Waltz for Debby",
+          "date": "2014",
+          "year": "2014",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 4,
+          "spotify_position": 4
+        },
+        {
+          "title": "Waltz for Debby",
+          "date": "2017",
+          "release_mbid": "d1f95c58-c052-4944-8216-a1b2f59b47f0",
+          "release_id": "d1f95c58-c052-4944-8216-a1b2f59b47f0"
+        },
+        {
+          "title": "Waltz for Debby",
+          "date": "2017",
+          "release_mbid": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34",
+          "release_id": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34"
+        },
+        {
+          "title": "Great Jazz Selection",
+          "date": "2017-12-22",
+          "release_mbid": "655ce9cd-1403-4894-857d-0819acef4de2",
+          "release_id": "655ce9cd-1403-4894-857d-0819acef4de2"
+        },
+        {
+          "title": "An Easy Introduction To Jazz - Top 18 Albums",
+          "date": "2018",
+          "release_mbid": "b9101c7c-a647-4252-ad1b-854c708d0cc3",
+          "release_id": "b9101c7c-a647-4252-ad1b-854c708d0cc3"
+        },
+        {
+          "title": "Waltz for Debby",
+          "date": "2022",
+          "release_mbid": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d",
+          "release_id": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d"
+        }
+      ],
+      "sources": [
+        {
+          "field": "title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/d381d428-8caf-42b2-bcb2-5707e62cafdd"
+        },
+        {
+          "field": "artist",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/release/ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
+          "locator": "track artist credit"
+        },
+        {
+          "field": "primary_release_title",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/d381d428-8caf-42b2-bcb2-5707e62cafdd",
+          "locator": "earliest linked release"
+        },
+        {
+          "field": "earliest_release_year",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/d381d428-8caf-42b2-bcb2-5707e62cafdd",
+          "locator": "earliest linked release date"
+        },
+        {
+          "field": "duration_ms",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/d381d428-8caf-42b2-bcb2-5707e62cafdd",
+          "locator": "recording length"
+        },
+        {
+          "field": "composer",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/d381d428-8caf-42b2-bcb2-5707e62cafdd",
+          "locator": "linked work composer relationships"
+        },
+        {
+          "field": "lyricist",
+          "source": "MusicBrainz",
+          "url": "https://musicbrainz.org/recording/d381d428-8caf-42b2-bcb2-5707e62cafdd",
+          "locator": "linked work lyricist relationships"
+        },
+        {
+          "field": "recording_identity",
+          "source": "MusicBrainz",
+          "id": "d381d428-8caf-42b2-bcb2-5707e62cafdd"
+        }
+      ],
+      "spotify_search": {
+        "strategy": "skipped_optional",
+        "status": "not_run",
+        "reason": "Spotify IDs are optional for Atlas publication."
+      },
+      "lyricist_status": "credited"
+    },
+    {
+      "title": "Some Other Time",
+      "position": 5,
+      "disc_number": 1,
+      "composition_key": "some other time",
+      "variant": null,
+      "artist": "Bill Evans Trio with Scott LaFaro, Paul Motian",
+      "artist_credits": [
+        {
+          "name": "Bill Evans Trio",
+          "mbid": "d0630a08-3b40-4cb4-9f48-7d525262c1f6",
+          "entity_type": "Group",
+          "joinphrase": " with "
+        },
+        {
+          "name": "Scott LaFaro",
+          "mbid": "97cc902a-2850-4db8-8218-186f3b5a1ea5",
+          "entity_type": "Person",
+          "joinphrase": ", "
+        },
+        {
+          "name": "Paul Motian",
+          "mbid": "9be59e25-f609-46b2-90cb-2db39b1a1910",
+          "entity_type": "Person",
+          "joinphrase": ""
+        }
+      ],
+      "recording_mbid": "f463f204-1dd0-4be1-a618-03de219c42ff",
+      "duration_ms": 299946,
+      "primary_release_title": "Waltz for Debby",
+      "primary_release_id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
+      "earliest_release_year": "1962",
+      "recording_date": "not found yet",
+      "composer": [
+        {
+          "name": "Leonard Bernstein",
+          "mbid": "fa39bc82-9b27-4bbb-9425-d719a72e09ac",
+          "source": "MusicBrainz",
+          "birth_year": "1918",
+          "death_year": "1990",
+          "wikidata_id": "Q152505",
+          "life_dates": "1918-1990"
+        },
+        {
+          "name": "Jule Styne",
+          "mbid": "1b3a1e49-2494-441c-9818-3fbbe73d09b4",
+          "source": "MusicBrainz",
+          "birth_year": "1905",
+          "death_year": "1994",
+          "wikidata_id": "Q587741",
+          "life_dates": "1905-1994"
+        }
+      ],
+      "lyricist": [
+        {
+          "name": "Betty Comden",
+          "mbid": "f2df411a-b683-43d4-afea-78cd1dd647f1",
+          "source": "MusicBrainz",
+          "birth_year": "1917",
+          "death_year": "2006",
+          "wikidata_id": "Q175078",
+          "life_dates": "1917-2006"
+        },
+        {
+          "name": "Adolph Green",
+          "mbid": "f717fab6-b501-4cc9-91cd-6740dea46511",
+          "source": "MusicBrainz",
+          "birth_year": "1914",
+          "death_year": "2002",
+          "wikidata_id": "Q329849",
+          "life_dates": "1914-2002"
+        },
+        {
+          "name": "Sammy Cahn",
+          "mbid": "5fd5aa4f-02b0-4747-ad4c-8a3b4f0f3f79",
+          "source": "MusicBrainz",
+          "birth_year": "1913",
+          "death_year": "1993",
+          "wikidata_id": "Q470040",
+          "life_dates": "1913-1993"
+        }
+      ],
       "personnel": [
         {
           "name": "Bill Evans",
@@ -1077,49 +1063,73 @@
         }
       ],
       "isrcs": [],
-      "spotify_track_id": "2u6gOYRHuN06LMQDHTwUrl",
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Waltz for Debby",
           "date": "1962",
-          "release_mbid": "b866e6df-abc3-48cd-9ecd-62acf6da47de",
-          "release_id": "b866e6df-abc3-48cd-9ecd-62acf6da47de"
+          "release_mbid": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
+          "release_id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c"
         },
         {
+          "release_id": "a1dd240a-3860-4437-9cde-f8660b13f71d",
           "title": "Waltz for Debby",
           "date": "1986-02-21",
-          "release_mbid": "a1dd240a-3860-4437-9cde-f8660b13f71d",
-          "release_id": "a1dd240a-3860-4437-9cde-f8660b13f71d"
+          "year": "1986",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 5,
+          "spotify_position": 5
         },
         {
-          "title": "Waltz for Debby",
-          "date": "1997-07-16",
-          "release_mbid": "498a9d2f-3d06-30de-988c-25299e77d212",
-          "release_id": "498a9d2f-3d06-30de-988c-25299e77d212"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2000-10-10",
-          "release_mbid": "5b4ea2ee-6271-42f0-8e82-e71d223cf045",
-          "release_id": "5b4ea2ee-6271-42f0-8e82-e71d223cf045"
-        },
-        {
+          "release_id": "f6094787-97b0-444c-b322-7715cbabdadd",
           "title": "Waltz for Debby",
           "date": "2002",
-          "release_mbid": "f6094787-97b0-444c-b322-7715cbabdadd",
-          "release_id": "f6094787-97b0-444c-b322-7715cbabdadd"
+          "year": "2002",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 5,
+          "spotify_position": 5
         },
         {
           "title": "Waltz for Debby",
-          "date": "2002",
-          "release_mbid": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
-          "release_id": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617"
+          "date": "2010",
+          "release_mbid": "b4aeb1b3-f480-44e5-b178-2b8bb0f62d2e",
+          "release_id": "b4aeb1b3-f480-44e5-b178-2b8bb0f62d2e"
         },
         {
+          "title": "Waltz for Debby",
+          "date": "2011",
+          "release_mbid": "a39be42d-1736-4298-8c79-c8e754b241e6",
+          "release_id": "a39be42d-1736-4298-8c79-c8e754b241e6"
+        },
+        {
+          "title": "Seven Classic Albums",
+          "date": "2012",
+          "release_mbid": "1ab6caf3-764c-4992-b41a-b5c1852bbaa0",
+          "release_id": "1ab6caf3-764c-4992-b41a-b5c1852bbaa0"
+        },
+        {
+          "title": "Waltz for Debby",
+          "date": "2012",
+          "release_mbid": "bd3989fe-8900-4d90-965c-2477319b3e10",
+          "release_id": "bd3989fe-8900-4d90-965c-2477319b3e10"
+        },
+        {
+          "title": "An Easy Introduction to Jazz: Top 18 Albums",
+          "date": "2013",
+          "release_mbid": "8ca730e0-d658-461a-9557-938a8d0b6e6c",
+          "release_id": "8ca730e0-d658-461a-9557-938a8d0b6e6c"
+        },
+        {
+          "release_id": "b49755a1-d597-497a-82eb-e719af9aa4fc",
           "title": "Waltz for Debby",
           "date": "2014",
-          "release_mbid": "b49755a1-d597-497a-82eb-e719af9aa4fc",
-          "release_id": "b49755a1-d597-497a-82eb-e719af9aa4fc"
+          "year": "2014",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 5,
+          "spotify_position": 5
         },
         {
           "title": "5 Original Albums",
@@ -1128,552 +1138,129 @@
           "release_id": "5139ee4d-a81e-428e-b07e-8586cd01097f"
         },
         {
-          "release_id": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34",
           "title": "Waltz for Debby",
           "date": "2017",
-          "year": "2017",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 4,
-          "spotify_position": 4
+          "release_mbid": "d1f95c58-c052-4944-8216-a1b2f59b47f0",
+          "release_id": "d1f95c58-c052-4944-8216-a1b2f59b47f0"
         },
         {
           "title": "Waltz for Debby",
-          "date": "2019",
-          "release_mbid": "675106df-e375-47ba-a58c-85acf7a66a66",
-          "release_id": "675106df-e375-47ba-a58c-85acf7a66a66"
+          "date": "2017",
+          "release_mbid": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34",
+          "release_id": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34"
         },
         {
-          "release_id": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d",
+          "title": "Great Jazz Selection",
+          "date": "2017-12-22",
+          "release_mbid": "655ce9cd-1403-4894-857d-0819acef4de2",
+          "release_id": "655ce9cd-1403-4894-857d-0819acef4de2"
+        },
+        {
+          "title": "An Easy Introduction To Jazz - Top 18 Albums",
+          "date": "2018",
+          "release_mbid": "b9101c7c-a647-4252-ad1b-854c708d0cc3",
+          "release_id": "b9101c7c-a647-4252-ad1b-854c708d0cc3"
+        },
+        {
           "title": "Waltz for Debby",
           "date": "2022",
-          "year": "2022",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 4,
-          "spotify_position": 4
-        },
-        {
-          "title": "Waltz for Debby (live at the Village Vanguard / 1961)",
-          "date": "2023-07-07",
-          "release_mbid": "392d19cf-0ac1-4f8e-8d45-5809966b9c9c",
-          "release_id": "392d19cf-0ac1-4f8e-8d45-5809966b9c9c"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2023-08-25",
-          "release_mbid": "22123091-4fb2-4c54-aad0-73ef44be484b",
-          "release_id": "22123091-4fb2-4c54-aad0-73ef44be484b"
-        },
-        {
-          "release_id": "aa2ff64e-278f-49e1-9778-0628736873db",
-          "title": "Waltz for Debby",
-          "date": "2023-08-25",
-          "year": "2023",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 4,
-          "spotify_position": 4
+          "release_mbid": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d",
+          "release_id": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d"
         }
       ],
       "sources": [
         {
           "field": "title",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/c5582512-4095-4607-ab96-32bdd9e6e358"
+          "url": "https://musicbrainz.org/recording/f463f204-1dd0-4be1-a618-03de219c42ff"
         },
         {
           "field": "artist",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
+          "url": "https://musicbrainz.org/release/ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
           "locator": "track artist credit"
         },
         {
           "field": "primary_release_title",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/c5582512-4095-4607-ab96-32bdd9e6e358",
+          "url": "https://musicbrainz.org/recording/f463f204-1dd0-4be1-a618-03de219c42ff",
           "locator": "earliest linked release"
         },
         {
           "field": "earliest_release_year",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/c5582512-4095-4607-ab96-32bdd9e6e358",
+          "url": "https://musicbrainz.org/recording/f463f204-1dd0-4be1-a618-03de219c42ff",
           "locator": "earliest linked release date"
         },
         {
           "field": "duration_ms",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/c5582512-4095-4607-ab96-32bdd9e6e358",
+          "url": "https://musicbrainz.org/recording/f463f204-1dd0-4be1-a618-03de219c42ff",
           "locator": "recording length"
         },
         {
           "field": "personnel",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/c5582512-4095-4607-ab96-32bdd9e6e358",
+          "url": "https://musicbrainz.org/recording/f463f204-1dd0-4be1-a618-03de219c42ff",
           "locator": "performer and instrument relationships"
         },
         {
           "field": "composer",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/c5582512-4095-4607-ab96-32bdd9e6e358",
+          "url": "https://musicbrainz.org/recording/f463f204-1dd0-4be1-a618-03de219c42ff",
           "locator": "linked work composer relationships"
         },
         {
           "field": "lyricist",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/c5582512-4095-4607-ab96-32bdd9e6e358",
+          "url": "https://musicbrainz.org/recording/f463f204-1dd0-4be1-a618-03de219c42ff",
           "locator": "linked work lyricist relationships"
         },
         {
           "field": "recording_identity",
           "source": "MusicBrainz",
-          "id": "c5582512-4095-4607-ab96-32bdd9e6e358"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify track page",
-          "url": "https://open.spotify.com/track/2u6gOYRHuN06LMQDHTwUrl",
-          "locator": "Spotify artist track listing links this exact Bill Evans Trio title, My Romance (take 1); matches OJC Remaster album track 4 and 7:11 duration."
+          "id": "f463f204-1dd0-4be1-a618-03de219c42ff"
         }
       ],
       "personnel_status": "credited",
       "spotify_search": {
-        "strategy": "hierarchical",
+        "strategy": "skipped_optional",
         "status": "not_run",
-        "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-      },
-      "spotify_external_matches": [
-        {
-          "provider": "sonovault",
-          "status": "not_configured"
-        },
-        {
-          "provider": "musicfetch",
-          "status": "not_configured"
-        }
-      ],
-      "spotify_public_search": {
-        "strategy": "spotify_public_search",
-        "status": "not_found",
-        "queries": [
-          "raw_primary:track:\"My Romance\" artist:\"Bill Evans Trio\"",
-          "raw_album:track:\"My Romance\" album:\"Waltz for Debby\"",
-          "broad_title_artist:My Romance Bill Evans Trio",
-          "title_only:track:\"My Romance\""
-        ],
-        "candidate_count": 0,
-        "note": "No Spotify candidate passed strict recording identity checks."
-      },
-      "lyricist_status": "credited"
-    },
-    {
-      "title": "Some Other Time",
-      "position": 2,
-      "disc_number": 2,
-      "composition_key": "some other time",
-      "variant": null,
-      "artist": "Bill Evans Trio",
-      "artist_credits": [
-        {
-          "name": "Bill Evans Trio",
-          "mbid": "d0630a08-3b40-4cb4-9f48-7d525262c1f6",
-          "entity_type": "Group",
-          "joinphrase": ""
-        }
-      ],
-      "recording_mbid": "93a7b6c4-d99e-420e-8db3-5fef41a85ffb",
-      "duration_ms": 307093,
-      "primary_release_title": "Waltz for Debby",
-      "primary_release_id": "b866e6df-abc3-48cd-9ecd-62acf6da47de",
-      "earliest_release_year": "1962",
-      "recording_date": "not found yet",
-      "composer": [
-        {
-          "name": "Leonard Bernstein",
-          "mbid": "fa39bc82-9b27-4bbb-9425-d719a72e09ac",
-          "source": "MusicBrainz",
-          "birth_year": "1918",
-          "death_year": "1990",
-          "wikidata_id": "Q152505",
-          "life_dates": "1918-1990"
-        }
-      ],
-      "lyricist": [
-        {
-          "name": "Betty Comden",
-          "mbid": "f2df411a-b683-43d4-afea-78cd1dd647f1",
-          "source": "MusicBrainz",
-          "birth_year": "1917",
-          "death_year": "2006",
-          "wikidata_id": "Q175078",
-          "life_dates": "1917-2006"
-        },
-        {
-          "name": "Adolph Green",
-          "mbid": "f717fab6-b501-4cc9-91cd-6740dea46511",
-          "source": "MusicBrainz",
-          "birth_year": "1914",
-          "death_year": "2002",
-          "wikidata_id": "Q329849",
-          "life_dates": "1914-2002"
-        }
-      ],
-      "personnel": [
-        {
-          "name": "Bill Evans",
-          "mbid": "8247a3f2-3a8e-4256-b322-6c57b03a4e36",
-          "instruments": [
-            "piano"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1929",
-          "death_year": "1980",
-          "wikidata_id": "Q208205",
-          "life_dates": "1929-1980"
-        },
-        {
-          "name": "Scott LaFaro",
-          "mbid": "97cc902a-2850-4db8-8218-186f3b5a1ea5",
-          "instruments": [
-            "double bass"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1936",
-          "death_year": "1961",
-          "wikidata_id": "Q707857",
-          "life_dates": "1936-1961"
-        },
-        {
-          "name": "Paul Motian",
-          "mbid": "9be59e25-f609-46b2-90cb-2db39b1a1910",
-          "instruments": [
-            "drums (drum set)"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1931",
-          "death_year": "2011",
-          "wikidata_id": "Q740581",
-          "life_dates": "1931-2011"
-        }
-      ],
-      "isrcs": [
-        "DEA319801347",
-        "USCHR1349182",
-        "USF188400002"
-      ],
-      "spotify_track_id": "0oEIrVWpLj01XtFtDitQyR",
-      "release_appearances": [
-        {
-          "title": "Waltz for Debby",
-          "date": "1962",
-          "release_mbid": "b866e6df-abc3-48cd-9ecd-62acf6da47de",
-          "release_id": "b866e6df-abc3-48cd-9ecd-62acf6da47de"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1986-02-21",
-          "release_mbid": "a1dd240a-3860-4437-9cde-f8660b13f71d",
-          "release_id": "a1dd240a-3860-4437-9cde-f8660b13f71d"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1990-10-17",
-          "release_mbid": "e791c133-bdda-434e-bc12-7ceb08de2701",
-          "release_id": "e791c133-bdda-434e-bc12-7ceb08de2701"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1992",
-          "release_mbid": "613d12f5-dc79-39a6-9e5e-6b969c221bd0",
-          "release_id": "613d12f5-dc79-39a6-9e5e-6b969c221bd0"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1997-05-28",
-          "release_mbid": "8b25c8ec-d2da-3ee2-882d-b46afc15b736",
-          "release_id": "8b25c8ec-d2da-3ee2-882d-b46afc15b736"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1997-07-16",
-          "release_mbid": "498a9d2f-3d06-30de-988c-25299e77d212",
-          "release_id": "498a9d2f-3d06-30de-988c-25299e77d212"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1998",
-          "release_mbid": "edab5df2-e1a2-4706-bb1f-cac2758ae384",
-          "release_id": "edab5df2-e1a2-4706-bb1f-cac2758ae384"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1998-03-30",
-          "release_mbid": "acf52ddc-8af3-4270-a213-83d238ac7da5",
-          "release_id": "acf52ddc-8af3-4270-a213-83d238ac7da5"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2000-08-01",
-          "release_mbid": "6999e623-c8d6-4b30-91a0-77abe0ca3ad9",
-          "release_id": "6999e623-c8d6-4b30-91a0-77abe0ca3ad9"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2000-10-10",
-          "release_mbid": "5b4ea2ee-6271-42f0-8e82-e71d223cf045",
-          "release_id": "5b4ea2ee-6271-42f0-8e82-e71d223cf045"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2002",
-          "release_mbid": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
-          "release_id": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2002",
-          "release_mbid": "8bd50dee-2673-4b76-80f0-68d430ac32ff",
-          "release_id": "8bd50dee-2673-4b76-80f0-68d430ac32ff"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2002",
-          "release_mbid": "f6094787-97b0-444c-b322-7715cbabdadd",
-          "release_id": "f6094787-97b0-444c-b322-7715cbabdadd"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2002-06-11",
-          "release_mbid": "4633a180-87f0-4ea9-b541-b1de2ecf71a3",
-          "release_id": "4633a180-87f0-4ea9-b541-b1de2ecf71a3"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2003",
-          "release_mbid": "553126d1-3cea-4b90-b6f3-14ace1e4d7c1",
-          "release_id": "553126d1-3cea-4b90-b6f3-14ace1e4d7c1"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2005-12-07",
-          "release_mbid": "0527d4e9-908d-4a64-9b94-cc9f12081811",
-          "release_id": "0527d4e9-908d-4a64-9b94-cc9f12081811"
-        },
-        {
-          "title": "Waltz For Debby",
-          "date": "2006",
-          "release_mbid": "31bd794a-1eef-4ada-8217-4ba0854027db",
-          "release_id": "31bd794a-1eef-4ada-8217-4ba0854027db"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2006-07-26",
-          "release_mbid": "1d3321df-fc06-36d9-9ea5-cbc5d00184c2",
-          "release_id": "1d3321df-fc06-36d9-9ea5-cbc5d00184c2"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2006-09-27",
-          "release_mbid": "986bc833-562e-3044-bfb5-c26402405163",
-          "release_id": "986bc833-562e-3044-bfb5-c26402405163"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2009",
-          "release_mbid": "5e08ec59-6b9a-45c1-a8f6-b35847077099",
-          "release_id": "5e08ec59-6b9a-45c1-a8f6-b35847077099"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2010",
-          "release_mbid": "26ae4d61-1f60-41fc-96f2-ca506231aa86",
-          "release_id": "26ae4d61-1f60-41fc-96f2-ca506231aa86"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2011",
-          "release_mbid": "1f9b0f3e-b9c0-3f48-b1f9-305cc278179f",
-          "release_id": "1f9b0f3e-b9c0-3f48-b1f9-305cc278179f"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2012-10-01",
-          "release_mbid": "bf9be91d-968a-4903-9b97-d0bd8decb5a2",
-          "release_id": "bf9be91d-968a-4903-9b97-d0bd8decb5a2"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2014",
-          "release_mbid": "b49755a1-d597-497a-82eb-e719af9aa4fc",
-          "release_id": "b49755a1-d597-497a-82eb-e719af9aa4fc"
-        },
-        {
-          "release_id": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34",
-          "title": "Waltz for Debby",
-          "date": "2017",
-          "year": "2017",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 5,
-          "spotify_position": 5
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2019",
-          "release_mbid": "675106df-e375-47ba-a58c-85acf7a66a66",
-          "release_id": "675106df-e375-47ba-a58c-85acf7a66a66"
-        },
-        {
-          "release_id": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d",
-          "title": "Waltz for Debby",
-          "date": "2022",
-          "year": "2022",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 5,
-          "spotify_position": 5
-        },
-        {
-          "release_id": "392d19cf-0ac1-4f8e-8d45-5809966b9c9c",
-          "title": "Waltz for Debby (live at the Village Vanguard / 1961)",
-          "date": "2023-07-07",
-          "year": "2023",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 5,
-          "spotify_position": 5
-        },
-        {
-          "release_id": "22123091-4fb2-4c54-aad0-73ef44be484b",
-          "title": "Waltz for Debby",
-          "date": "2023-08-25",
-          "year": "2023",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 5,
-          "spotify_position": 5
-        },
-        {
-          "release_id": "aa2ff64e-278f-49e1-9778-0628736873db",
-          "title": "Waltz for Debby",
-          "date": "2023-08-25",
-          "year": "2023",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 5,
-          "spotify_position": 5
-        }
-      ],
-      "sources": [
-        {
-          "field": "title",
-          "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/93a7b6c4-d99e-420e-8db3-5fef41a85ffb"
-        },
-        {
-          "field": "artist",
-          "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
-          "locator": "track artist credit"
-        },
-        {
-          "field": "primary_release_title",
-          "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/93a7b6c4-d99e-420e-8db3-5fef41a85ffb",
-          "locator": "earliest linked release"
-        },
-        {
-          "field": "earliest_release_year",
-          "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/93a7b6c4-d99e-420e-8db3-5fef41a85ffb",
-          "locator": "earliest linked release date"
-        },
-        {
-          "field": "duration_ms",
-          "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/93a7b6c4-d99e-420e-8db3-5fef41a85ffb",
-          "locator": "recording length"
-        },
-        {
-          "field": "personnel",
-          "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/93a7b6c4-d99e-420e-8db3-5fef41a85ffb",
-          "locator": "performer and instrument relationships"
-        },
-        {
-          "field": "composer",
-          "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/93a7b6c4-d99e-420e-8db3-5fef41a85ffb",
-          "locator": "linked work composer relationships"
-        },
-        {
-          "field": "lyricist",
-          "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/93a7b6c4-d99e-420e-8db3-5fef41a85ffb",
-          "locator": "linked work lyricist relationships"
-        },
-        {
-          "field": "recording_identity",
-          "source": "MusicBrainz",
-          "id": "93a7b6c4-d99e-420e-8db3-5fef41a85ffb"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify track page",
-          "url": "https://open.spotify.com/track/0oEIrVWpLj01XtFtDitQyR",
-          "locator": "Spotify artist track listing links Bill Evans Trio, Some Other Time; matches OJC Remaster album track 5 and 4:59 duration."
-        }
-      ],
-      "personnel_status": "credited",
-      "spotify_search": {
-        "strategy": "hierarchical",
-        "status": "not_run",
-        "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-      },
-      "spotify_external_matches": [
-        {
-          "provider": "sonovault",
-          "status": "not_configured"
-        },
-        {
-          "provider": "musicfetch",
-          "status": "not_configured"
-        }
-      ],
-      "spotify_public_search": {
-        "strategy": "spotify_public_search",
-        "status": "not_found",
-        "queries": [
-          "isrc_DEA319801347:isrc:DEA319801347",
-          "isrc_USCHR1349182:isrc:USCHR1349182",
-          "isrc_USF188400002:isrc:USF188400002",
-          "raw_primary:track:\"Some Other Time\" artist:\"Bill Evans Trio\"",
-          "raw_album:track:\"Some Other Time\" album:\"Waltz for Debby\""
-        ],
-        "candidate_count": 0,
-        "note": "No Spotify candidate passed strict recording identity checks."
+        "reason": "Spotify IDs are optional for Atlas publication."
       },
       "lyricist_status": "credited"
     },
     {
       "title": "Milestones",
-      "position": 3,
-      "disc_number": 2,
+      "position": 6,
+      "disc_number": 1,
       "composition_key": "milestones",
       "variant": null,
-      "artist": "Bill Evans Trio",
+      "artist": "Bill Evans Trio with Scott LaFaro, Paul Motian",
       "artist_credits": [
         {
           "name": "Bill Evans Trio",
           "mbid": "d0630a08-3b40-4cb4-9f48-7d525262c1f6",
           "entity_type": "Group",
+          "joinphrase": " with "
+        },
+        {
+          "name": "Scott LaFaro",
+          "mbid": "97cc902a-2850-4db8-8218-186f3b5a1ea5",
+          "entity_type": "Person",
+          "joinphrase": ", "
+        },
+        {
+          "name": "Paul Motian",
+          "mbid": "9be59e25-f609-46b2-90cb-2db39b1a1910",
+          "entity_type": "Person",
           "joinphrase": ""
         }
       ],
-      "recording_mbid": "51316743-dc98-43c1-af77-e722fa1aa7db",
-      "duration_ms": 393240,
+      "recording_mbid": "b8f0f36d-cf66-4ca7-8e34-5729dca89a01",
+      "duration_ms": 390666,
       "primary_release_title": "Waltz for Debby",
-      "primary_release_id": "b866e6df-abc3-48cd-9ecd-62acf6da47de",
+      "primary_release_id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
       "earliest_release_year": "1962",
       "recording_date": "not found yet",
       "composer": [
@@ -1688,201 +1275,59 @@
         }
       ],
       "lyricist": [],
-      "personnel": [
-        {
-          "name": "Bill Evans",
-          "mbid": "8247a3f2-3a8e-4256-b322-6c57b03a4e36",
-          "instruments": [
-            "piano"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1929",
-          "death_year": "1980",
-          "wikidata_id": "Q208205",
-          "life_dates": "1929-1980"
-        },
-        {
-          "name": "Scott LaFaro",
-          "mbid": "97cc902a-2850-4db8-8218-186f3b5a1ea5",
-          "instruments": [
-            "double bass"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1936",
-          "death_year": "1961",
-          "wikidata_id": "Q707857",
-          "life_dates": "1936-1961"
-        },
-        {
-          "name": "Paul Motian",
-          "mbid": "9be59e25-f609-46b2-90cb-2db39b1a1910",
-          "instruments": [
-            "drums (drum set)"
-          ],
-          "source": "MusicBrainz",
-          "birth_year": "1931",
-          "death_year": "2011",
-          "wikidata_id": "Q740581",
-          "life_dates": "1931-2011"
-        }
-      ],
-      "isrcs": [
-        "DEA319801347",
-        "USCHR1349183",
-        "USF186100094",
-        "USFI86100096"
-      ],
-      "spotify_track_id": "1FSf2JmNY7qCq5GK8ZB67w",
+      "personnel": [],
+      "isrcs": [],
+      "spotify_track_id": null,
       "release_appearances": [
         {
           "title": "Waltz for Debby",
           "date": "1962",
-          "release_mbid": "b866e6df-abc3-48cd-9ecd-62acf6da47de",
-          "release_id": "b866e6df-abc3-48cd-9ecd-62acf6da47de"
+          "release_mbid": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
+          "release_id": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c"
         },
         {
+          "release_id": "a1dd240a-3860-4437-9cde-f8660b13f71d",
           "title": "Waltz for Debby",
           "date": "1986-02-21",
-          "release_mbid": "a1dd240a-3860-4437-9cde-f8660b13f71d",
-          "release_id": "a1dd240a-3860-4437-9cde-f8660b13f71d"
+          "year": "1986",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 6,
+          "spotify_position": 6
         },
         {
-          "title": "Waltz for Debby",
-          "date": "1990-10-17",
-          "release_mbid": "e791c133-bdda-434e-bc12-7ceb08de2701",
-          "release_id": "e791c133-bdda-434e-bc12-7ceb08de2701"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1992",
-          "release_mbid": "613d12f5-dc79-39a6-9e5e-6b969c221bd0",
-          "release_id": "613d12f5-dc79-39a6-9e5e-6b969c221bd0"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1997-05-28",
-          "release_mbid": "8b25c8ec-d2da-3ee2-882d-b46afc15b736",
-          "release_id": "8b25c8ec-d2da-3ee2-882d-b46afc15b736"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1997-07-16",
-          "release_mbid": "498a9d2f-3d06-30de-988c-25299e77d212",
-          "release_id": "498a9d2f-3d06-30de-988c-25299e77d212"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1998",
-          "release_mbid": "edab5df2-e1a2-4706-bb1f-cac2758ae384",
-          "release_id": "edab5df2-e1a2-4706-bb1f-cac2758ae384"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "1998-03-30",
-          "release_mbid": "acf52ddc-8af3-4270-a213-83d238ac7da5",
-          "release_id": "acf52ddc-8af3-4270-a213-83d238ac7da5"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2000-08-01",
-          "release_mbid": "6999e623-c8d6-4b30-91a0-77abe0ca3ad9",
-          "release_id": "6999e623-c8d6-4b30-91a0-77abe0ca3ad9"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2000-10-10",
-          "release_mbid": "5b4ea2ee-6271-42f0-8e82-e71d223cf045",
-          "release_id": "5b4ea2ee-6271-42f0-8e82-e71d223cf045"
-        },
-        {
+          "release_id": "f6094787-97b0-444c-b322-7715cbabdadd",
           "title": "Waltz for Debby",
           "date": "2002",
-          "release_mbid": "8bd50dee-2673-4b76-80f0-68d430ac32ff",
-          "release_id": "8bd50dee-2673-4b76-80f0-68d430ac32ff"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2002",
-          "release_mbid": "f6094787-97b0-444c-b322-7715cbabdadd",
-          "release_id": "f6094787-97b0-444c-b322-7715cbabdadd"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2002",
-          "release_mbid": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
-          "release_id": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2002-06-11",
-          "release_mbid": "4633a180-87f0-4ea9-b541-b1de2ecf71a3",
-          "release_id": "4633a180-87f0-4ea9-b541-b1de2ecf71a3"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2003",
-          "release_mbid": "553126d1-3cea-4b90-b6f3-14ace1e4d7c1",
-          "release_id": "553126d1-3cea-4b90-b6f3-14ace1e4d7c1"
-        },
-        {
-          "title": "The Complete Village Vanguard Recordings, 1961",
-          "date": "2005-09-13",
-          "release_mbid": "63893b9a-5eee-3a9b-9a96-5c9444052caf",
-          "release_id": "63893b9a-5eee-3a9b-9a96-5c9444052caf"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2005-12-07",
-          "release_mbid": "0527d4e9-908d-4a64-9b94-cc9f12081811",
-          "release_id": "0527d4e9-908d-4a64-9b94-cc9f12081811"
-        },
-        {
-          "title": "Waltz For Debby",
-          "date": "2006",
-          "release_mbid": "31bd794a-1eef-4ada-8217-4ba0854027db",
-          "release_id": "31bd794a-1eef-4ada-8217-4ba0854027db"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2006-07-26",
-          "release_mbid": "1d3321df-fc06-36d9-9ea5-cbc5d00184c2",
-          "release_id": "1d3321df-fc06-36d9-9ea5-cbc5d00184c2"
-        },
-        {
-          "title": "The Complete Live at the Village Vanguard 1961",
-          "date": "2006-09-21",
-          "release_mbid": "79de0cd3-cbb2-4a77-a693-81d7f26a307f",
-          "release_id": "79de0cd3-cbb2-4a77-a693-81d7f26a307f"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2006-09-27",
-          "release_mbid": "986bc833-562e-3044-bfb5-c26402405163",
-          "release_id": "986bc833-562e-3044-bfb5-c26402405163"
-        },
-        {
-          "title": "Waltz for Debby",
-          "date": "2009",
-          "release_mbid": "5e08ec59-6b9a-45c1-a8f6-b35847077099",
-          "release_id": "5e08ec59-6b9a-45c1-a8f6-b35847077099"
+          "year": "2002",
+          "edition_type": "rerelease",
+          "disc_number": 1,
+          "track_number": 6,
+          "spotify_position": 6
         },
         {
           "title": "Waltz for Debby",
           "date": "2010",
-          "release_mbid": "26ae4d61-1f60-41fc-96f2-ca506231aa86",
-          "release_id": "26ae4d61-1f60-41fc-96f2-ca506231aa86"
+          "release_mbid": "b4aeb1b3-f480-44e5-b178-2b8bb0f62d2e",
+          "release_id": "b4aeb1b3-f480-44e5-b178-2b8bb0f62d2e"
+        },
+        {
+          "title": "Seven Classic Albums",
+          "date": "2012",
+          "release_mbid": "1ab6caf3-764c-4992-b41a-b5c1852bbaa0",
+          "release_id": "1ab6caf3-764c-4992-b41a-b5c1852bbaa0"
         },
         {
           "title": "Waltz for Debby",
-          "date": "2011",
-          "release_mbid": "1f9b0f3e-b9c0-3f48-b1f9-305cc278179f",
-          "release_id": "1f9b0f3e-b9c0-3f48-b1f9-305cc278179f"
+          "date": "2012",
+          "release_mbid": "bd3989fe-8900-4d90-965c-2477319b3e10",
+          "release_id": "bd3989fe-8900-4d90-965c-2477319b3e10"
         },
         {
-          "title": "Waltz for Debby",
-          "date": "2012-10-01",
-          "release_mbid": "bf9be91d-968a-4903-9b97-d0bd8decb5a2",
-          "release_id": "bf9be91d-968a-4903-9b97-d0bd8decb5a2"
+          "title": "An Easy Introduction to Jazz: Top 18 Albums",
+          "date": "2013",
+          "release_mbid": "8ca730e0-d658-461a-9557-938a8d0b6e6c",
+          "release_id": "8ca730e0-d658-461a-9557-938a8d0b6e6c"
         },
         {
           "release_id": "b49755a1-d597-497a-82eb-e719af9aa4fc",
@@ -1895,159 +1340,100 @@
           "spotify_position": 6
         },
         {
-          "release_id": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34",
           "title": "Waltz for Debby",
           "date": "2017",
-          "year": "2017",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 6,
-          "spotify_position": 6
+          "release_mbid": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34",
+          "release_id": "f1f43c39-4c7f-40ed-bb08-33ba6d6d6c34"
         },
         {
-          "release_id": "675106df-e375-47ba-a58c-85acf7a66a66",
           "title": "Waltz for Debby",
-          "date": "2019",
-          "year": "2019",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 6,
-          "spotify_position": 6
+          "date": "2017",
+          "release_mbid": "d1f95c58-c052-4944-8216-a1b2f59b47f0",
+          "release_id": "d1f95c58-c052-4944-8216-a1b2f59b47f0"
         },
         {
-          "release_id": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d",
+          "title": "Great Jazz Selection",
+          "date": "2017-12-22",
+          "release_mbid": "655ce9cd-1403-4894-857d-0819acef4de2",
+          "release_id": "655ce9cd-1403-4894-857d-0819acef4de2"
+        },
+        {
+          "title": "An Easy Introduction To Jazz - Top 18 Albums",
+          "date": "2018",
+          "release_mbid": "b9101c7c-a647-4252-ad1b-854c708d0cc3",
+          "release_id": "b9101c7c-a647-4252-ad1b-854c708d0cc3"
+        },
+        {
           "title": "Waltz for Debby",
           "date": "2022",
-          "year": "2022",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 6,
-          "spotify_position": 6
-        },
-        {
-          "release_id": "392d19cf-0ac1-4f8e-8d45-5809966b9c9c",
-          "title": "Waltz for Debby (live at the Village Vanguard / 1961)",
-          "date": "2023-07-07",
-          "year": "2023",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 6,
-          "spotify_position": 6
-        },
-        {
-          "release_id": "22123091-4fb2-4c54-aad0-73ef44be484b",
-          "title": "Waltz for Debby",
-          "date": "2023-08-25",
-          "year": "2023",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 6,
-          "spotify_position": 6
-        },
-        {
-          "release_id": "aa2ff64e-278f-49e1-9778-0628736873db",
-          "title": "Waltz for Debby",
-          "date": "2023-08-25",
-          "year": "2023",
-          "edition_type": "rerelease",
-          "disc_number": 1,
-          "track_number": 6,
-          "spotify_position": 6
+          "release_mbid": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d",
+          "release_id": "05f95bef-8803-45a6-9ed9-eac9d73d7e5d"
         }
       ],
       "sources": [
         {
           "field": "title",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/51316743-dc98-43c1-af77-e722fa1aa7db"
+          "url": "https://musicbrainz.org/recording/b8f0f36d-cf66-4ca7-8e34-5729dca89a01"
         },
         {
           "field": "artist",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
+          "url": "https://musicbrainz.org/release/ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
           "locator": "track artist credit"
         },
         {
           "field": "primary_release_title",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/51316743-dc98-43c1-af77-e722fa1aa7db",
+          "url": "https://musicbrainz.org/recording/b8f0f36d-cf66-4ca7-8e34-5729dca89a01",
           "locator": "earliest linked release"
         },
         {
           "field": "earliest_release_year",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/51316743-dc98-43c1-af77-e722fa1aa7db",
+          "url": "https://musicbrainz.org/recording/b8f0f36d-cf66-4ca7-8e34-5729dca89a01",
           "locator": "earliest linked release date"
         },
         {
           "field": "duration_ms",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/51316743-dc98-43c1-af77-e722fa1aa7db",
+          "url": "https://musicbrainz.org/recording/b8f0f36d-cf66-4ca7-8e34-5729dca89a01",
           "locator": "recording length"
-        },
-        {
-          "field": "personnel",
-          "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/51316743-dc98-43c1-af77-e722fa1aa7db",
-          "locator": "performer and instrument relationships"
         },
         {
           "field": "composer",
           "source": "MusicBrainz",
-          "url": "https://musicbrainz.org/recording/51316743-dc98-43c1-af77-e722fa1aa7db",
+          "url": "https://musicbrainz.org/recording/b8f0f36d-cf66-4ca7-8e34-5729dca89a01",
           "locator": "linked work composer relationships"
         },
         {
           "field": "recording_identity",
           "source": "MusicBrainz",
-          "id": "51316743-dc98-43c1-af77-e722fa1aa7db"
-        },
-        {
-          "field": "spotify_track_id",
-          "source": "Spotify track page",
-          "url": "https://open.spotify.com/track/1FSf2JmNY7qCq5GK8ZB67w",
-          "locator": "Spotify artist track listing links Bill Evans Trio, Milestones; matches OJC Remaster album track 6 and 6:32 duration."
+          "id": "b8f0f36d-cf66-4ca7-8e34-5729dca89a01"
         },
         {
           "field": "lyricist_status",
           "source": "Curated track-content review",
-          "url": "https://www.qobuz.com/us-en/album/waltz-for-debby-bill-evans-trio/0002521862102",
+          "url": "https://musicbrainz.org/release/e791c133-bdda-434e-bc12-7ceb08de2701",
           "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
-      "personnel_status": "credited",
       "spotify_search": {
-        "strategy": "hierarchical",
+        "strategy": "skipped_optional",
         "status": "not_run",
-        "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-      },
-      "spotify_external_matches": [
-        {
-          "provider": "sonovault",
-          "status": "not_configured"
-        },
-        {
-          "provider": "musicfetch",
-          "status": "not_configured"
-        }
-      ],
-      "spotify_public_search": {
-        "strategy": "spotify_public_search",
-        "status": "not_found",
-        "queries": [
-          "isrc_DEA319801347:isrc:DEA319801347",
-          "isrc_USCHR1349183:isrc:USCHR1349183",
-          "isrc_USF186100094:isrc:USF186100094",
-          "isrc_USFI86100096:isrc:USFI86100096",
-          "raw_primary:track:\"Milestones\" artist:\"Bill Evans Trio\""
-        ],
-        "candidate_count": 0,
-        "note": "No Spotify candidate passed strict recording identity checks."
+        "reason": "Spotify IDs are optional for Atlas publication."
       },
       "lyricist_status": "instrumental"
     }
   ],
   "attempts": [
+    {
+      "source": "Discogs",
+      "field": "required metadata",
+      "outcome": "unavailable",
+      "url": null,
+      "note": "401 Client Error: Unauthorized for url: https://api.discogs.com/database/search?type=release&release_title=Waltz+for+Debby&artist=Bill+Evans+Trio&per_page=5"
+    },
     {
       "source": "Wikipedia",
       "field": "track-indexed personnel and session dates",
@@ -2056,226 +1442,17 @@
       "note": "Waltz for Debby (1962 album)"
     },
     {
+      "source": "Miles Davis official session guide",
+      "field": "recording_date/personnel",
+      "outcome": "unavailable",
+      "url": "https://musicbrainz.org/release/ec2c6ebc-7ef7-45e9-9a50-d59854daa88c",
+      "note": "official page fetched but no session-keyed tracklist was parsed"
+    },
+    {
       "source": "Google Custom Search",
       "field": "last-resort missing fields",
       "outcome": "not configured",
       "note": "Set GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX to enable one 60-second query per missing field."
-    },
-    {
-      "source": "MusicBrainz URL relationships",
-      "field": "spotify_track_id",
-      "outcome": "no Spotify album URL relationship",
-      "url": "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
-      "note": null,
-      "checked_at": "2026-12-24T03:45:08.545689+00:00"
-    },
-    {
-      "source": "MusicBrainz URL relationships",
-      "field": "spotify_track_id",
-      "outcome": "no Spotify album URL relationship",
-      "url": "https://musicbrainz.org/release/b866e6df-abc3-48cd-9ecd-62acf6da47de",
-      "note": null,
-      "checked_at": "2026-12-24T03:45:10.223615+00:00"
-    },
-    {
-      "source": "Spotify Web API album lookup",
-      "field": "spotify_track_id",
-      "outcome": "rate_limited",
-      "url": "https://api.spotify.com/v1/search",
-      "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=301s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
-      "checked_at": "2026-12-24T03:45:10.464265+00:00"
-    },
-    {
-      "source": "Spotify cross-catalogue sonovault",
-      "field": "spotify_track_id",
-      "outcome": "not_configured",
-      "url": "https://api.sonovault.now/v1/tracks/links",
-      "note": "{\"provider\": \"sonovault\", \"status\": \"not_configured\"}",
-      "checked_at": "2026-12-24T03:45:10.464942+00:00"
-    },
-    {
-      "source": "Spotify cross-catalogue musicfetch",
-      "field": "spotify_track_id",
-      "outcome": "not_configured",
-      "url": "https://api.musicfetch.io/isrc",
-      "note": "{\"provider\": \"musicfetch\", \"status\": \"not_configured\"}",
-      "checked_at": "2026-12-24T03:45:10.464957+00:00"
-    },
-    {
-      "source": "Spotify cross-catalogue sonovault",
-      "field": "spotify_track_id",
-      "outcome": "not_configured",
-      "url": "https://api.sonovault.now/v1/tracks/links",
-      "note": "{\"provider\": \"sonovault\", \"status\": \"not_configured\"}",
-      "checked_at": "2026-12-24T03:45:10.469821+00:00"
-    },
-    {
-      "source": "Spotify cross-catalogue musicfetch",
-      "field": "spotify_track_id",
-      "outcome": "not_configured",
-      "url": "https://api.musicfetch.io/isrc",
-      "note": "{\"provider\": \"musicfetch\", \"status\": \"not_configured\"}",
-      "checked_at": "2026-12-24T03:45:10.469834+00:00"
-    },
-    {
-      "source": "Spotify cross-catalogue sonovault",
-      "field": "spotify_track_id",
-      "outcome": "not_configured",
-      "url": "https://api.sonovault.now/v1/tracks/links",
-      "note": "{\"provider\": \"sonovault\", \"status\": \"not_configured\"}",
-      "checked_at": "2026-12-24T03:45:10.474461+00:00"
-    },
-    {
-      "source": "Spotify cross-catalogue musicfetch",
-      "field": "spotify_track_id",
-      "outcome": "not_configured",
-      "url": "https://api.musicfetch.io/isrc",
-      "note": "{\"provider\": \"musicfetch\", \"status\": \"not_configured\"}",
-      "checked_at": "2026-12-24T03:45:10.474474+00:00"
-    },
-    {
-      "source": "Spotify cross-catalogue sonovault",
-      "field": "spotify_track_id",
-      "outcome": "not_configured",
-      "url": "https://api.sonovault.now/v1/tracks/links",
-      "note": "{\"provider\": \"sonovault\", \"status\": \"not_configured\"}",
-      "checked_at": "2026-12-24T03:45:10.479052+00:00"
-    },
-    {
-      "source": "Spotify cross-catalogue musicfetch",
-      "field": "spotify_track_id",
-      "outcome": "not_configured",
-      "url": "https://api.musicfetch.io/isrc",
-      "note": "{\"provider\": \"musicfetch\", \"status\": \"not_configured\"}",
-      "checked_at": "2026-12-24T03:45:10.479065+00:00"
-    },
-    {
-      "source": "Spotify cross-catalogue sonovault",
-      "field": "spotify_track_id",
-      "outcome": "not_configured",
-      "url": "https://api.sonovault.now/v1/tracks/links",
-      "note": "{\"provider\": \"sonovault\", \"status\": \"not_configured\"}",
-      "checked_at": "2026-12-24T03:45:10.483670+00:00"
-    },
-    {
-      "source": "Spotify cross-catalogue musicfetch",
-      "field": "spotify_track_id",
-      "outcome": "not_configured",
-      "url": "https://api.musicfetch.io/isrc",
-      "note": "{\"provider\": \"musicfetch\", \"status\": \"not_configured\"}",
-      "checked_at": "2026-12-24T03:45:10.483683+00:00"
-    },
-    {
-      "source": "Spotify cross-catalogue sonovault",
-      "field": "spotify_track_id",
-      "outcome": "not_configured",
-      "url": "https://api.sonovault.now/v1/tracks/links",
-      "note": "{\"provider\": \"sonovault\", \"status\": \"not_configured\"}",
-      "checked_at": "2026-12-24T03:45:10.488206+00:00"
-    },
-    {
-      "source": "Spotify cross-catalogue musicfetch",
-      "field": "spotify_track_id",
-      "outcome": "not_configured",
-      "url": "https://api.musicfetch.io/isrc",
-      "note": "{\"provider\": \"musicfetch\", \"status\": \"not_configured\"}",
-      "checked_at": "2026-12-24T03:45:10.488219+00:00"
-    },
-    {
-      "source": "Spotify public web search",
-      "field": "spotify_track_id",
-      "outcome": "not_found",
-      "url": "https://open.spotify.com/search/",
-      "note": "{\"strategy\": \"spotify_public_search\", \"status\": \"not_found\", \"queries\": [\"isrc_DEA319801340:isrc:DEA319801340\", \"isrc_USCHR1349178:isrc:USCHR1349178\", \"isrc_USF186100091:isrc:USF186100091\", \"isrc_USFI86100091:isrc:USFI86100091\", \"raw_primary:track:\\\"My Foolish Heart\\\" artist:\\\"Bill Evans Trio\\\"\"], \"candidate_count\": 0, \"note\": \"No Spotify candidate passed strict recording identity checks.\"}",
-      "checked_at": "2026-12-24T03:45:11.862446+00:00"
-    },
-    {
-      "source": "Spotify public web search",
-      "field": "spotify_track_id",
-      "outcome": "not_found",
-      "url": "https://open.spotify.com/search/",
-      "note": "{\"strategy\": \"spotify_public_search\", \"status\": \"not_found\", \"queries\": [\"raw_primary:track:\\\"Waltz for Debby\\\" artist:\\\"Bill Evans Trio\\\"\", \"raw_album:track:\\\"Waltz for Debby\\\" album:\\\"Waltz for Debby\\\"\", \"broad_title_artist:Waltz for Debby Bill Evans Trio\", \"title_only:track:\\\"Waltz for Debby\\\"\"], \"candidate_count\": 0, \"note\": \"No Spotify candidate passed strict recording identity checks.\"}",
-      "checked_at": "2026-12-24T03:45:12.895018+00:00"
-    },
-    {
-      "source": "Spotify public web search",
-      "field": "spotify_track_id",
-      "outcome": "not_found",
-      "url": "https://open.spotify.com/search/",
-      "note": "{\"strategy\": \"spotify_public_search\", \"status\": \"not_found\", \"queries\": [\"raw_primary:track:\\\"Detour Ahead\\\" artist:\\\"Bill Evans Trio\\\"\", \"raw_album:track:\\\"Detour Ahead\\\" album:\\\"Waltz for Debby\\\"\", \"broad_title_artist:Detour Ahead Bill Evans Trio\", \"title_only:track:\\\"Detour Ahead\\\"\"], \"candidate_count\": 0, \"note\": \"No Spotify candidate passed strict recording identity checks.\"}",
-      "checked_at": "2026-12-24T03:45:14.336541+00:00"
-    },
-    {
-      "source": "Spotify public web search",
-      "field": "spotify_track_id",
-      "outcome": "not_found",
-      "url": "https://open.spotify.com/search/",
-      "note": "{\"strategy\": \"spotify_public_search\", \"status\": \"not_found\", \"queries\": [\"raw_primary:track:\\\"My Romance\\\" artist:\\\"Bill Evans Trio\\\"\", \"raw_album:track:\\\"My Romance\\\" album:\\\"Waltz for Debby\\\"\", \"broad_title_artist:My Romance Bill Evans Trio\", \"title_only:track:\\\"My Romance\\\"\"], \"candidate_count\": 0, \"note\": \"No Spotify candidate passed strict recording identity checks.\"}",
-      "checked_at": "2026-12-24T03:45:15.374193+00:00"
-    },
-    {
-      "source": "Spotify public web search",
-      "field": "spotify_track_id",
-      "outcome": "not_found",
-      "url": "https://open.spotify.com/search/",
-      "note": "{\"strategy\": \"spotify_public_search\", \"status\": \"not_found\", \"queries\": [\"isrc_DEA319801347:isrc:DEA319801347\", \"isrc_USCHR1349182:isrc:USCHR1349182\", \"isrc_USF188400002:isrc:USF188400002\", \"raw_primary:track:\\\"Some Other Time\\\" artist:\\\"Bill Evans Trio\\\"\", \"raw_album:track:\\\"Some Other Time\\\" album:\\\"Waltz for Debby\\\"\"], \"candidate_count\": 0, \"note\": \"No Spotify candidate passed strict recording identity checks.\"}",
-      "checked_at": "2026-12-24T03:45:16.769050+00:00"
-    },
-    {
-      "source": "Spotify public web search",
-      "field": "spotify_track_id",
-      "outcome": "not_found",
-      "url": "https://open.spotify.com/search/",
-      "note": "{\"strategy\": \"spotify_public_search\", \"status\": \"not_found\", \"queries\": [\"isrc_DEA319801347:isrc:DEA319801347\", \"isrc_USCHR1349183:isrc:USCHR1349183\", \"isrc_USF186100094:isrc:USF186100094\", \"isrc_USFI86100096:isrc:USFI86100096\", \"raw_primary:track:\\\"Milestones\\\" artist:\\\"Bill Evans Trio\\\"\"], \"candidate_count\": 0, \"note\": \"No Spotify candidate passed strict recording identity checks.\"}",
-      "checked_at": "2026-12-24T03:45:18.190232+00:00"
-    },
-    {
-      "source": "Spotify track page",
-      "field": "spotify_track_id",
-      "outcome": "matched by source-backed fallback",
-      "url": "https://open.spotify.com/track/6J973mNweqCDzoGfl2v8SA",
-      "note": "Exact OJC Remaster album track 1, My Foolish Heart, 4:57; Spotify track page title/artist verified.",
-      "checked_at": "2026-12-24T03:45:18.195942+00:00"
-    },
-    {
-      "source": "Spotify track page",
-      "field": "spotify_track_id",
-      "outcome": "matched by source-backed fallback",
-      "url": "https://open.spotify.com/track/49H4LDNFE5BU7ZMIg8UsZy",
-      "note": "Spotify artist track listing links this exact Bill Evans Trio title, Waltz for Debby (Take 2) - Live; matches OJC Remaster album track 2 and 7:00 duration.",
-      "checked_at": "2026-12-24T03:45:18.195956+00:00"
-    },
-    {
-      "source": "Spotify track page",
-      "field": "spotify_track_id",
-      "outcome": "matched by source-backed fallback",
-      "url": "https://open.spotify.com/track/5nDOHSm7jxDU1U9kFKVruH",
-      "note": "Spotify artist track listing links this exact Bill Evans Trio title, Detour Ahead (take 2); matches OJC Remaster album track 3 and 7:36 duration.",
-      "checked_at": "2026-12-24T03:45:18.195962+00:00"
-    },
-    {
-      "source": "Spotify track page",
-      "field": "spotify_track_id",
-      "outcome": "matched by source-backed fallback",
-      "url": "https://open.spotify.com/track/2u6gOYRHuN06LMQDHTwUrl",
-      "note": "Spotify artist track listing links this exact Bill Evans Trio title, My Romance (take 1); matches OJC Remaster album track 4 and 7:11 duration.",
-      "checked_at": "2026-12-24T03:45:18.195967+00:00"
-    },
-    {
-      "source": "Spotify track page",
-      "field": "spotify_track_id",
-      "outcome": "matched by source-backed fallback",
-      "url": "https://open.spotify.com/track/0oEIrVWpLj01XtFtDitQyR",
-      "note": "Spotify artist track listing links Bill Evans Trio, Some Other Time; matches OJC Remaster album track 5 and 4:59 duration.",
-      "checked_at": "2026-12-24T03:45:18.195972+00:00"
-    },
-    {
-      "source": "Spotify track page",
-      "field": "spotify_track_id",
-      "outcome": "matched by source-backed fallback",
-      "url": "https://open.spotify.com/track/1FSf2JmNY7qCq5GK8ZB67w",
-      "note": "Spotify artist track listing links Bill Evans Trio, Milestones; matches OJC Remaster album track 6 and 6:32 duration.",
-      "checked_at": "2026-12-24T03:45:18.195976+00:00"
     },
     {
       "source": "Spotify matching",
@@ -2283,18 +1460,41 @@
       "outcome": "not searched because Spotify identifiers are optional",
       "url": null,
       "note": "Existing Spotify IDs are retained; no new Spotify lookups were made.",
-      "checked_at": "2026-12-24T05:50:43.561599+00:00"
+      "checked_at": "2026-12-24T05:57:12.159004+00:00"
     }
   ],
-  "missing": [],
+  "missing": [
+    {
+      "track": "My Foolish Heart",
+      "field": "personnel",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "Detour Ahead",
+      "field": "personnel",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "My Romance",
+      "field": "personnel",
+      "reason": "not found after source waterfall"
+    },
+    {
+      "track": "Milestones",
+      "field": "personnel",
+      "reason": "not found after source waterfall"
+    }
+  ],
   "sources": {
-    "musicbrainz_release": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617"
+    "musicbrainz_release": "ec2c6ebc-7ef7-45e9-9a50-d59854daa88c"
   },
   "original_track_count": 6,
   "release_history": {
     "release_count": 37,
-    "qualifying_release_count": 7,
-    "curated_edition_ids": [],
+    "qualifying_release_count": 4,
+    "curated_edition_ids": [
+      "e791c133-bdda-434e-bc12-7ceb08de2701"
+    ],
     "bonus_track_candidates": [],
     "duplicate_candidates": [],
     "excluded_candidates": [],
@@ -2303,7 +1503,31 @@
   "album_metadata": {
     "wikipedia_source_url": "https://en.wikipedia.org/wiki/Waltz_for_Debby_%281962_album%29"
   },
-  "google_leads": [],
-  "publication_ready": true,
-  "research_finished": "2026-12-24T03:45:18.196016+00:00"
+  "google_leads": [
+    {
+      "track": "My Foolish Heart",
+      "field": "personnel",
+      "time_limit_seconds": 15,
+      "results": []
+    },
+    {
+      "track": "Detour Ahead",
+      "field": "personnel",
+      "time_limit_seconds": 15,
+      "results": []
+    },
+    {
+      "track": "My Romance",
+      "field": "personnel",
+      "time_limit_seconds": 15,
+      "results": []
+    },
+    {
+      "track": "Milestones",
+      "field": "personnel",
+      "time_limit_seconds": 15,
+      "results": []
+    }
+  ],
+  "publication_ready": false
 }

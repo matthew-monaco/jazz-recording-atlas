@@ -1,9 +1,10 @@
 {
   "reports": 22,
   "tiers": {
-    "0": 11,
+    "0": 10,
     "2": 2,
     "3": 1,
+    "4": 1,
     "10": 1,
     "18": 1,
     "26": 1,
@@ -18,7 +19,7 @@
     "composer_life_dates": 10,
     "lyricist_life_dates": 22,
     "lyricist_status": 355,
-    "personnel": 262,
+    "personnel": 266,
     "personnel_instrument": 20,
     "personnel_life_dates": 42
   },
@@ -4296,9 +4297,30 @@
       "id": "waltz-for-debby",
       "title": "Waltz for Debby",
       "artist": "Bill Evans Trio",
-      "missing_requirement_count": 0,
-      "publishable_by_metadata": true,
-      "missing": []
+      "missing_requirement_count": 4,
+      "publishable_by_metadata": false,
+      "missing": [
+        {
+          "field": "personnel",
+          "track": "My Foolish Heart",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Detour Ahead",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "My Romance",
+          "person": ""
+        },
+        {
+          "field": "personnel",
+          "track": "Milestones",
+          "person": ""
+        }
+      ]
     }
   ],
   "policy": "Whole albums only. Spotify ID and recording date are optional; lyricist absence must be explicitly confirmed."
