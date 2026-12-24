@@ -103,7 +103,7 @@
    scrollable track rows, with personnel nested under the track title. */
 .atlas-table-scroll{width:100%;overflow:visible;position:relative;border:1px solid #e0ded7;border-radius:12px;background:#fffefa;box-shadow:0 8px 24px #243a360c;overscroll-behavior-x:contain}
 .atlas-table{min-width:1280px}
-.atlas-column-header,.atlas-track-row{display:grid;grid-template-columns:minmax(230px,2.05fr) minmax(135px,1.1fr) minmax(185px,1.55fr) minmax(135px,1.05fr) minmax(120px,.95fr) minmax(130px,1fr) 76px;column-gap:14px;align-items:start}
+.atlas-column-header,.atlas-track-row{display:grid;grid-template-columns:minmax(230px,2.05fr) minmax(250px,2fr) minmax(72px,.55fr) minmax(135px,1.05fr) minmax(120px,.95fr) 76px;column-gap:14px;align-items:start}
 .atlas-column-header{position:sticky;top:0;z-index:20;min-height:40px;padding:0 15px;align-items:center;background:#e9eee8;border-bottom:1px solid #cfd8d0;box-shadow:0 2px 5px #243a3612}
 .atlas-column-header>div{color:#516762;font-size:9px;font-weight:800;letter-spacing:.09em;line-height:1.25}
 .atlas-album{margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
@@ -113,14 +113,14 @@
 .atlas-track:last-child{border-bottom:1px solid #e9e8e1}
 .atlas-track-row{min-height:28px}
 .atlas-track-main{min-width:0}
-.atlas-track-heading{min-height:25px;align-items:flex-start;gap:7px}
-.atlas-track-number{min-width:20px;padding-top:2px;font-size:10px}
+.atlas-track-heading{min-height:25px;align-items:flex-start;gap:3px}
+.atlas-track-number{min-width:15px;padding-top:2px;font-size:10px}
 .atlas-track-title-wrap{gap:6px}
 .atlas-track-title-wrap .atlas-filter-link{font-size:13px;line-height:1.35}
 .atlas-edition-bubble,.atlas-flag-bubble{padding:2px 6px;font-size:8px}
 .atlas-table-cell{min-width:0;padding-top:3px;color:#35464a;font-size:10.5px;line-height:1.4;overflow-wrap:anywhere}
 .atlas-table-cell .atlas-filter-link{font-size:inherit;line-height:inherit}
-.atlas-release-year{white-space:nowrap;color:#71807a}
+.atlas-release-year{white-space:nowrap;color:#71807a}.atlas-artist-album-cell em{font-style:italic}.atlas-duration-cell{font-variant-numeric:tabular-nums;white-space:nowrap}
 .atlas-credit-person{display:inline}
 .atlas-table-play{display:flex;justify-content:flex-end;padding-top:0}
 .atlas-table-play .atlas-play{padding:5px 8px;font-size:10px}
@@ -137,7 +137,7 @@
 .atlas-additions-divider{margin:3px 0 8px 0;padding:5px 0;border-top:1px solid #e6e3d8}
 @media(max-width:560px){
   .atlas-table{min-width:1180px}
-  .atlas-column-header,.atlas-track-row{grid-template-columns:minmax(210px,2fr) minmax(125px,1.05fr) minmax(175px,1.5fr) minmax(125px,1fr) minmax(110px,.9fr) minmax(125px,1fr) 72px;column-gap:10px}
+  .atlas-column-header,.atlas-track-row{grid-template-columns:minmax(210px,2fr) minmax(230px,1.9fr) minmax(68px,.55fr) minmax(125px,1fr) minmax(110px,.9fr) 72px;column-gap:10px}
   .atlas-column-header{min-height:38px;padding:0 11px}
   .atlas-column-header>div{font-size:8px}
   .atlas-track{padding:9px 11px 28px}
