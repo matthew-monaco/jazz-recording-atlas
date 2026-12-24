@@ -15,6 +15,7 @@ on:
       - "scripts/download_musicbrainz_snapshots.py"
       - "scripts/run_musicbrainz_snapshot_pipeline.py"
       - ".github/workflows/musicbrainz-full-snapshot-ingestion.yml"
+      - ".github/workflows/musicbrainz-snapshot-scheduler.yml"
       - "tests/test_musicbrainz_*.py"
       - ".github/workflows/musicbrainz-dump-ingestion.yml"
   pull_request:
@@ -30,6 +31,7 @@ on:
       - "scripts/download_musicbrainz_snapshots.py"
       - "scripts/run_musicbrainz_snapshot_pipeline.py"
       - ".github/workflows/musicbrainz-full-snapshot-ingestion.yml"
+      - ".github/workflows/musicbrainz-snapshot-scheduler.yml"
       - "tests/test_musicbrainz_*.py"
       - ".github/workflows/musicbrainz-dump-ingestion.yml"
 
