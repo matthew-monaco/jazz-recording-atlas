@@ -1219,6 +1219,7 @@ def apply_credit_overrides(album, report):
                 "field":"composer", "source":"MusicBrainz track title and artist credit",
                 "url":None, "locator":"spoken introduction credited to the announcer"
             })
+        if track.get("composer_status") == "not_a_composition" and track.get("composer_note"):
             missing[:] = [item for item in missing if not (
                 norm(item.get("track","")) == norm(track.get("title","")) and item.get("field") == "composer"
             )]
@@ -1741,6 +1742,11 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
                         "url":album.get("lyricist_status_source_url") or album.get("official_metadata_url"),
                         "locator":"Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
                     })
+                    report["missing"] = [
+                        item for item in report.get("missing", [])
+                        if not (item.get("field") == "lyricist_status"
+                                and norm(item.get("track","")) == norm(track.get("title","")))
+                    ]
                 if track["lyricist_status"]=="unknown" and not any(
                     item.get("field")=="lyricist_status" and norm(item.get("track",""))==norm(track.get("title",""))
                     for item in report["missing"]):
