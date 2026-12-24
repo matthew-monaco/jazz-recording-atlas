@@ -129,14 +129,24 @@ def match_original_programme(rows, original_tracks):
         original_id=original.get("recording_mbid")
         original_key,original_variant=title_parts(original.get("title",""))
         found=None
-        for index in range(cursor,len(rows)):
-            row=rows[index]
-            row_key,row_variant=title_parts(row.get("title",""))
-            same_id=bool(original_id and row.get("recording_mbid")==original_id)
-            same_title=bool(original_key and row_key==original_key and not row_variant)
-            if same_id or same_title:
-                found=index
-                break
+        # Prefer exact recording identity anywhere in the remaining edition. If
+        # MusicBrainz has split the same original performance into a differently
+        # titled recording entity, fall back to the first take-numbered version
+        # of the original composition (e.g. the LP's Waltz for Debby is Take 2).
+        if original_id:
+            found=next((index for index in range(cursor,len(rows))
+                        if rows[index].get("recording_mbid")==original_id),None)
+        if found is None:
+            for index in range(cursor,len(rows)):
+                row=rows[index]
+                row_key,row_variant=title_parts(row.get("title",""))
+                same_title=bool(
+                    original_key and row_key==original_key
+                    and (not row_variant or row_variant.startswith("take "))
+                )
+                if same_title:
+                    found=index
+                    break
         if found is None:
             return None
         matches[found]=original_id
