@@ -510,26 +510,28 @@ def spotify_api_get(url: str, token: str, params: dict[str, Any] | None = None) 
 
 def select_spotify_album_candidate(items: list[dict[str, Any]], title: str, artist: str,
                                    expected_track_count: int | None = None) -> tuple[dict[str, Any] | None, dict[str, Any]]:
-    """Select only a unique exact album/artist result; prefer matching programme length."""
+    """Select a unique edition-aware album; never substitute a live album for a studio one."""
+    target_key, target_variant = normalize_song_title(title)
     exact = []
     for item in items:
-        if norm(str(item.get("name") or "")) != norm(title):
+        candidate_key, candidate_variant = normalize_song_title(str(item.get("name") or ""))
+        if candidate_key != target_key or norm(candidate_variant or "") != norm(target_variant or ""):
             continue
         artists = [norm(str(x.get("name") or "")) for x in item.get("artists", []) if isinstance(x, dict)]
         artist_key = norm(artist)
-        if not artist_key or not any(a == artist_key for a in artists):
+        if not artist_key or not any(a == artist_key or a in artist_key or artist_key in a for a in artists):
             continue
         exact.append(item)
     same_length = [x for x in exact if expected_track_count and x.get("total_tracks") == expected_track_count]
     pool = same_length if same_length else exact
     diagnostics = {
-        "exact_album_artist_candidates": [{
+        "edition_aware_album_candidates": [{
             "id": x.get("id"), "name": x.get("name"),
             "artists": [a.get("name") for a in x.get("artists", []) if isinstance(a, dict)],
             "total_tracks": x.get("total_tracks"), "release_date": x.get("release_date")
         } for x in exact],
         "expected_track_count": expected_track_count,
-        "selection": "unique_exact_album_artist_and_track_count" if same_length else "unique_exact_album_artist"
+        "selection": "unique_album_artist_and_track_count" if same_length else "unique_album_artist"
     }
     if len(pool) == 1 and SPOTIFY_ID_RE.fullmatch(str(pool[0].get("id") or "")):
         diagnostics["status"] = "matched"
@@ -540,14 +542,21 @@ def select_spotify_album_candidate(items: list[dict[str, Any]], title: str, arti
 
 def spotify_search_album(title: str, artist: str, expected_track_count: int,
                          token: str) -> tuple[dict[str, Any] | None, dict[str, Any]]:
-    query = f'album:"{title}" artist:"{artist}"'
-    payload = spotify_api_get("https://api.spotify.com/v1/search", token,
-                              {"q": query, "type": "album", "limit": 10})
+    """Search raw and normalized title forms, then aggregate before selecting."""
+    all_items, queries = {}, []
+    for title_form in spotify_title_query_forms(title):
+        query = f'album:"{title_form}" artist:"{artist}"'
+        queries.append(query)
+        payload = spotify_api_get("https://api.spotify.com/v1/search", token,
+                                  {"q": query, "type": "album", "limit": 50})
+        for item in payload.get("albums", {}).get("items", []):
+            if item.get("id"):
+                all_items[item["id"]] = item
     album, diagnostics = select_spotify_album_candidate(
-        payload.get("albums", {}).get("items", []), title, artist, expected_track_count)
-    diagnostics.update({"strategy": "album_search", "query": query})
+        list(all_items.values()), title, artist, expected_track_count)
+    diagnostics.update({"strategy": "multi_tier_album_search", "queries": queries,
+                        "result_count": len(all_items)})
     return album, diagnostics
-
 
 def fetch_spotify_album_api(album_id: str, token: str) -> list[dict[str, Any]]:
     """Fetch an album's complete ordered tracklist through Spotify's batch endpoint."""
