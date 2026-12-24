@@ -2,7 +2,7 @@
   "version": 1,
   "album_id": "the-sidewinder",
   "album_fingerprint": "cf3f31dad2de7b6b82fdad370a6b185b69e3f185365339a8acecd68d2d462c13",
-  "status": "interrupted",
+  "status": "research_complete",
   "completed_stages": [
     "edition_history",
     "secondary_enrichment",
@@ -10,7 +10,7 @@
     "spotify_matching",
     "research_complete"
   ],
-  "stage": "failed_or_interrupted",
+  "stage": "research_complete",
   "report": {
     "album": {
       "id": "the-sidewinder",
@@ -32,6 +32,15 @@
       ],
       "edition_spotify_album_ids": {
         "17aa1d82-17ae-402c-8679-c36a28e9c11f": "1n1trPeeY9Q5H4eLbbHHRg"
+      },
+      "lyricist_status_source_url": "https://www.qobuz.com/us-en/album/the-sidewinder-lee-morgan/rt9e27994w0xb",
+      "lyricist_status_overrides": {
+        "The Sidewinder": "instrumental",
+        "Totem Pole": "instrumental",
+        "Gary’s Notebook": "instrumental",
+        "Boy, What a Night": "instrumental",
+        "Hocus-Pocus": "instrumental",
+        "Totem Pole (alternate take)": "instrumental"
       }
     },
     "musicbrainz_release_id": "f2e6c9fa-32ac-4981-add6-fd219e816a9a",
@@ -462,9 +471,16 @@
             "field": "recording_identity",
             "source": "MusicBrainz",
             "id": "8e8c1753-dea8-4f59-beb7-63392d0f9451"
+          },
+          {
+            "field": "lyricist_status",
+            "source": "Curated track-content review",
+            "url": "https://www.qobuz.com/us-en/album/the-sidewinder-lee-morgan/rt9e27994w0xb",
+            "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
           }
         ],
-        "personnel_status": "credited"
+        "personnel_status": "credited",
+        "lyricist_status": "instrumental"
       },
       {
         "title": "Totem Pole",
@@ -769,9 +785,16 @@
             "source": "Spotify album embed",
             "url": "https://open.spotify.com/track/782py08Vd3JdBAP79X0FSz",
             "locator": "release f2e6c9fa-32ac-4981-add6-fd219e816a9a, position 2"
+          },
+          {
+            "field": "lyricist_status",
+            "source": "Curated track-content review",
+            "url": "https://www.qobuz.com/us-en/album/the-sidewinder-lee-morgan/rt9e27994w0xb",
+            "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
           }
         ],
-        "personnel_status": "credited"
+        "personnel_status": "credited",
+        "lyricist_status": "instrumental"
       },
       {
         "title": "Gary’s Notebook",
@@ -1086,9 +1109,16 @@
             "source": "Spotify album embed",
             "url": "https://open.spotify.com/track/00dDsLgxoPzhbPD3owDfwT",
             "locator": "release f2e6c9fa-32ac-4981-add6-fd219e816a9a, position 3"
+          },
+          {
+            "field": "lyricist_status",
+            "source": "Curated track-content review",
+            "url": "https://www.qobuz.com/us-en/album/the-sidewinder-lee-morgan/rt9e27994w0xb",
+            "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
           }
         ],
-        "personnel_status": "credited"
+        "personnel_status": "credited",
+        "lyricist_status": "instrumental"
       },
       {
         "title": "Boy, What a Night",
@@ -1393,9 +1423,16 @@
             "source": "Spotify album embed",
             "url": "https://open.spotify.com/track/57abY9xX9SVdfjn0vydx0t",
             "locator": "release f2e6c9fa-32ac-4981-add6-fd219e816a9a, position 4"
+          },
+          {
+            "field": "lyricist_status",
+            "source": "Curated track-content review",
+            "url": "https://www.qobuz.com/us-en/album/the-sidewinder-lee-morgan/rt9e27994w0xb",
+            "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
           }
         ],
-        "personnel_status": "credited"
+        "personnel_status": "credited",
+        "lyricist_status": "instrumental"
       },
       {
         "title": "Hocus-Pocus",
@@ -1700,9 +1737,16 @@
             "source": "Spotify album embed",
             "url": "https://open.spotify.com/track/4oLmztYOcw02rDTUe7dfNO",
             "locator": "release f2e6c9fa-32ac-4981-add6-fd219e816a9a, position 5"
+          },
+          {
+            "field": "lyricist_status",
+            "source": "Curated track-content review",
+            "url": "https://www.qobuz.com/us-en/album/the-sidewinder-lee-morgan/rt9e27994w0xb",
+            "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
           }
         ],
-        "personnel_status": "credited"
+        "personnel_status": "credited",
+        "lyricist_status": "instrumental"
       },
       {
         "title": "Totem Pole (alternate take)",
@@ -1894,9 +1938,16 @@
             "source": "Spotify album embed",
             "url": "https://open.spotify.com/track/510LpM3avsyNcWcMS1MkLg",
             "locator": "edition release 17aa1d82-17ae-402c-8679-c36a28e9c11f, position None"
+          },
+          {
+            "field": "lyricist_status",
+            "source": "Curated track-content review",
+            "url": "https://www.qobuz.com/us-en/album/the-sidewinder-lee-morgan/rt9e27994w0xb",
+            "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
           }
         ],
-        "personnel_status": "credited"
+        "personnel_status": "credited",
+        "lyricist_status": "instrumental"
       }
     ],
     "attempts": [
@@ -1968,6 +2019,14 @@
         "url": "https://musicbrainz.org/release/6b09dbc1-b4be-4fb9-9996-886b32852a19",
         "note": null,
         "checked_at": "2026-12-24T01:04:29.249238+00:00"
+      },
+      {
+        "source": "Spotify matching",
+        "field": "spotify_track_id",
+        "outcome": "not searched because Spotify identifiers are optional",
+        "url": null,
+        "note": "Existing Spotify IDs are retained; no new Spotify lookups were made.",
+        "checked_at": "2026-12-24T05:48:32.937461+00:00"
       }
     ],
     "missing": [
@@ -2077,10 +2136,10 @@
       "wikipedia_source_url": "https://en.wikipedia.org/wiki/The_Sidewinder"
     },
     "google_leads": [],
-    "publication_ready": true,
+    "publication_ready": false,
     "research_finished": "2026-12-24T01:20:10.923113+00:00",
     "last_error": "MusicBrainz request failed: https://musicbrainz.org/ws/2/release/f2e6c9fa-32ac-4981-add6-fd219e816a9a: 400 Client Error: Bad Request for url: https://musicbrainz.org/ws/2/release/f2e6c9fa-32ac-4981-add6-fd219e816a9a?inc=recordings%2Bartist-credits%2Blabels%2Brelease-events%2Brelease-groups%2Burl-rels%2Brelease-group-level-rels%2Brecording-level-rels%2Bwork-rels%2Bwork-level-rels%2Bartist-rels%2Bisrcs&fmt=json",
     "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/jazz-recording-atlas/jazz-recording-atlas/scripts/rebuild_album.py\", line 1566, in main\n    report=research_album(album,cache.setdefault(\"people\",{}),checkpoint=checkpoint)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/jazz-recording-atlas/jazz-recording-atlas/scripts/rebuild_album.py\", line 1175, in research_album\n    release = mb.release(searched[\"id\"])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/jazz-recording-atlas/jazz-recording-atlas/scripts/rebuild_album.py\", line 363, in release\n    return self.get(f\"/release/{mbid}\", {\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/jazz-recording-atlas/jazz-recording-atlas/scripts/rebuild_album.py\", line 244, in get\n    raise RuntimeError(f\"MusicBrainz request failed: {url}: {last_error}\")\nRuntimeError: MusicBrainz request failed: https://musicbrainz.org/ws/2/release/f2e6c9fa-32ac-4981-add6-fd219e816a9a: 400 Client Error: Bad Request for url: https://musicbrainz.org/ws/2/release/f2e6c9fa-32ac-4981-add6-fd219e816a9a?inc=recordings%2Bartist-credits%2Blabels%2Brelease-events%2Brelease-groups%2Burl-rels%2Brelease-group-level-rels%2Brecording-level-rels%2Bwork-rels%2Bwork-level-rels%2Bartist-rels%2Bisrcs&fmt=json\n"
   },
-  "updated_at": "2026-12-24T01:42:08.124611+00:00"
+  "updated_at": "2026-12-24T05:48:32.942925+00:00"
 }
