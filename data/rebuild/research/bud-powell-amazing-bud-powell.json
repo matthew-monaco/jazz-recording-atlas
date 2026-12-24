@@ -1,20 +1,21 @@
 {
   "album": {
     "id": "bud-powell-amazing-bud-powell",
-    "title": "The Amazing Bud Powell: Volumes 1 & 2",
+    "title": "The Amazing Bud Powell",
     "artist": "Bud Powell",
     "queue_status": "configured",
-    "notes": "Pinned to the original official US Blue Note BLP 5003 10-inch LP (1951), eight tracks. The release-group page identifies the 10-inch US issue and the release page lists its eight-track program, track-specific session personnel, composer credits and recording dates. Keep later Volume One and expanded CD editions as related releases, not as the original album program.",
+    "notes": "Pinned to the original official US Blue Note BLP 5003 10-inch LP (April 1952), eight-track programme. The release-group page lists this as the earliest official issue. Later Volume One/Two and expanded CD editions are related releases, not the original album programme.",
     "musicbrainz_release_group_id": "34887975-3564-3094-831f-2476fe3b64e9",
     "musicbrainz_release_id": "bfe29cd3-2577-4237-9b34-fe166e04cb18",
     "expected_original_tracks": 8,
     "expected_total_tracks": 8,
     "original_release": {
       "country": "US",
-      "release_year": 1951,
+      "release_year": 1952,
       "label": "Blue Note",
       "catalog_number": "BLP 5003",
-      "format": "10\" vinyl"
+      "format": "10\" vinyl",
+      "title": "The Amazing Bud Powell"
     },
     "original_track_titles": [
       "Un poco loco",
@@ -52,7 +53,7 @@
     "artist": "Bud Powell",
     "release_group_id": "34887975-3564-3094-831f-2476fe3b64e9"
   },
-  "research_started": "2026-12-24T05:23:25.357507+00:00",
+  "research_started": "2026-12-24T05:30:16.861242+00:00",
   "tracks": [
     {
       "title": "Un poco loco",
@@ -297,6 +298,7 @@
           "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
+      "album_recording_date_lead": "August 8, 1949",
       "personnel_status": "credited",
       "spotify_search": {
         "strategy": "skipped_optional",
@@ -552,6 +554,7 @@
           "id": "ca9e3b9f-177e-47de-a7db-228ddb09c9c8"
         }
       ],
+      "album_recording_date_lead": "August 8, 1949",
       "personnel_status": "credited",
       "spotify_search": {
         "strategy": "skipped_optional",
@@ -812,6 +815,7 @@
           "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
+      "album_recording_date_lead": "August 8, 1949",
       "personnel_status": "credited",
       "spotify_search": {
         "strategy": "skipped_optional",
@@ -1096,6 +1100,7 @@
           "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
+      "album_recording_date_lead": "August 8, 1949",
       "personnel_status": "credited",
       "spotify_search": {
         "strategy": "skipped_optional",
@@ -1352,6 +1357,7 @@
           "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
+      "album_recording_date_lead": "August 8, 1949",
       "personnel_status": "credited",
       "spotify_search": {
         "strategy": "skipped_optional",
@@ -1535,6 +1541,7 @@
           "id": "f4687723-0042-4b5d-83fb-ffcb9c8fa1e3"
         }
       ],
+      "album_recording_date_lead": "August 8, 1949",
       "personnel_status": "credited",
       "spotify_search": {
         "strategy": "skipped_optional",
@@ -1754,6 +1761,7 @@
           "id": "3e73b36b-6f68-4c2e-bb11-9fc1530f53e5"
         }
       ],
+      "album_recording_date_lead": "August 8, 1949",
       "personnel_status": "credited",
       "spotify_search": {
         "strategy": "skipped_optional",
@@ -2067,6 +2075,7 @@
           "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
+      "album_recording_date_lead": "August 8, 1949",
       "personnel_status": "credited",
       "spotify_search": {
         "strategy": "skipped_optional",
@@ -2080,9 +2089,9 @@
     {
       "source": "Wikipedia",
       "field": "track-indexed personnel and session dates",
-      "outcome": "no album page found",
-      "url": null,
-      "note": null
+      "outcome": "checked",
+      "url": "https://en.wikipedia.org/wiki/The_Amazing_Bud_Powell",
+      "note": "The Amazing Bud Powell"
     },
     {
       "source": "Miles Davis official session guide",
@@ -2103,15 +2112,7 @@
       "outcome": "not searched because Spotify identifiers are optional",
       "url": null,
       "note": "Existing Spotify IDs are retained; no new Spotify lookups were made.",
-      "checked_at": "2026-12-24T05:24:09.157108+00:00"
-    },
-    {
-      "source": "Spotify matching",
-      "field": "spotify_track_id",
-      "outcome": "not searched because Spotify identifiers are optional",
-      "url": null,
-      "note": "Existing Spotify IDs are retained; no new Spotify lookups were made.",
-      "checked_at": "2026-12-24T05:28:31.791213+00:00"
+      "checked_at": "2026-12-24T05:30:37.574633+00:00"
     }
   ],
   "missing": [],
@@ -2127,6 +2128,9 @@
     "duplicate_candidates": [],
     "excluded_candidates": [],
     "merged_duplicate_candidates": []
+  },
+  "album_metadata": {
+    "wikipedia_source_url": "https://en.wikipedia.org/wiki/The_Amazing_Bud_Powell"
   },
   "google_leads": [],
   "publication_ready": true
