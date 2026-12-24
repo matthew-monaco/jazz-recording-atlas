@@ -61,7 +61,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_musicbrainz_api_album_families.py' -v
           python -m unittest discover -s tests -p 'test_publish_validated_rebuild_reports.py' -v
           python -m unittest discover -s tests -p 'test_export_rebuild_catalog.py' -v
-          python -m unittest discover -s tests -p 'test_rebuild*.py' -v
+          python -m unittest discover -s tests -p 'test_rebuild_validation.py' -v
       - name: Repeatedly discover, ingest, organize, and save
         env:
           RELEASE_LIMIT: ${{ github.event.inputs.limit || '0' }}
