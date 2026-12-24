@@ -14,6 +14,7 @@ on:
     paths:
       - "scripts/ingest_musicbrainz_catalog_api.py"
       - "scripts/discover_musicbrainz_jazz_albums.py"
+      - "scripts/build_musicbrainz_api_album_families.py"
       - ".github/workflows/musicbrainz-catalog-api-ingestion.yml"
       - "data/album-pipeline/batch-*.json"
 
@@ -53,6 +54,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_musicbrainz_catalog_api.py' -v
           python -m unittest discover -s tests -p 'test_musicbrainz_jazz_album_discovery.py' -v
+          python -m unittest discover -s tests -p 'test_musicbrainz_api_album_families.py' -v
       - name: Discover the next batch of jazz-tagged album candidates
         run: |
           set -euo pipefail
@@ -63,6 +65,8 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/ingest_musicbrainz_catalog_api.py --limit "$RELEASE_LIMIT"
+      - name: Build album-family and track-level review dataset
+        run: python scripts/build_musicbrainz_api_album_families.py
       - name: Commit fetched catalog data to GitHub
         run: |
           set -euo pipefail
