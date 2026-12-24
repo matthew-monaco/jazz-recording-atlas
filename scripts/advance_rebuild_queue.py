@@ -15,9 +15,13 @@ def advance_queue(queue, state, current_album_id):
     state["consecutive_failures"] = 0
 
     retry_queue = [x for x in (state.get("retry_queue", []) or []) if x != current_album_id and x not in completed]
+    priority_queue = [x for x in (state.get("priority_queue", []) or []) if x != current_album_id and x not in completed]
     state["retry_queue"] = retry_queue
+    state["priority_queue"] = priority_queue
     if retry_queue:
         next_id = retry_queue[0]
+    elif priority_queue:
+        next_id = priority_queue[0]
     else:
         index = max(int(state.get("next_album_index", 0) or 0), ids.index(current_album_id)+1)
         while index < len(ids) and ids[index] in completed: index += 1
