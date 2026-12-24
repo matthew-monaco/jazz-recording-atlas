@@ -208,10 +208,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ALBUM_ID: ${{ steps.handoff.outputs.album_id }}
         run: |
-          gh workflow run rebuild-album.yml --ref main \\
-            -f album_id="$ALBUM_ID" \\
-            -f publish_to_site=true \\
-            -f auto_advance=true
+          gh workflow run rebuild-album.yml --ref main -f album_id="$ALBUM_ID" -f publish_to_site=true -f auto_advance=true
           echo "Dispatched next album immediately: $ALBUM_ID"
       - name: Preserve current site until first catalog refresh
         if: steps.catalog.outputs.has_catalog != 'true'
