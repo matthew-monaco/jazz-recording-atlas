@@ -52,6 +52,26 @@ def attach_artist_metadata(db, claims):
     return enriched
 
 
+def instrument_name_index(db):
+    """Build exact-name instrument lookups from the staged MusicBrainz instrument dump."""
+    index = {}
+    for mbid, payload_json, source_file, source_sha256 in db.execute(
+        "SELECT mbid,payload_json,source_file,source_sha256 FROM mb_entity WHERE entity_type='instrument'"
+    ):
+        data = json.loads(payload_json)
+        names = [data.get("name")] + [alias.get("name") for alias in data.get("aliases") or [] if isinstance(alias, dict)]
+        record = {
+            "instrument_mbid": mbid,
+            "name": data.get("name"),
+            "source_file": source_file,
+            "source_sha256": source_sha256,
+        }
+        for name in names:
+            if name:
+                index.setdefault(str(name).strip().casefold(), record)
+    return index
+
+
 def embedded_recording_relationships(recording_mbid, raw_relations):
     """Normalize relationships embedded directly on a release-dump recording."""
     targets = ("artist", "work", "recording", "release", "release-group", "instrument", "label", "place", "event", "series")
@@ -88,7 +108,7 @@ def embedded_recording_relationships(recording_mbid, raw_relations):
     return result
 
 
-def enrich(album_db,canonical_db,album):
+def enrich(album_db,canonical_db,album,instruments=None):
  rgid=album.get("release_group_mbid")
  if rgid:
   group=entity(album_db,"release-group",rgid)
@@ -108,6 +128,8 @@ def enrich(album_db,canonical_db,album):
    personnel=relations(album_db,"(source_type='recording' AND source_mbid=? AND target_type='artist') OR (source_type='artist' AND target_type='recording' AND target_mbid=?)",(recid,recid))
    embedded_personnel=[r for r in embedded if r["target_type"]=="artist"]
    track["recording_personnel_relationship_claims"]=attach_artist_metadata(album_db,embedded_personnel+personnel)
+   for claim in track["recording_personnel_relationship_claims"]:
+    claim["instrument_attribute_matches"]=[instruments[a.strip().casefold()] for a in claim.get("attributes") or [] if instruments and isinstance(a,str) and a.strip().casefold() in instruments]
    # Prefer recording-level relationships embedded in the release dump, then supplement
    # with the explicit reverse-side relationship graph from artist/work entity dumps.
    work_links=[r for r in embedded if r["target_type"]=="work"]
@@ -141,10 +163,11 @@ def enrich(album_db,canonical_db,album):
 def run(albums:Path,entity_db:Path,output:Path,canonical_index:Path|None=None):
  db=sqlite3.connect(entity_db); cdb=sqlite3.connect(canonical_index) if canonical_index else None
  output.parent.mkdir(parents=True,exist_ok=True); count=tracks=worklinks=personnel=0
+ instruments=instrument_name_index(db)
  try:
   with output.open("w",encoding="utf-8") as out:
    for album in jsonl(albums):
-    enrich(db,cdb,album); count+=1
+    enrich(db,cdb,album,instruments); count+=1
     for m in album.get("media") or []:
      for t in m.get("tracks") or []:
       tracks+=1; worklinks+=bool(t.get("work_candidates")); personnel+=bool(t.get("recording_personnel_relationship_claims"))
