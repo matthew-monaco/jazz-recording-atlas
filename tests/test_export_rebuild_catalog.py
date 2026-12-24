@@ -110,7 +110,7 @@ class ExportRebuildCatalogTests(unittest.TestCase):
             "from_release_label":"2002 Deluxe Edition","first_appearance_year":"2002",
             "composer":[],"composer_status":"not_a_composition",
             "composer_note":"Spoken introduction, not a musical composition; no composer is assigned.",
-            "personnel":[{"name":"André Francis","instruments":["spoken introduction"]}],
+            "personnel":[{"name":"André Francis","life_dates":"1925-2019","instruments":["spoken introduction"]}],
         })
         self.assertEqual(validate_report(data),[])
         recording=build_catalog([data])["recordings"][0]
