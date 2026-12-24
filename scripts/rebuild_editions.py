@@ -11,23 +11,37 @@ def norm(value):
 
 def title_parts(title):
     raw=str(title or "").strip()
-    # Preserve a performance qualifier when the same title also carries a mix label:
-    # "Flamenco Sketches (alternate take, 5.0 mix)" is a mix of the alternate take.
     bracket=re.search(r"\s*[\(\[]([^()\[\]]*)[\)\]]\s*$",raw)
-    mix_pattern=r"(?:5\.[01]\s*mix|stereo\s+mix|mono\s+mix|alternate\s+mix|different\s+mix|pitch[- ]corrected|remaster(?:ed)?|\d{4}\s+remaster(?:ed)?)"
+    mix_pattern=(r"(?:"
+                 r"(?:original\s+)?(?:mono|stereo)\s+reference\s+master"
+                 r"|5\.[01]\s*mix|stereo\s+mix|mono\s+mix|alternate\s+mix"
+                 r"|different\s+mix|pitch[- ]corrected|remaster(?:ed)?|\d{4}\s+remaster(?:ed)?"
+                 r")")
     if bracket and re.search(mix_pattern,bracket.group(1),re.I):
         qualifier=re.sub(r"\s*[,;]?\s*"+mix_pattern+r"\s*[,;]?\s*"," ",bracket.group(1),flags=re.I).strip(" ,;")
         raw=raw[:bracket.start()]+(f" ({qualifier})" if qualifier else "")
     else:
         raw=re.sub(r"\s*(?:\(|\[)?"+mix_pattern+r"(?:\)|\])?\s*$","",raw,flags=re.I)
     patterns=[
-        r"\s*(?:\(|\[)?(take\s*#?\s*\d+[a-z]?|alternate take|alternative take|alt\.? take|false start|studio sequence(?:\s+\d+)?|live(?:\s+at\s+[^)\]]+|\s+version)?|outtake)(?:\)|\])?\s*$",
-        r"\s*[,–—-]\s*(piano intro|intro|alternate version)\s*$"
+        r"\s*[\(\[]\s*(take\s*#?\s*\d+[a-z]?(?:\s*/\s*(?:alternate|breakdown(?:\s+with\s+studio\s+dialogue)?|false\s+start))?)\s*[\)\]]\s*$",
+        r"\s*[\(\[]\s*(alternate|alternative|alt\.?)(?:\s+take)?(?:\s*#?\s*\d+[a-z]?)?\s*[\)\]]\s*$",
+        r"\s*[\(\[]\s*(vocal\s+overdub\s*\d+|undubbed\s+version|breakdown(?:\s+with\s+studio\s+dialogue)?|false\s+start|outtake)\s*[\)\]]\s*$",
+        r"\s*(?:[,–—-])\s*(piano intro|intro|alternate version)\s*$",
+        r"\s*[\(\[]\s*(live(?:\s+(?:at|in)\s+[^)\]]+|\s+version)?)\s*[\)\]]\s*$",
     ]
     for pattern in patterns:
-        m=re.search(pattern,raw,flags=re.I)
-        if m:
-            return norm(raw[:m.start()]),norm(m.group(1))
+        match=re.search(pattern,raw,flags=re.I)
+        if not match:
+            continue
+        variant=norm(match.group(1))
+        take_match=re.search(r"(?:alternate\s+)?take\s*#?\s*(\d+[a-z]?)",variant,re.I)
+        if take_match:
+            variant="take "+take_match.group(1).casefold()
+        elif variant in {"alternate","alternative","alt","alt take","alternative take"}:
+            variant="alternate take"
+        elif variant.startswith("breakdown"):
+            variant="breakdown"
+        return norm(raw[:match.start()]),variant
     return norm(raw),None
 
 def edition_label(release):
@@ -58,6 +72,7 @@ def tracks_in_release(release):
             relations=rec.get("relations",[]) or []
             is_live=any("live" in (rel.get("type") or "").casefold() for rel in relations if isinstance(rel,dict))
             rows.append({"recording_mbid":rec["id"],"title":item.get("title") or rec.get("title") or "",
+                "medium_title":(medium.get("title") or "").strip(),
                 "duration_ms":rec.get("length") or item.get("length"),"disc_number":disc_no,
                 "track_number":position,"spotify_position":global_offset+position,"artist":artist,"is_live":is_live})
         global_offset+=len(medium_tracks)
@@ -81,7 +96,7 @@ def browse_release_group(mb,group_id):
     return all_releases
 
 def is_mix_title(title):
-    return bool(re.search(r"(?:5\.[01]\s*mix|stereo\s+mix|mono\s+mix|alternate\s+mix|different\s+mix|pitch[- ]corrected|remaster(?:ed)?)",str(title or ""),re.I))
+    return bool(re.search(r"(?:original\s+)?(?:mono|stereo)\s+reference\s+master|5\.[01]\s*mix|stereo\s+mix|mono\s+mix|alternate\s+mix|different\s+mix|pitch[- ]corrected|remaster(?:ed)?",str(title or ""),re.I))
 
 def earlier_independent_release_appearances(mb,recording_id,album_release_group_id,
                                             original_release_id,edition_date):
@@ -128,7 +143,7 @@ def match_original_programme(rows, original_tracks):
         cursor=found+1
     return matches
 
-def discover_release_history(mb,group_id,original_release_id,original_tracks,original_release_date,album_title,album_artist,edition_release_ids=None):
+def discover_release_history(mb,group_id,original_release_id,original_tracks,original_release_date,album_title,album_artist,edition_release_ids=None,excluded_medium_titles=None):
     # A release-group is the album family. Editions are discovered from that family,
     # not restricted to a hand-maintained list of known reissue IDs.
     releases=browse_release_group(mb,group_id)
@@ -168,6 +183,21 @@ def discover_release_history(mb,group_id,original_release_id,original_tracks,ori
         if norm(album_title) not in release_title or norm(album_artist) not in release_artist:
             continue
         rows=tracks_in_release(release)
+        if not rows:
+            continue
+        # Some curated anniversary boxes bundle another album on a separate
+        # medium. Exclude only explicitly identified companion media; keep all
+        # descriptive media such as live performances and studio outtakes.
+        excluded_media={norm(x) for x in (excluded_medium_titles or [])}
+        scoped_rows=[]
+        for row in rows:
+            medium_title=norm(row.get("medium_title"))
+            if medium_title in excluded_media:
+                row_key,row_variant=title_parts(row.get("title",""))
+                if not (row_key in original_keys and row_variant):
+                    continue
+            scoped_rows.append(row)
+        rows=scoped_rows
         if not rows:
             continue
         programme_matches=match_original_programme(rows,original_tracks)

@@ -4,8 +4,8 @@ from scripts.rebuild_editions import discover_release_history, title_parts
 def artist_credit(name):
     return [{"name":name,"artist":{"name":name}}]
 
-def track(rid,title,position,live=False):
-    recording={"id":rid,"title":title,"artist-credit":artist_credit("Miles Davis")}
+def track(rid,title,position,live=False,artist_name="Miles Davis"):
+    recording={"id":rid,"title":title,"artist-credit":artist_credit(artist_name)}
     if live: recording["relations"]=[{"type":"live recording of"}]
     return {"recording":recording,"position":str(position)}
 
@@ -128,6 +128,67 @@ class EditionHistoryTests(unittest.TestCase):
             "1959-08-17","Kind of Blue","Miles Davis",["expanded"])
         self.assertEqual({x["recording_mbid"] for x in result["bonus_track_candidates"]},{"stella","alt-take"})
         self.assertEqual(result["excluded_candidates"],[])
+
+    def test_companion_disc_only_adds_target_album_alternate_takes(self):
+        originals=[{"recording_mbid":"one","title":"So What"},
+                   {"recording_mbid":"two","title":"Blue in Green"}]
+        target_rows=[track("one","So What",1),track("two","Blue in Green",2),
+                     track("bonus-song","Flamenco Sketches",3)]
+        companion_rows=[track("alt-one","So What (alternate)",1),
+                        track("companion-song","Companion Album Song",2)]
+        class AnniversaryBox:
+            def get(self,path,params):
+                return {"release-count":1,"releases":[
+                    {"id":"original","title":"Kind of Blue","date":"1959-08-17","artist-credit":artist_credit("Miles Davis"),
+                     "media":[{"title":"Kind of Blue","tracks":target_rows}]},
+                    {"id":"box","title":"Kind of Blue 50th Anniversary Edition","date":"2009-01-01",
+                     "artist-credit":artist_credit("Miles Davis"),
+                     "media":[{"title":"Kind of Blue","tracks":target_rows},
+                              {"title":"Bitches Brew","tracks":companion_rows}]}]}
+        result=discover_release_history(AnniversaryBox(),"group","original",originals,
+            "1959-08-17","Kind of Blue","Miles Davis",["box"],["Bitches Brew"])
+        self.assertEqual({x["recording_mbid"] for x in result["bonus_track_candidates"]},
+                         {"bonus-song","alt-one"})
+        self.assertNotIn("companion-song",{x["recording_mbid"] for x in result["bonus_track_candidates"]})
+
+    def test_live_and_studio_media_are_not_mistaken_for_companion_albums(self):
+        originals=[{"recording_mbid":"one","title":"Acknowledgement"},
+                   {"recording_mbid":"two","title":"Resolution"}]
+        studio=[track("one","Acknowledgement",1,artist_name="John Coltrane"),track("two","Resolution",2,artist_name="John Coltrane")]
+        live=[track("intro","Introduction (live)",1,live=True,artist_name="John Coltrane"),
+              track("live-one","Acknowledgement (live)",2,live=True,artist_name="John Coltrane"),
+              track("interlude","Interlude 1 (live)",3,live=True,artist_name="John Coltrane"),
+              track("live-two","Resolution (live)",4,live=True,artist_name="John Coltrane")]
+        class ExpandedLive:
+            def get(self,path,params):
+                return {"release-count":1,"releases":[
+                    {"id":"original","title":"A Love Supreme","date":"1965-01","artist-credit":artist_credit("John Coltrane"),
+                     "media":[{"title":"A Love Supreme","tracks":studio}]},
+                    {"id":"platinum","title":"A Love Supreme: The Platinum Collection","date":"2021-11-10",
+                     "artist-credit":artist_credit("John Coltrane"),
+                     "media":[{"title":"A Love Supreme","tracks":studio},
+                              {"title":"Live in Seattle","tracks":live}]}]}
+        result=discover_release_history(ExpandedLive(),"group","original",originals,
+            "1965-01","A Love Supreme","John Coltrane",["platinum"])
+        self.assertEqual({x["recording_mbid"] for x in result["bonus_track_candidates"]},
+                         {"intro","live-one","interlude","live-two"})
+
+    def test_original_mono_reference_master_maps_to_original_recording(self):
+        originals=[{"recording_mbid":"one","title":"Pursuance"}]
+        class MonoMaster:
+            def get(self,path,params):
+                return {"release-count":1,"releases":[
+                    {"id":"original","title":"A Love Supreme","date":"1965-01","artist-credit":artist_credit("John Coltrane"),
+                     "media":[{"tracks":[track("one","Pursuance",1)]}]},
+                    {"id":"expanded","title":"A Love Supreme: The Complete Masters","date":"2015-11-20",
+                     "artist-credit":artist_credit("John Coltrane"),
+                     "media":[{"tracks":[track("one","Pursuance",1),
+                                         track("mono","Pursuance (Original Mono Reference Master)",2)]}]}]}
+        result=discover_release_history(MonoMaster(),"group","original",originals,
+            "1965-01","A Love Supreme","John Coltrane",["expanded"])
+        self.assertIn("one",result["appearances"])
+        self.assertEqual(result["bonus_track_candidates"],[])
+        self.assertEqual(result["duplicate_candidates"],[])
 
     def test_alternate_mix_is_an_appearance_not_a_bonus_recording(self):
         titles=["So What","Freddie Freeloader","Blue in Green","All Blues","Flamenco Sketches"]

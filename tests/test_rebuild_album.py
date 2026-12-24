@@ -4,6 +4,37 @@ from scripts.rebuild_album import normalize_song_title, duration_compatible, nor
 
 
 class RebuildAlbumTests(unittest.TestCase):
+    def test_spotify_title_normalization_strips_mastering_and_edition_suffixes(self):
+        cases = [
+            ("Totem Pole", "Totem Pole - Remastered 1999/Rudy Van Gelder Edition"),
+            ("Blue Train", "Blue Train (2017 Remastered)"),
+            ("Giant Steps", "Giant Steps - 2009 Remaster"),
+            ("So What", "So What (Stereo Mix)"),
+            ("Take Five", "Take Five (Deluxe Edition)"),
+            ("Acknowledgement", "Acknowledgement - 5.1 Mix"),
+        ]
+        for expected, source in cases:
+            with self.subTest(source=source):
+                self.assertEqual(normalize_song_title(source), (norm(expected), None))
+
+    def test_rvg_remaster_suffix_after_slash_preserves_alternate_take(self):
+        self.assertEqual(
+            normalize_song_title("Totem Pole - Alternate Take / Remastered 1999/Rudy Van Gelder Edition"),
+            ("totem pole", "alternate take"))
+
+    def test_spotify_search_query_tiers_include_all_fallbacks_and_dedupe_isrc(self):
+        track = {
+            "title": "Pursuance",
+            "artist": "John Coltrane",
+            "primary_release_title": "A Love Supreme",
+            "isrcs": ["USFI86500001", "USFI86500001", "invalid"],
+        }
+        tiers = spotify_search_query_tiers(track)
+        self.assertEqual(tiers[0], ("isrc_USFI86500001", "isrc:USFI86500001"))
+        self.assertEqual([name for name, _ in tiers],
+                         ["isrc_USFI86500001", "exact_title_artist", "title_album",
+                          "broad_title_artist", "title_only"])
+
     def test_rudy_van_gelder_spotify_titles_match_original_sidewinder_tracks(self):
         titles = [
             ("Totem Pole", "Totem Pole - Remastered 1999/Rudy Van Gelder Edition", 614946, 614000),
@@ -71,6 +102,33 @@ class RebuildAlbumTests(unittest.TestCase):
                          normalize_song_title("Blue Train - Take 7"))
         self.assertEqual(normalize_song_title("Moment’s Notice (alternate take 4)"),
                          normalize_song_title("Moment's Notice - Alternate Take 4"))
+
+    def test_expanded_edition_variant_suffixes_keep_performance_identity(self):
+        cases = [
+            ("A Love Supreme, Pt. I - Acknowledgement (Vocal Overdub 2)", "a love supreme pt i acknowledgement", "vocal overdub 2"),
+            ("A Love Supreme, Pt. II - Resolution (Take 4/Alternate)", "a love supreme pt ii resolution", "take 4"),
+            ("A Love Supreme, Pt. II - Resolution (Take 6/Breakdown)", "a love supreme pt ii resolution", "take 6"),
+            ("A Love Supreme, Pt. IV - Psalm (Undubbed Version)", "a love supreme pt iv psalm", "undubbed version"),
+            ("Bird Calls (Alternate)", "bird calls", "alternate take"),
+            ("A Love Supreme, Pt. I - Acknowledgement (Take 3/Breakdown With Studio Dialogue)", "a love supreme pt i acknowledgement", "take 3"),
+        ]
+        for source, expected_key, expected_variant in cases:
+            with self.subTest(source=source):
+                key, variant = normalize_song_title(source)
+                self.assertEqual(key, expected_key)
+                self.assertEqual(variant, expected_variant)
+
+    def test_original_mono_reference_master_is_a_mix_not_a_new_take(self):
+        self.assertEqual(normalize_song_title("Pursuance (Original Mono Reference Master)"),
+                         ("pursuance", None))
+
+    def test_spotify_query_tiers_are_not_truncated_by_multiple_isrcs(self):
+        track = {"title":"Resolution","artist":"John Coltrane","primary_release_title":"A Love Supreme",
+                 "isrcs":["USFI86500001","USFI86500002","USFI86500001"]}
+        tiers = spotify_search_query_tiers(track)
+        self.assertEqual(len([x for x in tiers if x[0].startswith("isrc_")]), 2)
+        self.assertEqual([name for name, _ in tiers[-3:]],
+                         ["title_album","broad_title_artist","title_only"])
 
     def test_remaster_suffix_is_not_a_new_composition(self):
         self.assertEqual(normalize_song_title("So What (5.0 mix)"), ("so what", None))
