@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stream MusicBrainz release JSONL into album-first bundles with canonical crosswalks."""
 from __future__ import annotations
-import argparse, csv, json
+import argparse, csv, json, sqlite3
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -35,7 +35,7 @@ def credit(items):
     return "".join(str(x.get("name") or (x.get("artist") or {}).get("name") or "") +
                    str(x.get("joinphrase") or "") for x in items if isinstance(x, dict)).strip()
 
-def normalize_release(raw, release_maps, recording_maps):
+def normalize_release(raw, release_maps=None, recording_maps=None, canonical_db=None):
     rid = str(raw.get("id") or "")
     rg = raw.get("release-group") or {}
     media = []
@@ -44,7 +44,10 @@ def normalize_release(raw, release_maps, recording_maps):
         for t in medium.get("tracks") or []:
             rec = t.get("recording") or {}
             recid = str(rec.get("id") or "")
-            cmap = recording_maps.get(recid, {})
+            cmap = recording_maps.get(recid, {}) if recording_maps is not None else {}
+            if canonical_db is not None and recid:
+                row = canonical_db.execute("SELECT canonical_recording_mbid, canonical_release_mbid FROM canonical_recording_redirect WHERE recording_mbid=?", (recid,)).fetchone()
+                if row: cmap = {"canonical_recording_mbid": row[0], "canonical_release_mbid": row[1]}
             tracks.append({
                 "track_mbid": t.get("id"), "position": t.get("position"), "number": t.get("number"),
                 "title": t.get("title") or rec.get("title") or "", "track_artist_credit": credit(t.get("artist-credit")), "recording_mbid": recid or None,
@@ -55,7 +58,10 @@ def normalize_release(raw, release_maps, recording_maps):
             })
         media.append({"position": medium.get("position", i), "format": medium.get("format"),
                       "title": medium.get("title"), "track_count_reported": medium.get("track-count"), "tracks": tracks})
-    rmap = release_maps.get(rid, {})
+    rmap = release_maps.get(rid, {}) if release_maps is not None else {}
+    if canonical_db is not None and rid:
+        row = canonical_db.execute("SELECT canonical_release_mbid, release_group_mbid FROM canonical_release_redirect WHERE release_mbid=?", (rid,)).fetchone()
+        if row: rmap = {"canonical_release_mbid": row[0], "release_group_mbid": row[1]}
     reported = [m.get("track_count_reported") for m in media]
     expected = sum(int(x) for x in reported) if reported and all(str(x or "").isdigit() for x in reported) else None
     return {
@@ -75,8 +81,9 @@ def normalize_release(raw, release_maps, recording_maps):
         "canonicalization_policy": "suggestion_only_no_automatic_merges"
     }
 
-def ingest(release_jsonl, canonical_release_csv, canonical_recording_csv, output, postgres_release_csv=None):
-    rm, cm = canonical_maps(canonical_release_csv, canonical_recording_csv)
+def ingest(release_jsonl, canonical_release_csv, canonical_recording_csv, output, postgres_release_csv=None, canonical_index=None):
+    db = sqlite3.connect(canonical_index) if canonical_index else None
+    rm, cm = (None, None) if db else canonical_maps(canonical_release_csv, canonical_recording_csv)
     pg = {}
     if postgres_release_csv:
         for row in csv_rows(postgres_release_csv):
@@ -85,7 +92,7 @@ def ingest(release_jsonl, canonical_release_csv, canonical_recording_csv, output
     total = mapped = crosschecked = 0
     with output.open("w", encoding="utf-8") as out:
         for raw in jsonl(release_jsonl):
-            item = normalize_release(raw, rm, cm)
+            item = normalize_release(raw, rm, cm, db)
             pgrow = pg.get(item["release_mbid"])
             item["postgresql_crosscheck"] = ({"status":"matched", "row":pgrow} if pgrow else
                                                {"status":"not_present_in_export"} if postgres_release_csv else
@@ -93,17 +100,21 @@ def ingest(release_jsonl, canonical_release_csv, canonical_recording_csv, output
             total += 1; mapped += item["canonical_release_map_status"] == "mapped"
             crosschecked += bool(pgrow)
             out.write(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n")
+    if db: db.close()
     return {"release_entities_processed": total, "canonical_release_mappings": mapped,
-            "canonical_recording_mappings_loaded": len(cm), "postgresql_release_crosschecks": crosschecked,
+            "canonical_recording_mappings_loaded": (db.execute("SELECT COUNT(*) FROM canonical_recording_redirect").fetchone()[0] if db else len(cm)), "postgresql_release_crosschecks": crosschecked,
             "output": str(output), "policy":"album_first_preserve_original_mbids_no_auto_merge_no_publishability_claim"}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--release-jsonl",type=Path,required=True)
-    p.add_argument("--canonical-release-csv",type=Path,required=True)
-    p.add_argument("--canonical-recording-csv",type=Path,required=True)
+    p.add_argument("--canonical-release-csv",type=Path)
+    p.add_argument("--canonical-recording-csv",type=Path)
+    p.add_argument("--canonical-index",type=Path,help="Disk-backed SQLite index from build_musicbrainz_canonical_index.py")
     p.add_argument("--postgres-release-csv",type=Path)
     p.add_argument("--output",type=Path,required=True)
     a=p.parse_args()
-    print(json.dumps(ingest(a.release_jsonl,a.canonical_release_csv,a.canonical_recording_csv,a.output,a.postgres_release_csv),indent=2))
+    if not a.canonical_index and (not a.canonical_release_csv or not a.canonical_recording_csv):
+        p.error("provide --canonical-index or both canonical CSV mapping files")
+    print(json.dumps(ingest(a.release_jsonl,a.canonical_release_csv,a.canonical_recording_csv,a.output,a.postgres_release_csv,a.canonical_index),indent=2))
 if __name__=="__main__": main()
