@@ -9,19 +9,19 @@ The legacy snapshot at `archive/legacy-system-2026-12-23/` is read-only historic
 1. Original track title, with a separate normalized composition key for discovery (e.g. `Autumn Leaves (Take 3)` -> `autumn leaves`; retain the display title).
 2. Track artist credit (person, group, or multiple credited names); never infer personnel from this field.
 3. Earliest known release appearance, displayed `ALBUM TITLE, YYYY`. Later release appearances are chronological and displayed in an `ALSO APPEARS ON` disclosure.
-4. Composer (required) and lyricist (optional), each person rendered `First Last (YYYY-YYYY)`; living people use `First Last (YYYY-)`. Traditional/Anonymous is allowed only when a source explicitly credits it.
+4. Composer is required; lyricist is required whenever the work has one. An empty lyricist list is allowed only with an explicit, source-backed instrumental/no-lyrics status; unknown is incomplete. Each person is rendered `First Last (YYYY-YYYY)`; living people use `First Last (YYYY-)`. Traditional/Anonymous is allowed only when a source explicitly credits it.
 5. Duration.
-6. Complete track-specific personnel; each person rendered with life dates and instrument(s). If no sourced personnel are found, record `not found yet` internally and do not publish.
+6. Complete track-specific personnel; render each performer `First Last (YYYY-YYYY), instrument` (comma before the instrument, no separator dash). Every named performer needs birth/death years and an instrument. Do not copy an unqualified session roster onto every track.
 7. Recording date. This is optional for publication; if unavailable, display `not found yet`.
-8. Spotify track ID and official embed.
+8. Optional Spotify track ID and official embed when available.
 
-The user described fields 1-6 and 8 as publication requirements. Recording date is explicitly allowed to be `not found yet`, so it is not a publication blocker. Composer is required; lyricist is not.
+Publication requires album artist/title/earliest year and, for every track, title/artist/earliest release year, composer, duration, applicable lyricist credit or explicit no-lyrics/instrumental status, and track-specific personnel with instruments and life dates. Spotify IDs and recording dates are optional and never block publication.
 
 ## Release chronology and reissues
 - Preserve the exact original release track order.
 - Determine each recording's earliest sourced release date, not merely the album currently being researched.
 - Record every known release appearance with release date, edition type, source, and track position.
-- Expanded/later-edition tracks are appended after the original programme and carry a yellow label such as `from 1998 rerelease`. Release-group browsing discovers these additional recording IDs; until each candidate has completed the same metadata and Spotify requirements, the publication validator blocks the entire album.
+- Expanded/later-edition tracks are appended after the original programme and carry a yellow label such as `from 1998 rerelease`. Release-group browsing discovers these additional recording IDs; until each candidate has completed the same metadata requirements, the publication validator blocks the entire album. Spotify is optional.
 - A recording repeated on an edition remains one recording with another release appearance.
 - Alternate takes are distinct recordings even when the title and work are the same.
 - A reissue's later date never overwrites the recording's earliest release date.
@@ -44,9 +44,9 @@ An album is published atomically only if every track has:
 - at least one composer credit (including explicitly sourced Traditional/Anonymous);
 - a positive duration;
 - at least one source-backed individual performer with instrument(s);
-- a complete track-specific performer roster with instruments and birth/death years for every named person.
+- a track-specific performer roster with instruments and birth/death years for every named person;\n- a lyricist credit whenever applicable, or an explicit source-backed instrumental/no-lyrics status.
 
-Recording date may be absent. Lyricist may be absent. Producer/label details are lower priority and never block publication. No partial album publication.
+Recording date and Spotify ID may be absent. Unknown lyricist applicability blocks publication; confirmed no-lyrics/instrumental tracks pass without a lyricist. Producer/label details are lower priority and never block publication. No partial album publication.
 
 ## Research logs
 Keep raw source responses/artifacts, per-field attempts, unresolved fields, and run summaries in `data/rebuild/research/`. The site receives only complete album transactions. Internal diagnostics describe missing fields plainly; do not invent public labels such as pending/verified.
