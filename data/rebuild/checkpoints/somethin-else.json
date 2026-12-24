@@ -1,0 +1,2366 @@
+{
+  "version": 1,
+  "album_id": "somethin-else",
+  "album_fingerprint": "aaf11b0140670dc8f2537581e90b45ecc2e2d211f92fb68c21c7780ecf55d6be",
+  "status": "research_complete",
+  "completed_stages": [
+    "edition_history",
+    "secondary_enrichment",
+    "person_enrichment",
+    "spotify_matching",
+    "research_complete"
+  ],
+  "stage": "research_complete",
+  "report": {
+    "album": {
+      "id": "somethin-else",
+      "title": "Somethin’ Else",
+      "artist": "Cannonball Adderley",
+      "musicbrainz_release_group_id": "495c22f5-90b3-3e87-8be1-2c55aef3ed82",
+      "musicbrainz_release_id": "12c3ef02-0b5d-3350-968c-0af67a329ae0",
+      "expected_original_tracks": 5,
+      "notes": "Original 1958 Blue Note mono BLP 1595 programme; five tracks. Verify exact original/stereo and mono programme; keep later six-track reissues and bonus material distinct. Spotify fallback pinned to the verified six-track Rudy Van Gelder Edition album embed; match the five original performances by title, artist, duration and position, and do not add the sixth bonus track to the original programme.",
+      "source_urls": [
+        "https://musicbrainz.org/release-group/495c22f5-90b3-3e87-8be1-2c55aef3ed82",
+        "https://musicbrainz.org/release/12c3ef02-0b5d-3350-968c-0af67a329ae0",
+        "https://open.spotify.com/album/3Wu0chxAm4GxSeRnIIf2Om"
+      ],
+      "spotify_album_id": "3Wu0chxAm4GxSeRnIIf2Om",
+      "lyricist_status_source_url": "https://www.qobuz.com/us-en/album/somethin-else-cannonball-adderley/kdxgdgiom5eia",
+      "lyricist_status_overrides": {
+        "Somethin’ Else": "instrumental",
+        "One for Daddy‐O": "instrumental"
+      }
+    },
+    "musicbrainz_release_id": "12c3ef02-0b5d-3350-968c-0af67a329ae0",
+    "original_release": {
+      "id": "12c3ef02-0b5d-3350-968c-0af67a329ae0",
+      "title": "Somethin’ Else",
+      "date": "1958",
+      "artist": "Cannonball Adderley",
+      "release_group_id": "495c22f5-90b3-3e87-8be1-2c55aef3ed82"
+    },
+    "research_started": "2026-12-24T05:46:10.100929+00:00",
+    "tracks": [
+      {
+        "title": "Autumn Leaves",
+        "position": 1,
+        "disc_number": 1,
+        "composition_key": "autumn leaves",
+        "variant": null,
+        "artist": "Cannonball Adderley",
+        "artist_credits": [
+          {
+            "name": "Cannonball Adderley",
+            "mbid": "a4c73ebe-b2c7-4f13-b99d-2fe1f9f27da8",
+            "entity_type": "Person",
+            "joinphrase": ""
+          }
+        ],
+        "recording_mbid": "18bf6f3f-6f40-44c9-9973-c2cc878ca394",
+        "duration_ms": 655000,
+        "primary_release_title": "Somethin’ Else",
+        "primary_release_id": "12c3ef02-0b5d-3350-968c-0af67a329ae0",
+        "earliest_release_year": "1958",
+        "recording_date": "not found yet",
+        "composer": [
+          {
+            "name": "Joseph Kosma",
+            "mbid": "114ec00a-c6cf-42cf-af03-635888a66dea",
+            "source": "MusicBrainz",
+            "birth_year": "1905",
+            "death_year": "1969",
+            "wikidata_id": "Q213661",
+            "life_dates": "1905-1969"
+          }
+        ],
+        "lyricist": [
+          {
+            "name": "Jacques Prévert",
+            "mbid": "179333bd-7c05-4050-8d06-c1c0dfb12f18",
+            "source": "MusicBrainz",
+            "birth_year": "1900",
+            "death_year": "1977",
+            "wikidata_id": "Q165274",
+            "life_dates": "1900-1977"
+          }
+        ],
+        "personnel": [
+          {
+            "name": "Cannonball Adderley",
+            "mbid": "a4c73ebe-b2c7-4f13-b99d-2fe1f9f27da8",
+            "instruments": [
+              "alto saxophone"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1928",
+            "death_year": "1975",
+            "wikidata_id": "Q110477",
+            "life_dates": "1928-1975"
+          },
+          {
+            "name": "Art Blakey",
+            "mbid": "601e7466-eaf5-4a91-9909-ffd770b7e04a",
+            "instruments": [
+              "drums (drum set)"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1919",
+            "death_year": "1990",
+            "wikidata_id": "Q311715",
+            "life_dates": "1919-1990"
+          },
+          {
+            "name": "Miles Davis",
+            "mbid": "561d854a-6a28-4aa7-8c99-323e6ce46c2a",
+            "instruments": [
+              "trumpet"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1926",
+            "death_year": "1991",
+            "wikidata_id": "Q93341",
+            "life_dates": "1926-1991"
+          },
+          {
+            "name": "Hank Jones",
+            "mbid": "80d610fe-7771-4226-aa9b-950944791698",
+            "instruments": [
+              "piano"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1918",
+            "death_year": "2010",
+            "wikidata_id": "Q447907",
+            "life_dates": "1918-2010"
+          },
+          {
+            "name": "Sam Jones",
+            "mbid": "1789de4d-0f0c-4db9-b850-a823b945c883",
+            "instruments": [
+              "double bass"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1924",
+            "death_year": "1981",
+            "wikidata_id": "Q275250",
+            "life_dates": "1924-1981"
+          }
+        ],
+        "isrcs": [],
+        "spotify_track_id": null,
+        "release_appearances": [
+          {
+            "title": "Somethin’ Else",
+            "date": "1958",
+            "release_mbid": "12c3ef02-0b5d-3350-968c-0af67a329ae0",
+            "release_id": "12c3ef02-0b5d-3350-968c-0af67a329ae0"
+          },
+          {
+            "release_id": "07bac3e1-3ce4-37f0-aa7f-754eaddb7fb8",
+            "title": "Somethin’ Else",
+            "date": "1983",
+            "year": "1983",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "25896827-fdfa-40a8-a786-b4631e6c24cc",
+            "title": "Somethin’ Else",
+            "date": "1986",
+            "year": "1986",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "7e4d33f1-e400-390c-94f7-1b3d0c8994df",
+            "title": "Somethin’ Else",
+            "date": "1986",
+            "year": "1986",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "b274fab3-29a6-3764-b8a6-a2ddda19536f",
+            "title": "Somethin’ Else",
+            "date": "1986",
+            "year": "1986",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "bc171a7e-9fbd-4f32-91c3-9cb8d55e4868",
+            "title": "Somethin’ Else",
+            "date": "1987",
+            "year": "1987",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "42740157-7cba-38c1-afe5-e753f5cfb82b",
+            "title": "Somethin’ Else",
+            "date": "1988-04-24",
+            "year": "1988",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "1edd139d-4779-4057-8e12-13c783674f0d",
+            "title": "Somethin’ Else",
+            "date": "1992-08-14",
+            "year": "1992",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "3a1ca5d8-344a-31cc-9f20-4aa1a6aebd52",
+            "title": "Somethin’ Else",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "684b92be-03d7-459d-8a64-d77945c273d0",
+            "title": "Somethin’ Else",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "9d84fa8c-871d-4740-b2eb-a718e2cb84fe",
+            "title": "Somethin' Else",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "1983b60d-2df5-44ce-ac6d-9d41566b96b5",
+            "title": "Somethin’ Else",
+            "date": "1999-03-09",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "d7ddb35f-d25b-4a93-a699-1c6d8525b7b6",
+            "title": "Somethin’ Else",
+            "date": "1999-03-25",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "bee7f7b5-8478-4adc-bd1e-e7d5fb97069e",
+            "title": "Somethin’ Else",
+            "date": "2004",
+            "year": "2004",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "977f543a-19b7-4fb3-b7f3-ae4d5f5fd498",
+            "title": "Somethin’ Else",
+            "date": "2004-03-24",
+            "year": "2004",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "d96a438c-7d19-4811-b0d5-d127e01f238b",
+            "title": "Somethin’ Else",
+            "date": "2005-04",
+            "year": "2005",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "02ea3a88-250d-3805-b620-658e026f10d4",
+            "title": "Somethin’ Else",
+            "date": "2006-04-04",
+            "year": "2006",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "5685351d-1f84-48a1-9aff-3aa54edc09f7",
+            "title": "Somethin’ Else",
+            "date": "2009-07-22",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "66052a0c-3a16-475c-b63d-123093844784",
+            "title": "Somethin’ Else",
+            "date": "2009-09-08",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "d7ca20bf-6e51-4d1c-98e8-61499446acd6",
+            "title": "Somethin’ Else",
+            "date": "2012",
+            "year": "2012",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "e293c7e7-e8af-41a7-aee0-5a59ce4254ca",
+            "title": "Somethin' Else",
+            "date": "2012",
+            "year": "2012",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "1a3e4c2a-b08e-40d5-8a30-c184617fb2e5",
+            "title": "Somethin’ Else",
+            "date": "2013-10-23",
+            "year": "2013",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "fdb94f2a-5aab-44f8-8810-4b438614009f",
+            "title": "Somethin’ Else",
+            "date": "2015-12-10",
+            "year": "2015",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "title": "Somethin' Else",
+            "date": "2016-02-24",
+            "release_mbid": "703d012a-fb2f-4c79-a9b6-5efed3cb1792",
+            "release_id": "703d012a-fb2f-4c79-a9b6-5efed3cb1792"
+          },
+          {
+            "release_id": "84b55808-fa09-4023-b097-56a04ac893e5",
+            "title": "Somethin’ Else",
+            "date": "2021-02-12",
+            "year": "2021",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "17847408-c4d3-4374-9ca6-78dc7c6950cf",
+            "title": "Somethin' Else",
+            "date": "2021-07",
+            "year": "2021",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "198c2361-5a51-4fb4-89b1-1f2778bb54c1",
+            "title": "Somethin’ Else",
+            "date": "2022",
+            "year": "2022",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "ff11e108-a4f2-4fa3-ac8e-136a0d59fe48",
+            "title": "Somethin' Else",
+            "date": "2023",
+            "year": "2023",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "release_id": "e8e54efc-d8f6-4b96-9abe-9767b5d34a99",
+            "title": "Somethin’ Else",
+            "date": "2024",
+            "year": "2024",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 1,
+            "spotify_position": 1
+          },
+          {
+            "title": "Somethin' Else",
+            "date": "2024-06-26",
+            "release_mbid": "7be1b0ba-1ff4-4a58-8609-59d2b898029e",
+            "release_id": "7be1b0ba-1ff4-4a58-8609-59d2b898029e"
+          }
+        ],
+        "sources": [
+          {
+            "field": "title",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/18bf6f3f-6f40-44c9-9973-c2cc878ca394"
+          },
+          {
+            "field": "artist",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/release/12c3ef02-0b5d-3350-968c-0af67a329ae0",
+            "locator": "track artist credit"
+          },
+          {
+            "field": "primary_release_title",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/18bf6f3f-6f40-44c9-9973-c2cc878ca394",
+            "locator": "earliest linked release"
+          },
+          {
+            "field": "earliest_release_year",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/18bf6f3f-6f40-44c9-9973-c2cc878ca394",
+            "locator": "earliest linked release date"
+          },
+          {
+            "field": "duration_ms",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/18bf6f3f-6f40-44c9-9973-c2cc878ca394",
+            "locator": "recording length"
+          },
+          {
+            "field": "personnel",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/18bf6f3f-6f40-44c9-9973-c2cc878ca394",
+            "locator": "performer and instrument relationships"
+          },
+          {
+            "field": "composer",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/18bf6f3f-6f40-44c9-9973-c2cc878ca394",
+            "locator": "linked work composer relationships"
+          },
+          {
+            "field": "lyricist",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/18bf6f3f-6f40-44c9-9973-c2cc878ca394",
+            "locator": "linked work lyricist relationships"
+          },
+          {
+            "field": "recording_identity",
+            "source": "MusicBrainz",
+            "id": "18bf6f3f-6f40-44c9-9973-c2cc878ca394"
+          }
+        ],
+        "album_recording_date_lead": "March 9, 1958",
+        "personnel_status": "credited",
+        "spotify_search": {
+          "strategy": "skipped_optional",
+          "status": "not_run",
+          "reason": "Spotify IDs are optional for Atlas publication."
+        },
+        "lyricist_status": "credited"
+      },
+      {
+        "title": "Love for Sale",
+        "position": 2,
+        "disc_number": 1,
+        "composition_key": "love for sale",
+        "variant": null,
+        "artist": "Cannonball Adderley",
+        "artist_credits": [
+          {
+            "name": "Cannonball Adderley",
+            "mbid": "a4c73ebe-b2c7-4f13-b99d-2fe1f9f27da8",
+            "entity_type": "Person",
+            "joinphrase": ""
+          }
+        ],
+        "recording_mbid": "e0792f7b-0316-4cd6-890f-edb8ce0f0798",
+        "duration_ms": 427946,
+        "primary_release_title": "Somethin’ Else",
+        "primary_release_id": "12c3ef02-0b5d-3350-968c-0af67a329ae0",
+        "earliest_release_year": "1958",
+        "recording_date": "not found yet",
+        "composer": [
+          {
+            "name": "Cole Porter",
+            "mbid": "4a94a6cb-e70a-418b-bb53-a37897b950ce",
+            "source": "MusicBrainz",
+            "birth_year": "1891",
+            "death_year": "1964",
+            "wikidata_id": "Q215120",
+            "life_dates": "1891-1964"
+          }
+        ],
+        "lyricist": [
+          {
+            "name": "Cole Porter",
+            "mbid": "4a94a6cb-e70a-418b-bb53-a37897b950ce",
+            "source": "MusicBrainz",
+            "birth_year": "1891",
+            "death_year": "1964",
+            "wikidata_id": "Q215120",
+            "life_dates": "1891-1964"
+          }
+        ],
+        "personnel": [
+          {
+            "name": "Cannonball Adderley",
+            "mbid": "a4c73ebe-b2c7-4f13-b99d-2fe1f9f27da8",
+            "instruments": [
+              "alto saxophone"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1928",
+            "death_year": "1975",
+            "wikidata_id": "Q110477",
+            "life_dates": "1928-1975"
+          },
+          {
+            "name": "Art Blakey",
+            "mbid": "601e7466-eaf5-4a91-9909-ffd770b7e04a",
+            "instruments": [
+              "drums (drum set)"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1919",
+            "death_year": "1990",
+            "wikidata_id": "Q311715",
+            "life_dates": "1919-1990"
+          },
+          {
+            "name": "Miles Davis",
+            "mbid": "561d854a-6a28-4aa7-8c99-323e6ce46c2a",
+            "instruments": [
+              "trumpet"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1926",
+            "death_year": "1991",
+            "wikidata_id": "Q93341",
+            "life_dates": "1926-1991"
+          },
+          {
+            "name": "Hank Jones",
+            "mbid": "80d610fe-7771-4226-aa9b-950944791698",
+            "instruments": [
+              "piano"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1918",
+            "death_year": "2010",
+            "wikidata_id": "Q447907",
+            "life_dates": "1918-2010"
+          },
+          {
+            "name": "Sam Jones",
+            "mbid": "1789de4d-0f0c-4db9-b850-a823b945c883",
+            "instruments": [
+              "double bass"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1924",
+            "death_year": "1981",
+            "wikidata_id": "Q275250",
+            "life_dates": "1924-1981"
+          }
+        ],
+        "isrcs": [
+          "DGA072155083"
+        ],
+        "spotify_track_id": null,
+        "release_appearances": [
+          {
+            "title": "Somethin’ Else",
+            "date": "1958",
+            "release_mbid": "12c3ef02-0b5d-3350-968c-0af67a329ae0",
+            "release_id": "12c3ef02-0b5d-3350-968c-0af67a329ae0"
+          },
+          {
+            "release_id": "07bac3e1-3ce4-37f0-aa7f-754eaddb7fb8",
+            "title": "Somethin’ Else",
+            "date": "1983",
+            "year": "1983",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "25896827-fdfa-40a8-a786-b4631e6c24cc",
+            "title": "Somethin’ Else",
+            "date": "1986",
+            "year": "1986",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "7e4d33f1-e400-390c-94f7-1b3d0c8994df",
+            "title": "Somethin’ Else",
+            "date": "1986",
+            "year": "1986",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "b274fab3-29a6-3764-b8a6-a2ddda19536f",
+            "title": "Somethin’ Else",
+            "date": "1986",
+            "year": "1986",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "bc171a7e-9fbd-4f32-91c3-9cb8d55e4868",
+            "title": "Somethin’ Else",
+            "date": "1987",
+            "year": "1987",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "42740157-7cba-38c1-afe5-e753f5cfb82b",
+            "title": "Somethin’ Else",
+            "date": "1988-04-24",
+            "year": "1988",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "1edd139d-4779-4057-8e12-13c783674f0d",
+            "title": "Somethin’ Else",
+            "date": "1992-08-14",
+            "year": "1992",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "3a1ca5d8-344a-31cc-9f20-4aa1a6aebd52",
+            "title": "Somethin’ Else",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "684b92be-03d7-459d-8a64-d77945c273d0",
+            "title": "Somethin’ Else",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "9d84fa8c-871d-4740-b2eb-a718e2cb84fe",
+            "title": "Somethin' Else",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "1983b60d-2df5-44ce-ac6d-9d41566b96b5",
+            "title": "Somethin’ Else",
+            "date": "1999-03-09",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "d7ddb35f-d25b-4a93-a699-1c6d8525b7b6",
+            "title": "Somethin’ Else",
+            "date": "1999-03-25",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "bee7f7b5-8478-4adc-bd1e-e7d5fb97069e",
+            "title": "Somethin’ Else",
+            "date": "2004",
+            "year": "2004",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "977f543a-19b7-4fb3-b7f3-ae4d5f5fd498",
+            "title": "Somethin’ Else",
+            "date": "2004-03-24",
+            "year": "2004",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "d96a438c-7d19-4811-b0d5-d127e01f238b",
+            "title": "Somethin’ Else",
+            "date": "2005-04",
+            "year": "2005",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "02ea3a88-250d-3805-b620-658e026f10d4",
+            "title": "Somethin’ Else",
+            "date": "2006-04-04",
+            "year": "2006",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "5685351d-1f84-48a1-9aff-3aa54edc09f7",
+            "title": "Somethin’ Else",
+            "date": "2009-07-22",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "66052a0c-3a16-475c-b63d-123093844784",
+            "title": "Somethin’ Else",
+            "date": "2009-09-08",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "d7ca20bf-6e51-4d1c-98e8-61499446acd6",
+            "title": "Somethin’ Else",
+            "date": "2012",
+            "year": "2012",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "e293c7e7-e8af-41a7-aee0-5a59ce4254ca",
+            "title": "Somethin' Else",
+            "date": "2012",
+            "year": "2012",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "1a3e4c2a-b08e-40d5-8a30-c184617fb2e5",
+            "title": "Somethin’ Else",
+            "date": "2013-10-23",
+            "year": "2013",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "fdb94f2a-5aab-44f8-8810-4b438614009f",
+            "title": "Somethin’ Else",
+            "date": "2015-12-10",
+            "year": "2015",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "title": "Somethin' Else",
+            "date": "2016-02-24",
+            "release_mbid": "703d012a-fb2f-4c79-a9b6-5efed3cb1792",
+            "release_id": "703d012a-fb2f-4c79-a9b6-5efed3cb1792"
+          },
+          {
+            "title": "Somethin’ Else: The Stereo & Mono Versions (Plus Bonus Tracks)",
+            "date": "2020-07-12",
+            "release_mbid": "933a7e5c-b61d-4ff4-8d39-a90e6cf70fb2",
+            "release_id": "933a7e5c-b61d-4ff4-8d39-a90e6cf70fb2"
+          },
+          {
+            "release_id": "84b55808-fa09-4023-b097-56a04ac893e5",
+            "title": "Somethin’ Else",
+            "date": "2021-02-12",
+            "year": "2021",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "17847408-c4d3-4374-9ca6-78dc7c6950cf",
+            "title": "Somethin' Else",
+            "date": "2021-07",
+            "year": "2021",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "198c2361-5a51-4fb4-89b1-1f2778bb54c1",
+            "title": "Somethin’ Else",
+            "date": "2022",
+            "year": "2022",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "ff11e108-a4f2-4fa3-ac8e-136a0d59fe48",
+            "title": "Somethin' Else",
+            "date": "2023",
+            "year": "2023",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "release_id": "e8e54efc-d8f6-4b96-9abe-9767b5d34a99",
+            "title": "Somethin’ Else",
+            "date": "2024",
+            "year": "2024",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 2,
+            "spotify_position": 2
+          },
+          {
+            "title": "Somethin' Else",
+            "date": "2024-06-26",
+            "release_mbid": "7be1b0ba-1ff4-4a58-8609-59d2b898029e",
+            "release_id": "7be1b0ba-1ff4-4a58-8609-59d2b898029e"
+          }
+        ],
+        "sources": [
+          {
+            "field": "title",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/e0792f7b-0316-4cd6-890f-edb8ce0f0798"
+          },
+          {
+            "field": "artist",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/release/12c3ef02-0b5d-3350-968c-0af67a329ae0",
+            "locator": "track artist credit"
+          },
+          {
+            "field": "primary_release_title",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/e0792f7b-0316-4cd6-890f-edb8ce0f0798",
+            "locator": "earliest linked release"
+          },
+          {
+            "field": "earliest_release_year",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/e0792f7b-0316-4cd6-890f-edb8ce0f0798",
+            "locator": "earliest linked release date"
+          },
+          {
+            "field": "duration_ms",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/e0792f7b-0316-4cd6-890f-edb8ce0f0798",
+            "locator": "recording length"
+          },
+          {
+            "field": "personnel",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/e0792f7b-0316-4cd6-890f-edb8ce0f0798",
+            "locator": "performer and instrument relationships"
+          },
+          {
+            "field": "composer",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/e0792f7b-0316-4cd6-890f-edb8ce0f0798",
+            "locator": "linked work composer relationships"
+          },
+          {
+            "field": "lyricist",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/e0792f7b-0316-4cd6-890f-edb8ce0f0798",
+            "locator": "linked work lyricist relationships"
+          },
+          {
+            "field": "recording_identity",
+            "source": "MusicBrainz",
+            "id": "e0792f7b-0316-4cd6-890f-edb8ce0f0798"
+          }
+        ],
+        "album_recording_date_lead": "March 9, 1958",
+        "personnel_status": "credited",
+        "spotify_search": {
+          "strategy": "skipped_optional",
+          "status": "not_run",
+          "reason": "Spotify IDs are optional for Atlas publication."
+        },
+        "lyricist_status": "credited"
+      },
+      {
+        "title": "Somethin’ Else",
+        "position": 3,
+        "disc_number": 1,
+        "composition_key": "somethin else",
+        "variant": null,
+        "artist": "Cannonball Adderley",
+        "artist_credits": [
+          {
+            "name": "Cannonball Adderley",
+            "mbid": "a4c73ebe-b2c7-4f13-b99d-2fe1f9f27da8",
+            "entity_type": "Person",
+            "joinphrase": ""
+          }
+        ],
+        "recording_mbid": "e8b9323f-d5b4-47b0-9280-7db12ba4e9c8",
+        "duration_ms": 492000,
+        "primary_release_title": "Somethin’ Else",
+        "primary_release_id": "12c3ef02-0b5d-3350-968c-0af67a329ae0",
+        "earliest_release_year": "1958",
+        "recording_date": "not found yet",
+        "composer": [
+          {
+            "name": "Miles Davis",
+            "mbid": "561d854a-6a28-4aa7-8c99-323e6ce46c2a",
+            "source": "MusicBrainz",
+            "birth_year": "1926",
+            "death_year": "1991",
+            "wikidata_id": "Q93341",
+            "life_dates": "1926-1991"
+          }
+        ],
+        "lyricist": [],
+        "personnel": [
+          {
+            "name": "Cannonball Adderley",
+            "mbid": "a4c73ebe-b2c7-4f13-b99d-2fe1f9f27da8",
+            "instruments": [
+              "alto saxophone"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1928",
+            "death_year": "1975",
+            "wikidata_id": "Q110477",
+            "life_dates": "1928-1975"
+          },
+          {
+            "name": "Art Blakey",
+            "mbid": "601e7466-eaf5-4a91-9909-ffd770b7e04a",
+            "instruments": [
+              "drums (drum set)"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1919",
+            "death_year": "1990",
+            "wikidata_id": "Q311715",
+            "life_dates": "1919-1990"
+          },
+          {
+            "name": "Miles Davis",
+            "mbid": "561d854a-6a28-4aa7-8c99-323e6ce46c2a",
+            "instruments": [
+              "trumpet"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1926",
+            "death_year": "1991",
+            "wikidata_id": "Q93341",
+            "life_dates": "1926-1991"
+          },
+          {
+            "name": "Hank Jones",
+            "mbid": "80d610fe-7771-4226-aa9b-950944791698",
+            "instruments": [
+              "piano"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1918",
+            "death_year": "2010",
+            "wikidata_id": "Q447907",
+            "life_dates": "1918-2010"
+          },
+          {
+            "name": "Sam Jones",
+            "mbid": "1789de4d-0f0c-4db9-b850-a823b945c883",
+            "instruments": [
+              "double bass"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1924",
+            "death_year": "1981",
+            "wikidata_id": "Q275250",
+            "life_dates": "1924-1981"
+          }
+        ],
+        "isrcs": [],
+        "spotify_track_id": null,
+        "release_appearances": [
+          {
+            "title": "Somethin’ Else",
+            "date": "1958",
+            "release_mbid": "12c3ef02-0b5d-3350-968c-0af67a329ae0",
+            "release_id": "12c3ef02-0b5d-3350-968c-0af67a329ae0"
+          },
+          {
+            "release_id": "07bac3e1-3ce4-37f0-aa7f-754eaddb7fb8",
+            "title": "Somethin’ Else",
+            "date": "1983",
+            "year": "1983",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "25896827-fdfa-40a8-a786-b4631e6c24cc",
+            "title": "Somethin’ Else",
+            "date": "1986",
+            "year": "1986",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "7e4d33f1-e400-390c-94f7-1b3d0c8994df",
+            "title": "Somethin’ Else",
+            "date": "1986",
+            "year": "1986",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "b274fab3-29a6-3764-b8a6-a2ddda19536f",
+            "title": "Somethin’ Else",
+            "date": "1986",
+            "year": "1986",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "bc171a7e-9fbd-4f32-91c3-9cb8d55e4868",
+            "title": "Somethin’ Else",
+            "date": "1987",
+            "year": "1987",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "42740157-7cba-38c1-afe5-e753f5cfb82b",
+            "title": "Somethin’ Else",
+            "date": "1988-04-24",
+            "year": "1988",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "1edd139d-4779-4057-8e12-13c783674f0d",
+            "title": "Somethin’ Else",
+            "date": "1992-08-14",
+            "year": "1992",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "3a1ca5d8-344a-31cc-9f20-4aa1a6aebd52",
+            "title": "Somethin’ Else",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "684b92be-03d7-459d-8a64-d77945c273d0",
+            "title": "Somethin’ Else",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "9d84fa8c-871d-4740-b2eb-a718e2cb84fe",
+            "title": "Somethin' Else",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "1983b60d-2df5-44ce-ac6d-9d41566b96b5",
+            "title": "Somethin’ Else",
+            "date": "1999-03-09",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "d7ddb35f-d25b-4a93-a699-1c6d8525b7b6",
+            "title": "Somethin’ Else",
+            "date": "1999-03-25",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "bee7f7b5-8478-4adc-bd1e-e7d5fb97069e",
+            "title": "Somethin’ Else",
+            "date": "2004",
+            "year": "2004",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "977f543a-19b7-4fb3-b7f3-ae4d5f5fd498",
+            "title": "Somethin’ Else",
+            "date": "2004-03-24",
+            "year": "2004",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "d96a438c-7d19-4811-b0d5-d127e01f238b",
+            "title": "Somethin’ Else",
+            "date": "2005-04",
+            "year": "2005",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "02ea3a88-250d-3805-b620-658e026f10d4",
+            "title": "Somethin’ Else",
+            "date": "2006-04-04",
+            "year": "2006",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "5685351d-1f84-48a1-9aff-3aa54edc09f7",
+            "title": "Somethin’ Else",
+            "date": "2009-07-22",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "66052a0c-3a16-475c-b63d-123093844784",
+            "title": "Somethin’ Else",
+            "date": "2009-09-08",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "d7ca20bf-6e51-4d1c-98e8-61499446acd6",
+            "title": "Somethin’ Else",
+            "date": "2012",
+            "year": "2012",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "e293c7e7-e8af-41a7-aee0-5a59ce4254ca",
+            "title": "Somethin' Else",
+            "date": "2012",
+            "year": "2012",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "1a3e4c2a-b08e-40d5-8a30-c184617fb2e5",
+            "title": "Somethin’ Else",
+            "date": "2013-10-23",
+            "year": "2013",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "fdb94f2a-5aab-44f8-8810-4b438614009f",
+            "title": "Somethin’ Else",
+            "date": "2015-12-10",
+            "year": "2015",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "title": "Somethin' Else",
+            "date": "2016-02-24",
+            "release_mbid": "703d012a-fb2f-4c79-a9b6-5efed3cb1792",
+            "release_id": "703d012a-fb2f-4c79-a9b6-5efed3cb1792"
+          },
+          {
+            "release_id": "84b55808-fa09-4023-b097-56a04ac893e5",
+            "title": "Somethin’ Else",
+            "date": "2021-02-12",
+            "year": "2021",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "17847408-c4d3-4374-9ca6-78dc7c6950cf",
+            "title": "Somethin' Else",
+            "date": "2021-07",
+            "year": "2021",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "198c2361-5a51-4fb4-89b1-1f2778bb54c1",
+            "title": "Somethin’ Else",
+            "date": "2022",
+            "year": "2022",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "ff11e108-a4f2-4fa3-ac8e-136a0d59fe48",
+            "title": "Somethin' Else",
+            "date": "2023",
+            "year": "2023",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "release_id": "e8e54efc-d8f6-4b96-9abe-9767b5d34a99",
+            "title": "Somethin’ Else",
+            "date": "2024",
+            "year": "2024",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 3,
+            "spotify_position": 3
+          },
+          {
+            "title": "Somethin' Else",
+            "date": "2024-06-26",
+            "release_mbid": "7be1b0ba-1ff4-4a58-8609-59d2b898029e",
+            "release_id": "7be1b0ba-1ff4-4a58-8609-59d2b898029e"
+          }
+        ],
+        "sources": [
+          {
+            "field": "title",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/e8b9323f-d5b4-47b0-9280-7db12ba4e9c8"
+          },
+          {
+            "field": "artist",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/release/12c3ef02-0b5d-3350-968c-0af67a329ae0",
+            "locator": "track artist credit"
+          },
+          {
+            "field": "primary_release_title",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/e8b9323f-d5b4-47b0-9280-7db12ba4e9c8",
+            "locator": "earliest linked release"
+          },
+          {
+            "field": "earliest_release_year",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/e8b9323f-d5b4-47b0-9280-7db12ba4e9c8",
+            "locator": "earliest linked release date"
+          },
+          {
+            "field": "duration_ms",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/e8b9323f-d5b4-47b0-9280-7db12ba4e9c8",
+            "locator": "recording length"
+          },
+          {
+            "field": "personnel",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/e8b9323f-d5b4-47b0-9280-7db12ba4e9c8",
+            "locator": "performer and instrument relationships"
+          },
+          {
+            "field": "composer",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/e8b9323f-d5b4-47b0-9280-7db12ba4e9c8",
+            "locator": "linked work composer relationships"
+          },
+          {
+            "field": "recording_identity",
+            "source": "MusicBrainz",
+            "id": "e8b9323f-d5b4-47b0-9280-7db12ba4e9c8"
+          },
+          {
+            "field": "lyricist_status",
+            "source": "Curated track-content review",
+            "url": "https://www.qobuz.com/us-en/album/somethin-else-cannonball-adderley/kdxgdgiom5eia",
+            "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
+          }
+        ],
+        "album_recording_date_lead": "March 9, 1958",
+        "personnel_status": "credited",
+        "spotify_search": {
+          "strategy": "skipped_optional",
+          "status": "not_run",
+          "reason": "Spotify IDs are optional for Atlas publication."
+        },
+        "lyricist_status": "instrumental"
+      },
+      {
+        "title": "One for Daddy‐O",
+        "position": 4,
+        "disc_number": 1,
+        "composition_key": "one for daddy o",
+        "variant": null,
+        "artist": "Cannonball Adderley",
+        "artist_credits": [
+          {
+            "name": "Cannonball Adderley",
+            "mbid": "a4c73ebe-b2c7-4f13-b99d-2fe1f9f27da8",
+            "entity_type": "Person",
+            "joinphrase": ""
+          }
+        ],
+        "recording_mbid": "17d169ac-4625-45fc-9adf-9bca2c8e2e4a",
+        "duration_ms": 503000,
+        "primary_release_title": "Somethin’ Else",
+        "primary_release_id": "12c3ef02-0b5d-3350-968c-0af67a329ae0",
+        "earliest_release_year": "1958",
+        "recording_date": "not found yet",
+        "composer": [
+          {
+            "name": "Nat Adderley",
+            "mbid": "a9e79d89-f90b-4cef-943e-68151336a430",
+            "source": "MusicBrainz",
+            "birth_year": "1931",
+            "death_year": "2000",
+            "wikidata_id": "Q499649",
+            "life_dates": "1931-2000"
+          }
+        ],
+        "lyricist": [],
+        "personnel": [
+          {
+            "name": "Cannonball Adderley",
+            "mbid": "a4c73ebe-b2c7-4f13-b99d-2fe1f9f27da8",
+            "instruments": [
+              "alto saxophone"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1928",
+            "death_year": "1975",
+            "wikidata_id": "Q110477",
+            "life_dates": "1928-1975"
+          },
+          {
+            "name": "Art Blakey",
+            "mbid": "601e7466-eaf5-4a91-9909-ffd770b7e04a",
+            "instruments": [
+              "drums (drum set)"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1919",
+            "death_year": "1990",
+            "wikidata_id": "Q311715",
+            "life_dates": "1919-1990"
+          },
+          {
+            "name": "Miles Davis",
+            "mbid": "561d854a-6a28-4aa7-8c99-323e6ce46c2a",
+            "instruments": [
+              "trumpet"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1926",
+            "death_year": "1991",
+            "wikidata_id": "Q93341",
+            "life_dates": "1926-1991"
+          },
+          {
+            "name": "Hank Jones",
+            "mbid": "80d610fe-7771-4226-aa9b-950944791698",
+            "instruments": [
+              "piano"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1918",
+            "death_year": "2010",
+            "wikidata_id": "Q447907",
+            "life_dates": "1918-2010"
+          },
+          {
+            "name": "Sam Jones",
+            "mbid": "1789de4d-0f0c-4db9-b850-a823b945c883",
+            "instruments": [
+              "double bass"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1924",
+            "death_year": "1981",
+            "wikidata_id": "Q275250",
+            "life_dates": "1924-1981"
+          }
+        ],
+        "isrcs": [],
+        "spotify_track_id": null,
+        "release_appearances": [
+          {
+            "title": "Somethin’ Else",
+            "date": "1958",
+            "release_mbid": "12c3ef02-0b5d-3350-968c-0af67a329ae0",
+            "release_id": "12c3ef02-0b5d-3350-968c-0af67a329ae0"
+          },
+          {
+            "release_id": "07bac3e1-3ce4-37f0-aa7f-754eaddb7fb8",
+            "title": "Somethin’ Else",
+            "date": "1983",
+            "year": "1983",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "25896827-fdfa-40a8-a786-b4631e6c24cc",
+            "title": "Somethin’ Else",
+            "date": "1986",
+            "year": "1986",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "7e4d33f1-e400-390c-94f7-1b3d0c8994df",
+            "title": "Somethin’ Else",
+            "date": "1986",
+            "year": "1986",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "b274fab3-29a6-3764-b8a6-a2ddda19536f",
+            "title": "Somethin’ Else",
+            "date": "1986",
+            "year": "1986",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "bc171a7e-9fbd-4f32-91c3-9cb8d55e4868",
+            "title": "Somethin’ Else",
+            "date": "1987",
+            "year": "1987",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "42740157-7cba-38c1-afe5-e753f5cfb82b",
+            "title": "Somethin’ Else",
+            "date": "1988-04-24",
+            "year": "1988",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "1edd139d-4779-4057-8e12-13c783674f0d",
+            "title": "Somethin’ Else",
+            "date": "1992-08-14",
+            "year": "1992",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "3a1ca5d8-344a-31cc-9f20-4aa1a6aebd52",
+            "title": "Somethin’ Else",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "684b92be-03d7-459d-8a64-d77945c273d0",
+            "title": "Somethin’ Else",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "9d84fa8c-871d-4740-b2eb-a718e2cb84fe",
+            "title": "Somethin' Else",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "1983b60d-2df5-44ce-ac6d-9d41566b96b5",
+            "title": "Somethin’ Else",
+            "date": "1999-03-09",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "d7ddb35f-d25b-4a93-a699-1c6d8525b7b6",
+            "title": "Somethin’ Else",
+            "date": "1999-03-25",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "bee7f7b5-8478-4adc-bd1e-e7d5fb97069e",
+            "title": "Somethin’ Else",
+            "date": "2004",
+            "year": "2004",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "977f543a-19b7-4fb3-b7f3-ae4d5f5fd498",
+            "title": "Somethin’ Else",
+            "date": "2004-03-24",
+            "year": "2004",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "d96a438c-7d19-4811-b0d5-d127e01f238b",
+            "title": "Somethin’ Else",
+            "date": "2005-04",
+            "year": "2005",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "02ea3a88-250d-3805-b620-658e026f10d4",
+            "title": "Somethin’ Else",
+            "date": "2006-04-04",
+            "year": "2006",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "5685351d-1f84-48a1-9aff-3aa54edc09f7",
+            "title": "Somethin’ Else",
+            "date": "2009-07-22",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "66052a0c-3a16-475c-b63d-123093844784",
+            "title": "Somethin’ Else",
+            "date": "2009-09-08",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "d7ca20bf-6e51-4d1c-98e8-61499446acd6",
+            "title": "Somethin’ Else",
+            "date": "2012",
+            "year": "2012",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "e293c7e7-e8af-41a7-aee0-5a59ce4254ca",
+            "title": "Somethin' Else",
+            "date": "2012",
+            "year": "2012",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "1a3e4c2a-b08e-40d5-8a30-c184617fb2e5",
+            "title": "Somethin’ Else",
+            "date": "2013-10-23",
+            "year": "2013",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "fdb94f2a-5aab-44f8-8810-4b438614009f",
+            "title": "Somethin’ Else",
+            "date": "2015-12-10",
+            "year": "2015",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "title": "Somethin' Else",
+            "date": "2016-02-24",
+            "release_mbid": "703d012a-fb2f-4c79-a9b6-5efed3cb1792",
+            "release_id": "703d012a-fb2f-4c79-a9b6-5efed3cb1792"
+          },
+          {
+            "release_id": "84b55808-fa09-4023-b097-56a04ac893e5",
+            "title": "Somethin’ Else",
+            "date": "2021-02-12",
+            "year": "2021",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "17847408-c4d3-4374-9ca6-78dc7c6950cf",
+            "title": "Somethin' Else",
+            "date": "2021-07",
+            "year": "2021",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "198c2361-5a51-4fb4-89b1-1f2778bb54c1",
+            "title": "Somethin’ Else",
+            "date": "2022",
+            "year": "2022",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "ff11e108-a4f2-4fa3-ac8e-136a0d59fe48",
+            "title": "Somethin' Else",
+            "date": "2023",
+            "year": "2023",
+            "edition_type": "rerelease",
+            "disc_number": 2,
+            "track_number": 1,
+            "spotify_position": 4
+          },
+          {
+            "release_id": "e8e54efc-d8f6-4b96-9abe-9767b5d34a99",
+            "title": "Somethin’ Else",
+            "date": "2024",
+            "year": "2024",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 4,
+            "spotify_position": 4
+          },
+          {
+            "title": "Somethin' Else",
+            "date": "2024-06-26",
+            "release_mbid": "7be1b0ba-1ff4-4a58-8609-59d2b898029e",
+            "release_id": "7be1b0ba-1ff4-4a58-8609-59d2b898029e"
+          }
+        ],
+        "sources": [
+          {
+            "field": "title",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/17d169ac-4625-45fc-9adf-9bca2c8e2e4a"
+          },
+          {
+            "field": "artist",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/release/12c3ef02-0b5d-3350-968c-0af67a329ae0",
+            "locator": "track artist credit"
+          },
+          {
+            "field": "primary_release_title",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/17d169ac-4625-45fc-9adf-9bca2c8e2e4a",
+            "locator": "earliest linked release"
+          },
+          {
+            "field": "earliest_release_year",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/17d169ac-4625-45fc-9adf-9bca2c8e2e4a",
+            "locator": "earliest linked release date"
+          },
+          {
+            "field": "duration_ms",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/17d169ac-4625-45fc-9adf-9bca2c8e2e4a",
+            "locator": "recording length"
+          },
+          {
+            "field": "personnel",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/17d169ac-4625-45fc-9adf-9bca2c8e2e4a",
+            "locator": "performer and instrument relationships"
+          },
+          {
+            "field": "composer",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/17d169ac-4625-45fc-9adf-9bca2c8e2e4a",
+            "locator": "linked work composer relationships"
+          },
+          {
+            "field": "recording_identity",
+            "source": "MusicBrainz",
+            "id": "17d169ac-4625-45fc-9adf-9bca2c8e2e4a"
+          },
+          {
+            "field": "lyricist_status",
+            "source": "Curated track-content review",
+            "url": "https://www.qobuz.com/us-en/album/somethin-else-cannonball-adderley/kdxgdgiom5eia",
+            "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
+          }
+        ],
+        "album_recording_date_lead": "March 9, 1958",
+        "personnel_status": "credited",
+        "spotify_search": {
+          "strategy": "skipped_optional",
+          "status": "not_run",
+          "reason": "Spotify IDs are optional for Atlas publication."
+        },
+        "lyricist_status": "instrumental"
+      },
+      {
+        "title": "Dancing in the Dark",
+        "position": 5,
+        "disc_number": 1,
+        "composition_key": "dancing in the dark",
+        "variant": null,
+        "artist": "Cannonball Adderley",
+        "artist_credits": [
+          {
+            "name": "Cannonball Adderley",
+            "mbid": "a4c73ebe-b2c7-4f13-b99d-2fe1f9f27da8",
+            "entity_type": "Person",
+            "joinphrase": ""
+          }
+        ],
+        "recording_mbid": "5f0c9cbf-44d4-4b2e-8d26-4f1904263e8d",
+        "duration_ms": 245000,
+        "primary_release_title": "Somethin’ Else",
+        "primary_release_id": "12c3ef02-0b5d-3350-968c-0af67a329ae0",
+        "earliest_release_year": "1958",
+        "recording_date": "not found yet",
+        "composer": [
+          {
+            "name": "Arthur Schwartz",
+            "mbid": "318ea4ad-6319-41a0-8382-23cd34f4e33b",
+            "source": "MusicBrainz",
+            "birth_year": "1900",
+            "death_year": "1984",
+            "wikidata_id": "Q711473",
+            "life_dates": "1900-1984"
+          }
+        ],
+        "lyricist": [
+          {
+            "name": "Howard Dietz",
+            "mbid": "3893ee2e-67db-473e-8757-ad9c0e7282ea",
+            "source": "MusicBrainz",
+            "birth_year": "1896",
+            "death_year": "1983",
+            "wikidata_id": "Q1631780",
+            "life_dates": "1896-1983"
+          }
+        ],
+        "personnel": [
+          {
+            "name": "Cannonball Adderley",
+            "mbid": "a4c73ebe-b2c7-4f13-b99d-2fe1f9f27da8",
+            "instruments": [
+              "alto saxophone"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1928",
+            "death_year": "1975",
+            "wikidata_id": "Q110477",
+            "life_dates": "1928-1975"
+          },
+          {
+            "name": "Art Blakey",
+            "mbid": "601e7466-eaf5-4a91-9909-ffd770b7e04a",
+            "instruments": [
+              "drums (drum set)"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1919",
+            "death_year": "1990",
+            "wikidata_id": "Q311715",
+            "life_dates": "1919-1990"
+          },
+          {
+            "name": "Hank Jones",
+            "mbid": "80d610fe-7771-4226-aa9b-950944791698",
+            "instruments": [
+              "piano"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1918",
+            "death_year": "2010",
+            "wikidata_id": "Q447907",
+            "life_dates": "1918-2010"
+          },
+          {
+            "name": "Sam Jones",
+            "mbid": "1789de4d-0f0c-4db9-b850-a823b945c883",
+            "instruments": [
+              "double bass"
+            ],
+            "source": "MusicBrainz",
+            "birth_year": "1924",
+            "death_year": "1981",
+            "wikidata_id": "Q275250",
+            "life_dates": "1924-1981"
+          }
+        ],
+        "isrcs": [],
+        "spotify_track_id": null,
+        "release_appearances": [
+          {
+            "title": "Somethin’ Else",
+            "date": "1958",
+            "release_mbid": "12c3ef02-0b5d-3350-968c-0af67a329ae0",
+            "release_id": "12c3ef02-0b5d-3350-968c-0af67a329ae0"
+          },
+          {
+            "release_id": "07bac3e1-3ce4-37f0-aa7f-754eaddb7fb8",
+            "title": "Somethin’ Else",
+            "date": "1983",
+            "year": "1983",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "25896827-fdfa-40a8-a786-b4631e6c24cc",
+            "title": "Somethin’ Else",
+            "date": "1986",
+            "year": "1986",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "7e4d33f1-e400-390c-94f7-1b3d0c8994df",
+            "title": "Somethin’ Else",
+            "date": "1986",
+            "year": "1986",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "b274fab3-29a6-3764-b8a6-a2ddda19536f",
+            "title": "Somethin’ Else",
+            "date": "1986",
+            "year": "1986",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "bc171a7e-9fbd-4f32-91c3-9cb8d55e4868",
+            "title": "Somethin’ Else",
+            "date": "1987",
+            "year": "1987",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "42740157-7cba-38c1-afe5-e753f5cfb82b",
+            "title": "Somethin’ Else",
+            "date": "1988-04-24",
+            "year": "1988",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "1edd139d-4779-4057-8e12-13c783674f0d",
+            "title": "Somethin’ Else",
+            "date": "1992-08-14",
+            "year": "1992",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "3a1ca5d8-344a-31cc-9f20-4aa1a6aebd52",
+            "title": "Somethin’ Else",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "684b92be-03d7-459d-8a64-d77945c273d0",
+            "title": "Somethin’ Else",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "9d84fa8c-871d-4740-b2eb-a718e2cb84fe",
+            "title": "Somethin' Else",
+            "date": "1999",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "1983b60d-2df5-44ce-ac6d-9d41566b96b5",
+            "title": "Somethin’ Else",
+            "date": "1999-03-09",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "d7ddb35f-d25b-4a93-a699-1c6d8525b7b6",
+            "title": "Somethin’ Else",
+            "date": "1999-03-25",
+            "year": "1999",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "bee7f7b5-8478-4adc-bd1e-e7d5fb97069e",
+            "title": "Somethin’ Else",
+            "date": "2004",
+            "year": "2004",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "977f543a-19b7-4fb3-b7f3-ae4d5f5fd498",
+            "title": "Somethin’ Else",
+            "date": "2004-03-24",
+            "year": "2004",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "d96a438c-7d19-4811-b0d5-d127e01f238b",
+            "title": "Somethin’ Else",
+            "date": "2005-04",
+            "year": "2005",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "02ea3a88-250d-3805-b620-658e026f10d4",
+            "title": "Somethin’ Else",
+            "date": "2006-04-04",
+            "year": "2006",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "5685351d-1f84-48a1-9aff-3aa54edc09f7",
+            "title": "Somethin’ Else",
+            "date": "2009-07-22",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "66052a0c-3a16-475c-b63d-123093844784",
+            "title": "Somethin’ Else",
+            "date": "2009-09-08",
+            "year": "2009",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "d7ca20bf-6e51-4d1c-98e8-61499446acd6",
+            "title": "Somethin’ Else",
+            "date": "2012",
+            "year": "2012",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "e293c7e7-e8af-41a7-aee0-5a59ce4254ca",
+            "title": "Somethin' Else",
+            "date": "2012",
+            "year": "2012",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "1a3e4c2a-b08e-40d5-8a30-c184617fb2e5",
+            "title": "Somethin’ Else",
+            "date": "2013-10-23",
+            "year": "2013",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "fdb94f2a-5aab-44f8-8810-4b438614009f",
+            "title": "Somethin’ Else",
+            "date": "2015-12-10",
+            "year": "2015",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "title": "Somethin' Else",
+            "date": "2016-02-24",
+            "release_mbid": "703d012a-fb2f-4c79-a9b6-5efed3cb1792",
+            "release_id": "703d012a-fb2f-4c79-a9b6-5efed3cb1792"
+          },
+          {
+            "release_id": "84b55808-fa09-4023-b097-56a04ac893e5",
+            "title": "Somethin’ Else",
+            "date": "2021-02-12",
+            "year": "2021",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "17847408-c4d3-4374-9ca6-78dc7c6950cf",
+            "title": "Somethin' Else",
+            "date": "2021-07",
+            "year": "2021",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "198c2361-5a51-4fb4-89b1-1f2778bb54c1",
+            "title": "Somethin’ Else",
+            "date": "2022",
+            "year": "2022",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "ff11e108-a4f2-4fa3-ac8e-136a0d59fe48",
+            "title": "Somethin' Else",
+            "date": "2023",
+            "year": "2023",
+            "edition_type": "rerelease",
+            "disc_number": 2,
+            "track_number": 2,
+            "spotify_position": 5
+          },
+          {
+            "release_id": "e8e54efc-d8f6-4b96-9abe-9767b5d34a99",
+            "title": "Somethin’ Else",
+            "date": "2024",
+            "year": "2024",
+            "edition_type": "rerelease",
+            "disc_number": 1,
+            "track_number": 5,
+            "spotify_position": 5
+          },
+          {
+            "title": "Somethin' Else",
+            "date": "2024-06-26",
+            "release_mbid": "7be1b0ba-1ff4-4a58-8609-59d2b898029e",
+            "release_id": "7be1b0ba-1ff4-4a58-8609-59d2b898029e"
+          }
+        ],
+        "sources": [
+          {
+            "field": "title",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/5f0c9cbf-44d4-4b2e-8d26-4f1904263e8d"
+          },
+          {
+            "field": "artist",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/release/12c3ef02-0b5d-3350-968c-0af67a329ae0",
+            "locator": "track artist credit"
+          },
+          {
+            "field": "primary_release_title",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/5f0c9cbf-44d4-4b2e-8d26-4f1904263e8d",
+            "locator": "earliest linked release"
+          },
+          {
+            "field": "earliest_release_year",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/5f0c9cbf-44d4-4b2e-8d26-4f1904263e8d",
+            "locator": "earliest linked release date"
+          },
+          {
+            "field": "duration_ms",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/5f0c9cbf-44d4-4b2e-8d26-4f1904263e8d",
+            "locator": "recording length"
+          },
+          {
+            "field": "personnel",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/5f0c9cbf-44d4-4b2e-8d26-4f1904263e8d",
+            "locator": "performer and instrument relationships"
+          },
+          {
+            "field": "composer",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/5f0c9cbf-44d4-4b2e-8d26-4f1904263e8d",
+            "locator": "linked work composer relationships"
+          },
+          {
+            "field": "lyricist",
+            "source": "MusicBrainz",
+            "url": "https://musicbrainz.org/recording/5f0c9cbf-44d4-4b2e-8d26-4f1904263e8d",
+            "locator": "linked work lyricist relationships"
+          },
+          {
+            "field": "recording_identity",
+            "source": "MusicBrainz",
+            "id": "5f0c9cbf-44d4-4b2e-8d26-4f1904263e8d"
+          }
+        ],
+        "album_recording_date_lead": "March 9, 1958",
+        "personnel_status": "credited",
+        "spotify_search": {
+          "strategy": "skipped_optional",
+          "status": "not_run",
+          "reason": "Spotify IDs are optional for Atlas publication."
+        },
+        "lyricist_status": "credited"
+      }
+    ],
+    "attempts": [
+      {
+        "source": "Wikipedia",
+        "field": "track-indexed personnel and session dates",
+        "outcome": "checked",
+        "url": "https://en.wikipedia.org/wiki/Somethin%27_Else_%28Cannonball_Adderley_album%29",
+        "note": "Somethin' Else (Cannonball Adderley album)"
+      },
+      {
+        "source": "Google Custom Search",
+        "field": "last-resort missing fields",
+        "outcome": "not configured",
+        "note": "Set GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX to enable one 60-second query per missing field."
+      },
+      {
+        "source": "Spotify matching",
+        "field": "spotify_track_id",
+        "outcome": "not searched because Spotify identifiers are optional",
+        "url": null,
+        "note": "Existing Spotify IDs are retained; no new Spotify lookups were made.",
+        "checked_at": "2026-12-24T05:46:24.223457+00:00"
+      }
+    ],
+    "missing": [],
+    "sources": {
+      "musicbrainz_release": "12c3ef02-0b5d-3350-968c-0af67a329ae0"
+    },
+    "original_track_count": 5,
+    "release_history": {
+      "release_count": 37,
+      "qualifying_release_count": 29,
+      "curated_edition_ids": [],
+      "bonus_track_candidates": [],
+      "duplicate_candidates": [],
+      "excluded_candidates": [],
+      "merged_duplicate_candidates": []
+    },
+    "album_metadata": {
+      "wikipedia_source_url": "https://en.wikipedia.org/wiki/Somethin%27_Else_%28Cannonball_Adderley_album%29"
+    },
+    "google_leads": [],
+    "publication_ready": true
+  },
+  "updated_at": "2026-12-24T05:46:24.230255+00:00"
+}
