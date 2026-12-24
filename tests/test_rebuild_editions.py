@@ -132,6 +132,26 @@ class EditionHistoryTests(unittest.TestCase):
         self.assertEqual(len(result["bonus_track_candidates"][0]["release_appearances"]),2)
         self.assertEqual(result["duplicate_candidates"],[])
 
+    def test_curated_bonus_track_uses_release_artist_when_track_artist_is_absent(self):
+        original=[{"recording_mbid":"original-waltz","title":"Waltz for Debby"}]
+        original_row=track("original-waltz","Waltz for Debby",1,artist_name="Bill Evans Trio")
+        bonus_row=track("bonus-waltz","Waltz for Debby (take 1)",2,artist_name="Bill Evans Trio")
+        original_row.pop("artist",None)
+        bonus_row.pop("artist",None)
+        class ReleaseArtistFallback:
+            def get(self,path,params):
+                return {"release-count":1,"releases":[{
+                    "id":"expanded","title":"Waltz for Debby","date":"1990-01-01",
+                    "artist-credit":artist_credit("Bill Evans Trio"),
+                    "media":[{"tracks":[original_row,bonus_row]}]
+                }]}
+        result=discover_release_history(ReleaseArtistFallback(),"group","original",original,
+            "1962-06-25","Waltz for Debby","Bill Evans Trio",["expanded"])
+        self.assertEqual(
+            [x["recording_mbid"] for x in result["bonus_track_candidates"]],
+            ["bonus-waltz"],
+        )
+
     def test_original_track_matches_take_numbered_release_recording_when_mbid_differs(self):
         original=[{"recording_mbid":"original-waltz","title":"Waltz for Debby"}]
         rows=[
