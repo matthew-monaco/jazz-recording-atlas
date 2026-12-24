@@ -69,7 +69,7 @@ def main() -> None:
         "album_id": args.album_id,
         "research_run_id": args.research_run_id,
         "status": "failed_paused_for_review",
-        "failure_stage": failure_stage,
+        "failure_stage": args.failure_stage,
         "recorded_at": datetime.now(timezone.utc).isoformat(),
         "partial_research_report": str(report_path) if report_path.exists() else None,
         "resumable_checkpoint": str(checkpoint_path) if checkpoint_path.exists() else None,
