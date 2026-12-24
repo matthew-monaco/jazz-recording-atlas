@@ -3,15 +3,18 @@ from scripts.validate_rebuild_album import validate
 
 class RebuildValidationTests(unittest.TestCase):
     def test_recording_date_is_not_required(self):
-        row={"title":"A","artist":"B","primary_release_title":"Kind of Blue","earliest_release_year":"1959","composer":[{"name":"C"}],
-             "duration_ms":100000,"personnel":[{"name":"D","instruments":["trumpet"]}],
-             "spotify_track_id":"1234567890123456789012","recording_date":"not found yet"}
+        row={"title":"A","artist":"B","primary_release_title":"Kind of Blue","earliest_release_year":"1959","composer":[{"name":"C","life_dates":"1900-1980"}],
+             "duration_ms":100000,"personnel":[{"name":"D","life_dates":"1920-1990","instruments":["trumpet"]}],
+             "spotify_track_id":"1234567890123456789012","recording_date":"not found yet","lyricist_status":"instrumental"}
         report={"album":{"expected_original_tracks":1},"tracks":[row]}
         self.assertEqual(validate(report),[])
-    def test_recording_date_required_when_album_requests_it(self):
-        report={"album":{"expected_original_tracks":1,"require_recording_date":True},
-                "tracks":[{"title":"A","recording_date":"not found yet"}]}
-        self.assertTrue(any("missing recording_date" in error for error in validate(report)))
+    def test_recording_date_remains_optional_even_if_legacy_flag_is_set(self):
+        row={"title":"A","artist":"B","primary_release_title":"Kind of Blue","earliest_release_year":"1959",
+             "composer":[{"name":"C","life_dates":"1900-1980"}],"duration_ms":100000,
+             "personnel":[{"name":"D","life_dates":"1920-1990","instruments":["trumpet"]}],
+             "lyricist_status":"instrumental","recording_date":"not found yet"}
+        report={"album":{"expected_original_tracks":1,"require_recording_date":True},"tracks":[row]}
+        self.assertEqual(validate(report),[])
 
     def test_bonus_tracks_do_not_change_original_programme_count(self):
         base={"title":"A","artist":"B","primary_release_title":"Kind of Blue","earliest_release_year":"1959",
@@ -27,9 +30,13 @@ class RebuildValidationTests(unittest.TestCase):
         report={"album":{"expected_total_tracks":3},"tracks":[{"title":"one"},{"title":"two"}]}
         errors=validate(report)
         self.assertTrue(any("Expected 3 total tracks" in error for error in errors))
-    def test_missing_spotify_id_blocks(self):
-        report={"album":{"expected_original_tracks":1},"tracks":[{"title":"A"}]}
-        self.assertTrue(any("spotify_track_id" in x for x in validate(report)))
+    def test_missing_spotify_id_does_not_block(self):
+        row={"title":"A","artist":"B","primary_release_title":"Kind of Blue","earliest_release_year":"1959",
+             "composer":[{"name":"C","life_dates":"1900-1980"}],"duration_ms":100000,
+             "personnel":[{"name":"D","life_dates":"1920-1990","instruments":["trumpet"]}],
+             "lyricist_status":"instrumental"}
+        report={"album":{"expected_original_tracks":1},"tracks":[row]}
+        self.assertEqual(validate(report),[])
     def test_duplicate_spotify_id_blocks(self):
         row={"title":"A","artist":"B","earliest_release_year":"1959","composer":[{"name":"C","life_dates":"1900-1980"}],
              "duration_ms":100000,"personnel":[{"name":"D","life_dates":"1920-1990","instruments":["trumpet"]}],
