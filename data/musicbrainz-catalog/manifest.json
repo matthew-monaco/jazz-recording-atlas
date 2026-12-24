@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-24T18:22:01.508565+00:00",
+  "fetched_at": "2026-12-24T18:44:22.620782+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,10 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 298,
-  "fetched_count": 18,
-  "reused_count": 280,
-  "release_count": 298,
+  "seed_release_count": 311,
+  "fetched_count": 13,
+  "reused_count": 298,
+  "failed_skipped_count": 0,
+  "failures": [],
+  "release_count": 311,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -292,7 +294,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4e38f191ffbff71a8bacfa0293b19be31ff3da00faaa5f0de3699ba77efa24c4",
       "response_path": "releases/06962503-6b01-43bd-97cd-6a045972e846.json",
       "musicbrainz_title": "Last Bolero in Berkeley",
@@ -775,7 +777,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "741a0da900147ecf34fe722a6ec8d4858c13d15c2f4a3f90eb3b905326abaf08",
       "response_path": "releases/0dc3f04d-c65b-405b-88c7-b81fcc87026f.json",
       "musicbrainz_title": "Touchdown",
@@ -967,6 +969,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "DE",
       "release_group_mbid": "4084d452-4a63-33b7-9349-877d3a38aa22",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
+      "release_mbid": "13c8dca4-5829-4d31-b5d8-c65a9c950694",
+      "album_title": "Jazz Moods: Groovin' the Blues",
+      "artist": "",
+      "seed_release_year": "1999",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/13c8dca4-5829-4d31-b5d8-c65a9c950694",
+      "discovery": {
+        "release_group_mbid": "b2397fce-62d6-3fd0-b406-84993526d888",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T18:39:56.299283+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1b8ea6e48f60ec3751c4e48c8edf1a615794e4f6f1e292cc2ea2139dc426592f",
+      "response_path": "releases/13c8dca4-5829-4d31-b5d8-c65a9c950694.json",
+      "musicbrainz_title": "Jazz Moods: Groovin' the Blues",
+      "musicbrainz_date": "1999",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "XE",
+      "release_group_mbid": "b2397fce-62d6-3fd0-b406-84993526d888",
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
@@ -1408,7 +1440,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "88aa5b9e30d9fb6088436cec1616d6f05268555c1cb7b6aad3fcf58d4a58cadd",
       "response_path": "releases/24360af8-47c3-4191-ab71-ef9375cba393.json",
       "musicbrainz_title": "The Captain's Journey",
@@ -1660,6 +1692,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "28619c88-6fa1-4689-a478-71d308b7669c",
+      "album_title": "April Orchestra, Volume 28",
+      "artist": "",
+      "seed_release_year": "1978",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/28619c88-6fa1-4689-a478-71d308b7669c",
+      "discovery": {
+        "release_group_mbid": "12b08a90-67e3-4928-a718-91e96751616f",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T18:39:56.299283+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c14a82698d51dfd7d26fba72946c4dff69a5de851b55f352ce6af19eac11ef96",
+      "response_path": "releases/28619c88-6fa1-4689-a478-71d308b7669c.json",
+      "musicbrainz_title": "April Orchestra présente Florilège de la Musique Contemporaine Tchéchoslovaque, Vol. 28",
+      "musicbrainz_date": "1978",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "12b08a90-67e3-4928-a718-91e96751616f",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "29ad0ae2-60af-477f-8319-19ff70707ab1",
       "album_title": "PDX Soul",
       "artist": "",
@@ -1775,7 +1837,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "86b5da098fa818c4cda435cd68160969ccb3043e96ee7fb73231135d98cde3fe",
       "response_path": "releases/2cdfb0bc-a347-4996-a018-ffc3b401fc92.json",
       "musicbrainz_title": "The Finest in Jazz",
@@ -1850,6 +1912,66 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "2e55cfec-3593-46ec-847f-73459ff223ae",
+      "album_title": "Blue Note 50th Anniversary Collection, Volume 5: 1970-1989 Lighting the Fuse",
+      "artist": "",
+      "seed_release_year": "1989",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2e55cfec-3593-46ec-847f-73459ff223ae",
+      "discovery": {
+        "release_group_mbid": "ee2d5617-1080-4a67-a2f8-51ae3d0bc69e",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T18:39:56.299283+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0500a9eeeb44dce4a2384a1dc3072876ef04cf4290b29b2227e87ea6931d213d",
+      "response_path": "releases/2e55cfec-3593-46ec-847f-73459ff223ae.json",
+      "musicbrainz_title": "Blue Note 50th Anniversary Collection, Volume 5: 1970-1989 Lighting the Fuse",
+      "musicbrainz_date": "1989",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "ee2d5617-1080-4a67-a2f8-51ae3d0bc69e",
+      "media_count": 1,
+      "observed_track_count": 13,
+      "expected_track_count": 13
+    },
+    {
+      "release_mbid": "2ec0c249-34a8-4e65-a917-7badcdab1217",
+      "album_title": "Verve Today 98, Volume 2",
+      "artist": "",
+      "seed_release_year": "1998",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2ec0c249-34a8-4e65-a917-7badcdab1217",
+      "discovery": {
+        "release_group_mbid": "72d4c0dd-0e9d-3dde-a394-2bf86eb92b26",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T18:39:56.299283+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4365509e14e89bb831258ad0c0024d09639cce296a232cddbb592c9429fc1111",
+      "response_path": "releases/2ec0c249-34a8-4e65-a917-7badcdab1217.json",
+      "musicbrainz_title": "Verve Today 98, Volume 2",
+      "musicbrainz_date": "1998",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "72d4c0dd-0e9d-3dde-a394-2bf86eb92b26",
+      "media_count": 1,
+      "observed_track_count": 15,
+      "expected_track_count": 15
     },
     {
       "release_mbid": "2ff613be-39a1-4444-b10a-e62a0fc1b2de",
@@ -2277,6 +2399,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "392dce06-a643-4792-a1c5-6b7b86c4a09e",
+      "album_title": "WNUA 95.5: Smooth Jazz Sampler, Vol. 10",
+      "artist": "",
+      "seed_release_year": "1997-11-04",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/392dce06-a643-4792-a1c5-6b7b86c4a09e",
+      "discovery": {
+        "release_group_mbid": "494fba4a-fba1-4859-be56-e9f6d73805af",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T18:39:56.299283+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a3d7993f3c898e45a0d4804c258968c6dda23ba3d1cd3adcb1632d2707d7d68c",
+      "response_path": "releases/392dce06-a643-4792-a1c5-6b7b86c4a09e.json",
+      "musicbrainz_title": "WNUA 95.5: Smooth Jazz Sampler, Vol. 10",
+      "musicbrainz_date": "1997-11-04",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "494fba4a-fba1-4859-be56-e9f6d73805af",
+      "media_count": 1,
+      "observed_track_count": 15,
+      "expected_track_count": 15
+    },
+    {
       "release_mbid": "39d733bd-bc2b-4a7e-b2ad-6d806788e324",
       "album_title": "Back to Europe",
       "artist": "",
@@ -2444,7 +2596,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "375de112bf319f3ed8bc416a450a2b9133cb345ee246086d054f7e78e1000e9a",
       "response_path": "releases/3c196afa-348b-45ef-b9a1-133bdf2e4c76.json",
       "musicbrainz_title": "Festival",
@@ -2597,7 +2749,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e893ca8a89008574785357d89460b129eddb001cbc30387d373a5ef5bf7d1b60",
       "response_path": "releases/427c0a09-6b12-4362-8515-fccf49971636.json",
       "musicbrainz_title": "Double Vision",
@@ -2786,7 +2938,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ffd9525ebccca4a021e33ed85228b39a133105a32ac03144b9a405a468ccbc06",
       "response_path": "releases/47ffd53b-ca32-3c2a-b56f-f945b6766875.json",
       "musicbrainz_title": "Shades of Green",
@@ -3706,6 +3858,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "62402522-039e-43e1-b18a-df5fc8dd282f",
+      "album_title": "Jazz Dance Classics, Volume 1",
+      "artist": "",
+      "seed_release_year": "1993",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/62402522-039e-43e1-b18a-df5fc8dd282f",
+      "discovery": {
+        "release_group_mbid": "e07d2b2f-2cb5-40cb-b814-594ae11e20c6",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T18:39:56.299283+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "84f490f130dcd1489d89bfe5f4b5ea4f589a2d9cd5231bd9e9e4adf0d849934b",
+      "response_path": "releases/62402522-039e-43e1-b18a-df5fc8dd282f.json",
+      "musicbrainz_title": "Jazz Dance Classics, Volume 1",
+      "musicbrainz_date": "1993",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "e07d2b2f-2cb5-40cb-b814-594ae11e20c6",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "62825a7c-8e3c-4c81-81ec-ac3e13dc2c98",
       "album_title": "Chill Factor",
       "artist": "",
@@ -3889,6 +4071,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "663dce78-74f3-458b-b48c-373066714856",
+      "album_title": "Freedom Jazz France",
+      "artist": "",
+      "seed_release_year": "2013",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/663dce78-74f3-458b-b48c-373066714856",
+      "discovery": {
+        "release_group_mbid": "59d94c21-9758-466c-b876-7fcb8bcd8db8",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T18:39:56.299283+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b3e905de27c7376b9496ed716ee7d904a9ca767ac169d726afae412866998f1c",
+      "response_path": "releases/663dce78-74f3-458b-b48c-373066714856.json",
+      "musicbrainz_title": "Freedom Jazz France",
+      "musicbrainz_date": "2013",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "59d94c21-9758-466c-b876-7fcb8bcd8db8",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "6729913d-c3a1-4d4c-a543-2b0ceb8c9b8f",
       "album_title": "Coaxial",
       "artist": "",
@@ -3977,6 +4189,36 @@
       "media_count": 1,
       "observed_track_count": 7,
       "expected_track_count": 7
+    },
+    {
+      "release_mbid": "68de9a29-8646-49e9-b256-62dc9d59de11",
+      "album_title": "Cigar Classics, Volume 3: Cool Smokes",
+      "artist": "",
+      "seed_release_year": "1997",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/68de9a29-8646-49e9-b256-62dc9d59de11",
+      "discovery": {
+        "release_group_mbid": "320babf2-bbc3-4e45-a297-b4c344539178",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T18:39:56.299283+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5fb36b3ed8a1ecbd424e87eea9febb9529ab075da4c8cf97005d912308dcd97d",
+      "response_path": "releases/68de9a29-8646-49e9-b256-62dc9d59de11.json",
+      "musicbrainz_title": "Cigar Classics, Volume 3: Cool Smokes",
+      "musicbrainz_date": "1997",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "320babf2-bbc3-4e45-a297-b4c344539178",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
     },
     {
       "release_mbid": "6a3d8dfe-bc72-4010-861e-a3f51723a4b7",
@@ -4449,6 +4691,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "755f70db-233d-4561-bcfc-39f5619e7dcd",
+      "album_title": "Gilles Peterson Jazz Juice, Volume 5",
+      "artist": "",
+      "seed_release_year": "1987",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/755f70db-233d-4561-bcfc-39f5619e7dcd",
+      "discovery": {
+        "release_group_mbid": "3bc44d13-2bbe-37ee-953a-d11593350aac",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T18:39:56.299283+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b232d45646799af295c28a94f89a5189750cfc3b14883b51c63eb455c8254307",
+      "response_path": "releases/755f70db-233d-4561-bcfc-39f5619e7dcd.json",
+      "musicbrainz_title": "Gilles Peterson Jazz Juice, Volume 5",
+      "musicbrainz_date": "1987",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "3bc44d13-2bbe-37ee-953a-d11593350aac",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "7652c3b6-bd87-4f1a-bec7-ac588c9051a6",
       "album_title": "Change of Scenes",
       "artist": "",
@@ -4600,6 +4872,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "790fdfdf-185d-4057-9a70-9a5f294993b0",
+      "album_title": "Acid Jazz, Volume 2",
+      "artist": "",
+      "seed_release_year": "1991",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/790fdfdf-185d-4057-9a70-9a5f294993b0",
+      "discovery": {
+        "release_group_mbid": "7a6d855f-ef70-3cc9-83f6-f36485835f4e",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T18:39:56.299283+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5ce9a706501568771f5a140cc461e011cbd76cf56443d1f82ef95def8effe118",
+      "response_path": "releases/790fdfdf-185d-4057-9a70-9a5f294993b0.json",
+      "musicbrainz_title": "Acid Jazz, Volume 2",
+      "musicbrainz_date": "1991",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "7a6d855f-ef70-3cc9-83f6-f36485835f4e",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "79ba1f29-adf0-4792-b2de-f3897dfc1e02",
@@ -5293,7 +5595,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f97a7a087fcb6dcc32205c651d959615d4d3a2d46b5f0fc63f94e1516721f3f5",
       "response_path": "releases/904efc8f-f44b-4933-8766-8c35a4e6640a.json",
       "musicbrainz_title": "Carryin’ On",
@@ -5709,6 +6011,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "9adc841e-10ef-40a3-8955-199c072b311a",
+      "album_title": "Breezin’",
+      "artist": "",
+      "seed_release_year": "2001-09-03",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/9adc841e-10ef-40a3-8955-199c072b311a",
+      "discovery": {
+        "release_group_mbid": "cb20c989-d227-3cea-bb00-13cb976ddef0",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T18:39:56.299283+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "efd4bc130bf5edf62c3310315981e3146facb44a8c2d9e0b544a8e27d374ced8",
+      "response_path": "releases/9adc841e-10ef-40a3-8955-199c072b311a.json",
+      "musicbrainz_title": "Breezin’",
+      "musicbrainz_date": "2001-09-03",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "cb20c989-d227-3cea-bb00-13cb976ddef0",
+      "media_count": 2,
+      "observed_track_count": 34,
+      "expected_track_count": 34
+    },
+    {
       "release_mbid": "9d99c479-dce4-4694-a83c-e5e5512e5e07",
       "album_title": "The Best of Down to the Bone",
       "artist": "",
@@ -5756,7 +6088,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "056f54a120f9c5108e809e57d3507192f31616d5ff05955ba73a7f7cb106f4cb",
       "response_path": "releases/9df02f35-9e0d-4684-a0cb-1a28ee6a0567.json",
       "musicbrainz_title": "Out Louder",
@@ -5950,6 +6282,36 @@
       "expected_track_count": 35
     },
     {
+      "release_mbid": "a48fdb8b-633c-4a9a-ada0-73258e4babec",
+      "album_title": "Let’s Boogaloo! Volume 2",
+      "artist": "",
+      "seed_release_year": "2004-10-19",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a48fdb8b-633c-4a9a-ada0-73258e4babec",
+      "discovery": {
+        "release_group_mbid": "b565ecdb-fe47-3210-9bcc-7fe5ca2e38bd",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T18:39:56.299283+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "003e0accedf63fcc7828c9508fa1b580310068672778f25714cc6d272adfe731",
+      "response_path": "releases/a48fdb8b-633c-4a9a-ada0-73258e4babec.json",
+      "musicbrainz_title": "Let’s Boogaloo! Volume 2",
+      "musicbrainz_date": "2004-10-19",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "IT",
+      "release_group_mbid": "b565ecdb-fe47-3210-9bcc-7fe5ca2e38bd",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "a5331b3f-d7ab-4917-85a8-df2ef957ebb8",
       "album_title": "Collections",
       "artist": "",
@@ -5967,7 +6329,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9e17fcdf0fa9307bac3ee2517fb4f62ada147e8d868c7425c77585fae735d7b6",
       "response_path": "releases/a5331b3f-d7ab-4917-85a8-df2ef957ebb8.json",
       "musicbrainz_title": "Collections",
@@ -5997,7 +6359,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "8cf59b47c6aebddc6a895c8656072386edc896e5948317a6a56a33ecfd91ce04",
       "response_path": "releases/a70089d3-8d23-4895-ab97-758177fcce96.json",
       "musicbrainz_title": "Playin' Hooky",
@@ -6166,7 +6528,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d710301c78fc3a81ef46f6d53e00db24958b8f1d9ee27ab44a85ae69f6c0906f",
       "response_path": "releases/aa831334-ce56-46e0-ac2b-490e518823c1.json",
       "musicbrainz_title": "Timeagain",
@@ -7435,6 +7797,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "d1b03251-37c4-4cda-8172-cd29a18ff690",
+      "album_title": "Aangenaam... Jazz",
+      "artist": "",
+      "seed_release_year": "2010",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d1b03251-37c4-4cda-8172-cd29a18ff690",
+      "discovery": {
+        "release_group_mbid": "b37584af-7cfa-40ff-9c8d-045ed2a96221",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-24T18:39:56.299283+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "833c73a3d6314bba376c96f2e1f7853600cb4f157407d1e12c5d262210874391",
+      "response_path": "releases/d1b03251-37c4-4cda-8172-cd29a18ff690.json",
+      "musicbrainz_title": "Aangenaam... Jazz 2010",
+      "musicbrainz_date": "2010",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "NL",
+      "release_group_mbid": "b37584af-7cfa-40ff-9c8d-045ed2a96221",
+      "media_count": 2,
+      "observed_track_count": 24,
+      "expected_track_count": 24
+    },
+    {
       "release_mbid": "d2275fbd-c419-4170-9551-1692edd0095b",
       "album_title": "Repetitions (Letters to Krzysztof Komeda)",
       "artist": "",
@@ -7694,7 +8086,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "08cb58abe0eac0e09dd97d8e2f62f786c9d9063903009ba45e6277c68886970c",
       "response_path": "releases/dbb0cb94-7310-4394-b981-192857fa58a0.json",
       "musicbrainz_title": "Live at Montreux",
@@ -7724,7 +8116,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c022f72c5d5e3c75c210bb2a836feb2c19532a7be41f25186818c51f3f639965",
       "response_path": "releases/dd1eaa41-634b-472e-bc7c-f2876a5ea1ca.json",
       "musicbrainz_title": "Tales",
@@ -7940,7 +8332,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "889e05474c35e70e7a7948e3d14f7c2e476a359372a7703d4488d9221804b496",
       "response_path": "releases/e2c8c11c-2aa0-4fa9-9492-122540b35b21.json",
       "musicbrainz_title": "Earth Run",
@@ -8150,7 +8542,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ec15a123e13c4c2507a0fecf08212c150d2eadaf74ba08f5ce66c4fd19b230d4",
       "response_path": "releases/e7cfb12e-f7c2-49bd-8ec5-e339273b0f0e.json",
       "musicbrainz_title": "Friendship",
@@ -8270,7 +8662,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "26403a5db3b40d15b84390ae9ed4ed40a6cae8f09a0a8712f97f9c60cf43aa31",
       "response_path": "releases/ea62321e-c2d9-4f6a-bccc-b9a1451f05d5.json",
       "musicbrainz_title": "Closer",
@@ -8300,7 +8692,7 @@
         "discovered_at": "2026-12-24T18:20:33.440459+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f4e771d7ff9304db96395c6b76b57bf61498b4c60d81f0cc5a5675444fb21807",
       "response_path": "releases/eb548717-4fc1-4c22-a313-066ac31bbe8e.json",
       "musicbrainz_title": "Straight, No Chaser: The Many Faces of Quincy Jones...",
