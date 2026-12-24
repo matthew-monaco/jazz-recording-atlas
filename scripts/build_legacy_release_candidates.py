@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -176,12 +177,18 @@ def build(shards: list[Path], minimum_tracks: int = 3) -> dict[str, Any]:
             "chronology_status": "release_edition_only_requires_release_group_family_and_original_issue_verification",
         })
     candidates.sort(key=lambda x: (x["track_coverage_status"] != "unknown", x["missing_requirement_count"], -x["completion_percent"], x["title"].casefold(), x["id"]))
+    family_keys = {
+        (re.sub(r"\\s+", " ", unicodedata.normalize("NFKC", item["title"]).casefold()).strip(),
+         re.sub(r"\\s+", " ", unicodedata.normalize("NFKC", item["artist"]).casefold()).strip())
+        for item in candidates
+    }
     return {
         "schema_version": 1,
         "source": "archive/catalog-pre-pilot/recordings-*.json",
         "candidate_count": len(candidates),
+        "provisional_exact_title_artist_family_count": len(family_keys),
         "minimum_observed_recordings_per_release": minimum_tracks,
-        "scope_note": "Provisional release editions. They are not verified album release groups; no expected total track count is inferred. Internal gaps in observed disc/track numbering are flagged. No composer, lyricist, personnel, or biography data is inferred beyond the recording-level evidence present in the archive.",
+        "scope_note": "Provisional release editions. Exact normalized title+artist buckets indicate possible album families only and are not verified MusicBrainz release groups; no expected total track count is inferred. Internal gaps in observed disc/track numbering are flagged. No composer, lyricist, personnel, or biography data is inferred beyond the recording-level evidence present in the archive.",
         "candidates": candidates,
     }
 
