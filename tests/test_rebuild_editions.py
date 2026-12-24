@@ -48,6 +48,26 @@ class EditionHistoryTests(unittest.TestCase):
         self.assertEqual(result["qualifying_release_count"],1)
         self.assertEqual(result["bonus_track_candidates"],[])
 
+    def test_curated_edition_keeps_short_spoken_introduction_with_separate_artist_credit(self):
+        originals=[{"recording_mbid":"one","title":"Part 1: Acknowledgement"},
+                   {"recording_mbid":"two","title":"Part 2: Resolution"}]
+        intro=track("intro","Introduction by André Francis",3,artist_name="André Francis")
+        intro["recording"]["length"]=74000
+        release={"id":"deluxe","title":"A Love Supreme Deluxe Edition","date":"2002-10-29",
+                 "artist-credit":artist_credit("John Coltrane"),
+                 "media":[{"tracks":[track("one","Part 1: Acknowledgement",1,artist_name="John Coltrane"),
+                     track("two","Part 2: Resolution",2,artist_name="John Coltrane"),intro]}]}
+        class Deluxe:
+            def get(self,path,params):
+                return {"release-count":1,"releases":[release]}
+        result=discover_release_history(Deluxe(),"group","original",originals,"1965-01-01",
+                                        "A Love Supreme","John Coltrane",["deluxe"])
+        self.assertEqual(len(result["bonus_track_candidates"]),1)
+        bonus=result["bonus_track_candidates"][0]
+        self.assertEqual(bonus["recording_mbid"],"intro")
+        self.assertEqual(bonus["variant"],"spoken introduction")
+        self.assertEqual(bonus["artist"],"André Francis")
+
     def test_curated_edition_is_fetched_when_missing_from_release_group_browse(self):
         titles=["So What","Freddie Freeloader","Blue in Green","All Blues","Flamenco Sketches"]
         originals=[{"recording_mbid":f"original-{i}","title":title} for i,title in enumerate(titles)]
