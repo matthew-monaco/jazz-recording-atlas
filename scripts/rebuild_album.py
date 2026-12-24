@@ -735,12 +735,13 @@ def spotify_search_items(query: str, search_type: str, token: str,
             {"q": query, "type": search_type, "limit": 50, "offset": offset})
         result = payload.get(result_key, {}) or {}
         page = result.get("items", []) or []
+        has_next = bool(result.get("next"))
         items.extend(page)
         if result.get("total") is not None:
             total = int(result["total"])
         offset += len(page)
-        has_next = bool(result.get("next"))
         if not page:
+            truncated = has_next or (total is not None and offset < total)
             break
         if total is not None and offset >= total:
             break
