@@ -55,6 +55,33 @@ def load_seeds(manifest_dir: Path) -> list[dict]:
                 "source_page": album.get("source_page"),
             })
             entry["source_batches"].append(path.name)
+    discovery_path = manifest_dir.parent / "musicbrainz-catalog" / "discovery-queue.json"
+    if discovery_path.exists():
+        try:
+            discovery = json.loads(discovery_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise RuntimeError(f"Cannot read discovery queue {discovery_path}: {exc}") from exc
+        for candidate in discovery.get("candidates", []):
+            mbid = str(candidate.get("release_mbid") or "").lower()
+            if not MBID_RE.fullmatch(mbid):
+                continue
+            seeds.setdefault(mbid, {
+                "release_mbid": mbid,
+                "album_title": candidate.get("title"),
+                "artist": candidate.get("artist"),
+                "seed_release_year": candidate.get("first_release_date"),
+                "source_batches": ["automated-musicbrainz-discovery"],
+                "seed_track_titles": [],
+                "original_release_assertion": None,
+                "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+                "source_page": f"https://musicbrainz.org/release/{mbid}",
+                "discovery": {
+                    "release_group_mbid": candidate.get("release_group_mbid"),
+                    "discovery_query": candidate.get("discovery_query"),
+                    "discovered_at": candidate.get("discovered_at"),
+                    "candidate_status": "unreviewed",
+                },
+            })
     return [seeds[key] for key in sorted(seeds)]
 
 
@@ -160,7 +187,7 @@ def run(manifest_dir: Path, output_dir: Path, limit: int = 0, request_interval: 
         "dataset": "musicbrainz-curated-release-api-snapshot",
         "fetched_at": datetime.now(timezone.utc).isoformat(),
         "source": "MusicBrainz Web Service v2",
-        "request_includes": INCLUDES.split(","),
+        "request_includes": INCLUDES.split(),
         "seed_manifest_directory": str(manifest_dir),
         "seed_release_count": len(seeds),
         "fetched_count": fetched,
