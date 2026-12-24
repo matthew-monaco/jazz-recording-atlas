@@ -1205,6 +1205,7 @@ def apply_credit_overrides(album, report):
     composer_replace_overrides={norm(title):value for title,value in (album.get("composer_replace_overrides") or {}).items()}
     personnel_instrument_overrides={norm(title):value for title,value in (album.get("personnel_instrument_overrides") or {}).items()}
     non_composition_overrides={norm(title):value for title,value in (album.get("non_composition_overrides") or {}).items()}
+    composer_note_overrides={norm(title):value for title,value in (album.get("composer_note_overrides") or {}).items()}
     live_personnel_source=album.get("live_personnel_source") or "Curated live ensemble credits"
     live_personnel_url=album.get("live_personnel_source_url")
     personnel_source=album.get("personnel_source") or "Curated session personnel credits"
@@ -1219,6 +1220,8 @@ def apply_credit_overrides(album, report):
         if key in composer_replace_overrides:
             track["composer"]=[]
             add_people(track,"composer",composer_replace_overrides[key],"Curated composer credits",album.get("composer_source_url"))
+        if key in composer_note_overrides:
+            track["composer_note"]=str(composer_note_overrides[key])
         add_people(track,"personnel",personnel_overrides.get(key),personnel_source,personnel_url)
         add_people(track,"composer",composer_overrides.get(key), "Curated composer credits", album.get("composer_source_url"))
         add_people(track,"lyricist",lyricist_overrides.get(key), "Curated lyricist credits", album.get("lyricist_source_url"))
@@ -1226,6 +1229,10 @@ def apply_credit_overrides(album, report):
             instruments=personnel_instrument_overrides.get(key,{}).get(norm(person.get("name","")))
             if instruments:
                 person["instruments"]=list(instruments)
+                missing[:] = [item for item in missing if not (
+                    norm(item.get("track","")) == norm(track.get("title",""))
+                    and item.get("field") in {"personnel","personnel_instrument"}
+                )]
         if key in non_composition_overrides:
             track["composer"]=[]
             track["composer_status"]="not_a_composition"
