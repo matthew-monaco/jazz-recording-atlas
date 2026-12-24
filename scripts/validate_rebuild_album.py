@@ -30,7 +30,9 @@ def validate(report):
                 and t.get("personnel_status")=="not_separately_credited"
                 and (variant in {"alternate take","undubbed version","breakdown","false start"}
                      or variant.startswith(("take ","vocal overdub"))))
-            if not value and not explicitly_uncredited:
+            explicitly_not_composed=(field=="composer" and variant=="spoken introduction"
+                and t.get("composer_status")=="not_a_composition" and bool(t.get("composer_note")))
+            if not value and not explicitly_uncredited and not explicitly_not_composed:
                 errors.append(f"Track {i} ({t.get('title')}): missing {field}.")
         if require_recording_date and (not t.get("recording_date") or t.get("recording_date")=="not found yet"):
             errors.append(f"Track {i} ({t.get('title')}): missing recording_date.")
