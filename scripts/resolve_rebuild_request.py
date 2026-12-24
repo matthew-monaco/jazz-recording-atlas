@@ -55,6 +55,18 @@ def resolve_request(queue, state, dispatch=None, event_name="push", inputs=None,
     else:
         album_id, publish, auto = next_pending_album(queue, state), True, True
     if not album_id: return {"album_id":"", "publish_to_site":publish, "auto_advance":False, "skip":True}
+    # Push/scheduled events can wait in GitHub's concurrency queue while an
+    # earlier run advances the durable dispatch. Re-check state at execution
+    # time so a stale dispatch cannot re-run an already completed or failed
+    # album. Explicit workflow_dispatch remains the deliberate manual retry
+    # path; retry_queue entries also remain eligible.
+    if event_name != "workflow_dispatch":
+        completed = set(state.get("completed", []) or [])
+        failed = set(state.get("failed", []) or [])
+        retry = set(state.get("retry_queue", []) or [])
+        if album_id in completed or (album_id in failed and album_id not in retry):
+            album_id = next_pending_album(queue, state)
+    if not album_id: return {"album_id":"", "publish_to_site":publish, "auto_advance":False, "skip":True}
     if album_id not in ids: raise ValueError(f"Album id {album_id!r} is not in data/rebuild/queue.json")
     album = next(a for a in queue.get("albums", []) if a.get("id") == album_id)
     if not album_is_configured(album):
