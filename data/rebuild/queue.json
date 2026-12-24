@@ -734,8 +734,23 @@
       "id": "duke-ellington-never-no-lament",
       "title": "Never No Lament",
       "artist": "Duke Ellington",
-      "queue_status": "candidate_pending_musicbrainz_resolution",
-      "notes": "Approved next-batch candidate (Penguin 1001 Jazz Albums guide reference). Before activation, verify the exact MusicBrainz release group, chosen original/defining release, original-program track count, and edition scope. Do not infer or fabricate identifiers or track counts."
+      "queue_status": "configured",
+      "notes": "Configured to the official US 3-CD RCA Bluebird edition, barcode 828765085724. MusicBrainz release group identifies the programme as 25 + 24 + 26 tracks (75 total). Edition annotation describes the Blanton-Webster sessions box as including alternate takes. Treat the 75-track set as the selected collection scope; do not collapse the alternate takes into a single original-LP programme.",
+      "musicbrainz_release_group_id": "7f11a8e0-84d5-354a-867f-925573840966",
+      "musicbrainz_release_id": "c059861d-381c-4f7c-ad30-360b1d62555d",
+      "expected_original_tracks": 75,
+      "expected_total_tracks": 75,
+      "original_release": {
+        "country": "US",
+        "release_year": 2003,
+        "label": "Bluebird / RCA",
+        "catalog_number": "82876-50857-2",
+        "format": "3×CD"
+      },
+      "source_urls": [
+        "https://musicbrainz.org/release-group/7f11a8e0-84d5-354a-867f-925573840966",
+        "https://musicbrainz.org/release/c059861d-381c-4f7c-ad30-360b1d62555d"
+      ]
     },
     {
       "id": "count-basie-original-american-decca-recordings",
