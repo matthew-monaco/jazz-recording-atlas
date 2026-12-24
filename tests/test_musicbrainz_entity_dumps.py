@@ -14,4 +14,16 @@ class EntityDumpTests(unittest.TestCase):
    row=con.execute("select relationship_type,target_type,target_mbid,direction from mb_relationship where source_type='work'").fetchone()
    self.assertEqual(row,("composer","artist","artist-1","backward"))
    con.close()
-if __name__=="__main__":unittest.main()
+
+ def test_new_snapshot_replaces_old_entities_instead_of_accumulating_stale_rows(self):
+  with tempfile.TemporaryDirectory() as d:
+   p=Path(d); first=p/"first.jsonl"; second=p/"second.jsonl"; db=p/"stage.sqlite"
+   first.write_text(json.dumps({"id":"artist-old","name":"Old"})+"\\n")
+   second.write_text(json.dumps({"id":"artist-new","name":"New"})+"\\n")
+   ingest([("artist",first)],db)
+   ingest([("artist",second)],db)
+   con=sqlite3.connect(db)
+   ids=[r[0] for r in con.execute("select mbid from mb_entity order by mbid")]
+   con.close()
+   self.assertEqual(ids,["artist-new"])
+\nif __name__=="__main__":unittest.main()
