@@ -45,6 +45,14 @@ class PublishedCatalogTests(unittest.TestCase):
                                 self.assertTrue(person.get("instruments"), (recording["title"], person["name"]))
         self.assertEqual(len(spotify_ids), len(set(spotify_ids)))
 
+    def test_amazing_bud_powell_uses_original_1952_eight_track_lp(self):
+        album = next(x for x in self.catalog["albums"] if x["id"] == "bud-powell-amazing-bud-powell")
+        self.assertEqual(album["title"], "The Amazing Bud Powell")
+        self.assertEqual(album["originalReleaseYear"], "1952")
+        self.assertEqual(album["originalTrackCount"], 8)
+        self.assertEqual(len(album["tracklist"]), 8)
+        self.assertTrue(all(not x["isBonus"] for x in album["tracklist"]))
+
     def test_birth_of_the_cool_uses_1957_original_programme_and_later_bonus_tracks(self):
         album = next(x for x in self.catalog["albums"] if x["id"] == "miles-davis-birth-of-the-cool")
         self.assertEqual(album["title"], "Birth of the Cool")
