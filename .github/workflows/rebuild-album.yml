@@ -19,8 +19,10 @@ on:
         type: boolean
         default: true
 
-  schedule:
-    - cron: "*/5 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - "data/rebuild/start.json"
 
 permissions:
   contents: write
