@@ -164,6 +164,27 @@ class RebuildAlbumTests(unittest.TestCase):
         self.assertTrue(all(call[1]["limit"]==100 for call in mb.calls))
         self.assertTrue(all("release-events" in call[1]["inc"] for call in mb.calls))
 
+    def test_musicbrainz_release_search_pages_beyond_first_hundred_results(self):
+        class PagedMusicBrainz(MusicBrainz):
+            def __init__(self):
+                super().__init__(pause=0)
+                self.calls=[]
+            def get(self,path,params=None):
+                self.calls.append(params)
+                if params.get("offset",0)==0:
+                    rows=[{"id":f"reissue-{i}","title":"Blue Train","date":"1997","country":"US",
+                           "artist-credit":[{"name":"John Coltrane"}]} for i in range(100)]
+                else:
+                    rows=[{"id":"original","title":"Blue Train","date":"1957","country":"US",
+                           "artist-credit":[{"name":"John Coltrane"}]}]
+                return {"count":101,"releases":rows}
+        mb=PagedMusicBrainz()
+        selected=mb.find_release("Blue Train","John Coltrane",
+            {"original_release":{"release_year":1957,"country":"US"}})
+        self.assertEqual(selected["id"],"original")
+        self.assertTrue(any(call.get("offset")==100 for call in mb.calls))
+        self.assertTrue(all(call.get("limit")==100 for call in mb.calls))
+
     def test_musicbrainz_release_search_refuses_equal_edition_candidates(self):
         class FakeMusicBrainz(MusicBrainz):
             def __init__(self):
