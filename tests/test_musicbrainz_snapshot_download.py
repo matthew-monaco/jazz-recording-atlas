@@ -1,4 +1,5 @@
 import hashlib
+import io
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,6 +9,25 @@ from scripts import download_musicbrainz_snapshots as downloader
 
 
 class MusicBrainzSnapshotDownloaderTests(unittest.TestCase):
+    def test_discovers_latest_json_and_canonical_snapshots_from_official_indexes(self):
+        responses = [
+            io.BytesIO(b"20261223-001001\\n"),
+            io.BytesIO(
+                b'<a href="musicbrainz-canonical-dump-20261217-080002/">'
+                b'<a href="musicbrainz-canonical-dump-20261217-080003/">'
+            ),
+        ]
+        with patch.object(downloader, "urlopen", side_effect=responses):
+            self.assertEqual(
+                downloader.discover_latest_snapshots(),
+                ("20261223-001001", "20261217-080003"),
+            )
+
+    def test_rejects_invalid_json_latest_snapshot_label(self):
+        with patch.object(downloader, "urlopen", return_value=io.BytesIO(b"not-a-snapshot")):
+            with self.assertRaisesRegex(RuntimeError, "invalid snapshot label"):
+                downloader.discover_latest_snapshots()
+
     def test_sha256_verification_accepts_matching_file(self):
         payload = b"snapshot bytes"
         with tempfile.TemporaryDirectory() as directory:
