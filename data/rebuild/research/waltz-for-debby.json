@@ -48,7 +48,13 @@
         "source_url": "https://open.spotify.com/track/1FSf2JmNY7qCq5GK8ZB67w",
         "source_locator": "Spotify artist track listing links Bill Evans Trio, Milestones; matches OJC Remaster album track 6 and 6:32 duration."
       }
-    ]
+    ],
+    "lyricist_status_source_url": "https://www.qobuz.com/us-en/album/waltz-for-debby-bill-evans-trio/0002521862102",
+    "lyricist_status_overrides": {
+      "Waltz for Debby": "instrumental",
+      "Detour Ahead": "instrumental",
+      "Milestones": "instrumental"
+    }
   },
   "musicbrainz_release_id": "71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
   "original_release": {
@@ -458,7 +464,8 @@
         ],
         "candidate_count": 0,
         "note": "No Spotify candidate passed strict recording identity checks."
-      }
+      },
+      "lyricist_status": "credited"
     },
     {
       "title": "Waltz for Debby",
@@ -677,6 +684,12 @@
           "source": "Spotify track page",
           "url": "https://open.spotify.com/track/49H4LDNFE5BU7ZMIg8UsZy",
           "locator": "Spotify artist track listing links this exact Bill Evans Trio title, Waltz for Debby (Take 2) - Live; matches OJC Remaster album track 2 and 7:00 duration."
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/waltz-for-debby-bill-evans-trio/0002521862102",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
       "personnel_status": "credited",
@@ -706,7 +719,8 @@
         ],
         "candidate_count": 0,
         "note": "No Spotify candidate passed strict recording identity checks."
-      }
+      },
+      "lyricist_status": "instrumental"
     },
     {
       "title": "Detour Ahead",
@@ -943,6 +957,12 @@
           "source": "Spotify track page",
           "url": "https://open.spotify.com/track/5nDOHSm7jxDU1U9kFKVruH",
           "locator": "Spotify artist track listing links this exact Bill Evans Trio title, Detour Ahead (take 2); matches OJC Remaster album track 3 and 7:36 duration."
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/waltz-for-debby-bill-evans-trio/0002521862102",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
       "personnel_status": "credited",
@@ -972,7 +992,8 @@
         ],
         "candidate_count": 0,
         "note": "No Spotify candidate passed strict recording identity checks."
-      }
+      },
+      "lyricist_status": "instrumental"
     },
     {
       "title": "My Romance",
@@ -1242,7 +1263,8 @@
         ],
         "candidate_count": 0,
         "note": "No Spotify candidate passed strict recording identity checks."
-      }
+      },
+      "lyricist_status": "credited"
     },
     {
       "title": "Some Other Time",
@@ -1630,7 +1652,8 @@
         ],
         "candidate_count": 0,
         "note": "No Spotify candidate passed strict recording identity checks."
-      }
+      },
+      "lyricist_status": "credited"
     },
     {
       "title": "Milestones",
@@ -1984,6 +2007,12 @@
           "source": "Spotify track page",
           "url": "https://open.spotify.com/track/1FSf2JmNY7qCq5GK8ZB67w",
           "locator": "Spotify artist track listing links Bill Evans Trio, Milestones; matches OJC Remaster album track 6 and 6:32 duration."
+        },
+        {
+          "field": "lyricist_status",
+          "source": "Curated track-content review",
+          "url": "https://www.qobuz.com/us-en/album/waltz-for-debby-bill-evans-trio/0002521862102",
+          "locator": "Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
         }
       ],
       "personnel_status": "credited",
@@ -2014,7 +2043,8 @@
         ],
         "candidate_count": 0,
         "note": "No Spotify candidate passed strict recording identity checks."
-      }
+      },
+      "lyricist_status": "instrumental"
     }
   ],
   "attempts": [
@@ -2246,6 +2276,14 @@
       "url": "https://open.spotify.com/track/1FSf2JmNY7qCq5GK8ZB67w",
       "note": "Spotify artist track listing links Bill Evans Trio, Milestones; matches OJC Remaster album track 6 and 6:32 duration.",
       "checked_at": "2026-12-24T03:45:18.195976+00:00"
+    },
+    {
+      "source": "Spotify matching",
+      "field": "spotify_track_id",
+      "outcome": "not searched because Spotify identifiers are optional",
+      "url": null,
+      "note": "Existing Spotify IDs are retained; no new Spotify lookups were made.",
+      "checked_at": "2026-12-24T05:50:43.561599+00:00"
     }
   ],
   "missing": [],
