@@ -40,6 +40,16 @@ class ValidateUncreditedAlternatePersonnelTests(unittest.TestCase):
     def test_explicitly_uncredited_alternate_take_can_pass(self):
         self.assertEqual(validate(sample_report(sample_track())), [])
 
+    def test_spoken_introduction_can_explicitly_have_no_composer(self):
+        track=sample_track(
+            title="Introduction by André Francis",variant="spoken introduction",
+            composer=[],composer_status="not_a_composition",
+            composer_note="Spoken introduction, not a musical composition; no composer is assigned.",
+            personnel=[{"name":"André Francis","instruments":["spoken introduction"]}],
+            personnel_status=None,personnel_note=None,
+        )
+        self.assertEqual(validate(sample_report(track)),[])
+
     def test_missing_personnel_without_explicit_status_still_fails(self):
         track = sample_track()
         track.pop("personnel_status")
