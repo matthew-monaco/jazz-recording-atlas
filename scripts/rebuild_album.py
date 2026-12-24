@@ -1558,7 +1558,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
         # can return Spotify IDs even while Spotify's own API is quota-limited.
         # Their IDs are accepted only after the adapter verifies title, artist,
         # ISRC (when present), and duration; MBID-only links remain review leads.
-        unresolved_external = [t for t in report["tracks"] if not t.get("spotify_track_id")]
+        unresolved_external = [t for t in report["tracks"] if not t.get("spotify_track_id") and t.get("title") and t.get("artist") and t.get("duration_ms") is not None]
         if unresolved_external:
             try:
                 from scripts.spotify_external_match import external_spotify_candidates
@@ -1597,7 +1597,7 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
         # separate metadata surface and may still return verifiable track objects.
         # It uses the same strict identity rules and never accepts an ambiguous
         # candidate or a candidate whose exposed ISRC conflicts with MusicBrainz.
-        unresolved_public = [t for t in report["tracks"] if not t.get("spotify_track_id")]
+        unresolved_public = [t for t in report["tracks"] if not t.get("spotify_track_id") and t.get("title") and t.get("artist") and t.get("duration_ms") is not None]
         if unresolved_public:
             try:
                 from scripts.spotify_public_match import (
