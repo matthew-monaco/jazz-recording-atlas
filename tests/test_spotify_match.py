@@ -115,6 +115,24 @@ class SpotifyMatchingTests(unittest.TestCase):
         self.assertEqual(result["status"], "matched")
         self.assertIn("Exact MusicBrainz ISRC", result["notes"])
 
+    def test_default_matcher_searches_rvg_suffix_normalized_title(self):
+        row = {
+            "id": "rvg", "canonical_title": "Totem Pole - Rudy Van Gelder Edition / Remastered 1999",
+            "duration_ms": 614946, "artist_names": "Lee Morgan", "isrcs": "",
+        }
+        candidate = {
+            "id": "spotify-rvg", "name": "Totem Pole", "duration_ms": 622000,
+            "artists": [{"name": "Lee Morgan"}], "external_ids": {},
+        }
+        response = Mock()
+        response.json.return_value = {"tracks": {"items": [candidate]}}
+        with patch("scripts.spotify_match.spotify_get", return_value=response) as get:
+            with patch("scripts.spotify_match.time.sleep"):
+                result = match_one(Mock(), {}, row, pause=0)
+        self.assertEqual(get.call_args.args[3]["q"],
+                         'track:"Totem Pole - Rudy Van Gelder Edition / Remastered 1999" artist:"Lee Morgan"')
+        self.assertEqual(result["status"], "matched")
+
     def test_isrc_search_falls_back_to_title_artist(self):
         row = {
             "id": "r2", "canonical_title": "Blue Train", "duration_ms": 640000,
@@ -135,7 +153,7 @@ class SpotifyMatchingTests(unittest.TestCase):
         self.assertEqual(get.call_count, 2)
         self.assertEqual(get.call_args.args[3]["q"], 'track:"Blue Train" artist:"John Coltrane"')
         self.assertEqual(result["status"], "needs_review")
-        self.assertIn("Title/artist/duration score", result["notes"])
+        self.assertIn("did not expose a matching ISRC", result["notes"])
 
 
     def test_old_title_only_misses_are_retried_when_musicbrainz_adds_isrc(self):
