@@ -1957,7 +1957,12 @@
       "checked_at": "2026-12-24T01:04:29.249238+00:00"
     }
   ],
-  "missing": [],
+  "missing": [
+    {
+      "field": "research_stage",
+      "reason": "MusicBrainz request failed: https://musicbrainz.org/ws/2/release/f2e6c9fa-32ac-4981-add6-fd219e816a9a: 400 Client Error: Bad Request for url: https://musicbrainz.org/ws/2/release/f2e6c9fa-32ac-4981-add6-fd219e816a9a?inc=recordings%2Bartist-credits%2Blabels%2Brelease-events%2Brelease-groups%2Burl-rels%2Brelease-group-level-rels%2Brecording-level-rels%2Bwork-rels%2Bwork-level-rels%2Bartist-rels%2Bisrcs&fmt=json"
+    }
+  ],
   "sources": {
     "musicbrainz_release": "f2e6c9fa-32ac-4981-add6-fd219e816a9a"
   },
@@ -2060,5 +2065,7 @@
   },
   "google_leads": [],
   "publication_ready": true,
-  "research_finished": "2026-12-24T01:20:10.923113+00:00"
+  "research_finished": "2026-12-24T01:20:10.923113+00:00",
+  "last_error": "MusicBrainz request failed: https://musicbrainz.org/ws/2/release/f2e6c9fa-32ac-4981-add6-fd219e816a9a: 400 Client Error: Bad Request for url: https://musicbrainz.org/ws/2/release/f2e6c9fa-32ac-4981-add6-fd219e816a9a?inc=recordings%2Bartist-credits%2Blabels%2Brelease-events%2Brelease-groups%2Burl-rels%2Brelease-group-level-rels%2Brecording-level-rels%2Bwork-rels%2Bwork-level-rels%2Bartist-rels%2Bisrcs&fmt=json",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/jazz-recording-atlas/jazz-recording-atlas/scripts/rebuild_album.py\", line 1566, in main\n    report=research_album(album,cache.setdefault(\"people\",{}),checkpoint=checkpoint)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/jazz-recording-atlas/jazz-recording-atlas/scripts/rebuild_album.py\", line 1175, in research_album\n    release = mb.release(searched[\"id\"])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/jazz-recording-atlas/jazz-recording-atlas/scripts/rebuild_album.py\", line 363, in release\n    return self.get(f\"/release/{mbid}\", {\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/jazz-recording-atlas/jazz-recording-atlas/scripts/rebuild_album.py\", line 244, in get\n    raise RuntimeError(f\"MusicBrainz request failed: {url}: {last_error}\")\nRuntimeError: MusicBrainz request failed: https://musicbrainz.org/ws/2/release/f2e6c9fa-32ac-4981-add6-fd219e816a9a: 400 Client Error: Bad Request for url: https://musicbrainz.org/ws/2/release/f2e6c9fa-32ac-4981-add6-fd219e816a9a?inc=recordings%2Bartist-credits%2Blabels%2Brelease-events%2Brelease-groups%2Burl-rels%2Brelease-group-level-rels%2Brecording-level-rels%2Bwork-rels%2Bwork-level-rels%2Bartist-rels%2Bisrcs&fmt=json\n"
 }
