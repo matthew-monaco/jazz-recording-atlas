@@ -35,3 +35,24 @@ The cache is a performance optimization, not a source of truth. Keep each work d
 The final review artifact is now `album-families-review.jsonl`: one JSON object per exact MusicBrainz release-group ID. Each family contains its release editions, with the original disc and track structures retained inside each edition. A release without a release-group ID remains a singleton family keyed by its release MBID. Title/artist similarity is not used to merge families.
 
 The optional PostgreSQL parity audit remains at the release-edition level, before family assembly, so each edition can be reconciled independently. The family output then nests those audited edition records. A canonical representative release is exposed only as a candidate when all editions agree on one candidate ID; it is never used to replace edition IDs or collapse tracklists.
+
+## Preflight before a full snapshot run
+
+Before starting the expensive index and relationship imports, run the input validator against the exact files you intend to ingest:
+
+    python scripts/validate_musicbrainz_dump_inputs.py \
+      --snapshot-label musicbrainz-2026-12-24 \
+      --canonical-metadata /data/canonical_musicbrainz_data.csv.zst \
+      --canonical-release-map /data/canonical_release_redirect.csv.zst \
+      --canonical-recording-map /data/canonical_recording_redirect.csv.zst \
+      --release-jsonl /data/mbdump/release \
+      --entity-input release-group=/data/mbdump/release-group \
+      --entity-input work=/data/mbdump/work \
+      --entity-input artist=/data/mbdump/artist \
+      --entity-input instrument=/data/mbdump/instrument \
+      --entity-input label=/data/mbdump/label \
+      --postgres-release-csv /data/musicbrainz-release-export.csv \
+      --postgres-track-csv /data/musicbrainz-release-track-export.csv \
+      --report data/staging/musicbrainz-preflight.json
+
+The validator checks file presence/non-emptiness, required CSV headers, duplicate or missing entity types, JSONL samples, full compressed-stream readability, and SHA-256 fingerprints. It records row counts and input provenance in a preflight report. It does not claim to prove that independently downloaded files share one upstream snapshot; retain the upstream download timestamps/metadata alongside the report. Run the orchestrator only after preflight reports `ready_for_ingestion`.
