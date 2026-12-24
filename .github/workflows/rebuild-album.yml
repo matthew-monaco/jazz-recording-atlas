@@ -63,6 +63,9 @@ jobs:
           python -m unittest discover -s tests -p 'test_export_rebuild_catalog.py' -v
           python -m unittest discover -s tests -p 'test_research_checkpoint.py' -v
           python -m unittest discover -s tests -p 'test_research_resume_integration.py' -v
+          python -m unittest discover -s tests -p 'test_spotify_album_embed_match.py' -v
+          python -m unittest discover -s tests -p 'test_spotify_public_match.py' -v
+          python -m unittest discover -s tests -p 'test_spotify_external_match.py' -v
       - name: Research one album from MusicBrainz
         if: steps.request.outputs.skip != 'true'
         env:
@@ -70,6 +73,8 @@ jobs:
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SONOVAULT_API_KEY: ${{ secrets.SONOVAULT_API_KEY }}
+          MUSICFETCH_API_KEY: ${{ secrets.MUSICFETCH_API_KEY }}
         timeout-minutes: 18
         run: python -u scripts/rebuild_album.py --album-id "$ALBUM_ID"
       - name: Enforce complete album publication requirements

@@ -134,24 +134,33 @@ def public_search_candidates(session: requests.Session, track: dict[str, Any],
                              pause: float = 0.0) -> tuple[list[dict[str, Any]], list[str], bool]:
     """Run shared ISRC/title/artist tiers and aggregate candidate IDs across pages."""
     found, queries = {}, []
-    for tier, query in spotify_search_query_tiers(track):
+    # Cap public search at five targeted queries per recording.
+    for tier, query in spotify_search_query_tiers(track)[:5]:
         url = SEARCH_URL + quote(query, safe="")
         response = None
-        for attempt in range(3):
-            response = session.get(url, timeout=35)
+        for attempt in range(2):
+            try:
+                response = session.get(url, timeout=15)
+            except requests.RequestException:
+                if attempt == 0:
+                    time.sleep(1)
+                    continue
+                raise
+            if response.status_code == 403 or response.status_code in (500, 502, 503, 504):
+                if attempt == 0:
+                    time.sleep(1)
+                    continue
+                response.raise_for_status()
             if response.status_code == 429:
-                delay = retry_after_seconds(response.headers.get("Retry-After"), 2 ** attempt)
-                if delay > 120 or attempt == 2:
-                    raise PublicSearchDeferred(f"Spotify public search rate-limited; retry after {delay:g}s.")
-                time.sleep(delay)
-                continue
-            if response.status_code in (500, 502, 503, 504) and attempt < 2:
-                time.sleep(min(30, 2 ** attempt))
-                continue
+                delay = retry_after_seconds(response.headers.get("Retry-After"), 2)
+                if attempt == 0 and delay <= 4:
+                    time.sleep(delay)
+                    continue
+                raise PublicSearchDeferred(f"Spotify public search rate-limited; retry-after={delay:g}s; moving to independent providers.")
             response.raise_for_status()
             break
-        if response is None or response.status_code == 429:
-            raise PublicSearchDeferred("Spotify public search exhausted bounded retries.")
+        if response is None:
+            raise PublicSearchDeferred("Spotify public search request did not return a response.")
         candidates = parse_candidates(response.text)
         queries.append(tier + ":" + query)
         if len(candidates) >= 50:
