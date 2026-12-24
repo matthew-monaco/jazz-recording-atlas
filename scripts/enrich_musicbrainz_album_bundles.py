@@ -186,7 +186,7 @@ def enrich(album_db,canonical_db,album,instruments=None):
       "source_file":w["source_file"],"source_sha256":w["source_sha256"]})
    track["work_candidates"]=work_candidates
    track["work_link_status"]="linked" if work_candidates else "no_work_link_found_in_staged_entities"
-   track["personnel_relationship_status"]="direct_recording_relationships_found" if (embedded_personnel or personnel) else "no_direct_recording_personnel_relationship_found"
+   track["personnel_relationship_status"]="direct_recording_relationships_found" if personnel_claims else "no_direct_recording_personnel_relationship_found"
  return album
 
 def run(albums:Path,entity_db:Path,output:Path,canonical_index:Path|None=None):
