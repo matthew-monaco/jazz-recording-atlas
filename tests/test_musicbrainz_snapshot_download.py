@@ -54,12 +54,12 @@ class MusicBrainzSnapshotDownloaderTests(unittest.TestCase):
             destination = root / "release.jsonl"
 
             def extract(command, *, check, stdout):
-                stdout.write(b'{"id":"fixture"}\\n')
+                stdout.write(b'{"id":"fixture"}\n')
 
             with patch.object(downloader.subprocess, "run", side_effect=extract) as run:
                 downloader.extract_json(archive, "mbdump/release", destination, "a" * 64)
             run.assert_called_once()
-            self.assertEqual(destination.read_bytes(), b'{"id":"fixture"}\\n')
+            self.assertEqual(destination.read_bytes(), b'{"id":"fixture"}\n')
             self.assertFalse(destination.with_name(destination.name + ".partial").exists())
             self.assertTrue(downloader.extraction_is_current(destination, "a" * 64, "mbdump/release"))
 
@@ -73,12 +73,12 @@ class MusicBrainzSnapshotDownloaderTests(unittest.TestCase):
             downloader.write_extraction_stamp(destination, "b" * 64, "mbdump/release")
 
             def extract(command, *, check, stdout):
-                stdout.write(b'{"id":"new"}\\n')
+                stdout.write(b'{"id":"new"}\n')
 
             with patch.object(downloader.subprocess, "run", side_effect=extract) as run:
                 downloader.extract_json(archive, "mbdump/release", destination, "a" * 64)
             run.assert_called_once()
-            self.assertEqual(destination.read_bytes(), b'{"id":"new"}\\n')
+            self.assertEqual(destination.read_bytes(), b'{"id":"new"}\n')
             self.assertTrue(downloader.extraction_is_current(destination, "a" * 64, "mbdump/release"))
 
     def test_failed_json_extraction_does_not_leave_a_trusted_destination(self):
