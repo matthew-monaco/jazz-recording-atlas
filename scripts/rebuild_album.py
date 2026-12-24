@@ -1258,6 +1258,10 @@ def apply_credit_overrides(album, report):
             missing[:] = [item for item in missing if not (
                 norm(item.get("track","")) == norm(track.get("title","")) and item.get("field") == "composer"
             )]
+        if track.get("personnel"):
+            track["personnel_status"]="credited"
+            if track.get("personnel_note"):
+                track.pop("personnel_note",None)
 
 
 def apply_lyricist_status_overrides(album, report):
