@@ -42,7 +42,26 @@ def cached_stage(cache_path,cache,name,inputs,outputs,operation,parameters=None,
  cache_path.write_text(json.dumps(cache,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  return result,"rebuilt"
 
+def verify_preflight(report_path,args):
+ report=json.loads(report_path.read_text(encoding="utf-8"))
+ if report.get("status")!="ready_for_ingestion":raise ValueError("preflight report is not marked ready_for_ingestion")
+ actual={
+  "canonical_metadata":args.canonical_metadata,"canonical_release_map":args.canonical_release_map,
+  "canonical_recording_map":args.canonical_recording_map,"release_jsonl":args.release_jsonl,
+  **{"entity:"+kind:path for kind,path in args.entity_inputs}}
+ if args.postgres_release_csv and args.postgres_track_csv:
+  actual["postgres_release"]=args.postgres_release_csv;actual["postgres_track"]=args.postgres_track_csv
+ expected={x["name"]:x for x in report.get("sources",[])}
+ if set(actual)!=set(expected):
+  raise ValueError(f"preflight source set mismatch; missing={sorted(set(expected)-set(actual))}, extra={sorted(set(actual)-set(expected))}")
+ changed=[name for name,path in actual.items() if expected[name].get("sha256")!=sha(path)]
+ if changed:raise ValueError(f"preflight SHA-256 mismatch for sources: {sorted(changed)}")
+ if args.snapshot_label and report.get("snapshot_label")!=args.snapshot_label:
+  raise ValueError("orchestrator snapshot label does not match preflight report")
+ return {"path":str(report_path),"sha256":sha(report_path),"snapshot_label":report.get("snapshot_label")}
+
 def run(args):
+ preflight=verify_preflight(args.preflight_report,args) if args.preflight_report else None
  work=args.work_dir;work.mkdir(parents=True,exist_ok=True)
  cache_path=work/"stage-cache.json";cache=stage_cache(cache_path)
  canonical_db=work/"canonical.sqlite";entity_db=work/"entities.sqlite";pgdb=work/"postgres.sqlite"
@@ -65,7 +84,7 @@ def run(args):
   [release_bundles,entity_db,canonical_db],[enriched],
   lambda:enrich_albums(release_bundles,entity_db,enriched,canonical_db),
   implementation_files=[ROOT/"scripts/enrich_musicbrainz_album_bundles.py"])
- manifest={"pipeline":"musicbrainz-three-source-album-ingestion","snapshot_cache_version":1,
+ manifest={"pipeline":"musicbrainz-three-source-album-ingestion","snapshot_cache_version":1,\n  "snapshot_label":args.snapshot_label or (preflight or {}).get("snapshot_label"),"preflight_report":preflight,
   "stages":{"canonical_index":canonical_state,"entity_graph":entity_state,"release_bundles":release_state,"album_enrichment":enrichment_state},
   "canonical":canonical,"entities":entities,"releases":releases,"enrichment":enrichment,
   "inputs":{"canonical_metadata":{"path":str(args.canonical_metadata),"sha256":sha(args.canonical_metadata)},
@@ -108,7 +127,7 @@ def main():
  p.add_argument("--canonical-metadata",type=Path,required=True);p.add_argument("--canonical-release-map",type=Path,required=True)
  p.add_argument("--canonical-recording-map",type=Path,required=True);p.add_argument("--release-jsonl",type=Path,required=True)
  p.add_argument("--entity-input",action="append",required=True,metavar="TYPE=PATH")
- p.add_argument("--postgres-release-csv",type=Path);p.add_argument("--postgres-track-csv",type=Path);p.add_argument("--work-dir",type=Path,required=True)
+ p.add_argument("--postgres-release-csv",type=Path);p.add_argument("--postgres-track-csv",type=Path);p.add_argument("--work-dir",type=Path,required=True)\n p.add_argument("--snapshot-label");p.add_argument("--preflight-report",type=Path,help="Require exact source files and SHA-256 hashes from a ready preflight report")
  a=p.parse_args();inputs=[]
  for item in a.entity_input:
   if "=" not in item:p.error("--entity-input must be TYPE=PATH")
