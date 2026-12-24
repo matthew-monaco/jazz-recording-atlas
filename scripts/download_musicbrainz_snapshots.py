@@ -21,6 +21,7 @@ CANONICAL_INDEX = "https://data.metabrainz.org/pub/musicbrainz/canonical_data/"
 JSON_ARCHIVES = {
     "release.tar.xz": "mbdump/release",
     "release-group.tar.xz": "mbdump/release-group",
+    "recording.tar.xz": "mbdump/recording",
     "artist.tar.xz": "mbdump/artist",
     "work.tar.xz": "mbdump/work",
     "instrument.tar.xz": "mbdump/instrument",
@@ -242,7 +243,7 @@ def main() -> int:
             "entity_inputs": {
                 kind: str(json_dir / member)
                 for kind, member in (("release-group", "mbdump/release-group"),
-                                     ("artist", "mbdump/artist"), ("work", "mbdump/work"),
+                                     ("artist", "mbdump/artist"), ("recording", "mbdump/recording"), ("work", "mbdump/work"),
                                      ("instrument", "mbdump/instrument"))
             },
         },
