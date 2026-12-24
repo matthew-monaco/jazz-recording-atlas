@@ -43,6 +43,14 @@ class ValidateUncreditedAlternatePersonnelTests(unittest.TestCase):
         errors=validate(sample_report(sample_track()))
         self.assertTrue(any("missing personnel" in error for error in errors))
 
+    def test_documented_non_composition_needs_no_variant_flag(self):
+        report=sample_report()
+        track=report["tracks"][0]
+        track["composer"]=[]
+        track["composer_status"]="not_a_composition"
+        track["composer_note"]="Spoken announcement, not a musical composition."
+        self.assertEqual(validate(report), [])
+
     def test_spoken_introduction_can_explicitly_have_no_composer(self):
         track=sample_track(
             title="Introduction by André Francis",variant="spoken introduction",
