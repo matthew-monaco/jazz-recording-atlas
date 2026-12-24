@@ -98,7 +98,7 @@ def validate(args):
  if release_count==0:raise ValueError("release dump contains no records")
  for item in sources:
   if item["bytes"]==0:raise ValueError(f"empty input file: {item['path']}")
- if args.expected_lockfile:
+ if getattr(args,"expected_lockfile",None):
   expected=json.loads(args.expected_lockfile.read_text(encoding="utf-8"))
   expected_map={x["name"]:x["sha256"] for x in expected.get("sources",[])}
   actual_map={x["name"]:x["sha256"] for x in sources}
