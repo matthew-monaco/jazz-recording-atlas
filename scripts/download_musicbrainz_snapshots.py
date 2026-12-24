@@ -78,12 +78,12 @@ def discover_latest_snapshots() -> tuple[str, str]:
     """Resolve current upstream snapshots instead of freezing a stale directory name."""
     with urlopen(JSON_INDEX + "LATEST", timeout=60) as response:
         json_snapshot = response.read().decode("ascii").strip()
-    if not re.fullmatch(r"\\d{8}-\\d{6}", json_snapshot):
+    if not re.fullmatch(r"\d{8}-\d{6}", json_snapshot):
         raise RuntimeError(f"MusicBrainz JSON LATEST contains an invalid snapshot label: {json_snapshot!r}")
 
     with urlopen(CANONICAL_INDEX, timeout=60) as response:
         listing = response.read().decode("utf-8", errors="replace")
-    canonical_snapshots = re.findall(r"musicbrainz-canonical-dump-(\\d{8}-\\d{6})/", listing)
+    canonical_snapshots = re.findall(r"musicbrainz-canonical-dump-(\d{8}-\d{6})/", listing)
     if not canonical_snapshots:
         raise RuntimeError("Could not discover a canonical MusicBrainz snapshot in the official index")
     canonical_snapshot = max(canonical_snapshots)
