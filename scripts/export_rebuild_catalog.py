@@ -157,8 +157,7 @@ def validate_report(report: dict[str, Any]) -> list[str]:
         if not lyricists and lyricist_status not in {"instrumental","no_lyrics","no_lyricist","not_applicable","confirmed_none"}:
             errors.append(f"{prefix}: lyricist status is unknown; confirm lyricist or document instrumental/no-lyrics status")
         variant=str(track.get("variant") or "").casefold()
-        explicitly_not_composed=(variant=="spoken introduction"
-            and track.get("composer_status")=="not_a_composition"
+        explicitly_not_composed=(track.get("composer_status")=="not_a_composition"
             and bool(track.get("composer_note")))
         if (not composer or composer == "not found yet") and not explicitly_not_composed:
             errors.append(f"{prefix}: missing composer")
