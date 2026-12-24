@@ -1,9 +1,16 @@
 import unittest
 
-from scripts.rebuild_album import normalize_song_title, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after
+from scripts.rebuild_album import normalize_song_title, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after, spotify_stage_is_complete
 
 
 class RebuildAlbumTests(unittest.TestCase):
+    def test_spotify_stage_is_not_complete_while_any_track_id_is_missing(self):
+        complete = {"tracks": [{"spotify_track_id": "A" * 22}, {"spotify_track_id": "B" * 22}]}
+        incomplete = {"tracks": [{"spotify_track_id": "A" * 22}, {"spotify_track_id": None}]}
+        self.assertTrue(spotify_stage_is_complete(complete))
+        self.assertFalse(spotify_stage_is_complete(incomplete))
+        self.assertFalse(spotify_stage_is_complete({"tracks": []}))
+
     def test_live_spotify_embed_can_omit_live_suffix_at_curated_position(self):
         track={"title":"St. Louis Blues (live)","duration_ms":475000,"artist_credits":[]}
         candidates=[{"id":"spotify-live-track-id-0000001","name":"St. Louis Blues (previously unreleased)",
