@@ -13,7 +13,7 @@ class RebuildValidationTests(unittest.TestCase):
              "composer":[{"name":"C","life_dates":"1900-1980"}],"duration_ms":100000,
              "personnel":[{"name":"D","life_dates":"1920-1990","instruments":["trumpet"]}],
              "lyricist_status":"instrumental","recording_date":"not found yet"}
-        report={"album":{"expected_original_tracks":1,"require_recording_date":True},"tracks":[row]}
+        report={"album":{"title":"Kind of Blue","artist":"Miles Davis","expected_original_tracks":1,"require_recording_date":True},"tracks":[row]}
         self.assertEqual(validate(report),[])
 
     def test_bonus_tracks_do_not_change_original_programme_count(self):
