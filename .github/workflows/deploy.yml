@@ -176,6 +176,7 @@ jobs:
           fi
           RESEARCH_RUN_ID="$(python -c 'import json; print(json.load(open("data/rebuild/pending-publication.json"))["research_run_id"])')"
           ALBUM_ID="$(python -c 'import json; print(json.load(open("data/rebuild/pending-publication.json"))["album_id"])')"
+          AUTO_ADVANCE="$(python -c 'import json; print(str(bool(json.load(open("data/rebuild/pending-publication.json")).get("auto_advance"))).lower())')"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
@@ -187,11 +188,11 @@ jobs:
             git commit -m "Preserve failed publication and advance rebuild queue"
             if git push origin "HEAD:main"; then
               NEXT_ALBUM_ID="$(python -c 'import json; from pathlib import Path; p=Path("data/rebuild/dispatch.json"); print(json.loads(p.read_text())["album_id"] if p.exists() else "")')"
-              if [ -n "$NEXT_ALBUM_ID" ]; then
+              if [ "$AUTO_ADVANCE" = "true" ] && [ -n "$NEXT_ALBUM_ID" ]; then
                 gh workflow run rebuild-album.yml --ref main -f album_id="$NEXT_ALBUM_ID" -f auto_advance=true -f publish_to_site=true
                 echo "Explicitly dispatched next album after publication failure: $NEXT_ALBUM_ID"
               else
-                echo "No configured next album; queue remains stopped."
+                echo "Automatic advance disabled or no configured next album; queue remains stopped."
               fi
               exit 0
             fi
