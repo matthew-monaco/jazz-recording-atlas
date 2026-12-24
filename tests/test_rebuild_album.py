@@ -7,7 +7,6 @@ class RebuildAlbumTests(unittest.TestCase):
     def test_spotify_title_normalization_strips_mastering_and_edition_suffixes(self):
         cases = [
             ("Totem Pole", "Totem Pole - Remastered 1999/Rudy Van Gelder Edition"),
-            ("Totem Pole - Alternate Take", "Totem Pole - Alternate Take / Remastered 1999/Rudy Van Gelder Edition"),
             ("Blue Train", "Blue Train (2017 Remastered)"),
             ("Giant Steps", "Giant Steps - 2009 Remaster"),
             ("So What", "So What (Stereo Mix)"),
@@ -17,6 +16,11 @@ class RebuildAlbumTests(unittest.TestCase):
         for expected, source in cases:
             with self.subTest(source=source):
                 self.assertEqual(normalize_song_title(source), (norm(expected), None))
+
+    def test_rvg_remaster_suffix_after_slash_preserves_alternate_take(self):
+        self.assertEqual(
+            normalize_song_title("Totem Pole - Alternate Take / Remastered 1999/Rudy Van Gelder Edition"),
+            ("totem pole", "alternate take"))
 
     def test_spotify_search_query_tiers_include_all_fallbacks_and_dedupe_isrc(self):
         track = {
