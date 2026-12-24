@@ -81,7 +81,14 @@ def main():
     queue = json.loads(Path("data/rebuild/queue.json").read_text(encoding="utf-8"))
     state = json.loads(Path("data/rebuild/state.json").read_text(encoding="utf-8"))
     path = Path("data/rebuild/dispatch.json")
-    dispatch = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    start_path = Path("data/rebuild/start.json")
+    if path.exists():
+        dispatch = json.loads(path.read_text(encoding="utf-8"))
+    elif start_path.exists():
+        # The start marker survives successful deployments that consume dispatch.json.
+        dispatch = json.loads(start_path.read_text(encoding="utf-8"))
+    else:
+        dispatch = None
     pending_path = Path("data/rebuild/pending-publication.json")
     pending = json.loads(pending_path.read_text(encoding="utf-8")) if pending_path.exists() else None
     result = resolve_request(queue, state, dispatch, os.environ.get("GITHUB_EVENT_NAME","push"), {
