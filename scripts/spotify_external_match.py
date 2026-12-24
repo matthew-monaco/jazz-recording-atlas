@@ -102,9 +102,15 @@ def sonovault_candidate(session: requests.Session, track: dict[str, Any],
     base = "https://api.sonovault.now/v1/tracks"
     diagnostics: dict[str, Any] = {"provider": "sonovault", "status": "not_found"}
     for isrc in track.get("isrcs", []) or []:
-        detail = _get_json(session, f"{base}/isrc/{isrc}", headers)
-        ok, reason = provider_identity_ok(track, detail)
-        links = _get_json(session, f"{base}/links", headers, {"isrc": isrc})
+        try:
+            detail = _get_json(session, f"{base}/isrc/{isrc}", headers)
+            ok, reason = provider_identity_ok(track, detail)
+            links = _get_json(session, f"{base}/links", headers, {"isrc": isrc})
+        except requests.HTTPError as exc:
+            if exc.response is not None and exc.response.status_code == 404:
+                diagnostics.setdefault("isrc_not_found", []).append(isrc)
+                continue
+            raise
         spotify_id = find_spotify_id(links)
         diagnostics["lookup"] = {"isrc": isrc, "identity_ok": ok, "identity_reason": reason}
         if spotify_id and ok:
@@ -147,11 +153,17 @@ def musicfetch_candidate(session: requests.Session, track: dict[str, Any],
                          api_key: str, country: str = "US") -> tuple[str | None, dict[str, Any]]:
     diagnostics: dict[str, Any] = {"provider": "musicfetch", "status": "not_found"}
     for isrc in track.get("isrcs", []) or []:
-        payload = _get_json(
-            session, "https://api.musicfetch.io/isrc",
-            {"x-token": api_key},
-            {"isrc": isrc, "services": "spotify", "country": country},
-        )
+        try:
+            payload = _get_json(
+                session, "https://api.musicfetch.io/isrc",
+                {"x-token": api_key},
+                {"isrc": isrc, "services": "spotify", "country": country},
+            )
+        except requests.HTTPError as exc:
+            if exc.response is not None and exc.response.status_code == 404:
+                diagnostics.setdefault("isrc_not_found", []).append(isrc)
+                continue
+            raise
         candidate = payload.get("result") if isinstance(payload.get("result"), dict) else payload
         # Musicfetch's documented response example reports duration in ms
         # (e.g. 241466), unlike Sonovault's duration-in-seconds field.
