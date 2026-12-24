@@ -33,6 +33,7 @@ class AlbumEnrichmentTests(unittest.TestCase):
                             },
                             {
                                 "type": "performer",
+                                "attributes": ["Piano"],
                                 "target-type": "artist",
                                 "direction": "forward",
                                 "artist": {"id": "performer-1", "name": "Performer"},
@@ -90,8 +91,11 @@ class AlbumEnrichmentTests(unittest.TestCase):
                     "life-span": {"begin": "1920", "end": "1990", "ended": True},
                 }) + "\n")
 
+            instrument_file = root / "instrument.jsonl"
+            instrument_file.write_text(json.dumps({"id": "instrument-piano", "name": "Piano"}) + "\n", encoding="utf-8")
+
             database = root / "entities.sqlite"
-            ingest([("work", work_file), ("artist", artist_file)], database)
+            ingest([("work", work_file), ("artist", artist_file), ("instrument", instrument_file)], database)
             output = root / "enriched.jsonl"
             stats = run(release, database, output)
 
@@ -107,6 +111,7 @@ class AlbumEnrichmentTests(unittest.TestCase):
             self.assertEqual(track["recording_personnel_relationship_claims"][0]["target_mbid"], "performer-1")
             self.assertEqual(track["recording_personnel_relationship_claims"][0]["source"], "embedded_release_dump_recording")
             self.assertEqual(track["recording_personnel_relationship_claims"][0]["artist_entity"]["life_span"]["end"], "1990")
+            self.assertEqual(track["recording_personnel_relationship_claims"][0]["instrument_attribute_matches"][0]["instrument_mbid"], "instrument-piano")
             self.assertEqual(track["personnel_relationship_status"], "direct_recording_relationships_found")
 
 
