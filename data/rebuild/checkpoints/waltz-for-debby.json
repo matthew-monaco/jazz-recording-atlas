@@ -402,7 +402,8 @@
           "strategy": "hierarchical",
           "status": "not_run",
           "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        },
+        "personnel_status": "credited"
       },
       {
         "title": "Waltz for Debby",
@@ -621,7 +622,8 @@
           "strategy": "hierarchical",
           "status": "not_run",
           "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        },
+        "personnel_status": "credited"
       },
       {
         "title": "Detour Ahead",
@@ -858,7 +860,8 @@
           "strategy": "hierarchical",
           "status": "not_run",
           "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        },
+        "personnel_status": "credited"
       },
       {
         "title": "My Romance",
@@ -1099,7 +1102,8 @@
           "strategy": "hierarchical",
           "status": "not_run",
           "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        },
+        "personnel_status": "credited"
       },
       {
         "title": "Some Other Time",
@@ -1457,7 +1461,8 @@
           "strategy": "hierarchical",
           "status": "not_run",
           "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        },
+        "personnel_status": "credited"
       },
       {
         "title": "Milestones",
@@ -1811,7 +1816,8 @@
           "strategy": "hierarchical",
           "status": "not_run",
           "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"
-        }
+        },
+        "personnel_status": "credited"
       }
     ],
     "attempts": [
@@ -1851,9 +1857,63 @@
         "url": "https://api.spotify.com/v1/search",
         "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=10936s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
         "checked_at": "2026-12-24T00:47:55.718487+00:00"
+      },
+      {
+        "source": "MusicBrainz URL relationships",
+        "field": "spotify_track_id",
+        "outcome": "no Spotify album URL relationship",
+        "url": "https://musicbrainz.org/release/71eea5e2-a1e4-4d0b-acf2-34af9fd37617",
+        "note": null,
+        "checked_at": "2026-12-24T03:22:09.837568+00:00"
+      },
+      {
+        "source": "MusicBrainz URL relationships",
+        "field": "spotify_track_id",
+        "outcome": "no Spotify album URL relationship",
+        "url": "https://musicbrainz.org/release/b866e6df-abc3-48cd-9ecd-62acf6da47de",
+        "note": null,
+        "checked_at": "2026-12-24T03:22:11.209932+00:00"
+      },
+      {
+        "source": "Spotify Web API album lookup",
+        "field": "spotify_track_id",
+        "outcome": "rate_limited",
+        "url": "https://api.spotify.com/v1/search",
+        "note": "SpotifyRateLimitError: Spotify HTTP 429; reason=QUOTA_EXCEEDED; retry_after=1680s; response={'error': {'status': 429, 'message': 'Too many requests', 'reason': 'QUOTA_EXCEEDED'}}",
+        "checked_at": "2026-12-24T03:22:11.494394+00:00"
       }
     ],
     "missing": [
+      {
+        "track": "My Foolish Heart",
+        "field": "spotify_track_id",
+        "reason": "not found in the album-level Spotify lookup"
+      },
+      {
+        "track": "Waltz for Debby",
+        "field": "spotify_track_id",
+        "reason": "not found in the album-level Spotify lookup"
+      },
+      {
+        "track": "Detour Ahead",
+        "field": "spotify_track_id",
+        "reason": "not found in the album-level Spotify lookup"
+      },
+      {
+        "track": "My Romance",
+        "field": "spotify_track_id",
+        "reason": "not found in the album-level Spotify lookup"
+      },
+      {
+        "track": "Some Other Time",
+        "field": "spotify_track_id",
+        "reason": "not found in the album-level Spotify lookup"
+      },
+      {
+        "track": "Milestones",
+        "field": "spotify_track_id",
+        "reason": "not found in the album-level Spotify lookup"
+      },
       {
         "track": "My Foolish Heart",
         "field": "spotify_track_id",
@@ -1903,7 +1963,7 @@
     },
     "google_leads": [],
     "publication_ready": false,
-    "research_finished": "2026-12-24T00:47:55.718520+00:00"
+    "research_finished": "2026-12-24T03:22:11.494466+00:00"
   },
-  "updated_at": "2026-12-24T00:47:55.725831+00:00"
+  "updated_at": "2026-12-24T03:22:11.501388+00:00"
 }
