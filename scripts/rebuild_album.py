@@ -30,7 +30,7 @@ if str(ROOT) not in sys.path:
 MB_API = "https://musicbrainz.org/ws/2"
 UA = "JazzRecordingAtlas/1.0 (https://github.com/matthew-monaco/jazz-recording-atlas)"
 TAKE_RE = re.compile(r"\s*[\(\[]\s*(?:take|tk\.?|alternate take|alt\.? take)\s*#?\s*\d+[a-z]?(?:\s*/\s*(?:alternate|breakdown(?:\s+with\s+studio\s+dialogue)?|false\s+start))?\s*[\)\]]\s*$", re.I)
-VARIANT_RE = re.compile(r"\s*(?:[,–—-]|\(|\[)\s*(piano intro|intro|alternate|alternative|alt\.?|alternate version|vocal overdub\s*\d+|undubbed version|breakdown(?:\s+with\s+studio\s+dialogue)?|false start|studio sequence(?:\s+\d+)?|live(?:\s+(?:at|in)\s+[^)\]]+|\s+version)?|outtake)\s*(?:\)|\])?\s*$", re.I)
+VARIANT_RE = re.compile(r"\s*(?:[,–—-]|\(|\[)\s*(piano intro|intro|alternate(?:\s+take)?|alternative(?:\s+take)?|alt\.?(?:\s+take)?|alternate version|vocal overdub\s*\d+|undubbed version|breakdown(?:\s+with\s+studio\s+dialogue)?|false start|studio sequence(?:\s+\d+)?|live(?:\s+(?:at|in)\s+[^)\]]+|\s+version)?|outtake)\s*(?:\)|\])?\s*$", re.I)
 SPOTIFY_ID_RE = re.compile(r"^[A-Za-z0-9]{22}$")
 SPOTIFY_MAX_INLINE_RETRY_AFTER_SECONDS = 120
 
