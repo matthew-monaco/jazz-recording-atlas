@@ -134,7 +134,7 @@ def build(shards: list[Path], minimum_tracks: int = 3) -> dict[str, Any]:
         artist = album.get("artist") or ""
         if len(tracks) < minimum_tracks or not album.get("title") or not artist:
             continue
-        if re.search(r"\\bvarious artists\\b", artist, re.I):
+        if re.search(r"\bvarious artists\b", artist, re.I):
             continue
         missing = []
         for track in tracks:
@@ -194,7 +194,7 @@ def main() -> int:
     args = parser.parse_args()
     result = build(list(args.shards_dir.glob("recordings-*.json")), args.minimum_tracks)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"candidate_count": result["candidate_count"], "output": str(args.output)}, indent=2))
     return 0
 
