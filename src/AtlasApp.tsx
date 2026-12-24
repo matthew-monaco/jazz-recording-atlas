@@ -120,6 +120,7 @@ export default function AtlasApp() {
   const [query, setQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState<Filter | null>(null);
   const [showFlagged, setShowFlagged] = useState(false);
+  const [page, setPage] = useState(1);
   const [player, setPlayer] = useState<Recording | null>(null);
   const matchingTracks = useMemo(() => catalog.albums.flatMap((album) =>
     album.tracklist.flatMap((entry) => {
@@ -234,10 +235,10 @@ export default function AtlasApp() {
                     {peopleList(recording.personnel).length ? (() => {
                       const groups = new Map<string, { label: string; order: number; people: Person[] }>();
                       const classify = (raw: string) => {
-                        const value = raw.toLocaleLowerCase().replace(/[_-]+/g, " ").replace(/\\s+/g, " ").trim();
+                        const value = raw.toLocaleLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
                         if (/bass clarinet/.test(value)) return ["Bass clarinet", 2];
-                        if (/\\bflute\\b|piccolo/.test(value)) return ["Flute", 0];
-                        if (/\\bclarinet\\b/.test(value)) return ["Clarinet", 1];
+                        if (/\bflute\b|piccolo/.test(value)) return ["Flute", 0];
+                        if (/\bclarinet\b/.test(value)) return ["Clarinet", 1];
                         if (/soprano sax/.test(value)) return ["Soprano saxophone", 3];
                         if (/alto sax/.test(value)) return ["Alto saxophone", 4];
                         if (/tenor sax/.test(value)) return ["Tenor saxophone", 5];
@@ -245,12 +246,12 @@ export default function AtlasApp() {
                         if (/french horn|\bhorn\b/.test(value)) return ["French horn", 7];
                         if (/trumpet|cornet|flugelhorn/.test(value)) return ["Trumpet", 8];
                         if (/trombone/.test(value)) return ["Trombone", 9];
-                        if (/\\btuba\\b/.test(value)) return ["Tuba", 10];
-                        if (/\\bpiano\\b/.test(value)) return ["Piano", 11];
+                        if (/\btuba\b/.test(value)) return ["Tuba", 10];
+                        if (/\bpiano\b/.test(value)) return ["Piano", 11];
                         if (/keyboard|organ|harpsichord|celesta|synthesizer|clavinet|electric piano/.test(value)) return ["Other keyboard", 12];
                         if (/guitar/.test(value)) return ["Guitar", 13];
                         if (/bass/.test(value)) return ["Bass", 14];
-                        if (/\\bdrums?\\b/.test(value)) return ["Drums", 15];
+                        if (/\bdrums?\b/.test(value)) return ["Drums", 15];
                         if (/percussion|vibraphone|marimba|xylophone|conga|bongo|timpani/.test(value)) return ["Other percussion", 16];
                         return [raw.trim() || "Unspecified", 17];
                       };
