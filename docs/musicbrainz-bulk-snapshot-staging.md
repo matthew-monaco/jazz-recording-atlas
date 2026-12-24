@@ -17,7 +17,7 @@ Official sources:
 
 ## Requirements
 
-Use a machine or attached volume with **at least 120 GiB free** as a conservative starting point. More may be needed for SQLite indexes, intermediate JSONL files, and the final review output. A standard GitHub-hosted runner is not an appropriate target for this full snapshot.
+Use a machine or attached volume with **at least 300 GiB free** as a conservative starting point. More may be needed for SQLite indexes, intermediate JSONL files, and the final review output. For practical headroom, use a volume around 400 GiB or larger. A standard GitHub-hosted runner is not an appropriate target for this full snapshot.
 
 Install `curl`, `tar`, `xz`, and `zstd`, then from the repository root run:
 
