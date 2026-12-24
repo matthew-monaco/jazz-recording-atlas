@@ -168,9 +168,6 @@ export default function AtlasApp() {
           {album.displayNote && <p className="atlas-album-note">{album.displayNote}</p>}
 
           <div className="atlas-track-list">
-          </header>
-
-          <div className="atlas-track-list">
             {visibleTracks.map(({ entry, recording }) => (
               <article className="atlas-track" key={album.id + "-" + recording.id}>
                 {entry.position === album.originalTrackCount + 1 && !query && !activeFilter &&
