@@ -44,12 +44,20 @@ class ValidateUncreditedAlternatePersonnelTests(unittest.TestCase):
         self.assertTrue(any("missing personnel" in error for error in errors))
 
     def test_documented_non_composition_needs_no_variant_flag(self):
-        report=sample_report()
-        track=report["tracks"][0]
-        track["composer"]=[]
-        track["composer_status"]="not_a_composition"
-        track["composer_note"]="Spoken announcement, not a musical composition."
-        self.assertEqual(validate(report), [])
+        track=sample_track(
+            title="Symphony Sid Announces the Band",
+            variant=None,
+            composer=[],
+            composer_status="not_a_composition",
+            composer_note="Spoken announcement, not a musical composition.",
+            lyricist_status="no_lyrics",
+            personnel=[{"name":"Symphony Sid Torin","life_dates":"1909-1984","instruments":["spoken word"]}],
+            personnel_status="credited",
+            is_bonus=False,
+            from_release_label=None,
+            first_appearance_year=None,
+        )
+        self.assertEqual(validate(sample_report(track)), [])
 
     def test_spoken_introduction_can_explicitly_have_no_composer(self):
         track=sample_track(
