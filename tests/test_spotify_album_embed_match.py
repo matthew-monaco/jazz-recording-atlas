@@ -14,6 +14,8 @@ class SpotifyAlbumEmbedMatchTests(unittest.TestCase):
         self.assertEqual(normalized_track_title("Maiden Voyage - Remastered 1999/Rudy Van Gelder Edition"), "maiden voyage")
         self.assertEqual(normalized_track_title("Something Sweet, Something Tender - Remastered 1998/Rudy Van Gelder Edition"), "something sweet something tender")
         self.assertEqual(normalized_track_title("Cute - Rudy Van Gelder Edition"), "cute")
+        self.assertEqual(normalized_track_title("Idle Moments - Rudy Van Gelder Edition / Remastered 1999"), "idle moments")
+        self.assertEqual(normalized_track_title("Jean De Fleur - Rudy Van Gelder Edition / Remastered 1999"), "jean de fleur")
         self.assertEqual(normalized_track_title("Les - Rudy Van Gelder Remaster"), "les")
         self.assertEqual(normalized_track_title("Waltz for Debby (take 2)"), "waltz for debby")
         self.assertEqual(normalized_track_title("Detour Ahead (take 2)"), "detour ahead")
