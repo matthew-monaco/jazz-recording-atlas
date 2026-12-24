@@ -21,7 +21,13 @@ def album_fingerprint(album: dict[str, Any]) -> str:
     # invalidate the checkpoint.
     research_album = {
         key: value for key, value in album.items()
-        if key not in {"lyricist_status_overrides", "lyricist_status_source_url"}
+        if key not in {
+            "lyricist_status_overrides", "lyricist_status_source_url",
+            "composer_replace_overrides", "composer_note_overrides",
+            "personnel_replace_overrides", "personnel_instrument_overrides",
+            "personnel_overrides", "composer_overrides", "lyricist_overrides",
+            "non_composition_overrides", "composer_source_url", "personnel_source_url",
+        }
     }
     identity = {"pipeline_revision": "v2.1", "album": research_album}
     payload = json.dumps(identity, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
