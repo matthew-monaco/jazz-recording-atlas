@@ -1,4 +1,6 @@
+import json
 import unittest
+from pathlib import Path
 
 from scripts.rebuild_album import MusicBrainz, normalize_song_title, spotify_title_query_forms, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after, spotify_stage_is_complete, spotify_album_id_for_release, spotify_matching_metadata_gaps, personnel_is_explicitly_uncredited
 
@@ -75,6 +77,19 @@ class RebuildAlbumTests(unittest.TestCase):
         self.assertTrue(any('album:"The Sidewinder"' in q for q in queries))
         self.assertEqual(spotify_title_query_forms("Totem Pole - Rudy Van Gelder Edition / Remastered 1999")[1],
                          "Totem Pole")
+
+    def test_a_love_supreme_curated_edition_ids_and_spotify_album_mappings_are_exact(self):
+        queue=json.loads(Path("data/rebuild/queue.json").read_text(encoding="utf-8"))
+        album=next(x for x in queue["albums"] if x["id"]=="a-love-supreme")
+        self.assertEqual(album["edition_release_ids"],[
+            "eb5f77b4-1201-4df8-9d5c-76bc417ebd66",
+            "15f4a77e-1299-4383-8adf-6195d157b6d0",
+            "5c2547ca-1c78-43b1-a499-065205e4b6e2",
+        ])
+        self.assertEqual(album["edition_spotify_album_ids"],{
+            "eb5f77b4-1201-4df8-9d5c-76bc417ebd66":"5mHaZSJyH9DJcOlq1HVsjh",
+            "5c2547ca-1c78-43b1-a499-065205e4b6e2":"2oYI2J7TMZPGvjSMRfVfDR",
+        })
 
     def test_spotify_album_search_normalizes_mastering_suffix_but_not_live_edition(self):
         items = [
