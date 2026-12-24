@@ -1,7 +1,7 @@
-import csv,json,subprocess,sys,tempfile,unittest
+import csv,hashlib,json,subprocess,sys,tempfile,unittest
 from types import SimpleNamespace
 from pathlib import Path
-from scripts.run_musicbrainz_dump_ingestion import cached_stage,stage_cache,run
+from scripts.run_musicbrainz_dump_ingestion import cached_stage,stage_cache,run,verify_preflight
 
 class OrchestratorCliTests(unittest.TestCase):
  def test_script_entrypoint_loads_all_pipeline_modules(self):
@@ -56,7 +56,15 @@ class OrchestratorCliTests(unittest.TestCase):
     [{"release_mbid":rid,"medium_position":1,"track_position":1,"track_mbid":"track-1","recording_mbid":rec,"track_title":"Tune","recording_length_ms":120000}])
    args=SimpleNamespace(canonical_metadata=meta,canonical_release_map=relmap,canonical_recording_map=recmap,
     release_jsonl=release,entity_inputs=[("work",workdump),("artist",artistdump)],
-    postgres_release_csv=pgrel,postgres_track_csv=pgtrk,work_dir=work)
+    postgres_release_csv=pgrel,postgres_track_csv=pgtrk,work_dir=work,snapshot_label="fixture")
+   source_paths={"canonical_metadata":meta,"canonical_release_map":relmap,"canonical_recording_map":recmap,
+    "release_jsonl":release,"entity:work":workdump,"entity:artist":artistdump,
+    "postgres_release":pgrel,"postgres_track":pgtrk}
+   preflight=p/"preflight.json"
+   preflight.write_text(json.dumps({"status":"ready_for_ingestion","snapshot_label":"fixture",
+    "sources":[{"name":name,"sha256":hashlib.sha256(path.read_bytes()).hexdigest()} for name,path in source_paths.items()]}))
+   args.preflight_report=preflight
+   self.assertEqual(verify_preflight(preflight,args)["snapshot_label"],"fixture")
    first=run(args)
    self.assertEqual(first["stages"]["canonical_index"],"rebuilt")
    self.assertEqual(first["postgresql_crosscheck"]["matched"],1)
