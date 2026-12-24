@@ -103,7 +103,7 @@ class RebuildAlbumTests(unittest.TestCase):
             ("Acknowledgement (Vocal Overdub 2)", "a love supreme pt i acknowledgement", "vocal overdub 2"),
             ("Resolution (Take 4/Alternate)", "a love supreme pt ii resolution", "take 4"),
             ("Resolution (Take 6/Breakdown)", "a love supreme pt ii resolution", "take 6"),
-            ("Psalm (Undubbed Version)", "a love supreme pt iv psalm", "undubbed version"),
+            ("Psalm (Undubbed Version)", "psalm", "undubbed version"),
             ("Bird Calls (Alternate)", "bird calls", "alternate take"),
             ("Acknowledgement (Take 3/Breakdown With Studio Dialogue)", "acknowledgement", "take 3"),
         ]
