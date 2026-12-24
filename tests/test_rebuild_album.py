@@ -4,6 +4,23 @@ from scripts.rebuild_album import normalize_song_title, duration_compatible, nor
 
 
 class RebuildAlbumTests(unittest.TestCase):
+    def test_rudy_van_gelder_spotify_titles_match_original_sidewinder_tracks(self):
+        titles = [
+            ("Totem Pole", "Totem Pole - Remastered 1999/Rudy Van Gelder Edition", 614946, 614000),
+            ("Gary’s Notebook", "Gary's Notebook - Remastered 1999/Rudy Van Gelder Edition", 368800, 370000),
+            ("Boy, What a Night", "Boy, What A Night - Remastered 1999/Rudy Van Gelder Edition", 454520, 454000),
+            ("Hocus-Pocus", "Hocus-Pocus - Remastered 1999/Rudy Van Gelder Edition", 385693, 385000),
+        ]
+        for index, (title, spotify_title, duration, spotify_duration) in enumerate(titles, start=2):
+            with self.subTest(title=title):
+                track = {"title": title, "duration_ms": duration,
+                         "artist_credits": [{"name": "Lee Morgan"}]}
+                candidate = {"id": chr(64 + index) * 22, "name": spotify_title,
+                             "duration_ms": spotify_duration,
+                             "artists": [{"name": "Lee Morgan"}]}
+                self.assertEqual(match_spotify_album_track(track, [candidate], index, "Lee Morgan"),
+                                 candidate["id"])
+
     def test_mingus_spotify_title_aliases_match_original_lp_recordings(self):
         self.assertEqual(normalize_song_title("Better Get Hit In Your Soul - Instrumental"),
                          ("better git it in your soul", None))

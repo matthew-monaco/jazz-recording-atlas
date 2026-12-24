@@ -73,6 +73,7 @@ def norm(value: str) -> str:
 def normalize_song_title(title: str) -> tuple[str, str | None]:
     """Return composition lookup key and preserved version/arrangement qualifier."""
     raw = title.strip()
+    raw = re.sub(r"\s*[-–—]\s*remaster(?:ed)?\s*\d{4}\s*/\s*rudy van gelder edition\s*$", "", raw, flags=re.I)
     raw = re.sub(r"\s*(?:\(|\[)?(?:5\.0 mix|5\.1 mix|stereo mix|mono mix|pitch-corrected|previously unreleased|remaster(?:ed)?|\d{4} remaster(?:ed)?)(?:\)|\])?\s*$","",raw,flags=re.I)
     variant = None
     match = TAKE_RE.search(raw)
