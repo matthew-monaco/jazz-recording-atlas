@@ -108,7 +108,7 @@ def validate(args):
    "Presence of a PostgreSQL export does not prove that its source database import was complete."]}
  if args.report:
   args.report.parent.mkdir(parents=True,exist_ok=True)
-  args.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+  args.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  return report
 
 def main():
