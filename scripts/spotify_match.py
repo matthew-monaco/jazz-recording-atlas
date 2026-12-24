@@ -430,7 +430,7 @@ def main() -> None:
     try:
         bearer = get_token(session, client_id, client_secret)
     except SpotifyQuotaExceeded as exc:
-        print(f"Spotify matching paused before token acquisition: {exc}")
+        print(f"Spotify token acquisition deferred by quota/rate limit: {exc}")
         return
     with sqlite3.connect(args.db) as db:
         db.execute("PRAGMA foreign_keys=ON")
