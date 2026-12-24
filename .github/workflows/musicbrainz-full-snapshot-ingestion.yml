@@ -34,7 +34,7 @@ jobs:
           fi
       - name: Install Python dependencies
         run: python -m pip install -r requirements.txt
-      - name: Download and verify official snapshots
+      - name: Download snapshots and verify JSON archive checksums
         run: python scripts/download_musicbrainz_snapshots.py --root "$MUSICBRAINZ_DATA_ROOT"
       - name: Run preflight and album-first ingestion
         run: python scripts/run_musicbrainz_snapshot_pipeline.py --root "$MUSICBRAINZ_DATA_ROOT"
