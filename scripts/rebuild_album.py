@@ -657,6 +657,8 @@ def apply_spotify_album_tracklist(tracks: list[dict[str, Any]], candidates: list
 
 def spotify_stage_is_complete(report: dict[str, Any]) -> bool:
     tracks = report.get("tracks") or []
+    if os.getenv("ATLAS_SKIP_SPOTIFY_LOOKUPS", "").casefold() in {"1", "true", "yes", "on"}:
+        return bool(tracks)
     return bool(tracks) and all(SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id") or "")) for track in tracks)
 
 
@@ -1422,310 +1424,327 @@ def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoi
     if checkpoint:
         checkpoint.save(report, "person_enrichment", people_cache, stage_complete=True)
     spotify_identity_gaps=spotify_matching_metadata_gaps(report["missing"])
-    if checkpoint and checkpoint.is_stage_complete("spotify_matching") and spotify_stage_is_complete(report):
-        print("[checkpoint] Reusing completed Spotify matching stage", flush=True)
+    if os.getenv("ATLAS_SKIP_SPOTIFY_LOOKUPS", "").casefold() in {"1", "true", "yes", "on"}:
+        report["attempts"].append(source_record(
+            "Spotify matching", "spotify_track_id",
+            "not searched because Spotify identifiers are optional",
+            None,
+            "Existing Spotify IDs are retained; no new Spotify lookups were made."
+        ))
+        for track in report.get("tracks", []):
+            if not track.get("spotify_track_id"):
+                track["spotify_search"] = {
+                    "strategy": "skipped_optional",
+                    "status": "not_run",
+                    "reason": "Spotify IDs are optional for Atlas publication."
+                }
+        if checkpoint:
+            checkpoint.save(report, "spotify_matching", people_cache, stage_complete=True)
     else:
-        if not spotify_identity_gaps and any(not t.get("spotify_track_id") for t in report["tracks"]):
-            print("[stage:spotify_matching] Starting album embed and API matching", flush=True)
-            if checkpoint:
-                checkpoint.save(report,"spotify_matching",people_cache)
-            spotify_embeds={}
-            # Fetch first-appearance, alternate-edition, and curated release embeds.
-            release_ids=spotify_release_ids_for_album(report,album,release.get("id"))
-            for release_id in release_ids:
-                try:
-                    print(f"[stage:spotify_matching] Checking MusicBrainz release embed {release_id}",flush=True)
-                    release_obj=release if release_id==release.get("id") else mb.release(release_id)
-                    album_spotify_id=spotify_album_id_for_release(release_obj,album,release_id,release.get("id"))
-                    if not album_spotify_id:
-                        report["attempts"].append(source_record("MusicBrainz URL relationships","spotify_track_id","no Spotify album URL relationship",f"https://musicbrainz.org/release/{release_id}"))
-                        continue
-                    candidates=fetch_spotify_album(album_spotify_id)
-                    spotify_embeds[release_id]=candidates
-                    report["attempts"].append(source_record("Spotify album embed","spotify_track_id","album embed retrieved",f"https://open.spotify.com/album/{album_spotify_id}",f"{len(candidates)} embedded tracks from MusicBrainz release {release_id}"))
-                except Exception as exc:
-                    report["attempts"].append(source_record("Spotify album embed","spotify_track_id","unavailable",f"https://musicbrainz.org/release/{release_id}",str(exc)))
-            bonus_by_id={x.get("recording_mbid"):x for x in (report.get("release_history") or {}).get("bonus_track_candidates",[])}
-            for track in report["tracks"]:
-                if track.get("spotify_track_id"):
-                    continue
-                print(f"[stage:spotify_matching] Resolving Spotify ID for {track.get('title')}",flush=True)
-                if track.get("is_bonus"):
-                    candidate=bonus_by_id.get(track.get("recording_mbid"),{})
-                    appearances=sorted(candidate.get("release_appearances",[]),key=lambda x:x.get("date") or "9999")
-                    for appearance in appearances:
-                        embed=spotify_embeds.get(appearance.get("release_id"))
-                        if not embed:
-                            continue
-                        track["spotify_track_id"]=match_spotify_album_track(track,embed,int(appearance.get("spotify_position") or track.get("position") or 1),album.get("artist"))
-                        if track.get("spotify_track_id"):
-                            track.setdefault("sources",[]).append({"field":"spotify_track_id","source":"Spotify album embed","url":f'https://open.spotify.com/track/{track["spotify_track_id"]}',"locator":f'edition release {appearance.get("release_id")}, position {appearance.get("spotify_position")}'})
-                            break
-                else:
-                    appearances=[{"release_id":release.get("id"),"spotify_position":track.get("position")}]
-                    appearances.extend(sorted(track.get("release_appearances",[]),key=lambda x:x.get("date") or "9999")[:2])
-                    curated_ids=set(album.get("edition_release_ids",[]))
-                    appearances.extend(x for x in track.get("release_appearances",[])
-                        if x.get("release_id") in curated_ids)
-                    # The curated edition list has already been checked against the original
-                    # programme order. If a MusicBrainz appearance row is absent, its original
-                    # track position is still a safe Spotify-embed fallback for these editions.
-                    appearances.extend({"release_id":release_id,"spotify_position":track.get("position")}
-                        for release_id in curated_ids)
-                    for appearance in appearances:
-                        embed=spotify_embeds.get(appearance.get("release_id"))
-                        if not embed:
-                            continue
-                        track["spotify_track_id"]=match_spotify_album_track(
-                            track,embed,int(appearance.get("spotify_position") or track.get("position") or 1),album.get("artist"))
-                        if track.get("spotify_track_id"):
-                            track.setdefault("sources",[]).append({"field":"spotify_track_id","source":"Spotify album embed",
-                                "url":f'https://open.spotify.com/track/{track["spotify_track_id"]}',
-                                "locator":f'release {appearance.get("release_id")}, position {appearance.get("spotify_position")}'})
-                            break
+        if checkpoint and checkpoint.is_stage_complete("spotify_matching") and spotify_stage_is_complete(report):
+            print("[checkpoint] Reusing completed Spotify matching stage", flush=True)
+        else:
+            if not spotify_identity_gaps and any(not t.get("spotify_track_id") for t in report["tracks"]):
+                print("[stage:spotify_matching] Starting album embed and API matching", flush=True)
                 if checkpoint:
                     checkpoint.save(report,"spotify_matching",people_cache)
-                print(f"[stage:spotify_matching] Finished {track.get('title')}: {'matched' if track.get('spotify_track_id') else 'unmatched'}",flush=True)
-        elif spotify_identity_gaps:
-            report["attempts"].append(source_record("Spotify album embed","spotify_track_id","not searched because Spotify identity metadata is incomplete"))
-        # Tier 2b: if MusicBrainz relationships and known-release embeds did not
-        # resolve every track, search once for the exact Spotify album, then fetch
-        # its tracklist in one paginated API request. Keep the existing embed path
-        # ahead of this and per-track hierarchical search behind it.
-        unresolved_after_embeds = [t for t in report["tracks"] if not t.get("spotify_track_id")]
-        spotify_batch_rate_limited = False
-        if unresolved_after_embeds and not spotify_identity_gaps:
-            try:
-                token = spotify_token()
-                spotify_album, album_diagnostics = spotify_search_album(
-                    album["title"], album_artist, len([t for t in report["tracks"] if not t.get("is_bonus")]), token)
-                report["attempts"].append(source_record(
-                    "Spotify Web API album search", "spotify_track_id",
-                    album_diagnostics.get("status", "no_match"),
-                    "https://api.spotify.com/v1/search",
-                    json.dumps(album_diagnostics, ensure_ascii=False)))
-                if spotify_album:
-                    spotify_album_id_value = spotify_album["id"]
-                    album_tracks = fetch_spotify_album_api(spotify_album_id_value, token)
-                    matched = apply_spotify_album_tracklist(
-                        unresolved_after_embeds, album_tracks, album_artist)
-                    report["attempts"].append(source_record(
-                        "Spotify Web API album tracklist", "spotify_track_id",
-                        f"retrieved {len(album_tracks)} tracks; matched {len(matched)}",
-                        f"https://open.spotify.com/album/{spotify_album_id_value}",
-                        json.dumps({"matched": matched, "album_track_count": len(album_tracks)}, ensure_ascii=False)))
-            except Exception as exc:
-                response = getattr(exc, "response", None)
-                spotify_batch_rate_limited = bool(response is not None and response.status_code == 429)
-                report["attempts"].append(source_record(
-                    "Spotify Web API album lookup", "spotify_track_id", "rate_limited" if spotify_batch_rate_limited else "unavailable",
-                    "https://api.spotify.com/v1/search", f"{type(exc).__name__}: {exc}"))
-
-        # Tier 3: Spotify Web API search. This is deliberately lazy: only request
-        # an API token after MusicBrainz relations and release embeds failed.
-        unresolved_spotify = ([t for t in report["tracks"] if not t.get("spotify_track_id")]
-                              if not spotify_identity_gaps else [])
-        if unresolved_spotify and spotify_batch_rate_limited:
-            for track in unresolved_spotify:
-                track["spotify_search"] = {"strategy": "hierarchical", "status": "not_run",
-                    "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"}
-        elif unresolved_spotify:
-            try:
-                token = spotify_token()
-                for track in unresolved_spotify:
+                spotify_embeds={}
+                # Fetch first-appearance, alternate-edition, and curated release embeds.
+                release_ids=spotify_release_ids_for_album(report,album,release.get("id"))
+                for release_id in release_ids:
                     try:
-                        spotify_id, diagnostics = spotify_search_hierarchical(track, token)
-                        track["spotify_search"] = diagnostics
-                        report["attempts"].append(source_record(
-                            "Spotify Web API search", "spotify_track_id",
-                            diagnostics.get("status", "no_match"),
-                            "https://api.spotify.com/v1/search",
-                            json.dumps(diagnostics, ensure_ascii=False)))
-                        if spotify_id:
-                            track["spotify_track_id"] = spotify_id
-                            track.setdefault("sources", []).append({
-                                "field": "spotify_track_id", "source": "Spotify Web API search",
-                                "url": f"https://open.spotify.com/track/{spotify_id}",
-                                "locator": f"hierarchical search tier: {diagnostics.get('matched_tier')}"})
+                        print(f"[stage:spotify_matching] Checking MusicBrainz release embed {release_id}",flush=True)
+                        release_obj=release if release_id==release.get("id") else mb.release(release_id)
+                        album_spotify_id=spotify_album_id_for_release(release_obj,album,release_id,release.get("id"))
+                        if not album_spotify_id:
+                            report["attempts"].append(source_record("MusicBrainz URL relationships","spotify_track_id","no Spotify album URL relationship",f"https://musicbrainz.org/release/{release_id}"))
+                            continue
+                        candidates=fetch_spotify_album(album_spotify_id)
+                        spotify_embeds[release_id]=candidates
+                        report["attempts"].append(source_record("Spotify album embed","spotify_track_id","album embed retrieved",f"https://open.spotify.com/album/{album_spotify_id}",f"{len(candidates)} embedded tracks from MusicBrainz release {release_id}"))
                     except Exception as exc:
-                        track["spotify_search"] = {"strategy": "hierarchical", "status": "search_error",
-                            "error": f"{type(exc).__name__}: {exc}"}
+                        report["attempts"].append(source_record("Spotify album embed","spotify_track_id","unavailable",f"https://musicbrainz.org/release/{release_id}",str(exc)))
+                bonus_by_id={x.get("recording_mbid"):x for x in (report.get("release_history") or {}).get("bonus_track_candidates",[])}
+                for track in report["tracks"]:
+                    if track.get("spotify_track_id"):
+                        continue
+                    print(f"[stage:spotify_matching] Resolving Spotify ID for {track.get('title')}",flush=True)
+                    if track.get("is_bonus"):
+                        candidate=bonus_by_id.get(track.get("recording_mbid"),{})
+                        appearances=sorted(candidate.get("release_appearances",[]),key=lambda x:x.get("date") or "9999")
+                        for appearance in appearances:
+                            embed=spotify_embeds.get(appearance.get("release_id"))
+                            if not embed:
+                                continue
+                            track["spotify_track_id"]=match_spotify_album_track(track,embed,int(appearance.get("spotify_position") or track.get("position") or 1),album.get("artist"))
+                            if track.get("spotify_track_id"):
+                                track.setdefault("sources",[]).append({"field":"spotify_track_id","source":"Spotify album embed","url":f'https://open.spotify.com/track/{track["spotify_track_id"]}',"locator":f'edition release {appearance.get("release_id")}, position {appearance.get("spotify_position")}'})
+                                break
+                    else:
+                        appearances=[{"release_id":release.get("id"),"spotify_position":track.get("position")}]
+                        appearances.extend(sorted(track.get("release_appearances",[]),key=lambda x:x.get("date") or "9999")[:2])
+                        curated_ids=set(album.get("edition_release_ids",[]))
+                        appearances.extend(x for x in track.get("release_appearances",[])
+                            if x.get("release_id") in curated_ids)
+                        # The curated edition list has already been checked against the original
+                        # programme order. If a MusicBrainz appearance row is absent, its original
+                        # track position is still a safe Spotify-embed fallback for these editions.
+                        appearances.extend({"release_id":release_id,"spotify_position":track.get("position")}
+                            for release_id in curated_ids)
+                        for appearance in appearances:
+                            embed=spotify_embeds.get(appearance.get("release_id"))
+                            if not embed:
+                                continue
+                            track["spotify_track_id"]=match_spotify_album_track(
+                                track,embed,int(appearance.get("spotify_position") or track.get("position") or 1),album.get("artist"))
+                            if track.get("spotify_track_id"):
+                                track.setdefault("sources",[]).append({"field":"spotify_track_id","source":"Spotify album embed",
+                                    "url":f'https://open.spotify.com/track/{track["spotify_track_id"]}',
+                                    "locator":f'release {appearance.get("release_id")}, position {appearance.get("spotify_position")}'})
+                                break
+                    if checkpoint:
+                        checkpoint.save(report,"spotify_matching",people_cache)
+                    print(f"[stage:spotify_matching] Finished {track.get('title')}: {'matched' if track.get('spotify_track_id') else 'unmatched'}",flush=True)
+            elif spotify_identity_gaps:
+                report["attempts"].append(source_record("Spotify album embed","spotify_track_id","not searched because Spotify identity metadata is incomplete"))
+            # Tier 2b: if MusicBrainz relationships and known-release embeds did not
+            # resolve every track, search once for the exact Spotify album, then fetch
+            # its tracklist in one paginated API request. Keep the existing embed path
+            # ahead of this and per-track hierarchical search behind it.
+            unresolved_after_embeds = [t for t in report["tracks"] if not t.get("spotify_track_id")]
+            spotify_batch_rate_limited = False
+            if unresolved_after_embeds and not spotify_identity_gaps:
+                try:
+                    token = spotify_token()
+                    spotify_album, album_diagnostics = spotify_search_album(
+                        album["title"], album_artist, len([t for t in report["tracks"] if not t.get("is_bonus")]), token)
+                    report["attempts"].append(source_record(
+                        "Spotify Web API album search", "spotify_track_id",
+                        album_diagnostics.get("status", "no_match"),
+                        "https://api.spotify.com/v1/search",
+                        json.dumps(album_diagnostics, ensure_ascii=False)))
+                    if spotify_album:
+                        spotify_album_id_value = spotify_album["id"]
+                        album_tracks = fetch_spotify_album_api(spotify_album_id_value, token)
+                        matched = apply_spotify_album_tracklist(
+                            unresolved_after_embeds, album_tracks, album_artist)
                         report["attempts"].append(source_record(
-                            "Spotify Web API search", "spotify_track_id", "unavailable",
-                            "https://api.spotify.com/v1/search", f"{type(exc).__name__}: {exc}"))
-                        # A persistent 429/service failure is shared by the API
-                        # client. Stop issuing requests, but explicitly mark every
-                        # remaining track so the report never implies it was searched.
-                        remaining = unresolved_spotify[unresolved_spotify.index(track) + 1:]
-                        for skipped in remaining:
-                            skipped["spotify_search"] = {"strategy": "hierarchical", "status": "not_run",
-                                "reason": "Spotify API unavailable after prior track search failure"}
-                        break
-            except Exception as exc:
-                report["attempts"].append(source_record(
-                    "Spotify Web API", "spotify_track_id", "unavailable",
-                    "https://accounts.spotify.com/api/token", f"{type(exc).__name__}: {exc}"))
+                            "Spotify Web API album tracklist", "spotify_track_id",
+                            f"retrieved {len(album_tracks)} tracks; matched {len(matched)}",
+                            f"https://open.spotify.com/album/{spotify_album_id_value}",
+                            json.dumps({"matched": matched, "album_track_count": len(album_tracks)}, ensure_ascii=False)))
+                except Exception as exc:
+                    response = getattr(exc, "response", None)
+                    spotify_batch_rate_limited = bool(response is not None and response.status_code == 429)
+                    report["attempts"].append(source_record(
+                        "Spotify Web API album lookup", "spotify_track_id", "rate_limited" if spotify_batch_rate_limited else "unavailable",
+                        "https://api.spotify.com/v1/search", f"{type(exc).__name__}: {exc}"))
+    
+            # Tier 3: Spotify Web API search. This is deliberately lazy: only request
+            # an API token after MusicBrainz relations and release embeds failed.
+            unresolved_spotify = ([t for t in report["tracks"] if not t.get("spotify_track_id")]
+                                  if not spotify_identity_gaps else [])
+            if unresolved_spotify and spotify_batch_rate_limited:
                 for track in unresolved_spotify:
                     track["spotify_search"] = {"strategy": "hierarchical", "status": "not_run",
-                        "reason": f"Spotify API authentication unavailable: {type(exc).__name__}: {exc}"}
-
-        # Tier 4: optional cross-catalogue ISRC/MBID resolvers. These providers
-        # can return Spotify IDs even while Spotify's own API is quota-limited.
-        # Their IDs are accepted only after the adapter verifies title, artist,
-        # ISRC (when present), and duration; MBID-only links remain review leads.
-        unresolved_external = [t for t in report["tracks"] if not t.get("spotify_track_id") and t.get("title") and t.get("artist") and t.get("duration_ms") is not None]
-        if unresolved_external:
-            try:
-                from scripts.spotify_external_match import external_spotify_candidates
-                for track in unresolved_external:
-                    diagnostics = external_spotify_candidates(track)
-                    track["spotify_external_matches"] = diagnostics
-                    for result in diagnostics:
-                        outcome = result.get("status", "unknown")
-                        report["attempts"].append(source_record(
-                            f"Spotify cross-catalogue {result.get('provider', 'provider')}",
-                            "spotify_track_id", outcome,
-                            "https://api.sonovault.now/v1/tracks/links"
-                            if result.get("provider") == "sonovault"
-                            else "https://api.musicfetch.io/isrc",
-                            json.dumps(result, ensure_ascii=False)))
-                        candidate_id = result.get("spotify_track_id")
-                        if candidate_id and SPOTIFY_ID_RE.fullmatch(str(candidate_id)):
-                            track["spotify_track_id"] = candidate_id
-                            track.setdefault("sources", []).append({
-                                "field": "spotify_track_id",
-                                "source": f"Verified {result.get('provider')} cross-catalogue match",
-                                "url": f"https://open.spotify.com/track/{candidate_id}",
-                                "locator": result.get("lookup", {}).get("identity_reason", "Provider identity verified"),
-                            })
+                        "reason": "Spotify album lookup exhausted retries after HTTP 429; per-track requests deferred to avoid further rate limiting"}
+            elif unresolved_spotify:
+                try:
+                    token = spotify_token()
+                    for track in unresolved_spotify:
+                        try:
+                            spotify_id, diagnostics = spotify_search_hierarchical(track, token)
+                            track["spotify_search"] = diagnostics
+                            report["attempts"].append(source_record(
+                                "Spotify Web API search", "spotify_track_id",
+                                diagnostics.get("status", "no_match"),
+                                "https://api.spotify.com/v1/search",
+                                json.dumps(diagnostics, ensure_ascii=False)))
+                            if spotify_id:
+                                track["spotify_track_id"] = spotify_id
+                                track.setdefault("sources", []).append({
+                                    "field": "spotify_track_id", "source": "Spotify Web API search",
+                                    "url": f"https://open.spotify.com/track/{spotify_id}",
+                                    "locator": f"hierarchical search tier: {diagnostics.get('matched_tier')}"})
+                        except Exception as exc:
+                            track["spotify_search"] = {"strategy": "hierarchical", "status": "search_error",
+                                "error": f"{type(exc).__name__}: {exc}"}
+                            report["attempts"].append(source_record(
+                                "Spotify Web API search", "spotify_track_id", "unavailable",
+                                "https://api.spotify.com/v1/search", f"{type(exc).__name__}: {exc}"))
+                            # A persistent 429/service failure is shared by the API
+                            # client. Stop issuing requests, but explicitly mark every
+                            # remaining track so the report never implies it was searched.
+                            remaining = unresolved_spotify[unresolved_spotify.index(track) + 1:]
+                            for skipped in remaining:
+                                skipped["spotify_search"] = {"strategy": "hierarchical", "status": "not_run",
+                                    "reason": "Spotify API unavailable after prior track search failure"}
                             break
-                    if checkpoint:
-                        checkpoint.save(report, "spotify_matching", people_cache)
-            except Exception as exc:
-                report["attempts"].append(source_record(
-                    "Spotify cross-catalogue providers", "spotify_track_id", "unavailable",
-                    "https://api.sonovault.now/v1/tracks/links",
-                    f"{type(exc).__name__}: {exc}"))
-
-        # Tier 5: independent Spotify public-web search. This deliberately runs
-        # even after the Web API quota is exhausted: the public player search is a
-        # separate metadata surface and may still return verifiable track objects.
-        # It uses the same strict identity rules and never accepts an ambiguous
-        # candidate or a candidate whose exposed ISRC conflicts with MusicBrainz.
-        unresolved_public = [t for t in report["tracks"] if not t.get("spotify_track_id") and t.get("title") and t.get("artist") and t.get("duration_ms") is not None]
-        if unresolved_public:
-            try:
-                from scripts.spotify_public_match import (
-                    PublicSearchDeferred, public_search_candidates,
-                    select_public_candidate,
-                )
-                public_session = requests.Session()
-                public_session.headers.update({
-                    "User-Agent": UA,
-                    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-                    "Accept-Language": "en-US,en;q=0.9",
-                })
-                for index, track in enumerate(unresolved_public):
-                    try:
-                        candidates, queries, incomplete = public_search_candidates(
-                            public_session, track, pause=0.15)
-                        if incomplete:
-                            outcome, track_id, note = "incomplete_search", None, (
-                                "Spotify public search returned a truncated candidate window; no ID assigned.")
-                        else:
-                            track_id, outcome, note = select_public_candidate(track, candidates)
-                        diagnostics = {
-                            "strategy": "spotify_public_search",
-                            "status": outcome,
-                            "queries": queries,
-                            "candidate_count": len(candidates),
-                            "note": note,
-                        }
-                        track["spotify_public_search"] = diagnostics
-                        report["attempts"].append(source_record(
-                            "Spotify public web search", "spotify_track_id", outcome,
-                            "https://open.spotify.com/search/",
-                            json.dumps(diagnostics, ensure_ascii=False)))
-                        if track_id and SPOTIFY_ID_RE.fullmatch(str(track_id)):
-                            track["spotify_track_id"] = track_id
-                            track.setdefault("sources", []).append({
-                                "field": "spotify_track_id",
-                                "source": "Spotify public web search",
-                                "url": f"https://open.spotify.com/track/{track_id}",
-                                "locator": "Unique strict title/artist/duration match from Spotify public search",
-                            })
-                    except PublicSearchDeferred as exc:
-                        track["spotify_public_search"] = {
-                            "strategy": "spotify_public_search",
-                            "status": "deferred",
-                            "reason": str(exc),
-                        }
-                        report["attempts"].append(source_record(
-                            "Spotify public web search", "spotify_track_id", "deferred",
-                            "https://open.spotify.com/search/", str(exc)))
-                        for skipped in unresolved_public[index + 1:]:
-                            skipped["spotify_public_search"] = {
+                except Exception as exc:
+                    report["attempts"].append(source_record(
+                        "Spotify Web API", "spotify_track_id", "unavailable",
+                        "https://accounts.spotify.com/api/token", f"{type(exc).__name__}: {exc}"))
+                    for track in unresolved_spotify:
+                        track["spotify_search"] = {"strategy": "hierarchical", "status": "not_run",
+                            "reason": f"Spotify API authentication unavailable: {type(exc).__name__}: {exc}"}
+    
+            # Tier 4: optional cross-catalogue ISRC/MBID resolvers. These providers
+            # can return Spotify IDs even while Spotify's own API is quota-limited.
+            # Their IDs are accepted only after the adapter verifies title, artist,
+            # ISRC (when present), and duration; MBID-only links remain review leads.
+            unresolved_external = [t for t in report["tracks"] if not t.get("spotify_track_id") and t.get("title") and t.get("artist") and t.get("duration_ms") is not None]
+            if unresolved_external:
+                try:
+                    from scripts.spotify_external_match import external_spotify_candidates
+                    for track in unresolved_external:
+                        diagnostics = external_spotify_candidates(track)
+                        track["spotify_external_matches"] = diagnostics
+                        for result in diagnostics:
+                            outcome = result.get("status", "unknown")
+                            report["attempts"].append(source_record(
+                                f"Spotify cross-catalogue {result.get('provider', 'provider')}",
+                                "spotify_track_id", outcome,
+                                "https://api.sonovault.now/v1/tracks/links"
+                                if result.get("provider") == "sonovault"
+                                else "https://api.musicfetch.io/isrc",
+                                json.dumps(result, ensure_ascii=False)))
+                            candidate_id = result.get("spotify_track_id")
+                            if candidate_id and SPOTIFY_ID_RE.fullmatch(str(candidate_id)):
+                                track["spotify_track_id"] = candidate_id
+                                track.setdefault("sources", []).append({
+                                    "field": "spotify_track_id",
+                                    "source": f"Verified {result.get('provider')} cross-catalogue match",
+                                    "url": f"https://open.spotify.com/track/{candidate_id}",
+                                    "locator": result.get("lookup", {}).get("identity_reason", "Provider identity verified"),
+                                })
+                                break
+                        if checkpoint:
+                            checkpoint.save(report, "spotify_matching", people_cache)
+                except Exception as exc:
+                    report["attempts"].append(source_record(
+                        "Spotify cross-catalogue providers", "spotify_track_id", "unavailable",
+                        "https://api.sonovault.now/v1/tracks/links",
+                        f"{type(exc).__name__}: {exc}"))
+    
+            # Tier 5: independent Spotify public-web search. This deliberately runs
+            # even after the Web API quota is exhausted: the public player search is a
+            # separate metadata surface and may still return verifiable track objects.
+            # It uses the same strict identity rules and never accepts an ambiguous
+            # candidate or a candidate whose exposed ISRC conflicts with MusicBrainz.
+            unresolved_public = [t for t in report["tracks"] if not t.get("spotify_track_id") and t.get("title") and t.get("artist") and t.get("duration_ms") is not None]
+            if unresolved_public:
+                try:
+                    from scripts.spotify_public_match import (
+                        PublicSearchDeferred, public_search_candidates,
+                        select_public_candidate,
+                    )
+                    public_session = requests.Session()
+                    public_session.headers.update({
+                        "User-Agent": UA,
+                        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                        "Accept-Language": "en-US,en;q=0.9",
+                    })
+                    for index, track in enumerate(unresolved_public):
+                        try:
+                            candidates, queries, incomplete = public_search_candidates(
+                                public_session, track, pause=0.15)
+                            if incomplete:
+                                outcome, track_id, note = "incomplete_search", None, (
+                                    "Spotify public search returned a truncated candidate window; no ID assigned.")
+                            else:
+                                track_id, outcome, note = select_public_candidate(track, candidates)
+                            diagnostics = {
                                 "strategy": "spotify_public_search",
-                                "status": "not_run",
-                                "reason": "Spotify public search was rate-limited on a prior track",
+                                "status": outcome,
+                                "queries": queries,
+                                "candidate_count": len(candidates),
+                                "note": note,
                             }
-                        break
-                    except Exception as exc:
-                        track["spotify_public_search"] = {
-                            "strategy": "spotify_public_search",
-                            "status": "unavailable",
-                            "error": f"{type(exc).__name__}: {exc}",
-                        }
-                        report["attempts"].append(source_record(
-                            "Spotify public web search", "spotify_track_id", "unavailable",
-                            "https://open.spotify.com/search/",
-                            f"{type(exc).__name__}: {exc}"))
-                    if checkpoint:
-                        checkpoint.save(report, "spotify_matching", people_cache)
-            except Exception as exc:
-                report["attempts"].append(source_record(
-                    "Spotify public web search", "spotify_track_id", "unavailable",
-                    "https://open.spotify.com/search/",
-                    f"{type(exc).__name__}: {exc}"))
-
-        if not spotify_identity_gaps:
-            for override in album.get("spotify_track_id_overrides",[]):
-                track=next((x for x in report["tracks"] if x.get("recording_mbid")==override.get("recording_mbid")),None)
-                spotify_id=str(override.get("spotify_track_id") or "")
-                if track and not track.get("spotify_track_id") and SPOTIFY_ID_RE.fullmatch(spotify_id):
-                    track["spotify_track_id"]=spotify_id
-                    track.setdefault("sources",[]).append({"field":"spotify_track_id","source":"Spotify track page",
-                        "url":override.get("source_url") or f"https://open.spotify.com/track/{spotify_id}",
-                        "locator":override.get("source_locator") or "Track identity matched against title, artist, duration and recording metadata"})
-                    report["attempts"].append(source_record("Spotify track page","spotify_track_id","matched by source-backed fallback",
-                        override.get("source_url") or f"https://open.spotify.com/track/{spotify_id}",override.get("source_locator")))
-    valid_spotify_titles={norm(track.get("title","")) for track in report["tracks"]
-        if SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id") or ""))}
-    report["spotify_missing"]=[{"track":track.get("title"),"field":"spotify_track_id","reason":"not found; optional metadata only"}
-        for track in report["tracks"] if not SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id") or ""))]
-    lyricist_overrides={norm(k):str(v).casefold() for k,v in (album.get("lyricist_status_overrides") or {}).items()}
-    for track in report["tracks"]:
-        if track.get("lyricist"):
-            track["lyricist_status"]="credited"
-        else:
-            track["lyricist_status"]=lyricist_overrides.get(norm(track.get("title","")),"unknown")
-            if track["lyricist_status"] in {"instrumental","no_lyrics","no_lyricist","not_applicable","confirmed_none"}:
-                track.setdefault("sources",[]).append({
-                    "field":"lyricist_status","source":"Curated track-content review",
-                    "url":album.get("lyricist_status_source_url") or album.get("official_metadata_url"),
-                    "locator":"Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
-                })
-            if track["lyricist_status"]=="unknown" and not any(
-                item.get("field")=="lyricist_status" and norm(item.get("track",""))==norm(track.get("title",""))
-                for item in report["missing"]):
-                report["missing"].append({"track":track.get("title"),"field":"lyricist_status",
-                    "reason":"no lyricist credit found, but absence has not been confirmed"})
-    report["publication_ready"]=not report["missing"]
-    report["research_finished"] = datetime.now(timezone.utc).isoformat()
-    report["publication_ready"] = report["publication_ready"]
-    print(f"[stage:spotify_matching] Complete; {sum(bool(t.get('spotify_track_id')) for t in report['tracks'])}/{len(report['tracks'])} tracks matched", flush=True)
-    if checkpoint:
-        checkpoint.save(report, "spotify_matching", people_cache, stage_complete=spotify_stage_is_complete(report))
+                            track["spotify_public_search"] = diagnostics
+                            report["attempts"].append(source_record(
+                                "Spotify public web search", "spotify_track_id", outcome,
+                                "https://open.spotify.com/search/",
+                                json.dumps(diagnostics, ensure_ascii=False)))
+                            if track_id and SPOTIFY_ID_RE.fullmatch(str(track_id)):
+                                track["spotify_track_id"] = track_id
+                                track.setdefault("sources", []).append({
+                                    "field": "spotify_track_id",
+                                    "source": "Spotify public web search",
+                                    "url": f"https://open.spotify.com/track/{track_id}",
+                                    "locator": "Unique strict title/artist/duration match from Spotify public search",
+                                })
+                        except PublicSearchDeferred as exc:
+                            track["spotify_public_search"] = {
+                                "strategy": "spotify_public_search",
+                                "status": "deferred",
+                                "reason": str(exc),
+                            }
+                            report["attempts"].append(source_record(
+                                "Spotify public web search", "spotify_track_id", "deferred",
+                                "https://open.spotify.com/search/", str(exc)))
+                            for skipped in unresolved_public[index + 1:]:
+                                skipped["spotify_public_search"] = {
+                                    "strategy": "spotify_public_search",
+                                    "status": "not_run",
+                                    "reason": "Spotify public search was rate-limited on a prior track",
+                                }
+                            break
+                        except Exception as exc:
+                            track["spotify_public_search"] = {
+                                "strategy": "spotify_public_search",
+                                "status": "unavailable",
+                                "error": f"{type(exc).__name__}: {exc}",
+                            }
+                            report["attempts"].append(source_record(
+                                "Spotify public web search", "spotify_track_id", "unavailable",
+                                "https://open.spotify.com/search/",
+                                f"{type(exc).__name__}: {exc}"))
+                        if checkpoint:
+                            checkpoint.save(report, "spotify_matching", people_cache)
+                except Exception as exc:
+                    report["attempts"].append(source_record(
+                        "Spotify public web search", "spotify_track_id", "unavailable",
+                        "https://open.spotify.com/search/",
+                        f"{type(exc).__name__}: {exc}"))
+    
+            if not spotify_identity_gaps:
+                for override in album.get("spotify_track_id_overrides",[]):
+                    track=next((x for x in report["tracks"] if x.get("recording_mbid")==override.get("recording_mbid")),None)
+                    spotify_id=str(override.get("spotify_track_id") or "")
+                    if track and not track.get("spotify_track_id") and SPOTIFY_ID_RE.fullmatch(spotify_id):
+                        track["spotify_track_id"]=spotify_id
+                        track.setdefault("sources",[]).append({"field":"spotify_track_id","source":"Spotify track page",
+                            "url":override.get("source_url") or f"https://open.spotify.com/track/{spotify_id}",
+                            "locator":override.get("source_locator") or "Track identity matched against title, artist, duration and recording metadata"})
+                        report["attempts"].append(source_record("Spotify track page","spotify_track_id","matched by source-backed fallback",
+                            override.get("source_url") or f"https://open.spotify.com/track/{spotify_id}",override.get("source_locator")))
+        valid_spotify_titles={norm(track.get("title","")) for track in report["tracks"]
+            if SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id") or ""))}
+        report["spotify_missing"]=[{"track":track.get("title"),"field":"spotify_track_id","reason":"not found; optional metadata only"}
+            for track in report["tracks"] if not SPOTIFY_ID_RE.fullmatch(str(track.get("spotify_track_id") or ""))]
+        lyricist_overrides={norm(k):str(v).casefold() for k,v in (album.get("lyricist_status_overrides") or {}).items()}
+        for track in report["tracks"]:
+            if track.get("lyricist"):
+                track["lyricist_status"]="credited"
+            else:
+                track["lyricist_status"]=lyricist_overrides.get(norm(track.get("title","")),"unknown")
+                if track["lyricist_status"] in {"instrumental","no_lyrics","no_lyricist","not_applicable","confirmed_none"}:
+                    track.setdefault("sources",[]).append({
+                        "field":"lyricist_status","source":"Curated track-content review",
+                        "url":album.get("lyricist_status_source_url") or album.get("official_metadata_url"),
+                        "locator":"Track reviewed as instrumental/no-lyrics; no lyricist credit applies."
+                    })
+                if track["lyricist_status"]=="unknown" and not any(
+                    item.get("field")=="lyricist_status" and norm(item.get("track",""))==norm(track.get("title",""))
+                    for item in report["missing"]):
+                    report["missing"].append({"track":track.get("title"),"field":"lyricist_status",
+                        "reason":"no lyricist credit found, but absence has not been confirmed"})
+        report["publication_ready"]=not report["missing"]
+        report["research_finished"] = datetime.now(timezone.utc).isoformat()
+        report["publication_ready"] = report["publication_ready"]
+        print(f"[stage:spotify_matching] Complete; {sum(bool(t.get('spotify_track_id')) for t in report['tracks'])}/{len(report['tracks'])} tracks matched", flush=True)
+        if checkpoint:
+            checkpoint.save(report, "spotify_matching", people_cache, stage_complete=spotify_stage_is_complete(report))
     return report
 
 
