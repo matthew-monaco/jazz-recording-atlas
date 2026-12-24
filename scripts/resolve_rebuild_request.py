@@ -16,6 +16,17 @@ def album_is_configured(album: dict[str, Any]) -> bool:
         and int(album.get("expected_original_tracks", 0) or 0) > 0
     )
 
+def load_dispatch(base: Path) -> dict[str, Any] | None:
+    path = base / "dispatch.json"
+    start_path = base / "start.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    if start_path.exists():
+        # The start marker survives successful deployments that consume dispatch.json.
+        return json.loads(start_path.read_text(encoding="utf-8"))
+    return None
+
+
 def next_pending_album(queue: dict[str, Any], state: dict[str, Any]) -> str | None:
     albums = queue.get("albums", []) or []
     completed = set(state.get("completed", []) or [])
@@ -80,15 +91,7 @@ def resolve_request(queue, state, dispatch=None, event_name="push", inputs=None,
 def main():
     queue = json.loads(Path("data/rebuild/queue.json").read_text(encoding="utf-8"))
     state = json.loads(Path("data/rebuild/state.json").read_text(encoding="utf-8"))
-    path = Path("data/rebuild/dispatch.json")
-    start_path = Path("data/rebuild/start.json")
-    if path.exists():
-        dispatch = json.loads(path.read_text(encoding="utf-8"))
-    elif start_path.exists():
-        # The start marker survives successful deployments that consume dispatch.json.
-        dispatch = json.loads(start_path.read_text(encoding="utf-8"))
-    else:
-        dispatch = None
+    dispatch = load_dispatch(Path("data/rebuild"))
     pending_path = Path("data/rebuild/pending-publication.json")
     pending = json.loads(pending_path.read_text(encoding="utf-8")) if pending_path.exists() else None
     result = resolve_request(queue, state, dispatch, os.environ.get("GITHUB_EVENT_NAME","push"), {
