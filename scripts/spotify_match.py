@@ -17,6 +17,14 @@ from typing import Any
 
 import requests
 
+try:
+    from scripts.rebuild_album import spotify_search_query_tiers, spotify_candidate_identity
+except ModuleNotFoundError as exc:
+    if exc.name != "scripts":
+        raise
+    # Direct script execution puts the scripts directory, not the repository root, on sys.path.
+    from rebuild_album import spotify_search_query_tiers, spotify_candidate_identity
+
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://api.spotify.com/v1"
 TOKEN_URL = "https://accounts.spotify.com/api/token"
@@ -25,6 +33,10 @@ DEFAULT_CACHE = ROOT / "data" / "spotify-matches.json"
 
 class SpotifyQuotaExceeded(RuntimeError):
     """Spotify development quota is exhausted; stop matching but keep catalog refresh alive."""
+
+
+class SpotifyRateLimitDeferred(SpotifyQuotaExceeded):
+    """A long Spotify Retry-After must be deferred rather than slept through inline."""
 
 
 def normalize(value: str | None) -> str:
@@ -52,6 +64,39 @@ def artist_similarity(target: list[str], candidate: list[dict[str, Any]]) -> flo
     return sum(scores) / len(scores)
 
 
+def spotify_search_all(
+    session: requests.Session, query: str, headers: dict[str, str], *,
+    max_results: int = 200,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Page search results and flag incomplete windows instead of guessing uniqueness."""
+    items, offset, total, truncated = [], 0, None, False
+    while offset < max_results:
+        response = spotify_get(
+            session, f"{API}/search", headers,
+            {"q": query, "type": "track", "limit": 50, "offset": offset},
+        )
+        result = response.json().get("tracks", {}) or {}
+        page = result.get("items", []) or []
+        has_next = bool(result.get("next"))
+        items.extend(page)
+        if result.get("total") is not None:
+            total = int(result["total"])
+        offset += len(page)
+        if not page:
+            truncated = has_next or (total is not None and offset < total)
+            break
+        if total is not None and offset >= total:
+            break
+        if not has_next and total is None:
+            break
+        if offset >= max_results:
+            truncated = True
+            break
+    if total is not None and len(items) < total:
+        truncated = True
+    return items, {"total": total, "retrieved": len(items), "truncated": truncated}
+
+
 def score_track(recording: dict[str, Any], candidate: dict[str, Any]) -> float:
     title_score = similarity(recording["title"], candidate.get("name", ""))
     artist_score = artist_similarity(recording.get("artists", []), candidate.get("artists", []))
@@ -65,16 +110,50 @@ def score_track(recording: dict[str, Any], candidate: dict[str, Any]) -> float:
     return 0.65 * title_score + 0.25 * artist_score + 0.10 * duration_score
 
 
+def retry_after_seconds(value: str | None, fallback: float) -> float:
+    if value:
+        try:
+            return max(0.0, float(value))
+        except (TypeError, ValueError):
+            from email.utils import parsedate_to_datetime
+            try:
+                retry_at = parsedate_to_datetime(value)
+                if retry_at.tzinfo is None:
+                    retry_at = retry_at.replace(tzinfo=timezone.utc)
+                return max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds())
+            except (TypeError, ValueError, OverflowError):
+                pass
+    return max(0.0, float(fallback))
+
+
 def get_token(session: requests.Session, client_id: str, client_secret: str) -> str:
     raw = base64.b64encode(f"{client_id}:{client_secret}".encode()).decode()
-    response = session.post(
-        TOKEN_URL,
-        headers={"Authorization": f"Basic {raw}"},
-        data={"grant_type": "client_credentials"},
-        timeout=30,
-    )
-    response.raise_for_status()
-    return response.json()["access_token"]
+    for attempt in range(3):
+        response = session.post(
+            TOKEN_URL,
+            headers={"Authorization": f"Basic {raw}"},
+            data={"grant_type": "client_credentials"},
+            timeout=30,
+        )
+        if response.status_code == 429:
+            try:
+                body = response.json()
+            except ValueError:
+                body = {}
+            reason = (body.get("error") or {}).get("reason")
+            delay = retry_after_seconds(response.headers.get("Retry-After"), 2 ** attempt)
+            if reason == "QUOTA_EXCEEDED":
+                raise SpotifyQuotaExceeded("Spotify development-mode quota exceeded at token endpoint.")
+            if delay > 120 or attempt == 2:
+                raise SpotifyRateLimitDeferred(f"Spotify token endpoint rate-limited; retry after {delay:g}s.")
+            time.sleep(delay)
+            continue
+        if response.status_code in {500, 502, 503, 504} and attempt < 2:
+            time.sleep(min(30, 2 ** attempt))
+            continue
+        response.raise_for_status()
+        return response.json()["access_token"]
+    raise SpotifyRateLimitDeferred("Spotify token endpoint exhausted bounded retries.")
 
 
 def spotify_get(
@@ -93,13 +172,11 @@ def spotify_get(
             reason = (body.get("error") or {}).get("reason")
             if reason == "QUOTA_EXCEEDED":
                 raise SpotifyQuotaExceeded("Spotify development-mode quota exceeded; stop and retry after quota resets.")
+            delay = retry_after_seconds(response.headers.get("Retry-After"), 2 ** attempt)
+            if delay > 120:
+                raise SpotifyRateLimitDeferred(f"Spotify HTTP 429; retry after {delay:g}s.")
             if attempt >= max_retries:
-                response.raise_for_status()
-            retry_after = response.headers.get("Retry-After", "1")
-            try:
-                delay = max(1.0, float(retry_after))
-            except ValueError:
-                delay = 1.0
+                raise SpotifyRateLimitDeferred(f"Spotify HTTP 429 persisted after {max_retries + 1} attempts.")
             time.sleep(delay)
             continue
         if response.status_code in {500, 502, 503, 504} and attempt < max_retries:
@@ -249,73 +326,90 @@ def match_one(
 ) -> dict[str, Any]:
     artists = [name.strip() for name in (row["artist_names"] or "").split(",") if name.strip()]
     isrcs = [value.strip().upper() for value in (row["isrcs"] or "").split(",") if value.strip()]
-    isrc_query = query_for_isrc(isrcs[0]) if isrcs else None
-    title_query = query_for(row["canonical_title"], artists)
-    request_query = isrc_query or title_query
-    response = spotify_get(
-        session, f"{API}/search", headers,
-        {"q": request_query, "type": "track", "limit": 10},
-    )
-    items = response.json().get("tracks", {}).get("items", [])
-    time.sleep(pause)
-
-    # ISRC search is preferred when MusicBrainz already supplies one.
-    # Fall back to title/artist search only when the ISRC query has no results.
-    if not items and isrcs:
-        request_query = title_query
-        response = spotify_get(
-            session, f"{API}/search", headers,
-            {"q": request_query, "type": "track", "limit": 10},
-        )
-        items = response.json().get("tracks", {}).get("items", [])
-        time.sleep(pause)
-    query = f"{isrc_query} -> {title_query}" if isrc_query and request_query == title_query else request_query
-
-    scored = sorted(
-        ((score_track(
-            {"title": row["canonical_title"], "duration_ms": row["duration_ms"], "artists": artists},
-            item,
-        ), item) for item in items),
-        key=lambda pair: pair[0],
-        reverse=True,
-    )
-    now = datetime.now(timezone.utc).isoformat()
-    if not scored:
-        return {
-            "status": "not_found", "matchedAt": now, "query": query,
-            "notes": "No Spotify tracks returned for the MusicBrainz ISRC or title/artist query.",
-        }
-    best_score, best = scored[0]
-    second_score = scored[1][0] if len(scored) > 1 else 0.0
-    candidate_isrc = str((best.get("external_ids") or {}).get("isrc") or "").upper()
-    isrc_match = bool(isrcs and candidate_isrc and candidate_isrc == isrcs[0])
-    threshold = 0.88 if isrc_match else 0.92
-    margin = 0.02 if isrc_match else 0.035
-    # When MusicBrainz provides an ISRC, title/artist similarity alone cannot
-    # prove that Spotify returned the same recording/version. Keep non-exact
-    # ISRC candidates in review even when their textual score is very high.
-    if best_score >= threshold and best_score - second_score >= margin and (not isrcs or isrc_match):
-        status = "matched"
-    elif best_score >= 0.55:
-        status = "needs_review"
-    else:
-        status = "not_found"
-    rationale = (
-        "Exact MusicBrainz ISRC plus title/artist/duration score."
-        if isrc_match else
-        "Title/artist/duration score; automatic match requires >= 0.92 and a 0.035 lead."
-    )
-    return {
-        "status": status,
-        "trackId": best.get("id"),
-        "uri": best.get("uri"),
-        "url": (best.get("external_urls") or {}).get("spotify"),
-        "score": round(best_score, 4),
-        "matchedAt": now,
-        "query": query,
-        "notes": rationale,
+    track = {
+        "title": row["canonical_title"], "artist": artists[0] if artists else "",
+        "artist_credits": [{"name": name} for name in artists],
+        "duration_ms": row["duration_ms"], "isrcs": isrcs,
     }
+    tiers = spotify_search_query_tiers(track)
+    now = datetime.now(timezone.utc).isoformat()
+    attempted = []
+    best_review = None
+    for tier, request_query in tiers:
+        items, page_info = spotify_search_all(session, request_query, headers)
+        attempted.append({"tier": tier, "query": request_query, **page_info})
+        time.sleep(pause)
+        if page_info["truncated"]:
+            return {
+                "status": "needs_review", "matchedAt": now, "query": request_query,
+                "notes": "Spotify search result window was truncated; no unique recording ID assigned.",
+            }
+        if not items:
+            continue
 
+        accepted = []
+        for candidate in items:
+            is_match, score, evidence = spotify_candidate_identity(track, candidate)
+            if is_match:
+                accepted.append((score, candidate, evidence))
+        accepted.sort(key=lambda x: x[0], reverse=True)
+        if not accepted:
+            # Keep a fuzzy suggestion for human review, but never promote it.
+            fuzzy = sorted(((score_track(
+                {"title": row["canonical_title"], "duration_ms": row["duration_ms"], "artists": artists},
+                item), item) for item in items), key=lambda x: x[0], reverse=True)
+            if fuzzy and (best_review is None or fuzzy[0][0] > best_review[0]):
+                best_review = (fuzzy[0][0], fuzzy[0][1], request_query)
+            continue
+
+        if len(accepted) > 1:
+            score, candidate, evidence = accepted[0]
+            return {
+                "status": "needs_review", "trackId": candidate.get("id"),
+                "uri": candidate.get("uri"),
+                "url": (candidate.get("external_urls") or {}).get("spotify"),
+                "score": round(score / 175.0, 4), "matchedAt": now,
+                "query": request_query,
+                "notes": f"Multiple Spotify recordings satisfy normalized title, artist and duration; ambiguous. Evidence: {evidence}",
+            }
+
+        score, candidate, evidence = accepted[0]
+        candidate_isrc = str((candidate.get("external_ids") or {}).get("isrc") or "").upper()
+        isrc_match = bool(isrcs and candidate_isrc and candidate_isrc in isrcs)
+        if isrcs and not isrc_match:
+            return {
+                "status": "needs_review", "trackId": candidate.get("id"),
+                "uri": candidate.get("uri"),
+                "url": (candidate.get("external_urls") or {}).get("spotify"),
+                "score": round(score / 175.0, 4), "matchedAt": now,
+                "query": request_query,
+                "notes": "Title, artist, variant and duration align, but Spotify did not expose a matching ISRC; exact recording identity remains unverified.",
+            }
+        return {
+            "status": "matched", "trackId": candidate.get("id"),
+            "uri": candidate.get("uri"),
+            "url": (candidate.get("external_urls") or {}).get("spotify"),
+            "score": round(score / 175.0, 4), "matchedAt": now,
+            "query": request_query,
+            "notes": "Exact MusicBrainz ISRC plus normalized title/artist/variant/duration."
+                    if isrc_match else
+                    "Unique normalized title/artist/variant and near-identical duration match.",
+        }
+
+    if best_review:
+        score, candidate, query = best_review
+        return {
+            "status": "needs_review", "trackId": candidate.get("id"),
+            "uri": candidate.get("uri"),
+            "url": (candidate.get("external_urls") or {}).get("spotify"),
+            "score": round(score, 4), "matchedAt": now, "query": query,
+            "notes": "Fuzzy suggestion only; it failed strict recording identity checks. No automatic Spotify ID assigned.",
+        }
+    return {
+        "status": "not_found", "matchedAt": now,
+        "query": json.dumps(attempted, ensure_ascii=False),
+        "notes": "No Spotify candidate passed normalized title, artist, variant and duration checks.",
+    }
 
 def run_matching(
     db: sqlite3.Connection, session: requests.Session, token: str,
@@ -373,7 +467,11 @@ def main() -> None:
     if not client_id or not client_secret:
         raise SystemExit("Missing SPOTIFY_CLIENT_ID or SPOTIFY_CLIENT_SECRET.")
     session = requests.Session()
-    bearer = get_token(session, client_id, client_secret)
+    try:
+        bearer = get_token(session, client_id, client_secret)
+    except SpotifyQuotaExceeded as exc:
+        print(f"Spotify token acquisition deferred by quota/rate limit: {exc}")
+        return
     with sqlite3.connect(args.db) as db:
         db.execute("PRAGMA foreign_keys=ON")
         matched, reviewed, paused = run_matching(

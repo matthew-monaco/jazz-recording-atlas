@@ -85,15 +85,15 @@ def norm(value: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", value))
 
 
-def normalize_song_title(title: str) -> tuple[str, str | None]:
-    """Return composition lookup key and preserved version/arrangement qualifier."""
-    raw = title.strip()
-    # Spotify often appends edition/mastering metadata to the composition title.
-    # Remove only known terminal production labels; keep musical identity labels
-    # such as live, alternate take, take number, instrumental and intro intact.
+def strip_production_suffixes(title: str) -> str:
+    """Remove mastering/edition labels without removing performance identity."""
+    raw = str(title or "").strip()
     suffix_patterns = (
         r"\s*[-–—]\s*remaster(?:ed)?\s*\d{4}\s*/\s*rudy van gelder edition\s*$",
         r"\s*/\s*remaster(?:ed)?\s*\d{4}\s*/\s*rudy van gelder edition\s*$",
+        r"\s*[-–—]\s*rudy van gelder edition\s*/\s*remaster(?:ed)?\s*\d{4}\s*$",
+        r"\s*[-–—]\s*rudy van gelder edition(?:\s*/\s*remaster(?:ed)?(?:\s*\d{4})?)?\s*$",
+        r"\s*[-–—]\s*rudy van gelder remaster(?:ed)?(?:\s+\d{4})?\s*$",
         r"\s*(?:[-–—:]\s*)?(?:\(|\[)?\s*(?:\d{4}\s+)?(?:digital\s+)?remaster(?:ed)?(?:\s+\d{4})?\s*(?:\)|\])?\s*$",
         r"\s*[\(\[]\s*(?:original\s+)?(?:mono|stereo)\s+reference\s+master\s*[\)\]]\s*$",
         r"\s*[-–—:]\s*(?:\d{4}\s+)?(?:mono|stereo)\s+(?:mix|master)\s*$",
@@ -110,6 +110,26 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
             cleaned = re.sub(pattern, "", raw, flags=re.I)
             if cleaned != raw:
                 raw, changed = cleaned.strip(), True
+    return raw
+
+
+def spotify_title_query_forms(title: str) -> list[str]:
+    """Search raw and normalized title spellings without erasing take identity."""
+    raw = str(title or "").strip()
+    cleaned = strip_production_suffixes(raw)
+    forms = [raw, cleaned]
+    key, variant = normalize_song_title(cleaned) if cleaned else ("", None)
+    if key:
+        forms.append(key)
+    if variant:
+        forms.append(f"{key} {variant}")
+    seen = set()
+    return [x for x in forms if x and not (norm(x) in seen or seen.add(norm(x)))]
+
+
+def normalize_song_title(title: str) -> tuple[str, str | None]:
+    """Return composition lookup key and preserved version/arrangement qualifier."""
+    raw = strip_production_suffixes(title)
     variant = None
     match = TAKE_RE.search(raw)
     if match:
@@ -118,8 +138,6 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
         match = VARIANT_RE.search(raw)
         if match:
             variant, raw = norm(match.group(1)), raw[:match.start()].strip()
-    # MusicBrainz may title the same take "alternate take 4" while Spotify
-    # shortens it to "take 4". Canonicalize both labels before matching.
     if variant:
         take_match = re.search(r"(?:alternate\s+)?take\s*#?\s*(\d+[a-z]?)", variant, re.I)
         if take_match:
@@ -130,12 +148,9 @@ def normalize_song_title(title: str) -> tuple[str, str | None]:
             variant = "breakdown"
     raw = re.sub(r"\s*[-–—]\s*instrumental\s*$", "", raw, flags=re.I)
     key = norm(raw)
-    # Spotify catalogue spellings differ from the title used by the original
-    # Columbia LP for these two Mingus Ah Um performances.
     key = {"better get hit in your soul": "better git it in your soul"}.get(key, key)
     key = re.sub(r"\bcolours\b", "colors", key)
     return key, variant
-
 
 def duration_compatible(a: int | None, b: int | None, tolerance_ms: int = 2000) -> bool:
     return a is not None and b is not None and abs(int(a) - int(b)) <= tolerance_ms
@@ -162,6 +177,10 @@ def safe_artist_credit(credit: Any) -> list[dict[str, Any]]:
 
 def flatten_credit(credits: list[dict[str, Any]]) -> str:
     return "".join(x["name"] + x.get("joinphrase", "") for x in credits).strip()
+
+
+class MusicBrainzRateLimitDeferred(RuntimeError):
+    """A long MusicBrainz Retry-After must be deferred, not slept through inline."""
 
 
 class MusicBrainz:
@@ -191,7 +210,24 @@ class MusicBrainz:
                 if response.status_code in (429, 503, 500, 502, 504):
                     if attempt == 5:
                         response.raise_for_status()
-                    delay = min(60, float(response.headers.get("Retry-After", 2 ** attempt)))
+                    raw_retry = response.headers.get("Retry-After")
+                    delay = float(2 ** attempt)
+                    if raw_retry:
+                        try:
+                            delay = max(0.0, float(raw_retry))
+                        except (TypeError, ValueError):
+                            try:
+                                retry_at = parsedate_to_datetime(raw_retry)
+                                if retry_at.tzinfo is None:
+                                    retry_at = retry_at.replace(tzinfo=timezone.utc)
+                                delay = max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds())
+                            except (TypeError, ValueError, OverflowError):
+                                pass
+                    if delay > 120:
+                        raise MusicBrainzRateLimitDeferred(
+                            f"MusicBrainz {path} rate-limited; retry after {delay:g}s."
+                        )
+                    print(f"[MusicBrainz] Respecting Retry-After/backoff for {delay:.1f}s", flush=True)
                     time.sleep(delay)
                     continue
                 response.raise_for_status()
@@ -207,27 +243,125 @@ class MusicBrainz:
                 time.sleep(delay)
         raise RuntimeError(f"MusicBrainz request failed: {url}: {last_error}")
 
-    def find_release(self, title: str, artist: str) -> dict[str, Any]:
-        query = f'release:"{title}" AND artist:"{artist}"'
-        result = self.get("/release", {"query": query, "limit": 10})
-        releases = result.get("releases", [])
-        if not releases:
-            raise RuntimeError(f"No MusicBrainz release search result for {title} / {artist}")
-        # Prefer an exact normalized title + artist-credit match, then earliest date.
+    def find_release(self, title: str, artist: str,
+                     album: dict[str, Any] | None = None) -> dict[str, Any]:
+        """Search multiple MusicBrainz query forms and reject unresolved edition ambiguity."""
+        album = album or {}
+        aliases = album.get("musicbrainz_release_title_aliases", []) or []
+        titles = [title, *[str(x) for x in aliases if x]]
+        query_tiers = []
+        for candidate_title in titles:
+            query_tiers.extend([
+                ("exact_title_artist", f'release:"{candidate_title}" AND artist:"{artist}"'),
+                ("title_artist", f'release:{candidate_title} AND artist:"{artist}"'),
+                ("exact_title", f'release:"{candidate_title}"'),
+            ])
+        unique_queries, seen_queries = [], set()
+        for tier, query in query_tiers:
+            if query.casefold() not in seen_queries:
+                seen_queries.add(query.casefold())
+                unique_queries.append((tier, query))
+        hits, attempts, truncated_queries = {}, [], []
+        for tier, query in unique_queries:
+            offset, query_count = 0, None
+            while offset < 300:
+                result = self.get("/release", {"query": query, "limit": 100, "offset": offset,
+                    "inc": "artist-credits+release-events+labels"})
+                rows = result.get("releases", []) or []
+                if result.get("count") is not None:
+                    query_count = int(result["count"])
+                attempts.append({"tier": tier, "query": query, "offset": offset,
+                                 "result_count": len(rows), "total": query_count})
+                for row in rows:
+                    if row.get("id"):
+                        hits[row["id"]] = row
+                if not rows:
+                    break
+                offset += len(rows)
+                if query_count is None or offset >= query_count:
+                    break
+            if query_count is not None and offset < query_count:
+                truncated_queries.append({"tier": tier, "query": query,
+                                          "retrieved": offset, "total": query_count})
+        if truncated_queries:
+            raise RuntimeError(f"MusicBrainz release search exceeded safe paging limit; refusing to guess: {truncated_queries}")
+        if not hits:
+            raise RuntimeError(f"No MusicBrainz release search result for {title} / {artist}; queries={attempts}")
+
+        original = album.get("original_release") or {}
+        target_year = original.get("release_year") or album.get("release_year")
+        try:
+            target_year = int(str(target_year)[:4]) if target_year else None
+        except (TypeError, ValueError):
+            target_year = None
+        target_country = str(original.get("country") or "").casefold()
+        target_label, target_catalog = norm(original.get("label") or ""), norm(original.get("catalog_number") or "")
         ranked = []
-        for release in releases:
-            credits = safe_artist_credit(release.get("artist-credit"))
-            credit_text = flatten_credit(credits)
-            score = (norm(release.get("title", "")) == norm(title)) * 4
-            score += (norm(credit_text) == norm(artist)) * 3
-            score += bool(release.get("date")) * 1
-            ranked.append((score, release.get("date") or "9999", release))
-        ranked.sort(key=lambda x: (-x[0], x[1]))
-        return ranked[0][2]
+        for release in hits.values():
+            credit_text = flatten_credit(safe_artist_credit(release.get("artist-credit")))
+            release_title_key, release_title_variant = normalize_song_title(str(release.get("title") or ""))
+            title_match = any(
+                (release_title_key, norm(release_title_variant or "")) ==
+                (normalize_song_title(x)[0], norm(normalize_song_title(x)[1] or ""))
+                for x in titles
+            )
+            artist_key = norm(credit_text)
+            artist_match = bool(artist_key and (
+                artist_key == norm(artist) or norm(artist) in artist_key or artist_key in norm(artist)))
+            if not title_match or not artist_match:
+                continue
+            event_rows = release.get("release-events") or []
+            event_dates = [str(x.get("date")) for x in event_rows
+                           if isinstance(x, dict) and x.get("date")]
+            date = str(release.get("date") or (min(event_dates) if event_dates else ""))
+            try:
+                year = int(date[:4])
+            except (TypeError, ValueError):
+                year = None
+            score = 100
+            if target_year and year:
+                score += max(-30, 35 - 10 * abs(target_year - year))
+            elif target_year:
+                score -= 15
+            event_countries = []
+            for event in event_rows:
+                if not isinstance(event, dict):
+                    continue
+                area = event.get("area") or {}
+                if isinstance(area, dict):
+                    event_countries.extend(str(x).casefold() for x in (area.get("iso-3166-1-codes") or []))
+                    if area.get("name"):
+                        event_countries.append(str(area["name"]).casefold())
+            release_country = str(release.get("country") or "").casefold()
+            if target_country and (release_country == target_country or target_country in event_countries):
+                score += 15
+            label_rows = release.get("label-info") or []
+            labels = [norm((x.get("label") or {}).get("name") or "") for x in label_rows if isinstance(x, dict)]
+            catalogs = [norm(x.get("catalog-number") or "") for x in label_rows if isinstance(x, dict)]
+            if target_label and any(target_label == x or target_label in x or x in target_label for x in labels if x):
+                score += 15
+            if target_catalog and target_catalog in catalogs:
+                score += 25
+            ranked.append((score, year or 9999, release))
+        ranked.sort(key=lambda x: (-x[0], x[1], str(x[2].get("id") or "")))
+        if not ranked:
+            raise RuntimeError(f"MusicBrainz returned results, but none matched exact title and artist credit for {title} / {artist}")
+        best_score = ranked[0][0]
+        best = [row for score, _, row in ranked if score == best_score]
+        if len(best) != 1:
+            summary = [{"id": row.get("id"), "title": row.get("title"), "date": row.get("date"),
+                        "country": row.get("country"), "score": score}
+                       for score, _, row in ranked[:10]]
+            raise RuntimeError(f"Ambiguous MusicBrainz release match for {title} / {artist}; refusing to guess: {summary}")
+        selected = best[0]
+        selected["search_diagnostics"] = {"strategy": "multi_tier_exact_artist_edition_ranked",
+            "queries": attempts, "candidate_count": len(hits), "target_year": target_year,
+            "selected_score": best_score}
+        return selected
 
     def release(self, mbid: str) -> dict[str, Any]:
         return self.get(f"/release/{mbid}", {
-            "inc": "recordings+artist-credits+labels+release-groups+url-rels+release-group-level-rels+recording-level-rels+work-rels+work-level-rels+artist-rels+isrcs"
+            "inc": "recordings+artist-credits+labels+release-events+release-groups+url-rels+release-group-level-rels+recording-level-rels+work-rels+work-level-rels+artist-rels+isrcs"
         })
 
     def recording(self, mbid: str) -> dict[str, Any]:
@@ -417,26 +551,28 @@ def spotify_api_get(url: str, token: str, params: dict[str, Any] | None = None) 
 
 def select_spotify_album_candidate(items: list[dict[str, Any]], title: str, artist: str,
                                    expected_track_count: int | None = None) -> tuple[dict[str, Any] | None, dict[str, Any]]:
-    """Select only a unique exact album/artist result; prefer matching programme length."""
+    """Select a unique edition-aware album; never substitute a live album for a studio one."""
+    target_key, target_variant = normalize_song_title(title)
     exact = []
     for item in items:
-        if norm(str(item.get("name") or "")) != norm(title):
+        candidate_key, candidate_variant = normalize_song_title(str(item.get("name") or ""))
+        if candidate_key != target_key or norm(candidate_variant or "") != norm(target_variant or ""):
             continue
         artists = [norm(str(x.get("name") or "")) for x in item.get("artists", []) if isinstance(x, dict)]
         artist_key = norm(artist)
-        if not artist_key or not any(a == artist_key for a in artists):
+        if not artist_key or not any(a == artist_key or a in artist_key or artist_key in a for a in artists):
             continue
         exact.append(item)
     same_length = [x for x in exact if expected_track_count and x.get("total_tracks") == expected_track_count]
     pool = same_length if same_length else exact
     diagnostics = {
-        "exact_album_artist_candidates": [{
+        "edition_aware_album_candidates": [{
             "id": x.get("id"), "name": x.get("name"),
             "artists": [a.get("name") for a in x.get("artists", []) if isinstance(a, dict)],
             "total_tracks": x.get("total_tracks"), "release_date": x.get("release_date")
         } for x in exact],
         "expected_track_count": expected_track_count,
-        "selection": "unique_exact_album_artist_and_track_count" if same_length else "unique_exact_album_artist"
+        "selection": "unique_album_artist_and_track_count" if same_length else "unique_album_artist"
     }
     if len(pool) == 1 and SPOTIFY_ID_RE.fullmatch(str(pool[0].get("id") or "")):
         diagnostics["status"] = "matched"
@@ -447,14 +583,26 @@ def select_spotify_album_candidate(items: list[dict[str, Any]], title: str, arti
 
 def spotify_search_album(title: str, artist: str, expected_track_count: int,
                          token: str) -> tuple[dict[str, Any] | None, dict[str, Any]]:
-    query = f'album:"{title}" artist:"{artist}"'
-    payload = spotify_api_get("https://api.spotify.com/v1/search", token,
-                              {"q": query, "type": "album", "limit": 10})
+    """Search raw and normalized title forms, then aggregate before selecting."""
+    all_items, queries = {}, []
+    query_pages = []
+    for title_form in spotify_title_query_forms(title):
+        query = f'album:"{title_form}" artist:"{artist}"'
+        queries.append(query)
+        items, page_info = spotify_search_items(query, "album", token)
+        query_pages.append({"query": query, **page_info})
+        if page_info["truncated"]:
+            return None, {"strategy": "multi_tier_album_search", "queries": query_pages,
+                          "result_count": len(all_items) + len(items),
+                          "status": "incomplete_search"}
+        for item in items:
+            if item.get("id"):
+                all_items[item["id"]] = item
     album, diagnostics = select_spotify_album_candidate(
-        payload.get("albums", {}).get("items", []), title, artist, expected_track_count)
-    diagnostics.update({"strategy": "album_search", "query": query})
+        list(all_items.values()), title, artist, expected_track_count)
+    diagnostics.update({"strategy": "multi_tier_album_search", "queries": query_pages,
+                        "result_count": len(all_items)})
     return album, diagnostics
-
 
 def fetch_spotify_album_api(album_id: str, token: str) -> list[dict[str, Any]]:
     """Fetch an album's complete ordered tracklist through Spotify's batch endpoint."""
@@ -522,55 +670,97 @@ def spotify_token() -> str:
 
 
 def spotify_search_query_tiers(track: dict[str, Any]) -> list[tuple[str, str]]:
-    """Cheap, highly constrained Spotify queries first; broaden only on failure."""
+    """ISRC-first search followed by raw, normalized, artist-credit and album-context tiers."""
     title = str(track.get("title") or "").strip()
-    artist = str(track.get("artist") or "").strip()
     album = str(track.get("primary_release_title") or track.get("album_title") or "").strip()
-    tiers = []
-    # MusicBrainz supplies recording-level ISRCs. Spotify still documents the
-    # isrc: track-search filter even though returned external_ids are deprecated.
+    artists = []
+    for value in [track.get("artist")] + [
+        x.get("name") for x in (track.get("artist_credits") or []) if isinstance(x, dict)
+    ]:
+        value = str(value or "").strip()
+        if value and norm(value) not in {norm(x) for x in artists}:
+            artists.append(value)
+    tiers, seen_isrcs = [], set()
     for isrc in track.get("isrcs", []) or []:
         value = str(isrc or "").strip().upper()
-        if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{3}[0-9]{7}", value):
+        if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{3}[0-9]{7}", value) and value not in seen_isrcs:
+            seen_isrcs.add(value)
             tiers.append((f"isrc_{value}", f"isrc:{value}"))
-    if title and artist:
-        tiers.append(("exact_title_artist", f'track:"{title}" artist:"{artist}"'))
-    if title and album:
-        tiers.append(("title_album", f'track:"{title}" album:"{album}"'))
-    if title and artist:
-        tiers.append(("broad_title_artist", f'{title} {artist}'))
+    for index, title_form in enumerate(spotify_title_query_forms(title)):
+        title_label = "raw" if index == 0 else f"normalized_{index}"
+        for artist_index, artist in enumerate(artists):
+            artist_label = "primary" if artist_index == 0 else f"credit_{artist_index}"
+            tiers.append((f"{title_label}_{artist_label}",
+                          f'track:"{title_form}" artist:"{artist}"'))
+        if album:
+            tiers.append((f"{title_label}_album", f'track:"{title_form}" album:"{album}"'))
+    if title and artists:
+        tiers.append(("broad_title_artist", f'{title} {artists[0]}'))
     if title:
         tiers.append(("title_only", f'track:"{title}"'))
-    # Keep deterministic order while avoiding duplicate API calls.
     seen = set()
     return [(name, query) for name, query in tiers
             if not (query.casefold() in seen or seen.add(query.casefold()))]
 
 
 def spotify_candidate_identity(track: dict[str, Any], candidate: dict[str, Any]) -> tuple[bool, int, dict[str, Any]]:
-    """Conservative recording-level check; never use title alone for auto-matching."""
+    """Require normalized title+variant, artist and near-identical duration."""
     target_key, target_variant = normalize_song_title(str(track.get("title") or ""))
     candidate_key, candidate_variant = normalize_song_title(str(candidate.get("name") or ""))
     title_ok = target_key == candidate_key and norm(target_variant or "") == norm(candidate_variant or "")
-    wanted_artist = norm(str(track.get("artist") or ""))
+    wanted_artists = [norm(str(track.get("artist") or ""))]
+    wanted_artists.extend(norm(str(x.get("name") or "")) for x in track.get("artist_credits", [])
+                           if isinstance(x, dict))
+    wanted_artists = [x for x in wanted_artists if x]
     candidate_artists = [norm(str(x.get("name") or "")) for x in candidate.get("artists", [])
-                         if isinstance(x, dict)]
-    artist_ok = bool(wanted_artist and any(
-        a and (a == wanted_artist or a in wanted_artist or wanted_artist in a)
-        for a in candidate_artists))
+                         if isinstance(x, dict) and x.get("name")]
+    artist_ok = bool(wanted_artists and candidate_artists and any(
+        wanted == actual or wanted in actual or actual in wanted
+        for wanted in wanted_artists for actual in candidate_artists))
     target_duration, candidate_duration = track.get("duration_ms"), candidate.get("duration_ms")
     duration_delta = (abs(int(target_duration) - int(candidate_duration))
                       if target_duration is not None and candidate_duration is not None else None)
-    duration_ok = duration_delta is not None and duration_delta <= 5000
+    tolerance = int(track.get("spotify_duration_tolerance_ms") or 10000)
+    duration_ok = duration_delta is not None and duration_delta <= tolerance
     album_name = norm(str(track.get("primary_release_title") or track.get("album_title") or ""))
     candidate_album = norm(str((candidate.get("album") or {}).get("name") or ""))
     album_ok = bool(album_name and candidate_album and album_name == candidate_album)
-    # A strong artist match plus near-identical duration is required. Album
-    # agreement adds confidence but cannot compensate for a different artist.
     accepted = title_ok and artist_ok and duration_ok
     score = (100 if title_ok else 0) + (35 if artist_ok else 0) + (25 if duration_ok else 0) + (15 if album_ok else 0)
-    return accepted, score, {"title_match": title_ok, "artist_match": artist_ok,
-                             "duration_delta_ms": duration_delta, "album_match": album_ok}
+    return accepted, score, {"title_match": title_ok, "target_variant": target_variant,
+                             "candidate_variant": candidate_variant, "artist_match": artist_ok,
+                             "duration_delta_ms": duration_delta, "duration_tolerance_ms": tolerance,
+                             "album_match": album_ok}
+
+
+def spotify_search_items(query: str, search_type: str, token: str,
+                         max_results: int = 200) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Page Spotify search results; never treat a truncated result window as unique."""
+    result_key = "tracks" if search_type == "track" else "albums"
+    items, offset, total, truncated = [], 0, None, False
+    while offset < max_results:
+        payload = spotify_api_get("https://api.spotify.com/v1/search", token,
+            {"q": query, "type": search_type, "limit": 50, "offset": offset})
+        result = payload.get(result_key, {}) or {}
+        page = result.get("items", []) or []
+        has_next = bool(result.get("next"))
+        items.extend(page)
+        if result.get("total") is not None:
+            total = int(result["total"])
+        offset += len(page)
+        if not page:
+            truncated = has_next or (total is not None and offset < total)
+            break
+        if total is not None and offset >= total:
+            break
+        if not has_next and (total is None or offset >= total):
+            break
+        if offset >= max_results:
+            truncated = True
+            break
+    if total is not None and len(items) < total:
+        truncated = True
+    return items, {"total": total, "retrieved": len(items), "truncated": truncated}
 
 
 def spotify_search_hierarchical(track: dict[str, Any], token: str, max_tiers: int | None = None) -> tuple[str | None, dict[str, Any]]:
@@ -581,21 +771,22 @@ def spotify_search_hierarchical(track: dict[str, Any], token: str, max_tiers: in
     if max_tiers is not None:
         tiers = tiers[:max_tiers]
     for tier, query in tiers:
-        payload = spotify_api_get(
-            "https://api.spotify.com/v1/search", token,
-            {"q": query, "type": "track", "limit": 10})
-        candidates = payload.get("tracks", {}).get("items", [])
+        candidates, page_info = spotify_search_items(query, "track", token)
+        diagnostics["queries"].append({"tier": tier, "query": query, **page_info})
+        if page_info["truncated"]:
+            diagnostics["status"] = "incomplete_search"
+            diagnostics["incomplete_tier"] = tier
+            return None, diagnostics
         ranked = []
         for candidate in candidates:
             accepted, score, evidence = spotify_candidate_identity(track, candidate)
             if accepted and SPOTIFY_ID_RE.fullmatch(str(candidate.get("id") or "")):
                 ranked.append((score, candidate, evidence))
-        diagnostics["queries"].append({"tier": tier, "query": query,
-            "candidate_count": len(candidates),
-            "accepted_candidates": [{"id": c.get("id"), "title": c.get("name"),
+        diagnostics["queries"][-1]["candidate_count"] = len(candidates)
+        diagnostics["queries"][-1]["accepted_candidates"] = [{"id": c.get("id"), "title": c.get("name"),
                 "artists": [a.get("name") for a in c.get("artists", []) if isinstance(a, dict)],
                 "duration_ms": c.get("duration_ms"), "score": score, **evidence}
-                for score, c, evidence in ranked]})
+                for score, c, evidence in ranked]
         if len(ranked) == 1:
             diagnostics["status"] = "matched"
             diagnostics["matched_tier"] = tier
@@ -979,7 +1170,7 @@ def apply_credit_overrides(album, report):
 def research_album(album: dict[str, Any], people_cache: dict[str, Any], checkpoint=None) -> dict[str, Any]:
     print(f"[research] Starting {album.get('title')} by {album.get('artist')}", flush=True)
     mb = MusicBrainz()
-    searched = {"id": album["musicbrainz_release_id"]} if album.get("musicbrainz_release_id") else mb.find_release(album["title"], album["artist"])
+    searched = {"id": album["musicbrainz_release_id"]} if album.get("musicbrainz_release_id") else mb.find_release(album["title"], album["artist"], album)
     print(f"[research] Fetching MusicBrainz release {searched['id']}", flush=True)
     release = mb.release(searched["id"])
     print(f"[research] Loaded release metadata; building track report", flush=True)

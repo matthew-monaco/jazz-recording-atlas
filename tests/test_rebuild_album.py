@@ -1,6 +1,9 @@
+import json
 import unittest
+from unittest.mock import patch
+from pathlib import Path
 
-from scripts.rebuild_album import normalize_song_title, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after, spotify_stage_is_complete, spotify_album_id_for_release, spotify_matching_metadata_gaps, personnel_is_explicitly_uncredited
+from scripts.rebuild_album import MusicBrainz, MusicBrainzRateLimitDeferred, normalize_song_title, spotify_title_query_forms, duration_compatible, norm, SPOTIFY_ID_RE, apply_track_variant_overrides, match_spotify_album_track, recording_date_from_relations, apply_recording_date_overrides, apply_credit_overrides, spotify_search_query_tiers, spotify_candidate_identity, spotify_search_items, spotify_search_hierarchical, spotify_search_album, select_spotify_album_candidate, apply_spotify_album_tracklist, spotify_retry_after, spotify_stage_is_complete, spotify_album_id_for_release, spotify_matching_metadata_gaps, personnel_is_explicitly_uncredited
 
 
 class RebuildAlbumTests(unittest.TestCase):
@@ -48,8 +51,180 @@ class RebuildAlbumTests(unittest.TestCase):
         tiers = spotify_search_query_tiers(track)
         self.assertEqual(tiers[0], ("isrc_USFI86500001", "isrc:USFI86500001"))
         self.assertEqual([name for name, _ in tiers],
-                         ["isrc_USFI86500001", "exact_title_artist", "title_album",
+                         ["isrc_USFI86500001", "raw_primary", "raw_album",
                           "broad_title_artist", "title_only"])
+
+    def test_rvg_suffix_order_is_normalized_without_losing_take_identity(self):
+        cases = [
+            "Idle Moments - Rudy Van Gelder Edition / Remastered 1999",
+            "Jean De Fleur - Rudy Van Gelder Edition / Remastered 1999",
+            "Totem Pole - Remastered 1999/Rudy Van Gelder Edition",
+        ]
+        for source in cases:
+            self.assertEqual(normalize_song_title(source), (norm(source.split(" - ")[0]), None))
+        self.assertEqual(
+            normalize_song_title("Totem Pole (Alternate Take) - Rudy Van Gelder Edition / Remastered 1999"),
+            ("totem pole", "alternate take"),
+        )
+
+    def test_spotify_search_includes_raw_and_normalized_forms_and_artist_credits(self):
+        track = {"title":"Totem Pole - Rudy Van Gelder Edition / Remastered 1999",
+                 "artist":"Lee Morgan", "artist_credits":[{"name":"Lee Morgan Quintet"}],
+                 "primary_release_title":"The Sidewinder"}
+        tiers = spotify_search_query_tiers(track)
+        queries = [query for _, query in tiers]
+        self.assertTrue(any('track:"Totem Pole"' in q for q in queries))
+        self.assertTrue(any('artist:"Lee Morgan Quintet"' in q for q in queries))
+        self.assertTrue(any('album:"The Sidewinder"' in q for q in queries))
+        self.assertEqual(spotify_title_query_forms("Totem Pole - Rudy Van Gelder Edition / Remastered 1999")[1],
+                         "Totem Pole")
+
+    def test_a_love_supreme_curated_edition_ids_and_spotify_album_mappings_are_exact(self):
+        queue=json.loads(Path("data/rebuild/queue.json").read_text(encoding="utf-8"))
+        album=next(x for x in queue["albums"] if x["id"]=="a-love-supreme")
+        self.assertEqual(album["edition_release_ids"],[
+            "eb5f77b4-1201-4df8-9d5c-76bc417ebd66",
+            "15f4a77e-1299-4383-8adf-6195d157b6d0",
+            "5c2547ca-1c78-43b1-a499-065205e4b6e2",
+        ])
+        self.assertEqual(album["edition_spotify_album_ids"],{
+            "eb5f77b4-1201-4df8-9d5c-76bc417ebd66":"5mHaZSJyH9DJcOlq1HVsjh",
+            "5c2547ca-1c78-43b1-a499-065205e4b6e2":"2oYI2J7TMZPGvjSMRfVfDR",
+        })
+
+    def test_spotify_album_search_normalizes_mastering_suffix_but_not_live_edition(self):
+        items = [
+            {"id":"A"*22, "name":"A Love Supreme (Deluxe Edition)",
+             "artists":[{"name":"John Coltrane"}], "total_tracks":8},
+            {"id":"B"*22, "name":"A Love Supreme Live in Concert",
+             "artists":[{"name":"John Coltrane"}], "total_tracks":4},
+        ]
+        selected, diagnostics = select_spotify_album_candidate(
+            items, "A Love Supreme", "John Coltrane", expected_track_count=8)
+        self.assertEqual(selected["id"], "A"*22)
+        self.assertEqual(diagnostics["status"], "matched")
+
+    def test_spotify_search_paginates_before_claiming_a_unique_match(self):
+        first_items=[{"id":f"{i:022d}","name":f"Other Album {i}",
+                      "artists":[{"name":"John Coltrane"}]} for i in range(50)]
+        second_items=[{"id":"Z"*22,"name":"A Love Supreme",
+                       "artists":[{"name":"John Coltrane"}],"total_tracks":4}]
+        pages=[
+            {"albums":{"items":first_items,"total":51,"next":"next-page"}},
+            {"albums":{"items":second_items,"total":51,"next":None}},
+        ]
+        with patch("scripts.rebuild_album.spotify_api_get",side_effect=pages) as api:
+            selected,diagnostics=spotify_search_album("A Love Supreme","John Coltrane",4,"token")
+        self.assertEqual(selected["id"],"Z"*22)
+        self.assertEqual(diagnostics["status"],"matched")
+        self.assertEqual(api.call_count,2)
+        self.assertEqual(api.call_args_list[1].args[2]["offset"],50)
+
+    def test_spotify_truncated_search_never_assigns_a_unique_id(self):
+        page={"tracks":{"items":[{"id":f"{i:022d}","name":"Pursuance",
+            "artists":[{"name":"John Coltrane"}],"duration_ms":641000} for i in range(50)],
+            "total":251,"next":"next-page"}}
+        with patch("scripts.rebuild_album.spotify_api_get",return_value=page):
+            spotify_id,diagnostics=spotify_search_hierarchical(
+                {"title":"Pursuance","artist":"John Coltrane","duration_ms":641000},"token")
+        self.assertIsNone(spotify_id)
+        self.assertEqual(diagnostics["status"],"incomplete_search")
+        self.assertTrue(diagnostics["queries"][0]["truncated"])
+
+    def test_spotify_candidate_identity_allows_small_mastering_duration_drift_only(self):
+        track={"title":"Totem Pole","artist":"Lee Morgan","duration_ms":614946}
+        candidate={"name":"Totem Pole - Remastered 1999/Rudy Van Gelder Edition",
+                   "artists":[{"name":"Lee Morgan"}],"duration_ms":622000}
+        accepted, _, evidence = spotify_candidate_identity(track,candidate)
+        self.assertTrue(accepted)
+        self.assertEqual(evidence["duration_delta_ms"],7054)
+        candidate["duration_ms"]=630000
+        self.assertFalse(spotify_candidate_identity(track,candidate)[0])
+
+    def test_musicbrainz_release_search_uses_multiple_tiers_and_original_edition_evidence(self):
+        class FakeMusicBrainz(MusicBrainz):
+            def __init__(self):
+                super().__init__(pause=0)
+                self.calls=[]
+            def get(self, path, params=None):
+                self.calls.append((path, params))
+                if path != "/release":
+                    return {}
+                return {"releases":[
+                    {"id":"reissue","title":"Blue Train","date":"1997","country":"US",
+                     "artist-credit":[{"name":"John Coltrane"}]},
+                    {"id":"original","title":"Blue Train","date":"1957","country":"US",
+                     "artist-credit":[{"name":"John Coltrane"}]},
+                ]}
+        mb=FakeMusicBrainz()
+        selected=mb.find_release("Blue Train","John Coltrane",
+            {"original_release":{"release_year":1957,"country":"US"}})
+        self.assertEqual(selected["id"],"original")
+        self.assertGreaterEqual(len(mb.calls),3)
+        self.assertTrue(all(call[1]["limit"]==100 for call in mb.calls))
+        self.assertTrue(all("release-events" in call[1]["inc"] for call in mb.calls))
+
+    def test_musicbrainz_long_retry_after_is_deferred_without_sleeping(self):
+        mb=MusicBrainz(pause=0)
+        response=unittest.mock.Mock(status_code=429,headers={"Retry-After":"3600"})
+        mb.session.get=unittest.mock.Mock(return_value=response)
+        with patch("scripts.rebuild_album.time.sleep") as sleep:
+            with self.assertRaises(MusicBrainzRateLimitDeferred):
+                mb.get("/release",{"query":"release:Blue Train"})
+        self.assertEqual(mb.session.get.call_count,1)
+        sleep.assert_not_called()
+
+    def test_musicbrainz_release_search_pages_beyond_first_hundred_results(self):
+        class PagedMusicBrainz(MusicBrainz):
+            def __init__(self):
+                super().__init__(pause=0)
+                self.calls=[]
+            def get(self,path,params=None):
+                self.calls.append(params)
+                if params.get("offset",0)==0:
+                    rows=[{"id":f"reissue-{i}","title":"Blue Train","date":"1997","country":"US",
+                           "artist-credit":[{"name":"John Coltrane"}]} for i in range(100)]
+                else:
+                    rows=[{"id":"original","title":"Blue Train","date":"1957","country":"US",
+                           "artist-credit":[{"name":"John Coltrane"}]}]
+                return {"count":101,"releases":rows}
+        mb=PagedMusicBrainz()
+        selected=mb.find_release("Blue Train","John Coltrane",
+            {"original_release":{"release_year":1957,"country":"US"}})
+        self.assertEqual(selected["id"],"original")
+        self.assertTrue(any(call.get("offset")==100 for call in mb.calls))
+        self.assertTrue(all(call.get("limit")==100 for call in mb.calls))
+
+    def test_musicbrainz_release_search_normalizes_edition_suffix_and_uses_release_events(self):
+        class EditionMusicBrainz(MusicBrainz):
+            def __init__(self):
+                super().__init__(pause=0)
+            def get(self,path,params=None):
+                return {"releases":[{
+                    "id":"rvg","title":"Blue Train - Rudy Van Gelder Edition / Remastered 1997",
+                    "artist-credit":[{"name":"John Coltrane"}],
+                    "release-events":[{"date":"1957-09-15","area":{"iso-3166-1-codes":["US"]}}],
+                }]}
+        selected=EditionMusicBrainz().find_release("Blue Train","John Coltrane",
+            {"original_release":{"release_year":1957,"country":"US"}})
+        self.assertEqual(selected["id"],"rvg")
+        self.assertEqual(selected["search_diagnostics"]["strategy"],
+                         "multi_tier_exact_artist_edition_ranked")
+
+    def test_musicbrainz_release_search_refuses_equal_edition_candidates(self):
+        class FakeMusicBrainz(MusicBrainz):
+            def __init__(self):
+                super().__init__(pause=0)
+            def get(self, path, params=None):
+                return {"releases":[
+                    {"id":"one","title":"Blue Train","date":"1957","country":"US",
+                     "artist-credit":[{"name":"John Coltrane"}]},
+                    {"id":"two","title":"Blue Train","date":"1957","country":"US",
+                     "artist-credit":[{"name":"John Coltrane"}]},
+                ]}
+        with self.assertRaisesRegex(RuntimeError,"refusing to guess"):
+            FakeMusicBrainz().find_release("Blue Train","John Coltrane",
+                {"original_release":{"release_year":1957,"country":"US"}})
 
     def test_rudy_van_gelder_spotify_titles_match_original_sidewinder_tracks(self):
         titles = [
@@ -144,7 +319,7 @@ class RebuildAlbumTests(unittest.TestCase):
         tiers = spotify_search_query_tiers(track)
         self.assertEqual(len([x for x in tiers if x[0].startswith("isrc_")]), 2)
         self.assertEqual([name for name, _ in tiers[-3:]],
-                         ["title_album","broad_title_artist","title_only"])
+                         ["raw_album","broad_title_artist","title_only"])
 
     def test_remaster_suffix_is_not_a_new_composition(self):
         self.assertEqual(normalize_song_title("So What (5.0 mix)"), ("so what", None))
@@ -266,14 +441,14 @@ class RebuildAlbumTests(unittest.TestCase):
         tiers=spotify_search_query_tiers({"title":"Autumn Leaves","artist":"Cannonball Adderley",
             "primary_release_title":"Somethin' Else"})
         self.assertEqual([x[0] for x in tiers],
-            ["exact_title_artist","title_album","broad_title_artist","title_only"])
+            ["raw_primary","raw_album","broad_title_artist","title_only"])
 
     def test_spotify_search_uses_musicbrainz_isrc_before_title_fallbacks(self):
         tiers=spotify_search_query_tiers({"title":"Better Git It in Your Soul",
             "artist":"Charles Mingus","primary_release_title":"Mingus Ah Um",
             "isrcs":["USSM15900027","invalid","USSM15900027"]})
         self.assertEqual(tiers[0],("isrc_USSM15900027","isrc:USSM15900027"))
-        self.assertEqual(tiers[1][0],"exact_title_artist")
+        self.assertEqual(tiers[1][0],"raw_primary")
         self.assertEqual(len([x for x in tiers if x[0].startswith("isrc_")]),1)
 
     def test_spotify_candidate_requires_artist_title_variant_and_duration(self):

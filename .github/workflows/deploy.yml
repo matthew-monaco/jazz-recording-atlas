@@ -4,11 +4,13 @@ name: Deploy Jazz Recording Atlas
 on:
   push:
     branches: [main]
+    paths:
+      - "src/atlas-catalog.json"
+      - "src/**"
+      - "index.html"
+      - "assets/**"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Research one jazz album (clean rebuild)"]
-    types: [completed]
-    branches: [main]
 permissions:
   actions: write
   contents: write
@@ -19,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify-and-deploy:
-    if: github.event_name != 'workflow_run' || contains(fromJSON('["success","failure","cancelled"]'), github.event.workflow_run.conclusion)
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Record clean research for album')
     runs-on: ubuntu-latest
     outputs:
       has_catalog: ${{ steps.catalog.outputs.has_catalog }}
@@ -41,21 +43,21 @@ jobs:
               output.write(f"paused={str(paused).lower()}\n")
           PY
       - uses: actions/setup-node@v4
-        if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+        if: true
         with:
           node-version: 22
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install Python dependencies
-        if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+        if: true
         run: python -m pip install -r requirements.txt
       - name: Test data pipeline
-        if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+        if: true
         run: python -m unittest discover -s tests -v
       - name: Check committed catalog
         id: catalog
-        if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+        if: true
         run: |
           python - <<'PY'
           import os
@@ -88,27 +90,25 @@ jobs:
               output.write(f"has_catalog={'true' if has_catalog else 'false'}\n")
           PY
       - name: Install frontend dependencies
-        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true' && true
         run: npm install
       - name: Typecheck and build
-        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true' && true
         run: npm run build
       - uses: actions/configure-pages@v5
-        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true' && true
       - uses: actions/upload-pages-artifact@v3
-        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true' && true
         with:
           name: github-pages-${{ github.run_attempt }}
           path: dist
       - id: deployment
-        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+        if: steps.catalog.outputs.has_catalog == 'true' && steps.queue.outputs.paused != 'true' && true
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
       - name: Advance queue only after successful live deployment
-        if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && steps.deployment.outcome == 'success' && steps.queue.outputs.paused != 'true'
-        env:
-          RESEARCH_RUN_ID: ${{ github.event.workflow_run.id }}
+        if: github.event_name == 'workflow_dispatch' && steps.deployment.outcome == 'success' && steps.queue.outputs.paused != 'true'
         run: |
           python - <<'PY'
           import json, os, subprocess, sys
@@ -120,10 +120,6 @@ jobs:
               raise SystemExit(0)
 
           marker = json.loads(marker_path.read_text(encoding="utf-8"))
-          if int(marker.get("research_run_id", -1)) != int(os.environ["RESEARCH_RUN_ID"]):
-              print("Pending marker belongs to a different research run; leaving it untouched.")
-              raise SystemExit(0)
-
           if marker.get("publish_to_site") and marker.get("auto_advance"):
               subprocess.run(
                   [sys.executable, "scripts/advance_rebuild_queue.py", "--album-id", marker["album_id"]],
@@ -149,18 +145,16 @@ jobs:
           done
           echo "Could not commit queue advancement after live deployment."
           exit 1
-      - name: Pause queue after failed research or publication; preserve album for retry
-        if: github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'cancelled' || (github.event.workflow_run.conclusion == 'success' && failure())) && steps.queue.outputs.paused != 'true'
-        env:
-          RESEARCH_RUN_ID: ${{ github.event.workflow_run.id }}
-          RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
-          RESEARCH_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+      - name: Pause queue after failed publication; preserve album for retry
+        if: github.event_name == 'workflow_dispatch' && failure() && steps.queue.outputs.paused != 'true'
         run: |
-          # Resolve the failed album from the exact commit that launched that run.
-          git show "$RUN_HEAD_SHA:data/rebuild/dispatch.json" > "$RUNNER_TEMP/failed-dispatch.json"
-          ALBUM_ID="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["album_id"])' "$RUNNER_TEMP/failed-dispatch.json")"
-          if [ "$RESEARCH_CONCLUSION" = "success" ]; then FAILURE_STAGE=publication; else FAILURE_STAGE=research; fi
-          python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID" --failure-stage "$FAILURE_STAGE"
+          if [ ! -f data/rebuild/pending-publication.json ]; then
+            echo "No pending album publication marker; no rebuild queue pause is needed."
+            exit 0
+          fi
+          RESEARCH_RUN_ID="$(python -c 'import json; print(json.load(open("data/rebuild/pending-publication.json"))["research_run_id"])')"
+          ALBUM_ID="$(python -c 'import json; print(json.load(open("data/rebuild/pending-publication.json"))["album_id"])')"
+          python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID" --failure-stage publication
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data/rebuild/
@@ -168,11 +162,10 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
-            if [ "$RESEARCH_CONCLUSION" = "success" ]; then FAILURE_STAGE=publication; else FAILURE_STAGE=research; fi
-            python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID" --failure-stage "$FAILURE_STAGE"
+            python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID" --failure-stage publication
             git add -A data/rebuild/
             git diff --cached --quiet && exit 0
-            git commit -m "Pause queue after failed album pipeline"
+            git commit -m "Pause queue after failed album publication"
             if git push origin "HEAD:main"; then
               exit 0
             fi
@@ -180,38 +173,6 @@ jobs:
           done
           echo "Could not pause queue after failed album research."
           exit 1
-      - name: Resolve next album handoff
-        id: handoff
-        if: github.event_name == 'workflow_run'
-        run: |
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          state_path = Path("data/rebuild/state.json")
-          dispatch_path = Path("data/rebuild/dispatch.json")
-          state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
-          dispatch = json.loads(dispatch_path.read_text(encoding="utf-8")) if dispatch_path.exists() else {}
-          album_id = str(dispatch.get("album_id", "")).strip()
-          enabled = bool(album_id and not state.get("queue_paused")
-                         and dispatch.get("publish_to_site") and dispatch.get("auto_advance"))
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"dispatch={'true' if enabled else 'false'}\n")
-              output.write(f"album_id={album_id}\n")
-          if enabled:
-              print(f"Ready to immediately dispatch next album: {album_id}")
-          elif state.get("queue_paused"):
-              print("Queue is paused; no next album will be dispatched.")
-          else:
-              print("No eligible next dispatch is recorded; queue is complete, blocked, or manual-only.")
-          PY
-      - name: Immediately dispatch the next album
-        if: steps.handoff.outputs.dispatch == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ALBUM_ID: ${{ steps.handoff.outputs.album_id }}
-        run: |
-          gh workflow run rebuild-album.yml --ref main -f album_id="$ALBUM_ID" -f publish_to_site=true -f auto_advance=true
-          echo "Dispatched next album immediately: $ALBUM_ID"
       - name: Preserve current site until first catalog refresh
         if: steps.catalog.outputs.has_catalog != 'true'
         run: echo "No committed catalog yet; skipping Pages deployment so the currently published site remains available."

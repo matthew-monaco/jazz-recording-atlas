@@ -30,6 +30,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   # Spotify applies limits across the developer app/account. Serialize album
@@ -134,6 +135,59 @@ jobs:
             sleep $((attempt * 2))
           done
           echo "Could not publish research log after five fetch/rebase/push attempts."
+          exit 1
+      - name: Dispatch Pages deployment after successful research
+        if: success() && steps.request.outputs.publish_to_site == 'true' && steps.request.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESEARCH_RUN_ID: ${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          marker_path = Path("data/rebuild/pending-publication.json")
+          if not marker_path.exists():
+              raise SystemExit("Successful publishable run has no pending-publication marker.")
+          marker = json.loads(marker_path.read_text(encoding="utf-8"))
+          if int(marker.get("research_run_id", -1)) != int(os.environ["RESEARCH_RUN_ID"]):
+              raise SystemExit("Pending-publication marker belongs to a different research run.")
+          if not marker.get("publish_to_site"):
+              raise SystemExit("Pending-publication marker does not request a site deployment.")
+          PY
+          gh workflow run deploy.yml --ref main
+      - name: Pause queue after failed research or deployment dispatch
+        if: failure() && steps.request.outputs.skip != 'true' && steps.request.outputs.album_id != ''
+        env:
+          ALBUM_ID: ${{ steps.request.outputs.album_id }}
+          RESEARCH_RUN_ID: ${{ github.run_id }}
+        run: |
+          FAILURE_STAGE="$(python - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path("data/rebuild/pending-publication.json")
+          if path.exists():
+              marker = json.loads(path.read_text(encoding="utf-8"))
+              if int(marker.get("research_run_id", -1)) == int(os.environ["RESEARCH_RUN_ID"]):
+                  print("publication")
+                  raise SystemExit(0)
+          print("research")
+          PY
+          )"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/pause_failed_rebuild_album.py --research-run-id "$RESEARCH_RUN_ID" --album-id "$ALBUM_ID" --failure-stage "$FAILURE_STAGE"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A data/rebuild/
+            git diff --cached --quiet && exit 0
+            git commit -m "Pause queue after failed album pipeline"
+            if git push origin "HEAD:main"; then
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          echo "Could not pause queue after failed album pipeline."
           exit 1
       - name: Explain research-only run
         if: success() && steps.request.outputs.publish_to_site != 'true' && steps.request.outputs.skip != 'true'

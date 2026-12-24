@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 
 from scripts.spotify_match import (
     apply_cache, invalidate_stale_isrc_matches, load_cache, normalize, query_for, query_for_isrc, match_one, save_cache, score_track,
-    spotify_get, run_matching, SpotifyQuotaExceeded,
+    spotify_get, get_token, run_matching, SpotifyQuotaExceeded, SpotifyRateLimitDeferred,
 )
 
 
@@ -79,6 +79,24 @@ class SpotifyMatchingTests(unittest.TestCase):
             self.assertTrue(path.exists())
             db.close()
 
+    def test_long_retry_after_is_deferred_without_sleeping_or_retrying(self):
+        response = Mock(status_code=429, headers={"Retry-After":"3600"})
+        response.json.return_value = {"error":{"reason":"RATE_LIMITED"}}
+        session = Mock()
+        session.get.return_value = response
+        with self.assertRaises(SpotifyRateLimitDeferred):
+            spotify_get(session, "https://api.spotify.com/v1/search", {}, {})
+        self.assertEqual(session.get.call_count, 1)
+
+    def test_token_endpoint_quota_exhaustion_is_reported_clearly(self):
+        response = Mock(status_code=429, headers={"Retry-After":"1"})
+        response.json.return_value = {"error":{"reason":"QUOTA_EXCEEDED"}}
+        session = Mock()
+        session.post.return_value = response
+        with self.assertRaisesRegex(SpotifyQuotaExceeded, "quota exceeded"):
+            get_token(session, "client", "secret")
+        self.assertEqual(session.post.call_count, 1)
+
     def test_quota_exceeded_is_not_retried(self):
         response = Mock(status_code=429, headers={"Retry-After": "1"})
         response.json.return_value = {"error": {"reason": "QUOTA_EXCEEDED"}}
@@ -115,6 +133,42 @@ class SpotifyMatchingTests(unittest.TestCase):
         self.assertEqual(result["status"], "matched")
         self.assertIn("Exact MusicBrainz ISRC", result["notes"])
 
+    def test_default_matcher_pages_search_results_before_auto_matching(self):
+        row={"id":"paged","canonical_title":"Totem Pole","duration_ms":614946,
+             "artist_names":"Lee Morgan","isrcs":""}
+        first=[{"id":f"other-{i}","name":f"Other Track {i}","duration_ms":614946,
+                "artists":[{"name":"Lee Morgan"}]} for i in range(50)]
+        target={"id":"spotify-target","name":"Totem Pole","duration_ms":622000,
+                "artists":[{"name":"Lee Morgan"}],"external_ids":{}}
+        pages=[Mock(),Mock()]
+        pages[0].json.return_value={"tracks":{"items":first,"total":51,"next":"next"}}
+        pages[1].json.return_value={"tracks":{"items":[target],"total":51,"next":None}}
+        with patch("scripts.spotify_match.spotify_get",side_effect=pages) as get:
+            with patch("scripts.spotify_match.time.sleep"):
+                result=match_one(Mock(),{},row,pause=0)
+        self.assertEqual(result["status"],"matched")
+        self.assertEqual(result["trackId"],"spotify-target")
+        self.assertEqual(get.call_count,2)
+        self.assertEqual(get.call_args_list[1].args[3]["offset"],50)
+
+    def test_default_matcher_searches_rvg_suffix_normalized_title(self):
+        row = {
+            "id": "rvg", "canonical_title": "Totem Pole - Rudy Van Gelder Edition / Remastered 1999",
+            "duration_ms": 614946, "artist_names": "Lee Morgan", "isrcs": "",
+        }
+        candidate = {
+            "id": "spotify-rvg", "name": "Totem Pole", "duration_ms": 622000,
+            "artists": [{"name": "Lee Morgan"}], "external_ids": {},
+        }
+        response = Mock()
+        response.json.return_value = {"tracks": {"items": [candidate]}}
+        with patch("scripts.spotify_match.spotify_get", return_value=response) as get:
+            with patch("scripts.spotify_match.time.sleep"):
+                result = match_one(Mock(), {}, row, pause=0)
+        self.assertEqual(get.call_args.args[3]["q"],
+                         'track:"Totem Pole - Rudy Van Gelder Edition / Remastered 1999" artist:"Lee Morgan"')
+        self.assertEqual(result["status"], "matched")
+
     def test_isrc_search_falls_back_to_title_artist(self):
         row = {
             "id": "r2", "canonical_title": "Blue Train", "duration_ms": 640000,
@@ -135,7 +189,7 @@ class SpotifyMatchingTests(unittest.TestCase):
         self.assertEqual(get.call_count, 2)
         self.assertEqual(get.call_args.args[3]["q"], 'track:"Blue Train" artist:"John Coltrane"')
         self.assertEqual(result["status"], "needs_review")
-        self.assertIn("Title/artist/duration score", result["notes"])
+        self.assertIn("did not expose a matching ISRC", result["notes"])
 
 
     def test_old_title_only_misses_are_retried_when_musicbrainz_adds_isrc(self):
