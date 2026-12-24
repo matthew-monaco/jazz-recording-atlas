@@ -23,9 +23,7 @@ REPO_URL = "https://github.com/matthew-monaco/jazz-recording-atlas"
 API = "https://musicbrainz.org/ws/2/release/"
 INCLUDES = ",".join((
     "recordings", "artists", "artist-credits", "labels", "release-groups",
-    "artist-rels", "recording-rels", "work-rels", "work-level-rels",
-    "recording-level-rels", "release-group-level-rels", "label-rels",
-    "instrument-rels", "url-rels",
+    "artist-rels", "recording-level-rels", "work-rels", "work-level-rels",
 ))
 MBID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 
@@ -86,7 +84,8 @@ def fetch_release(mbid: str, timeout: int = 60) -> bytes:
                 return response.read()
         except HTTPError as exc:
             if exc.code not in (429, 500, 502, 503, 504) or attempt == 5:
-                raise
+                detail = exc.read().decode("utf-8", errors="replace")[:2000]
+                raise RuntimeError(f"MusicBrainz HTTP {exc.code} for {mbid}: {detail}") from exc
             retry_after = exc.headers.get("Retry-After")
             delay = float(retry_after) if retry_after and retry_after.isdigit() else min(60, 2 ** attempt)
             time.sleep(delay)
