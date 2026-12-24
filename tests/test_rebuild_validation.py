@@ -6,7 +6,7 @@ class RebuildValidationTests(unittest.TestCase):
         row={"title":"A","artist":"B","primary_release_title":"Kind of Blue","earliest_release_year":"1959","composer":[{"name":"C","life_dates":"1900-1980"}],
              "duration_ms":100000,"personnel":[{"name":"D","life_dates":"1920-1990","instruments":["trumpet"]}],
              "spotify_track_id":"1234567890123456789012","recording_date":"not found yet","lyricist_status":"instrumental"}
-        report={"album":{"expected_original_tracks":1},"tracks":[row]}
+        report={"album":{"title":"Kind of Blue","artist":"Miles Davis","expected_original_tracks":1},"tracks":[row]}
         self.assertEqual(validate(report),[])
     def test_recording_date_remains_optional_even_if_legacy_flag_is_set(self):
         row={"title":"A","artist":"B","primary_release_title":"Kind of Blue","earliest_release_year":"1959",
@@ -41,7 +41,7 @@ class RebuildValidationTests(unittest.TestCase):
         row={"title":"A","artist":"B","earliest_release_year":"1959","composer":[{"name":"C","life_dates":"1900-1980"}],
              "duration_ms":100000,"personnel":[{"name":"D","life_dates":"1920-1990","instruments":["trumpet"]}],
              "spotify_track_id":"1234567890123456789012"}
-        report={"album":{"expected_original_tracks":2},"tracks":[row,row.copy()]}
+        report={"album":{"title":"Kind of Blue","artist":"Miles Davis","expected_original_tracks":2},"tracks":[row,row.copy()]}
         self.assertTrue(any("not unique" in x for x in validate(report)))
 
 if __name__=="__main__": unittest.main()
