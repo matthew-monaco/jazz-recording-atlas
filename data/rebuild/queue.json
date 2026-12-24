@@ -805,8 +805,23 @@
       "id": "charlie-parker-with-strings-master-takes",
       "title": "Charlie Parker with Strings: The Master Takes",
       "artist": "Charlie Parker",
-      "queue_status": "candidate_pending_musicbrainz_resolution",
-      "notes": "Approved next-batch candidate (Penguin 1001 Jazz Albums guide reference). Before activation, verify the exact MusicBrainz release group, chosen original/defining release, original-program track count, and edition scope. Do not infer or fabricate identifiers or track counts."
+      "queue_status": "configured",
+      "notes": "Pinned to the US Verve 1995 compilation CD 523 984-2. MusicBrainz lists 24 tracks for this Master Takes programme. Distinct from the earlier six-track Charlie Parker With Strings album release group; this queue item intentionally represents the later master-takes compilation.",
+      "musicbrainz_release_group_id": "0043a095-d4df-313b-a600-c3df6f166f02",
+      "musicbrainz_release_id": "3b4759fd-dc06-4eb9-93e8-97d9da21ca2d",
+      "expected_original_tracks": 24,
+      "expected_total_tracks": 24,
+      "original_release": {
+        "country": "US",
+        "release_year": 1995,
+        "label": "Verve",
+        "catalog_number": "523 984-2",
+        "format": "CD"
+      },
+      "source_urls": [
+        "https://musicbrainz.org/release-group/0043a095-d4df-313b-a600-c3df6f166f02",
+        "https://musicbrainz.org/release/3b4759fd-dc06-4eb9-93e8-97d9da21ca2d"
+      ]
     },
     {
       "id": "clifford-brown-memorial-album",
@@ -819,15 +834,45 @@
       "id": "sonny-rollins-saxophone-colossus",
       "title": "Saxophone Colossus",
       "artist": "Sonny Rollins",
-      "queue_status": "candidate_pending_musicbrainz_resolution",
-      "notes": "Approved next-batch candidate (Penguin 1001 Jazz Albums guide reference). Before activation, verify the exact MusicBrainz release group, chosen original/defining release, original-program track count, and edition scope. Do not infer or fabricate identifiers or track counts."
+      "queue_status": "configured",
+      "notes": "Pinned to the original US Prestige LP 7079, released 1957-04-27; MusicBrainz lists the original five-track programme. Session date/location corroborated by the artist's official discography.",
+      "musicbrainz_release_group_id": "cf29d6a2-a18a-3bb6-a861-495148baee1f",
+      "musicbrainz_release_id": "e29d9fea-4e28-412f-8b92-93b67bcd4f85",
+      "expected_original_tracks": 5,
+      "expected_total_tracks": 5,
+      "original_release": {
+        "country": "US",
+        "release_year": 1957,
+        "label": "Prestige",
+        "catalog_number": "LP 7079",
+        "format": "12-inch vinyl"
+      },
+      "source_urls": [
+        "https://musicbrainz.org/release-group/cf29d6a2-a18a-3bb6-a861-495148baee1f",
+        "https://musicbrainz.org/release/e29d9fea-4e28-412f-8b92-93b67bcd4f85"
+      ]
     },
     {
       "id": "art-pepper-meets-rhythm-section",
       "title": "Meets the Rhythm Section",
       "artist": "Art Pepper",
-      "queue_status": "candidate_pending_musicbrainz_resolution",
-      "notes": "Approved next-batch candidate (Penguin 1001 Jazz Albums guide reference). Before activation, verify the exact MusicBrainz release group, chosen original/defining release, original-program track count, and edition scope. Do not infer or fabricate identifiers or track counts."
+      "queue_status": "configured",
+      "notes": "Pinned to the original US mono Contemporary C 3532 LP (1957), with nine tracks. Later expanded CD editions add a tenth bonus track; that material is not included in the original programme.",
+      "musicbrainz_release_group_id": "5dc7981a-c20f-361b-8365-ad677ba41b7a",
+      "musicbrainz_release_id": "54f00402-27b4-4a32-9097-53139d390a1a",
+      "expected_original_tracks": 9,
+      "expected_total_tracks": 9,
+      "original_release": {
+        "country": "US",
+        "release_year": 1957,
+        "label": "Contemporary",
+        "catalog_number": "C 3532",
+        "format": "12-inch mono vinyl"
+      },
+      "source_urls": [
+        "https://musicbrainz.org/release-group/5dc7981a-c20f-361b-8365-ad677ba41b7a",
+        "https://musicbrainz.org/release/54f00402-27b4-4a32-9097-53139d390a1a"
+      ]
     },
     {
       "id": "ellington-newport-1956-complete",
