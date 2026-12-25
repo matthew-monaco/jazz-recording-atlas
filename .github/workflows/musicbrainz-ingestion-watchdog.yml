@@ -2,7 +2,7 @@ name: MusicBrainz ingestion stale-run watchdog
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -56,7 +56,7 @@ jobs:
                   raise RuntimeError(f'GitHub API {method} {path}: HTTP {exc.code}: {detail}') from exc
 
           now = dt.datetime.now(dt.timezone.utc)
-          runs = api('/actions/runs?branch=main&per_page=100').get('workflow_runs', [])
+          runs = api('/actions/workflows/467107473/runs?branch=main&per_page=100').get('workflow_runs', [])
           candidates = [
               run for run in runs
               if run.get('path') == '.github/workflows/musicbrainz-catalog-api-ingestion.yml'
@@ -64,7 +64,9 @@ jobs:
           ]
           report = {'checked_at': now.isoformat(), 'stale_after_minutes': 135, 'runs': []}
           for run in candidates:
-              started = run.get('run_started_at') or run.get('created_at')
+              jobs = api(f'/actions/runs/{run[\"id\"]}/jobs?per_page=100').get('jobs', [])
+              active_starts = [job.get('started_at') for job in jobs if job.get('status') == 'in_progress' and job.get('started_at')]
+              started = min(active_starts) if active_starts else (run.get('run_started_at') or run.get('created_at'))
               if not started:
                   continue
               age = now - dt.datetime.fromisoformat(started.replace('Z', '+00:00'))
