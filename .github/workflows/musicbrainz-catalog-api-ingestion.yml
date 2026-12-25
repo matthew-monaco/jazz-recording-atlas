@@ -25,6 +25,7 @@ on:
 permissions:
   contents: write
 
+# Keep one writer; the scheduled watchdog reaps runs that exceed the safety window.
 concurrency:
   group: musicbrainz-curated-catalog-api-ingestion
   queue: max
