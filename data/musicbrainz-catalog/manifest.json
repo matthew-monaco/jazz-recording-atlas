@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T20:54:36.264547+00:00",
+  "fetched_at": "2026-12-25T20:59:48.683768+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 490,
-  "fetched_count": 0,
+  "seed_release_count": 491,
+  "fetched_count": 1,
   "reused_count": 490,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 490,
+  "release_count": 491,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -14196,6 +14196,36 @@
       "media_count": 2,
       "observed_track_count": 4,
       "expected_track_count": 4
+    },
+    {
+      "release_mbid": "f3a87356-343b-42fd-9eaa-122ac1d12ed6",
+      "album_title": "Selections From \"Good News\" / Selections From \"Funny Face\"",
+      "artist": "",
+      "seed_release_year": "1928-06",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f3a87356-343b-42fd-9eaa-122ac1d12ed6",
+      "discovery": {
+        "release_group_mbid": "e4cf4970-7645-421a-8837-b75552e5e9f8",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1928",
+        "discovered_at": "2026-12-25T20:59:41.730482+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "db0193b65369baede6071522859d49b59436104c79ea9addc3574f6538faa2d1",
+      "response_path": "releases/f3a87356-343b-42fd-9eaa-122ac1d12ed6.json",
+      "musicbrainz_title": "Selections From \"Good News\" / Selections From \"Funny Face\"",
+      "musicbrainz_date": "1928-06",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "e4cf4970-7645-421a-8837-b75552e5e9f8",
+      "media_count": 1,
+      "observed_track_count": 2,
+      "expected_track_count": 2
     },
     {
       "release_mbid": "f3ca38ec-e9f2-4e27-aa52-7a38dfddab0e",
