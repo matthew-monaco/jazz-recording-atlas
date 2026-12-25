@@ -162,6 +162,7 @@ def main() -> int:
         parser.error("groups-per-run must be 1..100 and request-interval at least 1.0")
     try:
         result = discover(args.output_dir, args.groups_per_run, args.request_interval)
+        (args.output_dir / "discovery-last-failure.json").unlink(missing_ok=True)
     except Exception as exc:
         # Search endpoint outage: preserve a durable diagnostic and allow the
         # enclosing workflow to continue processing the existing discovery queue.

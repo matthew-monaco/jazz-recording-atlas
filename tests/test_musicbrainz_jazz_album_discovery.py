@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.discover_musicbrainz_jazz_albums import discover
+from scripts.discover_musicbrainz_jazz_albums import discover, main
 from scripts.ingest_musicbrainz_catalog_api import load_seeds
 
 
@@ -67,6 +67,16 @@ class DiscoveryTests(unittest.TestCase):
             state = json.loads((output / "discovery-state.json").read_text())
             self.assertEqual(state["year"], 1921)
             self.assertEqual(state["offset"], 0)
+
+    def test_main_clears_stale_failure_after_successful_discovery(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            failure = output / "discovery-last-failure.json"
+            failure.write_text(json.dumps({"error": "old failure"}), encoding="utf-8")
+            with patch("sys.argv", ["discover", "--output-dir", str(output)]):
+                with patch("scripts.discover_musicbrainz_jazz_albums.discover", return_value={"candidates_added": 0}):
+                    self.assertEqual(main(), 0)
+            self.assertFalse(failure.exists())
 
     def test_discovery_queue_is_loaded_as_unreviewed_seeds(self):
         with tempfile.TemporaryDirectory() as temp:
