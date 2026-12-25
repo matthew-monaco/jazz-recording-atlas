@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T22:13:52.109965+00:00",
+  "fetched_at": "2026-12-25T22:19:40.141278+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 514,
-  "fetched_count": 5,
-  "reused_count": 509,
+  "seed_release_count": 522,
+  "fetched_count": 8,
+  "reused_count": 514,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 514,
+  "release_count": 522,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -2550,7 +2550,7 @@
         "discovered_at": "2026-12-25T22:13:31.762180+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6f3ec0b3b82899f4eb20c910728f0b32dc0abad2727d208aaf3f7077c452ec6b",
       "response_path": "releases/25c44246-f392-43e9-8ffe-827db354037c.json",
       "musicbrainz_title": "Waller on the Ivories",
@@ -7994,6 +7994,36 @@
       "expected_track_count": 16
     },
     {
+      "release_mbid": "7873c344-9146-4793-9df9-b97db36f2123",
+      "album_title": "Favorites",
+      "artist": "",
+      "seed_release_year": "1944",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7873c344-9146-4793-9df9-b97db36f2123",
+      "discovery": {
+        "release_group_mbid": "8df7fb33-f3ad-44f0-841d-e40e6844a1ac",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1944",
+        "discovered_at": "2026-12-25T22:18:59.901325+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e5596ac2e443c1e6cf4ef65ac503d4f5a6b1ed8349e88488ccd144fcb7e32df5",
+      "response_path": "releases/7873c344-9146-4793-9df9-b97db36f2123.json",
+      "musicbrainz_title": "Favorites",
+      "musicbrainz_date": "1944",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "8df7fb33-f3ad-44f0-841d-e40e6844a1ac",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "78976e6a-88bf-4696-bf77-ecc53e218ac7",
       "album_title": "Goodbye Manhattan",
       "artist": "",
@@ -8313,7 +8343,7 @@
         "discovered_at": "2026-12-25T22:13:31.762180+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ea6b85614ed929fb3c7f82ff64cb0b61fa3bdc59c8ce95e4b1b16252a094a900",
       "response_path": "releases/7c40eebc-c9d6-4ba1-af4f-2bbb79e180aa.json",
       "musicbrainz_title": "Brunswick Collectors’ Series",
@@ -8366,6 +8396,36 @@
       "media_count": 1,
       "observed_track_count": 5,
       "expected_track_count": 5
+    },
+    {
+      "release_mbid": "7d3dc304-16af-41ee-a61a-9369c2a14f37",
+      "album_title": "Jazz Classics",
+      "artist": "",
+      "seed_release_year": "1944",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7d3dc304-16af-41ee-a61a-9369c2a14f37",
+      "discovery": {
+        "release_group_mbid": "9c83f58a-74b7-4727-9669-03d9bfb466e7",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1944",
+        "discovered_at": "2026-12-25T22:18:59.901325+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "cd48a1003ff01dbaac76a807766a754fd454c21fd7f807275189f81d1171fcac",
+      "response_path": "releases/7d3dc304-16af-41ee-a61a-9369c2a14f37.json",
+      "musicbrainz_title": "Jazz Classics",
+      "musicbrainz_date": "1944",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9c83f58a-74b7-4727-9669-03d9bfb466e7",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "7dca5d94-ae00-48fe-ae27-2c8dd86bf614",
@@ -8428,6 +8488,36 @@
       "expected_track_count": 17
     },
     {
+      "release_mbid": "7dcd926c-10fa-495b-aac5-c6a77852879c",
+      "album_title": "The Master's Touch",
+      "artist": "",
+      "seed_release_year": "1944",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7dcd926c-10fa-495b-aac5-c6a77852879c",
+      "discovery": {
+        "release_group_mbid": "1ab4d298-f024-4cec-9d0a-7dace64758c2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1944",
+        "discovered_at": "2026-12-25T22:18:59.901325+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1abcf0fea048ec3aa72d0a0797f6376dcad141ff29f965145fddb72cdd77d61e",
+      "response_path": "releases/7dcd926c-10fa-495b-aac5-c6a77852879c.json",
+      "musicbrainz_title": "The Master's Touch",
+      "musicbrainz_date": "1992",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "JP",
+      "release_group_mbid": "1ab4d298-f024-4cec-9d0a-7dace64758c2",
+      "media_count": 1,
+      "observed_track_count": 20,
+      "expected_track_count": 20
+    },
+    {
       "release_mbid": "7e5c5946-c2a2-4e1c-9937-9e3454120ebb",
       "album_title": "Take Off!",
       "artist": "",
@@ -8475,7 +8565,7 @@
         "discovered_at": "2026-12-25T22:13:31.762180+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7e7de5b5cd20ffaa04846e9ec3f35efaef347c6de086b7e197e264c64c2d429a",
       "response_path": "releases/7ee2f827-d723-48b3-9e3f-2a14184624e5.json",
       "musicbrainz_title": "Four Star Favorites",
@@ -9819,6 +9909,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "98e2d125-bc36-4859-b556-1424b546589c",
+      "album_title": "Benny Goodman Sextet",
+      "artist": "",
+      "seed_release_year": "1944",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/98e2d125-bc36-4859-b556-1424b546589c",
+      "discovery": {
+        "release_group_mbid": "7962c6fd-a781-4002-a5f4-2ff96077d45a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1944",
+        "discovered_at": "2026-12-25T22:18:59.901325+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1c969379c7bb1a4dd587aa2f552d1bae006598348bf22d61fb8ad3707c20c76f",
+      "response_path": "releases/98e2d125-bc36-4859-b556-1424b546589c.json",
+      "musicbrainz_title": "Benny Goodman Sextet",
+      "musicbrainz_date": "1944",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "7962c6fd-a781-4002-a5f4-2ff96077d45a",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "993d1d88-e991-4666-9d34-82f6a8def514",
       "album_title": "Green Tea & Crocodiles",
       "artist": "",
@@ -10198,7 +10318,7 @@
         "discovered_at": "2026-12-25T22:13:31.762180+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "332d3a9ae90c71781d57256d8f46dc613f1b47d4bec026237f8dd2b6f11c36d2",
       "response_path": "releases/9e2f0b25-3b64-44fa-af72-39bcc1c832df.json",
       "musicbrainz_title": "A Duke Ellington Panorama",
@@ -10329,6 +10449,36 @@
       "media_count": 1,
       "observed_track_count": 7,
       "expected_track_count": 7
+    },
+    {
+      "release_mbid": "a1b203a0-2054-4262-b1e5-a38f97f6a460",
+      "album_title": "An Album of Outstanding Arrangements",
+      "artist": "",
+      "seed_release_year": "1944-04",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a1b203a0-2054-4262-b1e5-a38f97f6a460",
+      "discovery": {
+        "release_group_mbid": "a349808e-355b-468f-a683-c2eaf64e62b4",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1944",
+        "discovered_at": "2026-12-25T22:18:59.901325+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5dd9105322b5004a78a0d3d45e80e9e450321a24eade722adade45d486fc8de7",
+      "response_path": "releases/a1b203a0-2054-4262-b1e5-a38f97f6a460.json",
+      "musicbrainz_title": "An Album of Outstanding Arrangements",
+      "musicbrainz_date": "1944-04",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "a349808e-355b-468f-a683-c2eaf64e62b4",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "a1b9155d-a469-452c-9df9-dd020d3170f5",
@@ -13702,7 +13852,7 @@
         "discovered_at": "2026-12-25T22:13:31.762180+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6f04e8ab6b01d1dff964b900f11364be565dbd51cfd13e00cb1eae27aafbca12",
       "response_path": "releases/e083f267-ba3b-46cd-9ff2-b928d90394d8.json",
       "musicbrainz_title": "Pavanne / Runnin' Wild",
@@ -14071,6 +14221,36 @@
       "musicbrainz_country": "PL",
       "release_group_mbid": "098d8104-a068-4e58-920e-2291ce6f885c",
       "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
+      "release_mbid": "e711da2c-8323-4472-8078-75e7cc640972",
+      "album_title": "Meet Me in St. Louis",
+      "artist": "",
+      "seed_release_year": "1944-11-02",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e711da2c-8323-4472-8078-75e7cc640972",
+      "discovery": {
+        "release_group_mbid": "3b29423d-838a-3eaa-872e-1ce561ded208",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1944",
+        "discovered_at": "2026-12-25T22:18:59.901325+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9b5bb9283f3535be85a1f0f4bc8ec593a47b1c2a271c991d6bf84b243b69415c",
+      "response_path": "releases/e711da2c-8323-4472-8078-75e7cc640972.json",
+      "musicbrainz_title": "Meet Me in St. Louis",
+      "musicbrainz_date": "1944-11-02",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "3b29423d-838a-3eaa-872e-1ce561ded208",
+      "media_count": 3,
       "observed_track_count": 6,
       "expected_track_count": 6
     },
@@ -14706,6 +14886,36 @@
       "expected_track_count": 5
     },
     {
+      "release_mbid": "f23a7f74-989d-4675-a325-7dd376372176",
+      "album_title": "The King Cole Trio",
+      "artist": "",
+      "seed_release_year": "1944-10",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f23a7f74-989d-4675-a325-7dd376372176",
+      "discovery": {
+        "release_group_mbid": "6151402b-aaaa-4b9b-b259-5aaeff506c87",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1944",
+        "discovered_at": "2026-12-25T22:18:59.901325+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5b10d7ff36cf63a9aea923ee86b28c29798befbad92db78f321e922d81f3cd69",
+      "response_path": "releases/f23a7f74-989d-4675-a325-7dd376372176.json",
+      "musicbrainz_title": "The King Cole Trio",
+      "musicbrainz_date": "1944-10",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "6151402b-aaaa-4b9b-b259-5aaeff506c87",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "f24100f5-af39-44cc-84d6-48abefb8e5c4",
       "album_title": "Taking Another Look",
       "artist": "",
@@ -15126,6 +15336,36 @@
       "media_count": 2,
       "observed_track_count": 25,
       "expected_track_count": 25
+    },
+    {
+      "release_mbid": "f661c40e-e34c-4f58-b3c6-2e167d9f6606",
+      "album_title": "Blues by Basie",
+      "artist": "",
+      "seed_release_year": "1944",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f661c40e-e34c-4f58-b3c6-2e167d9f6606",
+      "discovery": {
+        "release_group_mbid": "1838d256-bb50-46c1-9729-3c1687c728a0",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1944",
+        "discovered_at": "2026-12-25T22:18:59.901325+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "be4eee378e7e72325e6fcf895c15850edbafd422d711eec1b3560054bbec4af9",
+      "response_path": "releases/f661c40e-e34c-4f58-b3c6-2e167d9f6606.json",
+      "musicbrainz_title": "Blues by Basie",
+      "musicbrainz_date": "1944",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1838d256-bb50-46c1-9729-3c1687c728a0",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "f71ccaae-bfe5-4938-9ef0-1e76602750e4",
