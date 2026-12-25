@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T21:41:10.711735+00:00",
+  "fetched_at": "2026-12-25T21:46:20.410038+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -15,8 +15,8 @@
   ],
   "seed_manifest_directory": "data/album-pipeline",
   "seed_release_count": 494,
-  "fetched_count": 2,
-  "reused_count": 492,
+  "fetched_count": 0,
+  "reused_count": 494,
   "failed_skipped_count": 0,
   "failures": [],
   "release_count": 494,
@@ -8175,7 +8175,7 @@
         "discovered_at": "2026-12-25T21:40:59.814654+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e050483b23f5257df227f91fbaf0a7cca8330fc9de8b8387d3af2004b341ce0f",
       "response_path": "releases/8269ce29-2eb8-4953-9857-bd18692af87a.json",
       "musicbrainz_title": "Big Chief de Sota / Stealin' Apples",
@@ -9476,7 +9476,7 @@
         "discovered_at": "2026-12-25T21:40:59.814654+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "8c0e097994387416f9f7e5c11e7479e7a89574ef16c059ab3b2139a0ae3fdb68",
       "response_path": "releases/996b46d4-a368-4596-a167-99fad2006ef1.json",
       "musicbrainz_title": "[Album No. 207]",
