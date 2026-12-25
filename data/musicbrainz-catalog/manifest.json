@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T21:35:54.252418+00:00",
+  "fetched_at": "2026-12-25T21:41:10.711735+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 492,
-  "fetched_count": 0,
+  "seed_release_count": 494,
+  "fetched_count": 2,
   "reused_count": 492,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 492,
+  "release_count": 494,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -8158,6 +8158,36 @@
       "expected_track_count": 21
     },
     {
+      "release_mbid": "8269ce29-2eb8-4953-9857-bd18692af87a",
+      "album_title": "Stealin' Apples",
+      "artist": "",
+      "seed_release_year": "1936",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8269ce29-2eb8-4953-9857-bd18692af87a",
+      "discovery": {
+        "release_group_mbid": "67c4b4e6-0f4a-4d18-ba4d-e745e5686e25",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1936",
+        "discovered_at": "2026-12-25T21:40:59.814654+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e050483b23f5257df227f91fbaf0a7cca8330fc9de8b8387d3af2004b341ce0f",
+      "response_path": "releases/8269ce29-2eb8-4953-9857-bd18692af87a.json",
+      "musicbrainz_title": "Big Chief de Sota / Stealin' Apples",
+      "musicbrainz_date": "1936",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "67c4b4e6-0f4a-4d18-ba4d-e745e5686e25",
+      "media_count": 1,
+      "observed_track_count": 2,
+      "expected_track_count": 2
+    },
+    {
       "release_mbid": "8291ae64-7e85-4191-abdd-9b15d198845f",
       "album_title": "Stories - Lands, Men & Goods",
       "artist": "",
@@ -9425,6 +9455,36 @@
       "musicbrainz_country": "FR",
       "release_group_mbid": "8a528690-ef79-4b6c-99fe-52a7d030f472",
       "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "996b46d4-a368-4596-a167-99fad2006ef1",
+      "album_title": "[Album No. 207]",
+      "artist": "",
+      "seed_release_year": "1936",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/996b46d4-a368-4596-a167-99fad2006ef1",
+      "discovery": {
+        "release_group_mbid": "aa819532-6445-4698-a4d6-82ff42f36a2c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1936",
+        "discovered_at": "2026-12-25T21:40:59.814654+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8c0e097994387416f9f7e5c11e7479e7a89574ef16c059ab3b2139a0ae3fdb68",
+      "response_path": "releases/996b46d4-a368-4596-a167-99fad2006ef1.json",
+      "musicbrainz_title": "[Album No. 207]",
+      "musicbrainz_date": "1936",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "aa819532-6445-4698-a4d6-82ff42f36a2c",
+      "media_count": 4,
       "observed_track_count": 8,
       "expected_track_count": 8
     },
