@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T21:15:23.117918+00:00",
+  "fetched_at": "2026-12-25T21:20:35.640961+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 491,
-  "fetched_count": 0,
+  "seed_release_count": 492,
+  "fetched_count": 1,
   "reused_count": 491,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 491,
+  "release_count": 492,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -1268,6 +1268,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "0f117b09-6c31-465e-b9ba-d2dd36c0fe92",
+      "album_title": "Where Is the Lady? / Tell Me To-Night",
+      "artist": "",
+      "seed_release_year": "1932",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0f117b09-6c31-465e-b9ba-d2dd36c0fe92",
+      "discovery": {
+        "release_group_mbid": "6a130cc7-97d4-42ba-9a00-1699c206d544",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1932",
+        "discovered_at": "2026-12-25T21:20:28.658867+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f4db51e80255c4d2651d5865c60a3d1c3ef3c79ffda921b520ff6e8cb780cf0d",
+      "response_path": "releases/0f117b09-6c31-465e-b9ba-d2dd36c0fe92.json",
+      "musicbrainz_title": "Where Is the Lady? / Tell Me To-Night",
+      "musicbrainz_date": "1932",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "6a130cc7-97d4-42ba-9a00-1699c206d544",
+      "media_count": 1,
+      "observed_track_count": 2,
+      "expected_track_count": 2
     },
     {
       "release_mbid": "0f8d80c5-f851-4ec8-b294-364f561970c5",
