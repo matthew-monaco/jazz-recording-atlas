@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T23:16:31.120773+00:00",
+  "fetched_at": "2026-12-25T23:22:22.511545+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 661,
-  "fetched_count": 25,
-  "reused_count": 636,
+  "seed_release_count": 670,
+  "fetched_count": 9,
+  "reused_count": 661,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 661,
+  "release_count": 670,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -929,7 +929,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "bea45f8ed5df3067ec1324033d8832f9e87184fa03a3018f505af6881be3e75f",
       "response_path": "releases/0b157995-b74a-402e-a922-c663999e9e31.json",
       "musicbrainz_title": "Sing and Dance With Frank Sinatra",
@@ -1527,7 +1527,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f5e63c7562ef3a79cedfd4c15adaa21a7350960bbad9ce70fc56c7d668b49eb8",
       "response_path": "releases/0fa6262f-0c4d-4cd0-bd37-6df8f261e135.json",
       "musicbrainz_title": "A Tribute to Glenn Miller",
@@ -2250,7 +2250,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4cca081126fda5ddc2343442a7e517d26a2e26cf372722fd91491735209af409",
       "response_path": "releases/1b62b054-0981-478c-9db8-32cd722ead87.json",
       "musicbrainz_title": "Classics in Rhythm",
@@ -2370,7 +2370,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "3f30bfcfb9fe4a069445f28a4df9f069d8497fbf6eb4d0f736ed2e520cdf901e",
       "response_path": "releases/1cbf4236-6cd6-4ef3-acfc-6b91e47bd7ec.json",
       "musicbrainz_title": "Fancy Fingers",
@@ -2580,7 +2580,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e5035c683559a62edbf4165edd2ba4b1b5353ee0c71b418691f1931d3e61caff",
       "response_path": "releases/2013db8d-656b-4953-9fea-9178d663a83d.json",
       "musicbrainz_title": "Lawrence Welk’s Polka Party",
@@ -2591,6 +2591,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "20a1269d-c27d-4e61-b375-16bca0647b47",
+      "album_title": "Cocktail Capers",
+      "artist": "",
+      "seed_release_year": "1950",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/20a1269d-c27d-4e61-b375-16bca0647b47",
+      "discovery": {
+        "release_group_mbid": "5c7b0f5f-9212-493a-a90a-eda6f10cf107",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1950",
+        "discovered_at": "2026-12-25T23:21:39.521169+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "35e4fe62a04d07513ba1efea578e63545557e4834e1f5e0fa3336a06691dfeba",
+      "response_path": "releases/20a1269d-c27d-4e61-b375-16bca0647b47.json",
+      "musicbrainz_title": "Cocktail Capers",
+      "musicbrainz_date": "1950",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "5c7b0f5f-9212-493a-a90a-eda6f10cf107",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "21f517e6-b5a8-4cdf-a2dd-77a657e15129",
@@ -3921,6 +3951,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "2e1a8bc8-53e5-4006-865c-ba6740653c1f",
+      "album_title": "Dance Time",
+      "artist": "",
+      "seed_release_year": "1950",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2e1a8bc8-53e5-4006-865c-ba6740653c1f",
+      "discovery": {
+        "release_group_mbid": "a65c23ad-c3cd-4182-bfc5-af170b649153",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1950",
+        "discovered_at": "2026-12-25T23:21:39.521169+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "eaee8153d281c589dce6ffaab80d50070681c5b6524e3645cfe4c78c19d3ff32",
+      "response_path": "releases/2e1a8bc8-53e5-4006-865c-ba6740653c1f.json",
+      "musicbrainz_title": "Dance Time",
+      "musicbrainz_date": "1950",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "a65c23ad-c3cd-4182-bfc5-af170b649153",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "2e2833d1-a6b0-48a4-aba0-4d5fc1a0c436",
       "album_title": "Speak No Evil",
       "artist": "Wayne Shorter",
@@ -4001,7 +4061,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "bf34fbca4c114dcb8e4444661e1d8cf027d0bad9e0d98121082bc7f95ba05e7c",
       "response_path": "releases/2e97b259-c6b1-4e41-a60f-006c28308da2.json",
       "musicbrainz_title": "Piano Solos Vol. 2",
@@ -5809,7 +5869,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f6841366782a7a3dfc0f34b30777407d8d8b88048d3e9b13ff28afaba24c3c49",
       "response_path": "releases/473be8aa-f2b7-4b0a-9a1e-49627ee90da0.json",
       "musicbrainz_title": "Your Dance Date With Les Brown and His Band of Renown",
@@ -6905,7 +6965,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "10ffe2dc405a1f170485894b34d8d04f68a0021bcffc2432e10c704f573d711f",
       "response_path": "releases/54e8d265-1794-4df9-bba2-85f748d31bdb.json",
       "musicbrainz_title": "The Jazz Scene",
@@ -8225,7 +8285,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "42076bd4f207ecf7ed37110859d2316512e45cb929755fe9015296af0ddb20b0",
       "response_path": "releases/62c76e26-de64-43da-b3c3-8b1ba97f42a1.json",
       "musicbrainz_title": "Mercer Records Proudly Presents",
@@ -9112,7 +9172,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b6d3b302f40a2ac36100728bb6fd782f876ed3b1cebe0dff690acd45742c878c",
       "response_path": "releases/6de28b5d-fdd2-4e2a-becc-b58fe8b8ee01.json",
       "musicbrainz_title": "Musical Moments",
@@ -9478,7 +9538,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "95cff9a3e1e10c5b77d2fa5e6547881030314f2676a9e6091161830415c87bac",
       "response_path": "releases/72e26af6-d3ee-4f1e-b4ac-25ae9d580ebf.json",
       "musicbrainz_title": "Session for Six",
@@ -10335,7 +10395,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "48dcb3bc54c1a387e79f606aed7c9c0694cf1b28bda13b5388b3e970434f5af1",
       "response_path": "releases/7d2243d9-65f2-43fa-8c75-894f9bfe3a5b.json",
       "musicbrainz_title": "Dedicated to You",
@@ -10768,6 +10828,36 @@
       "expected_track_count": 4
     },
     {
+      "release_mbid": "84c51641-5b62-4c4a-a2e7-9b0f442262bd",
+      "album_title": "Leroy Anderson Conducts His Own Compositions",
+      "artist": "",
+      "seed_release_year": "1950",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/84c51641-5b62-4c4a-a2e7-9b0f442262bd",
+      "discovery": {
+        "release_group_mbid": "e6731fa1-57ea-4bef-b3e4-b5168a26eb6b",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1950",
+        "discovered_at": "2026-12-25T23:21:39.521169+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "28636c83b9f74a31b06d523ad402d0491066393bdf50dea7298af9fdb6a654e1",
+      "response_path": "releases/84c51641-5b62-4c4a-a2e7-9b0f442262bd.json",
+      "musicbrainz_title": "Leroy Anderson Conducts His Own Compositions",
+      "musicbrainz_date": "1950",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "CA",
+      "release_group_mbid": "e6731fa1-57ea-4bef-b3e4-b5168a26eb6b",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "8557b091-cb48-4adf-8be1-59c23994543c",
       "album_title": "Louis and Earl",
       "artist": "",
@@ -11025,7 +11115,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2205ce9e404db2215871a27703e5dcdbb3b319e93c8c18518649547665a1cb37",
       "response_path": "releases/8899d9c0-f227-4caa-8f24-543177f7911b.json",
       "musicbrainz_title": "A Square In The Social Circle",
@@ -11385,7 +11475,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0b105a517b8607c227a864e92c86d0c384a4f6cd5fe61a7e50fba0fb0d3124f3",
       "response_path": "releases/8c744baf-65fe-46af-b31f-0138059d202f.json",
       "musicbrainz_title": "Dance Date With",
@@ -12549,6 +12639,36 @@
       "media_count": 2,
       "observed_track_count": 34,
       "expected_track_count": 34
+    },
+    {
+      "release_mbid": "9b0a8cd2-e90a-46cc-b4f4-f220e04a2363",
+      "album_title": "Voice of the Xtabay",
+      "artist": "",
+      "seed_release_year": "1950",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/9b0a8cd2-e90a-46cc-b4f4-f220e04a2363",
+      "discovery": {
+        "release_group_mbid": "4697f624-d08c-3fc9-97d8-91704e12c8fe",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1950",
+        "discovered_at": "2026-12-25T23:21:39.521169+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c4f9e4b3363c08ba820285d270203a4651f2947b206e42d03c4d96408e0f4069",
+      "response_path": "releases/9b0a8cd2-e90a-46cc-b4f4-f220e04a2363.json",
+      "musicbrainz_title": "Voice of the Xtabay",
+      "musicbrainz_date": "1950",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4697f624-d08c-3fc9-97d8-91704e12c8fe",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "9b4a56db-221f-400d-af0d-9bcce2f987ee",
@@ -13854,7 +13974,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "dfb1e3478a509461087e9670b5ac132fea4ce4da32f2135c7deba8ea697c77df",
       "response_path": "releases/afa1e2c4-789d-4848-ae9c-0f378192960f.json",
       "musicbrainz_title": "Erroll Garner Playing Piano Solos",
@@ -14293,6 +14413,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "b47023cd-b8cb-4dfe-a5c5-2e2be177f12f",
+      "album_title": "Dance to the Music of Jerry Gray and His Orchestra",
+      "artist": "",
+      "seed_release_year": "1950",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b47023cd-b8cb-4dfe-a5c5-2e2be177f12f",
+      "discovery": {
+        "release_group_mbid": "9ddd526c-6a4e-49cf-9434-e53bafadc076",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1950",
+        "discovered_at": "2026-12-25T23:21:39.521169+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9d571eaebf7eb7f4d63c0d142b209286bc3d11c0033af3a69ebba969b32abd2b",
+      "response_path": "releases/b47023cd-b8cb-4dfe-a5c5-2e2be177f12f.json",
+      "musicbrainz_title": "Dance to the Music of Jerry Gray and His Orchestra",
+      "musicbrainz_date": "1950",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9ddd526c-6a4e-49cf-9434-e53bafadc076",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "b4bc02c9-e954-40dc-be36-a1285fb40ab0",
       "album_title": "Carioca",
       "artist": "",
@@ -14473,6 +14623,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "b6efd6a9-d339-457b-8d64-c8848876dfd8",
+      "album_title": "Freddie Slack's Boogie Woogie Volume 2",
+      "artist": "",
+      "seed_release_year": "1950",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b6efd6a9-d339-457b-8d64-c8848876dfd8",
+      "discovery": {
+        "release_group_mbid": "588a5bf0-8629-4d03-9f3e-37c71bc8a428",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1950",
+        "discovered_at": "2026-12-25T23:21:39.521169+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8dd49b6e00b8b20f63ad93ef3255d1a4b86e1caeb6e41c349caf7e3acb6892f6",
+      "response_path": "releases/b6efd6a9-d339-457b-8d64-c8848876dfd8.json",
+      "musicbrainz_title": "Freddie Slack's Boogie Woogie Volume 2",
+      "musicbrainz_date": "1950",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "588a5bf0-8629-4d03-9f3e-37c71bc8a428",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "b70312ca-087d-4147-9128-d4630fa12295",
       "album_title": "Being The Point",
       "artist": "",
@@ -14531,6 +14711,36 @@
       "media_count": 1,
       "observed_track_count": 19,
       "expected_track_count": 19
+    },
+    {
+      "release_mbid": "b747489e-edf8-4d8b-86a0-873776782204",
+      "album_title": "Music For Peace Of Mind",
+      "artist": "",
+      "seed_release_year": "1950",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b747489e-edf8-4d8b-86a0-873776782204",
+      "discovery": {
+        "release_group_mbid": "01fd3dc9-89bb-4537-976e-fceffb10a225",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1950",
+        "discovered_at": "2026-12-25T23:21:39.521169+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6f800f82d6eae2d6eec17380aed1d01c17c9eda1b2b57b2283d1e2e6847d44f9",
+      "response_path": "releases/b747489e-edf8-4d8b-86a0-873776782204.json",
+      "musicbrainz_title": "Music For Peace Of Mind",
+      "musicbrainz_date": "1950",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "01fd3dc9-89bb-4537-976e-fceffb10a225",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "b77aa3be-8926-4268-8800-552d563765b2",
@@ -14794,7 +15004,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c223b69978692784fa99df76a4de57b455426b9a5f7b97a5f0d7f42dc62e36cb",
       "response_path": "releases/b92c1a08-a004-4609-8f63-513dd02a8d01.json",
       "musicbrainz_title": "Concert Creations for Guitar",
@@ -15034,7 +15244,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a6726414c4ca310aba8bb2126aa0af69abd59ad09c475cd9e808c9980838bf77",
       "response_path": "releases/bb0847a6-9a5f-4d09-9343-be092105ad1d.json",
       "musicbrainz_title": "Plays Mucho Mambo for Dancing",
@@ -15334,7 +15544,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "008da7ccac1af6eb6647327160102c8ed0b80c01c9bd87b6e77c10c347ba531b",
       "response_path": "releases/be8f1e78-b031-4bad-9ea6-d207979ae7d3.json",
       "musicbrainz_title": "Dance Parade",
@@ -15487,7 +15697,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d1fb5800c8e963ebe2b22e9d40094b7717fd048dfd9a378b50cc30604a3d4002",
       "response_path": "releases/c0f0dbc7-f9ac-4efb-8345-70c79d4af463.json",
       "musicbrainz_title": "Woody Herman Souvenirs",
@@ -15637,7 +15847,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9e37e006637d07a336241307b67da6b4281db77fea717c676b2eb3bfb56401df",
       "response_path": "releases/c2822f57-815a-4d82-8287-761635f4106b.json",
       "musicbrainz_title": "Sunday Evening Songs",
@@ -15997,7 +16207,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "73889464467cde5ddb3bb194b089fe5edea68e575fc5b3324f4d3ff85d5dfb58",
       "response_path": "releases/ca294477-c019-49b0-9c6e-35f6eb6fdab0.json",
       "musicbrainz_title": "The New Sound!",
@@ -16057,7 +16267,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "35a5b8760aa84a6777e9358a4a057a1b6dea1aa5dd8781ae52e50773868dbd26",
       "response_path": "releases/ca95793c-0f7c-4bd6-b44e-10084de28f00.json",
       "musicbrainz_title": "Count Basie",
@@ -16117,7 +16327,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "da40a403344287dbf6098ee159769093faa5a27e01fc58e09f8a9a83a356e18d",
       "response_path": "releases/cae43c6c-b5d7-48d7-86b3-4e1ef44a1cf7.json",
       "musicbrainz_title": "Playing Piano Solos, Vol. 3",
@@ -16255,6 +16465,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "cc6c942c-ef6e-4362-a096-ea843c9ae867",
+      "album_title": "Johnny Mercer Sings",
+      "artist": "",
+      "seed_release_year": "1950",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/cc6c942c-ef6e-4362-a096-ea843c9ae867",
+      "discovery": {
+        "release_group_mbid": "8e7a41e1-85bd-404a-a1bd-26a269ff1b16",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1950",
+        "discovered_at": "2026-12-25T23:21:39.521169+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "997e466696b059beb5e1885ae1c429dc6198cb41d3e3391267651d640dd2f5f3",
+      "response_path": "releases/cc6c942c-ef6e-4362-a096-ea843c9ae867.json",
+      "musicbrainz_title": "Johnny Mercer Sings",
+      "musicbrainz_date": "1950",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "8e7a41e1-85bd-404a-a1bd-26a269ff1b16",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "cc9564ad-ccb7-43f5-aa3b-e3a300ac4194",
@@ -17752,7 +17992,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f682b98696662d57825fbe44ff9fbaea249dbd7ef3ceadf1ad76e0de6a824b10",
       "response_path": "releases/e3fa4d2f-c294-4746-b5da-04e67b0d2a39.json",
       "musicbrainz_title": "Favorites",
@@ -19105,7 +19345,7 @@
         "discovered_at": "2026-12-25T23:14:36.837250+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "69a57d98f61e7c3b19e9d1418b2d443294e7920522558ceca9c1361a1d05fbf1",
       "response_path": "releases/f3b7269b-4393-4fce-a1de-49f991f565f8.json",
       "musicbrainz_title": "Autumn In New York",
@@ -19658,6 +19898,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "f9b8c887-a91b-4236-971f-a6065fbfe80f",
+      "album_title": "The Famous 1938 Carnegie Hall Jazz Concert",
+      "artist": "",
+      "seed_release_year": "1950",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f9b8c887-a91b-4236-971f-a6065fbfe80f",
+      "discovery": {
+        "release_group_mbid": "d986aa1d-42d2-308a-a54b-d0339339ae01",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1950",
+        "discovered_at": "2026-12-25T23:21:39.521169+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6721c9ad0727aa450ba4f985c4e5e38c98991de28a40e7e9168434d4ff3418ab",
+      "response_path": "releases/f9b8c887-a91b-4236-971f-a6065fbfe80f.json",
+      "musicbrainz_title": "The Famous 1938 Carnegie Hall Jazz Concert",
+      "musicbrainz_date": "1950",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d986aa1d-42d2-308a-a54b-d0339339ae01",
+      "media_count": 2,
+      "observed_track_count": 23,
+      "expected_track_count": 23
     },
     {
       "release_mbid": "fa1382dc-cbc2-463f-a437-40a26080a8c3",
