@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T23:47:13.385847+00:00",
+  "fetched_at": "2026-12-25T23:54:13.174753+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 724,
-  "fetched_count": 5,
-  "reused_count": 719,
+  "seed_release_count": 749,
+  "fetched_count": 25,
+  "reused_count": 724,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 724,
+  "release_count": 749,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -1570,6 +1570,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "0e118fd4-21eb-42ca-95af-fb8a92be795c",
+      "album_title": "Howard McGhee All Stars",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0e118fd4-21eb-42ca-95af-fb8a92be795c",
+      "discovery": {
+        "release_group_mbid": "e87294ee-6d4a-4353-b862-40dc4666b8f3",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2f33921f3cf040d25168751ded9da22a3e8e9661d7b9af0d370598cdf8f366b3",
+      "response_path": "releases/0e118fd4-21eb-42ca-95af-fb8a92be795c.json",
+      "musicbrainz_title": "Howard McGhee All Stars",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "e87294ee-6d4a-4353-b862-40dc4666b8f3",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "0ed03cf9-125e-4cc1-acb2-bdff798c7e37",
       "album_title": "The Les Brown Show",
       "artist": "",
@@ -1628,6 +1658,36 @@
       "media_count": 1,
       "observed_track_count": 2,
       "expected_track_count": 2
+    },
+    {
+      "release_mbid": "0f60475d-913a-4345-81c7-c264985726ff",
+      "album_title": "Plays Pretty",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0f60475d-913a-4345-81c7-c264985726ff",
+      "discovery": {
+        "release_group_mbid": "c288ce35-2092-3f3b-bdfe-4ebcce441364",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3f23bc2e3bd8153f6599cfe1409d63d22daf110c62183b3695a119c8c86ef1b7",
+      "response_path": "releases/0f60475d-913a-4345-81c7-c264985726ff.json",
+      "musicbrainz_title": "Plays Pretty",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "c288ce35-2092-3f3b-bdfe-4ebcce441364",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "0f8d80c5-f851-4ec8-b294-364f561970c5",
@@ -1811,6 +1871,36 @@
       "media_count": 1,
       "observed_track_count": 7,
       "expected_track_count": 7
+    },
+    {
+      "release_mbid": "118e5157-10d1-41d1-901e-43eb17ebb225",
+      "album_title": "Piano Stylist",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/118e5157-10d1-41d1-901e-43eb17ebb225",
+      "discovery": {
+        "release_group_mbid": "8e4b8df8-9da3-4ac7-8ab7-5d7d89deb26b",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0816d76e601f4da51f50c4ebea34931075cf0f0a3e272ee8e47041ef356fc3e1",
+      "response_path": "releases/118e5157-10d1-41d1-901e-43eb17ebb225.json",
+      "musicbrainz_title": "Piano Stylist",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "8e4b8df8-9da3-4ac7-8ab7-5d7d89deb26b",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "11d29dcf-f7a8-4229-9bc4-212ff6da9921",
@@ -2790,7 +2880,7 @@
         "discovered_at": "2026-12-25T23:46:50.199048+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6804b011ca462ce61851eeea14a49f0d48a8b2ac7b6e45b999df403937e12367",
       "response_path": "releases/1dd96446-9f54-428a-9939-e9c33208e754.json",
       "musicbrainz_title": "Genius of Modern Music",
@@ -3459,6 +3549,36 @@
       "musicbrainz_country": "US",
       "release_group_mbid": "98446a21-302b-4fef-9dba-ebd1a42f9afe",
       "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "26430f09-d9b1-4c76-961a-0b9896b203b3",
+      "album_title": "Solo Flight",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/26430f09-d9b1-4c76-961a-0b9896b203b3",
+      "discovery": {
+        "release_group_mbid": "04e67b35-b608-4c60-9eff-af65c708dec1",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9c6fcc0d318c261a83dcad04a955c4c61a9ac382d5c9db8bea6c43c1b23b66fa",
+      "response_path": "releases/26430f09-d9b1-4c76-961a-0b9896b203b3.json",
+      "musicbrainz_title": "Solo Flight",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "04e67b35-b608-4c60-9eff-af65c708dec1",
+      "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
     },
@@ -4158,6 +4278,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "2b75ab00-0b7e-420a-99f5-2f9cdf880722",
+      "album_title": "Modern Jazz Quartet",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2b75ab00-0b7e-420a-99f5-2f9cdf880722",
+      "discovery": {
+        "release_group_mbid": "fd834c6c-bedc-30c0-b325-e9c4c2d60d67",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a745cd27cbd2389eae77aafb353ef190f5d794c909d7e0b30c36cf0e04960205",
+      "response_path": "releases/2b75ab00-0b7e-420a-99f5-2f9cdf880722.json",
+      "musicbrainz_title": "Modern Jazz Quartet",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "fd834c6c-bedc-30c0-b325-e9c4c2d60d67",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "2bf26ff8-8f15-41b4-b261-d61addd17c6d",
@@ -5609,6 +5759,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "3d66e268-6d5b-4f77-8b02-3bcc440c8f95",
+      "album_title": "Ballin' the Jack",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3d66e268-6d5b-4f77-8b02-3bcc440c8f95",
+      "discovery": {
+        "release_group_mbid": "410861e8-4260-4c91-a7a4-b866de7bb83d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7d89509b99dc52f64212b3531475889fdaa225ae2246f32abd8ab96192785bdf",
+      "response_path": "releases/3d66e268-6d5b-4f77-8b02-3bcc440c8f95.json",
+      "musicbrainz_title": "Ballin' the Jack",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "410861e8-4260-4c91-a7a4-b866de7bb83d",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "3d9b0e95-6995-41ce-8f98-e1ed0c5d1ef1",
       "album_title": "The Park Avenue Hillbillie Goes to Town",
       "artist": "",
@@ -6150,6 +6330,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "43919dfc-320f-4707-a3a3-767fe8473130",
+      "album_title": "Jazz Time With Red Nichols",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/43919dfc-320f-4707-a3a3-767fe8473130",
+      "discovery": {
+        "release_group_mbid": "f319233a-ea52-4d33-a06d-4f0c36b85142",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9890660e86771817c3f1b910964f1fbfb5a33ea1db732862a0c27406153cd8a7",
+      "response_path": "releases/43919dfc-320f-4707-a3a3-767fe8473130.json",
+      "musicbrainz_title": "Jazz Time With Red Nichols",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f319233a-ea52-4d33-a06d-4f0c36b85142",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "45991d67-eb99-4eb6-bd1b-940a0c49cb96",
@@ -6943,6 +7153,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "4eed9f57-406f-4381-999f-247b9df7ee29",
+      "album_title": "Jazz Concert with Wardell Gray All Stars",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4eed9f57-406f-4381-999f-247b9df7ee29",
+      "discovery": {
+        "release_group_mbid": "7ca03533-f8e2-45ec-a97b-5c89bbfe9401",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6a45d43c1360003361839d272c224acf7a068b05856ca71e2690025448c45093",
+      "response_path": "releases/4eed9f57-406f-4381-999f-247b9df7ee29.json",
+      "musicbrainz_title": "Jazz Concert with Wardell Gray All Stars",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "7ca03533-f8e2-45ec-a97b-5c89bbfe9401",
+      "media_count": 1,
+      "observed_track_count": 2,
+      "expected_track_count": 2
     },
     {
       "release_mbid": "4efb0872-1bb1-375d-bae7-7a39f5f52018",
@@ -8431,7 +8671,7 @@
         "discovered_at": "2026-12-25T23:46:50.199048+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "63a5f853a86b5216349997cd38dc1ee47a41df0db404cb08ff1419d22bdbe880",
       "response_path": "releases/5f45d1a0-682b-427c-bd9a-ad6fd9e58c4e.json",
       "musicbrainz_title": "Ziggy Elman and His Orchestra Play",
@@ -10151,6 +10391,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "7117ca44-41c2-44d0-af6c-312cd56b113f",
+      "album_title": "Kansas City Style",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7117ca44-41c2-44d0-af6c-312cd56b113f",
+      "discovery": {
+        "release_group_mbid": "ee03b096-0feb-4967-89c5-b538f47692fb",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "34f404e377f4d1edb54c66a2b80ff863e076126c224b036f0b323a1f30faad25",
+      "response_path": "releases/7117ca44-41c2-44d0-af6c-312cd56b113f.json",
+      "musicbrainz_title": "Kansas City Style",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ee03b096-0feb-4967-89c5-b538f47692fb",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "722b4644-a62d-4873-984f-2c56f9d37456",
       "album_title": "Original Album Classics",
       "artist": "",
@@ -10179,6 +10449,36 @@
       "media_count": 5,
       "observed_track_count": 24,
       "expected_track_count": 24
+    },
+    {
+      "release_mbid": "726166a8-4d79-4ee8-b0d7-8dcd5a35867d",
+      "album_title": "Gerry Mulligan Quartet",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/726166a8-4d79-4ee8-b0d7-8dcd5a35867d",
+      "discovery": {
+        "release_group_mbid": "1160b166-2af7-492a-8df9-9f60fab702f2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "db1f69467ed11f584d531b7b251fb30820603526d84b51e8da00f85d67ff7c3f",
+      "response_path": "releases/726166a8-4d79-4ee8-b0d7-8dcd5a35867d.json",
+      "musicbrainz_title": "Gerry Mulligan Quartet",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1160b166-2af7-492a-8df9-9f60fab702f2",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "72ab444e-6cd5-472a-b727-d4bb881c785a",
@@ -10301,6 +10601,36 @@
       "expected_track_count": 11
     },
     {
+      "release_mbid": "72fcd37c-fddf-4ceb-846b-d8ca20774746",
+      "album_title": "Piano",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/72fcd37c-fddf-4ceb-846b-d8ca20774746",
+      "discovery": {
+        "release_group_mbid": "f6014127-3d4c-4e04-9a2d-40dd4a0c884a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0330d142f47c239eda9dfd3e40fc51a6b1dd983da0224ded816fe03c1f64668b",
+      "response_path": "releases/72fcd37c-fddf-4ceb-846b-d8ca20774746.json",
+      "musicbrainz_title": "Piano",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f6014127-3d4c-4e04-9a2d-40dd4a0c884a",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "730168d2-9b7f-4147-93d2-53ed6411e6aa",
       "album_title": "The Jazz Room compiled by Paul Murphy",
       "artist": "",
@@ -10391,6 +10721,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "748e46ca-32c7-46db-8871-a88e6c3306aa",
+      "album_title": "Here's That Manne",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/748e46ca-32c7-46db-8871-a88e6c3306aa",
+      "discovery": {
+        "release_group_mbid": "b17e0316-5857-4237-ae76-bc6396f5801f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b92a94f13a63baa676385e732fe21242073eb16b8a1a1426b4351c0e6491e5b6",
+      "response_path": "releases/748e46ca-32c7-46db-8871-a88e6c3306aa.json",
+      "musicbrainz_title": "Here's That Manne",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "b17e0316-5857-4237-ae76-bc6396f5801f",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "7490a7a7-1c36-429b-a4f3-c01368f8ff64",
       "album_title": "Rodney Franklin & You'll Never Know",
       "artist": "",
@@ -10449,6 +10809,36 @@
       "media_count": 1,
       "observed_track_count": 15,
       "expected_track_count": 15
+    },
+    {
+      "release_mbid": "750ad93e-d41a-4af9-99ca-97d5e9b6ea4f",
+      "album_title": "On Parade",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/750ad93e-d41a-4af9-99ca-97d5e9b6ea4f",
+      "discovery": {
+        "release_group_mbid": "40a59bee-5d94-4db0-98f3-51e2b7978e4c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2fd17b9b1b0363961bfb7bc0c572254e0f281e8a682e3ca06adfac1f18baed7e",
+      "response_path": "releases/750ad93e-d41a-4af9-99ca-97d5e9b6ea4f.json",
+      "musicbrainz_title": "On Parade",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "40a59bee-5d94-4db0-98f3-51e2b7978e4c",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "75487144-4fa7-4944-b23a-d6a46e31986a",
@@ -10812,6 +11202,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "796c2010-c3ef-47fc-b5fa-091888c2708b",
+      "album_title": "Taylor Made Piano",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/796c2010-c3ef-47fc-b5fa-091888c2708b",
+      "discovery": {
+        "release_group_mbid": "16364e9d-8578-4b46-a893-d0a2bfd9ff17",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e18ef3a391e365c325d8a6c5b1f48c36c4faa39bbb70352f8e8fe6463f1b6176",
+      "response_path": "releases/796c2010-c3ef-47fc-b5fa-091888c2708b.json",
+      "musicbrainz_title": "Taylor Made Piano",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "16364e9d-8578-4b46-a893-d0a2bfd9ff17",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "79ba1f29-adf0-4792-b2de-f3897dfc1e02",
@@ -14412,6 +14832,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "a518e471-4484-4d9b-9df7-75b95c2754e8",
+      "album_title": "Pleyel Jazz Concert - Vol. 2",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a518e471-4484-4d9b-9df7-75b95c2754e8",
+      "discovery": {
+        "release_group_mbid": "4245dbd4-1aa4-42a8-b9d7-b9e2d1d929c8",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "57cb0b71f7dc839a32192c01754f1a6f979dd9f546d52024c5bb392ed5cccb6e",
+      "response_path": "releases/a518e471-4484-4d9b-9df7-75b95c2754e8.json",
+      "musicbrainz_title": "Pleyel Jazz Concert - Vol. 2",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "4245dbd4-1aa4-42a8-b9d7-b9e2d1d929c8",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "a5331b3f-d7ab-4917-85a8-df2ef957ebb8",
       "album_title": "Collections",
       "artist": "",
@@ -15510,7 +15960,7 @@
         "discovered_at": "2026-12-25T23:46:50.199048+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f8381aae967a22e0c58a9ce6fe3895dc0d6dfe0b432d73adeccf1203c7549083",
       "response_path": "releases/b3ff7be7-112b-40fa-bd3d-dd918b028526.json",
       "musicbrainz_title": "Flahooley (Original Broadway Cast)",
@@ -16122,6 +16572,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "331ce9a2-4a62-3b68-a47d-b3defbb9b0ac",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
+      "release_mbid": "b872a6c1-212e-444f-9d9b-5356970d3720",
+      "album_title": "Modern Sounds",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b872a6c1-212e-444f-9d9b-5356970d3720",
+      "discovery": {
+        "release_group_mbid": "f3e41a12-cd55-42a6-b728-c7883c87a436",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5de6831da4d8f51e497f94ffbe1cc0653bab906be9a0dc702bc7c308e2d7a609",
+      "response_path": "releases/b872a6c1-212e-444f-9d9b-5356970d3720.json",
+      "musicbrainz_title": "Modern Sounds",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f3e41a12-cd55-42a6-b728-c7883c87a436",
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
@@ -16790,6 +17270,36 @@
       "expected_track_count": 5
     },
     {
+      "release_mbid": "bf3a6bbf-9dde-40d6-8ed4-ac36063ae4b1",
+      "album_title": "Favorites Volume Two",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/bf3a6bbf-9dde-40d6-8ed4-ac36063ae4b1",
+      "discovery": {
+        "release_group_mbid": "abe02d6d-1bb5-48e3-a65d-d98c6a26b0bd",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f0a2b8564f08f5cbf1284812c24cdc8c05127c5365fee6c546ff5a55633933a1",
+      "response_path": "releases/bf3a6bbf-9dde-40d6-8ed4-ac36063ae4b1.json",
+      "musicbrainz_title": "Favorites Volume Two",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "abe02d6d-1bb5-48e3-a65d-d98c6a26b0bd",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "bf477c88-dea4-41b7-b317-2340767d9b80",
       "album_title": "Songs by Sinatra",
       "artist": "",
@@ -17120,6 +17630,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "c389601c-af53-4bfb-88ed-126433cb3814",
+      "album_title": "James Moody With Strings",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c389601c-af53-4bfb-88ed-126433cb3814",
+      "discovery": {
+        "release_group_mbid": "539cbbde-0296-44a5-bd01-1a659e8c0a3e",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "cdd2b38894ad869f04f890f328c165f4ec4eec9a2fd57b0ed9bd15cb9f17150f",
+      "response_path": "releases/c389601c-af53-4bfb-88ed-126433cb3814.json",
+      "musicbrainz_title": "James Moody With Strings",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "539cbbde-0296-44a5-bd01-1a659e8c0a3e",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "c39a83d8-e763-4a1c-96f5-9771c7d3242c",
       "album_title": "Light at the Crossroads",
       "artist": "",
@@ -17407,7 +17947,7 @@
         "discovered_at": "2026-12-25T23:46:50.199048+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "eec9c3881e0dd1bed7eb1a9e5a5a6f0959c8da9568331c5f8d215331a14c13a5",
       "response_path": "releases/c7473904-a2d0-439e-8c2f-c24826f8f677.json",
       "musicbrainz_title": "Talking and Drum Solos",
@@ -17448,6 +17988,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "c9a56b3b-0bd8-4c72-8864-524caa5c404d",
+      "album_title": "George Lewis and His New Orleans All Stars",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c9a56b3b-0bd8-4c72-8864-524caa5c404d",
+      "discovery": {
+        "release_group_mbid": "714bea4e-a0ec-4019-b0d6-719531caa70e",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a50bf56bcc861bec332ecfadc64819197fd7c70fd054e718d8e28e6172af0ceb",
+      "response_path": "releases/c9a56b3b-0bd8-4c72-8864-524caa5c404d.json",
+      "musicbrainz_title": "George Lewis and His New Orleans All Stars",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "714bea4e-a0ec-4019-b0d6-719531caa70e",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "ca13154b-e046-48f7-85eb-2d2d63f7732a",
@@ -18147,6 +18717,36 @@
       "expected_track_count": 24
     },
     {
+      "release_mbid": "d21f9c2e-46df-4b11-b2c4-d52c3ff6bc18",
+      "album_title": "Giro / I'll Remember April",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d21f9c2e-46df-4b11-b2c4-d52c3ff6bc18",
+      "discovery": {
+        "release_group_mbid": "3aa9c624-4195-40ef-ba51-745a13fc228e",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f90e65990a4c95825c859009f8a49ba74e4b82d41b802fb01e4ba69eb6e476dd",
+      "response_path": "releases/d21f9c2e-46df-4b11-b2c4-d52c3ff6bc18.json",
+      "musicbrainz_title": "Giro / I'll Remember April",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "SE",
+      "release_group_mbid": "3aa9c624-4195-40ef-ba51-745a13fc228e",
+      "media_count": 1,
+      "observed_track_count": 2,
+      "expected_track_count": 2
+    },
+    {
       "release_mbid": "d2275fbd-c419-4170-9551-1692edd0095b",
       "album_title": "Repetitions (Letters to Krzysztof Komeda)",
       "artist": "",
@@ -18447,6 +19047,66 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "d7a9e16b-5c0b-48a2-9607-f544b61598e9",
+      "album_title": "Teddy Wilson Trio Plays",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d7a9e16b-5c0b-48a2-9607-f544b61598e9",
+      "discovery": {
+        "release_group_mbid": "a86cba28-0896-41da-b686-46f39dd96c90",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "337dcab47b7d769f6e2ead0c4273fa9d1eb59c1a77f44bea413f8739089bcadb",
+      "response_path": "releases/d7a9e16b-5c0b-48a2-9607-f544b61598e9.json",
+      "musicbrainz_title": "Teddy Wilson Trio Plays",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "a86cba28-0896-41da-b686-46f39dd96c90",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "d7c90c5f-6c89-4128-abf0-26293d5bfe90",
+      "album_title": "Moods",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d7c90c5f-6c89-4128-abf0-26293d5bfe90",
+      "discovery": {
+        "release_group_mbid": "193e7497-3c1d-4952-b948-dfefa0c7ceb6",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f38e73a7d1a26ce8c51d16edc9cd9b66f3d8a35305dd7d68e18bcedded7abf09",
+      "response_path": "releases/d7c90c5f-6c89-4128-abf0-26293d5bfe90.json",
+      "musicbrainz_title": "Moods",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "193e7497-3c1d-4952-b948-dfefa0c7ceb6",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "d7ca5571-36b8-4671-90b7-4a3fd4fddb18",
@@ -18766,7 +19426,7 @@
         "discovered_at": "2026-12-25T23:46:50.199048+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "93d9c039ed4481a787ac41f10d768456705413f542bad49b5647cdca92879da2",
       "response_path": "releases/db260f6e-d99c-49e4-b4c8-7af07f611463.json",
       "musicbrainz_title": "Masterpieces by Ellington",
@@ -18867,6 +19527,36 @@
       "media_count": 1,
       "observed_track_count": 14,
       "expected_track_count": 14
+    },
+    {
+      "release_mbid": "dd7942e2-39b4-426a-acd7-a592eac88987",
+      "album_title": "A Band Is Born",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/dd7942e2-39b4-426a-acd7-a592eac88987",
+      "discovery": {
+        "release_group_mbid": "2278ac4d-87b4-4870-bebd-97bc43dec8c2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1d50c78b3c3235c8f56bc56f5b75fb9d60f5dca7da5c86394a181b2a46dc0f52",
+      "response_path": "releases/dd7942e2-39b4-426a-acd7-a592eac88987.json",
+      "musicbrainz_title": "A Band Is Born",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "CA",
+      "release_group_mbid": "2278ac4d-87b4-4870-bebd-97bc43dec8c2",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "df1ad050-46ff-4422-9f38-5704f9a2d68d",
@@ -19863,6 +20553,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "e8250b82-6e4a-4d49-b7ee-2e33dd17723f",
+      "album_title": "Blues in the Night - The Melodies of Harold Arlen",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e8250b82-6e4a-4d49-b7ee-2e33dd17723f",
+      "discovery": {
+        "release_group_mbid": "13a5ab4a-5231-47f6-99e5-c85335320215",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8eb5b4c3940e6e456e594c227fbae8e9b7ae0bbb321af3d42f9a7cae65ad77b4",
+      "response_path": "releases/e8250b82-6e4a-4d49-b7ee-2e33dd17723f.json",
+      "musicbrainz_title": "Blues in the Night - The Melodies of Harold Arlen",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "13a5ab4a-5231-47f6-99e5-c85335320215",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "e92da69a-277d-42b0-85af-8ec0f74585ee",
@@ -21698,6 +22418,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "CZ",
       "release_group_mbid": "855e969d-6c27-3f0a-b96c-b7aeda87b778",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "fd59e950-9c27-438b-a044-677d9ef815fe",
+      "album_title": "Piano Favorites Volume Two",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/fd59e950-9c27-438b-a044-677d9ef815fe",
+      "discovery": {
+        "release_group_mbid": "62a42018-8310-4d6f-8cf0-b29d473ecd0b",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:52:20.613181+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "055021963a81fc41ebd9e8032b8da05f30ff72df9eac3593542fbbf7788a18a4",
+      "response_path": "releases/fd59e950-9c27-438b-a044-677d9ef815fe.json",
+      "musicbrainz_title": "Piano Favorites Volume Two",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "62a42018-8310-4d6f-8cf0-b29d473ecd0b",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
