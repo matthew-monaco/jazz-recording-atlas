@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T23:54:13.174753+00:00",
+  "fetched_at": "2026-12-25T23:56:39.602949+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 749,
+  "seed_release_count": 774,
   "fetched_count": 25,
-  "reused_count": 724,
+  "reused_count": 749,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 749,
+  "release_count": 774,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -385,6 +385,36 @@
       "media_count": 1,
       "observed_track_count": 7,
       "expected_track_count": 7
+    },
+    {
+      "release_mbid": "04130a7b-7fdd-42f2-b716-3fc5f5c0f2a1",
+      "album_title": "Billie Holiday Sings",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/04130a7b-7fdd-42f2-b716-3fc5f5c0f2a1",
+      "discovery": {
+        "release_group_mbid": "903d2146-9b9e-40d0-b771-d147bc0e20bf",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "089689dba3ae6bfe02debafbc6f4f89abb256c5023a84f80737e9b982d4dd1d9",
+      "response_path": "releases/04130a7b-7fdd-42f2-b716-3fc5f5c0f2a1.json",
+      "musicbrainz_title": "Billie Holiday Sings",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "903d2146-9b9e-40d0-b771-d147bc0e20bf",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "04179181-bc86-4ee5-878a-58b9c3a59617",
@@ -998,6 +1028,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "09537422-fd34-4bfb-8e23-d48f80a4e9ff",
+      "album_title": "Because of You",
+      "artist": "",
+      "seed_release_year": "1952-09",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/09537422-fd34-4bfb-8e23-d48f80a4e9ff",
+      "discovery": {
+        "release_group_mbid": "2453da77-ac54-4624-9eb4-40b22f06df52",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f755a994da1ff35786031a118db872e2647621fc1257673679878124c5b4e0ab",
+      "response_path": "releases/09537422-fd34-4bfb-8e23-d48f80a4e9ff.json",
+      "musicbrainz_title": "Because of You",
+      "musicbrainz_date": "1952-09",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2453da77-ac54-4624-9eb4-40b22f06df52",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "09fbe547-2f17-4843-bc42-09db1a80b6c3",
       "album_title": "Speak Like a Child",
       "artist": "Herbie Hancock",
@@ -1587,7 +1647,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2f33921f3cf040d25168751ded9da22a3e8e9661d7b9af0d370598cdf8f366b3",
       "response_path": "releases/0e118fd4-21eb-42ca-95af-fb8a92be795c.json",
       "musicbrainz_title": "Howard McGhee All Stars",
@@ -1677,7 +1737,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "3f23bc2e3bd8153f6599cfe1409d63d22daf110c62183b3695a119c8c86ef1b7",
       "response_path": "releases/0f60475d-913a-4345-81c7-c264985726ff.json",
       "musicbrainz_title": "Plays Pretty",
@@ -1890,7 +1950,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0816d76e601f4da51f50c4ebea34931075cf0f0a3e272ee8e47041ef356fc3e1",
       "response_path": "releases/118e5157-10d1-41d1-901e-43eb17ebb225.json",
       "musicbrainz_title": "Piano Stylist",
@@ -2411,6 +2471,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "17998c99-bc99-47dd-b8dd-e02f9567866d",
+      "album_title": "Hot Vs. Cool (A Battle of Jazz)",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/17998c99-bc99-47dd-b8dd-e02f9567866d",
+      "discovery": {
+        "release_group_mbid": "8ede04ec-e6eb-4fd9-8fa4-4e02a04f95f2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "51c143288215c969e32d32e3a91434bbf1844381d91cdb97819666370af1005d",
+      "response_path": "releases/17998c99-bc99-47dd-b8dd-e02f9567866d.json",
+      "musicbrainz_title": "Hot Vs. Cool (A Battle of Jazz)",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "8ede04ec-e6eb-4fd9-8fa4-4e02a04f95f2",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "18c99797-80c0-4ec7-a0c5-1a9df40b731d",
@@ -3570,7 +3660,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9c6fcc0d318c261a83dcad04a955c4c61a9ac382d5c9db8bea6c43c1b23b66fa",
       "response_path": "releases/26430f09-d9b1-4c76-961a-0b9896b203b3.json",
       "musicbrainz_title": "Solo Flight",
@@ -4297,7 +4387,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a745cd27cbd2389eae77aafb353ef190f5d794c909d7e0b30c36cf0e04960205",
       "response_path": "releases/2b75ab00-0b7e-420a-99f5-2f9cdf880722.json",
       "musicbrainz_title": "Modern Jazz Quartet",
@@ -5279,6 +5369,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "385d19bf-12ff-4034-b375-ba65b5ce8af7",
+      "album_title": "City of Glass",
+      "artist": "",
+      "seed_release_year": "1952-11",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/385d19bf-12ff-4034-b375-ba65b5ce8af7",
+      "discovery": {
+        "release_group_mbid": "24e550c2-2eb5-419f-9953-be9089c0dbab",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "68de79ce5cd5d5efd76aa9336e6aa5f8a59d090f999edc15c1a10b0dd6a8b978",
+      "response_path": "releases/385d19bf-12ff-4034-b375-ba65b5ce8af7.json",
+      "musicbrainz_title": "City of Glass",
+      "musicbrainz_date": "1952-11",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "24e550c2-2eb5-419f-9953-be9089c0dbab",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
+    },
+    {
       "release_mbid": "38648efc-5f0d-47ae-bce0-b23547341447",
       "album_title": "Earth Wind and Wonder Volume 2",
       "artist": "",
@@ -5776,7 +5896,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7d89509b99dc52f64212b3531475889fdaa225ae2246f32abd8ab96192785bdf",
       "response_path": "releases/3d66e268-6d5b-4f77-8b02-3bcc440c8f95.json",
       "musicbrainz_title": "Ballin' the Jack",
@@ -6349,7 +6469,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9890660e86771817c3f1b910964f1fbfb5a33ea1db732862a0c27406153cd8a7",
       "response_path": "releases/43919dfc-320f-4707-a3a3-767fe8473130.json",
       "musicbrainz_title": "Jazz Time With Red Nichols",
@@ -7172,7 +7292,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6a45d43c1360003361839d272c224acf7a068b05856ca71e2690025448c45093",
       "response_path": "releases/4eed9f57-406f-4381-999f-247b9df7ee29.json",
       "musicbrainz_title": "Jazz Concert with Wardell Gray All Stars",
@@ -8927,6 +9047,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "61e9034c-b230-412b-b633-c109f052933b",
+      "album_title": "James Moody and His Modernists",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/61e9034c-b230-412b-b633-c109f052933b",
+      "discovery": {
+        "release_group_mbid": "056ef42f-f8f3-4d59-84a3-33baf799a808",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4a719492609c3318b5b3827a6a36d0dbf89d4fe698ed9a2204acd6456e905c52",
+      "response_path": "releases/61e9034c-b230-412b-b633-c109f052933b.json",
+      "musicbrainz_title": "James Moody and His Modernists",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "056ef42f-f8f3-4d59-84a3-33baf799a808",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "6212044d-287e-4740-a50a-7f589856a818",
       "album_title": "Juju",
       "artist": "Wayne Shorter",
@@ -9351,6 +9501,36 @@
       "expected_track_count": 4
     },
     {
+      "release_mbid": "654121d3-43d2-480e-8291-49b13ddad7fe",
+      "album_title": "Songs at Midnight",
+      "artist": "",
+      "seed_release_year": "1952-08",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/654121d3-43d2-480e-8291-49b13ddad7fe",
+      "discovery": {
+        "release_group_mbid": "e9802f4b-42dc-416d-8a99-8379bff4d327",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d536e5faba373536876c13348c2ae398cbbe5dc840cd990feec194366ab71c40",
+      "response_path": "releases/654121d3-43d2-480e-8291-49b13ddad7fe.json",
+      "musicbrainz_title": "Songs at Midnight",
+      "musicbrainz_date": "1952-08",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "AU",
+      "release_group_mbid": "e9802f4b-42dc-416d-8a99-8379bff4d327",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "65630745-5ddd-4660-a2b2-3ccc5a90ec50",
       "album_title": "In Makedonija",
       "artist": "",
@@ -9501,6 +9681,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "668cc064-9a7a-4a01-8490-5a6ad53f8867",
+      "album_title": "The Bix Beiderbecke Story, Volume 2: Bix and Tram",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/668cc064-9a7a-4a01-8490-5a6ad53f8867",
+      "discovery": {
+        "release_group_mbid": "2330f386-516f-4113-adf9-73bc38189a8c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d849494d4e0badd31e14267a426d335bb483e24b8bca01219282184632d7c3ce",
+      "response_path": "releases/668cc064-9a7a-4a01-8490-5a6ad53f8867.json",
+      "musicbrainz_title": "The Bix Beiderbecke Story, Volume 2: Bix and Tram",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2330f386-516f-4113-adf9-73bc38189a8c",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "6729913d-c3a1-4d4c-a543-2b0ceb8c9b8f",
       "album_title": "Coaxial",
       "artist": "",
@@ -9559,6 +9769,36 @@
       "media_count": 6,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "67aa5fde-1912-40ba-a72b-6d563f0a5195",
+      "album_title": "South of the Border",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/67aa5fde-1912-40ba-a72b-6d563f0a5195",
+      "discovery": {
+        "release_group_mbid": "d3af9d64-afb5-481a-8e74-5c63a323f62c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "201da16f362a7fc8f56865657476245fa130c8f6cb1e823a6b87f2ea23d1c768",
+      "response_path": "releases/67aa5fde-1912-40ba-a72b-6d563f0a5195.json",
+      "musicbrainz_title": "South of the Border",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d3af9d64-afb5-481a-8e74-5c63a323f62c",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "67b19dc9-4e77-4a5a-9e76-5c24fa7bca34",
@@ -10241,6 +10481,36 @@
       "expected_track_count": 11
     },
     {
+      "release_mbid": "6f8726c9-1cd5-432c-a372-fee218b64c1a",
+      "album_title": "Overture to Dawn, Volume 2",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/6f8726c9-1cd5-432c-a372-fee218b64c1a",
+      "discovery": {
+        "release_group_mbid": "927fad28-f222-408c-bf66-1ffec1b20d89",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "752655d0e27dc46daa5bd2c61f72ddfcc3c9519beaf9fbcbdc273121f89c6052",
+      "response_path": "releases/6f8726c9-1cd5-432c-a372-fee218b64c1a.json",
+      "musicbrainz_title": "Overture to Dawn, Volume 2",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "927fad28-f222-408c-bf66-1ffec1b20d89",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
+    },
+    {
       "release_mbid": "6f8a9160-cc66-411c-a751-88aaa8433df8",
       "album_title": "State of Grace",
       "artist": "",
@@ -10408,7 +10678,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "34f404e377f4d1edb54c66a2b80ff863e076126c224b036f0b323a1f30faad25",
       "response_path": "releases/7117ca44-41c2-44d0-af6c-312cd56b113f.json",
       "musicbrainz_title": "Kansas City Style",
@@ -10468,7 +10738,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "db1f69467ed11f584d531b7b251fb30820603526d84b51e8da00f85d67ff7c3f",
       "response_path": "releases/726166a8-4d79-4ee8-b0d7-8dcd5a35867d.json",
       "musicbrainz_title": "Gerry Mulligan Quartet",
@@ -10618,7 +10888,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0330d142f47c239eda9dfd3e40fc51a6b1dd983da0224ded816fe03c1f64668b",
       "response_path": "releases/72fcd37c-fddf-4ceb-846b-d8ca20774746.json",
       "musicbrainz_title": "Piano",
@@ -10738,7 +11008,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b92a94f13a63baa676385e732fe21242073eb16b8a1a1426b4351c0e6491e5b6",
       "response_path": "releases/748e46ca-32c7-46db-8871-a88e6c3306aa.json",
       "musicbrainz_title": "Here's That Manne",
@@ -10828,7 +11098,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2fd17b9b1b0363961bfb7bc0c572254e0f281e8a682e3ca06adfac1f18baed7e",
       "response_path": "releases/750ad93e-d41a-4af9-99ca-97d5e9b6ea4f.json",
       "musicbrainz_title": "On Parade",
@@ -10836,6 +11106,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "FR",
       "release_group_mbid": "40a59bee-5d94-4db0-98f3-51e2b7978e4c",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "750bee3f-d290-4127-a1c3-2fcd49a97637",
+      "album_title": "Bye Bye Blues!",
+      "artist": "",
+      "seed_release_year": "1952-10",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/750bee3f-d290-4127-a1c3-2fcd49a97637",
+      "discovery": {
+        "release_group_mbid": "f2863a5e-5a4e-4920-bf64-ae1c980baf08",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "dfd1bf122b5576343a26f357d34da55665ec70b91afb6318ef183445558082e0",
+      "response_path": "releases/750bee3f-d290-4127-a1c3-2fcd49a97637.json",
+      "musicbrainz_title": "Bye Bye Blues!",
+      "musicbrainz_date": "1952-10",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f2863a5e-5a4e-4920-bf64-ae1c980baf08",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -11221,7 +11521,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e18ef3a391e365c325d8a6c5b1f48c36c4faa39bbb70352f8e8fe6463f1b6176",
       "response_path": "releases/796c2010-c3ef-47fc-b5fa-091888c2708b.json",
       "musicbrainz_title": "Taylor Made Piano",
@@ -13168,6 +13468,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "913be1a5-576a-4fcf-ad22-aba3536706b9",
+      "album_title": "Lena Sings Your Requests",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/913be1a5-576a-4fcf-ad22-aba3536706b9",
+      "discovery": {
+        "release_group_mbid": "72380cc1-2eeb-4256-94fd-bde174441b37",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6d84e41a42d6a8da9278f6e5dbef2cbee5a0d80dc385f3ab475c32a8371cfb23",
+      "response_path": "releases/913be1a5-576a-4fcf-ad22-aba3536706b9.json",
+      "musicbrainz_title": "Lena Horne Sings",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "72380cc1-2eeb-4256-94fd-bde174441b37",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "9158088e-6b7b-4a44-b2be-eb70ee134e94",
       "album_title": "Fresh",
       "artist": "",
@@ -14111,6 +14441,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "9b396b37-7216-424d-82a3-5aac0603a767",
+      "album_title": "The Firehouse Five Plus Two - The FH5 Story, Part III",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/9b396b37-7216-424d-82a3-5aac0603a767",
+      "discovery": {
+        "release_group_mbid": "3d078f17-8661-4687-9739-3fe4af22751e",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c4ef1a9410b1e3f86ccb09d163d2b02a1c7b28938567a142d5791945e949f213",
+      "response_path": "releases/9b396b37-7216-424d-82a3-5aac0603a767.json",
+      "musicbrainz_title": "The Firehouse Five Plus Two - The FH5 Story, Part III",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "3d078f17-8661-4687-9739-3fe4af22751e",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "9b4a56db-221f-400d-af0d-9bcce2f987ee",
       "album_title": "The Nearness Of You",
       "artist": "",
@@ -14259,6 +14619,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "9cfb615e-cd75-4d1b-9a38-8fd0bcbf4561",
+      "album_title": "Ben Light's Juke Box Favorites",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/9cfb615e-cd75-4d1b-9a38-8fd0bcbf4561",
+      "discovery": {
+        "release_group_mbid": "f8e81f85-7499-42a4-93f7-4eb1610fe4b6",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "724fb4bfb3654fe9cb7cb1043fb9aeb2643db8194af8eec4061d34d4f61dc249",
+      "response_path": "releases/9cfb615e-cd75-4d1b-9a38-8fd0bcbf4561.json",
+      "musicbrainz_title": "Ben Light's Juke Box Favorites",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f8e81f85-7499-42a4-93f7-4eb1610fe4b6",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "9d48f6e7-322e-4803-897b-3fb5551ed7f7",
@@ -14849,7 +15239,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "57cb0b71f7dc839a32192c01754f1a6f979dd9f546d52024c5bb392ed5cccb6e",
       "response_path": "releases/a518e471-4484-4d9b-9df7-75b95c2754e8.json",
       "musicbrainz_title": "Pleyel Jazz Concert - Vol. 2",
@@ -15209,6 +15599,36 @@
       "media_count": 1,
       "observed_track_count": 13,
       "expected_track_count": 13
+    },
+    {
+      "release_mbid": "aa4cbd68-a17f-4366-982d-6bb62a4ed7e8",
+      "album_title": "Blazing Ballads",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/aa4cbd68-a17f-4366-982d-6bb62a4ed7e8",
+      "discovery": {
+        "release_group_mbid": "2bbac387-b285-4a26-89a9-39be3acdf21c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ce6ad53dd553ca764845cb5db93084c802409f824f32d147a02dffdef62f8380",
+      "response_path": "releases/aa4cbd68-a17f-4366-982d-6bb62a4ed7e8.json",
+      "musicbrainz_title": "Blazing Ballads",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2bbac387-b285-4a26-89a9-39be3acdf21c",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "aa793bca-84c7-41ef-bf17-fbd6e7f9ae48",
@@ -15697,6 +16117,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "b03184ff-da23-46a5-b43e-2a506cbd9d14",
+      "album_title": "Top Pops",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b03184ff-da23-46a5-b43e-2a506cbd9d14",
+      "discovery": {
+        "release_group_mbid": "35d58f8f-ffa3-4071-baf6-407ecbc0fded",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a24c6c7ca83cb4289faeb1d036df15ebc05bfff6f20ef8237fe04dd3203500cb",
+      "response_path": "releases/b03184ff-da23-46a5-b43e-2a506cbd9d14.json",
+      "musicbrainz_title": "Nat 'King' Cole's 8 Top Pops",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "35d58f8f-ffa3-4071-baf6-407ecbc0fded",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "b067252e-7f2d-4ed6-a628-27fa873b1bfe",
       "album_title": "Finger Poppin'",
       "artist": "Horace Silver Quintet",
@@ -15881,6 +16331,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "b3110693-65bb-4657-be23-7919fa6f3e46",
+      "album_title": "Penthouse Serenade",
+      "artist": "",
+      "seed_release_year": "1952-09",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b3110693-65bb-4657-be23-7919fa6f3e46",
+      "discovery": {
+        "release_group_mbid": "472edc5d-fe40-3358-a14c-0f27f8bd4dc2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "fa3d087995746343c2f71007a52728c80bfcc9e1ce4cd59ad2581a1ba2768003",
+      "response_path": "releases/b3110693-65bb-4657-be23-7919fa6f3e46.json",
+      "musicbrainz_title": "Penthouse Serenade",
+      "musicbrainz_date": "1952-09",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "472edc5d-fe40-3358-a14c-0f27f8bd4dc2",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "b3a31c00-38a0-4504-92c9-d8d72d04a8bc",
@@ -16333,6 +16813,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "b70bd3a5-a982-49a9-a3d3-01cb0aa9edea",
+      "album_title": "Gene Norman Presents an Art Tatum Concert",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b70bd3a5-a982-49a9-a3d3-01cb0aa9edea",
+      "discovery": {
+        "release_group_mbid": "2d50f404-c60f-4c94-9860-4515d4f6d11d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b3d2258c6ca72efe8269c440cd5b16552afe7af370dba64b59084d48da214632",
+      "response_path": "releases/b70bd3a5-a982-49a9-a3d3-01cb0aa9edea.json",
+      "musicbrainz_title": "Gene Norman Presents an Art Tatum Concert",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2d50f404-c60f-4c94-9860-4515d4f6d11d",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "b731406f-2dd4-48ae-9522-0d8fd2e1df6d",
       "album_title": "Heart Mountain",
       "artist": "",
@@ -16594,7 +17104,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5de6831da4d8f51e497f94ffbe1cc0653bab906be9a0dc702bc7c308e2d7a609",
       "response_path": "releases/b872a6c1-212e-444f-9d9b-5356970d3720.json",
       "musicbrainz_title": "Modern Sounds",
@@ -17287,7 +17797,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f0a2b8564f08f5cbf1284812c24cdc8c05127c5365fee6c546ff5a55633933a1",
       "response_path": "releases/bf3a6bbf-9dde-40d6-8ed4-ac36063ae4b1.json",
       "musicbrainz_title": "Favorites Volume Two",
@@ -17448,6 +17958,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "c1b8565d-7ed2-4b9d-af5c-b48119d47d7a",
+      "album_title": "Passport to Fame: Erroll Garner’s First Recordings",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c1b8565d-7ed2-4b9d-af5c-b48119d47d7a",
+      "discovery": {
+        "release_group_mbid": "2863ec6e-3a59-4615-acdc-c51ef3bd1f6c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6cb9eb4d563b0da0e956981d1ac885f2a0bc46513de2e37d4600d53ac51f1919",
+      "response_path": "releases/c1b8565d-7ed2-4b9d-af5c-b48119d47d7a.json",
+      "musicbrainz_title": "Passport to Fame: Erroll Garner’s First Recordings",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2863ec6e-3a59-4615-acdc-c51ef3bd1f6c",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "c1bacb4d-32b2-4d74-9567-f9e026b4c390",
@@ -17630,6 +18170,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "c3573e9a-7868-421c-9cad-1484d2d5beee",
+      "album_title": "Collates",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c3573e9a-7868-421c-9cad-1484d2d5beee",
+      "discovery": {
+        "release_group_mbid": "873f6a67-be6b-3e3e-a780-df69289c8158",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d59d384bd247dc7343829713262339dc2800ef9ac0b4f09dff683e13ae38bcf3",
+      "response_path": "releases/c3573e9a-7868-421c-9cad-1484d2d5beee.json",
+      "musicbrainz_title": "Collates",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "873f6a67-be6b-3e3e-a780-df69289c8158",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "c389601c-af53-4bfb-88ed-126433cb3814",
       "album_title": "James Moody With Strings",
       "artist": "",
@@ -17647,7 +18217,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "cdd2b38894ad869f04f890f328c165f4ec4eec9a2fd57b0ed9bd15cb9f17150f",
       "response_path": "releases/c389601c-af53-4bfb-88ed-126433cb3814.json",
       "musicbrainz_title": "James Moody With Strings",
@@ -17960,6 +18530,66 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "c751840f-b006-47ae-b230-a02eeb88b6ca",
+      "album_title": "“Jazz Concert”",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c751840f-b006-47ae-b230-a02eeb88b6ca",
+      "discovery": {
+        "release_group_mbid": "2cfea01a-38bd-4895-b1df-fa04de3f4c48",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "faf9bad75fb2578ad81a761c0273199a43a9b36aee09ca121a7069f22f3d503c",
+      "response_path": "releases/c751840f-b006-47ae-b230-a02eeb88b6ca.json",
+      "musicbrainz_title": "“Jazz Concert”",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "2cfea01a-38bd-4895-b1df-fa04de3f4c48",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
+    },
+    {
+      "release_mbid": "c8c78094-2a6f-4a2b-a1d4-df224575d30f",
+      "album_title": "Sing! Sing! Sing!",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c8c78094-2a6f-4a2b-a1d4-df224575d30f",
+      "discovery": {
+        "release_group_mbid": "c0a96a85-fb41-45cb-a1ac-54c05477c640",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7da72e33271ba673553fb140fc7a7dce380aae2f9e65c30c84d3bcc9331f556d",
+      "response_path": "releases/c8c78094-2a6f-4a2b-a1d4-df224575d30f.json",
+      "musicbrainz_title": "Sing, Sing, Sing With The Andrews Sisters",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "c0a96a85-fb41-45cb-a1ac-54c05477c640",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "c99f8a04-f0ea-41a9-90e1-8c88ee5cb91d",
       "album_title": "Up Front",
       "artist": "",
@@ -18007,7 +18637,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a50bf56bcc861bec332ecfadc64819197fd7c70fd054e718d8e28e6172af0ceb",
       "response_path": "releases/c9a56b3b-0bd8-4c72-8864-524caa5c404d.json",
       "musicbrainz_title": "George Lewis and His New Orleans All Stars",
@@ -18734,7 +19364,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f90e65990a4c95825c859009f8a49ba74e4b82d41b802fb01e4ba69eb6e476dd",
       "response_path": "releases/d21f9c2e-46df-4b11-b2c4-d52c3ff6bc18.json",
       "musicbrainz_title": "Giro / I'll Remember April",
@@ -19066,7 +19696,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "337dcab47b7d769f6e2ead0c4273fa9d1eb59c1a77f44bea413f8739089bcadb",
       "response_path": "releases/d7a9e16b-5c0b-48a2-9607-f544b61598e9.json",
       "musicbrainz_title": "Teddy Wilson Trio Plays",
@@ -19096,7 +19726,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f38e73a7d1a26ce8c51d16edc9cd9b66f3d8a35305dd7d68e18bcedded7abf09",
       "response_path": "releases/d7c90c5f-6c89-4128-abf0-26293d5bfe90.json",
       "musicbrainz_title": "Moods",
@@ -19546,7 +20176,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1d50c78b3c3235c8f56bc56f5b75fb9d60f5dca7da5c86394a181b2a46dc0f52",
       "response_path": "releases/dd7942e2-39b4-426a-acd7-a592eac88987.json",
       "musicbrainz_title": "A Band Is Born",
@@ -19893,6 +20523,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "e21bee8c-b8d1-42b9-92c1-9b0f84d9d38f",
+      "album_title": "Easy Does It!",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e21bee8c-b8d1-42b9-92c1-9b0f84d9d38f",
+      "discovery": {
+        "release_group_mbid": "9b69d9de-ac86-4e02-98f7-c5564b107dbc",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "84b77e616ba7282cae488a1b63dc2736e6810e05d421fa0a8bbaf71e57d5c49f",
+      "response_path": "releases/e21bee8c-b8d1-42b9-92c1-9b0f84d9d38f.json",
+      "musicbrainz_title": "Easy Does It!",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9b69d9de-ac86-4e02-98f7-c5564b107dbc",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "e29d9fea-4e28-412f-8b92-93b67bcd4f85",
@@ -20285,6 +20945,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "e5edfc10-56a4-4523-9dea-313bfade03b3",
+      "album_title": "Dizzy, Volume I",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e5edfc10-56a4-4523-9dea-313bfade03b3",
+      "discovery": {
+        "release_group_mbid": "1dcfc813-8cf5-4e6d-898e-fd3f8f8b0622",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3eae0c6624ddab0f9878adf95f1bd1fccda181ce2247db5c6888484c8ade14f5",
+      "response_path": "releases/e5edfc10-56a4-4523-9dea-313bfade03b3.json",
+      "musicbrainz_title": "Dizzy, Volume I",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1dcfc813-8cf5-4e6d-898e-fd3f8f8b0622",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "e5fdc81f-45e0-4698-829d-e4a06d8ee3a7",
       "album_title": "Young Man With a Horn",
       "artist": "",
@@ -20572,7 +21262,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "8eb5b4c3940e6e456e594c227fbae8e9b7ae0bbb321af3d42f9a7cae65ad77b4",
       "response_path": "releases/e8250b82-6e4a-4d49-b7ee-2e33dd17723f.json",
       "musicbrainz_title": "Blues in the Night - The Melodies of Harold Arlen",
@@ -21244,6 +21934,36 @@
       "media_count": 1,
       "observed_track_count": 14,
       "expected_track_count": 14
+    },
+    {
+      "release_mbid": "f21fa035-cf4c-4cb8-b5b6-ea186158d9ba",
+      "album_title": "Dizzy Gillespie and Modern Trumpets",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f21fa035-cf4c-4cb8-b5b6-ea186158d9ba",
+      "discovery": {
+        "release_group_mbid": "b07a7bf8-7e19-4216-b1da-8602e53b5ce9",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "913180dc1be16f7f4c996099f71f3b3d2da2e2bcefa454064e921a722d73961f",
+      "response_path": "releases/f21fa035-cf4c-4cb8-b5b6-ea186158d9ba.json",
+      "musicbrainz_title": "Dizzy Gillespie and Modern Trumpets",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "b07a7bf8-7e19-4216-b1da-8602e53b5ce9",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "f2236bed-f394-35b1-8613-4347eae78a91",
@@ -22210,6 +22930,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "f92665f9-9a52-46bd-973f-c2920e007634",
+      "album_title": "Piano Solos, Vol. II",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f92665f9-9a52-46bd-973f-c2920e007634",
+      "discovery": {
+        "release_group_mbid": "b9006302-515f-4654-85b6-dc0ac23838b5",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-25T23:54:40.843772+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1c0a2c7773a35cf2150477858ac1ce1542ba31249cbb23e07f115fbbd98d5e1f",
+      "response_path": "releases/f92665f9-9a52-46bd-973f-c2920e007634.json",
+      "musicbrainz_title": "Piano Solos, Vol. II",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "b9006302-515f-4654-85b6-dc0ac23838b5",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "f9b8c887-a91b-4236-971f-a6065fbfe80f",
       "album_title": "The Famous 1938 Carnegie Hall Jazz Concert",
       "artist": "",
@@ -22440,7 +23190,7 @@
         "discovered_at": "2026-12-25T23:52:20.613181+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "055021963a81fc41ebd9e8032b8da05f30ff72df9eac3593542fbbf7788a18a4",
       "response_path": "releases/fd59e950-9c27-438b-a044-677d9ef815fe.json",
       "musicbrainz_title": "Piano Favorites Volume Two",
