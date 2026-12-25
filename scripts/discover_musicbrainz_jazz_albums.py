@@ -16,7 +16,13 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 API = "https://musicbrainz.org/ws/2/"
-QUERY = 'tag:jazz AND primarytype:album'
+QUERY_BASE = 'tag:jazz AND primarytype:album'
+START_YEAR = 1920
+END_YEAR = datetime.now(timezone.utc).year
+
+
+def query_for_year(year: int) -> str:
+    return f"{QUERY_BASE} AND firstreleasedate:{year}"
 USER_AGENT = "JazzRecordingAtlas/1.0 (https://github.com/matthew-monaco/jazz-recording-atlas)"
 
 
@@ -56,10 +62,15 @@ def discover(output_dir: Path, groups_per_run: int = 25, interval: float = 1.1) 
         "candidates": [],
     }
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {
-        "query": QUERY, "offset": 0, "completed_search_cycles": 0
+        "query": QUERY_BASE, "year": START_YEAR, "offset": 0, "completed_search_cycles": 0
     }
     known_groups = {x.get("release_group_mbid") for x in queue["candidates"]}
-    params = urlencode({"query": QUERY, "fmt": "json", "limit": min(100, groups_per_run), "offset": int(state.get("offset", 0))})
+    year = int(state.get("year", START_YEAR))
+    if year < START_YEAR or year > END_YEAR:
+        year = START_YEAR
+    query = query_for_year(year)
+    offset = int(state.get("offset", 0))
+    params = urlencode({"query": query, "fmt": "json", "limit": min(100, groups_per_run), "offset": offset})
     results = request_json(f"{API}release-group/?{params}", interval=interval)
     groups = results.get("release-groups") or []
     total = int(results.get("count") or 0)
@@ -94,7 +105,7 @@ def discover(output_dir: Path, groups_per_run: int = 25, interval: float = 1.1) 
             "first_release_date": group.get("first-release-date") or release.get("date"),
             "representative_release_date": release.get("date"),
             "representative_release_country": release.get("country"),
-            "discovery_query": QUERY,
+            "discovery_query": query,
             "discovered_at": now,
             "candidate_status": "unreviewed",
             "selection_note": "Earliest dated official release returned by the release-group lookup; not independently verified as the first pressing.",
@@ -105,13 +116,19 @@ def discover(output_dir: Path, groups_per_run: int = 25, interval: float = 1.1) 
         added += 1
         print(f"queued {candidate['title']} — {artist} ({candidate['release_mbid']})", flush=True)
 
-    next_offset = int(state.get("offset", 0)) + len(groups)
+    next_offset = offset + len(groups)
     cycles = int(state.get("completed_search_cycles", 0))
-    if not groups or next_offset >= total:
+    next_year = year
+    # MusicBrainz caps a search at 500 results total (offset + limit).
+    # Partition by first-release year so the cursor can keep advancing safely.
+    if not groups or next_offset >= total or next_offset >= 500:
         next_offset = 0
-        cycles += 1
+        next_year = START_YEAR if year >= END_YEAR else year + 1
+        if next_year == START_YEAR:
+            cycles += 1
     state = {
-        "query": QUERY,
+        "query": QUERY_BASE,
+        "year": next_year,
         "offset": next_offset,
         "result_count_at_last_search": total,
         "completed_search_cycles": cycles,
@@ -126,7 +143,7 @@ def discover(output_dir: Path, groups_per_run: int = 25, interval: float = 1.1) 
     atomic_json(queue_path, queue)
     atomic_json(state_path, state)
     return {"groups_returned": len(groups), "groups_inspected": inspected, "candidates_added": added,
-            "candidate_count": len(queue["candidates"]), "next_offset": next_offset, "query": QUERY, "failures": failures}
+            "candidate_count": len(queue["candidates"]), "next_offset": next_offset, "year_searched": year, "next_year": next_year, "query": query, "failures": failures}
 
 
 def main() -> int:

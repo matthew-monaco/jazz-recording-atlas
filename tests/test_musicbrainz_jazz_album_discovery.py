@@ -37,6 +37,8 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(queue["candidates"][0]["candidate_status"], "unreviewed")
             state = json.loads((output / "discovery-state.json").read_text())
             self.assertEqual(state["offset"], 0)
+            self.assertEqual(state["year"], 1921)
+            self.assertIn("firstreleasedate:1920", result["query"])
 
     def test_discovery_queue_is_loaded_as_unreviewed_seeds(self):
         with tempfile.TemporaryDirectory() as temp:
