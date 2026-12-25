@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T22:08:23.932376+00:00",
+  "fetched_at": "2026-12-25T22:13:52.109965+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 509,
-  "fetched_count": 3,
-  "reused_count": 506,
+  "seed_release_count": 514,
+  "fetched_count": 5,
+  "reused_count": 509,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 509,
+  "release_count": 514,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -775,7 +775,7 @@
         "discovered_at": "2026-12-25T22:08:13.524798+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2a32c4bc6b4c1582059bfe68b063f2201f3b1c09b9573f3d7bf0578314691afe",
       "response_path": "releases/093ed7c5-ac52-4c68-9351-eb3bd7e3c0ef.json",
       "musicbrainz_title": "Plays Cole Porter",
@@ -2529,6 +2529,36 @@
       "musicbrainz_country": "SE",
       "release_group_mbid": "5ebb84d3-d7f3-322f-b4c9-a13cd1e2bce8",
       "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "25c44246-f392-43e9-8ffe-827db354037c",
+      "album_title": "Waller on the Ivories",
+      "artist": "",
+      "seed_release_year": "1943",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/25c44246-f392-43e9-8ffe-827db354037c",
+      "discovery": {
+        "release_group_mbid": "98446a21-302b-4fef-9dba-ebd1a42f9afe",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1943",
+        "discovered_at": "2026-12-25T22:13:31.762180+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6f3ec0b3b82899f4eb20c910728f0b32dc0abad2727d208aaf3f7077c452ec6b",
+      "response_path": "releases/25c44246-f392-43e9-8ffe-827db354037c.json",
+      "musicbrainz_title": "Waller on the Ivories",
+      "musicbrainz_date": "1943",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "98446a21-302b-4fef-9dba-ebd1a42f9afe",
+      "media_count": 4,
       "observed_track_count": 8,
       "expected_track_count": 8
     },
@@ -8266,6 +8296,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "7c40eebc-c9d6-4ba1-af4f-2bbb79e180aa",
+      "album_title": "Brunswick Collectors’ Series",
+      "artist": "",
+      "seed_release_year": "1943-10",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7c40eebc-c9d6-4ba1-af4f-2bbb79e180aa",
+      "discovery": {
+        "release_group_mbid": "1d302f72-7bb4-4927-a52e-0a02ce640755",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1943",
+        "discovered_at": "2026-12-25T22:13:31.762180+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ea6b85614ed929fb3c7f82ff64cb0b61fa3bdc59c8ce95e4b1b16252a094a900",
+      "response_path": "releases/7c40eebc-c9d6-4ba1-af4f-2bbb79e180aa.json",
+      "musicbrainz_title": "Brunswick Collectors’ Series",
+      "musicbrainz_date": "1943-10",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1d302f72-7bb4-4927-a52e-0a02ce640755",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "7ca3579c-8e9c-4a0c-b7c0-853b54e25a10",
       "album_title": "Sketches of Spain",
       "artist": "Miles Davis",
@@ -8396,6 +8456,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "7ee2f827-d723-48b3-9e3f-2a14184624e5",
+      "album_title": "Four Star Favorites",
+      "artist": "",
+      "seed_release_year": "1943",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7ee2f827-d723-48b3-9e3f-2a14184624e5",
+      "discovery": {
+        "release_group_mbid": "29869d1f-65e0-4806-8dcd-f8d93359cdf2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1943",
+        "discovered_at": "2026-12-25T22:13:31.762180+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7e7de5b5cd20ffaa04846e9ec3f35efaef347c6de086b7e197e264c64c2d429a",
+      "response_path": "releases/7ee2f827-d723-48b3-9e3f-2a14184624e5.json",
+      "musicbrainz_title": "Four Star Favorites",
+      "musicbrainz_date": "1943",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "29869d1f-65e0-4806-8dcd-f8d93359cdf2",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "8122dd6c-5932-4ad8-b937-46b03de785cd",
@@ -10089,6 +10179,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "9e2f0b25-3b64-44fa-af72-39bcc1c832df",
+      "album_title": "A Duke Ellington Panorama",
+      "artist": "",
+      "seed_release_year": "1943",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/9e2f0b25-3b64-44fa-af72-39bcc1c832df",
+      "discovery": {
+        "release_group_mbid": "5af419fe-0fc2-41a5-b4e6-e1fa747be188",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1943",
+        "discovered_at": "2026-12-25T22:13:31.762180+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "332d3a9ae90c71781d57256d8f46dc613f1b47d4bec026237f8dd2b6f11c36d2",
+      "response_path": "releases/9e2f0b25-3b64-44fa-af72-39bcc1c832df.json",
+      "musicbrainz_title": "A Duke Ellington Panorama",
+      "musicbrainz_date": "1943",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "5af419fe-0fc2-41a5-b4e6-e1fa747be188",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "9e3bd6e9-ad57-4f54-8bad-c6fc5694a9b0",
@@ -12277,7 +12397,7 @@
         "discovered_at": "2026-12-25T22:08:13.524798+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "afa62b0782330ccd63ca0bd0215af91d346c332e7c45020d857e3a0e29a85fb5",
       "response_path": "releases/c408bdf6-9579-4245-a353-b9cdc84034d0.json",
       "musicbrainz_title": "Hoagy Carmichael Plays, Sings and Whistles His Own Compositions",
@@ -13565,6 +13685,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "e083f267-ba3b-46cd-9ff2-b928d90394d8",
+      "album_title": "Pavanne / Runnin' Wild",
+      "artist": "",
+      "seed_release_year": "1943-09",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e083f267-ba3b-46cd-9ff2-b928d90394d8",
+      "discovery": {
+        "release_group_mbid": "09f95512-09dc-44a7-bd27-740923cd1b5b",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1943",
+        "discovered_at": "2026-12-25T22:13:31.762180+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6f04e8ab6b01d1dff964b900f11364be565dbd51cfd13e00cb1eae27aafbca12",
+      "response_path": "releases/e083f267-ba3b-46cd-9ff2-b928d90394d8.json",
+      "musicbrainz_title": "Pavanne / Runnin' Wild",
+      "musicbrainz_date": "1943-09",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "09f95512-09dc-44a7-bd27-740923cd1b5b",
+      "media_count": 1,
+      "observed_track_count": 2,
+      "expected_track_count": 2
+    },
+    {
       "release_mbid": "e0ae76a3-2c8a-4310-9678-cb8251b7f3b3",
       "album_title": "Songs of Our Times: Song Hits of 1932",
       "artist": "",
@@ -13582,7 +13732,7 @@
         "discovered_at": "2026-12-25T22:08:13.524798+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1f2f5c9499fae36e9f49c73dae3bfc392b5fd386a2687ae0c147e986662ac321",
       "response_path": "releases/e0ae76a3-2c8a-4310-9678-cb8251b7f3b3.json",
       "musicbrainz_title": "Songs of Our Times: Song Hits of 1932",
