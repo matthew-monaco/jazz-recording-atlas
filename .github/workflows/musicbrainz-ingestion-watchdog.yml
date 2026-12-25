@@ -26,8 +26,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
-          SUMMARY_FILE: ${{ github.step_summary }}
-          FORCE_RECOVERY: ${{ github.event_name == 'push' }}
         run: |
           python - <<'PY'
           import datetime as dt
@@ -70,12 +68,10 @@ jobs:
               if not started:
                   continue
               age = now - dt.datetime.fromisoformat(started.replace('Z', '+00:00'))
-              forced = os.environ.get('FORCE_RECOVERY', '').lower() == 'true'
-              if not forced and age.total_seconds() <= 135 * 60:
+              if age.total_seconds() <= 135 * 60:
                   continue
               item = {'run_id': run['id'], 'url': run['html_url'], 'age_minutes': round(age.total_seconds() / 60, 1)}
-              reason = 'configuration push' if forced else '135-minute safety limit'
-              print(f'Cancelling ingestion run {run["id"]} ({item["age_minutes"]} minutes old; {reason}).', flush=True)
+              print(f'Stale ingestion run {run["id"]} is {item["age_minutes"]} minutes old; cancelling.', flush=True)
               api(f'/actions/runs/{run["id"]}/cancel', method='POST')
               for _ in range(8):
                   time.sleep(10)
@@ -102,13 +98,15 @@ jobs:
           with open('watchdog-report.json', 'w', encoding='utf-8') as handle:
               json.dump(report, handle, indent=2)
               handle.write('\n')
-          with open(os.environ['SUMMARY_FILE'], 'a', encoding='utf-8') as handle:
-              if report['runs']:
-                  handle.write('## Stale MusicBrainz ingestion recovery\n\n')
-                  for item in report['runs']:
-                      handle.write(f'- Run [{item["run_id"]}]({item["url"]}): {item["action"]} ({item["age_minutes"]} minutes old).\n')
-              else:
-                  handle.write('No stale MusicBrainz ingestion runs found.\n')
+          summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
+          if summary_path:
+              with open(summary_path, 'a', encoding='utf-8') as handle:
+                  if report['runs']:
+                      handle.write('## Stale MusicBrainz ingestion recovery\n\n')
+                      for item in report['runs']:
+                          handle.write(f'- Run [{item["run_id"]}]({item["url"]}): {item["action"]} ({item["age_minutes"]} minutes old).\n')
+                  else:
+                      handle.write('No stale MusicBrainz ingestion runs found.\n')
           print(json.dumps(report, indent=2), flush=True)
           PY
       - name: Preserve watchdog report
