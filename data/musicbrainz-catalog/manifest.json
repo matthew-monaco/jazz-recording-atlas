@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T21:20:35.640961+00:00",
+  "fetched_at": "2026-12-25T21:25:45.412438+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -15,8 +15,8 @@
   ],
   "seed_manifest_directory": "data/album-pipeline",
   "seed_release_count": 492,
-  "fetched_count": 1,
-  "reused_count": 491,
+  "fetched_count": 0,
+  "reused_count": 492,
   "failed_skipped_count": 0,
   "failures": [],
   "release_count": 492,
@@ -1287,7 +1287,7 @@
         "discovered_at": "2026-12-25T21:20:28.658867+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f4db51e80255c4d2651d5865c60a3d1c3ef3c79ffda921b520ff6e8cb780cf0d",
       "response_path": "releases/0f117b09-6c31-465e-b9ba-d2dd36c0fe92.json",
       "musicbrainz_title": "Where Is the Lady? / Tell Me To-Night",
