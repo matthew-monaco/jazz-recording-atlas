@@ -64,7 +64,8 @@ jobs:
           ]
           report = {'checked_at': now.isoformat(), 'stale_after_minutes': 135, 'runs': []}
           for run in candidates:
-              jobs = api(f'/actions/runs/{run[\"id\"]}/jobs?per_page=100').get('jobs', [])
+              run_id = run['id']
+              jobs = api(f'/actions/runs/{run_id}/jobs?per_page=100').get('jobs', [])
               active_starts = [job.get('started_at') for job in jobs if job.get('status') == 'in_progress' and job.get('started_at')]
               started = min(active_starts) if active_starts else (run.get('run_started_at') or run.get('created_at'))
               if not started:
