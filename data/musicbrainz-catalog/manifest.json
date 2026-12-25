@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T22:57:04.172276+00:00",
+  "fetched_at": "2026-12-25T23:02:24.703226+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 608,
-  "fetched_count": 23,
-  "reused_count": 585,
+  "seed_release_count": 611,
+  "fetched_count": 3,
+  "reused_count": 608,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 608,
+  "release_count": 611,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -284,7 +284,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "98b340388b5c68be87b87b420e7b28038e6f8fe2bd135f5eab8ba72f36b405e0",
       "response_path": "releases/033d560e-7ef4-4964-9e97-9c789605ec02.json",
       "musicbrainz_title": "\"Strictly\" Dance Music",
@@ -929,7 +929,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "db4c2e646dbe268c2f2e862268804893022581d6746b4d85e02d58e1a0a96453",
       "response_path": "releases/0b7cd5c1-40ff-4f1e-9772-fdda3d3d599c.json",
       "musicbrainz_title": "Sequence in Jazz",
@@ -2700,7 +2700,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ac7df170cc8bd21b432657a6936622bf63168aa0a27ce1fba2d2286935b4224a",
       "response_path": "releases/24f909a0-afbc-4ce6-b3aa-2042f3e03e38.json",
       "musicbrainz_title": "Teddy Wilson And His Orchestra Featuring Billie Holiday",
@@ -3278,6 +3278,36 @@
       "musicbrainz_country": "US",
       "release_group_mbid": "3c32dd50-a379-4dea-9241-624b6c517f70",
       "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "29f28e1f-9716-4748-ba9a-5a59097709c9",
+      "album_title": "Frankly Sentimental",
+      "artist": "",
+      "seed_release_year": "1949-06-20",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/29f28e1f-9716-4748-ba9a-5a59097709c9",
+      "discovery": {
+        "release_group_mbid": "5e7130ec-3e7a-3407-bc1e-821fd6d3ddf9",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T23:02:09.792188+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c961c2eb70a44164c988aba01b068ccb6d9262d11b1e97aff45b5c5ce3d44549",
+      "response_path": "releases/29f28e1f-9716-4748-ba9a-5a59097709c9.json",
+      "musicbrainz_title": "Frankly Sentimental",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "5e7130ec-3e7a-3407-bc1e-821fd6d3ddf9",
+      "media_count": 4,
       "observed_track_count": 8,
       "expected_track_count": 8
     },
@@ -4846,7 +4876,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1dad6af6bd31a89a4a4373a1b2116ae7ee89da798431454c16437406bcd12607",
       "response_path": "releases/3eafcbea-2a91-4cfa-8778-1deb3d942e42.json",
       "musicbrainz_title": "Sincerely Yours",
@@ -5762,7 +5792,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2658fcd1a837c5065d102886476d811575edb6bf4e3e98b36510ccdf03d785b7",
       "response_path": "releases/4acf1b27-0881-4b23-9bf5-10961f525d70.json",
       "musicbrainz_title": "King Cole Trio, Volume 4",
@@ -5912,7 +5942,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "db2769cbf289e699aeab401f14726f937012c6e8cf3cf37c3361fb69245c47e1",
       "response_path": "releases/4d1af98c-5ea0-44ab-aecd-e8925e40c5af.json",
       "musicbrainz_title": "No. 3",
@@ -6002,7 +6032,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0fa7de1952790d52e0d13a3beb2b82f7f4efdfef0c29459f22919196fac94328",
       "response_path": "releases/4d68334f-93c5-448c-bd87-f05caa21e838.json",
       "musicbrainz_title": "Honky Tonk Piano",
@@ -6781,7 +6811,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1e32ebea6c0db2d4100db22d353cdc762d3852a807ddb7cb0d74479d98abcab3",
       "response_path": "releases/56b831d3-91ec-43cf-a9d3-c4f0ed466b5f.json",
       "musicbrainz_title": "Selected Song Favorites",
@@ -6991,7 +7021,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1bafb0f3e0d89df0db470b19c49782860f81313659e2d662eba7bf14d7d9c3dd",
       "response_path": "releases/5b57fba3-507f-4d92-b17e-ef821d3366cc.json",
       "musicbrainz_title": "Sings Songs by Jerome Kern",
@@ -7021,7 +7051,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4bfec9665207ba48426ea24b4552d579f448b9fa392b23f6c35705828f3039e8",
       "response_path": "releases/5ba7d9cd-e3c5-45c6-a924-1c4c31000b4f.json",
       "musicbrainz_title": "This Can't Be Love / Cookie",
@@ -7141,7 +7171,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "05695dd818410ceac202ea011a3bea22d8b6a279282a00700f2d24cbc43ed673",
       "response_path": "releases/5c6225cd-a9af-473d-b3cd-453f942d7d02.json",
       "musicbrainz_title": "Boogie Woogie Piano",
@@ -8348,7 +8378,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2f81a9c261fd6fbc2243c5c1753c026987fbcf88f638499eea50f3f0a1ce19a0",
       "response_path": "releases/6a1b5042-ca2c-4bb1-becb-6b520c88fa02.json",
       "musicbrainz_title": "No. 2",
@@ -8668,7 +8698,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9bcf85007881a7409ac97f5548a1611dbea947a064a9f7af325e0c90414123ff",
       "response_path": "releases/6e069a09-7417-4ec6-8e48-b7567b398afc.json",
       "musicbrainz_title": "Musical Comedy Favorites",
@@ -9945,7 +9975,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "3077bb510b6a48d48f69dc969ea0a2c06af662aa20e92625977d9924873ff34f",
       "response_path": "releases/7ef7dfe2-ed8c-40b0-b31c-63dfa9372f1e.json",
       "musicbrainz_title": "Count Basie Dance Parade",
@@ -12269,7 +12299,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d347fcd1d5642806343e1adbc91a33fff850269ea1750ca6d931a3db5764ebcd",
       "response_path": "releases/a28b16f2-c5c8-4a6e-929a-355b5d1cea90.json",
       "musicbrainz_title": "Carnegie Hall X-Mas ’49",
@@ -12648,7 +12678,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0744aa4d027239a618556a969acdee24e398d91a5f5a3f06f3df1d91bcef5a5f",
       "response_path": "releases/a8855d53-b27c-4508-8b87-398664198560.json",
       "musicbrainz_title": "At the Steinway",
@@ -13271,6 +13301,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "b3a31c00-38a0-4504-92c9-d8d72d04a8bc",
+      "album_title": "Charlie Parker With Strings",
+      "artist": "",
+      "seed_release_year": "1949-11-30",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b3a31c00-38a0-4504-92c9-d8d72d04a8bc",
+      "discovery": {
+        "release_group_mbid": "a62849c1-252f-4044-a6f8-3b72aa3057ee",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T23:02:09.792188+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9d59d5d3442b0566cc2f2d381ba613e0dd93df7b88f167d74bb4c7652735b146",
+      "response_path": "releases/b3a31c00-38a0-4504-92c9-d8d72d04a8bc.json",
+      "musicbrainz_title": "Charlie Parker With Strings",
+      "musicbrainz_date": "1949-11-30",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "a62849c1-252f-4044-a6f8-3b72aa3057ee",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "b3cd36a0-8018-494c-a9a7-b45ac706cf8d",
@@ -14194,7 +14254,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "16128709d75da2edc70deec83449ce324462970113984d8acbbcac51ae4f5244",
       "response_path": "releases/be06eefd-a470-4495-b783-21c671bbf3cb.json",
       "musicbrainz_title": "Raymond Scott's Drawing Room",
@@ -14224,7 +14284,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f00da77e4f8f70d63484e9e9c7492cb45fdd10aa2b80e8b2f635251102a66c08",
       "response_path": "releases/be340312-5d70-4270-b515-0e3875f769b1.json",
       "musicbrainz_title": "Erroll Garner at the Piano",
@@ -14647,7 +14707,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "751572b77aec79e44e7e2fa0b8ba1935bbea1ca7b348d3bee98148fa5f15acda",
       "response_path": "releases/c5c01a94-7c15-44e7-8aed-5a8c5bbd3b4f.json",
       "musicbrainz_title": "Shades of Blue",
@@ -15104,7 +15164,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "52a08b843298c038ee2aa65c66eb3053ba30086628a24ef02d97a1176d20813a",
       "response_path": "releases/cdfaa5f2-db4f-42e0-9373-1de0ea5ffd94.json",
       "musicbrainz_title": "Swinging the Classics",
@@ -15194,7 +15254,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "945e949e814748b0f7998b1384b51e544e825fcd618a6fe3100797fdccc8bf73",
       "response_path": "releases/d0e795e7-0179-4a01-ac55-86e72861afc5.json",
       "musicbrainz_title": "King Cole at the Piano",
@@ -16312,7 +16372,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "bce3c47d6e928cac6be97dca86107891a906d4afe74ad3b87e0103801a0879a5",
       "response_path": "releases/e31bcb30-0e16-42a7-9db6-e7dcdbd69ac6.json",
       "musicbrainz_title": "Souvenir Album",
@@ -17499,6 +17559,36 @@
       "expected_track_count": 14
     },
     {
+      "release_mbid": "f38632e7-52b6-4b02-8f49-f7e770da4c10",
+      "album_title": "The Three Suns Present Your Christmas Favorites",
+      "artist": "",
+      "seed_release_year": "1949-11",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f38632e7-52b6-4b02-8f49-f7e770da4c10",
+      "discovery": {
+        "release_group_mbid": "c8ea3b8d-dcf0-4fae-b095-61901f4a52af",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T23:02:09.792188+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "614dcc45f025bea0001b725605604827c12001f5bed1e1451561865ae8d2c517",
+      "response_path": "releases/f38632e7-52b6-4b02-8f49-f7e770da4c10.json",
+      "musicbrainz_title": "The Three Suns Present Your Christmas Favorites",
+      "musicbrainz_date": "1949-11",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "c8ea3b8d-dcf0-4fae-b095-61901f4a52af",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "f3a288bb-c303-4564-b194-a346e2655a12",
       "album_title": "The Köln Concert",
       "artist": "Keith Jarrett",
@@ -17665,7 +17755,7 @@
         "discovered_at": "2026-12-25T22:55:18.050206+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e7674f503367eab5cde672f01aeb3cc1a99ed42145c27c90f36ed0899abe033d",
       "response_path": "releases/f4954ca7-a851-4988-b412-d0d50c64d93a.json",
       "musicbrainz_title": "Waltzes You Saved for Me",
