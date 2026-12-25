@@ -36,86 +36,76 @@ jobs:
           import urllib.error
           import urllib.request
 
-          repo = os.environ["REPOSITORY"]
-          token = os.environ["GH_TOKEN"]
-          base = f"https://api.github.com/repos/{repo}"
+          repo = os.environ['REPOSITORY']
+          token = os.environ['GH_TOKEN']
+          base = f'https://api.github.com/repos/{repo}'
           headers = {
-              "Accept": "application/vnd.github+json",
-              "Authorization": f"Bearer {token}",
-              "X-GitHub-Api-Version": "2022-11-28",
-              "User-Agent": "JazzRecordingAtlas-IngestionWatchdog",
+              'Accept': 'application/vnd.github+json',
+              'Authorization': f'Bearer {token}',
+              'X-GitHub-Api-Version': '2022-11-28',
+              'User-Agent': 'JazzRecordingAtlas-IngestionWatchdog',
           }
 
-          def api(path, method="GET"):
+          def api(path, method='GET'):
               request = urllib.request.Request(base + path, headers=headers, method=method)
               try:
                   with urllib.request.urlopen(request, timeout=20) as response:
                       payload = response.read()
                       return json.loads(payload) if payload else {}
               except urllib.error.HTTPError as exc:
-                  detail = exc.read().decode("utf-8", errors="replace")[:1000]
-                  raise RuntimeError(f"GitHub API {method} {path}: HTTP {exc.code}: {detail}") from exc
+                  detail = exc.read().decode('utf-8', errors='replace')[:1000]
+                  raise RuntimeError(f'GitHub API {method} {path}: HTTP {exc.code}: {detail}') from exc
 
           now = dt.datetime.now(dt.timezone.utc)
-          runs = api("/actions/runs?branch=main&per_page=100").get("workflow_runs", [])
+          runs = api('/actions/runs?branch=main&per_page=100').get('workflow_runs', [])
           candidates = [
               run for run in runs
-              if run.get("path") == ".github/workflows/musicbrainz-catalog-api-ingestion.yml"
-              and run.get("status") == "in_progress"
+              if run.get('path') == '.github/workflows/musicbrainz-catalog-api-ingestion.yml'
+              and run.get('status') == 'in_progress'
           ]
-          report = {
-              "checked_at": now.isoformat(),
-              "workflow": ".github/workflows/musicbrainz-catalog-api-ingestion.yml",
-              "stale_after_minutes": 135,
-              "runs": [],
-          }
+          report = {'checked_at': now.isoformat(), 'stale_after_minutes': 135, 'runs': []}
           for run in candidates:
-              started = run.get("run_started_at") or run.get("created_at")
+              started = run.get('run_started_at') or run.get('created_at')
               if not started:
                   continue
-              age = now - dt.datetime.fromisoformat(started.replace("Z", "+00:00"))
+              age = now - dt.datetime.fromisoformat(started.replace('Z', '+00:00'))
               if age.total_seconds() <= 135 * 60:
                   continue
-              item = {
-                  "run_id": run["id"],
-                  "url": run["html_url"],
-                  "age_minutes": round(age.total_seconds() / 60, 1),
-                  "action": "cancel_requested",
-              }
-              print(f"Stale ingestion run {run['id']} is {item['age_minutes']} minutes old; cancelling.", flush=True)
-              api(f"/actions/runs/{run['id']}/cancel", method="POST")
+              item = {'run_id': run['id'], 'url': run['html_url'], 'age_minutes': round(age.total_seconds() / 60, 1)}
+              print(f'Stale ingestion run {run["id"]} is {item["age_minutes"]} minutes old; cancelling.', flush=True)
+              api(f'/actions/runs/{run["id"]}/cancel', method='POST')
               for _ in range(8):
                   time.sleep(10)
-                  current = api(f"/actions/runs/{run['id']}")
-                  if current.get("status") != "in_progress":
-                      item["action"] = "cancelled"
-                      item["conclusion"] = current.get("conclusion")
+                  current = api(f'/actions/runs/{run["id"]}')
+                  if current.get('status') != 'in_progress':
+                      item['action'] = 'cancelled'
+                      item['conclusion'] = current.get('conclusion')
                       break
               else:
-                  print(f"Run {run['id']} did not stop; requesting force-cancel.", flush=True)
-                  api(f"/actions/runs/{run['id']}/force-cancel", method="POST")
+                  print(f'Run {run["id"]} did not stop; requesting force-cancel.', flush=True)
+                  api(f'/actions/runs/{run["id"]}/force-cancel', method='POST')
                   time.sleep(10)
-                  current = api(f"/actions/runs/{run['id']}")
-                  if current.get("status") == "in_progress":
-                      item["action"] = "github_backend_stuck"
-                      report["runs"].append(item)
-                      with open("watchdog-report.json", "w", encoding="utf-8") as handle:
+                  current = api(f'/actions/runs/{run["id"]}')
+                  if current.get('status') == 'in_progress':
+                      item['action'] = 'github_backend_stuck'
+                      report['runs'].append(item)
+                      with open('watchdog-report.json', 'w', encoding='utf-8') as handle:
                           json.dump(report, handle, indent=2)
-                          handle.write("\\n")
-                      raise RuntimeError("Run remains stuck after force-cancel; GitHub Support may need to clear the concurrency lock.")
-                  item["action"] = "force_cancelled"
-                  item["conclusion"] = current.get("conclusion")
-              report["runs"].append(item)
-          with open("watchdog-report.json", "w", encoding="utf-8") as handle:
+                          handle.write('\n')
+                      raise RuntimeError('Run remains stuck after force-cancel; GitHub Support may need to clear the concurrency lock.')
+                  item['action'] = 'force_cancelled'
+                  item['conclusion'] = current.get('conclusion')
+              report['runs'].append(item)
+          with open('watchdog-report.json', 'w', encoding='utf-8') as handle:
               json.dump(report, handle, indent=2)
-              handle.write("\\n")
-          with open(os.environ["SUMMARY_FILE"], "a", encoding="utf-8") as handle:
-              if report["runs"]:
-                  handle.write("## Stale MusicBrainz ingestion recovery\\n\\n")
-                  for item in report["runs"]:
-                      handle.write(f"- Run [{item['run_id']}]({item['url']}): {item['action']} ({item['age_minutes']} minutes old).\\n")
+              handle.write('\n')
+          with open(os.environ['SUMMARY_FILE'], 'a', encoding='utf-8') as handle:
+              if report['runs']:
+                  handle.write('## Stale MusicBrainz ingestion recovery\n\n')
+                  for item in report['runs']:
+                      handle.write(f'- Run [{item["run_id"]}]({item["url"]}): {item["action"]} ({item["age_minutes"]} minutes old).\n')
               else:
-                  handle.write("No stale MusicBrainz ingestion runs found.\\n")
+                  handle.write('No stale MusicBrainz ingestion runs found.\n')
           print(json.dumps(report, indent=2), flush=True)
           PY
       - name: Preserve watchdog report
