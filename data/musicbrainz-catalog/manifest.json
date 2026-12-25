@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T23:34:38.700404+00:00",
+  "fetched_at": "2026-12-25T23:41:44.275337+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 695,
-  "fetched_count": 25,
-  "reused_count": 670,
+  "seed_release_count": 719,
+  "fetched_count": 24,
+  "reused_count": 695,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 695,
+  "release_count": 719,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -194,7 +194,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2a078463488ae17763aa44b41bbe0d358b0bfba4a1506dbdec6d2afd23f62e72",
       "response_path": "releases/01527646-d875-48ab-8743-047b41f5c524.json",
       "musicbrainz_title": "Bix Beiderbecke Suite / Piano Portraits",
@@ -668,6 +668,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "06efa0b1-f2f4-41d9-b4f3-a1c2fae550b6",
+      "album_title": "The Firehouse Five Plus Two - The FH5 Story, Part I",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/06efa0b1-f2f4-41d9-b4f3-a1c2fae550b6",
+      "discovery": {
+        "release_group_mbid": "854dbcf1-321a-4b9d-89dc-95bcfc6bc440",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "975ca5888ec22b8b2fe4a41b6b890ff42044468dab4288af4881a6652bbfdb1a",
+      "response_path": "releases/06efa0b1-f2f4-41d9-b4f3-a1c2fae550b6.json",
+      "musicbrainz_title": "The Firehouse Five Plus Two - The FH5 Story, Part I",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "854dbcf1-321a-4b9d-89dc-95bcfc6bc440",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "076724ab-d102-4cca-9f71-e184ae4e2c67",
       "album_title": "Conclusions",
       "artist": "",
@@ -696,6 +726,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "0799cf2d-8910-4bf5-a586-ec89305016db",
+      "album_title": "Mellow the Mood",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0799cf2d-8910-4bf5-a586-ec89305016db",
+      "discovery": {
+        "release_group_mbid": "971da641-64e5-4d1c-8031-4f6c98f4ab97",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2c3c6b6b26c0ae532fa91481930c6edabe29b4619a5560ab0101319dcc35f416",
+      "response_path": "releases/0799cf2d-8910-4bf5-a586-ec89305016db.json",
+      "musicbrainz_title": "Mellow the Mood",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "971da641-64e5-4d1c-8031-4f6c98f4ab97",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
     },
     {
       "release_mbid": "07a7f707-bf2a-4ac3-ab17-1ce46859262a",
@@ -895,7 +955,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e7f41fdf7199928bfe0f4d1da75b0a90657c2b1d51370801833925dceb0393c5",
       "response_path": "releases/08eae775-c3b0-4b33-a531-be10bd0b04fd.json",
       "musicbrainz_title": "Bechet Souvenirs",
@@ -1510,6 +1570,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "0ed03cf9-125e-4cc1-acb2-bdff798c7e37",
+      "album_title": "The Les Brown Show",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0ed03cf9-125e-4cc1-acb2-bdff798c7e37",
+      "discovery": {
+        "release_group_mbid": "097f28ce-9264-449b-9fdd-7b4a0ac1e06f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f94f3eb2d4867059d44f268de2783ee37e60dc23c92b05af938d5e536924706e",
+      "response_path": "releases/0ed03cf9-125e-4cc1-acb2-bdff798c7e37.json",
+      "musicbrainz_title": "The Les Brown Show",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "097f28ce-9264-449b-9fdd-7b4a0ac1e06f",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "0f117b09-6c31-465e-b9ba-d2dd36c0fe92",
       "album_title": "Where Is the Lady? / Tell Me To-Night",
       "artist": "",
@@ -1723,6 +1813,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "11d29dcf-f7a8-4229-9bc4-212ff6da9921",
+      "album_title": "Lullaby Of Broadway",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/11d29dcf-f7a8-4229-9bc4-212ff6da9921",
+      "discovery": {
+        "release_group_mbid": "27c31857-9128-48a1-b78d-8848556992db",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7ac782482ceb957387aa4bfa9d288bedd9c391c5b326a4d544a68fd4e36be1d6",
+      "response_path": "releases/11d29dcf-f7a8-4229-9bc4-212ff6da9921.json",
+      "musicbrainz_title": "Lullaby Of Broadway",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "CA",
+      "release_group_mbid": "27c31857-9128-48a1-b78d-8848556992db",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "127d130d-a465-4e46-b30a-44f8693f25b4",
       "album_title": "Song for My Father",
       "artist": "The Horace Silver Quintet",
@@ -1921,7 +2041,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "fc3afc61a9d8a40c3637463a7c480568fd61f369531fee53a323a3ad844eaab8",
       "response_path": "releases/13902acc-65df-4f0c-abc6-ea7f5f6dc725.json",
       "musicbrainz_title": "Modern Jazz Trombones Volume Two",
@@ -2100,7 +2220,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5c53b63774d970e7def24ff1b3ed4223e7362c8956de3d9ef5b67c208b269d87",
       "response_path": "releases/155e45b9-d18a-4c85-a557-c260eaa77b4a.json",
       "musicbrainz_title": "Free Forms By Ralph Burns",
@@ -2250,7 +2370,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ca220249421f5b994b313c0634ac5f9860ab528bc81efb308dcee86565afef9d",
       "response_path": "releases/19263388-cc9e-415b-90d5-f423dc662c2d.json",
       "musicbrainz_title": "Gone With Garner",
@@ -2593,6 +2713,36 @@
       "expected_track_count": 11
     },
     {
+      "release_mbid": "1d72ecdd-2ce9-4709-b6cd-7430732f1b4e",
+      "album_title": "You're My Everything",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1d72ecdd-2ce9-4709-b6cd-7430732f1b4e",
+      "discovery": {
+        "release_group_mbid": "4bd67830-1cab-4327-aedd-19581d2e36c0",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "80de8129936c9f7eb4d1b2b4a91d360ba53902732436c2269ddf75034d499301",
+      "response_path": "releases/1d72ecdd-2ce9-4709-b6cd-7430732f1b4e.json",
+      "musicbrainz_title": "You're My Everything",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4bd67830-1cab-4327-aedd-19581d2e36c0",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "1dcf9f95-31b0-4265-9a7f-e8a82456a8fd",
       "album_title": "A Jam Session at Commodore, No.3",
       "artist": "",
@@ -2651,6 +2801,66 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "1f40534b-1302-41f6-8009-f243d856fb85",
+      "album_title": "Waltzing With Mantovani",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1f40534b-1302-41f6-8009-f243d856fb85",
+      "discovery": {
+        "release_group_mbid": "f3ab0f5e-6369-4e77-a132-71f7e0ffc093",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1ab1d8f084f66f51cca7874c078ec5a8ebbe020726bda3a02fff4861c7285086",
+      "response_path": "releases/1f40534b-1302-41f6-8009-f243d856fb85.json",
+      "musicbrainz_title": "Waltzing With Mantovani",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f3ab0f5e-6369-4e77-a132-71f7e0ffc093",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "1f618bfd-fd42-463a-a2a2-1bcd34f3dfda",
+      "album_title": "Johnny Hodges, Vol. 1",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1f618bfd-fd42-463a-a2a2-1bcd34f3dfda",
+      "discovery": {
+        "release_group_mbid": "eb06dac6-26a2-4a8e-bcb5-2e3246229148",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f050986fca6f66f44d10a882dd2201a4eee1ee1b84886b5a59ba9ecd70b87d09",
+      "response_path": "releases/1f618bfd-fd42-463a-a2a2-1bcd34f3dfda.json",
+      "musicbrainz_title": "Johnny Hodges, Vol. 1",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "eb06dac6-26a2-4a8e-bcb5-2e3246229148",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "1fb58a29-a3ac-48e1-8d5e-4e1fa3655fe2",
@@ -2768,6 +2978,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "5c7b0f5f-9212-493a-a90a-eda6f10cf107",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "211a8198-b85f-4d04-bbb0-2f2ea46a4f78",
+      "album_title": "Irving Berlin Songs",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/211a8198-b85f-4d04-bbb0-2f2ea46a4f78",
+      "discovery": {
+        "release_group_mbid": "064a382e-dcfe-40d0-9e8a-ce9d47b3849f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "69fa33813788b5f192aa817bd0afda56067cfdd05b76c256186c8aae9cb6be8c",
+      "response_path": "releases/211a8198-b85f-4d04-bbb0-2f2ea46a4f78.json",
+      "musicbrainz_title": "Irving Berlin Songs",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "064a382e-dcfe-40d0-9e8a-ce9d47b3849f",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -4027,7 +4267,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e3b474930c6e50feb4d8eddd0a68c5485a9889e157fe776824281470b1fd0748",
       "response_path": "releases/2d23fa8e-9643-4e06-8547-72a0dc46b798.json",
       "musicbrainz_title": "The Louis Armstrong Story, Volume III: Louis Armstrong and Earl Hines",
@@ -5608,6 +5848,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "40a09f59-e22e-429a-8807-cff026699eb5",
+      "album_title": "At Storyville / At The Hickory House",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/40a09f59-e22e-429a-8807-cff026699eb5",
+      "discovery": {
+        "release_group_mbid": "7de668d9-0809-4846-9b78-88f05e45396b",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "13cffea1d3f3f2cfe35e381d7ead405e0e3556b7f56dfb97f98f6dc7eea99f04",
+      "response_path": "releases/40a09f59-e22e-429a-8807-cff026699eb5.json",
+      "musicbrainz_title": "At Storyville / At The Hickory House",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "7de668d9-0809-4846-9b78-88f05e45396b",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "40f3ef96-454c-4141-bcf2-927a801f7e21",
       "album_title": "Miles: The New Miles Davis Quintet",
       "artist": "Miles Davis Quintet",
@@ -6345,6 +6615,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "4ad0239a-1297-4d87-ba96-cd2bbaa6392c",
+      "album_title": "The Firehouse Five Plus Two - The FH5 Story, Part II",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4ad0239a-1297-4d87-ba96-cd2bbaa6392c",
+      "discovery": {
+        "release_group_mbid": "d42da538-2e47-4028-97a2-57229b887a0d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7bb405a0becdfbaa7ec5b7777d7594b68d86e9426718c8628a9a5f8d5c242368",
+      "response_path": "releases/4ad0239a-1297-4d87-ba96-cd2bbaa6392c.json",
+      "musicbrainz_title": "The Firehouse Five Plus Two - The FH5 Story, Part II",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d42da538-2e47-4028-97a2-57229b887a0d",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "4af14950-8f6c-423d-b71f-3255ba7718f1",
       "album_title": "Intrigue With Soul",
       "artist": "",
@@ -6845,7 +7145,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "79a1273d19641629e1d55b6ad48dea75d4ae9896cd1fed9fc353afa032756230",
       "response_path": "releases/5228d40f-f785-4830-84d7-cdcd86730712.json",
       "musicbrainz_title": "The Louis Armstrong Story, Volume IV: Louis Armstrong Favorites",
@@ -7621,7 +7921,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1725c8c6cda5795680197af825476f77842805bd30068d7d2028f2f6d1aaba84",
       "response_path": "releases/5a745b76-1c2e-49bb-89d5-328e205407b4.json",
       "musicbrainz_title": "Bud Powell Trio",
@@ -8071,7 +8371,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ed7bdcecfe65be2de62fa574f1dcd7dac3b97cc9007a718eeaed6fccb0f8bd46",
       "response_path": "releases/5f27bbe7-c639-41f3-9324-65d61450ffd5.json",
       "musicbrainz_title": "Teresa Brewer Showcase",
@@ -9262,7 +9562,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7cc6c5d9c61efa8116835450517d3b00dfc678915bd01686fd2049baa9a3ea9d",
       "response_path": "releases/6b49c555-0fa2-4c98-bb73-d2f6bb3ee3b6.json",
       "musicbrainz_title": "Erroll Garner, Vol. 2",
@@ -9688,7 +9988,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f87175ed9cf8b1025d774ff478c2ae209f49481e29fd341a3d46e1cdd6d6fdb7",
       "response_path": "releases/6fbb6d1b-e6b4-4027-acf1-85045a0bd771.json",
       "musicbrainz_title": "Modern Jazz Trumpets",
@@ -9718,7 +10018,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c485cd6ba5687debea25b34c42df46d1181f6a72e0d761a7aab5e022b80a0584",
       "response_path": "releases/6fcded45-283c-4133-b60f-2a7eac52dc1a.json",
       "musicbrainz_title": "Norman Granz' Jazz At The Philharmonic Vol. 10",
@@ -10272,6 +10572,66 @@
       "media_count": 1,
       "observed_track_count": 14,
       "expected_track_count": 14
+    },
+    {
+      "release_mbid": "770f93bb-540b-440c-8c1b-788f77326b75",
+      "album_title": "Jazz-Party",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/770f93bb-540b-440c-8c1b-788f77326b75",
+      "discovery": {
+        "release_group_mbid": "c1ca7c15-7c18-4292-a305-994482c20aa3",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f4bce9b199f6cd83f2981ab73ef0557b01ef9e999305be3c0f45e8a3d2abcee6",
+      "response_path": "releases/770f93bb-540b-440c-8c1b-788f77326b75.json",
+      "musicbrainz_title": "Jazz-Party",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "c1ca7c15-7c18-4292-a305-994482c20aa3",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "775aba93-7d93-407d-8b16-71b5fa837e07",
+      "album_title": "Billie Holiday Favorites",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/775aba93-7d93-407d-8b16-71b5fa837e07",
+      "discovery": {
+        "release_group_mbid": "2e824334-bcbc-4559-92cb-dcc211f79d01",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b1c75f11f6a2882348ed14ee17140db16c179f1050ff865512250f5d7373babc",
+      "response_path": "releases/775aba93-7d93-407d-8b16-71b5fa837e07.json",
+      "musicbrainz_title": "Billie Holiday Favorites",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2e824334-bcbc-4559-92cb-dcc211f79d01",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "778e4423-06f5-412a-88f2-8a5002097eac",
@@ -11068,6 +11428,36 @@
       "expected_track_count": 21
     },
     {
+      "release_mbid": "82589fef-9b4b-4797-9f91-8f9dc7c9f995",
+      "album_title": "Christmas Serenade",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/82589fef-9b4b-4797-9f91-8f9dc7c9f995",
+      "discovery": {
+        "release_group_mbid": "4e1ca01a-d8f9-4fd2-8178-518a744b1216",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e075392ee660ae27621f2c03101ea3401c9cc360d5dd0dd067155d0c2b3b8104",
+      "response_path": "releases/82589fef-9b4b-4797-9f91-8f9dc7c9f995.json",
+      "musicbrainz_title": "Christmas Serenade",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4e1ca01a-d8f9-4fd2-8178-518a744b1216",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "8269ce29-2eb8-4953-9857-bd18692af87a",
       "album_title": "Stealin' Apples",
       "artist": "",
@@ -11153,6 +11543,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "851d114d-787d-430b-9548-060bea1c5a7b",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "83994238-d745-4361-87c1-494a91da9fb9",
+      "album_title": "Bob Wilber And His Jazz Band With Guest Star Sidney Bechet",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/83994238-d745-4361-87c1-494a91da9fb9",
+      "discovery": {
+        "release_group_mbid": "12720d01-3405-427d-b62a-28d95bc46985",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8d73162e68800a96e95006ab335f0273bfd4208f7448f0842122e94eeec5cdc3",
+      "response_path": "releases/83994238-d745-4361-87c1-494a91da9fb9.json",
+      "musicbrainz_title": "Bob Wilber And His Jazz Band With Guest Star Sidney Bechet",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "12720d01-3405-427d-b62a-28d95bc46985",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -11325,7 +11745,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7c3f76192c9769dfd1ecbadbcd53e034c48dbf1627eec4f73fab6e43f3e5edcc",
       "response_path": "releases/86a03168-0353-4254-a95a-d54fe89cce15.json",
       "musicbrainz_title": "Favorites Volume One",
@@ -11456,6 +11876,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "87182b5b-91d2-4cb2-98bf-d636a7b29450",
+      "album_title": "Les Paul's New Sound Vol. 2",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/87182b5b-91d2-4cb2-98bf-d636a7b29450",
+      "discovery": {
+        "release_group_mbid": "4589959a-95be-4aa2-96d4-c9e4700977c2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6b4901380a86a4c56cf62c863b55058e5768984a8d87c8919e641e5e16bdc7a6",
+      "response_path": "releases/87182b5b-91d2-4cb2-98bf-d636a7b29450.json",
+      "musicbrainz_title": "Les Paul's New Sound Vol. 2",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4589959a-95be-4aa2-96d4-c9e4700977c2",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "87e0cf65-e070-4321-bfb3-1f39223cb295",
@@ -11936,6 +12386,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "8d5203f3-bec1-4ab3-92c7-ecd42445d4b2",
+      "album_title": "Over the Rainbow a Panorama of Color",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8d5203f3-bec1-4ab3-92c7-ecd42445d4b2",
+      "discovery": {
+        "release_group_mbid": "c79dd680-ade5-417f-afed-280d08016934",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "373878817635b89226db871c8dc34580ac363091d60a030dccd4c9154ec0fa3e",
+      "response_path": "releases/8d5203f3-bec1-4ab3-92c7-ecd42445d4b2.json",
+      "musicbrainz_title": "Over the Rainbow a Panorama of Color",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "c79dd680-ade5-417f-afed-280d08016934",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "8df50e34-8f5d-4958-b558-0a11a18f3c58",
@@ -12746,7 +13226,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "abf93da7f6d065361d2b6a800e5c203fee57f6ca7d2ae0f3826d5cb96210de05",
       "response_path": "releases/98c502ec-a52a-4ae3-b52d-992dfe5aee85.json",
       "musicbrainz_title": "Satchmo at Pasadena",
@@ -12819,6 +13299,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "992dca02-5857-47b3-8284-50210aa41568",
+      "album_title": "Fats Navarro Memorial Album",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/992dca02-5857-47b3-8284-50210aa41568",
+      "discovery": {
+        "release_group_mbid": "5bfd62fb-72a8-4c36-851e-9336e8196835",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ce4fddefa8ef6cc4b1a8eadbbd98c5b9939ba86da1d69d45f62ced9baf267f0d",
+      "response_path": "releases/992dca02-5857-47b3-8284-50210aa41568.json",
+      "musicbrainz_title": "Fats Navarro Memorial Album",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "5bfd62fb-72a8-4c36-851e-9336e8196835",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
+    },
+    {
       "release_mbid": "993d1d88-e991-4666-9d34-82f6a8def514",
       "album_title": "Green Tea & Crocodiles",
       "artist": "",
@@ -12844,6 +13354,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "FR",
       "release_group_mbid": "8a528690-ef79-4b6c-99fe-52a7d030f472",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "995e0151-3e05-48f0-a0de-148ab2b4c1c9",
+      "album_title": "Piano Solos",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/995e0151-3e05-48f0-a0de-148ab2b4c1c9",
+      "discovery": {
+        "release_group_mbid": "95813a19-71fe-48ca-8abb-791ad4280dcf",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e95a02df59d71e0073f97a0515fc3fab14416d64720ab9bb80413e77a734b795",
+      "response_path": "releases/995e0151-3e05-48f0-a0de-148ab2b4c1c9.json",
+      "musicbrainz_title": "Piano Solos",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "95813a19-71fe-48ca-8abb-791ad4280dcf",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -13179,6 +13719,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "9bdc02e9-1382-438f-ab27-83c96a5ba5ee",
+      "album_title": "Jazz Band Ball",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/9bdc02e9-1382-438f-ab27-83c96a5ba5ee",
+      "discovery": {
+        "release_group_mbid": "7a44da58-49e1-4490-b96c-ff29a999c712",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "210cb2b8c58309633d76fbba07cea1a575be3ab5e99b3dce297a629edc7c7d54",
+      "response_path": "releases/9bdc02e9-1382-438f-ab27-83c96a5ba5ee.json",
+      "musicbrainz_title": "Jazz Band Ball",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "7a44da58-49e1-4490-b96c-ff29a999c712",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "9c51d703-de16-49c0-a1a0-655d3acff787",
@@ -14071,6 +14641,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "a929a7d5-c45d-448b-8401-8f0455b09dd8",
+      "album_title": "The Bessie Smith Story, Volume 1",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a929a7d5-c45d-448b-8401-8f0455b09dd8",
+      "discovery": {
+        "release_group_mbid": "ee846299-3138-4dab-beb8-b4bf43f2090d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "469971fa5fedb4db996f7b31e6d447e68ea33fcdcccfa6f72c69c6e030d9624f",
+      "response_path": "releases/a929a7d5-c45d-448b-8401-8f0455b09dd8.json",
+      "musicbrainz_title": "The Bessie Smith Story, Volume 1",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ee846299-3138-4dab-beb8-b4bf43f2090d",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "aa3ab0e9-f3a2-4a73-b0c7-6bb94675e6f1",
       "album_title": "Sugar Fix",
       "artist": "",
@@ -14159,6 +14759,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "aade2cf6-e5c2-4957-814d-f5a5ad17b2f0",
+      "album_title": "Carefree Rhythms",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/aade2cf6-e5c2-4957-814d-f5a5ad17b2f0",
+      "discovery": {
+        "release_group_mbid": "5337af82-b983-4c78-a644-0da2a7efaa92",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "559ca99921e2e907cead17ca61cb75d23ad410daa6b1aecf37b49c6ddae4141b",
+      "response_path": "releases/aade2cf6-e5c2-4957-814d-f5a5ad17b2f0.json",
+      "musicbrainz_title": "Carefree Rhythms",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "5337af82-b983-4c78-a644-0da2a7efaa92",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "aafea8c6-cdbb-4c30-8bf6-a83b6b2fb675",
@@ -14394,7 +15024,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c4334f74d4897d71b4a3c06d1dcdb690531fbc9c5da1a9d99476a8b8c85de76a",
       "response_path": "releases/af761300-829c-4bd2-b764-0f6b43b89963.json",
       "musicbrainz_title": "Galloping Guitars",
@@ -14465,6 +15095,36 @@
       "media_count": 1,
       "observed_track_count": 15,
       "expected_track_count": 15
+    },
+    {
+      "release_mbid": "b00d5df4-bd06-430d-b119-890959497f84",
+      "album_title": "A Panorama of British Jazz",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b00d5df4-bd06-430d-b119-890959497f84",
+      "discovery": {
+        "release_group_mbid": "25974bae-b41c-41ce-adf3-5cb1fe73ef6c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "898618c30ab831ce83e15b69b661a5039236a66bb8e3812896b8ebc7e489b70b",
+      "response_path": "releases/b00d5df4-bd06-430d-b119-890959497f84.json",
+      "musicbrainz_title": "A Panorama of British Jazz",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "25974bae-b41c-41ce-adf3-5cb1fe73ef6c",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "b01873b2-26d0-4088-9166-8934179bd9f1",
@@ -16327,7 +16987,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d8d038adb937738a20940361cbb3f9252213eaacf751e970d50814a78c5e76f4",
       "response_path": "releases/c2824a9d-acad-4f55-bc45-e84199d0d5fb.json",
       "musicbrainz_title": "Piano Favorites Volume One",
@@ -16567,7 +17227,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e235a59dd1d6479251525ceb528596a45df3ec8cc5789cf197bcd8f733b21df6",
       "response_path": "releases/c5cc8832-4552-4c51-999a-f10f9cd34589.json",
       "musicbrainz_title": "Piano Moods",
@@ -16934,7 +17594,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5e51d983678f47eafb23f87275ca0451d8ff6d27960c1be5e047966c62ccfe98",
       "response_path": "releases/cb6792c5-eaab-4b12-bd49-f3d675a35a62.json",
       "musicbrainz_title": "Stan Kenton Presents",
@@ -17506,7 +18166,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ff807ac086bb5bf081f975dbf06683a0dca97b2a81da44a99200494268f3c8cd",
       "response_path": "releases/d3435893-25d5-48fb-a13f-8766534b566c.json",
       "musicbrainz_title": "Modern Jazz Trombones",
@@ -18106,7 +18766,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a00b18f94a616ac6ee43e19988231cc3a227d5c3f0ad6f3569615e21700f3be0",
       "response_path": "releases/df2e90d5-74fb-4e0a-9f3b-f2ffac6683ab.json",
       "musicbrainz_title": "The New Sounds",
@@ -18202,7 +18862,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b4838e8a485331b380184b5401f12d09a3a3b7c3a4d97363110a50a401acab78",
       "response_path": "releases/e0599ff2-a7a7-49b6-85d5-327a92ac6923.json",
       "musicbrainz_title": "Erroll Garner",
@@ -18352,7 +19012,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "3a465bb9619d56ca0570f0ae36283bff20f8a0b2a081d7afd6682dd16c68fea7",
       "response_path": "releases/e1bb656b-1ee6-4c26-86c6-37c67763ca86.json",
       "musicbrainz_title": "The Louis Armstrong Story, Volume II: Louis Armstrong and His Hot Seven",
@@ -18952,7 +19612,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5950ffbe73ce28bbc21a3aafbb750cb33073c63ceea51041ea8449cce527c515",
       "response_path": "releases/e654d7fd-de4b-4941-afd2-ff900583f14b.json",
       "musicbrainz_title": "Castle Rock",
@@ -19446,6 +20106,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "ee5d0c24-9e44-48ca-adf5-49d9194ff78b",
+      "album_title": "Ellingtonia",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ee5d0c24-9e44-48ca-adf5-49d9194ff78b",
+      "discovery": {
+        "release_group_mbid": "cd29defe-a6e9-44af-8e27-05c3ac7b22bb",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "695e70a57495789e0e689d75dc0fbb34849d5c07dfaff60bad4d4796635f7c1a",
+      "response_path": "releases/ee5d0c24-9e44-48ca-adf5-49d9194ff78b.json",
+      "musicbrainz_title": "Ellingtonia",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "cd29defe-a6e9-44af-8e27-05c3ac7b22bb",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "ef6b46c7-084c-4507-979f-11ef2b63b09f",
       "album_title": "Urban Knights III",
       "artist": "",
@@ -19793,7 +20483,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b3491c05c18b459bb0ecf3d58bd55d911d649d02cbbd5e203b2b1578fa902bbf",
       "response_path": "releases/f255b193-173d-4dc9-8df6-eb66600a7ef2.json",
       "musicbrainz_title": "Red Norvo's Fabulous Jam Session",
@@ -20348,6 +21038,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "f685db93-cc03-4047-88e1-35a9410e15ee",
+      "album_title": "Volume Two",
+      "artist": "",
+      "seed_release_year": "1951",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f685db93-cc03-4047-88e1-35a9410e15ee",
+      "discovery": {
+        "release_group_mbid": "20bf404d-94a0-4c81-8a3e-cd78d41718fc",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1951",
+        "discovered_at": "2026-12-25T23:39:46.089446+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f481f9c580a3f551611dbbdf59cffd85f394695e30d5b499a4dbb3b463d7942e",
+      "response_path": "releases/f685db93-cc03-4047-88e1-35a9410e15ee.json",
+      "musicbrainz_title": "Volume Two",
+      "musicbrainz_date": "1951",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "20bf404d-94a0-4c81-8a3e-cd78d41718fc",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "f71ccaae-bfe5-4938-9ef0-1e76602750e4",
       "album_title": "Spirit of the Season",
       "artist": "",
@@ -20760,7 +21480,7 @@
         "discovered_at": "2026-12-25T23:32:44.143108+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e10542c79cd8cc8e61244f23d97a1b8c5b86d60690e78a4ce6e4699d16638387",
       "response_path": "releases/fc4227de-c4d6-4f60-b9be-10056469e48e.json",
       "musicbrainz_title": "Lover Man",
