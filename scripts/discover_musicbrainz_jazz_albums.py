@@ -64,7 +64,7 @@ def discover(output_dir: Path, groups_per_run: int = 25, interval: float = 1.1) 
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {
         "query": QUERY_BASE, "year": START_YEAR, "offset": 0, "completed_search_cycles": 0
     }
-    known_groups = {x.get("release_group_mbid") for x in queue["candidates"]}
+    # Migrate pre-partition cursors: their offset belongs to the broad query and\n    # must not be carried into the first yearly partition.\n    if "year" not in state:\n        state["year"] = START_YEAR\n        state["offset"] = 0\n        state["query"] = QUERY_BASE\n    known_groups = {x.get("release_group_mbid") for x in queue["candidates"]}
     year = int(state.get("year", START_YEAR))
     if year < START_YEAR or year > END_YEAR:
         year = START_YEAR

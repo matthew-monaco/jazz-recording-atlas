@@ -40,6 +40,33 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(state["year"], 1921)
             self.assertIn("firstreleasedate:1920", result["query"])
 
+    def test_migrates_legacy_broad_query_offset_before_year_partitioning(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            (output / "discovery-state.json").write_text(json.dumps({
+                "query": "tag:jazz AND primarytype:album",
+                "offset": 500,
+                "result_count_at_last_search": 116892,
+                "completed_search_cycles": 0,
+            }))
+            captured = {}
+
+            def fake_request(url, interval=1.1):
+                captured["url"] = url
+                return {"count": 2, "release-groups": []}
+
+            with patch("scripts.discover_musicbrainz_jazz_albums.request_json", side_effect=fake_request):
+                result = discover(output, groups_per_run=25, interval=1.1)
+
+            from urllib.parse import parse_qs, urlparse
+            params = parse_qs(urlparse(captured["url"]).query)
+            self.assertEqual(params["offset"], ["0"])
+            self.assertIn("firstreleasedate:1920", params["query"][0])
+            self.assertEqual(result["year_searched"], 1920)
+            state = json.loads((output / "discovery-state.json").read_text())
+            self.assertEqual(state["year"], 1921)
+            self.assertEqual(state["offset"], 0)
+
     def test_discovery_queue_is_loaded_as_unreviewed_seeds(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
