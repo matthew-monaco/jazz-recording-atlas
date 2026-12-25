@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T21:56:47.545781+00:00",
+  "fetched_at": "2026-12-25T22:02:20.179155+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 497,
-  "fetched_count": 2,
-  "reused_count": 495,
+  "seed_release_count": 501,
+  "fetched_count": 4,
+  "reused_count": 497,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 497,
+  "release_count": 501,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -1680,7 +1680,7 @@
         "discovered_at": "2026-12-25T21:56:36.761071+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c3ee7e2bf176100e1f35ab6f695e728732fb4f82671f947d27b3a4fdc7069388",
       "response_path": "releases/1458f264-8235-4032-bd8b-e89283075736.json",
       "musicbrainz_title": "Artie Shaw Plays an Album of Popular Music",
@@ -2051,6 +2051,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "1dcf9f95-31b0-4265-9a7f-e8a82456a8fd",
+      "album_title": "A Jam Session at Commodore, No.3",
+      "artist": "",
+      "seed_release_year": "1940",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1dcf9f95-31b0-4265-9a7f-e8a82456a8fd",
+      "discovery": {
+        "release_group_mbid": "a07468a1-da79-4620-a9e9-2a79246aa8c7",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1940",
+        "discovered_at": "2026-12-25T22:01:57.239820+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6227b9ee3e5321addfac7fb8efd6cc99060b663c6665233d4a11c4eddfe6ed8b",
+      "response_path": "releases/1dcf9f95-31b0-4265-9a7f-e8a82456a8fd.json",
+      "musicbrainz_title": "A Jam Session at Commodore, No.3",
+      "musicbrainz_date": "1940",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "a07468a1-da79-4620-a9e9-2a79246aa8c7",
+      "media_count": 2,
+      "observed_track_count": 4,
+      "expected_track_count": 4
     },
     {
       "release_mbid": "1e0e40d0-f21b-42e9-936d-3c0b1fdd19ea",
@@ -3139,6 +3169,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "2d990e4c-1e3f-42eb-8704-f0deedfb9fcb",
+      "album_title": "Kansas City Jazz",
+      "artist": "",
+      "seed_release_year": "1940",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2d990e4c-1e3f-42eb-8704-f0deedfb9fcb",
+      "discovery": {
+        "release_group_mbid": "5cff90b1-967a-41e6-9006-e97b71c0a557",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1940",
+        "discovered_at": "2026-12-25T22:01:57.239820+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6d2b4be9877d6909935c3ebcd3e539364dae629be57ca1caba8a49ef3d720b96",
+      "response_path": "releases/2d990e4c-1e3f-42eb-8704-f0deedfb9fcb.json",
+      "musicbrainz_title": "Kansas City Jazz",
+      "musicbrainz_date": "1940",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "5cff90b1-967a-41e6-9006-e97b71c0a557",
+      "media_count": 6,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "2e2833d1-a6b0-48a4-aba0-4d5fc1a0c436",
@@ -4350,6 +4410,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "41572075-6264-4806-a87b-52c0ef7ab3bc",
+      "album_title": "Empress Of The Blues",
+      "artist": "",
+      "seed_release_year": "1940-09",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/41572075-6264-4806-a87b-52c0ef7ab3bc",
+      "discovery": {
+        "release_group_mbid": "2494bf75-ca5e-4ef4-acbd-3dcb11e2bb32",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1940",
+        "discovered_at": "2026-12-25T22:01:57.239820+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3ee633798fe793d0b2fb6f852579850ca2302bc125c438e2f31b6d0182120ad4",
+      "response_path": "releases/41572075-6264-4806-a87b-52c0ef7ab3bc.json",
+      "musicbrainz_title": "Empress Of The Blues",
+      "musicbrainz_date": "1940-09",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2494bf75-ca5e-4ef4-acbd-3dcb11e2bb32",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "424aa950-684b-466a-90b0-e135120fc28c",
@@ -6286,6 +6376,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "62653ee5-ff1d-4342-9821-8ba78c49ee95",
+      "album_title": "Decca Presents Art Tatum in an Album of Piano Solos",
+      "artist": "",
+      "seed_release_year": "1940",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/62653ee5-ff1d-4342-9821-8ba78c49ee95",
+      "discovery": {
+        "release_group_mbid": "7276a1cd-d904-4f2a-966b-0f63ef694e3c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1940",
+        "discovered_at": "2026-12-25T22:01:57.239820+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3572aa0991839abb689295724b145742e84e026e5cb9dd9a509aa7d8445bbd56",
+      "response_path": "releases/62653ee5-ff1d-4342-9821-8ba78c49ee95.json",
+      "musicbrainz_title": "Decca Presents Art Tatum in an Album of Piano Solos",
+      "musicbrainz_date": "1940",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "7276a1cd-d904-4f2a-966b-0f63ef694e3c",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "62825a7c-8e3c-4c81-81ec-ac3e13dc2c98",
@@ -12616,7 +12736,7 @@
         "discovered_at": "2026-12-25T21:56:36.761071+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "94f5aebe5c9f290707c7f041001cf97e6beec0ba4a3b70dd12b83e08b8d8bd23",
       "response_path": "releases/d3cd307f-743e-4b04-b805-5ec9c8823330.json",
       "musicbrainz_title": "Liberty Music Shops Present Dwight Fiske",
