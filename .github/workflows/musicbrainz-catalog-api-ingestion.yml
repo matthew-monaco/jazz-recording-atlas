@@ -28,7 +28,6 @@ permissions:
 concurrency:
   group: musicbrainz-curated-catalog-api-ingestion
   queue: max
-  queue: max
   cancel-in-progress: false
 
 jobs:
