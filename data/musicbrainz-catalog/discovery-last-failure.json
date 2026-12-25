@@ -1,6 +1,6 @@
 {
   "component": "musicbrainz_discovery_search",
-  "error": "RuntimeError: MusicBrainz HTTP 400: {\"error\":\"Must retrieve at most 500 search results, not 525.\",\"help\":\"For usage, please see: https://musicbrainz.org/development/mmd\"}",
-  "failed_at": "2026-12-25T20:02:12.981828+00:00",
+  "error": "RuntimeError: MusicBrainz HTTP 400: {\"help\":\"For usage, please see: https://musicbrainz.org/development/mmd\",\"error\":\"Must retrieve at most 500 search results, not 525.\"}",
+  "failed_at": "2026-12-25T20:07:17.411513+00:00",
   "retry_policy": "retry on the next collection cycle"
 }
