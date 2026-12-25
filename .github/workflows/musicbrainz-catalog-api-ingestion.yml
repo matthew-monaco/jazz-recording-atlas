@@ -83,7 +83,7 @@ jobs:
             echo "Building album-family and track-level review dataset."
             python scripts/build_musicbrainz_api_album_families.py
             echo "Publishing only reports that pass the complete Atlas quality gate."
-            python scripts/publish_validated_rebuild_reports.py
+            python -m scripts.publish_validated_rebuild_reports
             git add data/musicbrainz-catalog/ data/rebuild/publication-gate.json data/rebuild/published/catalog.json src/atlas-catalog.json
             if git diff --cached --quiet; then
               echo "Cycle ${CYCLE}: no new catalog or publication data to commit."
