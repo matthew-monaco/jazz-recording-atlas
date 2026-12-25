@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T15:20:00.416755+00:00",
+  "fetched_at": "2026-12-25T15:26:44.612963+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 405,
-  "fetched_count": 0,
+  "seed_release_count": 426,
+  "fetched_count": 21,
   "reused_count": 405,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 405,
+  "release_count": 426,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -357,6 +357,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "053d0fe7-5122-47e2-b6b7-7e43b79cbf74",
+      "album_title": "Playground",
+      "artist": "",
+      "seed_release_year": "1998-02-10",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/053d0fe7-5122-47e2-b6b7-7e43b79cbf74",
+      "discovery": {
+        "release_group_mbid": "ee8fc9a9-bad9-341c-a22c-436222b5f7bf",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2a0647e250dc34ac9aff11050551b0840b2b30ea73ea8abddfae2b6c78ca60fe",
+      "response_path": "releases/053d0fe7-5122-47e2-b6b7-7e43b79cbf74.json",
+      "musicbrainz_title": "Playground",
+      "musicbrainz_date": "1998-02-10",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ee8fc9a9-bad9-341c-a22c-436222b5f7bf",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "06401339-315f-4752-a0f7-ffb686a03dae",
       "album_title": "The Cape Verdean Blues",
       "artist": "Horace Silver",
@@ -548,6 +578,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "07f3ffdd-cc9c-4242-bfea-96524c29523e",
+      "album_title": "Moisturizing",
+      "artist": "",
+      "seed_release_year": "2000",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/07f3ffdd-cc9c-4242-bfea-96524c29523e",
+      "discovery": {
+        "release_group_mbid": "83d24082-8b9d-35fa-8571-88213645da7b",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d1af6ea360ef01854a2284008e3a679779e824dfbdfe9540b966603aa301aa34",
+      "response_path": "releases/07f3ffdd-cc9c-4242-bfea-96524c29523e.json",
+      "musicbrainz_title": "Moisturizing",
+      "musicbrainz_date": "2000",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FI",
+      "release_group_mbid": "83d24082-8b9d-35fa-8571-88213645da7b",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "07facdc2-aca6-4a41-8b9e-5bf43c1dc8a4",
       "album_title": "Jam In Yokota",
       "artist": "",
@@ -603,6 +663,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "a2860fee-7caa-33fe-ad04-0c63d2a6b96d",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
+      "release_mbid": "0879e012-cc03-4388-a090-76ec9aadeeae",
+      "album_title": "Lay Your Hands On Me",
+      "artist": "",
+      "seed_release_year": "1996-08-20",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0879e012-cc03-4388-a090-76ec9aadeeae",
+      "discovery": {
+        "release_group_mbid": "d7bab3dc-3afe-3ba7-a55e-213aafb2b294",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8fdb66a269e7d02f082c4ea5b27baa5d01673a9055bba73320a6707146db11dc",
+      "response_path": "releases/0879e012-cc03-4388-a090-76ec9aadeeae.json",
+      "musicbrainz_title": "Lay Your Hands On Me",
+      "musicbrainz_date": "1996",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "d7bab3dc-3afe-3ba7-a55e-213aafb2b294",
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
@@ -874,6 +964,36 @@
       "media_count": 2,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "0c4f6c45-f384-402d-b799-f27c0085d298",
+      "album_title": "Walking Down Rainhill",
+      "artist": "",
+      "seed_release_year": "2004-06-23",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0c4f6c45-f384-402d-b799-f27c0085d298",
+      "discovery": {
+        "release_group_mbid": "5705fe23-ebd9-3389-976b-2ebdd6dc8549",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9bcdafea1a708c13e01d038001ddda0e0fe9c54a4f5b986a6be70cd43b819a71",
+      "response_path": "releases/0c4f6c45-f384-402d-b799-f27c0085d298.json",
+      "musicbrainz_title": "Walking Down Rainhill",
+      "musicbrainz_date": "2004-06-23",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "JP",
+      "release_group_mbid": "5705fe23-ebd9-3389-976b-2ebdd6dc8549",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "0d9a85f7-0e80-4378-bbce-e4261de3c51f",
@@ -1693,6 +1813,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "1d4c9a19-f723-4431-8792-6defaf4045f1",
+      "album_title": "Summer Dreamin’",
+      "artist": "",
+      "seed_release_year": "1985-08-21",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1d4c9a19-f723-4431-8792-6defaf4045f1",
+      "discovery": {
+        "release_group_mbid": "6c2bb95c-97fb-3ca3-b27b-d8ac07cfd4b5",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7937e33c5faee934f4d37702366e76e3aff2a645bfcd74216a7779f452fd2d33",
+      "response_path": "releases/1d4c9a19-f723-4431-8792-6defaf4045f1.json",
+      "musicbrainz_title": "Summer Dreamin’",
+      "musicbrainz_date": "1985-08-21",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "JP",
+      "release_group_mbid": "6c2bb95c-97fb-3ca3-b27b-d8ac07cfd4b5",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "1e0e40d0-f21b-42e9-936d-3c0b1fdd19ea",
       "album_title": "Universal Language",
       "artist": "",
@@ -1931,6 +2081,36 @@
       "media_count": 1,
       "observed_track_count": 16,
       "expected_track_count": 16
+    },
+    {
+      "release_mbid": "25849095-4e69-49bc-ab95-ec8e2207a8af",
+      "album_title": "300.000",
+      "artist": "",
+      "seed_release_year": "1968",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/25849095-4e69-49bc-ab95-ec8e2207a8af",
+      "discovery": {
+        "release_group_mbid": "5ebb84d3-d7f3-322f-b4c9-a13cd1e2bce8",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1766913092e262a5ecde53c1d29c9c93d619f4ab471e5475192e6e3b3275c219",
+      "response_path": "releases/25849095-4e69-49bc-ab95-ec8e2207a8af.json",
+      "musicbrainz_title": "300.000",
+      "musicbrainz_date": "1968",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "SE",
+      "release_group_mbid": "5ebb84d3-d7f3-322f-b4c9-a13cd1e2bce8",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "2645331c-dac6-41ef-a8cc-cd18e4dab885",
@@ -3239,6 +3419,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "3aaf54dd-7496-41c6-b36e-93300c11c093",
+      "album_title": "The Very Best Of",
+      "artist": "",
+      "seed_release_year": "2002-07-09",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3aaf54dd-7496-41c6-b36e-93300c11c093",
+      "discovery": {
+        "release_group_mbid": "b7c282f5-4399-398e-ab2b-0558fd818091",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ef6bdad63adfadc1ded451ecc69ed7001d83d86fe2ae11113e6fb59ffc908b68",
+      "response_path": "releases/3aaf54dd-7496-41c6-b36e-93300c11c093.json",
+      "musicbrainz_title": "The Very Best Of",
+      "musicbrainz_date": "2002-07-09",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "b7c282f5-4399-398e-ab2b-0558fd818091",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "3b1ab71d-8295-42d9-b638-678f420a9131",
       "album_title": "Soul Shadows",
       "artist": "",
@@ -3600,6 +3810,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "424aa950-684b-466a-90b0-e135120fc28c",
+      "album_title": "21st Century Drifting Episode",
+      "artist": "",
+      "seed_release_year": "2005",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/424aa950-684b-466a-90b0-e135120fc28c",
+      "discovery": {
+        "release_group_mbid": "a6506cd0-bb1f-3677-9774-ec407c3d23a8",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "dff5a360e0caa58ae6a767cd7c25adef2d2fb33f890812d20ba2d46c2ed8d50f",
+      "response_path": "releases/424aa950-684b-466a-90b0-e135120fc28c.json",
+      "musicbrainz_title": "21st Century Drifting Episode",
+      "musicbrainz_date": "2005",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FI",
+      "release_group_mbid": "a6506cd0-bb1f-3677-9774-ec407c3d23a8",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "427c0a09-6b12-4362-8515-fccf49971636",
@@ -4632,6 +4872,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "59bbb85a-8f83-436d-83f2-1fad3df955a7",
+      "album_title": "Message From Home",
+      "artist": "",
+      "seed_release_year": "1996-03-19",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/59bbb85a-8f83-436d-83f2-1fad3df955a7",
+      "discovery": {
+        "release_group_mbid": "1c307c68-5dd7-33d1-bd48-cd0f12dfd20f",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4c5e8b0b4397a40d6d0197ee2270ad59276307a4a4604025c5838519a092ee6f",
+      "response_path": "releases/59bbb85a-8f83-436d-83f2-1fad3df955a7.json",
+      "musicbrainz_title": "Message From Home",
+      "musicbrainz_date": "1996",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "XE",
+      "release_group_mbid": "1c307c68-5dd7-33d1-bd48-cd0f12dfd20f",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "5a4973f4-3570-419f-9bc6-635a41b35790",
@@ -5763,6 +6033,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "6da205cf-002b-4e6a-804f-5c597b6bfae0",
+      "album_title": "Star Portrait",
+      "artist": "",
+      "seed_release_year": "1999",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/6da205cf-002b-4e6a-804f-5c597b6bfae0",
+      "discovery": {
+        "release_group_mbid": "fec0b457-6697-31ee-8af0-328c9e166a1a",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9d5683b9cb0fbf3f009598b5d860d74e85952b12cee13ac77249331a81c741ec",
+      "response_path": "releases/6da205cf-002b-4e6a-804f-5c597b6bfae0.json",
+      "musicbrainz_title": "Star Portrait",
+      "musicbrainz_date": "1999",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "fec0b457-6697-31ee-8af0-328c9e166a1a",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
     },
     {
       "release_mbid": "6db62bd2-21a5-4cf9-a70f-1e50cd8296ef",
@@ -7198,6 +7498,36 @@
       "expected_track_count": 18
     },
     {
+      "release_mbid": "8df50e34-8f5d-4958-b558-0a11a18f3c58",
+      "album_title": "Book of Spells",
+      "artist": "",
+      "seed_release_year": "1997-04-22",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8df50e34-8f5d-4958-b558-0a11a18f3c58",
+      "discovery": {
+        "release_group_mbid": "3395f4ad-c620-31fe-8162-afc87fefc676",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "43d39bdcd068369965e713e0298a4b177a49c3fe2e7e4a93d34edb42ec0c7815",
+      "response_path": "releases/8df50e34-8f5d-4958-b558-0a11a18f3c58.json",
+      "musicbrainz_title": "Book of Spells",
+      "musicbrainz_date": "1997-04-22",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "3395f4ad-c620-31fe-8162-afc87fefc676",
+      "media_count": 1,
+      "observed_track_count": 13,
+      "expected_track_count": 13
+    },
+    {
       "release_mbid": "8f51db5c-5d25-47d4-b445-ba9176b3bb3e",
       "album_title": "Chapter Two: Hasta Siempre",
       "artist": "",
@@ -7417,6 +7747,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "93679d4b-2d38-4abb-a9c6-161400cd2804",
+      "album_title": "The Best of Tuck & Patti",
+      "artist": "",
+      "seed_release_year": "1994-09-23",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/93679d4b-2d38-4abb-a9c6-161400cd2804",
+      "discovery": {
+        "release_group_mbid": "f1ffafea-c8d7-3f4f-9372-5742341dd31b",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "512cb687f79c8970b272a02334cd70c4744be88847e46467ae0321e5829cce4a",
+      "response_path": "releases/93679d4b-2d38-4abb-a9c6-161400cd2804.json",
+      "musicbrainz_title": "The Best of",
+      "musicbrainz_date": "1994-09-23",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "f1ffafea-c8d7-3f4f-9372-5742341dd31b",
+      "media_count": 1,
+      "observed_track_count": 13,
+      "expected_track_count": 13
     },
     {
       "release_mbid": "9452fcc3-7189-4d42-a71c-18d9abe36193",
@@ -8046,6 +8406,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "PT",
       "release_group_mbid": "a33d4c3e-a389-496d-8492-4caa9d8f043e",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
+    },
+    {
+      "release_mbid": "a18e8025-f51d-4de5-9abb-8d712fc71cd0",
+      "album_title": "Carmel",
+      "artist": "",
+      "seed_release_year": "1979",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a18e8025-f51d-4de5-9abb-8d712fc71cd0",
+      "discovery": {
+        "release_group_mbid": "d7c30431-0b70-332d-979f-e1e9a84c4fd8",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5ee2d8bf700849fb3d2d0815f08593e06b8e24d3fe249194553190cee4a583cd",
+      "response_path": "releases/a18e8025-f51d-4de5-9abb-8d712fc71cd0.json",
+      "musicbrainz_title": "Carmel",
+      "musicbrainz_date": "1979",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d7c30431-0b70-332d-979f-e1e9a84c4fd8",
       "media_count": 1,
       "observed_track_count": 7,
       "expected_track_count": 7
@@ -8803,6 +9193,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "b28f47ea-dea3-4c2c-98cc-0bca6589bd08",
+      "album_title": "Two for the Road: The Music of Henry Mancini",
+      "artist": "",
+      "seed_release_year": "1997-05-13",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b28f47ea-dea3-4c2c-98cc-0bca6589bd08",
+      "discovery": {
+        "release_group_mbid": "c5938ebe-b8e3-3531-8140-75c96f4d1ede",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0d03147a971b62435e6206436e4d7c0a0ab3b25ca178f5b0ee620513c018a5d9",
+      "response_path": "releases/b28f47ea-dea3-4c2c-98cc-0bca6589bd08.json",
+      "musicbrainz_title": "Two for the Road: The Music of Henry Mancini",
+      "musicbrainz_date": "1997",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "c5938ebe-b8e3-3531-8140-75c96f4d1ede",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "b2907e7b-9853-4312-8617-955d1a4d0f20",
       "album_title": "It’s a Fact",
       "artist": "",
@@ -8921,6 +9341,36 @@
       "media_count": 1,
       "observed_track_count": 7,
       "expected_track_count": 7
+    },
+    {
+      "release_mbid": "b4bc02c9-e954-40dc-be36-a1285fb40ab0",
+      "album_title": "Carioca",
+      "artist": "",
+      "seed_release_year": "1989",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b4bc02c9-e954-40dc-be36-a1285fb40ab0",
+      "discovery": {
+        "release_group_mbid": "18981c94-3949-3660-b859-ddcafb54a515",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f49dd3854863e1800bbaa77b647d71f37ab150f57319d7a35df4e5bb3b6fb9a8",
+      "response_path": "releases/b4bc02c9-e954-40dc-be36-a1285fb40ab0.json",
+      "musicbrainz_title": "Carioca",
+      "musicbrainz_date": "1989",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "18981c94-3949-3660-b859-ddcafb54a515",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
     },
     {
       "release_mbid": "b5697d5a-762a-407b-8211-4f2dfd562f8e",
@@ -9407,6 +9857,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "ba5d166a-2fa3-4f40-b4ae-d10aefcc998a",
+      "album_title": "Going Home",
+      "artist": "",
+      "seed_release_year": "1977",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ba5d166a-2fa3-4f40-b4ae-d10aefcc998a",
+      "discovery": {
+        "release_group_mbid": "2e70f79a-7a59-366d-8b99-0e2cec0a42a8",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9aad7d4e3b8bae9c7a760a87e61c2a1df5568fb5f0d9bb925be8d3132c470163",
+      "response_path": "releases/ba5d166a-2fa3-4f40-b4ae-d10aefcc998a.json",
+      "musicbrainz_title": "Going Home",
+      "musicbrainz_date": "1977",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "JP",
+      "release_group_mbid": "2e70f79a-7a59-366d-8b99-0e2cec0a42a8",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
+    },
+    {
       "release_mbid": "baba5abf-274f-42c3-90bb-fcdea4066f37",
       "album_title": "The Piper's Rhythm",
       "artist": "",
@@ -9435,6 +9915,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "bb38062c-bf8c-449b-9d44-aaa99ce1442b",
+      "album_title": "Confidential",
+      "artist": "",
+      "seed_release_year": "1989",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/bb38062c-bf8c-449b-9d44-aaa99ce1442b",
+      "discovery": {
+        "release_group_mbid": "76ba0b0f-a639-330a-bd97-b912dd04e2c5",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b180856bf1b62ae6915e0a79f38ee4e2597b9949055802c167bf9c28e6a696b3",
+      "response_path": "releases/bb38062c-bf8c-449b-9d44-aaa99ce1442b.json",
+      "musicbrainz_title": "Confidential",
+      "musicbrainz_date": "1989",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "76ba0b0f-a639-330a-bd97-b912dd04e2c5",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
     },
     {
       "release_mbid": "bb470e26-1a01-467e-b2ab-62fa6e2ab2f2",
@@ -9858,6 +10368,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "c99f8a04-f0ea-41a9-90e1-8c88ee5cb91d",
+      "album_title": "Up Front",
+      "artist": "",
+      "seed_release_year": "2004-02-21",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c99f8a04-f0ea-41a9-90e1-8c88ee5cb91d",
+      "discovery": {
+        "release_group_mbid": "6f81999b-9131-3e99-a619-b77ef12cc5e9",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "40e1b54c0bc6c52bef4feeadf4116fa9a5ad69b08d77402073cb215d74e64f01",
+      "response_path": "releases/c99f8a04-f0ea-41a9-90e1-8c88ee5cb91d.json",
+      "musicbrainz_title": "Up Front",
+      "musicbrainz_date": "2004-02-21",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "JP",
+      "release_group_mbid": "6f81999b-9131-3e99-a619-b77ef12cc5e9",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "ca8cd605-14cd-4cf9-986d-ccfb38f2eb00",
@@ -10287,6 +10827,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "d47304ce-5ba7-45d7-993d-763a2f5cfdd0",
+      "album_title": "Chattin With Chet",
+      "artist": "",
+      "seed_release_year": "2000-04-01",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d47304ce-5ba7-45d7-993d-763a2f5cfdd0",
+      "discovery": {
+        "release_group_mbid": "a5a62eac-cede-3e1d-b489-30ef596bbe45",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7f3971cf21251df2b0714af1537ebd89852b11c66157c21152f9a5af5b23e745",
+      "response_path": "releases/d47304ce-5ba7-45d7-993d-763a2f5cfdd0.json",
+      "musicbrainz_title": "Chattin With Chet",
+      "musicbrainz_date": "2000-04-01",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "JP",
+      "release_group_mbid": "a5a62eac-cede-3e1d-b489-30ef596bbe45",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "d715a97f-8488-4ab9-ab4a-35642c79cecd",
@@ -10985,6 +11555,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "e503a66f-eda9-4c67-be87-a6c91ad67ba3",
+      "album_title": "Barefoot Ballet",
+      "artist": "",
+      "seed_release_year": "1976",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e503a66f-eda9-4c67-be87-a6c91ad67ba3",
+      "discovery": {
+        "release_group_mbid": "bd2c0e5b-3238-3d2e-9d3f-bb7785b05881",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0596eadf84c9c984f2dbbe91a72c5abb74eeacc0d2fbaea06b44f2031242cd24",
+      "response_path": "releases/e503a66f-eda9-4c67-be87-a6c91ad67ba3.json",
+      "musicbrainz_title": "Barefoot Ballet",
+      "musicbrainz_date": "1976",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "CA",
+      "release_group_mbid": "bd2c0e5b-3238-3d2e-9d3f-bb7785b05881",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "e54073b4-8548-43cd-9994-11bc6bb967e6",
       "album_title": "Meant to Be",
       "artist": "",
@@ -11343,6 +11943,36 @@
       "media_count": 2,
       "observed_track_count": 32,
       "expected_track_count": 32
+    },
+    {
+      "release_mbid": "ed1d6cb6-fb29-440a-8209-2f4350466bef",
+      "album_title": "Everything Must Change",
+      "artist": "",
+      "seed_release_year": "1984",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ed1d6cb6-fb29-440a-8209-2f4350466bef",
+      "discovery": {
+        "release_group_mbid": "c0ba4c6b-4c05-3302-adc3-dc97b025c88b",
+        "discovery_query": "tag:jazz AND primarytype:album",
+        "discovered_at": "2026-12-25T15:25:05.923723+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "518853969f7eb77ec985d8aca89b4256355510475a0b836d3f960afcb556b11f",
+      "response_path": "releases/ed1d6cb6-fb29-440a-8209-2f4350466bef.json",
+      "musicbrainz_title": "Everything Must Change",
+      "musicbrainz_date": "1984",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "c0ba4c6b-4c05-3302-adc3-dc97b025c88b",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "ed25245c-83ca-4294-bf46-9f29c57b3098",
