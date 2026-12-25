@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T21:51:31.616719+00:00",
+  "fetched_at": "2026-12-25T21:56:47.545781+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 495,
-  "fetched_count": 1,
-  "reused_count": 494,
+  "seed_release_count": 497,
+  "fetched_count": 2,
+  "reused_count": 495,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 495,
+  "release_count": 497,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -1663,6 +1663,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "1458f264-8235-4032-bd8b-e89283075736",
+      "album_title": "Artie Shaw Plays an Album of Popular Music",
+      "artist": "",
+      "seed_release_year": "1939",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1458f264-8235-4032-bd8b-e89283075736",
+      "discovery": {
+        "release_group_mbid": "926b76e7-4be7-4316-aba5-f220c178d341",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1939",
+        "discovered_at": "2026-12-25T21:56:36.761071+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c3ee7e2bf176100e1f35ab6f695e728732fb4f82671f947d27b3a4fdc7069388",
+      "response_path": "releases/1458f264-8235-4032-bd8b-e89283075736.json",
+      "musicbrainz_title": "Artie Shaw Plays an Album of Popular Music",
+      "musicbrainz_date": "1939",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "926b76e7-4be7-4316-aba5-f220c178d341",
+      "media_count": 5,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "161278b0-5bd5-4377-8099-db75eaacebc7",
       "album_title": "Live at the Panafrican Festival",
       "artist": "",
@@ -2370,7 +2400,7 @@
         "discovered_at": "2026-12-25T21:51:24.467507+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2071317155f67a672822b8dc210d070a206db5d547e97b90d88e380281ac5708",
       "response_path": "releases/25361a08-5b54-4e89-8dd2-32e598bbc859.json",
       "musicbrainz_title": "A Swing Session With Benny Goodman",
@@ -12567,6 +12597,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "d3cd307f-743e-4b04-b805-5ec9c8823330",
+      "album_title": "Liberty Music Shops Present Dwight Fiske",
+      "artist": "",
+      "seed_release_year": "1939",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d3cd307f-743e-4b04-b805-5ec9c8823330",
+      "discovery": {
+        "release_group_mbid": "7b5244d6-bee5-44c4-a822-727b152de1b5",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1939",
+        "discovered_at": "2026-12-25T21:56:36.761071+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "94f5aebe5c9f290707c7f041001cf97e6beec0ba4a3b70dd12b83e08b8d8bd23",
+      "response_path": "releases/d3cd307f-743e-4b04-b805-5ec9c8823330.json",
+      "musicbrainz_title": "Liberty Music Shops Present Dwight Fiske",
+      "musicbrainz_date": "1939",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "7b5244d6-bee5-44c4-a822-727b152de1b5",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "d47304ce-5ba7-45d7-993d-763a2f5cfdd0",
