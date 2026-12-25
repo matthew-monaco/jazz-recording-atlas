@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T22:30:47.199785+00:00",
+  "fetched_at": "2026-12-25T22:37:31.352722+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 532,
-  "fetched_count": 10,
-  "reused_count": 522,
+  "seed_release_count": 553,
+  "fetched_count": 21,
+  "reused_count": 532,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 532,
+  "release_count": 553,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -1407,7 +1407,7 @@
         "discovered_at": "2026-12-25T22:30:02.865596+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a505c4d81add6bc0c9a2055fc6e186aadc83aff7cf01ad0239f7205011c7d6b5",
       "response_path": "releases/101ee3a2-3c5e-4a64-b3f0-868fc0f36d5f.json",
       "musicbrainz_title": "Duchin Reminisces",
@@ -1781,6 +1781,36 @@
       "media_count": 5,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "150e9d4e-ecec-4f97-8ecc-d027ac8fb8ea",
+      "album_title": "New 52nd Street Jazz",
+      "artist": "",
+      "seed_release_year": "1946",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/150e9d4e-ecec-4f97-8ecc-d027ac8fb8ea",
+      "discovery": {
+        "release_group_mbid": "d79b79c2-79bf-4f8c-9f0c-9e0bda7938c8",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "15d6ec36d7e3093dda584a356100540d46426519869b5b23136a03a128fc8755",
+      "response_path": "releases/150e9d4e-ecec-4f97-8ecc-d027ac8fb8ea.json",
+      "musicbrainz_title": "New 52nd Street Jazz",
+      "musicbrainz_date": "1946",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d79b79c2-79bf-4f8c-9f0c-9e0bda7938c8",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "161278b0-5bd5-4377-8099-db75eaacebc7",
@@ -2413,6 +2443,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "24143902-a36a-49e3-a72f-00c503fa6e63",
+      "album_title": "Black Brown and Beige: A Duke Ellington Tone Parallel to the American Negro",
+      "artist": "",
+      "seed_release_year": "1946",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/24143902-a36a-49e3-a72f-00c503fa6e63",
+      "discovery": {
+        "release_group_mbid": "e510fa7e-9deb-4061-b3be-f958109926a6",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6712bdd00c61ecb4eb5ce5b5672c266dc7935fda70ec4ccf43ba9202155aa6b5",
+      "response_path": "releases/24143902-a36a-49e3-a72f-00c503fa6e63.json",
+      "musicbrainz_title": "Black Brown and Beige: A Duke Ellington Tone Parallel to the American Negro",
+      "musicbrainz_date": "1946",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "e510fa7e-9deb-4061-b3be-f958109926a6",
+      "media_count": 2,
+      "observed_track_count": 4,
+      "expected_track_count": 4
+    },
+    {
       "release_mbid": "24360af8-47c3-4191-ab71-ef9375cba393",
       "album_title": "The Captain's Journey",
       "artist": "",
@@ -2879,7 +2939,7 @@
         "discovered_at": "2026-12-25T22:30:02.865596+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "074f6547d6461b9910ab1bab87f3f63323c1f5b0e377a50e676d7d646446fbce",
       "response_path": "releases/2845a8a8-ef74-4bc9-8687-4ca6ba62496a.json",
       "musicbrainz_title": "One Night Stand",
@@ -3040,6 +3100,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "2a0cbf58-8c2a-43d5-b00a-6d91c07352ed",
+      "album_title": "Study in Blue",
+      "artist": "",
+      "seed_release_year": "1946-05-03",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2a0cbf58-8c2a-43d5-b00a-6d91c07352ed",
+      "discovery": {
+        "release_group_mbid": "fb62dad4-575d-4f81-9b1c-00c0853220cb",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e3702efc7c20a1fa352e0ff2d810cfc989c555e8753efe229306b9f7b9eac5df",
+      "response_path": "releases/2a0cbf58-8c2a-43d5-b00a-6d91c07352ed.json",
+      "musicbrainz_title": "Study in Blue",
+      "musicbrainz_date": "1946-05-03",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "fb62dad4-575d-4f81-9b1c-00c0853220cb",
+      "media_count": 2,
+      "observed_track_count": 4,
+      "expected_track_count": 4
     },
     {
       "release_mbid": "2a233bcc-e552-462a-b79f-4b1838d3f571",
@@ -3258,6 +3348,36 @@
       "media_count": 1,
       "observed_track_count": 22,
       "expected_track_count": 22
+    },
+    {
+      "release_mbid": "2c78c85b-e630-4ba4-9655-a0547cc4304c",
+      "album_title": "In Songs He Made Famous",
+      "artist": "",
+      "seed_release_year": "1946",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2c78c85b-e630-4ba4-9655-a0547cc4304c",
+      "discovery": {
+        "release_group_mbid": "bc942430-6929-43e2-9ce0-7851cb67d7fa",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c68eec995ca7e38a8106d8969906e6f354ae5d46a5c6b783dfbff944e52a7843",
+      "response_path": "releases/2c78c85b-e630-4ba4-9655-a0547cc4304c.json",
+      "musicbrainz_title": "In Songs He Made Famous",
+      "musicbrainz_date": "1946",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "bc942430-6929-43e2-9ce0-7851cb67d7fa",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "2cdfb0bc-a347-4996-a018-ffc3b401fc92",
@@ -4486,7 +4606,7 @@
         "discovered_at": "2026-12-25T22:30:02.865596+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d86c23351c01b486f6e8aaf4dd28ad1fdedb605cce88a83804e0bd3d013f006d",
       "response_path": "releases/4058b20c-8252-4217-a3e7-ab18c2f65534.json",
       "musicbrainz_title": "The History of Jazz, Volume 1: N'Orleans Origins",
@@ -4497,6 +4617,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "406afc96-7f14-4544-9c72-0e3d5c8fa631",
+      "album_title": "Piano",
+      "artist": "",
+      "seed_release_year": "1946",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/406afc96-7f14-4544-9c72-0e3d5c8fa631",
+      "discovery": {
+        "release_group_mbid": "636573d9-810f-45a6-a74f-fd00b2163629",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2512fbe4282c21082d3beb5d9bb7b0a094df4a4678ab7c9b8b10fc52b4209af2",
+      "response_path": "releases/406afc96-7f14-4544-9c72-0e3d5c8fa631.json",
+      "musicbrainz_title": "Piano",
+      "musicbrainz_date": "1946",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "636573d9-810f-45a6-a74f-fd00b2163629",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "4072c6fb-7276-4970-9be3-a33344068cb5",
@@ -4708,6 +4858,36 @@
       "musicbrainz_country": "US",
       "release_group_mbid": "870f79fd-5b05-4791-91b0-0af06fe8156a",
       "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
+      "release_mbid": "43009c5c-874b-49ca-97c1-95ee0d67719c",
+      "album_title": "Innovations by Boyd Raeburn",
+      "artist": "",
+      "seed_release_year": "1946",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/43009c5c-874b-49ca-97c1-95ee0d67719c",
+      "discovery": {
+        "release_group_mbid": "304597d2-17ad-47e2-bab3-a162659d6e36",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "39aa9955bc93123087fbce8b428d57921db3de5aad662f068385f90f35edd5d1",
+      "response_path": "releases/43009c5c-874b-49ca-97c1-95ee0d67719c.json",
+      "musicbrainz_title": "Innovations by Boyd Raeburn",
+      "musicbrainz_date": "1946",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "304597d2-17ad-47e2-bab3-a162659d6e36",
+      "media_count": 3,
       "observed_track_count": 6,
       "expected_track_count": 6
     },
@@ -5051,6 +5231,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "485472e4-118b-4c98-9a8c-f53c83a52d6a",
+      "album_title": "W. C. Fields ...his only recordings",
+      "artist": "",
+      "seed_release_year": "1946",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/485472e4-118b-4c98-9a8c-f53c83a52d6a",
+      "discovery": {
+        "release_group_mbid": "33fb6349-1a2b-4c7d-9003-7ba4085dcedf",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "58b1cdb4b42b80fd8ec39495ce7c87e79f760d53420bfd04851dbfc0480216bd",
+      "response_path": "releases/485472e4-118b-4c98-9a8c-f53c83a52d6a.json",
+      "musicbrainz_title": "W. C. Fields ...his only recordings",
+      "musicbrainz_date": "1946",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "33fb6349-1a2b-4c7d-9003-7ba4085dcedf",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "48d21242-a01e-38e1-ae21-a28c1d0db563",
       "album_title": "The Recline",
       "artist": "",
@@ -5173,6 +5383,66 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "4b74bd00-613b-443e-854e-f8db380fc4fe",
+      "album_title": "The Voice of Frank Sinatra",
+      "artist": "",
+      "seed_release_year": "1946-03-04",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4b74bd00-613b-443e-854e-f8db380fc4fe",
+      "discovery": {
+        "release_group_mbid": "48f05fdb-0a7b-3c7f-b62d-78923d167da7",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5a2399f46e590d7a12e0fc76cb12ec1fc70d23e8c3e8a8f637cb69811992e1a9",
+      "response_path": "releases/4b74bd00-613b-443e-854e-f8db380fc4fe.json",
+      "musicbrainz_title": "The Voice of Frank Sinatra",
+      "musicbrainz_date": "1946-03-04",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "48f05fdb-0a7b-3c7f-b62d-78923d167da7",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "4c2ff552-0004-4ddb-a0f8-7260a40cb2b5",
+      "album_title": "Fats Waller Favorites",
+      "artist": "",
+      "seed_release_year": "1946",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4c2ff552-0004-4ddb-a0f8-7260a40cb2b5",
+      "discovery": {
+        "release_group_mbid": "0dcbf357-58db-4e65-b017-f3205934a46f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "65b184608df40f24ea98b633108fe9a8188e15d97de0a35c7a4accf2e2e03ce2",
+      "response_path": "releases/4c2ff552-0004-4ddb-a0f8-7260a40cb2b5.json",
+      "musicbrainz_title": "Fats Waller Favorites",
+      "musicbrainz_date": "1946",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0dcbf357-58db-4e65-b017-f3205934a46f",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "4c858b52-a881-4ba0-b885-f86073813a28",
@@ -5774,7 +6044,7 @@
         "discovered_at": "2026-12-25T22:30:02.865596+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "59e631d9ab0378cb760c9db2a899428eb1e98cf8e69de927f34ce5beb2d823b8",
       "response_path": "releases/5578f6e2-7d91-47a4-9999-87f5255c3c4a.json",
       "musicbrainz_title": "One Night Stand",
@@ -6372,6 +6642,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "5f5929db-6da2-4436-ae15-79e9e775f5bb",
+      "album_title": "Art Mooney Medley",
+      "artist": "",
+      "seed_release_year": "1946-08",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/5f5929db-6da2-4436-ae15-79e9e775f5bb",
+      "discovery": {
+        "release_group_mbid": "0012190b-a119-4f44-9cb9-8973886b64cb",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "161e645b1daa3f6e66a2c3530045165d4b09b29322f8db81b0367929d5c5b87c",
+      "response_path": "releases/5f5929db-6da2-4436-ae15-79e9e775f5bb.json",
+      "musicbrainz_title": "Art Mooney Medley",
+      "musicbrainz_date": "1946-08",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0012190b-a119-4f44-9cb9-8973886b64cb",
+      "media_count": 2,
+      "observed_track_count": 4,
+      "expected_track_count": 4
     },
     {
       "release_mbid": "5f646f8b-2425-4bbf-9fb8-c5924adde418",
@@ -7189,6 +7489,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "685f34fb-14ca-4fac-85b3-00180efbe70a",
+      "album_title": "Norman Granz' Jazz At The Philharmonic Vol.5",
+      "artist": "",
+      "seed_release_year": "1946",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/685f34fb-14ca-4fac-85b3-00180efbe70a",
+      "discovery": {
+        "release_group_mbid": "4814d981-2224-48c4-a3b9-46099f3b7880",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d68b52519b2a6b5d7c80fdd13acdfe982586eb63a4a224ab54c5626ec371e9f0",
+      "response_path": "releases/685f34fb-14ca-4fac-85b3-00180efbe70a.json",
+      "musicbrainz_title": "Norman Granz' Jazz At The Philharmonic Vol.5",
+      "musicbrainz_date": "1946",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4814d981-2224-48c4-a3b9-46099f3b7880",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "6892d1c5-6953-46d0-8a46-20574183d1c1",
@@ -8311,7 +8641,7 @@
         "discovered_at": "2026-12-25T22:30:02.865596+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "3acbf7b3a85c2053af576783f76cd5d2fdf1653a04685d6d740f1e715d928326",
       "response_path": "releases/7a33ebc1-b283-44f8-a401-8f18d59e78a4.json",
       "musicbrainz_title": "Merry Christmas",
@@ -9148,6 +9478,36 @@
       "expected_track_count": 11
     },
     {
+      "release_mbid": "8a9d5fb0-7ea5-49da-ab4a-869862d1f78e",
+      "album_title": "Hot Jazz",
+      "artist": "",
+      "seed_release_year": "1946-04",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8a9d5fb0-7ea5-49da-ab4a-869862d1f78e",
+      "discovery": {
+        "release_group_mbid": "759bd075-0c35-4370-bd24-74db1a83d4c1",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f12de95c8374e4ecfe23b90410d3d42bc66007770be8783e9d67398167e6c4a1",
+      "response_path": "releases/8a9d5fb0-7ea5-49da-ab4a-869862d1f78e.json",
+      "musicbrainz_title": "Hot Jazz",
+      "musicbrainz_date": "1946-04",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "759bd075-0c35-4370-bd24-74db1a83d4c1",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "8ad0f3b4-9f68-4a88-be0c-7abf6df9b47d",
       "album_title": "Light Years",
       "artist": "",
@@ -9688,6 +10048,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "91e6803f-90bd-4ec1-9184-f9d1557c8cbe",
+      "album_title": "King Cole Trio, Vol. 2",
+      "artist": "",
+      "seed_release_year": "1946-07",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/91e6803f-90bd-4ec1-9184-f9d1557c8cbe",
+      "discovery": {
+        "release_group_mbid": "b9ebcd8b-4f00-452d-9706-3b1834d0bc36",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6703de1592ad45a16244f6ea37dc4c5a977e1ef02e6fcd283a103e22d1ee4c7b",
+      "response_path": "releases/91e6803f-90bd-4ec1-9184-f9d1557c8cbe.json",
+      "musicbrainz_title": "King Cole Trio, Vol. 2",
+      "musicbrainz_date": "1946-07",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "b9ebcd8b-4f00-452d-9706-3b1834d0bc36",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "928c547b-c0cb-420c-8233-a4b3df2b5727",
       "album_title": "Study in Brown",
       "artist": "Clifford Brown & Max Roach",
@@ -9877,6 +10267,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "94d108b5-e01e-4c07-b065-0a84d45ece14",
+      "album_title": "Nick’s presents his Dixieland Jazz Band featuring Muggsy Spanier",
+      "artist": "",
+      "seed_release_year": "1946",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/94d108b5-e01e-4c07-b065-0a84d45ece14",
+      "discovery": {
+        "release_group_mbid": "9ebf1fff-528b-4ad2-aa27-7887194b7935",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "20b331abfc733ac1abf3aa901e9ea93d6bd8a8e9118cb0727e88a85489519b5f",
+      "response_path": "releases/94d108b5-e01e-4c07-b065-0a84d45ece14.json",
+      "musicbrainz_title": "Nick’s presents his Dixieland Jazz Band featuring Muggsy Spanier",
+      "musicbrainz_date": "1946",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9ebf1fff-528b-4ad2-aa27-7887194b7935",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "95434cd8-9ae9-4c09-ab6c-183b718c9507",
@@ -10269,6 +10689,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "9ac01e12-7215-4080-ba13-ffeaa7f7c9fd",
+      "album_title": "Piano Solos",
+      "artist": "",
+      "seed_release_year": "1946",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/9ac01e12-7215-4080-ba13-ffeaa7f7c9fd",
+      "discovery": {
+        "release_group_mbid": "d5cc33b1-3119-4650-9e05-4525eb9f0880",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7ed16d16dee80f8b90d8c2aff08f79b40ae32432e852115c2be607cb3ce8a12f",
+      "response_path": "releases/9ac01e12-7215-4080-ba13-ffeaa7f7c9fd.json",
+      "musicbrainz_title": "Piano Solos",
+      "musicbrainz_date": "1946",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d5cc33b1-3119-4650-9e05-4525eb9f0880",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "9adc841e-10ef-40a3-8955-199c072b311a",
@@ -11178,7 +11628,7 @@
         "discovered_at": "2026-12-25T22:30:02.865596+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "015614a751dc99a3e2c56646cd337cf4730288e70a5b8ea637db44a7d1a58f35",
       "response_path": "releases/aa793bca-84c7-41ef-bf17-fbd6e7f9ae48.json",
       "musicbrainz_title": "Spotlight Bands",
@@ -11315,6 +11765,36 @@
       "media_count": 5,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "abea41be-d2b2-4aa1-a09c-45f6463ac0bf",
+      "album_title": "Artie Shaw Plays Cole Porter",
+      "artist": "",
+      "seed_release_year": "1946",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/abea41be-d2b2-4aa1-a09c-45f6463ac0bf",
+      "discovery": {
+        "release_group_mbid": "803921f7-120e-49c4-b918-4ae25f3932c5",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8c3b0ed74a6be12e0ce57545a612e05650fe5b41cacb1f8302885a797d7802de",
+      "response_path": "releases/abea41be-d2b2-4aa1-a09c-45f6463ac0bf.json",
+      "musicbrainz_title": "Artie Shaw Plays Cole Porter",
+      "musicbrainz_date": "1946",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "803921f7-120e-49c4-b918-4ae25f3932c5",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "adca7a74-9647-4349-9add-8a40c2c0af98",
@@ -12407,6 +12887,36 @@
       "expected_track_count": 5
     },
     {
+      "release_mbid": "bc0c227f-2750-4f81-8830-b81ff0f435da",
+      "album_title": "Bird & Pres at JAPT",
+      "artist": "",
+      "seed_release_year": "1946-01-01",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/bc0c227f-2750-4f81-8830-b81ff0f435da",
+      "discovery": {
+        "release_group_mbid": "e0251443-9819-4828-917a-10cc47db6693",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0a3d277ee24b59d299d82d8117f2b034484205b4ad771029d2ba7010756c05f8",
+      "response_path": "releases/bc0c227f-2750-4f81-8830-b81ff0f435da.json",
+      "musicbrainz_title": "Bird & Pres at JAPT",
+      "musicbrainz_date": "1946-01-01",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "XW",
+      "release_group_mbid": "e0251443-9819-4828-917a-10cc47db6693",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
+    },
+    {
       "release_mbid": "bc819c6b-d517-4d2a-a4d1-0c9051f64bd1",
       "album_title": "Duets",
       "artist": "",
@@ -12710,6 +13220,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "c3bb24f2-6fda-4589-953e-263ffd832479",
+      "album_title": "All-Time Favorites",
+      "artist": "",
+      "seed_release_year": "1946",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c3bb24f2-6fda-4589-953e-263ffd832479",
+      "discovery": {
+        "release_group_mbid": "d8d33041-afe9-4f0f-ad2d-53a53053230e",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ad54d60d68d4f01b5e9530a191014ad1c0d1a82bbeafb3bee23bd48ec252a903",
+      "response_path": "releases/c3bb24f2-6fda-4589-953e-263ffd832479.json",
+      "musicbrainz_title": "All-Time Favorites",
+      "musicbrainz_date": "1946",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d8d33041-afe9-4f0f-ad2d-53a53053230e",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "c408bdf6-9579-4245-a353-b9cdc84034d0",
       "album_title": "Hoagy Carmichael Plays, Sings and Whistles His Own Compositions",
       "artist": "",
@@ -12877,7 +13417,7 @@
         "discovered_at": "2026-12-25T22:30:02.865596+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a27938b0ed87f9ac2028041ce01ec1394dbb2a391cd5b027d62af4aae6584cce",
       "response_path": "releases/ca13154b-e046-48f7-85eb-2d2d63f7732a.json",
       "musicbrainz_title": "Ike Quebec Tenor Sax",
@@ -13105,6 +13645,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "ccaf7f59-9878-4f3b-bf4a-782f17ffcee1",
+      "album_title": "The Andrews Sisters",
+      "artist": "",
+      "seed_release_year": "1946",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ccaf7f59-9878-4f3b-bf4a-782f17ffcee1",
+      "discovery": {
+        "release_group_mbid": "faeabe97-228b-46d7-b6c2-c7da7d6d15d2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "fd4f9dad43fb6caaa68f44d7391d87d8398c611df9b447ccc94ed2b4e7de054e",
+      "response_path": "releases/ccaf7f59-9878-4f3b-bf4a-782f17ffcee1.json",
+      "musicbrainz_title": "The Andrews Sisters",
+      "musicbrainz_date": "1946",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "faeabe97-228b-46d7-b6c2-c7da7d6d15d2",
+      "media_count": 5,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "cd0302a4-90b9-43e6-8fd5-80b503c51d27",
@@ -14362,7 +14932,7 @@
         "discovered_at": "2026-12-25T22:30:02.865596+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d36cf95e04dd78b8c94fe08619747ca1b7f46409fe8525f1fda8e1818f2ac860",
       "response_path": "releases/e3aa152b-9952-4c3c-abaf-898246a5bfcc.json",
       "musicbrainz_title": "Mary Lou Williams Trio",
@@ -14602,7 +15172,7 @@
         "discovered_at": "2026-12-25T22:30:02.865596+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2a3c4f9ceb1e23c70fcbd49c32ca806032f0d7368265eb273d38f39de4c1bf94",
       "response_path": "releases/e9b95eab-37a5-471d-bac0-a5b7bc97603c.json",
       "musicbrainz_title": "Freddie Slack’s Boogie Woogie",
@@ -15296,7 +15866,7 @@
         "discovered_at": "2026-12-25T22:30:02.865596+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "123733f9109f8c39ccc9c928228b8be59aab4c60c375d1ae4109d35bf33cfcda",
       "response_path": "releases/f34c77c2-0636-4049-b354-898fa476694c.json",
       "musicbrainz_title": "On the Moon‐Beam",
@@ -16217,6 +16787,66 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "ff9d4c25-037d-490e-9bbc-e60e2f5b03da",
+      "album_title": "Nice Songs For Naughty People",
+      "artist": "",
+      "seed_release_year": "1946",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ff9d4c25-037d-490e-9bbc-e60e2f5b03da",
+      "discovery": {
+        "release_group_mbid": "b0a89dc1-b18b-4b24-b069-ede987997ece",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "11e1355d58bbfee39ad688473a989eabaa15ea34c63ec232a83f1648f20e9d89",
+      "response_path": "releases/ff9d4c25-037d-490e-9bbc-e60e2f5b03da.json",
+      "musicbrainz_title": "Nice Songs for Naughty People",
+      "musicbrainz_date": "1946",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "b0a89dc1-b18b-4b24-b069-ede987997ece",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "ff9f725f-323a-42fd-84fd-07acbe21f706",
+      "album_title": "Learn to Dance the Rhumba (Beginners)",
+      "artist": "",
+      "seed_release_year": "1946-08",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ff9f725f-323a-42fd-84fd-07acbe21f706",
+      "discovery": {
+        "release_group_mbid": "d378cb71-1638-40a4-a8d7-7ef405d9bd63",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1946",
+        "discovered_at": "2026-12-25T22:35:52.669804+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "edb6dab12cba7e4d6ef922e49b5789c8ac85af73a191298c8d6c2fdc52bb6926",
+      "response_path": "releases/ff9f725f-323a-42fd-84fd-07acbe21f706.json",
+      "musicbrainz_title": "Learn to Dance the Rhumba (Beginners)",
+      "musicbrainz_date": "1946-08",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d378cb71-1638-40a4-a8d7-7ef405d9bd63",
+      "media_count": 2,
+      "observed_track_count": 4,
+      "expected_track_count": 4
     }
   ],
   "scope_note": "This is a curated release subset, not a complete MusicBrainz database dump.",
