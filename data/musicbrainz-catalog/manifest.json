@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T22:24:52.209032+00:00",
+  "fetched_at": "2026-12-25T22:30:47.199785+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 522,
-  "fetched_count": 0,
+  "seed_release_count": 532,
+  "fetched_count": 10,
   "reused_count": 522,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 522,
+  "release_count": 532,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -1388,6 +1388,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "101ee3a2-3c5e-4a64-b3f0-868fc0f36d5f",
+      "album_title": "Duchin Reminisces",
+      "artist": "",
+      "seed_release_year": "1945",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/101ee3a2-3c5e-4a64-b3f0-868fc0f36d5f",
+      "discovery": {
+        "release_group_mbid": "f17ef31c-6f59-422b-9c12-5309a9acf277",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1945",
+        "discovered_at": "2026-12-25T22:30:02.865596+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a505c4d81add6bc0c9a2055fc6e186aadc83aff7cf01ad0239f7205011c7d6b5",
+      "response_path": "releases/101ee3a2-3c5e-4a64-b3f0-868fc0f36d5f.json",
+      "musicbrainz_title": "Duchin Reminisces",
+      "musicbrainz_date": "1945",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f17ef31c-6f59-422b-9c12-5309a9acf277",
+      "media_count": 4,
+      "observed_track_count": 16,
+      "expected_track_count": 16
     },
     {
       "release_mbid": "108e682d-745d-4eee-b93a-0bfa69d466a2",
@@ -2830,6 +2860,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "2845a8a8-ef74-4bc9-8687-4ca6ba62496a",
+      "album_title": "One Night Stand",
+      "artist": "",
+      "seed_release_year": "1945-11-18",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2845a8a8-ef74-4bc9-8687-4ca6ba62496a",
+      "discovery": {
+        "release_group_mbid": "ce4d0379-ee9c-47a2-ad54-c36acff58619",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1945",
+        "discovered_at": "2026-12-25T22:30:02.865596+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "074f6547d6461b9910ab1bab87f3f63323c1f5b0e377a50e676d7d646446fbce",
+      "response_path": "releases/2845a8a8-ef74-4bc9-8687-4ca6ba62496a.json",
+      "musicbrainz_title": "One Night Stand",
+      "musicbrainz_date": "1945-11-18",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ce4d0379-ee9c-47a2-ad54-c36acff58619",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "28619c88-6fa1-4689-a478-71d308b7669c",
@@ -4409,6 +4469,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "4058b20c-8252-4217-a3e7-ab18c2f65534",
+      "album_title": "The History of Jazz, Volume 1: N'Orleans Origins",
+      "artist": "",
+      "seed_release_year": "1945",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4058b20c-8252-4217-a3e7-ab18c2f65534",
+      "discovery": {
+        "release_group_mbid": "bbc97fb7-d18b-4baa-b344-1a18ddc13fb6",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1945",
+        "discovered_at": "2026-12-25T22:30:02.865596+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d86c23351c01b486f6e8aaf4dd28ad1fdedb605cce88a83804e0bd3d013f006d",
+      "response_path": "releases/4058b20c-8252-4217-a3e7-ab18c2f65534.json",
+      "musicbrainz_title": "The History of Jazz, Volume 1: N'Orleans Origins",
+      "musicbrainz_date": "1945",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "bbc97fb7-d18b-4baa-b344-1a18ddc13fb6",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "4072c6fb-7276-4970-9be3-a33344068cb5",
       "album_title": "Let Freedom Ring",
       "artist": "Jackie McLean",
@@ -5665,6 +5755,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "5578f6e2-7d91-47a4-9999-87f5255c3c4a",
+      "album_title": "One Night Stand",
+      "artist": "",
+      "seed_release_year": "1945-09-19",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/5578f6e2-7d91-47a4-9999-87f5255c3c4a",
+      "discovery": {
+        "release_group_mbid": "93755674-84fd-4387-90c5-3d5e1fe85c36",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1945",
+        "discovered_at": "2026-12-25T22:30:02.865596+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "59e631d9ab0378cb760c9db2a899428eb1e98cf8e69de927f34ce5beb2d823b8",
+      "response_path": "releases/5578f6e2-7d91-47a4-9999-87f5255c3c4a.json",
+      "musicbrainz_title": "One Night Stand",
+      "musicbrainz_date": "1945-09-19",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "93755674-84fd-4387-90c5-3d5e1fe85c36",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "55a6c226-6f8b-426c-b40d-549afd7888d5",
@@ -8172,6 +8292,36 @@
       "media_count": 1,
       "observed_track_count": 55,
       "expected_track_count": 55
+    },
+    {
+      "release_mbid": "7a33ebc1-b283-44f8-a401-8f18d59e78a4",
+      "album_title": "Merry Christmas",
+      "artist": "",
+      "seed_release_year": "1945",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7a33ebc1-b283-44f8-a401-8f18d59e78a4",
+      "discovery": {
+        "release_group_mbid": "a82c4b78-9e9a-390c-af1f-3c8a8a44c555",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1945",
+        "discovered_at": "2026-12-25T22:30:02.865596+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3acbf7b3a85c2053af576783f76cd5d2fdf1653a04685d6d740f1e715d928326",
+      "response_path": "releases/7a33ebc1-b283-44f8-a401-8f18d59e78a4.json",
+      "musicbrainz_title": "Merry Christmas",
+      "musicbrainz_date": "1945",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "a82c4b78-9e9a-390c-af1f-3c8a8a44c555",
+      "media_count": 5,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "7ae29d51-4bb5-41e3-8a29-d66b85118187",
@@ -11011,6 +11161,36 @@
       "expected_track_count": 13
     },
     {
+      "release_mbid": "aa793bca-84c7-41ef-bf17-fbd6e7f9ae48",
+      "album_title": "Spotlight Bands",
+      "artist": "",
+      "seed_release_year": "1945-09-17",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/aa793bca-84c7-41ef-bf17-fbd6e7f9ae48",
+      "discovery": {
+        "release_group_mbid": "4ba4764b-abd3-415b-89d3-880210449d83",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1945",
+        "discovered_at": "2026-12-25T22:30:02.865596+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "015614a751dc99a3e2c56646cd337cf4730288e70a5b8ea637db44a7d1a58f35",
+      "response_path": "releases/aa793bca-84c7-41ef-bf17-fbd6e7f9ae48.json",
+      "musicbrainz_title": "Spotlight Bands",
+      "musicbrainz_date": "1945-09-17",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4ba4764b-abd3-415b-89d3-880210449d83",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "aa831334-ce56-46e0-ac2b-490e518823c1",
       "album_title": "Timeagain",
       "artist": "",
@@ -12680,6 +12860,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "ca13154b-e046-48f7-85eb-2d2d63f7732a",
+      "album_title": "Ike Quebec Tenor Sax",
+      "artist": "",
+      "seed_release_year": "1945",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ca13154b-e046-48f7-85eb-2d2d63f7732a",
+      "discovery": {
+        "release_group_mbid": "ca49bf8d-dfd7-46a1-80b2-a9486b392f86",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1945",
+        "discovered_at": "2026-12-25T22:30:02.865596+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a27938b0ed87f9ac2028041ce01ec1394dbb2a391cd5b027d62af4aae6584cce",
+      "response_path": "releases/ca13154b-e046-48f7-85eb-2d2d63f7732a.json",
+      "musicbrainz_title": "Ike Quebec Tenor Sax",
+      "musicbrainz_date": "1945",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ca49bf8d-dfd7-46a1-80b2-a9486b392f86",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "ca8cd605-14cd-4cf9-986d-ccfb38f2eb00",
       "album_title": "Level 8 - Live 2017",
       "artist": "",
@@ -14135,6 +14345,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "e3aa152b-9952-4c3c-abaf-898246a5bfcc",
+      "album_title": "Mary Lou Williams Trio",
+      "artist": "",
+      "seed_release_year": "1945",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e3aa152b-9952-4c3c-abaf-898246a5bfcc",
+      "discovery": {
+        "release_group_mbid": "0d06f1bd-7144-4865-b943-8b9c63ae25e1",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1945",
+        "discovered_at": "2026-12-25T22:30:02.865596+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d36cf95e04dd78b8c94fe08619747ca1b7f46409fe8525f1fda8e1818f2ac860",
+      "response_path": "releases/e3aa152b-9952-4c3c-abaf-898246a5bfcc.json",
+      "musicbrainz_title": "Mary Lou Williams Trio",
+      "musicbrainz_date": "1945",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0d06f1bd-7144-4865-b943-8b9c63ae25e1",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "e503a66f-eda9-4c67-be87-a6c91ad67ba3",
       "album_title": "Barefoot Ballet",
       "artist": "",
@@ -14343,6 +14583,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "e9b95eab-37a5-471d-bac0-a5b7bc97603c",
+      "album_title": "Freddie Slack’s Boogie Woogie",
+      "artist": "",
+      "seed_release_year": "1945",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e9b95eab-37a5-471d-bac0-a5b7bc97603c",
+      "discovery": {
+        "release_group_mbid": "33f7b643-5a00-46cf-82d0-389672bf44c7",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1945",
+        "discovered_at": "2026-12-25T22:30:02.865596+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2a3c4f9ceb1e23c70fcbd49c32ca806032f0d7368265eb273d38f39de4c1bf94",
+      "response_path": "releases/e9b95eab-37a5-471d-bac0-a5b7bc97603c.json",
+      "musicbrainz_title": "Freddie Slack’s Boogie Woogie",
+      "musicbrainz_date": "1945",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "33f7b643-5a00-46cf-82d0-389672bf44c7",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "ea0f7d37-adcd-497a-888e-a1ac59806487",
@@ -15007,6 +15277,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "f34c77c2-0636-4049-b354-898fa476694c",
+      "album_title": "On the Moon-Beam",
+      "artist": "",
+      "seed_release_year": "1945-10-13",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f34c77c2-0636-4049-b354-898fa476694c",
+      "discovery": {
+        "release_group_mbid": "3949a8c8-f201-4dd3-8bfb-643080a302f0",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1945",
+        "discovered_at": "2026-12-25T22:30:02.865596+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "123733f9109f8c39ccc9c928228b8be59aab4c60c375d1ae4109d35bf33cfcda",
+      "response_path": "releases/f34c77c2-0636-4049-b354-898fa476694c.json",
+      "musicbrainz_title": "On the Moon‐Beam",
+      "musicbrainz_date": "1945-10-13",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "3949a8c8-f201-4dd3-8bfb-643080a302f0",
+      "media_count": 5,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "f378b45f-8c1e-4a0d-b67b-7e6287461bb3",
