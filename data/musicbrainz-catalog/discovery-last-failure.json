@@ -1,6 +1,6 @@
 {
   "component": "musicbrainz_discovery_search",
-  "error": "RuntimeError: MusicBrainz HTTP 502: <!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>502 Bad Gateway</title>\n<style>\n  body {\n    font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n    max-width: 600px;\n    margin: 60px auto;\n    padding: 0 20px;\n    text-align: center;\n    color: #333;\n  }\n  .logo { width: 80px; height: 80px; margin-bottom: 20px; opacity: 0.8; }\n  h1 { font-size: 1.5em; margin-bottom: 0.5em; }\n  p { color: #555; line-height: 1.6; }\n</style>\n</head>\n<body>\n<svg class=\"logo\" viewBox=\"0 0 26 28\" xmlns=\"http://www.w3.org/2000/svg\">\n  <polygon points=\"12 0 0 7 0 21 12 28 12 0\" fill=\"#5aa854\"/>\n  <polygon points=\"13 0 25 7 25 21 13 28 13 0\" fill=\"#eb743b\"/>\n</svg>\n<h1>Bad Gateway</h1>\n<p>The server received an invalid response from an upstream server. Please try again shortly.</p>\n<p><small>502 Bad Gateway</small></p>\n</body>\n</html>\n",
-  "failed_at": "2026-12-25T15:52:41.538468+00:00",
+  "error": "RuntimeError: MusicBrainz HTTP 503: {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n",
+  "failed_at": "2026-12-25T15:57:55.987885+00:00",
   "retry_policy": "retry on the next collection cycle"
 }
