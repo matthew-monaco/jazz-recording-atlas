@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T21:46:20.410038+00:00",
+  "fetched_at": "2026-12-25T21:51:31.616719+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 494,
-  "fetched_count": 0,
+  "seed_release_count": 495,
+  "fetched_count": 1,
   "reused_count": 494,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 494,
+  "release_count": 495,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -2351,6 +2351,36 @@
       "media_count": 1,
       "observed_track_count": 16,
       "expected_track_count": 16
+    },
+    {
+      "release_mbid": "25361a08-5b54-4e89-8dd2-32e598bbc859",
+      "album_title": "A Swing Session With Benny Goodman",
+      "artist": "",
+      "seed_release_year": "1938-11",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/25361a08-5b54-4e89-8dd2-32e598bbc859",
+      "discovery": {
+        "release_group_mbid": "39273dd9-0322-432d-8a07-d6783a02cd01",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1938",
+        "discovered_at": "2026-12-25T21:51:24.467507+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2071317155f67a672822b8dc210d070a206db5d547e97b90d88e380281ac5708",
+      "response_path": "releases/25361a08-5b54-4e89-8dd2-32e598bbc859.json",
+      "musicbrainz_title": "A Swing Session With Benny Goodman",
+      "musicbrainz_date": "1938-11",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "39273dd9-0322-432d-8a07-d6783a02cd01",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "25849095-4e69-49bc-ab95-ec8e2207a8af",
