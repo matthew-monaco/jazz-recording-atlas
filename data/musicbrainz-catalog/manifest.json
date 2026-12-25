@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T22:07:48.259859+00:00",
+  "fetched_at": "2026-12-25T22:08:23.932376+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 506,
-  "fetched_count": 5,
-  "reused_count": 501,
+  "seed_release_count": 509,
+  "fetched_count": 3,
+  "reused_count": 506,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 506,
+  "release_count": 509,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -756,6 +756,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "093ed7c5-ac52-4c68-9351-eb3bd7e3c0ef",
+      "album_title": "Plays Cole Porter",
+      "artist": "",
+      "seed_release_year": "1942",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/093ed7c5-ac52-4c68-9351-eb3bd7e3c0ef",
+      "discovery": {
+        "release_group_mbid": "4601326c-3829-4c49-981a-500395980deb",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1942",
+        "discovered_at": "2026-12-25T22:08:13.524798+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2a32c4bc6b4c1582059bfe68b063f2201f3b1c09b9573f3d7bf0578314691afe",
+      "response_path": "releases/093ed7c5-ac52-4c68-9351-eb3bd7e3c0ef.json",
+      "musicbrainz_title": "Plays Cole Porter",
+      "musicbrainz_date": "1942",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4601326c-3829-4c49-981a-500395980deb",
+      "media_count": 2,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "09fbe547-2f17-4843-bc42-09db1a80b6c3",
@@ -1561,7 +1591,7 @@
         "discovered_at": "2026-12-25T22:07:25.405906+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1d8df304918b5d838c386926cacc7651186cb77619e5e2527b8a13ef819ef0ca",
       "response_path": "releases/1339ce92-0da3-424e-9380-6b311a4e5502.json",
       "musicbrainz_title": "Wayne King Waltzes, Volume 2",
@@ -6938,7 +6968,7 @@
         "discovered_at": "2026-12-25T22:07:25.405906+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7a397776fae99db13aa9dc74a989c2937d622e13778a0a5aac8e338bbe248620",
       "response_path": "releases/674efc97-83b0-42c9-94b2-48ac1360666c.json",
       "musicbrainz_title": "Decca Presents One O'Clock Jump: An Album Of \"Jump\" Music Played By Count Basie And His Orchestra",
@@ -8505,7 +8535,7 @@
         "discovered_at": "2026-12-25T22:07:25.405906+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b0429404e8bc8e3993d93a55da2dadc11c406c2caac43e3a1077e28e3c9e59d2",
       "response_path": "releases/8557b091-cb48-4adf-8be1-59c23994543c.json",
       "musicbrainz_title": "Louis and Earl",
@@ -10409,7 +10439,7 @@
         "discovered_at": "2026-12-25T22:07:25.405906+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b33fb7ac4c17d1cad45f0c1d478abbe8d0cfa188a4c7422b1c1a34a0920a1c07",
       "response_path": "releases/a50535e6-4191-4a36-bfc1-36285374d600.json",
       "musicbrainz_title": "8 to the Bar (Two Piano Boogie Woogie for Dancing)",
@@ -10824,7 +10854,7 @@
         "discovered_at": "2026-12-25T22:07:25.405906+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "43a1175668032e10ee410b9a1769382ae9095647dee3da366821d18b786a1c91",
       "response_path": "releases/abbb3920-d599-4809-b1f2-0aa95653ba71.json",
       "musicbrainz_title": "A Souvenir Program",
@@ -12230,6 +12260,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "c408bdf6-9579-4245-a353-b9cdc84034d0",
+      "album_title": "Hoagy Carmichael Plays, Sings and Whistles His Own Compositions",
+      "artist": "",
+      "seed_release_year": "1942-07",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c408bdf6-9579-4245-a353-b9cdc84034d0",
+      "discovery": {
+        "release_group_mbid": "845a89d8-4dfd-40d9-8846-d334185a1cbe",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1942",
+        "discovered_at": "2026-12-25T22:08:13.524798+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "afa62b0782330ccd63ca0bd0215af91d346c332e7c45020d857e3a0e29a85fb5",
+      "response_path": "releases/c408bdf6-9579-4245-a353-b9cdc84034d0.json",
+      "musicbrainz_title": "Hoagy Carmichael Plays, Sings and Whistles His Own Compositions",
+      "musicbrainz_date": "1942-07",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "845a89d8-4dfd-40d9-8846-d334185a1cbe",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "c4c56bb5-5efc-4f94-8a6b-067f73ab71d3",
       "album_title": "When Summer Comes",
       "artist": "",
@@ -13503,6 +13563,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "e0ae76a3-2c8a-4310-9678-cb8251b7f3b3",
+      "album_title": "Songs of Our Times: Song Hits of 1932",
+      "artist": "",
+      "seed_release_year": "1942-07-01",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e0ae76a3-2c8a-4310-9678-cb8251b7f3b3",
+      "discovery": {
+        "release_group_mbid": "017210fa-705f-49e9-b9bc-d586c512882d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1942",
+        "discovered_at": "2026-12-25T22:08:13.524798+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1f2f5c9499fae36e9f49c73dae3bfc392b5fd386a2687ae0c147e986662ac321",
+      "response_path": "releases/e0ae76a3-2c8a-4310-9678-cb8251b7f3b3.json",
+      "musicbrainz_title": "Songs of Our Times: Song Hits of 1932",
+      "musicbrainz_date": "1942-07-01",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "017210fa-705f-49e9-b9bc-d586c512882d",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "e18887be-eece-4d5f-9043-405962bf064d",
