@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T20:59:48.683768+00:00",
+  "fetched_at": "2026-12-25T21:05:00.519542+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -15,8 +15,8 @@
   ],
   "seed_manifest_directory": "data/album-pipeline",
   "seed_release_count": 491,
-  "fetched_count": 1,
-  "reused_count": 490,
+  "fetched_count": 0,
+  "reused_count": 491,
   "failed_skipped_count": 0,
   "failures": [],
   "release_count": 491,
@@ -14215,7 +14215,7 @@
         "discovered_at": "2026-12-25T20:59:41.730482+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "db0193b65369baede6071522859d49b59436104c79ea9addc3574f6538faa2d1",
       "response_path": "releases/f3a87356-343b-42fd-9eaa-122ac1d12ed6.json",
       "musicbrainz_title": "Selections From \"Good News\" / Selections From \"Funny Face\"",
