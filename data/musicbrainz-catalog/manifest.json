@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T22:50:12.414642+00:00",
+  "fetched_at": "2026-12-25T22:57:04.172276+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 585,
-  "fetched_count": 17,
-  "reused_count": 568,
+  "seed_release_count": 608,
+  "fetched_count": 23,
+  "reused_count": 585,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 585,
+  "release_count": 608,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -134,7 +134,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9b6e1f5a9a713c95412af4ef18f7e3f2dc147f7ff11657ca1e4dc8550a8c5d8a",
       "response_path": "releases/0090ccfe-6a92-4b87-b055-bee3b129124c.json",
       "musicbrainz_title": "Rendezvous With Peggy Lee",
@@ -265,6 +265,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "033d560e-7ef4-4964-9e97-9c789605ec02",
+      "album_title": "\"Strictly\" Dance Music",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/033d560e-7ef4-4964-9e97-9c789605ec02",
+      "discovery": {
+        "release_group_mbid": "1b705699-005c-43f6-8ccb-66c5b2019eb9",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "98b340388b5c68be87b87b420e7b28038e6f8fe2bd135f5eab8ba72f36b405e0",
+      "response_path": "releases/033d560e-7ef4-4964-9e97-9c789605ec02.json",
+      "musicbrainz_title": "\"Strictly\" Dance Music",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1b705699-005c-43f6-8ccb-66c5b2019eb9",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "033e839f-575b-4f0c-b28c-0e311e3981ab",
@@ -880,6 +910,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "0b7cd5c1-40ff-4f1e-9772-fdda3d3d599c",
+      "album_title": "Sequence in Jazz",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0b7cd5c1-40ff-4f1e-9772-fdda3d3d599c",
+      "discovery": {
+        "release_group_mbid": "ba1b9de2-2e05-49a5-a517-6669aa5150de",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "db4c2e646dbe268c2f2e862268804893022581d6746b4d85e02d58e1a0a96453",
+      "response_path": "releases/0b7cd5c1-40ff-4f1e-9772-fdda3d3d599c.json",
+      "musicbrainz_title": "Sequence in Jazz",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ba1b9de2-2e05-49a5-a517-6669aa5150de",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
     },
     {
       "release_mbid": "0ba653dc-0449-4a03-9d1b-447d8a076916",
@@ -2160,7 +2220,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c89a73854f4355f00cbfdee6a4a2faa623ac399e503a6715237b70e12ac6bdce",
       "response_path": "releases/1c1d2d75-9d57-4e99-965c-7a470e6780c1.json",
       "musicbrainz_title": "Benny Goodman with Peggy Lee",
@@ -2618,6 +2678,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "GB",
       "release_group_mbid": "fb96e3e8-dcc6-4d61-8ff9-c3daac2d3c57",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "24f909a0-afbc-4ce6-b3aa-2042f3e03e38",
+      "album_title": "Teddy Wilson And His Orchestra Featuring Billie Holiday",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/24f909a0-afbc-4ce6-b3aa-2042f3e03e38",
+      "discovery": {
+        "release_group_mbid": "6141129f-b438-4a10-b968-5c86b156595c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ac7df170cc8bd21b432657a6936622bf63168aa0a27ce1fba2d2286935b4224a",
+      "response_path": "releases/24f909a0-afbc-4ce6-b3aa-2042f3e03e38.json",
+      "musicbrainz_title": "Teddy Wilson And His Orchestra Featuring Billie Holiday",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "6141129f-b438-4a10-b968-5c86b156595c",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -3910,7 +4000,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1eb4ae6186e3e56dba0c0ae8c76758d5253272979c4ea09c404ae2f7a0f5fdab",
       "response_path": "releases/3478038a-33cb-41d3-b333-698d9bc7a8a5.json",
       "musicbrainz_title": "Christmas Songs by Sinatra",
@@ -4216,7 +4306,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b3084a831c8cd6d7bf34e6174bb70909f34c10faff2f7f094c7d70447ef31ad0",
       "response_path": "releases/385052e6-c0c8-4b9a-8010-8c54d9db9468.json",
       "musicbrainz_title": "Perfume Set to Music",
@@ -4739,6 +4829,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "3eafcbea-2a91-4cfa-8778-1deb3d942e42",
+      "album_title": "Sincerely Yours",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3eafcbea-2a91-4cfa-8778-1deb3d942e42",
+      "discovery": {
+        "release_group_mbid": "4b2b05d4-9db1-42ec-9f2c-ffc9582b3633",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1dad6af6bd31a89a4a4373a1b2116ae7ee89da798431454c16437406bcd12607",
+      "response_path": "releases/3eafcbea-2a91-4cfa-8778-1deb3d942e42.json",
+      "musicbrainz_title": "Sincerely Yours",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "4b2b05d4-9db1-42ec-9f2c-ffc9582b3633",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "3f6f1366-5f15-4eeb-a2a4-d35e2c68ea1f",
       "album_title": "I'm Gon' Git Myself Together",
       "artist": "",
@@ -5029,7 +5149,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "61dcefee741d56601fe5aa2efc5b960c68b8080ba2771efa82a1471c4a8bde05",
       "response_path": "releases/41ef2433-9a81-4575-84aa-099c53901e15.json",
       "musicbrainz_title": "Willard Robison's Deep River Music",
@@ -5625,6 +5745,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "4acf1b27-0881-4b23-9bf5-10961f525d70",
+      "album_title": "King Cole Trio, Volume 4",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4acf1b27-0881-4b23-9bf5-10961f525d70",
+      "discovery": {
+        "release_group_mbid": "fec9790e-5fe2-4d80-8ac3-98cc39feffb9",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2658fcd1a837c5065d102886476d811575edb6bf4e3e98b36510ccdf03d785b7",
+      "response_path": "releases/4acf1b27-0881-4b23-9bf5-10961f525d70.json",
+      "musicbrainz_title": "King Cole Trio, Volume 4",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "fec9790e-5fe2-4d80-8ac3-98cc39feffb9",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "4af14950-8f6c-423d-b71f-3255ba7718f1",
       "album_title": "Intrigue With Soul",
       "artist": "",
@@ -5745,6 +5895,36 @@
       "expected_track_count": 13
     },
     {
+      "release_mbid": "4d1af98c-5ea0-44ab-aecd-e8925e40c5af",
+      "album_title": "No. 3",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4d1af98c-5ea0-44ab-aecd-e8925e40c5af",
+      "discovery": {
+        "release_group_mbid": "4d6045e8-b3b3-440c-bd2e-c160a62cf061",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "db2769cbf289e699aeab401f14726f937012c6e8cf3cf37c3361fb69245c47e1",
+      "response_path": "releases/4d1af98c-5ea0-44ab-aecd-e8925e40c5af.json",
+      "musicbrainz_title": "No. 3",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4d6045e8-b3b3-440c-bd2e-c160a62cf061",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "4d2eb0dc-ff16-4fa1-81a6-e7ed7a0db217",
       "album_title": "Live: With Orchestra and Special Guests",
       "artist": "",
@@ -5800,6 +5980,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "XW",
       "release_group_mbid": "9cff431f-d627-4ca0-b54c-1d195c45825c",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "4d68334f-93c5-448c-bd87-f05caa21e838",
+      "album_title": "Honky Tonk Piano",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4d68334f-93c5-448c-bd87-f05caa21e838",
+      "discovery": {
+        "release_group_mbid": "0b53f890-c595-49f1-91f2-f1c61443b7b8",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0fa7de1952790d52e0d13a3beb2b82f7f4efdfef0c29459f22919196fac94328",
+      "response_path": "releases/4d68334f-93c5-448c-bd87-f05caa21e838.json",
+      "musicbrainz_title": "Honky Tonk Piano",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0b53f890-c595-49f1-91f2-f1c61443b7b8",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
@@ -6065,7 +6275,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "36824ca248c2502a32054159a07ac82ef659a1ae4c569888c54870a1bbea3297",
       "response_path": "releases/528d4783-eacc-406a-9e96-b861b0dc6676.json",
       "musicbrainz_title": "New Movements in Be-Bop",
@@ -6095,7 +6305,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "546be271f9499f3d22e3d77302c5843addd8cfeb35772732f722f3ea376fdfc3",
       "response_path": "releases/52cc940a-7712-41b7-97af-9b71f076b777.json",
       "musicbrainz_title": "Down Memory Lane",
@@ -6554,6 +6764,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "56b831d3-91ec-43cf-a9d3-c4f0ed466b5f",
+      "album_title": "Selected Song Favorites",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/56b831d3-91ec-43cf-a9d3-c4f0ed466b5f",
+      "discovery": {
+        "release_group_mbid": "ba08904f-b772-46ab-aca8-0c1c2393bbb8",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1e32ebea6c0db2d4100db22d353cdc762d3852a807ddb7cb0d74479d98abcab3",
+      "response_path": "releases/56b831d3-91ec-43cf-a9d3-c4f0ed466b5f.json",
+      "musicbrainz_title": "Selected Song Favorites",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ba08904f-b772-46ab-aca8-0c1c2393bbb8",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "56c153ec-2de8-457e-b432-a4b30c05fe24",
       "album_title": "Kitsune-Bi",
       "artist": "",
@@ -6721,7 +6961,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "398b92a37ed73bcf21902b4ac72a3a333a8a01f34d0a47a8fde8ca51e9174d07",
       "response_path": "releases/5aecd13a-a572-4af8-9536-7a6cf9fa8bdc.json",
       "musicbrainz_title": "Collectors’ Items",
@@ -6732,6 +6972,66 @@
       "media_count": 4,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "5b57fba3-507f-4d92-b17e-ef821d3366cc",
+      "album_title": "Sings Songs by Jerome Kern",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/5b57fba3-507f-4d92-b17e-ef821d3366cc",
+      "discovery": {
+        "release_group_mbid": "0d66811d-d587-4d70-ae09-874344ae05e3",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1bafb0f3e0d89df0db470b19c49782860f81313659e2d662eba7bf14d7d9c3dd",
+      "response_path": "releases/5b57fba3-507f-4d92-b17e-ef821d3366cc.json",
+      "musicbrainz_title": "Sings Songs by Jerome Kern",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0d66811d-d587-4d70-ae09-874344ae05e3",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "5ba7d9cd-e3c5-45c6-a924-1c4c31000b4f",
+      "album_title": "This Can't Be Love / Cookie",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/5ba7d9cd-e3c5-45c6-a924-1c4c31000b4f",
+      "discovery": {
+        "release_group_mbid": "e81af64d-7b10-4a9a-a052-fc6c94e99548",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4bfec9665207ba48426ea24b4552d579f448b9fa392b23f6c35705828f3039e8",
+      "response_path": "releases/5ba7d9cd-e3c5-45c6-a924-1c4c31000b4f.json",
+      "musicbrainz_title": "This Can't Be Love / Cookie",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "e81af64d-7b10-4a9a-a052-fc6c94e99548",
+      "media_count": 1,
+      "observed_track_count": 2,
+      "expected_track_count": 2
     },
     {
       "release_mbid": "5c3e4984-ce85-4924-a516-e7c83f0b7b05",
@@ -6822,6 +7122,36 @@
       "media_count": 1,
       "observed_track_count": 4,
       "expected_track_count": 4
+    },
+    {
+      "release_mbid": "5c6225cd-a9af-473d-b3cd-453f942d7d02",
+      "album_title": "Boogie Woogie Piano",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/5c6225cd-a9af-473d-b3cd-453f942d7d02",
+      "discovery": {
+        "release_group_mbid": "d0cba232-6cf8-4465-9197-42e111cb8838",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "05695dd818410ceac202ea011a3bea22d8b6a279282a00700f2d24cbc43ed673",
+      "response_path": "releases/5c6225cd-a9af-473d-b3cd-453f942d7d02.json",
+      "musicbrainz_title": "Boogie Woogie Piano",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d0cba232-6cf8-4465-9197-42e111cb8838",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "5cb19006-55b1-4624-8bd8-5a2fe5a7e328",
@@ -7081,7 +7411,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "21cd33c564749e49a346f61d26d3174de14dc0e199fb0631e8897074c23ec12d",
       "response_path": "releases/5f879cd7-fca8-4a2f-adcc-384f9177104e.json",
       "musicbrainz_title": "Roses in Rhythm",
@@ -8001,6 +8331,36 @@
       "expected_track_count": 13
     },
     {
+      "release_mbid": "6a1b5042-ca2c-4bb1-becb-6b520c88fa02",
+      "album_title": "No. 2",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/6a1b5042-ca2c-4bb1-becb-6b520c88fa02",
+      "discovery": {
+        "release_group_mbid": "98db4a52-117d-4928-99e9-01130ac603e6",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2f81a9c261fd6fbc2243c5c1753c026987fbcf88f638499eea50f3f0a1ce19a0",
+      "response_path": "releases/6a1b5042-ca2c-4bb1-becb-6b520c88fa02.json",
+      "musicbrainz_title": "No. 2",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "98db4a52-117d-4928-99e9-01130ac603e6",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "6a3d8dfe-bc72-4010-861e-a3f51723a4b7",
       "album_title": "Money Jungle",
       "artist": "Duke Ellington • Charlie Mingus • Max Roach",
@@ -8289,6 +8649,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "6e069a09-7417-4ec6-8e48-b7567b398afc",
+      "album_title": "Musical Comedy Favorites",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/6e069a09-7417-4ec6-8e48-b7567b398afc",
+      "discovery": {
+        "release_group_mbid": "2dea301a-6800-4dd4-b4bb-742191877fbb",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9bcf85007881a7409ac97f5548a1611dbea947a064a9f7af325e0c90414123ff",
+      "response_path": "releases/6e069a09-7417-4ec6-8e48-b7567b398afc.json",
+      "musicbrainz_title": "Musical Comedy Favorites",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2dea301a-6800-4dd4-b4bb-742191877fbb",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "6ea31706-e169-47bf-a183-18f0d743d995",
@@ -8638,7 +9028,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9c558b4ad6e4beb2580ba05233adf5660cf3f20eeefba7eb17c563053b39cc9c",
       "response_path": "releases/73d3e597-f83a-437a-b3e5-cbd633543fb4.json",
       "musicbrainz_title": "Pianology",
@@ -9538,6 +9928,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "7ef7dfe2-ed8c-40b0-b31c-63dfa9372f1e",
+      "album_title": "Count Basie Dance Parade",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7ef7dfe2-ed8c-40b0-b31c-63dfa9372f1e",
+      "discovery": {
+        "release_group_mbid": "3f464d91-ac37-4065-aaba-1cbffe592c55",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3077bb510b6a48d48f69dc969ea0a2c06af662aa20e92625977d9924873ff34f",
+      "response_path": "releases/7ef7dfe2-ed8c-40b0-b31c-63dfa9372f1e.json",
+      "musicbrainz_title": "Count Basie Dance Parade",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "3f464d91-ac37-4065-aaba-1cbffe592c55",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "8122dd6c-5932-4ad8-b937-46b03de785cd",
       "album_title": "Jazz Moods",
       "artist": "",
@@ -9645,7 +10065,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7acc04f0cae7f24ca5d446b647a63798f26cbe0a3206d4b4238241765b8ed8f4",
       "response_path": "releases/833cc1ca-8526-4f27-942a-7a7885854d57.json",
       "musicbrainz_title": "No. 1",
@@ -10095,7 +10515,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0d05bad2a9e4e325901795fa13084ed7df3a802b9005c155c11ebdcbed556190",
       "response_path": "releases/8be3520c-f24d-4256-bbce-9dac83c39141.json",
       "musicbrainz_title": "Andre Previn At The Piano",
@@ -11036,7 +11456,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c312ed22588a73d289e920c83b0ddd3faa16bc186682ae44eeb82f372f11604f",
       "response_path": "releases/98dd77f8-456b-4d20-99c6-37ebcd50ed1c.json",
       "musicbrainz_title": "This Is My Beloved",
@@ -11368,7 +11788,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9fa6308416a887704ed47f37b495f6a373590977f3366d818cc1e9855357702a",
       "response_path": "releases/9bb8c328-b652-49ce-8c96-63352cb0ba35.json",
       "musicbrainz_title": "Busy Fingers",
@@ -11832,6 +12252,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "a28b16f2-c5c8-4a6e-929a-355b5d1cea90",
+      "album_title": "Carnegie Hall X-Mas ’49",
+      "artist": "",
+      "seed_release_year": "1949-12-24",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a28b16f2-c5c8-4a6e-929a-355b5d1cea90",
+      "discovery": {
+        "release_group_mbid": "cc2ca4cf-bc92-459e-8f70-ca2aefad2d26",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d347fcd1d5642806343e1adbc91a33fff850269ea1750ca6d931a3db5764ebcd",
+      "response_path": "releases/a28b16f2-c5c8-4a6e-929a-355b5d1cea90.json",
+      "musicbrainz_title": "Carnegie Hall X-Mas ’49",
+      "musicbrainz_date": "1949-12-24",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "cc2ca4cf-bc92-459e-8f70-ca2aefad2d26",
+      "media_count": 1,
+      "observed_track_count": 16,
+      "expected_track_count": 16
+    },
+    {
       "release_mbid": "a3429008-9cd4-4395-8cdc-5642a53ed0cc",
       "album_title": "Delicious Jazz, Volume 1: As You Like It",
       "artist": "",
@@ -12181,6 +12631,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "a8855d53-b27c-4508-8b87-398664198560",
+      "album_title": "At the Steinway",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a8855d53-b27c-4508-8b87-398664198560",
+      "discovery": {
+        "release_group_mbid": "58c6aa55-0b47-4efe-8bcb-4ed1d7bb3b8e",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0744aa4d027239a618556a969acdee24e398d91a5f5a3f06f3df1d91bcef5a5f",
+      "response_path": "releases/a8855d53-b27c-4508-8b87-398664198560.json",
+      "musicbrainz_title": "At the Steinway",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "58c6aa55-0b47-4efe-8bcb-4ed1d7bb3b8e",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "a901c731-8c53-41d7-afcf-4b67297d996b",
       "album_title": "A Taste for Passion",
       "artist": "",
@@ -12474,7 +12954,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4b9ee2ada92a73bb2111b5ecce0b4416679f9e0d5aaceefd4d94b1db03f0a3d7",
       "response_path": "releases/ad9ec07f-71dc-4db0-b6e8-b72d937dbe77.json",
       "musicbrainz_title": "Theme Songs",
@@ -13110,7 +13590,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "867b26d5ba524f0676d077a41a939d5f303a57c3aa52ac638a5ae20d3ffd506f",
       "response_path": "releases/b77aa3be-8926-4268-8800-552d563765b2.json",
       "musicbrainz_title": "The Happy Monster",
@@ -13697,6 +14177,66 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "be06eefd-a470-4495-b783-21c671bbf3cb",
+      "album_title": "Raymond Scott's Drawing Room",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/be06eefd-a470-4495-b783-21c671bbf3cb",
+      "discovery": {
+        "release_group_mbid": "7fd0a878-6870-466e-99fc-5c47bf48f5b4",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "16128709d75da2edc70deec83449ce324462970113984d8acbbcac51ae4f5244",
+      "response_path": "releases/be06eefd-a470-4495-b783-21c671bbf3cb.json",
+      "musicbrainz_title": "Raymond Scott's Drawing Room",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "7fd0a878-6870-466e-99fc-5c47bf48f5b4",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "be340312-5d70-4270-b515-0e3875f769b1",
+      "album_title": "Erroll Garner at the Piano",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/be340312-5d70-4270-b515-0e3875f769b1",
+      "discovery": {
+        "release_group_mbid": "12bda213-561d-495f-a04a-0e7901e2b7f5",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f00da77e4f8f70d63484e9e9c7492cb45fdd10aa2b80e8b2f635251102a66c08",
+      "response_path": "releases/be340312-5d70-4270-b515-0e3875f769b1.json",
+      "musicbrainz_title": "Erroll Garner at the Piano",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "12bda213-561d-495f-a04a-0e7901e2b7f5",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "bf057102-717b-435a-a740-f6bd709e0fd9",
       "album_title": "Indestructible",
       "artist": "Art Blakey & The Jazz Messengers",
@@ -14088,6 +14628,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "c5c01a94-7c15-44e7-8aed-5a8c5bbd3b4f",
+      "album_title": "Shades of Blue",
+      "artist": "",
+      "seed_release_year": "1949-05-06",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c5c01a94-7c15-44e7-8aed-5a8c5bbd3b4f",
+      "discovery": {
+        "release_group_mbid": "028599ea-1595-4d46-b4eb-edce6ec322f2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "751572b77aec79e44e7e2fa0b8ba1935bbea1ca7b348d3bee98148fa5f15acda",
+      "response_path": "releases/c5c01a94-7c15-44e7-8aed-5a8c5bbd3b4f.json",
+      "musicbrainz_title": "Shades of Blue",
+      "musicbrainz_date": "1949-05-06",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "028599ea-1595-4d46-b4eb-edce6ec322f2",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "c61a4bcd-d739-49cf-8f9c-162c41004cae",
@@ -14517,6 +15087,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "cdfaa5f2-db4f-42e0-9373-1de0ea5ffd94",
+      "album_title": "Swinging the Classics",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/cdfaa5f2-db4f-42e0-9373-1de0ea5ffd94",
+      "discovery": {
+        "release_group_mbid": "fcbce5bc-2141-4278-af37-91710052f2a0",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "52a08b843298c038ee2aa65c66eb3053ba30086628a24ef02d97a1176d20813a",
+      "response_path": "releases/cdfaa5f2-db4f-42e0-9373-1de0ea5ffd94.json",
+      "musicbrainz_title": "Swinging the Classics",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "fcbce5bc-2141-4278-af37-91710052f2a0",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "d01ec54e-471b-4257-9993-5954bbbaea63",
       "album_title": "State of the Heart",
       "artist": "",
@@ -14575,6 +15175,36 @@
       "media_count": 2,
       "observed_track_count": 46,
       "expected_track_count": 46
+    },
+    {
+      "release_mbid": "d0e795e7-0179-4a01-ac55-86e72861afc5",
+      "album_title": "King Cole at the Piano",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d0e795e7-0179-4a01-ac55-86e72861afc5",
+      "discovery": {
+        "release_group_mbid": "d2036035-08ff-4181-af2a-6a9a284e6308",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "945e949e814748b0f7998b1384b51e544e825fcd618a6fe3100797fdccc8bf73",
+      "response_path": "releases/d0e795e7-0179-4a01-ac55-86e72861afc5.json",
+      "musicbrainz_title": "King Cole at the Piano",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d2036035-08ff-4181-af2a-6a9a284e6308",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "d12bb2c3-9c71-477c-8ba4-809afd75b91d",
@@ -15665,6 +16295,36 @@
       "expected_track_count": 22
     },
     {
+      "release_mbid": "e31bcb30-0e16-42a7-9db6-e7dcdbd69ac6",
+      "album_title": "Souvenir Album",
+      "artist": "",
+      "seed_release_year": "1949",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e31bcb30-0e16-42a7-9db6-e7dcdbd69ac6",
+      "discovery": {
+        "release_group_mbid": "1cc684d8-cede-492b-9828-1a2889996eef",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "bce3c47d6e928cac6be97dca86107891a906d4afe74ad3b87e0103801a0879a5",
+      "response_path": "releases/e31bcb30-0e16-42a7-9db6-e7dcdbd69ac6.json",
+      "musicbrainz_title": "Souvenir Album",
+      "musicbrainz_date": "1949",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1cc684d8-cede-492b-9828-1a2889996eef",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "e339cb4b-8432-49c3-8378-744f66315ca0",
       "album_title": "Seclused in Light",
       "artist": "",
@@ -15832,7 +16492,7 @@
         "discovered_at": "2026-12-25T22:48:59.495360+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "77a9fa9a9043e87cb4cf77d4fa1b65e504f69bd83454b19d74e4b290ba7c5452",
       "response_path": "releases/e60b2e4e-863a-4436-a81d-15b886eb282a.json",
       "musicbrainz_title": "A Presentation of Progressive Jazz",
@@ -16986,6 +17646,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "f4954ca7-a851-4988-b412-d0d50c64d93a",
+      "album_title": "Waltzes You Saved for Me",
+      "artist": "",
+      "seed_release_year": "1949-04",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f4954ca7-a851-4988-b412-d0d50c64d93a",
+      "discovery": {
+        "release_group_mbid": "e49a84fb-b949-41ff-a0b8-c2a5bd68e09c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1949",
+        "discovered_at": "2026-12-25T22:55:18.050206+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e7674f503367eab5cde672f01aeb3cc1a99ed42145c27c90f36ed0899abe033d",
+      "response_path": "releases/f4954ca7-a851-4988-b412-d0d50c64d93a.json",
+      "musicbrainz_title": "Waltzes You Saved for Me",
+      "musicbrainz_date": "1949-04",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "e49a84fb-b949-41ff-a0b8-c2a5bd68e09c",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "f4ad6307-46c4-47f4-a784-9def31f35e7c",
