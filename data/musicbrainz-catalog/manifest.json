@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T15:14:48.193864+00:00",
+  "fetched_at": "2026-12-25T15:20:00.416755+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -15,8 +15,8 @@
   ],
   "seed_manifest_directory": "data/album-pipeline",
   "seed_release_count": 405,
-  "fetched_count": 24,
-  "reused_count": 381,
+  "fetched_count": 0,
+  "reused_count": 405,
   "failed_skipped_count": 0,
   "failures": [],
   "release_count": 405,
@@ -314,7 +314,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "58aa3c93d1bb048ebf44240c71f5ce2b75b247f00e2fe671ec0180318762f602",
       "response_path": "releases/04f1ed64-446a-4385-b532-d4a535ba85ae.json",
       "musicbrainz_title": "Gentle Fire",
@@ -1261,7 +1261,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "18daa36e11b51faaea4efe14940607ae91786e06db4b2537401eb96f9d6ab3d6",
       "response_path": "releases/12db61b2-6979-4ab9-ac8b-bbae8df49910.json",
       "musicbrainz_title": "All Things Beautiful",
@@ -1470,7 +1470,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b3f75e9d2d2ccad0530eafdca0713dd7eb729d60283a37cb03a20959d7b09dd7",
       "response_path": "releases/1754e2a3-e028-4976-991d-374ee70c48c7.json",
       "musicbrainz_title": "Inherit The Wind",
@@ -1830,7 +1830,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "450b94e3006d61df3817ab59de6b85d7c0bcaa65d104b0d47ddcc9ced200ede2",
       "response_path": "releases/23e677b9-6a7a-4d1a-86bd-2722047de861.json",
       "musicbrainz_title": "Drei vom Rhein",
@@ -2369,7 +2369,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b2e5061674c1bfa7cd08cb618106c7bbebd83e292a308c1d829f6f71a4f23c9b",
       "response_path": "releases/2a884313-d393-4b32-88cd-5c67397f3273.json",
       "musicbrainz_title": "Magnificent Madness",
@@ -3016,7 +3016,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0603855fb412516aa085f88d694bbcda5d4bd799806dc280c58eadc756acc763",
       "response_path": "releases/36df9932-f228-421d-adf3-2b023a42c7fb.json",
       "musicbrainz_title": "Live at Blå",
@@ -3799,7 +3799,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "49d800869c5a0c870c127ab225ce873605293d604d6e06d11e1d51ba0b810ca4",
       "response_path": "releases/46cbb102-e337-43dd-94a7-4b39b7d1f478.json",
       "musicbrainz_title": "The X Factor",
@@ -4591,7 +4591,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d461f21cd900baa8447081b6c86c3f7276eccb85be78d44528c6f286e2b7d84c",
       "response_path": "releases/56c153ec-2de8-457e-b432-a4b30c05fe24.json",
       "musicbrainz_title": "Kitsune-Bi",
@@ -4621,7 +4621,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a40d5775637fbf3eabc456bc64b9381def62f62c44ff79928e230e7ef97ff3aa",
       "response_path": "releases/58341157-80d0-494b-882d-216812bb2790.json",
       "musicbrainz_title": "New Orleans LA",
@@ -4801,7 +4801,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0578bcedf8958d3daa66640c1ce8f039ac50b4410b70a05c52ce5b2eef4bb072",
       "response_path": "releases/5d4da47c-b56c-46a9-8a4f-1609c89844fb.json",
       "musicbrainz_title": "Cosmic Funk & Spiritual Sounds: The Best Of The Flying Dutchman Years",
@@ -5468,7 +5468,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "72a390faa725c981b00e75cc07074abf0a7a69b38bbd5035fb35caa37cac9d16",
       "response_path": "releases/67b19dc9-4e77-4a5a-9e76-5c24fa7bca34.json",
       "musicbrainz_title": "Moyo",
@@ -6058,7 +6058,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b51e8c68c93604a5b17d3cf9a4a73c83b945a268f2d6b47733468e3edf1b13e5",
       "response_path": "releases/72e3e8d4-fb1a-4c5c-bdcc-35b66f8bffe8.json",
       "musicbrainz_title": "For Her",
@@ -6481,7 +6481,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ad54ad85f162f7ae93955ba824ad160d1fe2980be1f674cc473616991bdbffae",
       "response_path": "releases/79e2c77a-6ad5-47e7-8c52-bbd9c236d1ea.json",
       "musicbrainz_title": "Cool Jazz",
@@ -7556,7 +7556,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9b983600e89342ad67a89573eef56d295d6e35518f19bda5403e034feadb289b",
       "response_path": "releases/96e4f020-d556-4c4f-a6c7-89d661542dfb.json",
       "musicbrainz_title": "If",
@@ -8068,7 +8068,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "dcc016b5b507c53a32cfb062bfad695b2858991654611c36d302f5cfb1a16cc5",
       "response_path": "releases/a1b9155d-a469-452c-9df9-dd020d3170f5.json",
       "musicbrainz_title": "It’s On Tonight",
@@ -8189,7 +8189,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9e53d412e287addea019533d24257d262da4ecf23f04487d1c9fcf4321730285",
       "response_path": "releases/a480e3f2-5732-4167-85e7-9c1679e0b0ff.json",
       "musicbrainz_title": "So Many Ways",
@@ -8279,7 +8279,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "31ee07957bf54474473910855c765088b6fd3b3b0f72bfe8d97cb78ca4c7b2fa",
       "response_path": "releases/a6b7c960-ac01-4c20-a9c7-213e1c2cbe0d.json",
       "musicbrainz_title": "Midnight",
@@ -8664,7 +8664,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "73596964fca283ab3483793038f642c43e2e14bd839fe842e1d68faa25b530d0",
       "response_path": "releases/b01e24e4-dff0-4300-bf1a-592a9c74b70e.json",
       "musicbrainz_title": "Red City Smoke",
@@ -8850,7 +8850,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0e7fbbc1450e866ad7f07e1ea05fcfcd29a8665c702f116fcde1dafdcecac8e8",
       "response_path": "releases/b3cd36a0-8018-494c-a9a7-b45ac706cf8d.json",
       "musicbrainz_title": "Mercy Streets",
@@ -9184,7 +9184,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "043d1b79486252f6b40c64f597f31799e93f71be4022ff4315217d75feab9009",
       "response_path": "releases/b866f906-0ec0-4a76-8d2a-04aebbf6d497.json",
       "musicbrainz_title": "Filactera",
@@ -9454,7 +9454,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "44d838901071c46433f07ee2fad6d9a24dfd2c71e1907cdc6c3132d16d173c0c",
       "response_path": "releases/bb470e26-1a01-467e-b2ab-62fa6e2ab2f2.json",
       "musicbrainz_title": "Spirit",
@@ -10426,7 +10426,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "81d74ee8ba33218a2f9312f1dd272cc036fe4dc78e5329cebe2b7f835d4586b9",
       "response_path": "releases/d8e52242-e6c2-4b18-b7ea-bb3681d10321.json",
       "musicbrainz_title": "The Coming Atlantis",
@@ -10456,7 +10456,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5d8bf4a93fe1141884ebb666b3cd1c0a7d5f4e3e003574481118de197e1e3eaf",
       "response_path": "releases/d938bba4-7690-3846-9281-9ffdeff1e381.json",
       "musicbrainz_title": "Proceed With Caution!",
@@ -11603,7 +11603,7 @@
         "discovered_at": "2026-12-25T15:12:55.338672+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4f58ba060c455aac871bbd3ef9664d8921148cde1ee6ee8fd171a63be7f8bc12",
       "response_path": "releases/f24100f5-af39-44cc-84d6-48abefb8e5c4.json",
       "musicbrainz_title": "Taking Another Look",
