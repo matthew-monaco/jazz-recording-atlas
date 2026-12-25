@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-25T22:37:31.352722+00:00",
+  "fetched_at": "2026-12-25T22:43:54.072576+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 553,
-  "fetched_count": 21,
-  "reused_count": 532,
+  "seed_release_count": 568,
+  "fetched_count": 15,
+  "reused_count": 553,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 553,
+  "release_count": 568,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -415,6 +415,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "0564d439-7b5a-44b4-9352-b8d7a76b2709",
+      "album_title": "Louis Armstrong Town Hall Concert",
+      "artist": "",
+      "seed_release_year": "1947",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0564d439-7b5a-44b4-9352-b8d7a76b2709",
+      "discovery": {
+        "release_group_mbid": "efe84e0f-94b3-43df-ab6d-420d397d8a7c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1947",
+        "discovered_at": "2026-12-25T22:42:42.109427+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "cad60e1075d85c47e808a1ce072a415afd3aeffc02e2b32b5f928e5f99e09ad6",
+      "response_path": "releases/0564d439-7b5a-44b4-9352-b8d7a76b2709.json",
+      "musicbrainz_title": "Louis Armstrong Town Hall Concert",
+      "musicbrainz_date": "1947",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "efe84e0f-94b3-43df-ab6d-420d397d8a7c",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "06401339-315f-4752-a0f7-ffb686a03dae",
@@ -1800,7 +1830,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "15d6ec36d7e3093dda584a356100540d46426519869b5b23136a03a128fc8755",
       "response_path": "releases/150e9d4e-ecec-4f97-8ecc-d027ac8fb8ea.json",
       "musicbrainz_title": "New 52nd Street Jazz",
@@ -2460,7 +2490,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6712bdd00c61ecb4eb5ce5b5672c266dc7935fda70ec4ccf43ba9202155aa6b5",
       "response_path": "releases/24143902-a36a-49e3-a72f-00c503fa6e63.json",
       "musicbrainz_title": "Black Brown and Beige: A Duke Ellington Tone Parallel to the American Negro",
@@ -3119,7 +3149,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e3702efc7c20a1fa352e0ff2d810cfc989c555e8753efe229306b9f7b9eac5df",
       "response_path": "releases/2a0cbf58-8c2a-43d5-b00a-6d91c07352ed.json",
       "musicbrainz_title": "Study in Blue",
@@ -3367,7 +3397,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c68eec995ca7e38a8106d8969906e6f354ae5d46a5c6b783dfbff944e52a7843",
       "response_path": "releases/2c78c85b-e630-4ba4-9655-a0547cc4304c.json",
       "musicbrainz_title": "In Songs He Made Famous",
@@ -3469,6 +3499,36 @@
       "media_count": 6,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "2da92e23-6862-4a12-9a85-37717fb996f5",
+      "album_title": "Glenn Miller Masterpieces",
+      "artist": "",
+      "seed_release_year": "1947",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2da92e23-6862-4a12-9a85-37717fb996f5",
+      "discovery": {
+        "release_group_mbid": "c460405f-c6e4-4ea0-a0b9-6bcc8c4f8b1b",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1947",
+        "discovered_at": "2026-12-25T22:42:42.109427+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a16008afb45c7bb5e8445831cf3d1abb9c011ef66f1abbc42bfd97ed6446a11d",
+      "response_path": "releases/2da92e23-6862-4a12-9a85-37717fb996f5.json",
+      "musicbrainz_title": "Glenn Miller Masterpieces",
+      "musicbrainz_date": "1947",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "c460405f-c6e4-4ea0-a0b9-6bcc8c4f8b1b",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "2e2833d1-a6b0-48a4-aba0-4d5fc1a0c436",
@@ -3771,6 +3831,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "348ceba3-5c84-45c0-947d-5e97d9fde5e7",
+      "album_title": "Musical Smoke Rings",
+      "artist": "",
+      "seed_release_year": "1947",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/348ceba3-5c84-45c0-947d-5e97d9fde5e7",
+      "discovery": {
+        "release_group_mbid": "0be4b967-49eb-4281-afde-dcfcc5a0afb1",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1947",
+        "discovered_at": "2026-12-25T22:42:42.109427+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0b809e3a15ed16d93f676c480e6ce91c4b3b5dd3654dbae26c891738cedb1b44",
+      "response_path": "releases/348ceba3-5c84-45c0-947d-5e97d9fde5e7.json",
+      "musicbrainz_title": "Musical Smoke Rings",
+      "musicbrainz_date": "1947",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0be4b967-49eb-4281-afde-dcfcc5a0afb1",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "35136f42-a2bb-45ae-9fac-6b6a2c3a6eec",
@@ -4499,6 +4589,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "3d9b0e95-6995-41ce-8f98-e1ed0c5d1ef1",
+      "album_title": "The Park Avenue Hillbillie Goes to Town",
+      "artist": "",
+      "seed_release_year": "1947-07",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3d9b0e95-6995-41ce-8f98-e1ed0c5d1ef1",
+      "discovery": {
+        "release_group_mbid": "d3f03bae-d77f-4823-9b74-cc340a2951c5",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1947",
+        "discovered_at": "2026-12-25T22:42:42.109427+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f49f0c5813110f74433fa7fec1df344bfeed64dbfd8c3318686c95a1cb0ccb8a",
+      "response_path": "releases/3d9b0e95-6995-41ce-8f98-e1ed0c5d1ef1.json",
+      "musicbrainz_title": "The Park Avenue Hillbillie Goes to Town",
+      "musicbrainz_date": "1947-07",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d3f03bae-d77f-4823-9b74-cc340a2951c5",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "3f6f1366-5f15-4eeb-a2a4-d35e2c68ea1f",
       "album_title": "I'm Gon' Git Myself Together",
       "artist": "",
@@ -4636,7 +4756,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2512fbe4282c21082d3beb5d9bb7b0a094df4a4678ab7c9b8b10fc52b4209af2",
       "response_path": "releases/406afc96-7f14-4544-9c72-0e3d5c8fa631.json",
       "musicbrainz_title": "Piano",
@@ -4879,7 +4999,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "39aa9955bc93123087fbce8b428d57921db3de5aad662f068385f90f35edd5d1",
       "response_path": "releases/43009c5c-874b-49ca-97c1-95ee0d67719c.json",
       "musicbrainz_title": "Innovations by Boyd Raeburn",
@@ -5248,7 +5368,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "58b1cdb4b42b80fd8ec39495ce7c87e79f760d53420bfd04851dbfc0480216bd",
       "response_path": "releases/485472e4-118b-4c98-9a8c-f53c83a52d6a.json",
       "musicbrainz_title": "W. C. Fields ...his only recordings",
@@ -5402,7 +5522,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5a2399f46e590d7a12e0fc76cb12ec1fc70d23e8c3e8a8f637cb69811992e1a9",
       "response_path": "releases/4b74bd00-613b-443e-854e-f8db380fc4fe.json",
       "musicbrainz_title": "The Voice of Frank Sinatra",
@@ -5432,7 +5552,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "65b184608df40f24ea98b633108fe9a8188e15d97de0a35c7a4accf2e2e03ce2",
       "response_path": "releases/4c2ff552-0004-4ddb-a0f8-7260a40cb2b5.json",
       "musicbrainz_title": "Fats Waller Favorites",
@@ -6661,7 +6781,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "161e645b1daa3f6e66a2c3530045165d4b09b29322f8db81b0367929d5c5b87c",
       "response_path": "releases/5f5929db-6da2-4436-ae15-79e9e775f5bb.json",
       "musicbrainz_title": "Art Mooney Medley",
@@ -7508,7 +7628,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d68b52519b2a6b5d7c80fdd13acdfe982586eb63a4a224ab54c5626ec371e9f0",
       "response_path": "releases/685f34fb-14ca-4fac-85b3-00180efbe70a.json",
       "musicbrainz_title": "Norman Granz' Jazz At The Philharmonic Vol.5",
@@ -7901,6 +8021,36 @@
       "expected_track_count": 11
     },
     {
+      "release_mbid": "6ea31706-e169-47bf-a183-18f0d743d995",
+      "album_title": "And the Angels Swing / Symphony Sid's Idea",
+      "artist": "",
+      "seed_release_year": "1947-11",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/6ea31706-e169-47bf-a183-18f0d743d995",
+      "discovery": {
+        "release_group_mbid": "f830d045-b8ce-4877-9c82-261d52d11af7",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1947",
+        "discovered_at": "2026-12-25T22:42:42.109427+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4e307bffe4b0b48c241beb815f1f926fd38ec7d97ccfc0d1f77960bb645db26d",
+      "response_path": "releases/6ea31706-e169-47bf-a183-18f0d743d995.json",
+      "musicbrainz_title": "And the Angels Swing / Symphony Sid's Idea",
+      "musicbrainz_date": "1947-11",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f830d045-b8ce-4877-9c82-261d52d11af7",
+      "media_count": 1,
+      "observed_track_count": 2,
+      "expected_track_count": 2
+    },
+    {
       "release_mbid": "6f194c1c-7528-4e51-967a-efec8ede3e74",
       "album_title": "A Proper Introduction to Chet Baker: Young Chet",
       "artist": "",
@@ -8079,6 +8229,36 @@
       "media_count": 5,
       "observed_track_count": 24,
       "expected_track_count": 24
+    },
+    {
+      "release_mbid": "72ab444e-6cd5-472a-b727-d4bb881c785a",
+      "album_title": "At Carnegie Hall",
+      "artist": "",
+      "seed_release_year": "1947-03",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/72ab444e-6cd5-472a-b727-d4bb881c785a",
+      "discovery": {
+        "release_group_mbid": "0d95bbaf-4f70-4825-abf5-9d5f4f722d49",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1947",
+        "discovered_at": "2026-12-25T22:42:42.109427+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b3371d540aa0f5aaa3f8bc0839cbaa7a4403f13c7e4b6318e1bff04512e85fda",
+      "response_path": "releases/72ab444e-6cd5-472a-b727-d4bb881c785a.json",
+      "musicbrainz_title": "At Carnegie Hall",
+      "musicbrainz_date": "1947-03",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0d95bbaf-4f70-4825-abf5-9d5f4f722d49",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "72bb8520-6753-457b-8bd9-dbae8b166663",
@@ -9495,7 +9675,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f12de95c8374e4ecfe23b90410d3d42bc66007770be8783e9d67398167e6c4a1",
       "response_path": "releases/8a9d5fb0-7ea5-49da-ab4a-869862d1f78e.json",
       "musicbrainz_title": "Hot Jazz",
@@ -10065,7 +10245,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6703de1592ad45a16244f6ea37dc4c5a977e1ef02e6fcd283a103e22d1ee4c7b",
       "response_path": "releases/91e6803f-90bd-4ec1-9184-f9d1557c8cbe.json",
       "musicbrainz_title": "King Cole Trio, Vol. 2",
@@ -10286,7 +10466,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "20b331abfc733ac1abf3aa901e9ea93d6bd8a8e9118cb0727e88a85489519b5f",
       "response_path": "releases/94d108b5-e01e-4c07-b065-0a84d45ece14.json",
       "musicbrainz_title": "Nick’s presents his Dixieland Jazz Band featuring Muggsy Spanier",
@@ -10708,7 +10888,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7ed16d16dee80f8b90d8c2aff08f79b40ae32432e852115c2be607cb3ce8a12f",
       "response_path": "releases/9ac01e12-7215-4080-ba13-ffeaa7f7c9fd.json",
       "musicbrainz_title": "Piano Solos",
@@ -11139,6 +11319,36 @@
       "media_count": 1,
       "observed_track_count": 13,
       "expected_track_count": 13
+    },
+    {
+      "release_mbid": "a2232df3-ba87-4319-b761-fb27f40df8b0",
+      "album_title": "The Park Avenue Hillbillie Sings",
+      "artist": "",
+      "seed_release_year": "1947",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a2232df3-ba87-4319-b761-fb27f40df8b0",
+      "discovery": {
+        "release_group_mbid": "10bc4cb0-0a24-4c99-84ff-825cdb5fa73a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1947",
+        "discovered_at": "2026-12-25T22:42:42.109427+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1504bf251354922eb13b1f24efa26464378320fe7e2fa761392b10f55a6f9e0d",
+      "response_path": "releases/a2232df3-ba87-4319-b761-fb27f40df8b0.json",
+      "musicbrainz_title": "The Park Avenue Hillbillie Sings",
+      "musicbrainz_date": "1947",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "10bc4cb0-0a24-4c99-84ff-825cdb5fa73a",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "a23d1413-72f1-4658-80b7-c933906a17a2",
@@ -11767,6 +11977,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "abc5ca02-0b6d-449c-a523-3b681b2540c4",
+      "album_title": "King Cole Trio, Volume 3",
+      "artist": "",
+      "seed_release_year": "1947",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/abc5ca02-0b6d-449c-a523-3b681b2540c4",
+      "discovery": {
+        "release_group_mbid": "ec3e078c-467c-409f-b60e-bee6a11f8389",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1947",
+        "discovered_at": "2026-12-25T22:42:42.109427+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "48709a77343e9e6c4dca95ea9f718cb5cfa22b2029dd22c9865e4b4147cfd194",
+      "response_path": "releases/abc5ca02-0b6d-449c-a523-3b681b2540c4.json",
+      "musicbrainz_title": "King Cole Trio, Volume 3",
+      "musicbrainz_date": "1947",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ec3e078c-467c-409f-b60e-bee6a11f8389",
+      "media_count": 3,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "abea41be-d2b2-4aa1-a09c-45f6463ac0bf",
       "album_title": "Artie Shaw Plays Cole Porter",
       "artist": "",
@@ -11784,7 +12024,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "8c3b0ed74a6be12e0ce57545a612e05650fe5b41cacb1f8302885a797d7802de",
       "response_path": "releases/abea41be-d2b2-4aa1-a09c-45f6463ac0bf.json",
       "musicbrainz_title": "Artie Shaw Plays Cole Porter",
@@ -12904,7 +13144,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0a3d277ee24b59d299d82d8117f2b034484205b4ad771029d2ba7010756c05f8",
       "response_path": "releases/bc0c227f-2750-4f81-8830-b81ff0f435da.json",
       "musicbrainz_title": "Bird & Pres at JAPT",
@@ -13008,6 +13248,36 @@
       "media_count": 1,
       "observed_track_count": 5,
       "expected_track_count": 5
+    },
+    {
+      "release_mbid": "bf477c88-dea4-41b7-b317-2340767d9b80",
+      "album_title": "Songs by Sinatra",
+      "artist": "",
+      "seed_release_year": "1947-04",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/bf477c88-dea4-41b7-b317-2340767d9b80",
+      "discovery": {
+        "release_group_mbid": "35fb03e4-2344-3c48-aa93-ea80e9870d8a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1947",
+        "discovered_at": "2026-12-25T22:42:42.109427+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9d02d0d44c6d72a3caab710704d18c2c3165baa4bf065d27d698b0bd75c95711",
+      "response_path": "releases/bf477c88-dea4-41b7-b317-2340767d9b80.json",
+      "musicbrainz_title": "Songs by Sinatra",
+      "musicbrainz_date": "1947-04",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "35fb03e4-2344-3c48-aa93-ea80e9870d8a",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "bfaad53d-ec56-43f8-8f15-1501abbb1269",
@@ -13237,7 +13507,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ad54d60d68d4f01b5e9530a191014ad1c0d1a82bbeafb3bee23bd48ec252a903",
       "response_path": "releases/c3bb24f2-6fda-4589-953e-263ffd832479.json",
       "musicbrainz_title": "All-Time Favorites",
@@ -13664,7 +13934,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "fd4f9dad43fb6caaa68f44d7391d87d8398c611df9b447ccc94ed2b4e7de054e",
       "response_path": "releases/ccaf7f59-9878-4f3b-bf4a-782f17ffcee1.json",
       "musicbrainz_title": "The Andrews Sisters",
@@ -13735,6 +14005,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "cdc9a87c-89b4-4d25-a2b4-43ab34efa6a8",
+      "album_title": "The Stardust Road",
+      "artist": "",
+      "seed_release_year": "1947",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/cdc9a87c-89b4-4d25-a2b4-43ab34efa6a8",
+      "discovery": {
+        "release_group_mbid": "ae34b6c5-7af9-479e-9534-e89ed3003c92",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1947",
+        "discovered_at": "2026-12-25T22:42:42.109427+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "868ea0db4e8ed3eb97fba7481e14d5c977419cace9745d5494221ac2a2898da4",
+      "response_path": "releases/cdc9a87c-89b4-4d25-a2b4-43ab34efa6a8.json",
+      "musicbrainz_title": "The Stardust Road",
+      "musicbrainz_date": "1947",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ae34b6c5-7af9-479e-9534-e89ed3003c92",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "d01ec54e-471b-4257-9993-5954bbbaea63",
@@ -14155,6 +14455,36 @@
       "musicbrainz_country": "US",
       "release_group_mbid": "36701a8d-d771-415a-834e-2018c7e26a6f",
       "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
+      "release_mbid": "d81d6d86-2d3d-4903-ab38-044acbac04e5",
+      "album_title": "Ragtime Jubilee",
+      "artist": "",
+      "seed_release_year": "1947",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d81d6d86-2d3d-4903-ab38-044acbac04e5",
+      "discovery": {
+        "release_group_mbid": "361963ca-d0f0-430a-ae46-21763228826c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1947",
+        "discovered_at": "2026-12-25T22:42:42.109427+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "bad7ceb9a77cfde11598ccd0049aee1de51baf1c59b41161444f8532fec15da7",
+      "response_path": "releases/d81d6d86-2d3d-4903-ab38-044acbac04e5.json",
+      "musicbrainz_title": "The Ragtime Band",
+      "musicbrainz_date": "1947",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "361963ca-d0f0-430a-ae46-21763228826c",
+      "media_count": 3,
       "observed_track_count": 6,
       "expected_track_count": 6
     },
@@ -15005,6 +15335,36 @@
       "expected_track_count": 11
     },
     {
+      "release_mbid": "e6248158-accc-4ead-9e3b-48b1309c68b9",
+      "album_title": "Souvenir Album",
+      "artist": "",
+      "seed_release_year": "1947",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e6248158-accc-4ead-9e3b-48b1309c68b9",
+      "discovery": {
+        "release_group_mbid": "32cd61fc-0ba5-4a4d-a166-7fa36bdf0384",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1947",
+        "discovered_at": "2026-12-25T22:42:42.109427+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "01de4a7e22343e37cbe686bc476977da83d1d8356ca055cebb86846b08e0c989",
+      "response_path": "releases/e6248158-accc-4ead-9e3b-48b1309c68b9.json",
+      "musicbrainz_title": "Souvenir Album",
+      "musicbrainz_date": "1947",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "32cd61fc-0ba5-4a4d-a166-7fa36bdf0384",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "e62bc137-3c90-48d7-95eb-ddd688728222",
       "album_title": "Zbigniew Namysłowski",
       "artist": "",
@@ -15604,6 +15964,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "f0564de1-db9f-4139-b12d-e9df959bdc58",
+      "album_title": "Dizzy Gillespie and His All-Stars",
+      "artist": "",
+      "seed_release_year": "1947-03",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f0564de1-db9f-4139-b12d-e9df959bdc58",
+      "discovery": {
+        "release_group_mbid": "f349df88-5bdf-4735-aba1-337e4cb52f09",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1947",
+        "discovered_at": "2026-12-25T22:42:42.109427+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0a059f46c55ed1569bbe95e8959973ab0c6430e35c937cfeae7b93db6ea427db",
+      "response_path": "releases/f0564de1-db9f-4139-b12d-e9df959bdc58.json",
+      "musicbrainz_title": "Dizzy Gillespie and His All-Stars",
+      "musicbrainz_date": "1947-03",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f349df88-5bdf-4735-aba1-337e4cb52f09",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "f160897b-be47-42c9-9c92-e4a1ed21098e",
@@ -16480,6 +16870,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "fa1382dc-cbc2-463f-a437-40a26080a8c3",
+      "album_title": "A Kiddie Koncert",
+      "artist": "",
+      "seed_release_year": "1947",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/fa1382dc-cbc2-463f-a437-40a26080a8c3",
+      "discovery": {
+        "release_group_mbid": "92a6e31b-72ef-42e8-82bb-97681627ec92",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1947",
+        "discovered_at": "2026-12-25T22:42:42.109427+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2536211ed3066de95bfa2e4da7c9d0aa46db32b5be8a6cc067211d4907af144c",
+      "response_path": "releases/fa1382dc-cbc2-463f-a437-40a26080a8c3.json",
+      "musicbrainz_title": "A Kiddie Koncert",
+      "musicbrainz_date": "1947",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "92a6e31b-72ef-42e8-82bb-97681627ec92",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "fb9b683e-6be8-42c9-9928-e0441290f484",
       "album_title": "Nordic Gallery",
       "artist": "",
@@ -16725,6 +17145,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "fef80dc2-506e-47f4-8819-15b4b5f8479a",
+      "album_title": "Duke Ellington Plays The Blues",
+      "artist": "",
+      "seed_release_year": "1947-08",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/fef80dc2-506e-47f4-8819-15b4b5f8479a",
+      "discovery": {
+        "release_group_mbid": "3175e80d-bf95-42ba-8f4e-8dd59bb74583",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1947",
+        "discovered_at": "2026-12-25T22:42:42.109427+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3ecdd02a89510f6e8048fc9ee0078834b0f39af6d3f60c4db16b8e755918ff40",
+      "response_path": "releases/fef80dc2-506e-47f4-8819-15b4b5f8479a.json",
+      "musicbrainz_title": "Duke Ellington Plays The Blues",
+      "musicbrainz_date": "1947-08",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "3175e80d-bf95-42ba-8f4e-8dd59bb74583",
+      "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "ff11f1b5-0540-3f54-bb55-367a7429d068",
       "album_title": "Out of the Cool",
       "artist": "Gil Evans",
@@ -16806,7 +17256,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "11e1355d58bbfee39ad688473a989eabaa15ea34c63ec232a83f1648f20e9d89",
       "response_path": "releases/ff9d4c25-037d-490e-9bbc-e60e2f5b03da.json",
       "musicbrainz_title": "Nice Songs for Naughty People",
@@ -16836,7 +17286,7 @@
         "discovered_at": "2026-12-25T22:35:52.669804+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "edb6dab12cba7e4d6ef922e49b5789c8ac85af73a191298c8d6c2fdc52bb6926",
       "response_path": "releases/ff9f725f-323a-42fd-84fd-07acbe21f706.json",
       "musicbrainz_title": "Learn to Dance the Rhumba (Beginners)",
