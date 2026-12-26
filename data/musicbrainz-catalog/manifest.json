@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T17:17:07.798439+00:00",
+  "fetched_at": "2026-12-26T17:23:26.252642+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 2736,
-  "fetched_count": 25,
-  "reused_count": 2711,
+  "seed_release_count": 2748,
+  "fetched_count": 12,
+  "reused_count": 2736,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 2736,
+  "release_count": 2748,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -614,7 +614,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b7c787295fba547e72992121e8bcd8e42fc43a54fc4aafa38d0d86ad91836fb8",
       "response_path": "releases/020e6f32-1ca8-48ac-8c95-cdabc1fbd584.json",
       "musicbrainz_title": "Party Time",
@@ -682,6 +682,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "cdad03b8-203a-46b9-8bc6-28f8579e03db",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "02871d25-8af9-4aa7-b738-aaceb6a7dd5c",
+      "album_title": "The Piano Scene of Ahmad Jamal",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/02871d25-8af9-4aa7-b738-aaceb6a7dd5c",
+      "discovery": {
+        "release_group_mbid": "df6aabf3-f05f-4cb0-bc26-da275eca5c87",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:22:25.215155+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e20252279a9583dfa01c2efa54ffa9c85fe06696812fd7f8ff56ed3781465429",
+      "response_path": "releases/02871d25-8af9-4aa7-b738-aaceb6a7dd5c.json",
+      "musicbrainz_title": "The Piano Scene of Ahmad Jamal",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "df6aabf3-f05f-4cb0-bc26-da275eca5c87",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
@@ -4463,7 +4493,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1507a52cafa1ba8178493330d8abd2fbd794d9ca7ff8753f759f9b617ad2bad5",
       "response_path": "releases/0d12517d-1c67-4cb2-8667-4c754e7ab602.json",
       "musicbrainz_title": "You're Getting to Be a Habit With Me",
@@ -5075,6 +5105,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "GB",
       "release_group_mbid": "35f58a3f-a8f7-4739-ac36-427b86d2044f",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "0e857b41-5fb4-439f-b1d2-7664e541cccc",
+      "album_title": "In the Limelight",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0e857b41-5fb4-439f-b1d2-7664e541cccc",
+      "discovery": {
+        "release_group_mbid": "5619ce90-a66f-42bc-b47a-452be93ba410",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:22:25.215155+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "204736a0197247bc555a8609b7bdff74f071c37088b5000c71f803eb0412a36d",
+      "response_path": "releases/0e857b41-5fb4-439f-b1d2-7664e541cccc.json",
+      "musicbrainz_title": "In the Limelight",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "5619ce90-a66f-42bc-b47a-452be93ba410",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
@@ -7590,7 +7650,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c160a70a209585c5c9296aad6facdc24db17dfd4f4ec3b36db00eedf094a8125",
       "response_path": "releases/1478596d-dffe-422d-8a0c-f6d2af359010.json",
       "musicbrainz_title": "Bourbon St. Billy And The Blues",
@@ -8910,7 +8970,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7172bb9b5247adc9257a095a20e8fae662d13f8e6ea079ef6331dae9f5be24db",
       "response_path": "releases/19d970f8-f498-4e9d-9630-eafa172e4279.json",
       "musicbrainz_title": "Blowing Around the World",
@@ -10020,7 +10080,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "84acbacae66e0a20936a2f71a3decb203e5d49a371c26fbaabcfa144e3d6db2c",
       "response_path": "releases/1ca34065-1648-45f7-bff9-558506796a40.json",
       "musicbrainz_title": "Folk Songs a La King",
@@ -13020,7 +13080,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "444a541f97106804f1ba5f0921df82b1e8f0d586644aaeab4e6b920117ebff1d",
       "response_path": "releases/2624284b-fe72-4692-b7a7-5af3bc454e26.json",
       "musicbrainz_title": "The Music From Richard Diamond",
@@ -16931,7 +16991,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "12b98a373ba4a36a79911a1075791fc81138ff8c958f65aa3201a40f642eac7c",
       "response_path": "releases/3181d721-4ae6-4ef0-b409-3565d6e20271.json",
       "musicbrainz_title": "A Flower Is a Lovesome Thing",
@@ -22819,7 +22879,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ecdb540b93789a7bafb5cbfbccf219a9ad2696538cf4524a388036edf75013e9",
       "response_path": "releases/43e0465d-44ae-4070-b38a-39fe800d7946.json",
       "musicbrainz_title": "Mae Barnes",
@@ -22939,7 +22999,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f683bedce4e0b0a9b191646b859279f723691eefc2830c9eb797d0e50a39d06d",
       "response_path": "releases/440e01f2-d41a-45e4-acd3-6156ea700245.json",
       "musicbrainz_title": "Autumn Song",
@@ -24902,7 +24962,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0651abbf78b6073934fc3c47b78eb3f3e2874d17a9a701672a5390123b42a327",
       "response_path": "releases/4ae327be-0fff-4798-bf72-04f7dcb523b8.json",
       "musicbrainz_title": "In My Own Quiet Way",
@@ -25532,7 +25592,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "36456a2572cb694241fd6a8aa38fbe9522106d3137923f6a06c47bf8e9a54ccd",
       "response_path": "releases/4d5ec79e-1c56-4253-a850-5dd04d24aa64.json",
       "musicbrainz_title": "Down Home Reunion",
@@ -28844,6 +28904,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "58288585-b338-4a42-97af-bc0a46056673",
+      "album_title": "SteveIreneO!",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/58288585-b338-4a42-97af-bc0a46056673",
+      "discovery": {
+        "release_group_mbid": "f6e1a5fa-61ac-44f0-bd80-e564a56b5a62",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:22:25.215155+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "770752493ba7b91172760b6b6527cd7d14d65833d67fd5e9b0ca7707a5057f97",
+      "response_path": "releases/58288585-b338-4a42-97af-bc0a46056673.json",
+      "musicbrainz_title": "SteveIreneO!",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f6e1a5fa-61ac-44f0-bd80-e564a56b5a62",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "582d901e-7d54-4efd-b638-6c3d8da31a93",
       "album_title": "Pinky",
       "artist": "",
@@ -29611,7 +29701,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a94df4b8896b64dead380addf1dc9fc8effd6fe266fb7c356e2699df2473912f",
       "response_path": "releases/5bfa1a89-1ec9-4494-b8ab-6e633806f86c.json",
       "musicbrainz_title": "Music From Odds Against Tomorrow",
@@ -30554,6 +30644,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "5e4b2504-e54e-4467-bc1c-e61bdb9714fb",
+      "album_title": "The Fabulous Banjo of Danny Barker",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/5e4b2504-e54e-4467-bc1c-e61bdb9714fb",
+      "discovery": {
+        "release_group_mbid": "0ab0aa09-2258-4d48-a95f-8762bcb9f403",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:22:25.215155+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9ee223f9cd2b4f9668cd5fdaf1c186b132571a53abae66a556f5c0ff7c383dc5",
+      "response_path": "releases/5e4b2504-e54e-4467-bc1c-e61bdb9714fb.json",
+      "musicbrainz_title": "The Fabulous Banjo of Danny Barker",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0ab0aa09-2258-4d48-a95f-8762bcb9f403",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "5e4c6b8b-7e86-4625-ad87-aecd772c5d3d",
       "album_title": "Spirituals",
       "artist": "",
@@ -30661,7 +30781,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f7a7c7fee367c23fbd9255fd413b5bb9d42930524f8972779f7c598864fe6ac8",
       "response_path": "releases/5e7f433d-fcf8-4e85-8d27-d83ad81f33db.json",
       "musicbrainz_title": "Cocktail Dancing",
@@ -33908,7 +34028,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e0439b6f028d04671ffe6de453c168e1aecc9dac48abe60933c33738c4d23f35",
       "response_path": "releases/677d2b78-9ed1-47b5-9909-bd7ba17ae2f4.json",
       "musicbrainz_title": "Funky Festival",
@@ -33998,7 +34118,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f2035bafc5b0ea7f89c5c135bc7b0d1a0e31a14136b72b479b809c7e60841c2d",
       "response_path": "releases/67e01a19-d224-485b-877f-91c3d69324ce.json",
       "musicbrainz_title": "Everybody Cha Cha!",
@@ -37331,6 +37451,36 @@
       "expected_track_count": 11
     },
     {
+      "release_mbid": "72f0e9b6-6efa-4422-a1be-70e2428d6730",
+      "album_title": "Roland Hanna Plays Harold Rome's \"Destry Rides Again\"",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/72f0e9b6-6efa-4422-a1be-70e2428d6730",
+      "discovery": {
+        "release_group_mbid": "1657bcf4-151e-4594-94dc-14d491bc659c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:22:25.215155+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "51673ba87ad84318cd6699f1cba3ab051e94d05d2389833ef53e38b920aec502",
+      "response_path": "releases/72f0e9b6-6efa-4422-a1be-70e2428d6730.json",
+      "musicbrainz_title": "Roland Hanna Plays Harold Rome's \"Destry Rides Again\"",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1657bcf4-151e-4594-94dc-14d491bc659c",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "72fcd37c-fddf-4ceb-846b-d8ca20774746",
       "album_title": "Piano",
       "artist": "",
@@ -37749,6 +37899,36 @@
       "media_count": 1,
       "observed_track_count": 16,
       "expected_track_count": 16
+    },
+    {
+      "release_mbid": "749868b3-d20f-4c5e-a2e1-6c3407700024",
+      "album_title": "Two Altos",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/749868b3-d20f-4c5e-a2e1-6c3407700024",
+      "discovery": {
+        "release_group_mbid": "95ccea86-60bf-47fa-b971-1fefe0dac576",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:22:25.215155+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2d77dc7cc0d412620feb03bdaa3bb2937078a619780f568b92f1b2f585fee272",
+      "response_path": "releases/749868b3-d20f-4c5e-a2e1-6c3407700024.json",
+      "musicbrainz_title": "Art Pepper & Sonny Redd",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "95ccea86-60bf-47fa-b971-1fefe0dac576",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "749ced36-fbf3-45bf-b035-a2d238a38f47",
@@ -43048,6 +43228,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "84ef85ba-f336-465f-864a-026aeb08c620",
+      "album_title": "High Strung",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/84ef85ba-f336-465f-864a-026aeb08c620",
+      "discovery": {
+        "release_group_mbid": "682767a7-dd43-4b4f-aa26-770bf60c7bac",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:22:25.215155+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8655319fa7e36ea6ad38d63f25d285f5efa033d612850905feda8a38d3cc113a",
+      "response_path": "releases/84ef85ba-f336-465f-864a-026aeb08c620.json",
+      "musicbrainz_title": "High Strung",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "682767a7-dd43-4b4f-aa26-770bf60c7bac",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "85065e2b-22df-40fa-9bd0-67828ce58a33",
       "album_title": "Hollywood In Rhythm",
       "artist": "",
@@ -43286,6 +43496,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "8587351b-cb59-4a08-9f94-68b44924cd0c",
+      "album_title": "At the Roundtable",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8587351b-cb59-4a08-9f94-68b44924cd0c",
+      "discovery": {
+        "release_group_mbid": "4ecd93e0-d5ef-4058-992a-605630408e0f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:22:25.215155+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "bfc32e650bdd96402181881834a611364d6cc09fed1888d40023cffc28fe6b90",
+      "response_path": "releases/8587351b-cb59-4a08-9f94-68b44924cd0c.json",
+      "musicbrainz_title": "At the Roundtable",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4ecd93e0-d5ef-4058-992a-605630408e0f",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "858eb772-468f-3762-949a-6b0bc9600086",
@@ -43856,6 +44096,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "86fbc13e-42ef-4c8b-8f70-60731786953e",
+      "album_title": "Quincy - Here We Come",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/86fbc13e-42ef-4c8b-8f70-60731786953e",
+      "discovery": {
+        "release_group_mbid": "daf30e6f-145e-4967-af48-ff026850867d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:22:25.215155+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f2df9f4a0ebcae114e2f6afa5ddeea052e0e0322f03d47720f04131f7b928c74",
+      "response_path": "releases/86fbc13e-42ef-4c8b-8f70-60731786953e.json",
+      "musicbrainz_title": "Quincy - Here We Come",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DK",
+      "release_group_mbid": "daf30e6f-145e-4967-af48-ff026850867d",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "870731d7-c145-4832-87a8-c07619c0f479",
@@ -44606,6 +44876,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "8970b8e2-bcd0-44c0-ac5a-2772827baa64",
+      "album_title": "Piano & Pen",
+      "artist": "",
+      "seed_release_year": "1959-10-05",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8970b8e2-bcd0-44c0-ac5a-2772827baa64",
+      "discovery": {
+        "release_group_mbid": "844a34cc-eddd-45ea-9851-a2e2c9fb5bdc",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:22:25.215155+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "87e789104279f79bb02ad79e8df34c641050336b47f2a389b46b4863c1a98de8",
+      "response_path": "releases/8970b8e2-bcd0-44c0-ac5a-2772827baa64.json",
+      "musicbrainz_title": "Piano & Pen",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "844a34cc-eddd-45ea-9851-a2e2c9fb5bdc",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "897d15d8-f729-4bcd-b32f-eed22d65e20d",
@@ -49747,6 +50047,36 @@
       "media_count": 4,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "997041e8-de6e-4ec9-b43e-653e3ce67065",
+      "album_title": "Watts's Cooking",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/997041e8-de6e-4ec9-b43e-653e3ce67065",
+      "discovery": {
+        "release_group_mbid": "2b160d5a-2949-4f1d-9601-98a144d8d4ef",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:22:25.215155+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "27c135af0ea5a6fe0675facc1b6fbed123076d9e146722d8419d2ae80e346149",
+      "response_path": "releases/997041e8-de6e-4ec9-b43e-653e3ce67065.json",
+      "musicbrainz_title": "Watts's Cooking",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "2b160d5a-2949-4f1d-9601-98a144d8d4ef",
+      "media_count": 1,
+      "observed_track_count": 13,
+      "expected_track_count": 13
     },
     {
       "release_mbid": "997b645a-055d-4cb0-8af6-d228f306573d",
@@ -55734,7 +56064,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9df7824def2b916c1bd3f5186e89897d20f713647ae52e73a5be3f7f34c1d545",
       "response_path": "releases/ac52be8a-d1bd-4ec4-9205-0cb10a470c45.json",
       "musicbrainz_title": "The Magic Ukulele of Roy Smeck",
@@ -57060,7 +57390,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "07cd6f960ba5f01d3cce200366b256245cc49a0c7486668a8805dee239d6364c",
       "response_path": "releases/b093fa28-e97c-4de8-bbf8-8af63d1eb5c3.json",
       "musicbrainz_title": "Lovers’ Luau",
@@ -58631,6 +58961,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "b4ef3332-cc9c-4daa-917d-5008ab4ca802",
+      "album_title": "Like Who?",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b4ef3332-cc9c-4daa-917d-5008ab4ca802",
+      "discovery": {
+        "release_group_mbid": "2c6d3703-dad0-4460-b385-450ef7ff3471",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:22:25.215155+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "85f359c40f3b15dd1cff97d4989032146e6dee08e1a63f40adaafeef6031e4b3",
+      "response_path": "releases/b4ef3332-cc9c-4daa-917d-5008ab4ca802.json",
+      "musicbrainz_title": "Like Who?",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2c6d3703-dad0-4460-b385-450ef7ff3471",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "b4f99768-9c51-484a-bd73-7e6abe118aa1",
@@ -63337,7 +63697,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d8bc1719eda0bf310793cc61834edd1401cf0634ec353ee89228ab8bf71750ca",
       "response_path": "releases/c206e6dd-dc13-4a3c-bd6e-5201c7326944.json",
       "musicbrainz_title": "These Tunes Remind Me of You",
@@ -64897,7 +65257,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7ce6d7c3fdcf5c33bc9467d04422bd0f0a4c8233f8b31495a95e6cfcd48c3a0b",
       "response_path": "releases/c734cd62-7ab9-4df5-b9fc-523f7c29cda1.json",
       "musicbrainz_title": "A Tuba Jazz",
@@ -66554,7 +66914,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6682cfb7a4260bc970202891219d57378106e397e74e80b8bfd7f6b9357ec3f0",
       "response_path": "releases/cc292c60-dea2-4a78-9ecf-f37c9a5850ef.json",
       "musicbrainz_title": "Man on First Bass",
@@ -68294,7 +68654,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "331410e949f103061e9255da73cfcfd866427e0661af76eab2b6fb731a12e0dd",
       "response_path": "releases/d1f5e37e-8dc9-4969-8090-a04429cb82f8.json",
       "musicbrainz_title": "Welcome Matt",
@@ -71416,7 +71776,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "21a65ccd0569fc6e6241d639af1cdca89533e4ce420bb0364ad4921c74db1111",
       "response_path": "releases/dcc846c3-979c-4abb-ad42-f3098fd1c941.json",
       "musicbrainz_title": "Bobby Jaspar",
@@ -75772,7 +76132,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "83cb2ea8fcb85dbe8beeb3d80045dcaa5c53fe959760f2ee815f62dffd3552a6",
       "response_path": "releases/eac6f329-e7db-4f95-99b3-8224c9853cb8.json",
       "musicbrainz_title": "Chances Are It Swings",
@@ -81117,7 +81477,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c8f34a86edf02032cb28c728a4d3cac0b5f51d806a6d4f35f7bc21633cfc28db",
       "response_path": "releases/fa89f757-088c-4b59-af8f-29328ddb9c6b.json",
       "musicbrainz_title": "Jazz Horizons: Jazz New York",
@@ -81480,7 +81840,7 @@
         "discovered_at": "2026-12-26T17:15:02.808522+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c4faffea617f9a5e5aeb85894d8e1a666bb88716c60a358132623ea0808bfbd4",
       "response_path": "releases/fc4b0cc1-c76a-43de-ae6c-b9c54fac5924.json",
       "musicbrainz_title": "At Town Hall",
