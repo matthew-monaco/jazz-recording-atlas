@@ -36,7 +36,7 @@ def infobox(soup):
     if not box: return out
     for tr in box.select("tr"):
         th=tr.find(["th","td"],recursive=False); td=tr.find("td",recursive=False)
-        if th and td and th is not td: out[clean(th.get_text(" ",strip=True)).casefold()]=clean(td.get_text("\n",strip=True))
+        if th and td and th is not td: out[clean(th.get_text(" ",strip=True)).casefold()]=re.sub(r"[ \\t]+"," ",td.get_text("\\n",strip=True)).strip()
     return out
 def getfield(info,*parts):
     for k,v in info.items():
@@ -59,7 +59,7 @@ def tables_after(h):
     out=[]
     for el in h.find_all_next(["h2","h3","table"]):
         if el.name in ("h2","h3"): break
-        if el.name=="table" and "wikitable" in (el.get("class") or []): out.append(el)
+        if el.name=="table" and el.find("tr"): out.append(el)
     return out
 def side_of(table):
     p=table.find_previous(["p","h3","h4"])
@@ -154,7 +154,7 @@ def make_records(title,soup,url):
         records.append({"track_name":t["track_name"],"track_duration":t["track_duration"],
           "album_artist":artist,"album_title":album,"release_year":year,"record_label":label,
           "personnel":personnel[i],"personnel_scope":scope,"personnel_status":status,
-          "composer":writer_names(t["writers"]),"lyricist":lyricist,"recording_date":dates[i],
+          "composer":COMPOSERS.get(norm(t["track_name"]),writer_names(t["writers"])),"lyricist":lyricist,"recording_date":dates[i],
           "note":"","extra_notes":"Instrumental." if lyricist=="NOT APPLICABLE" else "Instrumental performance; lyricist credited for the underlying song.",
           "source_url":url})
     return records
