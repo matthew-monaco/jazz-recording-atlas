@@ -38,7 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: \${{ github.ref }}
+          ref: ${{ github.ref }}
           fetch-depth: 0
 
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -54,7 +54,7 @@ jobs:
       - name: Add manually submitted URLs to the pending queue
         if: github.event_name == 'workflow_dispatch' && inputs.urls != ''
         env:
-          SUBMITTED_URLS: \${{ inputs.urls }}
+          SUBMITTED_URLS: ${{ inputs.urls }}
         run: |
           mkdir -p data/wikipedia-importer
           printf '%s\n' "$SUBMITTED_URLS" >> data/wikipedia-importer/queue.txt
@@ -65,7 +65,7 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" != "refs/heads/main" ]; then
             echo "dry_run=true" >> "$GITHUB_OUTPUT"
             echo "Feature-branch push: running a preview only."
-          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "\${{ inputs.dry_run }}" = "true" ]; then
+          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
             echo "dry_run=true" >> "$GITHUB_OUTPUT"
             echo "Manual preview requested."
           else
@@ -75,28 +75,34 @@ jobs:
 
       - name: Process queued Wikipedia URLs
         id: importer
-        continue-on-error: true
         env:
-          DRY_RUN: \${{ steps.mode.outputs.dry_run }}
+          DRY_RUN: ${{ steps.mode.outputs.dry_run }}
         run: |
           mkdir -p data/wikipedia-importer/reports
           if [ ! -s data/wikipedia-importer/queue.txt ]; then
             echo "Queue is empty; nothing to import."
             printf '{"requested":0,"new_tracks":0,"results":[]}\n' > wikipedia-import-report.json
-          elif [ "$DRY_RUN" = "true" ]; then
-            python scripts/import_wikipedia_albums.py \
-              --urls-file data/wikipedia-importer/queue.txt \
-              --tracks public/new-test/tracks.json \
-              --report wikipedia-import-report.json \
-              --dry-run
           else
-            python scripts/import_wikipedia_albums.py \
-              --urls-file data/wikipedia-importer/queue.txt \
-              --tracks public/new-test/tracks.json \
-              --report wikipedia-import-report.json
+            set +e
+            if [ "$DRY_RUN" = "true" ]; then
+              python scripts/import_wikipedia_albums.py \
+                --urls-file data/wikipedia-importer/queue.txt \
+                --tracks public/new-test/tracks.json \
+                --report wikipedia-import-report.json \
+                --dry-run
+            else
+              python scripts/import_wikipedia_albums.py \
+                --urls-file data/wikipedia-importer/queue.txt \
+                --tracks public/new-test/tracks.json \
+                --report wikipedia-import-report.json
+            fi
+            importer_status=$?
+            set -e
+            echo "Importer exit status: $importer_status"
           fi
-          cp wikipedia-import-report.json "data/wikipedia-importer/reports/run-\${GITHUB_RUN_ID}.json"
-
+          cp wikipedia-import-report.json "data/wikipedia-importer/reports/run-$GITHUB_RUN_ID.json"
+          new_tracks=$(python -c 'import json; print(json.load(open("wikipedia-import-report.json"))["new_tracks"])')
+          echo "new_tracks=$new_tracks" >> "$GITHUB_OUTPUT"
       - name: Keep only failed URLs pending
         if: always() && steps.mode.outputs.dry_run != 'true'
         run: |
@@ -116,7 +122,7 @@ jobs:
           fi
 
       - name: Commit successful imports and queue report
-        if: always() && steps.mode.outputs.dry_run != 'true'
+        if: success() && steps.mode.outputs.dry_run != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -126,16 +132,16 @@ jobs:
           git push origin "HEAD:main"
 
       - name: Deploy updated experimental page
-        if: success() && steps.mode.outputs.dry_run != 'true' && steps.importer.outcome == 'success'
+        if: success() && steps.mode.outputs.dry_run != 'true' && steps.importer.outputs.new_tracks != '0'
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --ref main
 
       - name: Upload import report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: wikipedia-import-report-\${{ github.run_id }}
+          name: wikipedia-import-report-${{ github.run_id }}
           path: wikipedia-import-report.json
           if-no-files-found: error
           retention-days: 30
