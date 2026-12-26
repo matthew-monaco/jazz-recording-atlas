@@ -9,6 +9,7 @@ on:
       - "src/**"
       - "index.html"
       - "assets/**"
+      - "public/new-test/**"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
     inputs:
