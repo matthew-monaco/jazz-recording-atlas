@@ -10,7 +10,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: musicbrainz-catalog-api-continuation-${{ github.event.workflow_run.id }}
+  group: musicbrainz-catalog-api-continuation
   cancel-in-progress: false
 
 jobs:
@@ -31,4 +31,4 @@ jobs:
           gh api --method POST \
             "repos/${GITHUB_REPOSITORY}/actions/workflows/musicbrainz-catalog-api-ingestion.yml/dispatches" \
             -f ref=main \
-            -f inputs[limit]=0
+            -f 'inputs[limit]=0'
