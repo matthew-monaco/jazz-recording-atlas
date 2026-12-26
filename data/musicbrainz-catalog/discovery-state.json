@@ -1,18 +1,12 @@
 {
   "query": "tag:jazz AND primarytype:album",
   "year": 1958,
-  "offset": 375,
+  "offset": 400,
   "result_count_at_last_search": 542,
   "completed_search_cycles": 0,
-  "last_run_at": "2026-12-26T16:07:05.819778+00:00",
+  "last_run_at": "2026-12-26T16:14:36.053320+00:00",
   "groups_returned": 25,
   "groups_inspected": 25,
-  "candidates_added": 22,
-  "failures": [
-    {
-      "release_group_mbid": "f48abb83-c498-480e-81e3-a589418f6082",
-      "error": "RuntimeError: MusicBrainz HTTP 503: {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n",
-      "failed_at": "2026-12-26T16:07:05.819778+00:00"
-    }
-  ]
+  "candidates_added": 25,
+  "failures": []
 }
