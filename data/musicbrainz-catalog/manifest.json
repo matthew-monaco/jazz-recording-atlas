@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T00:36:48.394797+00:00",
+  "fetched_at": "2026-12-26T00:43:51.490216+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 892,
-  "fetched_count": 17,
-  "reused_count": 875,
+  "seed_release_count": 917,
+  "fetched_count": 25,
+  "reused_count": 892,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 892,
+  "release_count": 917,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -145,6 +145,36 @@
       "media_count": 3,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "00b91b7a-c4d5-4ac2-b648-8045ea7c1ef1",
+      "album_title": "Jazz Goes to College",
+      "artist": "",
+      "seed_release_year": "1954-03",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/00b91b7a-c4d5-4ac2-b648-8045ea7c1ef1",
+      "discovery": {
+        "release_group_mbid": "94d23354-34ba-3fc8-8f92-37e600d7a095",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3dc07f87ca941dc4b154cbe306cbdd3ad6b3df7d570dc7e77f0abe78481640db",
+      "response_path": "releases/00b91b7a-c4d5-4ac2-b648-8045ea7c1ef1.json",
+      "musicbrainz_title": "Jazz Goes to College",
+      "musicbrainz_date": "1954-03",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "94d23354-34ba-3fc8-8f92-37e600d7a095",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
     },
     {
       "release_mbid": "00c6c760-6319-4a2d-8d79-4f31e41dd47d",
@@ -625,6 +655,36 @@
       "media_count": 3,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "0571eea4-3b88-4a99-8d14-9e5569f2a6c0",
+      "album_title": "Konitz",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0571eea4-3b88-4a99-8d14-9e5569f2a6c0",
+      "discovery": {
+        "release_group_mbid": "3b4606af-5e40-47b8-87c3-2be9e1278363",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b637ff3a73a613c76df5c52b70475ef9b2c0be0ccbe75b47ac98a0b5ee093abe",
+      "response_path": "releases/0571eea4-3b88-4a99-8d14-9e5569f2a6c0.json",
+      "musicbrainz_title": "Konitz",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "3b4606af-5e40-47b8-87c3-2be9e1278363",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "06401339-315f-4752-a0f7-ffb686a03dae",
@@ -2170,6 +2230,36 @@
       "expected_track_count": 13
     },
     {
+      "release_mbid": "10bf3833-f11f-497c-bf2d-202a0f0955b8",
+      "album_title": "Barbara Carroll Trio",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/10bf3833-f11f-497c-bf2d-202a0f0955b8",
+      "discovery": {
+        "release_group_mbid": "0f7e460c-5774-384f-adad-c146502b99d1",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "90297b65b045810870c50f61a8fdd1f2cec8a221fe35de80d3d6c481f9d97cb3",
+      "response_path": "releases/10bf3833-f11f-497c-bf2d-202a0f0955b8.json",
+      "musicbrainz_title": "Barbara Carroll Trio",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0f7e460c-5774-384f-adad-c146502b99d1",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "10c4888c-8b2f-4818-bb08-a41daa89479d",
       "album_title": "Point of Departure",
       "artist": "Andrew Hill",
@@ -2551,7 +2641,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "47c29dcb981700d524ecb7f0ccfab2c8fbc22ef60cfa7ea151d3b6b87f1c02ba",
       "response_path": "releases/13e214ba-ea32-4672-87e6-1e637db10b18.json",
       "musicbrainz_title": "Sings for Two in Love",
@@ -2610,7 +2700,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a585d19412ab64f4161eb765652f764d0686507c01455f24b7e7a9aa20444de1",
       "response_path": "releases/1401b28f-6a9b-4824-bb9e-1b3aa2029363.json",
       "musicbrainz_title": "Concert at the Palladium, Vol. 2",
@@ -3073,6 +3163,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "1a74ae61-1876-4d21-abad-ec0ae7479afd",
+      "album_title": "Jazz in Hollywood Series",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1a74ae61-1876-4d21-abad-ec0ae7479afd",
+      "discovery": {
+        "release_group_mbid": "9712151e-8dbe-458c-8342-212ab07656fe",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "07752f7d6e12ff8e888f4a0d27945e150c10a9c257dc9ddc1cef6fdfe2cdd84d",
+      "response_path": "releases/1a74ae61-1876-4d21-abad-ec0ae7479afd.json",
+      "musicbrainz_title": "Jazz in Hollywood Series",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9712151e-8dbe-458c-8342-212ab07656fe",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "1b62b054-0981-478c-9db8-32cd722ead87",
       "album_title": "Classics in Rhythm",
       "artist": "",
@@ -3510,7 +3630,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "deea160a308c73535ff9e2e92315624c7783aae51adb9dd419b6ae89d892ffb8",
       "response_path": "releases/1f741180-ff82-46f1-9214-6963ccc49206.json",
       "musicbrainz_title": "New Faces – New Sounds",
@@ -3883,6 +4003,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "237fb92c-55c1-417a-a31f-e62ed406eb48",
+      "album_title": "Sal Salvador Quintet",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/237fb92c-55c1-417a-a31f-e62ed406eb48",
+      "discovery": {
+        "release_group_mbid": "0aef3e3b-024f-4dee-89f1-0d12face4603",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "770d2861cf78ca10e34772cdbd64ad2cfd49e3c45430a711cc237a738249171f",
+      "response_path": "releases/237fb92c-55c1-417a-a31f-e62ed406eb48.json",
+      "musicbrainz_title": "Sal Salvador Quintet",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0aef3e3b-024f-4dee-89f1-0d12face4603",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "23e677b9-6a7a-4d1a-86bd-2722047de861",
       "album_title": "Drei vom Rhein",
       "artist": "",
@@ -4080,7 +4230,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "164b38c86c8fcf383caf6c1c298de5f9b2589290529a72b0f90c467fec4b2619",
       "response_path": "releases/24fb0c03-f683-4b3b-98b9-d6ef9e5bd423.json",
       "musicbrainz_title": "Moondog and His Friends",
@@ -6119,6 +6269,36 @@
       "expected_track_count": 13
     },
     {
+      "release_mbid": "381c8819-f4ca-4ec2-b659-5b84225abc21",
+      "album_title": "Milt Jackson Quintet",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/381c8819-f4ca-4ec2-b659-5b84225abc21",
+      "discovery": {
+        "release_group_mbid": "46c0a348-2c71-4b57-9977-1a6ed6517743",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "67a9325b9d8ef87e7fb8c07df0f0c9668e08c11191b7614016a32649cf563330",
+      "response_path": "releases/381c8819-f4ca-4ec2-b659-5b84225abc21.json",
+      "musicbrainz_title": "Milt Jackson Quintet",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "46c0a348-2c71-4b57-9977-1a6ed6517743",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
+    },
+    {
       "release_mbid": "385052e6-c0c8-4b9a-8010-8c54d9db9468",
       "album_title": "Perfume Set to Music",
       "artist": "",
@@ -6766,7 +6946,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "3fa13cb25398401eb20dcc26e4f8692926d144d05e965c35b6cad7b1d52f57e8",
       "response_path": "releases/3de90dc2-8c54-4109-b41f-8179cdedb3d3.json",
       "musicbrainz_title": "House of Sounds",
@@ -7172,6 +7352,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "4224f535-ec1f-48e1-beb1-eef6722e90ad",
+      "album_title": "Courts the Count",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4224f535-ec1f-48e1-beb1-eef6722e90ad",
+      "discovery": {
+        "release_group_mbid": "4974bc6c-cb8a-3ca6-8949-cdc41e1b583d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1daed0189f3d0334027eca5889d3ecd09b0e0c563d04153f40ee40560a5adea9",
+      "response_path": "releases/4224f535-ec1f-48e1-beb1-eef6722e90ad.json",
+      "musicbrainz_title": "Courts the Count",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4974bc6c-cb8a-3ca6-8949-cdc41e1b583d",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "424aa950-684b-466a-90b0-e135120fc28c",
       "album_title": "21st Century Drifting Episode",
       "artist": "",
@@ -7350,6 +7560,36 @@
       "media_count": 3,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "43bd8ae6-11c9-4170-bf7c-d8d2bfdd91ca",
+      "album_title": "Here Comes Frank Foster / George Wallington: Showcase",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/43bd8ae6-11c9-4170-bf7c-d8d2bfdd91ca",
+      "discovery": {
+        "release_group_mbid": "36c23a1d-7b1e-320c-8dfc-eef8f28053e4",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8863eb683b11de9f6d96d8e4daa25daf501153a199ab1cb0082db926c4742592",
+      "response_path": "releases/43bd8ae6-11c9-4170-bf7c-d8d2bfdd91ca.json",
+      "musicbrainz_title": "Here Comes Frank Foster / George Wallington: Showcase",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "36c23a1d-7b1e-320c-8dfc-eef8f28053e4",
+      "media_count": 1,
+      "observed_track_count": 17,
+      "expected_track_count": 17
     },
     {
       "release_mbid": "45991d67-eb99-4eb6-bd1b-940a0c49cb96",
@@ -8233,6 +8473,36 @@
       "media_count": 1,
       "observed_track_count": 2,
       "expected_track_count": 2
+    },
+    {
+      "release_mbid": "4eef1281-a2a8-4fc4-ada0-3e218c8f389c",
+      "album_title": "Modern Sounds: France",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4eef1281-a2a8-4fc4-ada0-3e218c8f389c",
+      "discovery": {
+        "release_group_mbid": "2a428ff0-5041-47b9-8441-3c2508ad23d5",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "47cf694d3357280481bab202bbef6f04691dc06997a03f7ecfdea6d917b391a3",
+      "response_path": "releases/4eef1281-a2a8-4fc4-ada0-3e218c8f389c.json",
+      "musicbrainz_title": "Modern Sounds: France",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2a428ff0-5041-47b9-8441-3c2508ad23d5",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "4efb0872-1bb1-375d-bae7-7a39f5f52018",
@@ -9192,6 +9462,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "582d901e-7d54-4efd-b638-6c3d8da31a93",
+      "album_title": "Pinky",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/582d901e-7d54-4efd-b638-6c3d8da31a93",
+      "discovery": {
+        "release_group_mbid": "fba80f1c-39fe-49d5-b4f2-0ccd41a97741",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d0aef6e7732e05edda2dad1ce029fa2cc71d7d3f41a20953c6648109718c1b26",
+      "response_path": "releases/582d901e-7d54-4efd-b638-6c3d8da31a93.json",
+      "musicbrainz_title": "Pinky +12",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "JP",
+      "release_group_mbid": "fba80f1c-39fe-49d5-b4f2-0ccd41a97741",
+      "media_count": 1,
+      "observed_track_count": 20,
+      "expected_track_count": 20
     },
     {
       "release_mbid": "58341157-80d0-494b-882d-216812bb2790",
@@ -10671,6 +10971,36 @@
       "expected_track_count": 4
     },
     {
+      "release_mbid": "6537200e-dc6f-4227-9d50-b3a1661e0105",
+      "album_title": "Chris Connor Sings Lullabys for Lovers",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/6537200e-dc6f-4227-9d50-b3a1661e0105",
+      "discovery": {
+        "release_group_mbid": "bacc5080-f10c-45db-be89-ad4f1cc1f21c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "07dc7f84ee2a4b96ba615f84c4a335cb86d910f5f4b00ba287fe2d5ac2b8d6cd",
+      "response_path": "releases/6537200e-dc6f-4227-9d50-b3a1661e0105.json",
+      "musicbrainz_title": "Chris Connor Sings Lullabys for Lovers",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "bacc5080-f10c-45db-be89-ad4f1cc1f21c",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "654121d3-43d2-480e-8291-49b13ddad7fe",
       "album_title": "Songs at Midnight",
       "artist": "",
@@ -11788,7 +12118,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "be8c9c8c7383f5a34d570b1648277ad01d8285b5eb9d934e08ae045025945a51",
       "response_path": "releases/6efa58cc-1597-4077-9b45-35eff8b5ebd0.json",
       "musicbrainz_title": "Sophisticated Swing",
@@ -11998,7 +12328,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0a3a2b2d5f8db8d702de3d2f2309476a75415b6003db6105604e8cfbaddd8360",
       "response_path": "releases/7013d0c6-7e6a-4cad-a3fc-6deb970c8a01.json",
       "musicbrainz_title": "Charles Aznavour chante Charles Aznavour",
@@ -12491,6 +12821,36 @@
       "expected_track_count": 16
     },
     {
+      "release_mbid": "74a96818-3f76-48d8-be35-fcccbb35f92e",
+      "album_title": "Dave Brubeck at Storyville",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/74a96818-3f76-48d8-be35-fcccbb35f92e",
+      "discovery": {
+        "release_group_mbid": "0b3fca7b-5149-3e37-a387-eece2b7426ce",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "99476b6cf720e7f33222e79fd530134fa116a66fafad89c69910265cb23cd603",
+      "response_path": "releases/74a96818-3f76-48d8-be35-fcccbb35f92e.json",
+      "musicbrainz_title": "Dave Brubeck at Storyville",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0b3fca7b-5149-3e37-a387-eece2b7426ce",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "74ce331c-41ff-4e2f-950f-bf18c49bfe00",
       "album_title": "Jazz Swings Motown",
       "artist": "",
@@ -12669,6 +13029,36 @@
       "media_count": 1,
       "observed_track_count": 13,
       "expected_track_count": 13
+    },
+    {
+      "release_mbid": "75ec5d25-08c3-4355-bb94-03fcf545f1f1",
+      "album_title": "The Tal Farlow Album",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/75ec5d25-08c3-4355-bb94-03fcf545f1f1",
+      "discovery": {
+        "release_group_mbid": "440a18e0-e247-4291-802e-b1959a6bd563",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9c65f32dd3a8daa0fcfbd276210bc881427621f60fe01a6b458a195f89c35b43",
+      "response_path": "releases/75ec5d25-08c3-4355-bb94-03fcf545f1f1.json",
+      "musicbrainz_title": "The Tal Farlow Album",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "440a18e0-e247-4291-802e-b1959a6bd563",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "760d9acb-9df3-4981-b994-08a7d771cb6e",
@@ -13051,7 +13441,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d0ac20719a6ff191af88cf992ddcf52290ca437e8690476b79774eea4be450f2",
       "response_path": "releases/7961fe90-9493-4ef7-aeca-c157a0c44dc6.json",
       "musicbrainz_title": "Louis Prima Plays for the People",
@@ -13815,7 +14205,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7b438e7a1cb410a8075d3d40200ca7756a865864cce83a3ad51c4b362ba4906f",
       "response_path": "releases/80e9dc0e-ead6-4069-8a58-7d817229b9a8.json",
       "musicbrainz_title": "Piano Reflections",
@@ -14955,7 +15345,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1bcd58f67b469552d1e88279e3a9252050e603c39263bf3066e29b880b122884",
       "response_path": "releases/8ced90c5-f067-494f-9219-62438e00f693.json",
       "musicbrainz_title": "Le Bing - Song Hits of Paris",
@@ -15116,6 +15506,36 @@
       "media_count": 1,
       "observed_track_count": 13,
       "expected_track_count": 13
+    },
+    {
+      "release_mbid": "8e613ed7-462e-4db8-9763-ad666c68c47e",
+      "album_title": "Tal Farlow Quartet",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8e613ed7-462e-4db8-9763-ad666c68c47e",
+      "discovery": {
+        "release_group_mbid": "34976792-cef9-4d51-a2e9-f80c871dc4ad",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9a26a83c12cd018a79529e389c3e4f7ea376958754404ae4765cb85e8b350967",
+      "response_path": "releases/8e613ed7-462e-4db8-9763-ad666c68c47e.json",
+      "musicbrainz_title": "Tal Farlow Quartet",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "34976792-cef9-4d51-a2e9-f80c871dc4ad",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "8e8c7f99-5a14-48ed-8d9f-bbc8e65f06ec",
@@ -16136,7 +16556,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "81093125bfc87ce5d3dd11495cffb66beafa12ed0f58bc11a79dc42604596a10",
       "response_path": "releases/9884d08e-4bd9-4118-bda6-cce82d7f7b70.json",
       "musicbrainz_title": "RCA Victor Presents Eartha Kitt",
@@ -16978,7 +17398,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "869f3c30b439f17bb7cf1da4d335702011e4741dd5c5c225cc3228e728d193d1",
       "response_path": "releases/9e8b81ac-b7e4-4f85-bdb5-8344045476e0.json",
       "musicbrainz_title": "New Star on the Horizon",
@@ -17049,6 +17469,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "a0483664-30ff-4f94-87a1-ed4ef3187786",
+      "album_title": "Miles Davis All Star Sextet",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a0483664-30ff-4f94-87a1-ed4ef3187786",
+      "discovery": {
+        "release_group_mbid": "00bea652-1302-44a6-83a0-d9981d7e0ba1",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2acd7cd440eaedbaa133fd6e85f82bf3af26a6473e2b47ca1139aff8da98bd2c",
+      "response_path": "releases/a0483664-30ff-4f94-87a1-ed4ef3187786.json",
+      "musicbrainz_title": "Miles Davis All Star Sextet",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "00bea652-1302-44a6-83a0-d9981d7e0ba1",
+      "media_count": 1,
+      "observed_track_count": 2,
+      "expected_track_count": 2
     },
     {
       "release_mbid": "a07da566-445c-4b5f-ac43-871f1b5864de",
@@ -17472,6 +17922,36 @@
       "expected_track_count": 35
     },
     {
+      "release_mbid": "a453bff0-edb4-4f83-bbd8-034f5f7cd294",
+      "album_title": "Jazz At Storyville Volume 3",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a453bff0-edb4-4f83-bbd8-034f5f7cd294",
+      "discovery": {
+        "release_group_mbid": "0884a8c8-9eaa-4070-9434-f87b6c61e7f2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "88bf07ba72cbeddfd1330ba95cbbad36dde672ff0da997250919760b5108e578",
+      "response_path": "releases/a453bff0-edb4-4f83-bbd8-034f5f7cd294.json",
+      "musicbrainz_title": "Jazz At Storyville Volume 3",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0884a8c8-9eaa-4070-9434-f87b6c61e7f2",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
+    },
+    {
       "release_mbid": "a480e3f2-5732-4167-85e7-9c1679e0b0ff",
       "album_title": "So Many Ways",
       "artist": "",
@@ -17740,6 +18220,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "a7a61d82-c2ac-4efa-a0f1-9891e3a947d1",
+      "album_title": "In a Mellow Mood",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a7a61d82-c2ac-4efa-a0f1-9891e3a947d1",
+      "discovery": {
+        "release_group_mbid": "5fab15bc-0028-4087-87f8-aba7b09d32a6",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d947f52d7aa5de9c5692aab3dd7fc0112ae65bfdc5b629cfdf0238078897e2b8",
+      "response_path": "releases/a7a61d82-c2ac-4efa-a0f1-9891e3a947d1.json",
+      "musicbrainz_title": "In a Mellow Mood",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "5fab15bc-0028-4087-87f8-aba7b09d32a6",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "a7e074db-d7c7-4144-83b2-7d33f1003216",
@@ -18883,6 +19393,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "b2cab1d5-d8a8-4c2e-8690-5904f7f017bb",
+      "album_title": "Clifford Brown All Stars",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b2cab1d5-d8a8-4c2e-8690-5904f7f017bb",
+      "discovery": {
+        "release_group_mbid": "38e7c0c6-db3d-4104-aa92-500184163cf2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "79fba0296db4c2de0fb0856ff2a38359f0a881cf7cdc696af7b93e438a199d3b",
+      "response_path": "releases/b2cab1d5-d8a8-4c2e-8690-5904f7f017bb.json",
+      "musicbrainz_title": "Clifford Brown All Stars",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "38e7c0c6-db3d-4104-aa92-500184163cf2",
+      "media_count": 1,
+      "observed_track_count": 2,
+      "expected_track_count": 2
+    },
+    {
       "release_mbid": "b3110693-65bb-4657-be23-7919fa6f3e46",
       "album_title": "Penthouse Serenade",
       "artist": "",
@@ -18930,7 +19470,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9fe8c8eb5fa2e686e99968a04fba150925f5ed6e37d40b97c8d315c7fa1b4776",
       "response_path": "releases/b3371ff3-47f0-48db-9952-b426e9568fba.json",
       "musicbrainz_title": "The Hit Makers!",
@@ -19663,6 +20203,36 @@
       "expected_track_count": 2
     },
     {
+      "release_mbid": "b791bb81-bccf-42fb-97a0-179dc3a95d70",
+      "album_title": "Gene Norman Presents the Gerry Mulligan Quartet",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b791bb81-bccf-42fb-97a0-179dc3a95d70",
+      "discovery": {
+        "release_group_mbid": "81ce6aa4-c415-4c61-9004-bc1279bb38fb",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b80e6a0dffa9884023de28faba62dc32a99c93e4a11255a02165f925bfe78b6f",
+      "response_path": "releases/b791bb81-bccf-42fb-97a0-179dc3a95d70.json",
+      "musicbrainz_title": "Gene Norman Presents the Gerry Mulligan Quartet",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "81ce6aa4-c415-4c61-9004-bc1279bb38fb",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "b7b33452-e8f7-40cf-b29d-e1d3366fca6e",
       "album_title": "Monk's Music",
       "artist": "Thelonious Monk Septet",
@@ -19984,7 +20554,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d312866d29205a1540da4d431c3bf3af6b563f484562739ddb7a5ce6204b6ad7",
       "response_path": "releases/b964048e-9e97-430b-84ac-bc486dc316b5.json",
       "musicbrainz_title": "Ellington Uptown",
@@ -20387,6 +20957,36 @@
       "expected_track_count": 5
     },
     {
+      "release_mbid": "bbe461cb-abaf-4f26-8973-f2bc4e43493c",
+      "album_title": "The Young at Bop",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/bbe461cb-abaf-4f26-8973-f2bc4e43493c",
+      "discovery": {
+        "release_group_mbid": "46772cb0-6432-385a-81c6-fc161550610f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3f151dd4ae774ded0f44b5f9e87d211a682c40225f18227f66d488a8adde5ff8",
+      "response_path": "releases/bbe461cb-abaf-4f26-8973-f2bc4e43493c.json",
+      "musicbrainz_title": "The Young at Bop",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "46772cb0-6432-385a-81c6-fc161550610f",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "bc0c227f-2750-4f81-8830-b81ff0f435da",
       "album_title": "Bird & Pres at JAPT",
       "artist": "",
@@ -20494,7 +21094,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "384bf3054e998fcff625ee68edb7670e468bb2bd252a71f185b6669b6e93532c",
       "response_path": "releases/bd6daa1c-03b8-4549-b442-7ac019af6eb6.json",
       "musicbrainz_title": "Music of Irving Berlin",
@@ -21667,7 +22267,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "af07e87d21265d89a38e1308f25def72dbdb1c38b076d28150fc80348a0fa97b",
       "response_path": "releases/c975a23e-7f66-4e7d-8089-8f89a4bc086a.json",
       "musicbrainz_title": "Get Happy (Remasters)",
@@ -21858,6 +22458,36 @@
       "media_count": 1,
       "observed_track_count": 7,
       "expected_track_count": 7
+    },
+    {
+      "release_mbid": "caaace13-6f2d-4d25-848c-8853927b7bfd",
+      "album_title": "Barney Kessel",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/caaace13-6f2d-4d25-848c-8853927b7bfd",
+      "discovery": {
+        "release_group_mbid": "55922558-47c1-4c85-8fe8-b2665d3a0e9b",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a8643d07d3add3369d5487db04976c7d69cb2afba9826b69dad361b1457704f8",
+      "response_path": "releases/caaace13-6f2d-4d25-848c-8853927b7bfd.json",
+      "musicbrainz_title": "Barney Kessel",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "55922558-47c1-4c85-8fe8-b2665d3a0e9b",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "cad25109-932d-4449-83fd-0d58d561f8e4",
@@ -22285,6 +22915,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "cd669e6a-304f-4317-899e-4b806cf5211a",
+      "album_title": "Plays A Dance Concert",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/cd669e6a-304f-4317-899e-4b806cf5211a",
+      "discovery": {
+        "release_group_mbid": "53aa2747-cb6c-45f5-be8f-e8a404d8ce33",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "43f210105b1fb543867ff584259f1a177cbd4ea0f6a0ccf0cfc960c2b8d77046",
+      "response_path": "releases/cd669e6a-304f-4317-899e-4b806cf5211a.json",
+      "musicbrainz_title": "Plays A Dance Concert",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "53aa2747-cb6c-45f5-be8f-e8a404d8ce33",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "cdc9a87c-89b4-4d25-a2b4-43ab34efa6a8",
@@ -23536,7 +24196,7 @@
         "discovered_at": "2026-12-26T00:35:39.182149+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "69742fab5b0b7a6d68323c7c35e1e7307e6309e4670346affed091d3d9aff92b",
       "response_path": "releases/df3f3a65-f352-4da0-9b3d-1e03fa1df34f.json",
       "musicbrainz_title": "Thelonious",
@@ -24605,6 +25265,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "e81f6c36-d3c0-4091-bc7d-ce288735432a",
+      "album_title": "Stan Levey Plays The Compositions Of Holman, Cooper and Giuffre",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e81f6c36-d3c0-4091-bc7d-ce288735432a",
+      "discovery": {
+        "release_group_mbid": "367fdf3c-5666-4f4c-be29-d507a09e847a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c99c3c57703293e9f4528249b6a52ce28c4a2c4560d0f1c9cd71d2d013a1e178",
+      "response_path": "releases/e81f6c36-d3c0-4091-bc7d-ce288735432a.json",
+      "musicbrainz_title": "Stan Levey Plays The Compositions Of Holman, Cooper and Giuffre",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "367fdf3c-5666-4f4c-be29-d507a09e847a",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "e8250b82-6e4a-4d49-b7ee-2e33dd17723f",
       "album_title": "Blues in the Night - The Melodies of Harold Arlen",
       "artist": "",
@@ -24996,6 +25686,36 @@
       "expected_track_count": 5
     },
     {
+      "release_mbid": "edc1bc35-98ec-4519-9e22-cae7850aad85",
+      "album_title": "Jazz Studio Two",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/edc1bc35-98ec-4519-9e22-cae7850aad85",
+      "discovery": {
+        "release_group_mbid": "f6f51601-dc01-404c-8106-bbfc0c0a4246",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "35f3eab1b8bb1b5cec20c779fd1046721c362bd6f232621a94fe8273249b5a89",
+      "response_path": "releases/edc1bc35-98ec-4519-9e22-cae7850aad85.json",
+      "musicbrainz_title": "Jazz Studio Two",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "f6f51601-dc01-404c-8106-bbfc0c0a4246",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "edf787b8-82dc-4e45-a413-ce63efb09bbb",
       "album_title": "Intimacy",
       "artist": "",
@@ -25111,6 +25831,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "cd29defe-a6e9-44af-8e27-05c3ac7b22bb",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "ee9011b9-a8d7-4ede-9b41-9110dfa43e2b",
+      "album_title": "Split Kick",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ee9011b9-a8d7-4ede-9b41-9110dfa43e2b",
+      "discovery": {
+        "release_group_mbid": "492ffa75-8d67-48ff-8805-306a96ca1e0b",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T00:41:55.022476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "82d50a8f02a498bd543ad95ae5752bf68a49fae195b133985e74f5d783e3e93e",
+      "response_path": "releases/ee9011b9-a8d7-4ede-9b41-9110dfa43e2b.json",
+      "musicbrainz_title": "Split Kick",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "492ffa75-8d67-48ff-8805-306a96ca1e0b",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
