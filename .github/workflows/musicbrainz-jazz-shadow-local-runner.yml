@@ -16,9 +16,12 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: [self-hosted, musicbrainz-shadow]
     timeout-minutes: 360
-    env:
-      MUSICBRAINZ_SHADOW_ROOT: ${{ runner.workspace }}/_musicbrainz_shadow/data/raw/musicbrainz
     steps:
+      - name: Set isolated shadow root on the runner work volume
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "MUSICBRAINZ_SHADOW_ROOT=$RUNNER_WORKSPACE/_musicbrainz_shadow/data/raw/musicbrainz" >> "$GITHUB_ENV"
       - name: Check out trusted main branch
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
