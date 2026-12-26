@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T16:40:49.969030+00:00",
+  "fetched_at": "2026-12-26T16:47:55.982431+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 2616,
-  "fetched_count": 0,
+  "seed_release_count": 2638,
+  "fetched_count": 22,
   "reused_count": 2616,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 2616,
+  "release_count": 2638,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -2526,6 +2526,36 @@
       "media_count": 4,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "0803e10f-bf42-43b8-be0f-734367acaee5",
+      "album_title": "Forbidden Island",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0803e10f-bf42-43b8-be0f-734367acaee5",
+      "discovery": {
+        "release_group_mbid": "8e28d611-0acc-43de-b28b-08ccfb63c1f5",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1c413ef1dd4481dd3b78991a84eaf43ea86aa5097e176d49803a904a72473b95",
+      "response_path": "releases/0803e10f-bf42-43b8-be0f-734367acaee5.json",
+      "musicbrainz_title": "Forbidden Island",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "8e28d611-0acc-43de-b28b-08ccfb63c1f5",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "0803f557-3dfa-4f5d-a548-72cfdb4f8198",
@@ -11833,6 +11863,36 @@
       "expected_track_count": 4
     },
     {
+      "release_mbid": "242320d3-0186-4cff-bfd4-cf7e9ec655b1",
+      "album_title": "Music for Nervous People",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/242320d3-0186-4cff-bfd4-cf7e9ec655b1",
+      "discovery": {
+        "release_group_mbid": "2348cb4e-a323-4919-9fd5-bb8218c0edad",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "55bdc44fb647d29bc6d99a02a01a696307d31779e18bc61b2da2649a3b855a43",
+      "response_path": "releases/242320d3-0186-4cff-bfd4-cf7e9ec655b1.json",
+      "musicbrainz_title": "Music For Nervous People",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2348cb4e-a323-4919-9fd5-bb8218c0edad",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "24360af8-47c3-4191-ab71-ef9375cba393",
       "album_title": "The Captain's Journey",
       "artist": "",
@@ -12640,6 +12700,36 @@
       "media_count": 1,
       "observed_track_count": 4,
       "expected_track_count": 4
+    },
+    {
+      "release_mbid": "2688ea7f-c691-486d-847e-4a30aa85151d",
+      "album_title": "Norrie Paramor's Moods",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2688ea7f-c691-486d-847e-4a30aa85151d",
+      "discovery": {
+        "release_group_mbid": "cf256804-d9bb-4dad-af4a-bd41e01a5daa",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b99fd5cab1ff7b26c9b1367300ac3985690b33d83ddb73b0cf29c9d27c6f9da2",
+      "response_path": "releases/2688ea7f-c691-486d-847e-4a30aa85151d.json",
+      "musicbrainz_title": "Norrie Paramor's Moods",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "cf256804-d9bb-4dad-af4a-bd41e01a5daa",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "268d57d5-c006-4bca-b184-b4884b9fce34",
@@ -14360,6 +14450,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "2b40dea2-2032-4069-956b-e63b6b88694a",
+      "album_title": "Yes Indeed!",
+      "artist": "",
+      "seed_release_year": "1958-10",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2b40dea2-2032-4069-956b-e63b6b88694a",
+      "discovery": {
+        "release_group_mbid": "0cada89a-2d97-383a-9515-e1277d0ba9ac",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "92dae684097446a8f8cf503c67f920b44a48eb477569bb8bef7ed8793a8da8df",
+      "response_path": "releases/2b40dea2-2032-4069-956b-e63b6b88694a.json",
+      "musicbrainz_title": "Yes Indeed!",
+      "musicbrainz_date": "1958-10",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0cada89a-2d97-383a-9515-e1277d0ba9ac",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
+    },
+    {
       "release_mbid": "2b4fe32f-d14e-419e-96e4-569660dc7d07",
       "album_title": "Legend of the Sun Virgin",
       "artist": "",
@@ -15018,6 +15138,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "2d095feb-5016-4757-b969-29f02f978674",
+      "album_title": "Newport 1958",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2d095feb-5016-4757-b969-29f02f978674",
+      "discovery": {
+        "release_group_mbid": "31e63a00-c372-44d2-b04c-387ae34d65b6",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "abdace380603158f3bdf6af0cc39d71c8f11466a8eae5fa3f4f9f0c27484f83c",
+      "response_path": "releases/2d095feb-5016-4757-b969-29f02f978674.json",
+      "musicbrainz_title": "Newport 1958",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "31e63a00-c372-44d2-b04c-387ae34d65b6",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "2d23fa8e-9643-4e06-8547-72a0dc46b798",
@@ -17999,6 +18149,36 @@
       "expected_track_count": 14
     },
     {
+      "release_mbid": "38d8093a-dd08-44e9-9b03-35123f4f1d66",
+      "album_title": "Soft Swingin’ Jazz",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/38d8093a-dd08-44e9-9b03-35123f4f1d66",
+      "discovery": {
+        "release_group_mbid": "85992bef-c0de-40ce-9d2f-9ae4b21c63ea",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "921a17dd76c11dc1463b058536a8df181e1f4040d7cb0fc2e89a9b23d3d0b164",
+      "response_path": "releases/38d8093a-dd08-44e9-9b03-35123f4f1d66.json",
+      "musicbrainz_title": "Soft Swingin’ Jazz",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "85992bef-c0de-40ce-9d2f-9ae4b21c63ea",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "38e1ff8f-ef6e-4144-a215-0a2dfb361708",
       "album_title": "Count Basie Sextet",
       "artist": "",
@@ -19049,6 +19229,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "3bdbf481-5235-4e1f-971e-b8f942768d1c",
+      "album_title": "Surprise partie... Trompette Vol.2 / Buenas noches mi amor",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3bdbf481-5235-4e1f-971e-b8f942768d1c",
+      "discovery": {
+        "release_group_mbid": "e925051e-1b4a-4af2-be88-b1d0e21de386",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "24bed8540b5d9e340644a67b4816f3e7e12427e43e5c8d936ea05fb972642f3e",
+      "response_path": "releases/3bdbf481-5235-4e1f-971e-b8f942768d1c.json",
+      "musicbrainz_title": "Surprise partie... Trompette Vol.2 / Buenas noches mi amor",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "e925051e-1b4a-4af2-be88-b1d0e21de386",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "3be26c41-f599-4e2e-b46e-9c71179b5162",
       "album_title": "In Full Cry",
       "artist": "",
@@ -19619,6 +19829,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "3da75495-57d2-4f05-857d-b4371a9d663e",
+      "album_title": "Champagne Dancing Party",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3da75495-57d2-4f05-857d-b4371a9d663e",
+      "discovery": {
+        "release_group_mbid": "85e023df-642f-4ea6-8482-0e6b39766548",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "069a75c4a081ea1678ffc855515429e29f20a24a8d273a16011fd804db12defe",
+      "response_path": "releases/3da75495-57d2-4f05-857d-b4371a9d663e.json",
+      "musicbrainz_title": "Champagne Dancing Party",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "85e023df-642f-4ea6-8482-0e6b39766548",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "3dbae0ac-c63b-4d5f-bf08-1514554683b2",
       "album_title": "Sophisticated Swing",
       "artist": "",
@@ -19794,6 +20034,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "671831ac-c50f-4947-8dd6-1090486c5af8",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "3e462e12-33aa-480c-a345-bf79fd336d9b",
+      "album_title": "Swinging Latin Nights",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3e462e12-33aa-480c-a345-bf79fd336d9b",
+      "discovery": {
+        "release_group_mbid": "50aa37e9-b923-4e2d-afbd-3057c579bf7b",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a9cd4e0318197aa21f00264945386ffaa13c503054d6806d747c987932f6cab0",
+      "response_path": "releases/3e462e12-33aa-480c-a345-bf79fd336d9b.json",
+      "musicbrainz_title": "Swinging Latin Nights",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "50aa37e9-b923-4e2d-afbd-3057c579bf7b",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
@@ -30194,6 +30464,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "619bbb11-14ff-466d-8be0-fa6d6552ab02",
+      "album_title": "The Naked City",
+      "artist": "",
+      "seed_release_year": "1958-10",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/619bbb11-14ff-466d-8be0-fa6d6552ab02",
+      "discovery": {
+        "release_group_mbid": "5dbb6c20-3cc1-4203-93c1-7ad3255e80d1",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7c02e98b9b62ea187c958176d0d41e4b7d3b1c3e4e0ef43d0a97a40fcf8ad04e",
+      "response_path": "releases/619bbb11-14ff-466d-8be0-fa6d6552ab02.json",
+      "musicbrainz_title": "The Naked City",
+      "musicbrainz_date": "1958-10",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "5dbb6c20-3cc1-4203-93c1-7ad3255e80d1",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "61bdb4a2-82d0-41cc-ad98-698ccf9dc5d3",
       "album_title": "The Music of Victor Herbert",
       "artist": "",
@@ -36491,6 +36791,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "75d0d063-dd3b-47d9-bace-c2db530c627a",
+      "album_title": "Love Is a Kick",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/75d0d063-dd3b-47d9-bace-c2db530c627a",
+      "discovery": {
+        "release_group_mbid": "943f4c2f-1635-45c6-8496-76f8ee4e7f29",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2a64c20027991de2c4f25047e85fed595ce9abc08a2e2d631f11721c4a956a45",
+      "response_path": "releases/75d0d063-dd3b-47d9-bace-c2db530c627a.json",
+      "musicbrainz_title": "Love Is a Kick",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "943f4c2f-1635-45c6-8496-76f8ee4e7f29",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "75ec5d25-08c3-4355-bb94-03fcf545f1f1",
       "album_title": "The Tal Farlow Album",
       "artist": "",
@@ -37092,6 +37422,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "77730c03-b001-4790-bae9-1e95ea7f6261",
+      "album_title": "A Musical Trip to Latin America With Lawrence Welk",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/77730c03-b001-4790-bae9-1e95ea7f6261",
+      "discovery": {
+        "release_group_mbid": "2156bc10-e85c-4287-a0b5-3c562e4c5d8b",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6be5d766bddbbc5ea2ab1278e173369174ee1494d5c923d0dd0a67be1df6dd21",
+      "response_path": "releases/77730c03-b001-4790-bae9-1e95ea7f6261.json",
+      "musicbrainz_title": "A Musical Trip to Latin America With Lawrence Welk",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2156bc10-e85c-4287-a0b5-3c562e4c5d8b",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "77834fc5-9478-483e-a5fe-5a5a2a11ce2a",
@@ -38728,6 +39088,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "7cdf4bc6-de40-4fe3-b238-b9287d534c75",
+      "album_title": "Love Nest",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7cdf4bc6-de40-4fe3-b238-b9287d534c75",
+      "discovery": {
+        "release_group_mbid": "4fd4b3b9-d831-411c-a665-23e9477a2243",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "05c93c48fd5a5438dada545963d20e7cf57c0bcdd536959bed09ffe77c0735a9",
+      "response_path": "releases/7cdf4bc6-de40-4fe3-b238-b9287d534c75.json",
+      "musicbrainz_title": "Love Nest",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "4fd4b3b9-d831-411c-a665-23e9477a2243",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "7d082ba7-6a5b-47a0-a765-e6ef36def9b1",
       "album_title": "At The Crescendo Vol. 1",
       "artist": "",
@@ -40136,6 +40526,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "81f5b2a3-3efa-4018-a137-80f2049b788b",
+      "album_title": "Summer",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/81f5b2a3-3efa-4018-a137-80f2049b788b",
+      "discovery": {
+        "release_group_mbid": "43c86e42-5573-4802-acc0-e6fbcfbca258",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c07b7c4dbc4ade9cc8d8b6b88f764ea7d9137fafe75ca68187c8613e2633a6ba",
+      "response_path": "releases/81f5b2a3-3efa-4018-a137-80f2049b788b.json",
+      "musicbrainz_title": "Summer",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "43c86e42-5573-4802-acc0-e6fbcfbca258",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "81fe89b3-6bba-423e-bf8f-9e4497b5739f",
@@ -42716,6 +43136,36 @@
       "media_count": 1,
       "observed_track_count": 4,
       "expected_track_count": 4
+    },
+    {
+      "release_mbid": "8a36055b-9143-40e6-9e42-b3db9ae120ef",
+      "album_title": "Little Jimmy Rushing and the Big Brass",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8a36055b-9143-40e6-9e42-b3db9ae120ef",
+      "discovery": {
+        "release_group_mbid": "189d2cd2-79b0-48d0-a7d2-4c245681ed08",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c1317f74d87b47643c66fb7b5521f3025cf29f9681ffab1f83eb4c432db63afd",
+      "response_path": "releases/8a36055b-9143-40e6-9e42-b3db9ae120ef.json",
+      "musicbrainz_title": "Little Jimmy Rushing and the Big Brass",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "189d2cd2-79b0-48d0-a7d2-4c245681ed08",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "8a76c21b-318e-4220-bf4e-6def88c30317",
@@ -53467,6 +53917,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "accb8165-185b-478c-a819-0dca5a828942",
+      "album_title": "Claude Nougaro",
+      "artist": "",
+      "seed_release_year": "1958-10",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/accb8165-185b-478c-a819-0dca5a828942",
+      "discovery": {
+        "release_group_mbid": "55094363-8952-47b2-9b1c-063a38daf172",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9ac000f39ff1ffe155b7d054aa788bd321a7ae0711de1575b17ca90f2a5b1618",
+      "response_path": "releases/accb8165-185b-478c-a819-0dca5a828942.json",
+      "musicbrainz_title": "Claude Nougaro",
+      "musicbrainz_date": "1958-10",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "55094363-8952-47b2-9b1c-063a38daf172",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "acea59bc-7fad-4189-ac82-f6b8c8140001",
       "album_title": "Mambo Moves Garner",
       "artist": "",
@@ -54155,6 +54635,36 @@
       "media_count": 5,
       "observed_track_count": 60,
       "expected_track_count": 60
+    },
+    {
+      "release_mbid": "afe9faa1-2f8c-434f-991d-7c4484d84ecd",
+      "album_title": "On a Rainy Afternoon",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/afe9faa1-2f8c-434f-991d-7c4484d84ecd",
+      "discovery": {
+        "release_group_mbid": "7f6ae40b-6210-4555-8885-14da5eacd9e7",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "622be8c7e7b6d87fc358491e51b07e8dcc45309bdbd7782ab4449d241a8c5c1b",
+      "response_path": "releases/afe9faa1-2f8c-434f-991d-7c4484d84ecd.json",
+      "musicbrainz_title": "On a Rainy Afternoon",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "7f6ae40b-6210-4555-8885-14da5eacd9e7",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "aff74ba8-4163-4072-88b5-b3c4196723ac",
@@ -54881,6 +55391,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "b137a5fb-1625-482a-84da-906aa5d6c2d8",
+      "album_title": "Belafonte Sings the Blues",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b137a5fb-1625-482a-84da-906aa5d6c2d8",
+      "discovery": {
+        "release_group_mbid": "1063c8f8-37d8-392c-8911-9bec6a3f6c6d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "56e919633c944197b6fe1b4104b8749134dd27b82c64f418e9b75b4775640c91",
+      "response_path": "releases/b137a5fb-1625-482a-84da-906aa5d6c2d8.json",
+      "musicbrainz_title": "Belafonte Sings the Blues",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1063c8f8-37d8-392c-8911-9bec6a3f6c6d",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
     },
     {
       "release_mbid": "b163eeb6-2eae-4fef-932b-d0eda8d728af",
@@ -58667,6 +59207,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "bb57d7bc-e0bb-49f5-adb2-9dfc926b038c",
+      "album_title": "Harmonicats",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/bb57d7bc-e0bb-49f5-adb2-9dfc926b038c",
+      "discovery": {
+        "release_group_mbid": "7086b62c-0817-424d-bd64-794a9e913632",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3832eeb4f227de2686d7222bdb850e3fd4730eff0be94b3600afa33293a22e3d",
+      "response_path": "releases/bb57d7bc-e0bb-49f5-adb2-9dfc926b038c.json",
+      "musicbrainz_title": "Harmonicats",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "7086b62c-0817-424d-bd64-794a9e913632",
+      "media_count": 1,
+      "observed_track_count": 13,
+      "expected_track_count": 13
+    },
+    {
       "release_mbid": "bb8c650a-b9df-4dac-8f91-346767f9fb8b",
       "album_title": "Barrelhouse, Boogie and the Blues",
       "artist": "",
@@ -60915,6 +61485,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "c006361f-3757-417f-97ff-b7d2e49d3d2c",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "c2d417c5-d032-478c-a62e-e5463b0be668",
+      "album_title": "Better Layton Than Ever",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c2d417c5-d032-478c-a62e-e5463b0be668",
+      "discovery": {
+        "release_group_mbid": "b548d2a1-c183-432b-99b1-fb022638367d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "47d7366eb6d118d2c4c379a2669abf9674a15213ce37cc21104c6237e5b0da4d",
+      "response_path": "releases/c2d417c5-d032-478c-a62e-e5463b0be668.json",
+      "musicbrainz_title": "Better Layton Than Ever",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "b548d2a1-c183-432b-99b1-fb022638367d",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
@@ -66209,6 +66809,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "d4cd98f5-63f0-4e78-82f5-be6f9cc5cd0f",
+      "album_title": "I Wish You Love",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d4cd98f5-63f0-4e78-82f5-be6f9cc5cd0f",
+      "discovery": {
+        "release_group_mbid": "72c07c0d-7399-4159-a05c-f8bfa2c56b60",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "bd2f3e7a6c96e1074539f5bad086aea2ee2f637098ddef62554e382b75c94642",
+      "response_path": "releases/d4cd98f5-63f0-4e78-82f5-be6f9cc5cd0f.json",
+      "musicbrainz_title": "I Wish You Love",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "CA",
+      "release_group_mbid": "72c07c0d-7399-4159-a05c-f8bfa2c56b60",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "d4ce8123-a390-4182-aead-43a7b671d3d7",
       "album_title": "A",
       "artist": "",
@@ -68937,6 +69567,36 @@
       "media_count": 1,
       "observed_track_count": 16,
       "expected_track_count": 16
+    },
+    {
+      "release_mbid": "debe944a-5321-449c-aee2-b7d246762b12",
+      "album_title": "In Hi-Fi / Play for Dancing",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/debe944a-5321-449c-aee2-b7d246762b12",
+      "discovery": {
+        "release_group_mbid": "eea9e10c-ff05-4a12-8947-d732eb8b19d2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:45:59.470373+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "619e03ca4863437b22d25efc9da680e87f705fd94ce4680063a93516f62f37a4",
+      "response_path": "releases/debe944a-5321-449c-aee2-b7d246762b12.json",
+      "musicbrainz_title": "In Hi-Fi / Play for Dancing",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "eea9e10c-ff05-4a12-8947-d732eb8b19d2",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "df1ad050-46ff-4422-9f38-5704f9a2d68d",
