@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T01:05:05.563699+00:00",
+  "fetched_at": "2026-12-26T01:12:16.868648+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 985,
-  "fetched_count": 22,
-  "reused_count": 963,
+  "seed_release_count": 1010,
+  "fetched_count": 25,
+  "reused_count": 985,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 985,
+  "release_count": 1010,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -755,6 +755,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "06863876-853a-42c4-8a0b-f3abe05b3d03",
+      "album_title": "When the Saints Go Marching In",
+      "artist": "",
+      "seed_release_year": "1954-05-15",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/06863876-853a-42c4-8a0b-f3abe05b3d03",
+      "discovery": {
+        "release_group_mbid": "3871a67c-2799-4ff0-bdb7-74a87d4c1172",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "08be932c816cce0640e03f3863238f838fe502ba0a4fdf2f42c6b6287f237de7",
+      "response_path": "releases/06863876-853a-42c4-8a0b-f3abe05b3d03.json",
+      "musicbrainz_title": "When the Saints Go Marching In",
+      "musicbrainz_date": "1954-05-15",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "3871a67c-2799-4ff0-bdb7-74a87d4c1172",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "06962503-6b01-43bd-97cd-6a045972e846",
@@ -2307,7 +2337,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "bb741548d8274352e61661d169a6e21fcec935fb831d22d8a9bc9714ebea593d",
       "response_path": "releases/101a9815-a377-405a-9ee5-cd7d2ee3b28c.json",
       "musicbrainz_title": "Barney Kessel, Volume 2",
@@ -2624,6 +2654,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "1317df5b-0c3a-411e-bca0-31586bb1f772",
+      "album_title": "Music of Jerome Kern",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1317df5b-0c3a-411e-bca0-31586bb1f772",
+      "discovery": {
+        "release_group_mbid": "50ebd0ef-890c-4034-8d44-8893e819ff79",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8f30a62270345e4c356354d963efc4120d2135270e202ac33f28dd3b2c944173",
+      "response_path": "releases/1317df5b-0c3a-411e-bca0-31586bb1f772.json",
+      "musicbrainz_title": "Music of Jerome Kern",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "50ebd0ef-890c-4034-8d44-8893e819ff79",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
+    },
+    {
       "release_mbid": "1339ce92-0da3-424e-9380-6b311a4e5502",
       "album_title": "Wayne King Waltzes, Volume 2",
       "artist": "",
@@ -2910,7 +2970,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a988e731e594caad1a52ebdef76b18f45fa08433a2a88be0ffe567d06ca21eae",
       "response_path": "releases/144d47f5-340e-4376-b6e4-a54ed8423547.json",
       "musicbrainz_title": "Introducing Phil Woods And John Wilson",
@@ -3281,6 +3341,36 @@
       "media_count": 3,
       "observed_track_count": 26,
       "expected_track_count": 26
+    },
+    {
+      "release_mbid": "198b1626-7da9-4218-ad42-cc4017dbb56f",
+      "album_title": "Lester Young with The Oscar Peterson Trio #1",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/198b1626-7da9-4218-ad42-cc4017dbb56f",
+      "discovery": {
+        "release_group_mbid": "2e1af5ad-578d-3d2d-84bb-fb0790d74afd",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4eb540c667c71e12aac8e3eeaf96cc8545b5e237b05c238a563c583bc0bd9732",
+      "response_path": "releases/198b1626-7da9-4218-ad42-cc4017dbb56f.json",
+      "musicbrainz_title": "Lester Young with The Oscar Peterson Trio #1",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2e1af5ad-578d-3d2d-84bb-fb0790d74afd",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
     },
     {
       "release_mbid": "1a225bd5-ce16-4c1c-9ca5-3213fc85c3c2",
@@ -4020,7 +4110,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "349ece42219bf8e22cef0a572aed5921d54d0bf0b477e909253d6919567493e0",
       "response_path": "releases/2057691c-3e4e-45d9-b09f-93dbbcc2662b.json",
       "musicbrainz_title": "Jazz Studio 1",
@@ -4837,6 +4927,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "322f18bb-5491-38e9-9044-c0a468651eec",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
+    },
+    {
+      "release_mbid": "26a45108-6eaa-4a51-91c8-5db5b8465940",
+      "album_title": "Lester Young with the Oscar Peterson Trio #2",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/26a45108-6eaa-4a51-91c8-5db5b8465940",
+      "discovery": {
+        "release_group_mbid": "020bbca5-13e6-4620-8e60-57e3ad65d58c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "41be1094b9c54c06a9d4b4b4ff7e4e622687a789d427f59ae77fa0ed8cad1708",
+      "response_path": "releases/26a45108-6eaa-4a51-91c8-5db5b8465940.json",
+      "musicbrainz_title": "Lester Young with The Oscar Peterson Trio #2",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "020bbca5-13e6-4620-8e60-57e3ad65d58c",
       "media_count": 1,
       "observed_track_count": 4,
       "expected_track_count": 4
@@ -6024,6 +6144,36 @@
       "expected_track_count": 15
     },
     {
+      "release_mbid": "2f8d2fe4-3d94-4233-a3bc-11141326c24f",
+      "album_title": "Billie Holiday",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2f8d2fe4-3d94-4233-a3bc-11141326c24f",
+      "discovery": {
+        "release_group_mbid": "d0d87a1b-a643-4173-bc75-149fcc30da36",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8c4f66ede892e4381ab43d6d5b51f4de413e0c029383ef078b41f8ade9a18283",
+      "response_path": "releases/2f8d2fe4-3d94-4233-a3bc-11141326c24f.json",
+      "musicbrainz_title": "Billie Holiday",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d0d87a1b-a643-4173-bc75-149fcc30da36",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "2ff613be-39a1-4444-b10a-e62a0fc1b2de",
       "album_title": "Es",
       "artist": "",
@@ -6869,6 +7019,36 @@
       "expected_track_count": 14
     },
     {
+      "release_mbid": "38e1ff8f-ef6e-4144-a215-0a2dfb361708",
+      "album_title": "Count Basie Sextet",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/38e1ff8f-ef6e-4144-a215-0a2dfb361708",
+      "discovery": {
+        "release_group_mbid": "aaa9f794-218e-4489-9d6f-588b2a0da0de",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7c62492ea9fecec0d38fbc19648d116e86f2fae40cff3ff5834e116107bb9828",
+      "response_path": "releases/38e1ff8f-ef6e-4144-a215-0a2dfb361708.json",
+      "musicbrainz_title": "Count Basie Sextet",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "aaa9f794-218e-4489-9d6f-588b2a0da0de",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "38fa3ab3-b53d-447a-8571-4d21dfb4e58f",
       "album_title": "Nucleus",
       "artist": "",
@@ -7137,6 +7317,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "3b390aae-b2e4-4676-ab3c-822a15c9f93b",
+      "album_title": "Until the Real Thing Comes Along...",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3b390aae-b2e4-4676-ab3c-822a15c9f93b",
+      "discovery": {
+        "release_group_mbid": "2791b337-7ee4-44da-b75a-f27b638d9070",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "caba535839236ed22ea875e39160e3c87bfb79ea62aacbf37b64960eca89ea77",
+      "response_path": "releases/3b390aae-b2e4-4676-ab3c-822a15c9f93b.json",
+      "musicbrainz_title": "Until the Real Thing Comes Along...",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "2791b337-7ee4-44da-b75a-f27b638d9070",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "3b7ebbdd-c667-4f2a-9165-d34840dbc160",
@@ -7426,7 +7636,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "15b82f7ef433c66924725417ca86a5cf36a076a6eb6c4e4bdcc22d8211d8fb75",
       "response_path": "releases/3ddfe68e-fa50-4827-8587-b89c7354f1dc.json",
       "musicbrainz_title": "Chet Baker & Strings",
@@ -7614,6 +7824,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "JP",
       "release_group_mbid": "4257df23-f494-4377-b1e0-c848ef89a310",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "4055845d-b4b7-488a-8447-4331d474eaf4",
+      "album_title": "New Faces - New Sounds From Germany",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4055845d-b4b7-488a-8447-4331d474eaf4",
+      "discovery": {
+        "release_group_mbid": "932c5402-41f5-40f1-984f-0ef299b3a99d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "82bbcfcbebd3499f5dabeeb2a42e7cee474a240b0318da7727f99c3274c4c4fd",
+      "response_path": "releases/4055845d-b4b7-488a-8447-4331d474eaf4.json",
+      "musicbrainz_title": "New Faces – New Sounds From Germany",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "932c5402-41f5-40f1-984f-0ef299b3a99d",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -7828,6 +8068,36 @@
       "musicbrainz_country": "US",
       "release_group_mbid": "2494bf75-ca5e-4ef4-acbd-3dcb11e2bb32",
       "media_count": 4,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "415dcd98-67a5-49dc-96ba-cb814163f356",
+      "album_title": "Classics In Jazz",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/415dcd98-67a5-49dc-96ba-cb814163f356",
+      "discovery": {
+        "release_group_mbid": "d8a6c6a8-79e5-4e71-aefe-fad0dd0f833e",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2586e9981e4c60fac45ccd87e9c07da01abb1731029b0010941a1c3eb9b66d75",
+      "response_path": "releases/415dcd98-67a5-49dc-96ba-cb814163f356.json",
+      "musicbrainz_title": "Classics In Jazz",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d8a6c6a8-79e5-4e71-aefe-fad0dd0f833e",
+      "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
     },
@@ -8469,6 +8739,36 @@
       "media_count": 1,
       "observed_track_count": 14,
       "expected_track_count": 14
+    },
+    {
+      "release_mbid": "47efb750-9ffe-4854-85ce-ffd1f516d911",
+      "album_title": "Satchmo at Symphony Hall, Vol.2",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/47efb750-9ffe-4854-85ce-ffd1f516d911",
+      "discovery": {
+        "release_group_mbid": "96d49333-873d-45a5-9e5a-040218ca008a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0979529a6e4530088cf824ad202eb8998de8b7a3e51929d37c9a3e503853f3b4",
+      "response_path": "releases/47efb750-9ffe-4854-85ce-ffd1f516d911.json",
+      "musicbrainz_title": "Satchmo at Symphony Hall, Vol.2",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "96d49333-873d-45a5-9e5a-040218ca008a",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
     },
     {
       "release_mbid": "47ffd53b-ca32-3c2a-b56f-f945b6766875",
@@ -9365,7 +9665,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5bca6a6e94ab243b2ee6e6de8d9144bdccf92d3b5ca37c8a0037a8ca47c071db",
       "response_path": "releases/51781b81-7108-4d31-ab86-d945679c4de5.json",
       "musicbrainz_title": "The Amazing Bud Powell, Volume 2",
@@ -10621,7 +10921,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "96b292922642fc5e8239e2c5884edda89d903fb49956e3a8307409533dd751ea",
       "response_path": "releases/5c7e7117-39d9-4e25-8fca-7b202eef285c.json",
       "musicbrainz_title": "Afro Cuban Jazz North-of-the-Border",
@@ -11678,7 +11978,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "3c856d24e239aa6606761ac5068555da4dddc80c9e3ce160d44ec524514f66f0",
       "response_path": "releases/63a61333-9bfc-45a7-9afd-c39964b774b8.json",
       "musicbrainz_title": "Afro",
@@ -14835,7 +15135,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "586f446aec4bd5ddd24ad70001cda084feebb329bc380cfe23fdf4176a9e8763",
       "response_path": "releases/7d80b39b-0f43-4264-bf7b-34da754be518.json",
       "musicbrainz_title": "Charlie Parker",
@@ -15105,7 +15405,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ba084f6e04a3fc9964ab38ce7cb877b9294c18d883ec3384abde1e134a39e5a8",
       "response_path": "releases/7fc74b06-5afd-48ab-b94e-f7b9932f26b5.json",
       "musicbrainz_title": "Bix Beiderbecke and the Wolverines - Volume 2",
@@ -15623,6 +15923,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "3ebb0a1e-a374-411b-b54b-c1b464e8f310",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "86bee906-5a27-4c15-8d56-8444ebb1a6e0",
+      "album_title": "Louis Bellson",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/86bee906-5a27-4c15-8d56-8444ebb1a6e0",
+      "discovery": {
+        "release_group_mbid": "d3c75e45-c7fe-4fe6-89b5-2dea00d41f40",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "90d376853bbab1d6258d57d203a69cf4b21b2532b22172d01357ae5c951aa797",
+      "response_path": "releases/86bee906-5a27-4c15-8d56-8444ebb1a6e0.json",
+      "musicbrainz_title": "Louis Bellson",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d3c75e45-c7fe-4fe6-89b5-2dea00d41f40",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -16376,6 +16706,36 @@
       "media_count": 1,
       "observed_track_count": 18,
       "expected_track_count": 18
+    },
+    {
+      "release_mbid": "8d14c3e3-8981-4056-80f1-626d98a253bb",
+      "album_title": "The Genius of Art Tatum",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8d14c3e3-8981-4056-80f1-626d98a253bb",
+      "discovery": {
+        "release_group_mbid": "a8381e5b-e0b7-490a-a530-774e363b72e8",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "17bc9ed98a537c505ebdf4fa3e7084191d4efb8d95645107b9b21f4182318c33",
+      "response_path": "releases/8d14c3e3-8981-4056-80f1-626d98a253bb.json",
+      "musicbrainz_title": "The Genius of Art Tatum",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "a8381e5b-e0b7-490a-a530-774e363b72e8",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "8d3a7b7e-447f-41a6-8f7c-4c4b4f657e10",
@@ -17409,6 +17769,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "95671f4d-b050-437f-b9a9-90ada0e98f5d",
+      "album_title": "#1",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/95671f4d-b050-437f-b9a9-90ada0e98f5d",
+      "discovery": {
+        "release_group_mbid": "a434c6c8-8a8e-47b3-9d01-0d313f71bc01",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e998304e2eeee97ef690fa978d22ec73514289062b90c51c09e89054ef6f5cf6",
+      "response_path": "releases/95671f4d-b050-437f-b9a9-90ada0e98f5d.json",
+      "musicbrainz_title": "#1",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "a434c6c8-8a8e-47b3-9d01-0d313f71bc01",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "961c7e65-eba7-4418-a558-782151202172",
       "album_title": "Oscar Peterson Plays Irving Berlin",
       "artist": "",
@@ -18268,7 +18658,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d234b61ae59d8ddf55a62b3a9c44d2b82b051fb84f022818878d63322c18f8ad",
       "response_path": "releases/9c0e292b-9801-4494-a0b9-046e0ed10fe2.json",
       "musicbrainz_title": "This Modern World",
@@ -18568,7 +18958,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "de3a81c8052b49c3a25dad901fb30c965dad8d0f44ab64cbfe86878762f07bfc",
       "response_path": "releases/9ed886ec-d2e3-4e0f-92f5-48f58b5a85a0.json",
       "musicbrainz_title": "Ella‐Songs in a Mellow Mood",
@@ -18628,7 +19018,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b7007e18a1e0fed66732dbb83f4c8d02691a2e56327fe99c7eed93360e1dbb2c",
       "response_path": "releases/9f919c8a-799e-48d2-be33-06bac304e668.json",
       "musicbrainz_title": "Vibist",
@@ -18688,7 +19078,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "85c7641047c56676b6f7e383421d16c215fe991d0668f4a0b639d14ab853de07",
       "response_path": "releases/a0786931-5bd6-45ab-92dc-2767a3a95f9c.json",
       "musicbrainz_title": "Images",
@@ -18696,6 +19086,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "47e8b799-aaf1-4bba-99e3-7ef53cdc73d0",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "a07875eb-7aaf-449e-b438-b99f1ca9751b",
+      "album_title": "Way Down Yonder in New Orleans",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a07875eb-7aaf-449e-b438-b99f1ca9751b",
+      "discovery": {
+        "release_group_mbid": "2d5c7031-b77e-4936-bdfd-8ff293d0ded2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ed36fcb1bde0a0ef5668babaa48af696cf9e890c371ebbf60f24d05dd8771ede",
+      "response_path": "releases/a07875eb-7aaf-449e-b438-b99f1ca9751b.json",
+      "musicbrainz_title": "Way Down Yonder in New Orleans",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2d5c7031-b77e-4936-bdfd-8ff293d0ded2",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -18879,6 +19299,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "a1d076b4-0eab-4063-b33a-56a082460e82",
+      "album_title": "The Hazy Osterwald Show",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a1d076b4-0eab-4063-b33a-56a082460e82",
+      "discovery": {
+        "release_group_mbid": "2cdc7914-142f-446b-b077-91e5fa137ada",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "71fceaaca213a4f9e15373881824258322fadd70ae4a11b187748777849f79bf",
+      "response_path": "releases/a1d076b4-0eab-4063-b33a-56a082460e82.json",
+      "musicbrainz_title": "The Hazy Osterwald Show",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "CH",
+      "release_group_mbid": "2cdc7914-142f-446b-b077-91e5fa137ada",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "a214f19c-3628-4c72-a86c-5c6bfa5a22c5",
@@ -19259,7 +19709,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2c44916710c380855b659cee2695a72e385f03b295192220de5619533d4921ca",
       "response_path": "releases/a4e753e4-fd63-4730-8ed5-8824730eb7dc.json",
       "musicbrainz_title": "Something Cool",
@@ -19379,7 +19829,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a838b4c57a9ae867f9eb7bd7093cc7e84dec17f0d580d402ce2c08282cc554aa",
       "response_path": "releases/a541609d-962b-489d-b934-746a31f703f2.json",
       "musicbrainz_title": "Oscar Pettiford Sextet",
@@ -20094,7 +20544,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d049747804d144778e9ee013880d991bd66ea8abd9e6599589be0c6298f12960",
       "response_path": "releases/acbd5fb3-1da6-4837-94d8-b526c9acc2df.json",
       "musicbrainz_title": "With Or Without",
@@ -20923,6 +21373,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "b3a04525-a8e3-4abc-96f2-fdd66cbcbfca",
+      "album_title": "Louis' Hot 5's and 7's",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b3a04525-a8e3-4abc-96f2-fdd66cbcbfca",
+      "discovery": {
+        "release_group_mbid": "ab81d62a-aa70-4c8b-8c1c-fbd7f237fa0a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "209e3c8fc7b58b4b4ec34526bf1fe08c5304a2954c5d18cbb67cc23589aeee6b",
+      "response_path": "releases/b3a04525-a8e3-4abc-96f2-fdd66cbcbfca.json",
+      "musicbrainz_title": "Louis' Hot 5's and 7's",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ab81d62a-aa70-4c8b-8c1c-fbd7f237fa0a",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "b3a31c00-38a0-4504-92c9-d8d72d04a8bc",
       "album_title": "Charlie Parker With Strings",
       "artist": "",
@@ -21371,6 +21851,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "b63594ae-f41a-42f6-8bf0-40c8422c35d9",
+      "album_title": "The Swinging Buddy Rich",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b63594ae-f41a-42f6-8bf0-40c8422c35d9",
+      "discovery": {
+        "release_group_mbid": "0e011e8e-6cd8-4077-97e7-687d0fbae955",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "addf27170ef189c4ee281b0f5675dbe81b4a28e06718b0cabb3e622e08cf5044",
+      "response_path": "releases/b63594ae-f41a-42f6-8bf0-40c8422c35d9.json",
+      "musicbrainz_title": "The Swinging Buddy Rich",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0e011e8e-6cd8-4077-97e7-687d0fbae955",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "b639d912-11e3-482a-a748-3dee1c8126ae",
@@ -22504,7 +23014,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "774e0753f020d1064d6722677744f01d61613074ba8dc92e666c9d677c67c403",
       "response_path": "releases/bd42108d-d56c-4293-99ec-ffd83d7b1317.json",
       "musicbrainz_title": "Bud Powell's Moods",
@@ -22905,6 +23415,66 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "34887975-3564-3094-831f-2476fe3b64e9",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "bfe94279-5f08-44fc-b787-d10cd0ecf347",
+      "album_title": "Sir Charles Thompson and His Band Starring Coleman Hawkins",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/bfe94279-5f08-44fc-b787-d10cd0ecf347",
+      "discovery": {
+        "release_group_mbid": "dc91c62f-4732-4b6c-b81f-82bd35d2b7ac",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "86664df82322c4340fd8025768a6143ae36eacca39f54fca6c4342ceda6b79c8",
+      "response_path": "releases/bfe94279-5f08-44fc-b787-d10cd0ecf347.json",
+      "musicbrainz_title": "Sir Charles Thompson and His Band Starring Coleman Hawkins",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "dc91c62f-4732-4b6c-b81f-82bd35d2b7ac",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
+    },
+    {
+      "release_mbid": "c098a416-ad12-4407-bab5-61238ed978df",
+      "album_title": "Teen-age Dance Session",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c098a416-ad12-4407-bab5-61238ed978df",
+      "discovery": {
+        "release_group_mbid": "65fbbcb7-06cd-4c7b-80d0-cd0377e0b1c1",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "55e5be0af0b253c9eeb0836da51eb1253e1063579f7ac869a6068a6db9446708",
+      "response_path": "releases/c098a416-ad12-4407-bab5-61238ed978df.json",
+      "musicbrainz_title": "Teen-age Dance Session",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "NL",
+      "release_group_mbid": "65fbbcb7-06cd-4c7b-80d0-cd0377e0b1c1",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -23467,7 +24037,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a5e944e9af571ab6c7b9278ff599f051f0b3f2bf287b43ea273acdec67611649",
       "response_path": "releases/c4249420-8231-4190-ad84-664749ddf69d.json",
       "musicbrainz_title": "Louis Armstrong Plays W.C. Handy",
@@ -25109,6 +25679,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "d528de6e-2d23-4b14-922f-ec1430a713be",
+      "album_title": "Kay Thompson Sings",
+      "artist": "",
+      "seed_release_year": "1954-11-19",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d528de6e-2d23-4b14-922f-ec1430a713be",
+      "discovery": {
+        "release_group_mbid": "c284a2c8-cef2-47b3-b040-0e1c6b787fcb",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6712876cec080d4d07c0ad20d8bb33cf4960871069d3a1508ac8965701abd754",
+      "response_path": "releases/d528de6e-2d23-4b14-922f-ec1430a713be.json",
+      "musicbrainz_title": "Kay Thompson Sings",
+      "musicbrainz_date": "1954-11-19",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "c284a2c8-cef2-47b3-b040-0e1c6b787fcb",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "d5c5d450-a63a-4abe-bbe2-1cb329bc14e5",
       "album_title": "Hardcastle",
       "artist": "",
@@ -25546,7 +26146,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7b177deacb88f2568114a7658da3ea6d121c4985bbb0f87b6c456e53ef84624f",
       "response_path": "releases/d9bc93a7-f144-41da-9363-1d851ac24ba5.json",
       "musicbrainz_title": "An Evening With the George Shearing Quintet",
@@ -25666,7 +26266,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6041003443d5e9d8b2f41900a197868a738bad3093ad4bc94bdab53f88056dcd",
       "response_path": "releases/da77029d-ee73-4870-9f68-77b9c00e9b31.json",
       "musicbrainz_title": "Little Jazz",
@@ -25707,6 +26307,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "dad2a5ad-4be0-44bc-8107-e8315910fddd",
+      "album_title": "The Lionel Hampton Quintet",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/dad2a5ad-4be0-44bc-8107-e8315910fddd",
+      "discovery": {
+        "release_group_mbid": "c82e3892-0ff6-3218-a454-0a7d8ebab230",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1beea340acc61ef70914260de086caa30121d2b9963ebb84f32646f736b935d9",
+      "response_path": "releases/dad2a5ad-4be0-44bc-8107-e8315910fddd.json",
+      "musicbrainz_title": "The Lionel Hampton Quintet",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "c82e3892-0ff6-3218-a454-0a7d8ebab230",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
     },
     {
       "release_mbid": "db260f6e-d99c-49e4-b4c8-7af07f611463",
@@ -26602,7 +27232,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "634aacb1c2ce85bf63385763314e7614a2c2511beed4d99e2a8844b719f0d0b3",
       "response_path": "releases/e37aa532-f9b4-4186-a48b-dfecf0d6d268.json",
       "musicbrainz_title": "Billie Holiday at Jazz at the Philharmonic",
@@ -26673,6 +27303,36 @@
       "media_count": 3,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "e3cbdace-e20f-4ef5-962c-38f7e379ade6",
+      "album_title": "Gems of Jazz No. 2",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e3cbdace-e20f-4ef5-962c-38f7e379ade6",
+      "discovery": {
+        "release_group_mbid": "d38aa1bb-6e29-49f6-abdf-079d1355958e",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9978e8530d5f90214c1c39700793962d0850956edec1791a4262fe161a6d9f2f",
+      "response_path": "releases/e3cbdace-e20f-4ef5-962c-38f7e379ade6.json",
+      "musicbrainz_title": "Gems of Jazz No. 2",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "NL",
+      "release_group_mbid": "d38aa1bb-6e29-49f6-abdf-079d1355958e",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "e3fa4d2f-c294-4746-b5da-04e67b0d2a39",
@@ -26872,7 +27532,7 @@
         "discovered_at": "2026-12-26T01:02:52.206397+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7a6c769f9d6e9b361b048ac63148f7d799cd6f0480cc2e7b10b29b043cf9a4a1",
       "response_path": "releases/e5cf7f7b-7ed9-4f41-a2d5-b71d3ff69576.json",
       "musicbrainz_title": "Lady Day",
@@ -27696,6 +28356,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "ee4c4859-32c4-4bb0-8ddf-ae881d3dbc2d",
+      "album_title": "How Hi The Fi",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ee4c4859-32c4-4bb0-8ddf-ae881d3dbc2d",
+      "discovery": {
+        "release_group_mbid": "098d5e2b-4013-4afc-a18f-cbe268a5c884",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0afa9873683279b71a11caf9901f9cc3c839dda5e34d703d28002e94ff0cc73e",
+      "response_path": "releases/ee4c4859-32c4-4bb0-8ddf-ae881d3dbc2d.json",
+      "musicbrainz_title": "How Hi The Fi",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "098d5e2b-4013-4afc-a18f-cbe268a5c884",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
+    },
+    {
       "release_mbid": "ee520c89-5c14-4edc-851f-af414250b803",
       "album_title": "Swedish American All Stars",
       "artist": "",
@@ -28084,6 +28774,36 @@
       "media_count": 1,
       "observed_track_count": 14,
       "expected_track_count": 14
+    },
+    {
+      "release_mbid": "f1c23476-c6a1-49d5-9308-c0f931de9c5c",
+      "album_title": "Jazz on the Campus Ltd Volume One",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f1c23476-c6a1-49d5-9308-c0f931de9c5c",
+      "discovery": {
+        "release_group_mbid": "f54f88a5-aad3-4b06-a3ce-9b16f97d5f7d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "48834111a976393ba066a62640c52e328cefdd5fa67a4f2d702b99da65134c92",
+      "response_path": "releases/f1c23476-c6a1-49d5-9308-c0f931de9c5c.json",
+      "musicbrainz_title": "Jazz on the Campus Ltd Volume One",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f54f88a5-aad3-4b06-a3ce-9b16f97d5f7d",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "f21fa035-cf4c-4cb8-b5b6-ea186158d9ba",
@@ -29198,6 +29918,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "f95065ac-2c51-4788-a583-74193b248296",
+      "album_title": "The Genius Of Art Tatum #5",
+      "artist": "",
+      "seed_release_year": "1954",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f95065ac-2c51-4788-a583-74193b248296",
+      "discovery": {
+        "release_group_mbid": "4a43d553-e0f6-4985-bb07-4a1c69acc6af",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1954",
+        "discovered_at": "2026-12-26T01:10:12.989719+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8d01d4ab6204ab7660fecaf0941a4492535f33e201eee209d23daac80bf06422",
+      "response_path": "releases/f95065ac-2c51-4788-a583-74193b248296.json",
+      "musicbrainz_title": "The Genius Of Art Tatum #5",
+      "musicbrainz_date": "1954",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4a43d553-e0f6-4985-bb07-4a1c69acc6af",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
     },
     {
       "release_mbid": "f9b8c887-a91b-4236-971f-a6065fbfe80f",
