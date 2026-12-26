@@ -64,7 +64,7 @@ function render(){
   '<div class="field wide"><dt>Track-specific personnel</dt><dd>'+(Array.isArray(t.personnel)&&t.personnel.length?'<ul class="personnel">'+t.personnel.map(p=>'<li>'+esc(p.name||"PERSON NOT FOUND")+' <span class="role">— '+esc(p.instrument||"INSTRUMENT NOT FOUND")+'</span></li>').join("")+'</ul>': '<span class="missing">'+esc(t.personnel_status||"PERSONNEL NOT FOUND")+'</span>')+(t.personnel_scope?'<div class="role">Credit scope: '+esc(t.personnel_scope)+'</div>':"")+'</dd></div>'+
   show("Recording date",t.recording_date)+show("Note",t.note||"")+
   '<div class="field wide"><dt>Extra notes</dt><dd>'+esc(t.extra_notes||"—")+'</dd></div>'+
-  '<div class="field wide source"><dt>Wikipedia source</dt><dd>'+(t.source_url?'<a href="'+esc(t.source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(t.source_url)+'</a>': '<span class="missing">SOURCE URL NOT FOUND</span>')+'</dd></div></dl></article>').join("")+'</section>';
+  '<div class="field wide source"><dt>Wikipedia source / review sources</dt><dd>'+(()=>{const urls=Array.isArray(t.source_urls)&&t.source_urls.length?t.source_urls:(t.source_url?[t.source_url]:[]);return urls.length?urls.map((url,i)=>'<div><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(url)+'</a></div>').join(""):'<span class="missing">SOURCE URL NOT FOUND</span>'})()+'</dd></div></dl></article>').join("")+'</section>';
  }).join("");
 }
 fetch("./tracks.json").then(r=>{if(!r.ok)throw new Error("Could not load tracks.json");return r.json()}).then(data=>{tracks=Array.isArray(data.tracks)?data.tracks:[];render()}).catch(e=>{$("#stats").textContent="Data load error";$("#results").innerHTML='<div class="error">'+esc(e.message)+'</div>'});
