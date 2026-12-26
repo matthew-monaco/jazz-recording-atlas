@@ -79,6 +79,38 @@ class WikipediaImporterTests(unittest.TestCase):
         self.assertEqual(records[1]["lyricist"], "Spencer Williams")
         self.assertIn("side/track assignments", records[0]["personnel_status"].lower())
 
+    def test_supports_bullet_track_lists(self):
+        section = """
+* "Late Show" (Hank Mobley) - 7:08
+* "Carol's Interlude" [Alternative Take] (Mobley) - 6:14
+"""
+        tracks = importer.parse_bullet_track_listing(section)
+        self.assertEqual([item["track_name"] for item in tracks], [
+            "Late Show", "Carol's Interlude [Alternative Take]"
+        ])
+        self.assertEqual([item["track_duration"] for item in tracks], ["7:08", "6:14"])
+        self.assertEqual(tracks[0]["writers"], ["Hank Mobley"])
+
+    def test_supports_multiple_musicians_grouped_under_one_instrument(self):
+        roster, scoped = importer.parse_personnel("""
+== Personnel ==
+* Donald Byrd (tracks 1–2), Bill Hardman (track 3) - trumpet
+""")
+        self.assertTrue(scoped)
+        first = importer.personnel_for_track(roster, {"album_number": 1, "side": "", "side_number": None})
+        third = importer.personnel_for_track(roster, {"album_number": 3, "side": "", "side_number": None})
+        self.assertIn({"name": "Donald Byrd", "instrument": "trumpet"}, first)
+        self.assertNotIn({"name": "Bill Hardman", "instrument": "trumpet"}, first)
+        self.assertIn({"name": "Bill Hardman", "instrument": "trumpet"}, third)
+
+    def test_maps_recording_dates_to_explicit_track_numbers(self):
+        raw = "July 11, 1958 (#1, 3) December 26, 1958 (#2, 4)"
+        mapping = importer.parse_recording_date_map(raw)
+        self.assertEqual(mapping, {
+            1: "July 11, 1958", 3: "July 11, 1958",
+            2: "December 26, 1958", 4: "December 26, 1958"
+        })
+
     def test_unknown_writer_role_is_flagged_instead_of_guessed(self):
         composer, lyricist, note = importer.credits_for_track("Unknown Tune", ["A. Writer", "B. Writer"])
         self.assertEqual(composer, "A. Writer; B. Writer")
