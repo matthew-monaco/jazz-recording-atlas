@@ -249,7 +249,39 @@ def parse_track_tables(track_section: str) -> list[dict]:
                 "album_number": len(tracks) + 1,
             })
     if not tracks:
-        raise ImportProblem("Could not find a recognizable track-listing table with title and duration columns.")
+        tracks = parse_bullet_track_listing(track_section)
+    if not tracks:
+        raise ImportProblem("Could not find a recognizable track-listing table or supported bullet list.")
+    return tracks
+
+
+def parse_bullet_track_listing(track_section: str) -> list[dict]:
+    tracks: list[dict] = []
+    side = ""
+    pattern = re.compile(
+        r"""^\\*\\s*["“](?P<title>.+?)["”]\\s*(?:\\[(?P<annotation>.*?)\\])?"
+        r"\\s*\\((?P<writers>.*?)\\)\\s*[-–—]\\s*(?P<duration>\\d{1,2}:\\d{2})\\s*$"""
+    )
+    for line in track_section.splitlines():
+        side_match = re.search(r"\\bSide\\s+(one|two|three|four|[1-4])\\b", line, re.I)
+        if side_match:
+            side = side_match.group(1).lower()
+            side = {"1": "one", "2": "two", "3": "three", "4": "four"}.get(side, side)
+        match = pattern.match(line.strip())
+        if not match:
+            continue
+        title = clean_markup(match.group("title"))
+        annotation = clean_markup(match.group("annotation") or "")
+        if annotation:
+            title = f"{title} [{annotation}]"
+        tracks.append({
+            "track_name": title,
+            "track_duration": match.group("duration"),
+            "writers": split_writer_names(match.group("writers")),
+            "side": side,
+            "side_number": None,
+            "album_number": len(tracks) + 1,
+        })
     return tracks
 
 
@@ -258,17 +290,38 @@ def parse_recording_dates(value: str) -> list[str]:
     return DATE_PATTERN.findall(plain)
 
 
-def recording_date_for_track(dates: list[str], track: dict) -> str:
+def parse_recording_date_map(value: str) -> dict[int, str]:
+    mapping: dict[int, str] = {}
+    plain = clean_markup(value)
+    for match in DATE_PATTERN.finditer(plain):
+        date = match.group()
+        tail = plain[match.end():match.end() + 55]
+        track_match = re.match(r"\\s*\\(\\s*#?tracks?\\s+([^)]+)\\)", tail, re.I)
+        if not track_match:
+            track_match = re.match(r"\\s*\\(\\s*#?([0-9, &–—-]+)\\)", tail)
+        if track_match:
+            for number in parse_number_expression(track_match.group(1)):
+                mapping[number] = date
+    return mapping
+
+
+def recording_date_for_track(dates: list[str], track: dict, date_map: dict[int, str] | None = None) -> str:
+    if date_map and track["album_number"] in date_map:
+        return date_map[track["album_number"]]
     if not dates:
         return "CATEGORY RECORDING DATE NOT FOUND"
     if len(dates) == 1:
         return dates[0]
     side_order = {"one": 0, "two": 1, "three": 2, "four": 3}
-    index = side_order.get(track.get("side", ""), track["album_number"] - 1)
-    return dates[index] if index < len(dates) else "CATEGORY RECORDING DATE NOT FOUND"
+    side = track.get("side", "")
+    if side in side_order:
+        index = side_order[side]
+        return dates[index] if index < len(dates) else "CATEGORY RECORDING DATE NOT FOUND"
+    return "CATEGORY RECORDING DATE NOT FOUND"
 
 
 def parse_number_expression(value: str) -> set[int]:
+    value = re.sub(r"\\btracks?\\b|#", "", value, flags=re.I)
     value = value.replace("–", "-").replace("—", "-")
     result: set[int] = set()
     for part in re.split(r",|&|and", value):
@@ -368,8 +421,13 @@ def parse_album(url: str, title: str, wikitext: str) -> list[dict]:
     label = LABEL_ALIASES.get(label.lower(), label) if label else ""
     if not label:
         label = "CATEGORY RECORD LABEL NOT FOUND"
-    recorded_raw = template_value(info, ("recorded", "recording_date"))
+    recorded_raw = ""
+    for field in ("recorded", "recording_date"):
+        if info.has(field, ignore_empty=True):
+            recorded_raw = str(info.get(field).value)
+            break
     dates = parse_recording_dates(recorded_raw)
+    date_map = parse_recording_date_map(recorded_raw)
 
     track_section = section_text(wikitext, "Track listing")
     if not track_section:
@@ -422,7 +480,7 @@ def parse_album(url: str, title: str, wikitext: str) -> list[dict]:
             "personnel_status": status,
             "composer": composer,
             "lyricist": lyricist,
-            "recording_date": recording_date_for_track(dates, track),
+            "recording_date": recording_date_for_track(dates, track, date_map),
             "note": "",
             "extra_notes": extra_notes,
             "source_url": source_url,
