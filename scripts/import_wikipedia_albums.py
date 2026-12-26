@@ -259,11 +259,11 @@ def parse_bullet_track_listing(track_section: str) -> list[dict]:
     tracks: list[dict] = []
     side = ""
     pattern = re.compile(
-        r"""^\\*\\s*["“](?P<title>.+?)["”]\\s*(?:\\[(?P<annotation>.*?)\\])?"
-        r"\\s*\\((?P<writers>.*?)\\)\\s*[-–—]\\s*(?P<duration>\\d{1,2}:\\d{2})\\s*$"""
+        r"""^\*\s*["“](?P<title>.+?)["”]\s*(?:\[(?P<annotation>.*?)\])?"
+        r"\s*\((?P<writers>.*?)\)\s*[-–—]\s*(?P<duration>\d{1,2}:\d{2})\s*$"""
     )
     for line in track_section.splitlines():
-        side_match = re.search(r"\\bSide\\s+(one|two|three|four|[1-4])\\b", line, re.I)
+        side_match = re.search(r"\bSide\s+(one|two|three|four|[1-4])\b", line, re.I)
         if side_match:
             side = side_match.group(1).lower()
             side = {"1": "one", "2": "two", "3": "three", "4": "four"}.get(side, side)
@@ -296,9 +296,9 @@ def parse_recording_date_map(value: str) -> dict[int, str]:
     for match in DATE_PATTERN.finditer(plain):
         date = match.group()
         tail = plain[match.end():match.end() + 55]
-        track_match = re.match(r"\\s*\\(\\s*#?tracks?\\s+([^)]+)\\)", tail, re.I)
+        track_match = re.match(r"\s*\(\s*#?tracks?\s+([^)]+)\)", tail, re.I)
         if not track_match:
-            track_match = re.match(r"\\s*\\(\\s*#?([0-9, &–—-]+)\\)", tail)
+            track_match = re.match(r"\s*\(\s*#?([0-9, &–—-]+)\)", tail)
         if track_match:
             for number in parse_number_expression(track_match.group(1)):
                 mapping[number] = date
@@ -321,7 +321,7 @@ def recording_date_for_track(dates: list[str], track: dict, date_map: dict[int, 
 
 
 def parse_number_expression(value: str) -> set[int]:
-    value = re.sub(r"\\btracks?\\b|#", "", value, flags=re.I)
+    value = re.sub(r"\btracks?\b|#", "", value, flags=re.I)
     value = value.replace("–", "-").replace("—", "-")
     result: set[int] = set()
     for part in re.split(r",|&|and", value):
@@ -346,35 +346,40 @@ def parse_personnel(wikitext: str) -> tuple[list[dict], bool]:
         if not stripped.startswith("*"):
             continue
         text = clean_markup(stripped.lstrip("*").strip())
-        # Split on the role separator, not hyphens in names.
         parts = re.split(r"\s+[–—]\s+|\s+-\s+", text, maxsplit=1)
         if len(parts) != 2:
             continue
-        name, role_and_notes = parts
-        note_matches = re.findall(r"\(([^()]*)\)", role_and_notes)
+        name_text, role_and_notes = parts
         instrument = clean_markup(re.sub(r"\([^()]*\)", "", role_and_notes)).strip(" ,;")
-        if not name or not instrument:
+        if not instrument:
             continue
-        note = " ".join(note_matches)
-        if note:
-            has_scoped_credits = True
-        side_match = re.search(r"\bside\s+(one|two|three|four|[1-4])\b", note, re.I)
-        side = side_match.group(1).lower() if side_match else ""
-        side = {"1": "one", "2": "two", "3": "three", "4": "four"}.get(side, side)
-        number_text = note
-        if side_match:
-            number_text = note[side_match.end():].lstrip(" ,:")
-        numbers = parse_number_expression(number_text) if re.search(r"\d", number_text) else set()
-        personnel.append({
-            "name": name,
-            "instrument": instrument[:1].lower() + instrument[1:],
-            "side": side,
-            "numbers": sorted(numbers),
-            "has_assignment": bool(side or numbers),
-        })
+        # Some articles group several players under one instrument:
+        # "Donald Byrd (tracks 1–6), Bill Hardman (track 7) – trumpet".
+        name_parts = re.split(r",\s*(?=[A-Z][^,]*\((?:tracks?|side)\b)", name_text)
+        for name_part in name_parts:
+            name_note = re.match(r"^(.*?)\s*\(([^()]*)\)\s*$", name_part.strip())
+            name = clean_markup(name_note.group(1) if name_note else name_part)
+            note_parts = list(re.findall(r"\(([^()]*)\)", role_and_notes))
+            if name_note:
+                note_parts.append(name_note.group(2))
+            note = " ".join(note_parts)
+            if not name:
+                continue
+            if note:
+                has_scoped_credits = True
+            side_match = re.search(r"\bside\s+(one|two|three|four|[1-4])\b", note, re.I)
+            side = side_match.group(1).lower() if side_match else ""
+            side = {"1": "one", "2": "two", "3": "three", "4": "four"}.get(side, side)
+            number_text = note[side_match.end():].lstrip(" ,:") if side_match else note
+            numbers = parse_number_expression(number_text) if re.search(r"\d", number_text) else set()
+            personnel.append({
+                "name": name,
+                "instrument": instrument[:1].lower() + instrument[1:],
+                "side": side,
+                "numbers": sorted(numbers),
+                "has_assignment": bool(side or numbers),
+            })
     return personnel, has_scoped_credits
-
-
 def personnel_for_track(roster: list[dict], track: dict) -> list[dict]:
     result = []
     for person in roster:
