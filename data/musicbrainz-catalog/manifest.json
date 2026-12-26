@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T00:03:49.329066+00:00",
+  "fetched_at": "2026-12-26T00:09:09.243602+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 799,
-  "fetched_count": 25,
-  "reused_count": 774,
+  "seed_release_count": 801,
+  "fetched_count": 2,
+  "reused_count": 799,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 799,
+  "release_count": 801,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -267,6 +267,36 @@
       "expected_track_count": 11
     },
     {
+      "release_mbid": "02c332c3-feaf-44dd-938a-767658e57880",
+      "album_title": "Unforgettable",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/02c332c3-feaf-44dd-938a-767658e57880",
+      "discovery": {
+        "release_group_mbid": "813cf239-300e-358c-81a6-89823ec9fb10",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-26T00:08:59.768902+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "280323f719732131e9e5c8307456415c9959b4d21eb4966a525a692471bf9a76",
+      "response_path": "releases/02c332c3-feaf-44dd-938a-767658e57880.json",
+      "musicbrainz_title": "Unforgettable",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "813cf239-300e-358c-81a6-89823ec9fb10",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "02f09ed9-fb0b-4b24-bc07-f00972e23c0c",
       "album_title": "Lee Wiley Sings Irving Berlin",
       "artist": "",
@@ -284,7 +314,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "8d91245ed6f7f4cbfba6dbfa5e8660861fda3ba316114de0778fa89f53cec842",
       "response_path": "releases/02f09ed9-fb0b-4b24-bc07-f00972e23c0c.json",
       "musicbrainz_title": "Lee Wiley Sings Irving Berlin",
@@ -1199,7 +1229,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0536a1ef9a5f54055ea4e75d62cece7b1f46f0bef1645ea26e63b2e51d14af21",
       "response_path": "releases/0b7f7513-7adc-4ddb-8a2e-a2af7716686f.json",
       "musicbrainz_title": "Singin' and Swingin' with Anita O'Day",
@@ -1887,7 +1917,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "bff77ea7451a930afdeb74925b30d04213823317f7424c010f3780d55954f8c4",
       "response_path": "releases/0fb0cd2a-5caa-4824-8a49-88923b80d128.json",
       "musicbrainz_title": "Tropical Love Songs",
@@ -2670,7 +2700,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "33af4704c6306355cfbfd2de80e565bc47745b89587957746d3997c5f6d95cf6",
       "response_path": "releases/19324c43-29ee-4e67-bc31-c172d416c1a3.json",
       "musicbrainz_title": "Musical Weather Vane",
@@ -3150,7 +3180,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "246bde6fdd6f17be438e9a0d010c3562408abb5c8fdf62f19ff45ab201cf019b",
       "response_path": "releases/1ecd484e-01cc-48f8-98d1-7bb32de7bd28.json",
       "musicbrainz_title": "Bird and Diz",
@@ -4049,7 +4079,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7896352d816db48f3e37bcb09a735bf16fa47c99a0fef491d9fe4f92ca970382",
       "response_path": "releases/27d1addc-07e3-4395-8563-3a193604f1fc.json",
       "musicbrainz_title": "Sidney Bechet",
@@ -4567,7 +4597,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "447f3a0ee2ca5f9e6d5cb30b5be7cad1bc157e4f69ba01b931c0eaa432c98a60",
       "response_path": "releases/2b4fe32f-d14e-419e-96e4-569660dc7d07.json",
       "musicbrainz_title": "Legend of the Sun Virgin",
@@ -4868,7 +4898,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "940a94352bb1e75444e4f98c09a2b410fb09f102faea2b014c04a7f86e42030d",
       "response_path": "releases/2df642ac-3c9b-4ba0-ad02-8411771b66d4.json",
       "musicbrainz_title": "More Cocktail Capers",
@@ -5566,7 +5596,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c22f7acd8a674fc71984ddbd3d38b64cca0dac5a746613f4677f66d71e52045b",
       "response_path": "releases/37b93a23-de81-40b6-a844-4f67173571e2.json",
       "musicbrainz_title": "Stan Kenton Classics",
@@ -7685,7 +7715,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "59b58113fac2b97dfd1cbde19ace6fe2d9a061965358a97c0e294a5e3cfc059b",
       "response_path": "releases/501c1386-a32e-40be-88ba-2898a9f47fb9.json",
       "musicbrainz_title": "For Your Dancing Party",
@@ -9698,7 +9728,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "8d61f3d4143fd9f1ad8f360cefd06e48bdb009f67ee4927288723039a66bc222",
       "response_path": "releases/634b8ae0-9fe8-4c0f-a04c-8dce829dea54.json",
       "musicbrainz_title": "Ambiance Bechet",
@@ -10058,7 +10088,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "03209e367dfe6bbbae479196b7c49b1d4b4d47919704d85839cdbc6caf2e5431",
       "response_path": "releases/66b1692f-6602-402b-80d0-3121c807e032.json",
       "musicbrainz_title": "In the Mood - The Dance Music of Jerry Gray and His Orchestra",
@@ -11731,7 +11761,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c2ffaebc4a55effef85a7114d6c5655e6e9c4273b776461d7745f04911b87e0f",
       "response_path": "releases/77124b50-8387-479a-aa69-7a9b6dda74b9.json",
       "musicbrainz_title": "In the Mood mit Jerry Grey und seinem Orchester",
@@ -12885,7 +12915,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "849698787589de77b8e60b5d28911b7050c06b7f40bea8273144a5a14472bde2",
       "response_path": "releases/85a20729-d19e-4128-a278-b5a9a0ff8616.json",
       "musicbrainz_title": "Solitude",
@@ -13335,7 +13365,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c718ddd9c332ab61803af068390cad1f1dcea37fff073911d36bb611d838ec33",
       "response_path": "releases/8bc21a22-0638-4abf-b241-e58fee749f39.json",
       "musicbrainz_title": "Turk 2",
@@ -14336,7 +14366,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a097cc8252c9bf57dba14ac12d801a1ed3265d57de63788774586143dd17dec4",
       "response_path": "releases/95490e52-e4c1-4d45-aabd-1dbc27b49dc1.json",
       "musicbrainz_title": "Sunset to Sunrise",
@@ -15298,7 +15328,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4e2d39301f4f8022f751f1e33356502ecade0ba64b1266d7834b73ab33a9ed70",
       "response_path": "releases/9ebc3524-f710-4534-ba0e-1fe4c030a390.json",
       "musicbrainz_title": "1937–38 Jazz Concert, No. 2",
@@ -16188,7 +16218,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5d93adb6a3ac27c125195778412d838fa80f56642d8682f8f6d57fca94e80864",
       "response_path": "releases/aa79aa88-70fc-470d-9932-bbb78cb7d198.json",
       "musicbrainz_title": "New Faces - New Sounds",
@@ -16494,7 +16524,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "331c5d9662f45bc161eef7c298f12a7a3a97cd0fc3c5c2b997af143a7e7689c4",
       "response_path": "releases/af3a09c5-d484-4091-abb1-382a06aae029.json",
       "musicbrainz_title": "Young Man With a Horn",
@@ -16830,7 +16860,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2361603297ec7dd4455837b90cbc946a5628daacf5391de1dd7c977227d12667",
       "response_path": "releases/b1338e32-e5c8-47e9-9948-170426313494.json",
       "musicbrainz_title": "Genius of Modern Music, Volume 2",
@@ -16980,7 +17010,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e81b4ee8d7f9460b5ef833cdb1e9d1a93fa5ad3e4f7411e7cad732967f1d648a",
       "response_path": "releases/b33b3d77-a358-4876-a837-3c47cd672a8b.json",
       "musicbrainz_title": "Bing and Connee",
@@ -18547,7 +18577,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c8078723c63219e4331751a301a010d0e141f9be530837108cf7ae8315ac744b",
       "response_path": "releases/bfe29cd3-2577-4237-9b34-fe166e04cb18.json",
       "musicbrainz_title": "The Amazing Bud Powell",
@@ -19615,6 +19645,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "cbc4d92e-a693-477f-b8ae-56666a629c81",
+      "album_title": "Big Band Bash",
+      "artist": "",
+      "seed_release_year": "1952",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/cbc4d92e-a693-477f-b8ae-56666a629c81",
+      "discovery": {
+        "release_group_mbid": "7571f7ac-f153-49b4-8f3f-d420b3cdad15",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1952",
+        "discovered_at": "2026-12-26T00:08:59.768902+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3321b7f677d4a4ea4fc8893fb31e14e1283d025dc291797fe04b318219cf7210",
+      "response_path": "releases/cbc4d92e-a693-477f-b8ae-56666a629c81.json",
+      "musicbrainz_title": "Big Band Bash",
+      "musicbrainz_date": "1952",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "7571f7ac-f153-49b4-8f3f-d420b3cdad15",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "cc5e221c-a8ff-4462-8c75-4579621eb91b",
@@ -22793,7 +22853,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2faf6c34a46a7f1e1dca4dfd63f6960fd7754ca3b5e73ae97e1d873161df8f3f",
       "response_path": "releases/f30e0e0a-92b2-4af6-bf89-ccb82ff9d7b4.json",
       "musicbrainz_title": "Wizard of the Vibes",
@@ -23727,7 +23787,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ff1da35232e5e7431c103f6167ac8b7b94f0f06fbdf316b53a30ce597742701f",
       "response_path": "releases/fb91bf2e-d5d1-44e2-9fc1-ac9350d794d6.json",
       "musicbrainz_title": "Hollywood's Best",
@@ -23787,7 +23847,7 @@
         "discovered_at": "2026-12-26T00:01:47.497713+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2bfeaa87c1c8f3a48a1ff06ff55ffc5672d3accfa4bdbca95343dea6a56d6815",
       "response_path": "releases/fbc6cbf0-aa85-4a0d-92cd-107e88f9f0f9.json",
       "musicbrainz_title": "The Bix Beiderbecke Story, Volume 3: Whiteman Days",
