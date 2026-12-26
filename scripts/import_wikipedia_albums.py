@@ -258,7 +258,7 @@ def parse_track_tables(track_section: str) -> list[dict]:
 def parse_bullet_track_listing(track_section: str) -> list[dict]:
     tracks: list[dict] = []
     side = ""
-    pattern = re.compile(r'^\\*\\s*["“](?P<title>.+?)["”]\\s*(?:\\[(?P<annotation>.*?)\\])?\\s*\\((?P<writers>.*?)\\)\\s*[-–—]\\s*(?P<duration>\\d{1,2}:\\d{2})\\s*$')
+    pattern = re.compile(r'^\*\s*["“](?P<title>.+?)["”]\s*(?:\[(?P<annotation>.*?)\])?\s*\((?P<writers>.*?)\)\s*[-–—]\s*(?P<duration>\d{1,2}:\d{2})\s*$')
     for line in track_section.splitlines():
         side_match = re.search(r"\bSide\s+(one|two|three|four|[1-4])\b", line, re.I)
         if side_match:
