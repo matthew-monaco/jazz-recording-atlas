@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T08:33:17.527325+00:00",
+  "fetched_at": "2026-12-26T08:40:10.704565+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 2089,
-  "fetched_count": 25,
-  "reused_count": 2064,
+  "seed_release_count": 2111,
+  "fetched_count": 22,
+  "reused_count": 2089,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 2089,
+  "release_count": 2111,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -2245,7 +2245,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "14c8aa8dd39764c031bbf39cf91a09d6246f1899e7a453347a80f53235e6295f",
       "response_path": "releases/08d8c993-31da-4872-938b-f8771c1a61a7.json",
       "musicbrainz_title": "Presenting... The Art Tatum Trio",
@@ -3606,6 +3606,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "0d6ef7a4-ac93-4f2f-9bd5-c5654e861b0c",
+      "album_title": "Jimmy McPartland's Dixieland",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0d6ef7a4-ac93-4f2f-9bd5-c5654e861b0c",
+      "discovery": {
+        "release_group_mbid": "abf42915-f8c5-4d56-a2ee-a099e397f577",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "14b1e1fba7a2e02cd26232628677aa150aba33e783186fb5575a8831b6d114e0",
+      "response_path": "releases/0d6ef7a4-ac93-4f2f-9bd5-c5654e861b0c.json",
+      "musicbrainz_title": "Jimmy McPartland's Dixieland",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "abf42915-f8c5-4d56-a2ee-a099e397f577",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "0d9a85f7-0e80-4378-bbce-e4261de3c51f",
       "album_title": "The Big Beat",
       "artist": "Art Blakey & The Jazz Messengers",
@@ -4197,7 +4227,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "53d10473d242dc4a5ce2785feace38cfaeab91841af9e766fb12e04778ec3d97",
       "response_path": "releases/0f68c116-7cb4-4dfe-8922-17a1f3f21358.json",
       "musicbrainz_title": "Plays Trombone Along the Dixieland Hi-Fi-Way",
@@ -5940,7 +5970,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "75db972442ed7e47bb59b17ce079b88700a60987e50b613b61a1a6498dbb4900",
       "response_path": "releases/1599506f-a475-408c-9902-f26209ef224a.json",
       "musicbrainz_title": "The Jazz Odyssey Of James Rushing Esq.",
@@ -6120,7 +6150,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "49682950efa376ef415c5d5bb26459b086e0758a7a70ce3a38bf798e0acd4ce2",
       "response_path": "releases/1699d9f4-e40a-4209-89cd-202ded15ab84.json",
       "musicbrainz_title": "The Big Challenge",
@@ -6913,6 +6943,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "19e32f4c-f084-4b21-986d-aac7bf421657",
+      "album_title": "12 For Two In Love",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/19e32f4c-f084-4b21-986d-aac7bf421657",
+      "discovery": {
+        "release_group_mbid": "2fb19853-c841-4d52-a02e-83f0687be4a7",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ecba7ac78489c22a478118e21de4c692e0c0fe8dccb24baab5d499e609ee8a74",
+      "response_path": "releases/19e32f4c-f084-4b21-986d-aac7bf421657.json",
+      "musicbrainz_title": "12 For Two In Love",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2fb19853-c841-4d52-a02e-83f0687be4a7",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "19ea803d-3be7-462a-a890-05915dd4cbb4",
       "album_title": "Chet Baker Quartet",
       "artist": "",
@@ -7350,7 +7410,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0c19738c9ccc6405d52196c79974fcdf4f71d614b90cbc07a6db3e4c27276fbc",
       "response_path": "releases/1b053817-27f8-4fa9-889c-c717cde6ef3a.json",
       "musicbrainz_title": "Raggin' the Rags",
@@ -7710,7 +7770,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "21e5a1047f20d7a4bc55f232f9315f0bc2f3d4fbee0a28166411262ef0cc3b14",
       "response_path": "releases/1cfd8570-d121-4bd6-8a1e-435404137cd3.json",
       "musicbrainz_title": "Down the Dixieland Highway",
@@ -9810,7 +9870,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "3fc680c8706c9711c83b9bd12591106b343de5b946ad2c39220e9f7799310b16",
       "response_path": "releases/26311d4a-181c-4e82-a35f-3d07904036d8.json",
       "musicbrainz_title": "Fire in the West",
@@ -16199,6 +16259,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "404c240c-1245-4b0e-8377-41a1621a0297",
+      "album_title": "New Jazz Conceptions",
+      "artist": "",
+      "seed_release_year": "1957-02",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/404c240c-1245-4b0e-8377-41a1621a0297",
+      "discovery": {
+        "release_group_mbid": "addc3ee7-1a0b-3d63-9e44-7385345ed677",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f91df1d706f154c9c346c4d5f3637d677e583027480d6cdab568fb23884b129e",
+      "response_path": "releases/404c240c-1245-4b0e-8377-41a1621a0297.json",
+      "musicbrainz_title": "New Jazz Conceptions",
+      "musicbrainz_date": "1957-02",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "addc3ee7-1a0b-3d63-9e44-7385345ed677",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "4055845d-b4b7-488a-8447-4331d474eaf4",
       "album_title": "New Faces - New Sounds From Germany",
       "artist": "",
@@ -17599,7 +17689,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "38e517077e1b714eca6eb94c6425be0685beaa65349d0e0531346d4b1180d936",
       "response_path": "releases/45524a08-9a63-4231-b68e-07ae1c4f581f.json",
       "musicbrainz_title": "Mallet Magic",
@@ -18538,7 +18628,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "fc2f3b0ddba34f0a46fcec41be02a40bcc02b99a9d28f66d67129a09bcdf2775",
       "response_path": "releases/48e67125-e0ff-43b7-824e-87b2a2c9dbf2.json",
       "musicbrainz_title": "For Hi‐Fi Living, Vol. 3: Hits From Hollywood",
@@ -19595,7 +19685,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1f4d60282485077044b6fd234c6e47e8eedfdc3ab59c890296f9f7d7fed554ed",
       "response_path": "releases/4f2ab94e-3838-4968-bd72-dc82bff116b1.json",
       "musicbrainz_title": "Hot Rod Rumble",
@@ -20296,6 +20386,36 @@
       "media_count": 4,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "5291fbd6-d98a-499e-9b59-c4b5de5504f5",
+      "album_title": "Dixieland!",
+      "artist": "",
+      "seed_release_year": "1957-06",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/5291fbd6-d98a-499e-9b59-c4b5de5504f5",
+      "discovery": {
+        "release_group_mbid": "f561c779-8fad-446d-8cec-c9e6af385c38",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7538719ba27dde1e4c4c58bc1e921b7f56e03ddbda51589f32f6f82c77029d93",
+      "response_path": "releases/5291fbd6-d98a-499e-9b59-c4b5de5504f5.json",
+      "musicbrainz_title": "Dixieland!",
+      "musicbrainz_date": "1957-06",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "f561c779-8fad-446d-8cec-c9e6af385c38",
+      "media_count": 1,
+      "observed_track_count": 13,
+      "expected_track_count": 13
     },
     {
       "release_mbid": "52cc940a-7712-41b7-97af-9b71f076b777",
@@ -22634,6 +22754,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "5cc5fdaa-20c5-4980-a3f8-f288faf8dccb",
+      "album_title": "At Newport",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/5cc5fdaa-20c5-4980-a3f8-f288faf8dccb",
+      "discovery": {
+        "release_group_mbid": "0e4ec499-1941-31f4-b0d8-95d54f0f708d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "fefcb57234110157cd9ae71c3a64349b3c4119b9767f6d526c8b85271dad427f",
+      "response_path": "releases/5cc5fdaa-20c5-4980-a3f8-f288faf8dccb.json",
+      "musicbrainz_title": "At Newport",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0e4ec499-1941-31f4-b0d8-95d54f0f708d",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "5cf64d06-a221-46d0-9756-1cb8266e4a47",
       "album_title": "Mulligan Meets Monk",
       "artist": "",
@@ -23041,7 +23191,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "119b73498821e31e8f7e0ce16eb5027ca8d7373f3e582fab2c484fa46120ef0e",
       "response_path": "releases/5e4c6b8b-7e86-4625-ad87-aecd772c5d3d.json",
       "musicbrainz_title": "Spirituals",
@@ -23139,6 +23289,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "b59fba4a-f8de-42bf-8c6d-d391daa588ac",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "5ecd7cd2-ca1b-48f7-861a-872220a6cd89",
+      "album_title": "Just One of Those Things",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/5ecd7cd2-ca1b-48f7-861a-872220a6cd89",
+      "discovery": {
+        "release_group_mbid": "2ec0945c-e17e-4814-8a2a-90995a05fe59",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0e45ba189c4272823c923d45ac19686de50454e20d4aa736d62d36a3b786c354",
+      "response_path": "releases/5ecd7cd2-ca1b-48f7-861a-872220a6cd89.json",
+      "musicbrainz_title": "Just One Of Those Things",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2ec0945c-e17e-4814-8a2a-90995a05fe59",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
@@ -26225,6 +26405,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "6a48c757-67c2-4443-ad31-64ddb853a1e9",
+      "album_title": "Mad Thad",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/6a48c757-67c2-4443-ad31-64ddb853a1e9",
+      "discovery": {
+        "release_group_mbid": "510e738f-c133-3e62-9737-ce0f4eef7e05",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f4bca16bb328a017e56f882609760822ac2ec55e7d06a9e36c09d7d4eeadac23",
+      "response_path": "releases/6a48c757-67c2-4443-ad31-64ddb853a1e9.json",
+      "musicbrainz_title": "Mad Thad",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "510e738f-c133-3e62-9737-ce0f4eef7e05",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "6a673cc7-d1bb-4827-aa3e-88057c45644c",
       "album_title": "In the Wee Small Hours",
       "artist": "",
@@ -26902,7 +27112,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "03bbef1749b2fe5c6b540c3fca583b11f26d0cbd2183b7843deabce3f601b9b4",
       "response_path": "releases/6ceb7c27-7f05-425e-9162-b5592f10fa8f.json",
       "musicbrainz_title": "Blue Starr",
@@ -28721,6 +28931,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "73db6603-83cd-48b3-9e4a-87935cd31bca",
+      "album_title": "Dream Street",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/73db6603-83cd-48b3-9e4a-87935cd31bca",
+      "discovery": {
+        "release_group_mbid": "4a7a796a-220c-3305-81b7-025d1227f620",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "59fba25c0372f24b67d9c6aa574cad6fca46e784354fe4e1e0e20e0c525f1078",
+      "response_path": "releases/73db6603-83cd-48b3-9e4a-87935cd31bca.json",
+      "musicbrainz_title": "Dream Street",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4a7a796a-220c-3305-81b7-025d1227f620",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "73efbdf4-e096-42be-9805-926eaef6836a",
       "album_title": "The Cool Voice of Rita Reys",
       "artist": "",
@@ -29551,7 +29791,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0f4e59d2ad768501c26aaf3a96a49bcf50ad5df663a42d504177e22b76ef85b1",
       "response_path": "releases/7688ac72-40b1-40b9-b601-33e2940725c3.json",
       "musicbrainz_title": "Back Country Suite for Piano, Bass and Drums",
@@ -29592,6 +29832,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "76dad37e-ecf5-4440-a614-0cdc0fd1576b",
+      "album_title": "Danny at the Palace",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/76dad37e-ecf5-4440-a614-0cdc0fd1576b",
+      "discovery": {
+        "release_group_mbid": "1efe4076-ff8c-4f70-a8e8-c95d72ed1982",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "dcf2673975888c224c55be3dcb47e056ecdaa265e3fa7c564b0c44e55fe59eb7",
+      "response_path": "releases/76dad37e-ecf5-4440-a614-0cdc0fd1576b.json",
+      "musicbrainz_title": "Danny at the Palace",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1efe4076-ff8c-4f70-a8e8-c95d72ed1982",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
     },
     {
       "release_mbid": "76eedfba-b36f-4552-97e0-8575368ce37c",
@@ -32038,6 +32308,36 @@
       "expected_track_count": 21
     },
     {
+      "release_mbid": "815e2e80-3a7a-48c4-9d86-7333ce4c2e68",
+      "album_title": "Turk Murphy's San Francisco Jazz, Vol.2",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/815e2e80-3a7a-48c4-9d86-7333ce4c2e68",
+      "discovery": {
+        "release_group_mbid": "f75ff5ff-84ac-4dc6-ad21-3f0452553ed7",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e5582f64b13a0894e75a0e382af0fd810fa558f52ed75254bd13b246dd4970a3",
+      "response_path": "releases/815e2e80-3a7a-48c4-9d86-7333ce4c2e68.json",
+      "musicbrainz_title": "Turk Murphy's San Francisco Jazz, Vol.2",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f75ff5ff-84ac-4dc6-ad21-3f0452553ed7",
+      "media_count": 1,
+      "observed_track_count": 16,
+      "expected_track_count": 16
+    },
+    {
       "release_mbid": "819fb2ac-5327-4001-b0d7-2fa0e91e67b7",
       "album_title": "Clifford Brown and Max Roach at Basin Street",
       "artist": "",
@@ -32685,7 +32985,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "fa33eab4f9eb12763e08bfae6ca6f15a3ad9946cf9d64935bf5783dc22354dae",
       "response_path": "releases/850e2667-a36a-4288-be21-0e9694f7d8f0.json",
       "musicbrainz_title": "Hi-Fi Salute to Bunny",
@@ -33405,7 +33705,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "46a4af253da3d850e665bfa25cd8a3848b69449814036d98c21fee2038a6c538",
       "response_path": "releases/879aa6b7-ada4-4163-9c4d-392d1ba8ccd6.json",
       "musicbrainz_title": "Frances Faye Sings Folk Songs",
@@ -35685,7 +35985,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "db3ab9f6a2d0267769f4d29317da617acdefa5f5a25189211d900781e9ffabc6",
       "response_path": "releases/90e3148f-37c6-4a78-9238-bade44fcc80d.json",
       "musicbrainz_title": "Lea in Love",
@@ -36165,7 +36465,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a4f767237b29e001753f6021674cbc7d2fcb46b294cb1733c2046c6653097d02",
       "response_path": "releases/91ef7093-783a-49f3-87b9-967ac02108bb.json",
       "musicbrainz_title": "Ted Heath Plays Al Jolson Classics",
@@ -37179,6 +37479,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "96ce48b0-8dc4-4208-8809-65fe1a9de87f",
+      "album_title": "New Orleans Shuffle",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/96ce48b0-8dc4-4208-8809-65fe1a9de87f",
+      "discovery": {
+        "release_group_mbid": "1936436d-7e05-48d1-926e-a234b3d1d82d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3d3d75bacb39e2e9e4bcc169a3c18b9a335de7984294c2f782bd6d6a0894fe10",
+      "response_path": "releases/96ce48b0-8dc4-4208-8809-65fe1a9de87f.json",
+      "musicbrainz_title": "New Orleans Shuffle",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1936436d-7e05-48d1-926e-a234b3d1d82d",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "96e4a8ae-fac1-498a-87bd-a4b75b059ac3",
       "album_title": "Charles Trenet et Jacques Hélian vous invitent à la danse: Les airs de Charles Trenet interpretés par Jacques Hélian et son orchestre",
       "artist": "",
@@ -37447,6 +37777,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "9807fb04-2b1b-43c3-a6f7-7a1ef2a86648",
+      "album_title": "April in Paris",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/9807fb04-2b1b-43c3-a6f7-7a1ef2a86648",
+      "discovery": {
+        "release_group_mbid": "85102673-d6f7-30ce-87c2-8222a9515db4",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5db2527653775724abd2d921caed96ca6c7de980ce66e8b8a791f8f1ccabacea",
+      "response_path": "releases/9807fb04-2b1b-43c3-a6f7-7a1ef2a86648.json",
+      "musicbrainz_title": "April in Paris",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "85102673-d6f7-30ce-87c2-8222a9515db4",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "981c5c28-4202-4d2f-ab04-6a36848d8b67",
@@ -39718,7 +40078,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "44617e432a7fcd9cab7e480796b7d872b986190b494abe6a519543d2ad01acbd",
       "response_path": "releases/a12e030a-6570-4b51-9188-a09f0460bd7f.json",
       "musicbrainz_title": "For Hi-Fi Living, Volume 7: These Foolish Things",
@@ -41069,7 +41429,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "75d994b686238e78aa34dcad3c11d9d5fa9472e19651059cd2cb4b36ec187999",
       "response_path": "releases/a63f6413-a1cc-4486-b8e8-7f021960eccc.json",
       "musicbrainz_title": "Da Roma a New York",
@@ -41369,7 +41729,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "185a45a5bdc26e7447110a2ec130936b63f9354e7bd38f894fac44e28408e810",
       "response_path": "releases/a86250fd-5f97-4a9e-8427-72f10fd3ffa7.json",
       "musicbrainz_title": "Volume 3",
@@ -42185,6 +42545,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "abb08515-f61f-4825-bcb4-16577971cb5e",
+      "album_title": "Deep in the Heart of Dixieland",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/abb08515-f61f-4825-bcb4-16577971cb5e",
+      "discovery": {
+        "release_group_mbid": "8562ce64-1218-473b-bd4a-4c2242cc049d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8cb3fc6bcc60385200d119c9d94afa1dff43b0c3f867899edc080e91afffae1a",
+      "response_path": "releases/abb08515-f61f-4825-bcb4-16577971cb5e.json",
+      "musicbrainz_title": "Deep in the Heart of Dixieland",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "8562ce64-1218-473b-bd4a-4c2242cc049d",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
     },
     {
       "release_mbid": "abbb3920-d599-4809-b1f2-0aa95653ba71",
@@ -44640,7 +45030,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1ee922d165e474b61bb451eaa11595647a63777e9a0fdd86f3a4bdd935bb2f4e",
       "response_path": "releases/b490c7ca-0b83-44e0-89df-ae2577a15dfc.json",
       "musicbrainz_title": "Volume 1",
@@ -44651,6 +45041,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "b4a47e16-52c9-4e02-8fdc-544bbf0d9a6b",
+      "album_title": "Jazz Festival Sopot",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b4a47e16-52c9-4e02-8fdc-544bbf0d9a6b",
+      "discovery": {
+        "release_group_mbid": "0e0faae7-0505-4bda-8f0f-43f17cf62ac9",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e338d55175351b484164d304adedcf6f5f3b7bdbd1e6ba4f92832a5e36f377b1",
+      "response_path": "releases/b4a47e16-52c9-4e02-8fdc-544bbf0d9a6b.json",
+      "musicbrainz_title": "Jazz Festival Sopot",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "CH",
+      "release_group_mbid": "0e0faae7-0505-4bda-8f0f-43f17cf62ac9",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "b4bc02c9-e954-40dc-be36-a1285fb40ab0",
@@ -46217,6 +46637,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "b9077c95-5e70-4db6-bc6c-8a05ed8795d8",
+      "album_title": "Dizzy in Greece",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b9077c95-5e70-4db6-bc6c-8a05ed8795d8",
+      "discovery": {
+        "release_group_mbid": "428c96bd-10b2-4bbb-ad7a-564bdfda4617",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3403b7d70ce6a4e99461bebf7d10f38949f7322d0a31a728059182047772d208",
+      "response_path": "releases/b9077c95-5e70-4db6-bc6c-8a05ed8795d8.json",
+      "musicbrainz_title": "Dizzy in Greece",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "428c96bd-10b2-4bbb-ad7a-564bdfda4617",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "b917931c-625d-47e9-92fd-3a8594557f55",
       "album_title": "A Date With Jimmy Smith, Volume 1",
       "artist": "",
@@ -47677,7 +48127,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ff1295aa13a347114bd3378ed63fe987a4f806ab3da0d6be108bda1ec52da36f",
       "response_path": "releases/bf36f5d0-50d0-4c4a-8782-463d5b3a9f1b.json",
       "musicbrainz_title": "Volume 2",
@@ -48307,7 +48757,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "62fa1e7746f65a8b50cb2093adf877bd2f02cc765e3b0872bd75a47bb3157253",
       "response_path": "releases/c12cd291-41bf-465d-88b9-9788ce0406ad.json",
       "musicbrainz_title": "Nancy Steele Sings for Parties",
@@ -49580,6 +50030,36 @@
       "expected_track_count": 2
     },
     {
+      "release_mbid": "c6ea15be-6e91-4836-9164-0c24bcf907d6",
+      "album_title": "Turk Murphy's San Francisco Jazz, Vol. 1",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c6ea15be-6e91-4836-9164-0c24bcf907d6",
+      "discovery": {
+        "release_group_mbid": "76b01cc2-d159-4866-b33c-927733c46e14",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f00766268fbb65c6b5bcf1c8917e71bc3c5fa1bb1ab32d3f02c9a7acefaa50d7",
+      "response_path": "releases/c6ea15be-6e91-4836-9164-0c24bcf907d6.json",
+      "musicbrainz_title": "Turk Murphy's San Francisco Jazz, Vol. 1",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "76b01cc2-d159-4866-b33c-927733c46e14",
+      "media_count": 1,
+      "observed_track_count": 16,
+      "expected_track_count": 16
+    },
+    {
       "release_mbid": "c71d92c6-9b32-4c1c-b606-6e0999001322",
       "album_title": "Bing Sings Whilst Bregman Swings",
       "artist": "",
@@ -49698,6 +50178,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "c7b3d386-2784-4afc-b286-928fb0dd594e",
+      "album_title": "Sings for Playboys",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c7b3d386-2784-4afc-b286-928fb0dd594e",
+      "discovery": {
+        "release_group_mbid": "e74e0762-19e0-4681-a9d2-7a1cb9951577",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "72f2661e1f8d02bde5b402a2f0955fd3fee32aa22a485c88c14774106ce85444",
+      "response_path": "releases/c7b3d386-2784-4afc-b286-928fb0dd594e.json",
+      "musicbrainz_title": "Sings for Playboys",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "e74e0762-19e0-4681-a9d2-7a1cb9951577",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "c7ee0df8-f67b-4352-baff-8afc35350b77",
@@ -50572,6 +51082,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "149d812c-9473-42a0-80fd-4b6c2b7ebe4a",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "cb589e1e-218e-4e83-a58b-45250889a22b",
+      "album_title": "Make Love to Me",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/cb589e1e-218e-4e83-a58b-45250889a22b",
+      "discovery": {
+        "release_group_mbid": "87b49616-572f-379f-9d6b-d60adeedda29",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "546ab6259e3a98c2206356e274ae3aedf0af320092f4897a4056c1e51b802399",
+      "response_path": "releases/cb589e1e-218e-4e83-a58b-45250889a22b.json",
+      "musicbrainz_title": "Make Love to Me",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "87b49616-572f-379f-9d6b-d60adeedda29",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
@@ -52276,7 +52816,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6c192e9261418470bcbde517490e7259eec54198833f71793589edb3ff32ee7e",
       "response_path": "releases/d2b28455-f192-437e-a8cb-cacf9a157215.json",
       "musicbrainz_title": "Do Re Mi",
@@ -52799,6 +53339,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "d57acf5c-1a84-4eb5-bc96-89e662feac6a",
+      "album_title": "Vol. II",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d57acf5c-1a84-4eb5-bc96-89e662feac6a",
+      "discovery": {
+        "release_group_mbid": "ca304a29-6d1f-4cd1-b916-cbd1d4265f9f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9b11e1f5c129fcfeffd7775d7400157c8cc42af9beeec8142175e2991dec36b7",
+      "response_path": "releases/d57acf5c-1a84-4eb5-bc96-89e662feac6a.json",
+      "musicbrainz_title": "Vol. II",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ca304a29-6d1f-4cd1-b916-cbd1d4265f9f",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "d57ce6d0-edd7-480c-8348-6f1edfc07b12",
       "album_title": "Traditional Jazz Scene 1956",
       "artist": "",
@@ -53296,7 +53866,7 @@
         "discovered_at": "2026-12-26T08:31:32.740555+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "87f133827ecb035282902f40a43a781246d29575edddbb9a5cfe5472ca202cec",
       "response_path": "releases/d8b7b7af-660d-4bfb-a207-88869a60faed.json",
       "musicbrainz_title": "Goin' to Kansas City Blues",
@@ -54027,6 +54597,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "db8ee566-c8a9-4998-8f75-6a9c2bb8a3b5",
+      "album_title": "Fresh and Fancy-Free",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/db8ee566-c8a9-4998-8f75-6a9c2bb8a3b5",
+      "discovery": {
+        "release_group_mbid": "03621556-ce01-4948-b035-6779ca5f8488",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c251aab641b929315bb16d4febe13f45318a783898ffce917d7ac29fe77f3f65",
+      "response_path": "releases/db8ee566-c8a9-4998-8f75-6a9c2bb8a3b5.json",
+      "musicbrainz_title": "Fresh and Fancy-Free",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "03621556-ce01-4948-b035-6779ca5f8488",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "db9ed34b-b10c-489a-9903-4871ba6f7473",
@@ -59286,6 +59886,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "f0f8efee-6c81-4d0c-8256-b1929e3fdb60",
+      "album_title": "Tailgate!",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f0f8efee-6c81-4d0c-8256-b1929e3fdb60",
+      "discovery": {
+        "release_group_mbid": "260c4ae7-560d-4667-b72c-ba90a11dcded",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9bb84ccee19b6e6452a502f488523cefe5c452e6f915c6ea286037ab62840fbf",
+      "response_path": "releases/f0f8efee-6c81-4d0c-8256-b1929e3fdb60.json",
+      "musicbrainz_title": "Tailgate!",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "260c4ae7-560d-4667-b72c-ba90a11dcded",
+      "media_count": 1,
+      "observed_track_count": 16,
+      "expected_track_count": 16
+    },
+    {
       "release_mbid": "f11007a4-234e-45fc-8ee1-210dcaa05359",
       "album_title": "I Only Have Eyes for Shu",
       "artist": "",
@@ -61838,6 +62468,36 @@
       "media_count": 4,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "fa2bba2c-f4d3-4a19-ad45-b46154a2a34a",
+      "album_title": "Pres and Teddy",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/fa2bba2c-f4d3-4a19-ad45-b46154a2a34a",
+      "discovery": {
+        "release_group_mbid": "20698855-1fc1-3966-bfa2-d1d9f728765f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:38:28.659396+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "51dc8cc461ad19c8e490d0726e3e60dcc51f0e219773ab52cf4a6033739d13cf",
+      "response_path": "releases/fa2bba2c-f4d3-4a19-ad45-b46154a2a34a.json",
+      "musicbrainz_title": "Pres and Teddy",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "20698855-1fc1-3966-bfa2-d1d9f728765f",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "fa4af688-35de-4195-a829-873ff87f0455",
