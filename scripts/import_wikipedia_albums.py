@@ -66,7 +66,7 @@ class ImportProblem(Exception):
 
 
 def clean_markup(value: str) -> str:
-    value = re.sub(r"<br\\s*/?>", " ", str(value), flags=re.I)
+    value = re.sub(r"<br\s*/?>", " ", str(value), flags=re.I)
     value = mwparserfromhell.parse(value).strip_code()
     value = value.replace("\xa0", " ").replace("\u2009", " ")
     value = re.sub(r"<[^>]+>", " ", value)
