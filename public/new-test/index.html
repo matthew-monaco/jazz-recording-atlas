@@ -22,7 +22,7 @@ input{flex:1;min-width:220px}.stats{margin-left:auto;color:var(--muted);font:11p
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
 .field{min-width:0}.field.wide{grid-column:1/-1}.field dt{font:9px ui-monospace,monospace;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}.field dd{margin:0;overflow-wrap:anywhere}
 ul.personnel{list-style:none;margin:0;padding:0}ul.personnel li{padding:2px 0}.role{color:var(--muted)}
-.missing{color:var(--warn)}.not-applicable{color:var(--muted);font-style:italic}.reissue{color:var(--gold);font-weight:600}
+.missing{color:var(--warn)}.not-applicable{color:var(--muted);font-style:italic}.reissue{color:var(--gold);font-weight:600}.first-appearance{display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid #66543b;border-radius:999px;color:var(--gold);font:10px/1.5 ui-monospace,monospace;vertical-align:2px;white-space:nowrap}
 .source a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .empty,.error{padding:24px;border:1px dashed var(--line);color:var(--muted)}
 footer{margin-top:36px;color:var(--muted);font-size:11px}
@@ -59,7 +59,7 @@ function render(){
  $("#results").innerHTML=groups.map(group=>{
   const a=group[0];
   return '<section class="album"><header class="album-head"><h2>'+esc(a.album_title||"ALBUM TITLE NOT FOUND")+'</h2><div class="album-meta">'+esc(a.album_artist||"ALBUM ARTIST NOT FOUND")+' · '+esc(a.release_year||"RELEASE YEAR NOT FOUND")+' · '+esc(a.record_label||"RECORD LABEL NOT FOUND")+'</div></header>'+
-  group.map(t=>'<article class="track"><div class="track-top"><h3>'+(t.note&&t.note.startsWith("*")?'<span class="reissue">*</span>':"")+esc(t.track_name||"TRACK NAME NOT FOUND")+'</h3><span class="duration">'+esc(t.track_duration||"TRACK DURATION NOT FOUND")+'</span></div><dl class="fields">'+
+  group.map(t=>'<article class="track"><div class="track-top"><h3>'+(t.note&&t.note.startsWith("*")?'<span class="reissue">*</span>':"")+esc(t.track_name||"TRACK NAME NOT FOUND")+(t.later_release_label?'<span class="first-appearance">'+esc(t.later_release_label)+'</span>':"")+'</h3><span class="duration">'+esc(t.track_duration||"TRACK DURATION NOT FOUND")+'</span></div><dl class="fields">'+
   show("Composer",t.composer)+show("Lyricist",t.lyricist||"NOT APPLICABLE")+
   '<div class="field wide"><dt>Track-specific personnel</dt><dd>'+(Array.isArray(t.personnel)&&t.personnel.length?'<ul class="personnel">'+t.personnel.map(p=>'<li>'+esc(p.name||"PERSON NOT FOUND")+' <span class="role">— '+esc(p.instrument||"INSTRUMENT NOT FOUND")+'</span></li>').join("")+'</ul>': '<span class="missing">'+esc(t.personnel_status||"PERSONNEL NOT FOUND")+'</span>')+(t.personnel_scope?'<div class="role">Credit scope: '+esc(t.personnel_scope)+'</div>':"")+'</dd></div>'+
   show("Recording date",t.recording_date)+show("Note",t.note||"")+
