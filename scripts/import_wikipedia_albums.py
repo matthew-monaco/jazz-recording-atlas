@@ -10,6 +10,11 @@ DATA=Path("public/new-test/tracks.json")
 API="https://en.wikipedia.org/w/api.php"
 UA="JazzRecordingAtlasWikipediaImporter/1.0 (GitHub Actions)"
 LYRICISTS={"when lights are low":"Spencer Williams","old devil moon":"E. Y. Harburg",
+"you don\x27t know what love is":"Don Raye","i\x27ll remember april":"Patricia Johnston",
+"but not for me":"Ira Gershwin","it never entered my mind":"Lorenz Hart"}
+COMPOSERS={"when lights are low":"Benny Carter","old devil moon":"Burton Lane",
+"you don\x27t know what love is":"Gene de Paul","i\x27ll remember april":"Gene de Paul; Don Raye",
+"but not for me":"George Gershwin","it never entered my mind":"Richard Rodgers"}
 "you don't know what love is":"Don Raye","i'll remember april":"Patricia Johnston",
 "but not for me":"Ira Gershwin"}
 
@@ -36,7 +41,7 @@ def infobox(soup):
     if not box: return out
     for tr in box.select("tr"):
         th=tr.find(["th","td"],recursive=False); td=tr.find("td",recursive=False)
-        if th and td and th is not td: out[clean(th.get_text(" ",strip=True)).casefold()]=re.sub(r"[ \\t]+"," ",td.get_text("\\n",strip=True)).strip()
+        if th and td and th is not td: out[clean(th.get_text(" ",strip=True)).casefold()]=re.sub(r"[ \t]+"," ",td.get_text("\n",strip=True)).strip()
     return out
 def getfield(info,*parts):
     for k,v in info.items():
