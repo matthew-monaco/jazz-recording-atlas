@@ -14,3 +14,8 @@ This directory is an isolated, review-only experiment on the `experiment/wikiped
 - Prefix `note` with `*` only when a track/version first appeared as part of a later edition or reissue of that same album (for example, a bonus track or alternate version explicitly issued on a later reissue of that album). Do not include or mark material merely because it later appeared on a separate album, compilation, or unrelated release—even if it comes from the same recording session.\n- For every `*` track, set `later_release_label` to a short visible label naming the specific later edition/reissue and year. The review page displays this as a small pill beside the track title. The asterisk and label must refer to the same later-first-appearance event.
 
 The page reads `tracks.json` in the browser and groups the view by album. It is not imported into the existing application and does not alter the live catalogue, build pipeline, or existing database.
+
+
+## Automated no-AI import
+
+A queue-based Python importer now lives in [`data/wikipedia-importer/README.md`](../../data/wikipedia-importer/README.md). It reads Wikipedia article structure directly, has no AI/API dependency, and is tested on a feature branch before queue submissions are committed to this experimental dataset.
