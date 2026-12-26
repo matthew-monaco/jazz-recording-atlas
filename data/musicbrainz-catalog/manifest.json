@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T02:12:37.737850+00:00",
+  "fetched_at": "2026-12-26T02:18:44.458581+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 1197,
-  "fetched_count": 24,
-  "reused_count": 1173,
+  "seed_release_count": 1210,
+  "fetched_count": 13,
+  "reused_count": 1197,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 1197,
+  "release_count": 1210,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -254,7 +254,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "da7ac91bfb9a181f2c13c25977366ef2909c1626fa70457f671f2dc45a5d9e21",
       "response_path": "releases/00d7ade1-daad-4a38-887b-6282a5998d16.json",
       "musicbrainz_title": "Duet",
@@ -614,7 +614,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "be20a3325b1180f6dc27f17043399a5c0c2c6866dfb4271569633799ce90e897",
       "response_path": "releases/0497c5d2-846a-49f4-9d48-7e81c8858064.json",
       "musicbrainz_title": "Meditations",
@@ -1585,7 +1585,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "34fe764501141b8fe564fa55670da403529fa7166422e856b79a92924376d48f",
       "response_path": "releases/09d238f8-22b0-4d52-aa73-958f393dfab9.json",
       "musicbrainz_title": "Bohemia After Dark",
@@ -2226,6 +2226,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "0d6511f6-af35-4229-9ead-a44a8959b7d9",
+      "album_title": "Shearing in Hi Fi",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0d6511f6-af35-4229-9ead-a44a8959b7d9",
+      "discovery": {
+        "release_group_mbid": "1bf0eff2-9207-4570-8e4a-d66547ecdb47",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T02:17:45.962249+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "924afe7ac6aab6d4aca523bef369774671a29468b8f5e2a0034bfa25e0355956",
+      "response_path": "releases/0d6511f6-af35-4229-9ead-a44a8959b7d9.json",
+      "musicbrainz_title": "Shearing in Hi Fi",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1bf0eff2-9207-4570-8e4a-d66547ecdb47",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "0d9a85f7-0e80-4378-bbce-e4261de3c51f",
       "album_title": "The Big Beat",
       "artist": "Art Blakey & The Jazz Messengers",
@@ -2577,7 +2607,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "cb9414e36037b87c732ff7f255fe5a0d79fbad308d715210283591751a87016c",
       "response_path": "releases/0f275c9b-fa87-4ce8-bf9d-5c98d754bc16.json",
       "musicbrainz_title": "Concert Jazz",
@@ -2877,7 +2907,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "316c9f5b3966e65b7e1cd484512a424fb8d36a771c08f2592de9d111755ef3d6",
       "response_path": "releases/10b86487-29d8-42c1-ae62-09a55f4e500d.json",
       "musicbrainz_title": "New Jazz Sounds",
@@ -4590,7 +4620,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f3c452d1596dfea08c7c7a6261834defe7a25765964fa9802464ace8dfd6e006",
       "response_path": "releases/1ed36533-43d2-45d2-8fcf-69a7a6fc28f2.json",
       "musicbrainz_title": "Milt Jackson With John Lewis, Percy Heath, Kenny Clarke, Lou Donaldson And The Thelonious Monk Quintet",
@@ -4691,6 +4721,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "1f893794-ad5d-4caf-bc83-08df9febab6c",
+      "album_title": "The Max Roach Quartet featuring Hank Mobley",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1f893794-ad5d-4caf-bc83-08df9febab6c",
+      "discovery": {
+        "release_group_mbid": "d3ade45f-0af6-48cd-8231-5949b582ea8a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T02:17:45.962249+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "48609abfb928558cd8275021d89ead8e430715436b6cd48ac8eecca5a92fbde1",
+      "response_path": "releases/1f893794-ad5d-4caf-bc83-08df9febab6c.json",
+      "musicbrainz_title": "The Max Roach Quartet featuring Hank Mobley",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d3ade45f-0af6-48cd-8231-5949b582ea8a",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "1fb58a29-a3ac-48e1-8d5e-4e1fa3655fe2",
@@ -4860,7 +4920,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b39291670eeb4cfadd0f1ab5f703dee6814bef82bfc6a305aa57d9b71357e1e0",
       "response_path": "releases/205b48cf-050f-4b0c-8178-0851a9e44520.json",
       "musicbrainz_title": "The Magnificent Charlie Parker",
@@ -5909,7 +5969,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ca503c00c9701675f329c5727c3a2b5f6a48c78987633b01ae1880c65dacbb62",
       "response_path": "releases/276629e3-55c8-43cf-9227-09ccdc0740a5.json",
       "musicbrainz_title": "Opus de Jazz",
@@ -6190,6 +6250,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "297f425f-5db1-4549-8357-78ec94d96d2e",
+      "album_title": "Vol. 2",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/297f425f-5db1-4549-8357-78ec94d96d2e",
+      "discovery": {
+        "release_group_mbid": "a2389ca1-b77a-4539-8952-a69d548f1b21",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T02:17:45.962249+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ecb8635bee4c8ea9761e3d8975db0338f37100345eebbc3fd3277c0db3492c7b",
+      "response_path": "releases/297f425f-5db1-4549-8357-78ec94d96d2e.json",
+      "musicbrainz_title": "Vol. 2",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "a2389ca1-b77a-4539-8952-a69d548f1b21",
+      "media_count": 1,
+      "observed_track_count": 2,
+      "expected_track_count": 2
     },
     {
       "release_mbid": "29ad0ae2-60af-477f-8319-19ff70707ab1",
@@ -9889,7 +9979,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "bddd4831455c4c89475a89796a67703ea4d6ce91ae76f0b7b95f9d749dc09a38",
       "response_path": "releases/43eb53b4-4c3b-4050-ac35-b7d94da952a8.json",
       "musicbrainz_title": "Basses Loaded!",
@@ -12421,7 +12511,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "43d8573620263579b5fee5bc492c825e7bd18f801e8bf891bae6f9e8fbd209b0",
       "response_path": "releases/572de611-29ee-4981-aa12-be91b17660c0.json",
       "musicbrainz_title": "The Art Tatum - Roy Eldridge - Alvin Stoller - John Simmons Quartet",
@@ -13274,6 +13364,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "5ecf921c-4844-4111-9823-7fcaae571c9a",
+      "album_title": "Jam Session Featuring Maynard Ferguson",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/5ecf921c-4844-4111-9823-7fcaae571c9a",
+      "discovery": {
+        "release_group_mbid": "d7f6b262-29b6-4ddc-a7ae-4703451ac944",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T02:17:45.962249+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a4accf8fa145097b483d36a4bb035ba23af765f700f2ee15efde72ef36310623",
+      "response_path": "releases/5ecf921c-4844-4111-9823-7fcaae571c9a.json",
+      "musicbrainz_title": "Jam Session Featuring Maynard Ferguson",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d7f6b262-29b6-4ddc-a7ae-4703451ac944",
+      "media_count": 1,
+      "observed_track_count": 2,
+      "expected_track_count": 2
+    },
+    {
       "release_mbid": "5ed9b899-185e-4628-a973-ba3b1f3e45f7",
       "album_title": "Gerry Mulligan Quartet",
       "artist": "",
@@ -13804,7 +13924,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0d7ef1f3fe5f66f97489244a2d6f6dd22036757b1a87003baf19dae3111c09d4",
       "response_path": "releases/61ee8f8a-3770-4b40-b52a-92950c5763ee.json",
       "musicbrainz_title": "East Coast Jazz - 5",
@@ -15335,6 +15455,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "6c480384-0d43-4f7c-a5bf-50d5566d301c",
+      "album_title": "Gerry Mulligan Quartet",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/6c480384-0d43-4f7c-a5bf-50d5566d301c",
+      "discovery": {
+        "release_group_mbid": "272f2e56-61e6-4b06-a310-6b48962a8c51",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T02:17:45.962249+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c43d8165f0d19571ec01b118695153838541c3342b89b80dc984f06d58441cac",
+      "response_path": "releases/6c480384-0d43-4f7c-a5bf-50d5566d301c.json",
+      "musicbrainz_title": "Gerry Mulligan Quartet",
+      "musicbrainz_date": "2016",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "XW",
+      "release_group_mbid": "272f2e56-61e6-4b06-a310-6b48962a8c51",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "6cb003f5-54e3-4eae-9cdd-ab5ba69d27aa",
       "album_title": "Strings and Keys",
       "artist": "",
@@ -15898,7 +16048,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "29dc99ee6f0f259df1bfe11809ff23d32ddbe347ac76fc59fffb147fa946868c",
       "response_path": "releases/6f911fb4-aab1-4d18-bba8-012e926a0eaa.json",
       "musicbrainz_title": "Jazz at Ann Arbor",
@@ -16781,6 +16931,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "75239a4b-aa0d-4a0a-b4f1-b189f3395006",
+      "album_title": "Jazz Collaborations, Vol. I",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/75239a4b-aa0d-4a0a-b4f1-b189f3395006",
+      "discovery": {
+        "release_group_mbid": "8615fd59-6254-4ab3-b693-7305b9c246dc",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T02:17:45.962249+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "fdfbec0cafbdd3bbce627ce8d41cf1a6958357b8e50f6b70ef78b2c40e0ebfe4",
+      "response_path": "releases/75239a4b-aa0d-4a0a-b4f1-b189f3395006.json",
+      "musicbrainz_title": "Jazz Collaborations, Vol. I",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "8615fd59-6254-4ab3-b693-7305b9c246dc",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
+    },
+    {
       "release_mbid": "75487144-4fa7-4944-b23a-d6a46e31986a",
       "album_title": "Eleven",
       "artist": "",
@@ -17311,7 +17491,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ef39521bb8b8ac9e500f778203acb69e9e7167df1650728faec5ac58b752d4bc",
       "response_path": "releases/780429dc-3739-432a-beba-41157dc39ea2.json",
       "musicbrainz_title": "Roy Haynes Modern Group",
@@ -17401,7 +17581,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1813f46ed0faebc2782b493318cfa5a53d39d2172696e65d53e577e1346e8368",
       "response_path": "releases/78f0db3b-2296-4630-9138-44ec2942bd0b.json",
       "musicbrainz_title": "Charlie Parker Memorial",
@@ -17671,7 +17851,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0974848b99572097d955ab7eaef84aee37d36e118f566504299d508b2aacdf56",
       "response_path": "releases/7acd38f4-939f-4e17-9d9e-bf5111d9e11f.json",
       "musicbrainz_title": "Miles Davis, Volume 1",
@@ -19575,7 +19755,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "07caf4e556d49ca7e22e55dfc25c03778ce74a23391f170debc3d5f8adc0796c",
       "response_path": "releases/8b861b79-9124-4a85-b02e-ff091371576d.json",
       "musicbrainz_title": "Paul Bley",
@@ -20265,7 +20445,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f0957678753845e1a9a6f3d061a18a24a9d530fe825b9218b8a387ddf463cf2c",
       "response_path": "releases/90427ae3-d024-430f-baab-8fdaa181909b.json",
       "musicbrainz_title": "Flamingo, Volume 2",
@@ -22768,7 +22948,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "df44bce72d9e1fe5b90e46da3547f0e9a6c8ee4bebef3c700721968cdce98c6f",
       "response_path": "releases/9f0a128b-87e9-4226-8408-830fa7232aa6.json",
       "musicbrainz_title": "Music for Tired Lovers",
@@ -23592,6 +23772,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "a4efaa76-9a51-4759-bfa9-22cf1cead227",
+      "album_title": "Jazz in Paris: Blue and Sentimental",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a4efaa76-9a51-4759-bfa9-22cf1cead227",
+      "discovery": {
+        "release_group_mbid": "ea7a26f6-3f15-46fb-a8ae-5c3ffa3f6f76",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T02:17:45.962249+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7e728a84a87f7799b328010f656be07704aef2117251f6688a8963e74495e37d",
+      "response_path": "releases/a4efaa76-9a51-4759-bfa9-22cf1cead227.json",
+      "musicbrainz_title": "Blue and Sentimental",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "ea7a26f6-3f15-46fb-a8ae-5c3ffa3f6f76",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "a50535e6-4191-4a36-bfc1-36285374d600",
       "album_title": "8 to the Bar (Two Piano Boogie Woogie for Dancing)",
       "artist": "",
@@ -24354,7 +24564,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d789a1ea113c6b5258235bd12e1afb4aa5cb0ea3fac6022de1af8f1b6af957e1",
       "response_path": "releases/ab43a2ad-5a4b-48c2-8fc1-09f60d545a05.json",
       "musicbrainz_title": "Presenting Cannonball",
@@ -27907,7 +28117,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "66d76c47672b35cc30ed1b44fb9a1783cc0a8cfe4104daa9ac87f7fbd5300706",
       "response_path": "releases/bf61d6dc-f290-4ac3-907c-c4858a3158f3.json",
       "musicbrainz_title": "Julian Cannonball Adderley",
@@ -28488,6 +28698,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "c29a94ed-dfa8-4f01-b238-a0ba03a5eb2d",
+      "album_title": "The Sound: The Amazing Jean \"Toots\" Thielemans",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c29a94ed-dfa8-4f01-b238-a0ba03a5eb2d",
+      "discovery": {
+        "release_group_mbid": "13861bc0-5791-404b-b5ae-20182b69a3b8",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T02:17:45.962249+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3e709bcc4218df19cdfca31c5bf42ff0f99be253a2c6698364c88f5114a83fa7",
+      "response_path": "releases/c29a94ed-dfa8-4f01-b238-a0ba03a5eb2d.json",
+      "musicbrainz_title": "The Sound: The Amazing Jean \"Toots\" Thielemans",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "13861bc0-5791-404b-b5ae-20182b69a3b8",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "c2f69ec1-1e2f-42a5-ae6d-ebd13905587a",
@@ -29997,6 +30237,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "ce5bceae-f439-47ce-b0a0-24b05f882c31",
+      "album_title": "Stan Getz at The Shrine",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ce5bceae-f439-47ce-b0a0-24b05f882c31",
+      "discovery": {
+        "release_group_mbid": "6219caca-b0b9-3875-84c8-dea6945e33a7",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T02:17:45.962249+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "261b225c77d5dbe3088f53f7a8b322a5e07bd6fee9dafbfd59db2b79a80a1321",
+      "response_path": "releases/ce5bceae-f439-47ce-b0a0-24b05f882c31.json",
+      "musicbrainz_title": "Stan Getz at The Shrine",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "6219caca-b0b9-3875-84c8-dea6945e33a7",
+      "media_count": 2,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "ce79e0bd-e521-40af-a95f-14dfb85dc4c3",
       "album_title": "Black Coffee With Peggy Lee",
       "artist": "",
@@ -30346,7 +30616,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6ab84860fe71508386151ae28da018a8ccd7ba21e96a6f0d6b9ea2bdb222dce6",
       "response_path": "releases/d2b05f86-2d7d-4cfc-828f-ef7574c62f3c.json",
       "musicbrainz_title": "The Genius of Art Tatum #6",
@@ -31696,7 +31966,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c90f7dbe86191fed51f9dcbc29de95634c140ea9a9d05af0b08503a6eb126f8c",
       "response_path": "releases/de710cc1-8754-4d0c-bf6b-e64a8179a314.json",
       "musicbrainz_title": "Clark Terry",
@@ -33816,6 +34086,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "ef4aa861-d45a-403b-8e37-b07883ed86b1",
+      "album_title": "Music for Torching",
+      "artist": "",
+      "seed_release_year": "1955-10",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ef4aa861-d45a-403b-8e37-b07883ed86b1",
+      "discovery": {
+        "release_group_mbid": "8bcacecc-7fa4-4604-ac5f-d7493ff24741",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T02:17:45.962249+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "40294a41732b561fa0e116289dd0d65527913fc772a75f9a38b1c87a4ee01d3d",
+      "response_path": "releases/ef4aa861-d45a-403b-8e37-b07883ed86b1.json",
+      "musicbrainz_title": "Music for Torching",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "8bcacecc-7fa4-4604-ac5f-d7493ff24741",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "ef5937c1-22bd-4c2e-9771-e4f2ad7f4647",
       "album_title": "Jazz & Romantic Places",
       "artist": "",
@@ -34778,6 +35078,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "f4a3a5f6-3784-4736-a09f-0de67f17bcfb",
+      "album_title": "Julian Cannonball Adderley and Strings",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f4a3a5f6-3784-4736-a09f-0de67f17bcfb",
+      "discovery": {
+        "release_group_mbid": "f7fa1974-af6c-4a7d-968d-a8b3bf8929eb",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T02:17:45.962249+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ea2bab3ad06b1de8d644e8e985958964c6c7f18d7f10379e6b91e69713ea8760",
+      "response_path": "releases/f4a3a5f6-3784-4736-a09f-0de67f17bcfb.json",
+      "musicbrainz_title": "Julian Cannonball Adderley and Strings",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f7fa1974-af6c-4a7d-968d-a8b3bf8929eb",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "f4ad6307-46c4-47f4-a784-9def31f35e7c",
       "album_title": "Chute libre",
       "artist": "",
@@ -35517,7 +35847,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "336a37877c3caa64cc74a3bd36ef6a556ffbeddab4643c334c7042bc82d0df4b",
       "response_path": "releases/fb099166-4ccc-44d6-b31c-248999072502.json",
       "musicbrainz_title": "The Hawk Returns",
@@ -35528,6 +35858,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "fb68391f-16e0-4d76-94cd-d63fb6e83a0e",
+      "album_title": "Helen Merrill",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/fb68391f-16e0-4d76-94cd-d63fb6e83a0e",
+      "discovery": {
+        "release_group_mbid": "3ec00147-068d-3ae2-82cf-444f43c60c92",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T02:17:45.962249+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f5ce16e82aaf8e31f680a9957a8782c3fec51f2c5f3be8406eed37596c81a0fb",
+      "response_path": "releases/fb68391f-16e0-4d76-94cd-d63fb6e83a0e.json",
+      "musicbrainz_title": "Helen Merrill",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "3ec00147-068d-3ae2-82cf-444f43c60c92",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
     },
     {
       "release_mbid": "fb91bf2e-d5d1-44e2-9fc1-ac9350d794d6",
@@ -35912,7 +36272,7 @@
         "discovered_at": "2026-12-26T02:10:51.800135+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d178c26db42c53e47c9889edcdac5bdfc84f04f98f3d3c939a5e05248dcdd565",
       "response_path": "releases/fe57e8a0-a1b0-4c49-bc5f-4ea4d30f7d89.json",
       "musicbrainz_title": "The Genius of Art Tatum #9",
@@ -36167,6 +36527,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "ffdd2391-6d79-4397-b59c-7a41c6fe396f",
+      "album_title": "A Shearing Caravan",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ffdd2391-6d79-4397-b59c-7a41c6fe396f",
+      "discovery": {
+        "release_group_mbid": "ef7a4507-6d39-48fe-99ad-488cd87497ab",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T02:17:45.962249+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3b5c440d9336b759c2f26867573a46fd68220894f37694ec037d1914e352ff01",
+      "response_path": "releases/ffdd2391-6d79-4397-b59c-7a41c6fe396f.json",
+      "musicbrainz_title": "A Shearing Caravan",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ef7a4507-6d39-48fe-99ad-488cd87497ab",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     }
   ],
   "scope_note": "This is a curated release subset, not a complete MusicBrainz database dump.",
