@@ -1,8 +1,6 @@
 name: MusicBrainz curated catalog API ingestion
 
 on:
-  schedule:
-    - cron: "15 1,7,13,19 * * *"
   workflow_dispatch:
     inputs:
       limit:
@@ -19,13 +17,12 @@ on:
       - "tests/test_musicbrainz_jazz_album_discovery.py"
       - "tests/test_musicbrainz_api_album_families.py"
       - "tests/test_publish_validated_rebuild_reports.py"
-      - ".github/workflows/musicbrainz-catalog-api-ingestion.yml"
       - "data/album-pipeline/batch-*.json"
 
 permissions:
   contents: write
 
-# Keep one writer; the scheduled watchdog reaps runs that exceed the safety window.
+# Keep one writer; successful sessions are continued by the five-minute completion trigger.
 concurrency:
   group: musicbrainz-curated-catalog-api-ingestion
   queue: max
@@ -134,4 +131,4 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-# Manual continuation requested 2026-12-26 (EST): start a fresh, serialized collection session; workflow behavior unchanged.
+# Successful sessions automatically continue after a five-minute pause; manual dispatch remains available.
