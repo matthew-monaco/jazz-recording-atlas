@@ -60,6 +60,13 @@ jobs:
             --families "$FINAL_FAMILIES" \
             --output "$MUSICBRAINZ_SHADOW_ROOT/shadow/jazz-album-families.jsonl" \
             --summary "$MUSICBRAINZ_SHADOW_ROOT/shadow/jazz-discovery-summary.json"
+      - name: Compare shadow candidates with the live API snapshot by exact IDs
+        run: |
+          set -euo pipefail
+          python scripts/compare_musicbrainz_shadow_candidates.py \
+            --live-manifest data/musicbrainz-catalog/manifest.json \
+            --shadow-families "$MUSICBRAINZ_SHADOW_ROOT/shadow/jazz-album-families.jsonl" \
+            --output "$MUSICBRAINZ_SHADOW_ROOT/shadow/live-comparison.json"
       - name: Upload shadow-only review artifacts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -71,6 +78,7 @@ jobs:
             /mnt/jazz-recording-atlas-shadow/data/raw/musicbrainz/work/ingestion-manifest.json
             /mnt/jazz-recording-atlas-shadow/data/raw/musicbrainz/shadow/jazz-discovery-summary.json
             /mnt/jazz-recording-atlas-shadow/data/raw/musicbrainz/shadow/jazz-album-families.jsonl
+            /mnt/jazz-recording-atlas-shadow/data/raw/musicbrainz/shadow/live-comparison.json
           if-no-files-found: warn
           retention-days: 30
 
