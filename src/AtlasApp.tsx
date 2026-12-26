@@ -357,7 +357,6 @@ export default function AtlasApp() {
                             <FilterLink label={recording.title} kind="song" value={recording.compositionKey || recording.title} onFilter={setFilter} />
                             <button className="atlas-play atlas-inline-play" type="button" onClick={() => setPlayer(recording)}
                               aria-label={"Play " + recording.title + " in the embedded player"}><span aria-hidden="true">▶</span> Play</button>
-                            {entry.isBonus && entry.fromReleaseLabel && <span className="atlas-edition-bubble">{entry.fromReleaseLabel}</span>}
                             {entry.flags?.map((flag) => <span className="atlas-flag-bubble" key={flag}>{flagLabel(flag)}</span>)}
                           </div>
                         </div>
@@ -408,6 +407,7 @@ export default function AtlasApp() {
                       <div className="atlas-table-cell atlas-artist-album-cell">
                         <FilterLink label={recording.artist} kind="artist" value={recording.artist} onFilter={setFilter} />, <em><FilterLink className="atlas-filter-link atlas-album-title-link" label={recording.primaryReleaseTitle} kind="primaryAlbum" value={recording.primaryReleaseTitle} onFilter={setFilter} /></em>
                         <span className="atlas-release-year"> ({recording.earliestReleaseYear ? <FilterLink label={recording.earliestReleaseYear} kind="releaseYear" value={recording.earliestReleaseYear} onFilter={setFilter} /> : "year unknown"})</span>
+                        {entry.isBonus && entry.fromReleaseLabel && <div className="atlas-edition-note"><span className="atlas-edition-bubble">{entry.fromReleaseLabel}</span></div>}
                       </div>
                       <div className="atlas-table-cell atlas-duration-cell">
                         <FilterLink label={formatDuration(recording.durationMs)} kind="duration" value={String(recording.durationMs)} onFilter={setFilter} />
