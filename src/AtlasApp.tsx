@@ -58,6 +58,40 @@ function formatPerson(person: Person, includeInstruments = false): string {
   const instruments = includeInstruments && instrumentNames(person.instruments).length ? " — " + instrumentNames(person.instruments).join(", ") : "";
   return person.name + dates + instruments;
 }
+
+function personnelInstrumentRank(person: Person): number {
+  const instruments = instrumentNames(person.instruments).map(normalize);
+  const ranks: Array<[RegExp, number]> = [
+    [/\\b(flute|piccolo|alto flute)\\b/, 0],
+    [/\\b(clarinet|eb clarinet|e-flat clarinet)\\b/, 1],
+    [/\\b(bass clarinet)\\b/, 2],
+    [/\\b(soprano sax|soprano saxophone)\\b/, 3],
+    [/\\b(alto sax|alto saxophone)\\b/, 4],
+    [/\\b(tenor sax|tenor saxophone)\\b/, 5],
+    [/\\b(baritone sax|baritone saxophone|bari sax)\\b/, 6],
+    [/\\b(french horn|horn)\\b/, 7],
+    [/\\b(trumpet|cornet|flugelhorn)\\b/, 8],
+    [/\\b(trombone|bass trombone)\\b/, 9],
+    [/\\b(tuba|sousaphone)\\b/, 10],
+    [/\\b(piano)\\b/, 11],
+    [/\\b(organ|keyboard|synthesizer|synth|electric piano|celesta|harpsichord)\\b/, 12],
+    [/\\b(guitar|banjo|mandolin)\\b/, 13],
+    [/\\b(bass|double bass|upright bass|electric bass|contrabass)\\b/, 14],
+    [/\\b(drums|drum set|drum kit|trap set)\\b/, 15],
+    [/\\b(percussion|vibraphone|marimba|xylophone|congas|bongos|timpani|tambourine|triangle)\\b/, 16],
+  ];
+  const matches = instruments.flatMap((instrument) => {
+    const match = ranks.find(([pattern]) => pattern.test(instrument));
+    return match ? [match[1]] : [];
+  });
+  return matches.length ? Math.min(...matches) : 17;
+}
+
+function sortPersonnel(people: Person[]): Person[] {
+  return people.map((person, index) => ({ person, index, rank: personnelInstrumentRank(person) }))
+    .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    .map(({ person }) => person);
+}
 function normalize(value: string): string {
   return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().trim();
 }
@@ -329,7 +363,7 @@ export default function AtlasApp() {
                         </div>
                         <div className="atlas-personnel-more-row">
                           <div className="atlas-personnel-groups">
-                            {peopleList(recording.personnel).length ? peopleList(recording.personnel).map((person, index) => {
+                            {peopleList(recording.personnel).length ? sortPersonnel(peopleList(recording.personnel)).map((person, index) => {
                               const instruments = instrumentNames(person.instruments);
                               return <div className="atlas-personnel-entry" key={person.name + "-" + index}>
                                 <FilterLink label={person.name} kind="person" value={person.name} onFilter={setFilter} />
