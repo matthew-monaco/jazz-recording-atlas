@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T14:40:03.084774+00:00",
+  "fetched_at": "2026-12-26T14:46:36.446803+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 2318,
-  "fetched_count": 20,
-  "reused_count": 2298,
+  "seed_release_count": 2333,
+  "fetched_count": 15,
+  "reused_count": 2318,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 2318,
+  "release_count": 2333,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -494,7 +494,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6044d40a92855bc358c6f9347290823342f1f57a383c035ffeb1bcfd62e0605f",
       "response_path": "releases/01ac571a-0b81-4c91-9928-4d72e4ffd705.json",
       "musicbrainz_title": "The Most Intimate - Mood Interpretations by Charles Shavers",
@@ -1437,6 +1437,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "05ad08cc-7464-4e24-9f41-79b9239d084e",
+      "album_title": "Sweet Talk",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/05ad08cc-7464-4e24-9f41-79b9239d084e",
+      "discovery": {
+        "release_group_mbid": "391b9d67-0c8b-4c58-99cd-019aa95195c8",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T14:45:19.220905+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "54f16d33e916780a4bee53977634eaca9d9921794d3a4d3d674f0c986ccf0841",
+      "response_path": "releases/05ad08cc-7464-4e24-9f41-79b9239d084e.json",
+      "musicbrainz_title": "Sweet Talk",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "391b9d67-0c8b-4c58-99cd-019aa95195c8",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "05c2b73e-aa81-4920-bff8-43d679abc6c4",
       "album_title": "The Universal Language of Music, Volume 1",
       "artist": "",
@@ -1806,6 +1836,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "0720be0b-5c91-4a13-9f89-3f9789e5593e",
+      "album_title": "Music for Suburban Living",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0720be0b-5c91-4a13-9f89-3f9789e5593e",
+      "discovery": {
+        "release_group_mbid": "0c26e59f-eaf4-4d14-85d3-ef16a0899eba",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T14:45:19.220905+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ebfadb40c4cfbcf96ff575aee41e1c43d09d059e5a0880415097f580b4d78ef9",
+      "response_path": "releases/0720be0b-5c91-4a13-9f89-3f9789e5593e.json",
+      "musicbrainz_title": "Music for Suburban Living",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0c26e59f-eaf4-4d14-85d3-ef16a0899eba",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "0755226e-2a60-4169-b4e8-d616adf25302",
@@ -4120,6 +4180,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "0e9ed626-af83-4563-a05d-78bb6b86f727",
+      "album_title": "The Forward Sound",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0e9ed626-af83-4563-a05d-78bb6b86f727",
+      "discovery": {
+        "release_group_mbid": "15400142-9efc-4803-b665-907d2683a5e6",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T14:45:19.220905+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b2776c3c4612e6a342833f1f609955c3cf043280fd7eb162c3fe16522cdeab1c",
+      "response_path": "releases/0e9ed626-af83-4563-a05d-78bb6b86f727.json",
+      "musicbrainz_title": "The Forward Sound",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "15400142-9efc-4803-b665-907d2683a5e6",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "0ed03cf9-125e-4cc1-acb2-bdff798c7e37",
       "album_title": "The Les Brown Show",
       "artist": "",
@@ -5491,7 +5581,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "94797e165b60536d72366e25ea8aac33f21ae9379dce7ddb1ded58bcf8bbfc21",
       "response_path": "releases/12831832-d811-44b5-a4a0-b2b6f3d9501c.json",
       "musicbrainz_title": "Funny Face / Of Thee I Sing - Cy Walter Plays Gershwin Classics",
@@ -6553,6 +6643,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "16e1fb44-eaf2-4d47-b4ab-90c5d0cf22f8",
+      "album_title": "\"Avon Cities Jazz\"",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/16e1fb44-eaf2-4d47-b4ab-90c5d0cf22f8",
+      "discovery": {
+        "release_group_mbid": "507ebbca-b60a-4041-a416-32285787e8e5",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T14:45:19.220905+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c58fcc29630e895696bd53dc43a3379d32f431fcd365df2a2fe2456b977883ac",
+      "response_path": "releases/16e1fb44-eaf2-4d47-b4ab-90c5d0cf22f8.json",
+      "musicbrainz_title": "\"Avon Cities Jazz\"",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "507ebbca-b60a-4041-a416-32285787e8e5",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "16ed7b47-e00c-499d-8866-65e660f4c78f",
       "album_title": "Vol. 3",
       "artist": "",
@@ -7470,7 +7590,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7c6c09d6f56955f2ca0c87e003b445d89853d8afd885e641eb766a873233ef5d",
       "response_path": "releases/1a0f6ea1-488d-46d0-8ff2-8c643b9a9699.json",
       "musicbrainz_title": "The Big Reunion",
@@ -7961,6 +8081,36 @@
       "media_count": 1,
       "observed_track_count": 7,
       "expected_track_count": 7
+    },
+    {
+      "release_mbid": "1b6dc9a6-8550-4a57-9ee9-7c05e914e546",
+      "album_title": "Romano Mussolini con Nunzio Rotondo e Lilian Terry",
+      "artist": "",
+      "seed_release_year": "1958-04",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1b6dc9a6-8550-4a57-9ee9-7c05e914e546",
+      "discovery": {
+        "release_group_mbid": "20c6cecc-1cd4-412d-a617-1cdce4a2ab6a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T14:45:19.220905+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "bfbf7f21aad2467bc379326348d8dcfb069dd4c9d1321b8c8b035176e43edfc6",
+      "response_path": "releases/1b6dc9a6-8550-4a57-9ee9-7c05e914e546.json",
+      "musicbrainz_title": "Romano Mussolini con Nunzio Rotondo e Lilian Terry",
+      "musicbrainz_date": "1958-04",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "IT",
+      "release_group_mbid": "20c6cecc-1cd4-412d-a617-1cdce4a2ab6a",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
     },
     {
       "release_mbid": "1bec17e9-01ca-4ce9-b149-ef8a1c9daca6",
@@ -16079,6 +16229,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "3919dda3-a5e3-4f58-8458-384a6dd09fa5",
+      "album_title": "The Spirit of Charlie Parker",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3919dda3-a5e3-4f58-8458-384a6dd09fa5",
+      "discovery": {
+        "release_group_mbid": "4039d8be-4ec0-40e4-ad42-fdb0592787aa",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T14:45:19.220905+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b2ee4f44ef38d1272f507709d06c1825d93d84750cbf38a36c078ab5650751d9",
+      "response_path": "releases/3919dda3-a5e3-4f58-8458-384a6dd09fa5.json",
+      "musicbrainz_title": "The Spirit of Charlie Parker",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4039d8be-4ec0-40e4-ad42-fdb0592787aa",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
+    },
+    {
       "release_mbid": "3920778d-8ab7-4737-ad0a-12132bd028db",
       "album_title": "Introducing Johnny Griffin",
       "artist": "",
@@ -17626,7 +17806,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6e31517e6be51183fbc3ad30efe99236ba77c8769f9f4210347694639cc1ca2e",
       "response_path": "releases/3ffc2f66-c055-40ed-9725-ec1b9be204c9.json",
       "musicbrainz_title": "Rugolo Plays Kenton",
@@ -19197,6 +19377,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "067eb2a1-7bad-4add-9812-2deceb8402cc",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "44b293c7-4c90-4a86-acfe-884480b75dad",
+      "album_title": "Jazz Horizons: Rusty Bryant Plays Jazz",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/44b293c7-4c90-4a86-acfe-884480b75dad",
+      "discovery": {
+        "release_group_mbid": "f15afaad-77a1-4ab3-92e5-973dec042a71",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T14:45:19.220905+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f7974d07b2efeb40fcb7b861d672f40e4599e6a4d33c38b5de61910cf72ec5fd",
+      "response_path": "releases/44b293c7-4c90-4a86-acfe-884480b75dad.json",
+      "musicbrainz_title": "Jazz Horizons: Rusty Bryant Plays Jazz",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f15afaad-77a1-4ab3-92e5-973dec042a71",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
@@ -22715,7 +22925,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2297c65f60e20aa8f09e5d4a007105edb4cb4a33b879ee5c1d81a60cc563fd97",
       "response_path": "releases/53c1a58f-c0e7-444e-9516-87090c626cb8.json",
       "musicbrainz_title": "Don Shirley With 2 Basses",
@@ -22895,7 +23105,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "553293eb31aedc250dc0f3addb4c80b268e641f954c438c4090e5dd5040ea0c4",
       "response_path": "releases/549e6e35-aab9-4e0d-89e7-d3f9a90c68eb.json",
       "musicbrainz_title": "Satchmo at the Crescendo, Vol. 2",
@@ -23862,6 +24072,36 @@
       "media_count": 1,
       "observed_track_count": 16,
       "expected_track_count": 16
+    },
+    {
+      "release_mbid": "575f472f-3c1b-46e9-a3e0-a2aa9b70da90",
+      "album_title": "Sound Ideas",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/575f472f-3c1b-46e9-a3e0-a2aa9b70da90",
+      "discovery": {
+        "release_group_mbid": "5d900718-34fb-4e44-a541-c75bdc1a871b",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T14:45:19.220905+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "170dd0fe7bf6f1fe6ba05bb6cc00a4b693e4cb427030a8fc43abcee8c3cf76dd",
+      "response_path": "releases/575f472f-3c1b-46e9-a3e0-a2aa9b70da90.json",
+      "musicbrainz_title": "Sound Ideas",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "AU",
+      "release_group_mbid": "5d900718-34fb-4e44-a541-c75bdc1a871b",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "576fd648-9fe6-4421-bfc7-ddc9d5e64827",
@@ -25051,7 +25291,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4b63a68fe627c73c1b9b8e1b94321bb34948a581cdb76b4faca7cf7921b6f36c",
       "response_path": "releases/5cd9d3cd-5e73-45da-ba4d-c91ccbc7d360.json",
       "musicbrainz_title": "Solos",
@@ -26341,7 +26581,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "cf625234343b146f4ca3b1e4c52c01f2bfbdd53b81fe3196becebf788da82ef0",
       "response_path": "releases/6143aee4-d273-4487-94b5-ef15ce6d0c92.json",
       "musicbrainz_title": "Guitar and the Wind",
@@ -28161,6 +28401,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "65ef6d53-518c-4852-9655-d025e8123cc7",
+      "album_title": "Summer Sequence",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/65ef6d53-518c-4852-9655-d025e8123cc7",
+      "discovery": {
+        "release_group_mbid": "8192ff6d-6070-472f-9b0a-643be0fb994f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T14:45:19.220905+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1ec8bfb9cd175e70b0dfda1c7a399b5f3cdbf90de651a8856d6cccd0df2f0219",
+      "response_path": "releases/65ef6d53-518c-4852-9655-d025e8123cc7.json",
+      "musicbrainz_title": "Summer Sequence",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "8192ff6d-6070-472f-9b0a-643be0fb994f",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
+    },
+    {
       "release_mbid": "6637005a-58f3-49ab-8031-acb654d62545",
       "album_title": "Crazy Otto",
       "artist": "",
@@ -29152,7 +29422,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "cee42e5d53084b460ad26824e7fff9996e35e6eb8af42b09c9513e677df619ec",
       "response_path": "releases/6ae8e2a1-a6e0-4a8d-a67e-ab9d5f1f2964.json",
       "musicbrainz_title": "Lars Gullin Swings",
@@ -31078,7 +31348,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1156d143a2d2e1c25dd5df64a14974819eab813b32b870b732d304c426e93066",
       "response_path": "releases/713c0eec-4057-4c33-9ad4-593574576eb5.json",
       "musicbrainz_title": "The Art Tatum - Ben Webster Quartet",
@@ -33584,6 +33854,36 @@
       "expected_track_count": 13
     },
     {
+      "release_mbid": "7a102900-08e7-44d4-861b-c898a177ea5a",
+      "album_title": "Young Man Mose",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7a102900-08e7-44d4-861b-c898a177ea5a",
+      "discovery": {
+        "release_group_mbid": "627afb74-2a20-4d6e-b3e2-8f0c0366cdcf",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T14:45:19.220905+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "083460a81963a5c2ecf8a14b01b28d89a2d5ebaa9732be8531790ace57828e3b",
+      "response_path": "releases/7a102900-08e7-44d4-861b-c898a177ea5a.json",
+      "musicbrainz_title": "Young Man Mose",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "627afb74-2a20-4d6e-b3e2-8f0c0366cdcf",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "7a1b7242-8ac4-43c6-bb17-84f427cdda05",
       "album_title": "Chet Baker Quartet",
       "artist": "",
@@ -35835,7 +36135,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d57965f85ab60696c9d717985a38bd4b6c763cddf5e31d0c51f4673eac85dde7",
       "response_path": "releases/8309f1db-0262-44a2-9599-7a426b60621f.json",
       "musicbrainz_title": "Plays Cole Porter",
@@ -36015,7 +36315,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "755fe0156bd2ff234e5de8392b269ed2853cbf1e049b6c71ea17fba31efc6e0e",
       "response_path": "releases/836fad53-3530-40c6-aef7-1f69bacf5852.json",
       "musicbrainz_title": "I'll Take Romance",
@@ -36615,7 +36915,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "78599ecaac47851297fce6959ac3f378b7ecd780be305a9a0fdaecf66d05d1ef",
       "response_path": "releases/85fab017-058e-44ff-b4bc-c45dc4e360bc.json",
       "musicbrainz_title": "Blues & Brass",
@@ -39598,6 +39898,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "90d9d847-e642-407a-a3e9-f72d1fe2d1e5",
+      "album_title": "New York - 1208 Miles (1941-1943)",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/90d9d847-e642-407a-a3e9-f72d1fe2d1e5",
+      "discovery": {
+        "release_group_mbid": "cd91debd-8d63-4a59-83fb-732a9320e76d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T14:45:19.220905+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1937e4c3494501a02da4e1b3d4e059a88c501d0e98fd3f8cc037a43e37020377",
+      "response_path": "releases/90d9d847-e642-407a-a3e9-f72d1fe2d1e5.json",
+      "musicbrainz_title": "New York - 1208 Miles (1941-1943)",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "cd91debd-8d63-4a59-83fb-732a9320e76d",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
+    },
+    {
       "release_mbid": "90e3148f-37c6-4a78-9238-bade44fcc80d",
       "album_title": "Lea in Love",
       "artist": "",
@@ -40886,7 +41216,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "8f43913735dbc6b1d7f0e446fb5f78e9a8e1d31f660779e0235d57d8cbbf5253",
       "response_path": "releases/957bf5f2-2a7c-4812-b500-b162b72ffe57.json",
       "musicbrainz_title": "Wandy Tworek y su violin",
@@ -42879,6 +43209,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "9c55dea7-5303-4de0-b019-8016f7608849",
+      "album_title": "白木秀雄",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/9c55dea7-5303-4de0-b019-8016f7608849",
+      "discovery": {
+        "release_group_mbid": "da7146b8-38e8-478b-8f29-5204a1e15bbd",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T14:45:19.220905+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7d3fdb994a03f427153f8460b736c72b36b95d6fd47b34955b413864a38e9b3e",
+      "response_path": "releases/9c55dea7-5303-4de0-b019-8016f7608849.json",
+      "musicbrainz_title": "白木秀雄",
+      "musicbrainz_date": "2012-07-11",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "JP",
+      "release_group_mbid": "da7146b8-38e8-478b-8f29-5204a1e15bbd",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
     },
     {
       "release_mbid": "9c6118f8-164a-43bd-8b3d-9e8ff7da5868",
@@ -48073,6 +48433,36 @@
       "expected_track_count": 38
     },
     {
+      "release_mbid": "b06bc2e0-4dce-4f37-86a7-259b7eb41a21",
+      "album_title": "Bobby Hackett at The Embers",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b06bc2e0-4dce-4f37-86a7-259b7eb41a21",
+      "discovery": {
+        "release_group_mbid": "1fab65a6-ef92-422a-9b1d-13cc6ee9b2e2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T14:45:19.220905+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0bb4c37f9cd0b4edd3622a1a3c3635566108f2764b21eb17b07d423ffc46b072",
+      "response_path": "releases/b06bc2e0-4dce-4f37-86a7-259b7eb41a21.json",
+      "musicbrainz_title": "Bobby Hackett at The Embers",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1fab65a6-ef92-422a-9b1d-13cc6ee9b2e2",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "b074cba9-e055-498d-b879-a0022a68c081",
       "album_title": "Collates",
       "artist": "",
@@ -48810,7 +49200,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b73c5acc5b4b1820d3f505d49e819e99ac1e9739f9a8981f8b943d72a398f0b3",
       "response_path": "releases/b2db0118-0497-4046-bc6a-fd7a5bf56745.json",
       "musicbrainz_title": "Generalissimo",
@@ -49200,7 +49590,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "defe8a6587cf26a1673d152b31f04ac3100dc8fac59446531b414fbdbf50d231",
       "response_path": "releases/b414770c-d70a-4dcd-9812-a6973bb38118.json",
       "musicbrainz_title": "Coup de Graas",
@@ -52534,7 +52924,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "daf1a8ee8320225966957884e51537c655549e87a84b94f28d5a27d4e6d5f263",
       "response_path": "releases/bdb4913b-f9c8-475e-acd7-861f4e7ca1a3.json",
       "musicbrainz_title": "Love Words",
@@ -54050,6 +54440,36 @@
       "expected_track_count": 4
     },
     {
+      "release_mbid": "c304f1ba-225d-4cc7-85a8-7420db69776b",
+      "album_title": "It's Time for Ernestine",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c304f1ba-225d-4cc7-85a8-7420db69776b",
+      "discovery": {
+        "release_group_mbid": "9b7bc55e-ff72-47da-b2d4-fd814521e73d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T14:45:19.220905+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f27407381ef573555bf6e91171300805e7ad46237159c7c64b55f3a6d4f5ea19",
+      "response_path": "releases/c304f1ba-225d-4cc7-85a8-7420db69776b.json",
+      "musicbrainz_title": "It's Time for Ernestine",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "SE",
+      "release_group_mbid": "9b7bc55e-ff72-47da-b2d4-fd814521e73d",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "c30ca759-3c2e-4003-a9e6-2ba8d1b23c39",
       "album_title": "Whereever the Five Winds Blow",
       "artist": "",
@@ -54877,7 +55297,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "665f03f79dc3739aba45e572b89fea7fba8620085897962947d73ed6319d518c",
       "response_path": "releases/c675b562-9518-4dfb-835b-8cedb7f2cd96.json",
       "musicbrainz_title": "The Art Tatum/Buddy DeFranco Quartet",
@@ -58846,7 +59266,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f7f903ed3e37abc51ac91e59e4184cf93f1acc519eb80abd5bdb2889972b3db4",
       "response_path": "releases/d61a1fe2-fe1e-4f89-a213-ce1e3a4411c4.json",
       "musicbrainz_title": "And 5 Others",
@@ -65136,6 +65556,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "ee824085-a52b-43f4-9710-a5f0fdf488d9",
+      "album_title": "The Billy Taylor Touch",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ee824085-a52b-43f4-9710-a5f0fdf488d9",
+      "discovery": {
+        "release_group_mbid": "392e0db4-7a9f-4f9f-b999-a883e09fb853",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T14:45:19.220905+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "141a6b942a94273adcf66278a80e1458cabc75ba2dd616cf367f26fbc9c1695a",
+      "response_path": "releases/ee824085-a52b-43f4-9710-a5f0fdf488d9.json",
+      "musicbrainz_title": "The Billy Taylor Touch",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "392e0db4-7a9f-4f9f-b999-a883e09fb853",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "ee88d0ca-f50a-4766-9269-545e367fa5b9",
       "album_title": "The Sound of Sonny",
       "artist": "",
@@ -69422,7 +69872,7 @@
         "discovered_at": "2026-12-26T14:38:25.621003+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "32aaef9fc80cee07935a21fd1c04a7d7aea7f9fe9c66b4a025e1af6acf80556f",
       "response_path": "releases/fe12c123-dd80-4511-a250-c44dc477b371.json",
       "musicbrainz_title": "Don Redman's Park Avenue Patter",
