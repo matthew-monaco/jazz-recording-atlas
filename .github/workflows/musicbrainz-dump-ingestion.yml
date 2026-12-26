@@ -11,6 +11,7 @@ on:
       - "scripts/ingest_musicbrainz_*.py"
       - "scripts/discover_musicbrainz_jazz_albums.py"
       - "scripts/discover_musicbrainz_jazz_dump_candidates.py"
+      - "scripts/compare_musicbrainz_shadow_candidates.py"
       - "scripts/enrich_musicbrainz_album_bundles.py"
       - "scripts/audit_musicbrainz_postgres_parity.py"
       - "scripts/run_musicbrainz_dump_ingestion.py"
@@ -56,7 +57,7 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install -r requirements.txt
       - name: Compile bulk snapshot downloader
-        run: python -m py_compile scripts/download_musicbrainz_snapshots.py scripts/discover_musicbrainz_jazz_dump_candidates.py
+        run: python -m py_compile scripts/download_musicbrainz_snapshots.py scripts/discover_musicbrainz_jazz_dump_candidates.py scripts/compare_musicbrainz_shadow_candidates.py
       - name: Compile snapshot pipeline runner
         run: python -m py_compile scripts/run_musicbrainz_snapshot_pipeline.py
       - name: Run MusicBrainz dump ingestion tests
