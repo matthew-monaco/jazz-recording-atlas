@@ -118,10 +118,21 @@ const suggestionIndex = {
 const trackCount = catalog.albums.reduce((sum, album) => sum + album.tracklist.length, 0);
 const personnelCount = new Set(catalog.recordings.flatMap((recording) => peopleList(recording.personnel).map((person) => normalize(person.name))).filter(Boolean)).size;
 
-function hash(value: string): number {
-  let result = 0;
-  for (const character of value) result = Math.imul(31, result) + character.charCodeAt(0) | 0;
-  return result >>> 0;
+function shuffleTracks<T>(items: T[], seed: number): T[] {
+  const shuffled = [...items];
+  let state = seed >>> 0;
+  const random = () => {
+    state = (state + 0x6D2B79F5) | 0;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
 }
 function compareDates(a: string, b: string): number {
   const left = a && !/not found|unknown/i.test(a) ? a : "9999";
@@ -173,7 +184,7 @@ export default function AtlasApp() {
     } else if (sortMode === "recording") {
       found.sort((a, b) => compareDates(a.recording.recordingDate, b.recording.recordingDate) || a.recording.title.localeCompare(b.recording.title));
     } else {
-      found.sort((a, b) => hash(a.album.id + a.recording.id + shuffleSeed) - hash(b.album.id + b.recording.id + shuffleSeed));
+      return shuffleTracks(found, shuffleSeed);
     }
     return found;
   }, [personnelQuery, writersQuery, songQuery, activeFilter, showFlagged, sortMode, shuffleSeed]);
