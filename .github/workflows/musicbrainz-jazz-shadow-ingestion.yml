@@ -1,6 +1,10 @@
 name: MusicBrainz jazz shadow snapshot ingestion
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/musicbrainz-jazz-shadow-ingestion.yml"
   workflow_dispatch:
 
 permissions:
