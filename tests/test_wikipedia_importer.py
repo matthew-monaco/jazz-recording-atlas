@@ -84,7 +84,7 @@ class WikipediaImporterTests(unittest.TestCase):
 * "Late Show" (Hank Mobley) - 7:08
 * "Carol's Interlude" [Alternative Take] (Mobley) - 6:14
 """
-        tracks = importer.parse_bullet_track_listing(section)
+        tracks = importer.parse_track_tables(section)
         self.assertEqual([item["track_name"] for item in tracks], [
             "Late Show", "Carol's Interlude [Alternative Take]"
         ])
