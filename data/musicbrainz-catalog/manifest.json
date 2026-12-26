@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T00:09:09.243602+00:00",
+  "fetched_at": "2026-12-26T00:16:20.270311+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 801,
-  "fetched_count": 2,
-  "reused_count": 799,
+  "seed_release_count": 826,
+  "fetched_count": 25,
+  "reused_count": 801,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 801,
+  "release_count": 826,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -284,7 +284,7 @@
         "discovered_at": "2026-12-26T00:08:59.768902+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "280323f719732131e9e5c8307456415c9959b4d21eb4966a525a692471bf9a76",
       "response_path": "releases/02c332c3-feaf-44dd-938a-767658e57880.json",
       "musicbrainz_title": "Unforgettable",
@@ -788,6 +788,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "0716e192-49fa-4646-8b81-b9c19cb3ea6f",
+      "album_title": "Jazz at NBC",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0716e192-49fa-4646-8b81-b9c19cb3ea6f",
+      "discovery": {
+        "release_group_mbid": "730ec98e-969a-46e4-a53a-828aece9ac6d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a1ba398d458f5e7239b9c05a676a31004860fc8770c369c06d0e9ac8b08b93b3",
+      "response_path": "releases/0716e192-49fa-4646-8b81-b9c19cb3ea6f.json",
+      "musicbrainz_title": "Jazz at NBC",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "730ec98e-969a-46e4-a53a-828aece9ac6d",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "076724ab-d102-4cca-9f71-e184ae4e2c67",
       "album_title": "Conclusions",
       "artist": "",
@@ -1113,6 +1143,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "2453da77-ac54-4624-9eb4-40b22f06df52",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "09a975b4-1803-485a-bd84-680cb0449a2d",
+      "album_title": "Classics in Jazz",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/09a975b4-1803-485a-bd84-680cb0449a2d",
+      "discovery": {
+        "release_group_mbid": "89b56cab-acb1-4018-94ce-ea415eb92467",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b995f455ead3914d8ba5dfba1fc634d5da0c5f02e099a241ecfb44c8b5af96b9",
+      "response_path": "releases/09a975b4-1803-485a-bd84-680cb0449a2d.json",
+      "musicbrainz_title": "Classics in Jazz",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "89b56cab-acb1-4018-94ce-ea415eb92467",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -2262,6 +2322,36 @@
       "media_count": 4,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "136980b3-9613-429e-823b-0b5072af38f7",
+      "album_title": "New Directions 3",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/136980b3-9613-429e-823b-0b5072af38f7",
+      "discovery": {
+        "release_group_mbid": "30f70297-a6f8-45a2-b171-10183c8c2500",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d1a02204c6e0d7096a951c652493e8dbb942408ac769873bfefe1ef73931bc56",
+      "response_path": "releases/136980b3-9613-429e-823b-0b5072af38f7.json",
+      "musicbrainz_title": "New Directions 3",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "30f70297-a6f8-45a2-b171-10183c8c2500",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
     },
     {
       "release_mbid": "1389cff5-5a5f-4eb5-82eb-b2889ec50ecd",
@@ -3431,6 +3521,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "2221838a-b71c-4a16-9129-94e7bc5cb260",
+      "album_title": "Oscar Peterson Plays Cole Porter",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2221838a-b71c-4a16-9129-94e7bc5cb260",
+      "discovery": {
+        "release_group_mbid": "71f3e9e6-3dc3-41b0-8c0c-38ad6d47a3f0",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5e23f1ac078b0dd6809ca8ca3324903a335d0b66fab03442a3cace72824a85b8",
+      "response_path": "releases/2221838a-b71c-4a16-9129-94e7bc5cb260.json",
+      "musicbrainz_title": "Oscar Peterson Plays Cole Porter",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "71f3e9e6-3dc3-41b0-8c0c-38ad6d47a3f0",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "2254f28c-cbd3-4e15-bce4-51303d08b2f0",
@@ -5244,6 +5364,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "31df0459-b71b-4467-b6dd-adf3bc39a992",
+      "album_title": "Lee Konitz Plays With the Gerry Mulligan Quartet",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/31df0459-b71b-4467-b6dd-adf3bc39a992",
+      "discovery": {
+        "release_group_mbid": "f4aaec95-fd9b-4591-901c-5ffaef094885",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "90673b3f416b25a6ded2145b6325ddcb39cb6b5eecf1af2b509ef3794657d49f",
+      "response_path": "releases/31df0459-b71b-4467-b6dd-adf3bc39a992.json",
+      "musicbrainz_title": "Lee Konitz Plays With the Gerry Mulligan Quartet / Gerry Mulligan Quartet",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f4aaec95-fd9b-4591-901c-5ffaef094885",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "31efffb2-659e-4d11-8356-2d58de45b824",
       "album_title": "Pithecanthropus Erectus",
       "artist": "Charles Mingus",
@@ -6269,6 +6419,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "3f5001a5-630b-433d-b269-eaeddc160913",
+      "album_title": "Sunday Jazz à la Lighthouse",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3f5001a5-630b-433d-b269-eaeddc160913",
+      "discovery": {
+        "release_group_mbid": "5fd53329-114d-4578-adab-a24dd69d944a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "84751e0edac096051255487f34cc86dc0b12154d1e128eac2d9b11db7f84b015",
+      "response_path": "releases/3f5001a5-630b-433d-b269-eaeddc160913.json",
+      "musicbrainz_title": "Sunday Jazz à la Lighthouse",
+      "musicbrainz_date": "2007-02-05",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "5fd53329-114d-4578-adab-a24dd69d944a",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "3f6f1366-5f15-4eeb-a2a4-d35e2c68ea1f",
       "album_title": "I'm Gon' Git Myself Together",
       "artist": "",
@@ -7029,6 +7209,36 @@
       "media_count": 1,
       "observed_track_count": 2,
       "expected_track_count": 2
+    },
+    {
+      "release_mbid": "47baaa63-00b3-4bc2-990b-d1e87b5035a5",
+      "album_title": "Chet Baker Quartet featuring Russ Freeman",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/47baaa63-00b3-4bc2-990b-d1e87b5035a5",
+      "discovery": {
+        "release_group_mbid": "4e7f4b9f-43a8-3a0b-928f-329fe9b28685",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "237ee7aab7ff72da56d8e584e2e6fff3db9e5eaa86153a60941e0c597c5969e3",
+      "response_path": "releases/47baaa63-00b3-4bc2-990b-d1e87b5035a5.json",
+      "musicbrainz_title": "Chet Baker Quartet featuring Russ Freeman",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4e7f4b9f-43a8-3a0b-928f-329fe9b28685",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "47dd3370-f9fd-468e-89bb-2adeb7abe381",
@@ -9074,6 +9284,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "5ed9b899-185e-4628-a973-ba3b1f3e45f7",
+      "album_title": "Gerry Mulligan Quartet",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/5ed9b899-185e-4628-a973-ba3b1f3e45f7",
+      "discovery": {
+        "release_group_mbid": "41d180f1-b642-482b-866d-0ff75102404d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e5e89254e8a2610d13309cd00d24567147570454c2d91cddee405a2233590b31",
+      "response_path": "releases/5ed9b899-185e-4628-a973-ba3b1f3e45f7.json",
+      "musicbrainz_title": "Gerry Mulligan Quartet",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "41d180f1-b642-482b-866d-0ff75102404d",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "5f27bbe7-c639-41f3-9324-65d61450ffd5",
       "album_title": "Teresa Brewer Showcase",
       "artist": "",
@@ -9856,6 +10096,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "1aa61a9e-b45d-3a8c-a686-ccd7d1642880",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
+    },
+    {
+      "release_mbid": "645ad835-f566-44e3-a186-6e4370cc848e",
+      "album_title": "The Compositions of Al Cohn",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/645ad835-f566-44e3-a186-6e4370cc848e",
+      "discovery": {
+        "release_group_mbid": "1a5abe37-f8d5-488e-b600-8ac93f36f7c4",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0418eb20e95269b4035e5a0c7c2f14d58c266ba609152d5b7e4bad195107c9a2",
+      "response_path": "releases/645ad835-f566-44e3-a186-6e4370cc848e.json",
+      "musicbrainz_title": "The Compositions of Al Cohn",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1a5abe37-f8d5-488e-b600-8ac93f36f7c4",
       "media_count": 1,
       "observed_track_count": 4,
       "expected_track_count": 4
@@ -11621,6 +11891,36 @@
       "expected_track_count": 13
     },
     {
+      "release_mbid": "760d9acb-9df3-4981-b994-08a7d771cb6e",
+      "album_title": "Howard McGhee Volume 2",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/760d9acb-9df3-4981-b994-08a7d771cb6e",
+      "discovery": {
+        "release_group_mbid": "65d03a1e-3ae8-438d-ba02-025067280aa5",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "08aa63580728573679af60a3e0b382f9af0854b5a8b585a5a360bc120ad56a8c",
+      "response_path": "releases/760d9acb-9df3-4981-b994-08a7d771cb6e.json",
+      "musicbrainz_title": "Howard McGhee Volume 2",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "65d03a1e-3ae8-438d-ba02-025067280aa5",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "7652c3b6-bd87-4f1a-bec7-ac588c9051a6",
       "album_title": "Change of Scenes",
       "artist": "",
@@ -12044,6 +12344,36 @@
       "expected_track_count": 55
     },
     {
+      "release_mbid": "7a1b7242-8ac4-43c6-bb17-84f427cdda05",
+      "album_title": "Chet Baker Quartet",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7a1b7242-8ac4-43c6-bb17-84f427cdda05",
+      "discovery": {
+        "release_group_mbid": "5d3ef646-f6d7-4d3b-b0b6-8d945030ec6d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6d2ed6f80e87f4d10fbb1e1abccf74708ee68c23d29ae6720bb933bda0b2456e",
+      "response_path": "releases/7a1b7242-8ac4-43c6-bb17-84f427cdda05.json",
+      "musicbrainz_title": "Chet Baker Quartet",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "5d3ef646-f6d7-4d3b-b0b6-8d945030ec6d",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "7a33ebc1-b283-44f8-a401-8f18d59e78a4",
       "album_title": "Merry Christmas",
       "artist": "",
@@ -12132,6 +12462,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "7b97e77b-23ea-438d-b54e-13ae52237092",
+      "album_title": "These Foolish Things / Indiana / September InThe Rain / Pennies From Heaven",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7b97e77b-23ea-438d-b54e-13ae52237092",
+      "discovery": {
+        "release_group_mbid": "c454e30f-60e2-48a3-b579-55da7ed0ad0a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "58f96e0f26c2d1b242b567537a1b7bd2af5597ea7e4d74ee69be0f4bed0ae04c",
+      "response_path": "releases/7b97e77b-23ea-438d-b54e-13ae52237092.json",
+      "musicbrainz_title": "These Foolish Things / Indiana / September InThe Rain / Pennies From Heaven",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "c454e30f-60e2-48a3-b579-55da7ed0ad0a",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
     },
     {
       "release_mbid": "7bce902a-fe4f-3e31-b828-83f827d2e391",
@@ -12716,6 +13076,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "82925001-ed8a-4582-aff8-9d10fd128cac",
+      "album_title": "Miles Davis, Vol. 2",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/82925001-ed8a-4582-aff8-9d10fd128cac",
+      "discovery": {
+        "release_group_mbid": "29393845-34a2-40a6-9c8c-6647c83e9c1d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "349c342a6e9f183a667a25148dea5b36c828b81cf8a938cdee5d277c76729448",
+      "response_path": "releases/82925001-ed8a-4582-aff8-9d10fd128cac.json",
+      "musicbrainz_title": "Miles Davis, Vol. 2",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "29393845-34a2-40a6-9c8c-6647c83e9c1d",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "833cc1ca-8526-4f27-942a-7a7885854d57",
@@ -13678,6 +14068,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "8deecf49-711b-4cfb-bbfc-f3615fe4f690",
+      "album_title": "Charlie Mariano Sextet",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8deecf49-711b-4cfb-bbfc-f3615fe4f690",
+      "discovery": {
+        "release_group_mbid": "350c5015-23c7-4eae-8085-a9d5d10ede2d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1c29c7440daeb62b36e8aa19369fa2da8cce193f7df5731d04a8829535c0bcbc",
+      "response_path": "releases/8deecf49-711b-4cfb-bbfc-f3615fe4f690.json",
+      "musicbrainz_title": "Charlie Mariano Sextet",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "350c5015-23c7-4eae-8085-a9d5d10ede2d",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "8df50e34-8f5d-4958-b558-0a11a18f3c58",
       "album_title": "Book of Spells",
       "artist": "",
@@ -13706,6 +14126,36 @@
       "media_count": 1,
       "observed_track_count": 13,
       "expected_track_count": 13
+    },
+    {
+      "release_mbid": "8e8c7f99-5a14-48ed-8d9f-bbc8e65f06ec",
+      "album_title": "Big Jazz",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8e8c7f99-5a14-48ed-8d9f-bbc8e65f06ec",
+      "discovery": {
+        "release_group_mbid": "5e8c981f-97ed-4162-a7a8-2117321bba2e",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f7a72d9670151783bc872eea6ae04ee505c40dd7fd82a2470b9b7c5ba9f149d4",
+      "response_path": "releases/8e8c7f99-5a14-48ed-8d9f-bbc8e65f06ec.json",
+      "musicbrainz_title": "Big Jazz",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "5e8c981f-97ed-4162-a7a8-2117321bba2e",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "8ef6caf9-ea93-4412-8f8b-617723ef00cc",
@@ -13948,6 +14398,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "90ee44bc-ebc0-4e55-93e0-7105228f27bf",
+      "album_title": "Burt Bales: After Hours Piano",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/90ee44bc-ebc0-4e55-93e0-7105228f27bf",
+      "discovery": {
+        "release_group_mbid": "2a12736d-b38a-45c3-b808-e8e844d4f162",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3c67d24a0d59f7554d9f7627427e91d23da3c9f61bbccba60b0f5ce6e0955b8d",
+      "response_path": "releases/90ee44bc-ebc0-4e55-93e0-7105228f27bf.json",
+      "musicbrainz_title": "Burt Bales: After Hours Piano",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "2a12736d-b38a-45c3-b808-e8e844d4f162",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "913be1a5-576a-4fcf-ad22-aba3536706b9",
       "album_title": "Lena Sings Your Requests",
       "artist": "",
@@ -14066,6 +14546,36 @@
       "media_count": 4,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "92485616-606b-331c-af8e-b66304893aac",
+      "album_title": "Jazz at Oberlin",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/92485616-606b-331c-af8e-b66304893aac",
+      "discovery": {
+        "release_group_mbid": "d215f81c-8957-3a84-86c0-a0669d8cea1f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4ad025c1e609a60265b7afc8f07a84c30bf73017a07c20188112871769073853",
+      "response_path": "releases/92485616-606b-331c-af8e-b66304893aac.json",
+      "musicbrainz_title": "Jazz at Oberlin",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d215f81c-8957-3a84-86c0-a0669d8cea1f",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
     },
     {
       "release_mbid": "928c547b-c0cb-420c-8233-a4b3df2b5727",
@@ -14377,6 +14887,36 @@
       "media_count": 4,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "961c7e65-eba7-4418-a558-782151202172",
+      "album_title": "Oscar Peterson Plays Irving Berlin",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/961c7e65-eba7-4418-a558-782151202172",
+      "discovery": {
+        "release_group_mbid": "dc9aadc9-9fd1-479a-ab79-8ec0a08e3893",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2e846827aeb5ce10faf657b836238df5605ac4a9dbb06ad91833719168ae0c14",
+      "response_path": "releases/961c7e65-eba7-4418-a558-782151202172.json",
+      "musicbrainz_title": "Oscar Peterson Plays Irving Berlin",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "dc9aadc9-9fd1-479a-ab79-8ec0a08e3893",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "96487845-4000-45e6-bbcb-cb95149162d6",
@@ -15369,6 +15909,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "a07da566-445c-4b5f-ac43-871f1b5864de",
+      "album_title": "Oscar Peterson Plays George Gershwin",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a07da566-445c-4b5f-ac43-871f1b5864de",
+      "discovery": {
+        "release_group_mbid": "08e76118-45f8-4811-8b85-a2ddbb074790",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "81ac37db43683af055cd67857e1cb9cb1a01a3374892849aa1dd3d8eddf168e4",
+      "response_path": "releases/a07da566-445c-4b5f-ac43-871f1b5864de.json",
+      "musicbrainz_title": "Oscar Peterson Plays George Gershwin",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "08e76118-45f8-4811-8b85-a2ddbb074790",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "a0af4cee-339c-4fc1-86f1-5999acc2c6c4",
@@ -17263,6 +17833,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "b4cdf335-a89c-4cfe-a6d3-dd7004d2c884",
+      "album_title": "Portraits on Standards",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b4cdf335-a89c-4cfe-a6d3-dd7004d2c884",
+      "discovery": {
+        "release_group_mbid": "45ca10c9-2120-3c45-9af8-0cfd4d1fbb86",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5b9aa5a7a10f5bc995d0b4cea1124f224599e2ce2570635e4431f8a152fc2bdb",
+      "response_path": "releases/b4cdf335-a89c-4cfe-a6d3-dd7004d2c884.json",
+      "musicbrainz_title": "Portraits on Standards",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "45ca10c9-2120-3c45-9af8-0cfd4d1fbb86",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "b5470c33-c2cb-45ae-a70a-b99883be9b97",
       "album_title": "Innovations in Modern Music",
       "artist": "",
@@ -17321,6 +17921,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "b5a65a0f-4db8-4167-84cc-f0d8c08d035b",
+      "album_title": "Jazz at Storyville, Volume 2",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b5a65a0f-4db8-4167-84cc-f0d8c08d035b",
+      "discovery": {
+        "release_group_mbid": "c3d9bec8-934e-4f8c-b686-21364356e5ee",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2b83f17fd9ba2694690591cc737f651906be0a04c3b77dabb68cc1009df79b32",
+      "response_path": "releases/b5a65a0f-4db8-4167-84cc-f0d8c08d035b.json",
+      "musicbrainz_title": "Jazz at Storyville, Volume 2",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "c3d9bec8-934e-4f8c-b686-21364356e5ee",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
     },
     {
       "release_mbid": "b5f6d54f-25ed-4159-99b8-cdbff72a3fce",
@@ -19280,6 +19910,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "c8e6eb90-0d37-4857-af92-4cbac5308d06",
+      "album_title": "New Faces – New Sounds",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c8e6eb90-0d37-4857-af92-4cbac5308d06",
+      "discovery": {
+        "release_group_mbid": "3038c333-71e1-490b-83e2-85da5eb82609",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "78a2e9973e9ec08d4713ec20790cbe2ab551bd1cf7feafde11a5b90676a303af",
+      "response_path": "releases/c8e6eb90-0d37-4857-af92-4cbac5308d06.json",
+      "musicbrainz_title": "New Faces – New Sounds",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "3038c333-71e1-490b-83e2-85da5eb82609",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "c99f8a04-f0ea-41a9-90e1-8c88ee5cb91d",
       "album_title": "Up Front",
       "artist": "",
@@ -19664,7 +20324,7 @@
         "discovered_at": "2026-12-26T00:08:59.768902+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "3321b7f677d4a4ea4fc8893fb31e14e1283d025dc291797fe04b318219cf7210",
       "response_path": "releases/cbc4d92e-a693-477f-b8ae-56666a629c81.json",
       "musicbrainz_title": "Big Band Bash",
@@ -20729,6 +21389,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "da758b57-531a-4b72-ae1a-8c5b294fe0a4",
+      "album_title": "The Gerry Mulligan Quartet",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/da758b57-531a-4b72-ae1a-8c5b294fe0a4",
+      "discovery": {
+        "release_group_mbid": "1106d5d8-3c74-478c-807f-5fed48d6731d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "818c7aa0539b976dd9f54de95a712531ff319ad3972eb468554d58452dc020b2",
+      "response_path": "releases/da758b57-531a-4b72-ae1a-8c5b294fe0a4.json",
+      "musicbrainz_title": "The Gerry Mulligan Quartet, Vol. 1",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "1106d5d8-3c74-478c-807f-5fed48d6731d",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "daa1ff78-9bcd-4eb9-a44d-ae558ec3263b",
       "album_title": "Your Mama Don't Dance",
       "artist": "",
@@ -21453,6 +22143,36 @@
       "media_count": 1,
       "observed_track_count": 16,
       "expected_track_count": 16
+    },
+    {
+      "release_mbid": "e34fe878-f878-4278-91ba-3b8c5911685d",
+      "album_title": "Shelly Manne and His Men",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e34fe878-f878-4278-91ba-3b8c5911685d",
+      "discovery": {
+        "release_group_mbid": "f9a0f5c4-c631-45c7-a9e5-59583f5b9ed6",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6212228803e14602ee85a6c445345401fcb6769e327c35fb0a5dab0eccf7da98",
+      "response_path": "releases/e34fe878-f878-4278-91ba-3b8c5911685d.json",
+      "musicbrainz_title": "Shelly Manne and His Men",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f9a0f5c4-c631-45c7-a9e5-59583f5b9ed6",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "e38ba71d-0ea4-4d23-a1ea-298ed8831b89",
@@ -23613,6 +24333,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "522fa0de-52b7-40b3-86c8-e3cc6b272c9c",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "f8b67ef7-ae85-4fd6-a61f-de989284bd88",
+      "album_title": "The Cal Tjader Trio",
+      "artist": "",
+      "seed_release_year": "1953",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f8b67ef7-ae85-4fd6-a61f-de989284bd88",
+      "discovery": {
+        "release_group_mbid": "5b99c9e5-cd44-42d5-9c0b-b8790332bf2a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1953",
+        "discovered_at": "2026-12-26T00:14:19.687424+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "bf9fba9e0e4d846b3051c7dec625fcdb04370057b4a5daf96f8b867887d8cb99",
+      "response_path": "releases/f8b67ef7-ae85-4fd6-a61f-de989284bd88.json",
+      "musicbrainz_title": "The Cal Tjader Trio",
+      "musicbrainz_date": "1953",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "5b99c9e5-cd44-42d5-9c0b-b8790332bf2a",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
