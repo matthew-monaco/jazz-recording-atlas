@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T01:45:12.602296+00:00",
+  "fetched_at": "2026-12-26T01:52:01.112753+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 1105,
-  "fetched_count": 23,
-  "reused_count": 1082,
+  "seed_release_count": 1130,
+  "fetched_count": 25,
+  "reused_count": 1105,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 1105,
+  "release_count": 1130,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -565,6 +565,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "04b07396-30d0-44c3-bf50-1da1f87676cb",
+      "album_title": "2 Part Inventions in Jazz, Vol. 2",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/04b07396-30d0-44c3-bf50-1da1f87676cb",
+      "discovery": {
+        "release_group_mbid": "21e5d573-ea10-452a-9ed1-a10bef2bab29",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "48ca5774b28f2b6ce9ce0783da95590580ecc789d569f61f99c577de8d4bb4de",
+      "response_path": "releases/04b07396-30d0-44c3-bf50-1da1f87676cb.json",
+      "musicbrainz_title": "2 Part Inventions in Jazz, Vol. 2",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "21e5d573-ea10-452a-9ed1-a10bef2bab29",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
     },
     {
       "release_mbid": "04cfe763-ff2b-4caa-985d-1b228bc05fb0",
@@ -1255,7 +1285,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d3814e6cb1e71f5115ff97074ed18177befab371174936f52e8f0a52c3ca189d",
       "response_path": "releases/08849e8e-6359-42b3-a6fb-6bb686ca29b9.json",
       "musicbrainz_title": "The Eminent Jay Jay Johnson, Volume 2",
@@ -1986,6 +2016,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "0cc370d1-2ceb-45ab-bf4e-859bc73f37de",
+      "album_title": "Scott Free",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0cc370d1-2ceb-45ab-bf4e-859bc73f37de",
+      "discovery": {
+        "release_group_mbid": "98a8b1be-1110-4a3e-a813-d99c8cc3502b",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "57cb4da2aa7da3267074de24255f997008d57e9eebc4d1a6d4bf7a145cc705b0",
+      "response_path": "releases/0cc370d1-2ceb-45ab-bf4e-859bc73f37de.json",
+      "musicbrainz_title": "Scott Free",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "98a8b1be-1110-4a3e-a813-d99c8cc3502b",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "0ce660d9-f05b-459d-adf7-852513a5e53a",
       "album_title": "Dedication",
       "artist": "",
@@ -2318,6 +2378,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "0f064809-7682-440c-b82a-87d19485243f",
+      "album_title": "K + J.J.",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0f064809-7682-440c-b82a-87d19485243f",
+      "discovery": {
+        "release_group_mbid": "cb49d806-ea6d-43aa-affe-e68201d0b20d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4b4a15cd2188f9d1718949b64b5c749f73e0716d2bb62f1232f086f9b0e415f9",
+      "response_path": "releases/0f064809-7682-440c-b82a-87d19485243f.json",
+      "musicbrainz_title": "K + J.J.",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "cb49d806-ea6d-43aa-affe-e68201d0b20d",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "0f117b09-6c31-465e-b9ba-d2dd36c0fe92",
@@ -6504,6 +6594,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "2e391272-3f11-4908-8b8f-cb49ea869078",
+      "album_title": "Horn O'Plenty",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/2e391272-3f11-4908-8b8f-cb49ea869078",
+      "discovery": {
+        "release_group_mbid": "77577266-e16a-4718-9374-2ad4e9ae76d1",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "dd87f0b5f61af6be52db144d9271034b07f5be470eae8894be89f38db765ef4c",
+      "response_path": "releases/2e391272-3f11-4908-8b8f-cb49ea869078.json",
+      "musicbrainz_title": "Horn O'Plenty",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "77577266-e16a-4718-9374-2ad4e9ae76d1",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "2e55cfec-3593-46ec-847f-73459ff223ae",
       "album_title": "Blue Note 50th Anniversary Collection, Volume 5: 1970-1989 Lighting the Fuse",
       "artist": "",
@@ -6951,6 +7071,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "3277980e-98c6-46e1-bae1-24270633e0be",
+      "album_title": "A Recital By Tal Farlow",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3277980e-98c6-46e1-bae1-24270633e0be",
+      "discovery": {
+        "release_group_mbid": "06832522-885c-4466-81ac-93c7ceda4b53",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "64c3608733684de3bfec8cab124327f56ef796e9d62b101f720742efe88cfe84",
+      "response_path": "releases/3277980e-98c6-46e1-bae1-24270633e0be.json",
+      "musicbrainz_title": "A Recital By Tal Farlow",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "06832522-885c-4466-81ac-93c7ceda4b53",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
     },
     {
       "release_mbid": "338edfb7-d768-4678-b90c-e331c011246a",
@@ -7846,7 +7996,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1c32e003879cce29775570c3b590dfdbecab16200febbe8c8e8d3454e75e2a72",
       "response_path": "releases/3b32e75f-1ae4-40ae-acd4-b286b10737dc.json",
       "musicbrainz_title": "Mabel Mercer Sings Cole Porter",
@@ -8116,7 +8266,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "09decebc0545003aa397a49197d9dfbe5f9bce4be954cb0c4d72ac277e7b4aa7",
       "response_path": "releases/3d1c4db6-69d2-4b2e-9c6a-98d0185dc802.json",
       "musicbrainz_title": "Tony Fruscella",
@@ -8386,7 +8536,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9ad1df7c822b9894e84a6de20ec854d91f90ea6b06d6f71c4e494885daa189af",
       "response_path": "releases/3f1e5ccb-afc4-4308-9cb1-fb09f529028a.json",
       "musicbrainz_title": "Ahmad Jamal Plays",
@@ -8476,7 +8626,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e37797c5f5e7ff312b07e130b369bf92d21f4866f2f917d369d12279e26c84ca",
       "response_path": "releases/3f81b28a-e013-451b-88d7-e3e8b41f3fc4.json",
       "musicbrainz_title": "Introducing Nat Adderley",
@@ -10245,6 +10395,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "4d83e0fa-8252-47b5-a98a-7d5fff3fa996",
+      "album_title": "Scott's Fling",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4d83e0fa-8252-47b5-a98a-7d5fff3fa996",
+      "discovery": {
+        "release_group_mbid": "0461638e-0022-49d1-b4ad-94f7f9e5060b",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3ae94aee55327c3938d5468c6906fad28544ac01ecc79079c79fba0ea9d63448",
+      "response_path": "releases/4d83e0fa-8252-47b5-a98a-7d5fff3fa996.json",
+      "musicbrainz_title": "Scott's Fling",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0461638e-0022-49d1-b4ad-94f7f9e5060b",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "4e791635-2e7c-4c28-88a5-94768c5f7f05",
       "album_title": "Hot Sax on the Boardwalk",
       "artist": "",
@@ -10385,7 +10565,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ce9d97610c1d7ab6524a2b48515d13b5ee6acc5c891baef2d1f1882120369f30",
       "response_path": "releases/4f3babd6-7263-46c2-81f4-9c4640d7335a.json",
       "musicbrainz_title": "The Hank Jones Quartet-Quintet",
@@ -10758,6 +10938,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "524ed167-695d-40ae-9166-6b859421347c",
+      "album_title": "For Quiet Lovers",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/524ed167-695d-40ae-9166-6b859421347c",
+      "discovery": {
+        "release_group_mbid": "3fe23d8e-4074-45c4-b2b6-529efd38adfc",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "561257c641f5a95c39da71f07880ebf9d184f4b50bb2976aa7de973c8dd59f64",
+      "response_path": "releases/524ed167-695d-40ae-9166-6b859421347c.json",
+      "musicbrainz_title": "For Quiet Lovers",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "3fe23d8e-4074-45c4-b2b6-529efd38adfc",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "528d4783-eacc-406a-9e96-b861b0dc6676",
       "album_title": "New Movements in Be-Bop",
       "artist": "",
@@ -10865,7 +11075,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4605b532412be0fd8171fdf49bd800bbc178fbb6eba1a8427fba72391897169b",
       "response_path": "releases/52e9c736-9dc3-4265-a92a-a56e920ef351.json",
       "musicbrainz_title": "Nica’s Tempo",
@@ -11594,6 +11804,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "587b64a1-14e4-4f1c-96c6-0e3524ad48f3",
+      "album_title": "Dick Wetmore",
+      "artist": "",
+      "seed_release_year": "1955-08",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/587b64a1-14e4-4f1c-96c6-0e3524ad48f3",
+      "discovery": {
+        "release_group_mbid": "dd1ca03e-fe8d-465f-984f-87bfc409ae48",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4cacaf74e147b8535b6e9e0edc20815f48636e79c942cca0d775397d2afe03a0",
+      "response_path": "releases/587b64a1-14e4-4f1c-96c6-0e3524ad48f3.json",
+      "musicbrainz_title": "Dick Wetmore",
+      "musicbrainz_date": "1955-08",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "dd1ca03e-fe8d-465f-984f-87bfc409ae48",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "588b1ffd-c603-44ce-83e4-c99c42f49911",
       "album_title": "Just One More Dance",
       "artist": "",
@@ -11671,7 +11911,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "be51afdb3d0fd00bf7b2aa2ed0305707e4bc55e61bf5fa08c7f3d7fb0365e60d",
       "response_path": "releases/59250842-2607-4751-8c39-c3596b6606ac.json",
       "musicbrainz_title": "Paris Concert",
@@ -11922,6 +12162,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "5c461ef9-d01d-41d8-bb70-e939d62e0e5b",
+      "album_title": "Henri Renaud Quintet Joue Gigi Grice Avec Bobby Jaspar",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/5c461ef9-d01d-41d8-bb70-e939d62e0e5b",
+      "discovery": {
+        "release_group_mbid": "e0de5998-9088-4eff-8ed9-b62c77e2cf4c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6a3a8fb710a5bd4408b1c4d864a99ed381ed32677642a27b2eac0be507e91ca4",
+      "response_path": "releases/5c461ef9-d01d-41d8-bb70-e939d62e0e5b.json",
+      "musicbrainz_title": "Henri Renaud Quintet Joue Gigi Grice Avec Bobby Jaspar",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "e0de5998-9088-4eff-8ed9-b62c77e2cf4c",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "5c582075-d1fc-4c3e-b0a7-0f622df364e3",
@@ -12935,7 +13205,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "11f89092fc265e3f62c01686093bcf0536b1c683c1855138c612250e9e74316c",
       "response_path": "releases/62a92427-c529-4cd8-88d8-686f0bb40d09.json",
       "musicbrainz_title": "Shifting Winds",
@@ -13298,7 +13568,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "252bbf40b18eb44eccf58c34ed6a85e622373be5a14e54d1ff74ce818cfab82a",
       "response_path": "releases/64367817-956f-4796-b1ad-18425d6702cd.json",
       "musicbrainz_title": "Hope Meets Foster",
@@ -14998,7 +15268,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "cffae536f3837df678a1c5285f6d6c7326ac4854a34a2d5a16b6e0051e60f811",
       "response_path": "releases/72054eb7-588c-433a-a645-e879ff10ba01.json",
       "musicbrainz_title": "Helen Merrill With Strings",
@@ -15099,6 +15369,36 @@
       "media_count": 4,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "72b0c11f-8cd6-4e2e-b5a6-86110680a7ff",
+      "album_title": "Plays Bob Brookmeyer and Some Others",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/72b0c11f-8cd6-4e2e-b5a6-86110680a7ff",
+      "discovery": {
+        "release_group_mbid": "dd46369a-5520-45ea-a988-68955d97591d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6eb996c6c18b036ff0abaca0c50d5be35e1e253b754f393b4044d433e5876805",
+      "response_path": "releases/72b0c11f-8cd6-4e2e-b5a6-86110680a7ff.json",
+      "musicbrainz_title": "Plays Bob Brookmeyer and Some Others",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "dd46369a-5520-45ea-a988-68955d97591d",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
     },
     {
       "release_mbid": "72bb8520-6753-457b-8bd9-dbae8b166663",
@@ -15309,6 +15609,36 @@
       "media_count": 3,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "7404a325-6742-4824-862a-df0f95948486",
+      "album_title": "Tonal Expressions",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7404a325-6742-4824-862a-df0f95948486",
+      "discovery": {
+        "release_group_mbid": "0d721f4a-8fd4-410b-8292-40b5ab233db0",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f1faa873449bca644c25b773f18e500e8582fd924112ace84ef147aa0fa0d921",
+      "response_path": "releases/7404a325-6742-4824-862a-df0f95948486.json",
+      "musicbrainz_title": "Tonal Expressions",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0d721f4a-8fd4-410b-8292-40b5ab233db0",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "742395fb-b42d-4416-973a-fabfa7d71f11",
@@ -15852,6 +16182,36 @@
       "media_count": 1,
       "observed_track_count": 14,
       "expected_track_count": 14
+    },
+    {
+      "release_mbid": "76eedfba-b36f-4552-97e0-8575368ce37c",
+      "album_title": "The Compositions of Bobby Scott: 2",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/76eedfba-b36f-4552-97e0-8575368ce37c",
+      "discovery": {
+        "release_group_mbid": "bff9f49b-1c05-4a58-a8cb-fc11104b0a6b",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7da3a8ab1d7fb49b8ff5aea4a25120731ebd776812c587fb2e319f95740dbab7",
+      "response_path": "releases/76eedfba-b36f-4552-97e0-8575368ce37c.json",
+      "musicbrainz_title": "The Compositions of Bobby Scott: 2",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "bff9f49b-1c05-4a58-a8cb-fc11104b0a6b",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "770f93bb-540b-440c-8c1b-788f77326b75",
@@ -17638,6 +17998,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "87c7881c-3270-4dca-ac8e-659cd958fbae",
+      "album_title": "Wigville",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/87c7881c-3270-4dca-ac8e-659cd958fbae",
+      "discovery": {
+        "release_group_mbid": "93d0fce8-2aeb-449e-8f1e-80e9aa7816e5",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8329dfa8560e9917f534c2402417319320d86fa6432b210e88b12a93da9174d2",
+      "response_path": "releases/87c7881c-3270-4dca-ac8e-659cd958fbae.json",
+      "musicbrainz_title": "Wigville",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "93d0fce8-2aeb-449e-8f1e-80e9aa7816e5",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "87df53bb-e8ea-4f0b-9de7-7c7620767636",
       "album_title": "Moodsville",
       "artist": "",
@@ -17895,7 +18285,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b04723b2928fcabd54ecffce15b1301aa0fad1b58563918da0569b57884740b5",
       "response_path": "releases/8ae8d403-acb5-45db-aecd-883f94ec23e6.json",
       "musicbrainz_title": "The Compositions of Bobby Scott",
@@ -18988,6 +19378,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "91ec473c-4bec-4ce0-8814-917d46796d25",
+      "album_title": "Meet Mr. Grove",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/91ec473c-4bec-4ce0-8814-917d46796d25",
+      "discovery": {
+        "release_group_mbid": "55207917-7743-41cc-817f-2659f5e2af82",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "517a5d0f66478aeaf5416e1e4b75dddee592eeba65c1da28a09d1117cdd4f05a",
+      "response_path": "releases/91ec473c-4bec-4ce0-8814-917d46796d25.json",
+      "musicbrainz_title": "Meet Mr. Grove",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "55207917-7743-41cc-817f-2659f5e2af82",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "9237111c-775a-41f6-820a-7b48d6478d09",
       "album_title": "Bix Beiderbecke And The Wolverines",
       "artist": "",
@@ -19196,7 +19616,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "555ffab4022b4939c31d836789d5b04d6869bcadd09925d4ac1d0dc9147306b6",
       "response_path": "releases/940e1c05-ff09-41bf-b3d8-7a0642a0258f.json",
       "musicbrainz_title": "Subconscious-Lee",
@@ -19689,6 +20109,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "979c238a-7614-474c-a05b-c71630595643",
+      "album_title": "Lost Love",
+      "artist": "",
+      "seed_release_year": "1955-06",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/979c238a-7614-474c-a05b-c71630595643",
+      "discovery": {
+        "release_group_mbid": "277a570a-5a97-4bef-b2ba-c39ee0e49c49",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4dd47568c2ac08f5ba418a5e9acc003639e626d3066f02c7a4bca4ae05771cf6",
+      "response_path": "releases/979c238a-7614-474c-a05b-c71630595643.json",
+      "musicbrainz_title": "Lost Love",
+      "musicbrainz_date": "1955-06",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "277a570a-5a97-4bef-b2ba-c39ee0e49c49",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "97b450bd-3ea8-4b1a-95a9-d4a6f6aeee3b",
       "album_title": "Cloud 7",
       "artist": "",
@@ -19706,7 +20156,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5e72987525bda9f920fe72a4e84c6e8b0ff6aec7e133ad15b96b11e48006d58f",
       "response_path": "releases/97b450bd-3ea8-4b1a-95a9-d4a6f6aeee3b.json",
       "musicbrainz_title": "Love Letters",
@@ -20169,6 +20619,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "9a7f622f-8e1f-415b-90b2-9ad1a55f3be0",
+      "album_title": "A Touch of Taylor",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/9a7f622f-8e1f-415b-90b2-9ad1a55f3be0",
+      "discovery": {
+        "release_group_mbid": "cd1f5583-1ebc-40a4-b970-acc270390ddb",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "10baf4cd128143cac1c9ec9a0486e6c9edc4c9a78e4ee48a090fd89688789c7c",
+      "response_path": "releases/9a7f622f-8e1f-415b-90b2-9ad1a55f3be0.json",
+      "musicbrainz_title": "A Touch of Taylor",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "cd1f5583-1ebc-40a4-b970-acc270390ddb",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "9aa24c70-5604-48a2-a7c0-6a5a82396ef6",
@@ -22614,7 +23094,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "366a61c8a63291b10e531abf31d8993a066fed39798caf4b20d34acf30f7d37c",
       "response_path": "releases/acea59bc-7fad-4189-ac82-f6b8c8140001.json",
       "musicbrainz_title": "Mambo Moves Garner",
@@ -23280,7 +23760,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d1443bc987a2fd971489f039b4dd6d23d995a51c3a43e102395293797d4af88b",
       "response_path": "releases/b1849c45-01bb-49b6-9c24-daacc26fa849.json",
       "musicbrainz_title": "Serenade to Laura",
@@ -23533,6 +24013,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "b36a2ae1-a445-4fda-8f89-712c60f8063d",
+      "album_title": "Red Norvo Trio",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b36a2ae1-a445-4fda-8f89-712c60f8063d",
+      "discovery": {
+        "release_group_mbid": "79e6ac2b-ce64-4911-8d26-5c7c4c998649",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0d7c49590cd73c33bd631d0f8e44dcc2a41f775ba08c3119356f114b5cc2fe08",
+      "response_path": "releases/b36a2ae1-a445-4fda-8f89-712c60f8063d.json",
+      "musicbrainz_title": "Red Norvo Trio",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "79e6ac2b-ce64-4911-8d26-5c7c4c998649",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "b3a04525-a8e3-4abc-96f2-fdd66cbcbfca",
       "album_title": "Louis' Hot 5's and 7's",
       "artist": "",
@@ -23610,7 +24120,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "edb0a73e220ca18db5c2fd49a3c07d4d9863326cc2f524ae45907e962ac0b7bc",
       "response_path": "releases/b3ba4efb-2079-4b77-b1fd-bd95992d1f58.json",
       "musicbrainz_title": "To Swing or Not to Swing, Vol, 3",
@@ -24514,7 +25024,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4672d4855eee3e78fc819e9a8f3aa6d78997e00e4844cacbb205937617094cc7",
       "response_path": "releases/b7f97083-6abc-44fe-9925-97cd2b3c6348.json",
       "musicbrainz_title": "Hi Fi Party",
@@ -25594,7 +26104,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "53a9b51da008794d18288486dae9785b6f3ebf611f9091f2da1c0b6ea78bf0c2",
       "response_path": "releases/bef7fc76-7682-4538-8399-b50e1302218c.json",
       "musicbrainz_title": "Drum Magic",
@@ -25837,7 +26347,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "13ee6d1484a65f398ce2338b1994941e416e546d6b99399b5bf6ea35fdacfaaa",
       "response_path": "releases/bff2218f-0ad7-4e4a-bc3f-a74f3606d142.json",
       "musicbrainz_title": "Piano Perspectives",
@@ -26540,6 +27050,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "c5c869fa-93b0-4d5b-946a-a3c1fbd87603",
+      "album_title": "Peter the Great",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c5c869fa-93b0-4d5b-946a-a3c1fbd87603",
+      "discovery": {
+        "release_group_mbid": "bf334ea7-0dde-41cc-8274-a8b592cb4f7c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "85eac8ce804fa73d23fa693193cb1c477385e05f8cf5e1abfe41268fff3e5fd2",
+      "response_path": "releases/c5c869fa-93b0-4d5b-946a-a3c1fbd87603.json",
+      "musicbrainz_title": "Peter the Great",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "bf334ea7-0dde-41cc-8274-a8b592cb4f7c",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
+    },
+    {
       "release_mbid": "c5cc8832-4552-4c51-999a-f10f9cd34589",
       "album_title": "Piano Moods",
       "artist": "",
@@ -26985,6 +27525,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "9667f203-2569-4ada-9196-e8965521b0b6",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "ca49b161-567a-414a-be4e-cacaa107231d",
+      "album_title": "Sincerely, Conti",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ca49b161-567a-414a-be4e-cacaa107231d",
+      "discovery": {
+        "release_group_mbid": "569692a6-5da5-4910-b2bf-1dc2354d5e89",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ca429ef675ec705e6241190278a1ca7639fca54466646215ba6f29e4832ad1b9",
+      "response_path": "releases/ca49b161-567a-414a-be4e-cacaa107231d.json",
+      "musicbrainz_title": "Sincerely, Conti",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "569692a6-5da5-4910-b2bf-1dc2354d5e89",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -27584,7 +28154,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d05e123fa148a5e3420430d2a70ad802092f1be3c0a52c39c1423ab88b508a46",
       "response_path": "releases/cd68b439-cf0d-41f8-9e8c-bade348ca0a9.json",
       "musicbrainz_title": "\"That's Nat\" Adderley",
@@ -28019,6 +28589,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "d2dca84b-d53c-4ff1-9bf3-80082a8db212",
+      "album_title": "Dejame en el centro de la ciudad: Let Me Off Uptown",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d2dca84b-d53c-4ff1-9bf3-80082a8db212",
+      "discovery": {
+        "release_group_mbid": "36a430c5-d12a-426d-b3dd-959117d4d177",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0133ae9cc4f3759e5ebc8e44cc8bbc98733351c989e62368ef6fd644b8aad680",
+      "response_path": "releases/d2dca84b-d53c-4ff1-9bf3-80082a8db212.json",
+      "musicbrainz_title": "Dejame en el centro de la ciudad: Let Me Off Uptown",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "AR",
+      "release_group_mbid": "36a430c5-d12a-426d-b3dd-959117d4d177",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "d30461d1-de3a-4200-bc1c-f98c8cad985a",
       "album_title": "Soft Heap",
       "artist": "",
@@ -28126,7 +28726,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5e5e23de2f453d9ba683e092e28cac6f36d8b3b4560490f9924a73a5aac8e313",
       "response_path": "releases/d3af9125-5960-4429-a601-2d399f3c9412.json",
       "musicbrainz_title": "Osie's Oasis",
@@ -28336,7 +28936,7 @@
         "discovered_at": "2026-12-26T01:43:30.052246+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b71787eefa9b58321ee20dcd988493b3800a0f9eda23e5b42656fcb2869e2fb3",
       "response_path": "releases/d762826d-7f34-4db9-afe8-eb2ad58ad5da.json",
       "musicbrainz_title": "A New Voice in Jazz",
@@ -28347,6 +28947,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "d7821115-dae7-409f-8126-2d2197c3666a",
+      "album_title": "Sir Charles Thompson Trio",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d7821115-dae7-409f-8126-2d2197c3666a",
+      "discovery": {
+        "release_group_mbid": "510a5f0e-0b4d-48ce-9e1c-c6e24e9d2c55",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "42b52c4b8a86f96a2f291ce7dd4f9ea9e62bfb3cf220c0fef5899e2f32bb532e",
+      "response_path": "releases/d7821115-dae7-409f-8126-2d2197c3666a.json",
+      "musicbrainz_title": "Sir Charles Thompson Trio",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "510a5f0e-0b4d-48ce-9e1c-c6e24e9d2c55",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "d786ba9e-1021-4f7e-b40d-5f4e55411f4e",
@@ -28947,6 +29577,36 @@
       "media_count": 1,
       "observed_track_count": 4,
       "expected_track_count": 4
+    },
+    {
+      "release_mbid": "db2712f9-9c6c-4d9d-8024-abafd737e0c5",
+      "album_title": "Ball at Bethlehem With Braff",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/db2712f9-9c6c-4d9d-8024-abafd737e0c5",
+      "discovery": {
+        "release_group_mbid": "281274d5-894b-4824-bd56-c61035749551",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e80bf156672d6717488e58e478841602ef7aff49062b1bc2908ee6129609c304",
+      "response_path": "releases/db2712f9-9c6c-4d9d-8024-abafd737e0c5.json",
+      "musicbrainz_title": "Ball at Bethlehem With Braff",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "281274d5-894b-4824-bd56-c61035749551",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
     },
     {
       "release_mbid": "db9ed34b-b10c-489a-9903-4871ba6f7473",
@@ -29613,6 +30273,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "e2323f2b-4e97-40ef-a706-5c08e716518e",
+      "album_title": "Rugolomania",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e2323f2b-4e97-40ef-a706-5c08e716518e",
+      "discovery": {
+        "release_group_mbid": "1e69baf7-9ac5-49a8-a650-809b5b01029c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c597a879b5644be1c012c9a3c60152a0889f2d8273cacc1ea057790a5052b7de",
+      "response_path": "releases/e2323f2b-4e97-40ef-a706-5c08e716518e.json",
+      "musicbrainz_title": "Rugolomania",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1e69baf7-9ac5-49a8-a650-809b5b01029c",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "e29d9fea-4e28-412f-8b92-93b67bcd4f85",
@@ -31476,6 +32166,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "f11007a4-234e-45fc-8ee1-210dcaa05359",
+      "album_title": "I Only Have Eyes for Shu",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f11007a4-234e-45fc-8ee1-210dcaa05359",
+      "discovery": {
+        "release_group_mbid": "01996d3e-357d-4973-81e6-b0459d652705",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a0fb3b648368d8c4322b09213473cc7323915b63c01626ad4c2c1e5cf819df36",
+      "response_path": "releases/f11007a4-234e-45fc-8ee1-210dcaa05359.json",
+      "musicbrainz_title": "I Only Have Eyes for Shu",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "01996d3e-357d-4973-81e6-b0459d652705",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "f160897b-be47-42c9-9c92-e4a1ed21098e",
       "album_title": "Brotherhood",
       "artist": "",
@@ -32738,6 +33458,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "f94544ee-09d4-4cc6-a7f0-285247117b81",
+      "album_title": "Kitty White",
+      "artist": "",
+      "seed_release_year": "1955",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f94544ee-09d4-4cc6-a7f0-285247117b81",
+      "discovery": {
+        "release_group_mbid": "75502272-0c58-430b-8308-31db0e7633bb",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1955",
+        "discovered_at": "2026-12-26T01:50:08.398777+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7a82da7f76569e9c3f8f502ff1f4b4d975fab0a8758bb3914d76631314a013ec",
+      "response_path": "releases/f94544ee-09d4-4cc6-a7f0-285247117b81.json",
+      "musicbrainz_title": "Kitty White",
+      "musicbrainz_date": "1955",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "75502272-0c58-430b-8308-31db0e7633bb",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "f95065ac-2c51-4788-a583-74193b248296",
