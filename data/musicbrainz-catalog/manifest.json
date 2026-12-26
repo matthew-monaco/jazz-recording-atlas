@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T15:32:43.824424+00:00",
+  "fetched_at": "2026-12-26T15:39:18.757217+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 2448,
-  "fetched_count": 23,
-  "reused_count": 2425,
+  "seed_release_count": 2464,
+  "fetched_count": 16,
+  "reused_count": 2448,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 2448,
+  "release_count": 2464,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -794,7 +794,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9124b366e5602496d7a12de7836a1e8d32601e78bfe8e004afa369b4b2ad5656",
       "response_path": "releases/033a73a7-54e5-425e-807e-4893651e4f29.json",
       "musicbrainz_title": "Jumpin' Jackie",
@@ -2708,6 +2708,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "090f5fc4-8a56-44fa-8810-6ae19893b15f",
+      "album_title": "Saints Go Marching",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/090f5fc4-8a56-44fa-8810-6ae19893b15f",
+      "discovery": {
+        "release_group_mbid": "e5100b01-b584-4fff-aa4a-1d4d5a2d0676",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e7063e47af8736a8b4c2e2e0111e22a50b311d6aa9f37797313cfd9ff26b5de1",
+      "response_path": "releases/090f5fc4-8a56-44fa-8810-6ae19893b15f.json",
+      "musicbrainz_title": "Saints Go Marching",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "e5100b01-b584-4fff-aa4a-1d4d5a2d0676",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "09146600-b795-40a5-8bb8-1b97b6c54e20",
       "album_title": "He Loves Me, He Loves Me Not",
       "artist": "",
@@ -3209,7 +3239,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5e36839584f1a3bc05cda365e0f148047a142c6c395d04998019b91212a87825",
       "response_path": "releases/0b33e58d-e7a8-4dbd-a3ef-8872a6660b2b.json",
       "musicbrainz_title": "Easy Listening",
@@ -4330,6 +4360,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "0e0f1ab0-69c3-4c74-9710-2752cf28393a",
+      "album_title": "Raymond Scott Conducts The Rock 'N Roll Symphony",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0e0f1ab0-69c3-4c74-9710-2752cf28393a",
+      "discovery": {
+        "release_group_mbid": "ebe0163b-ff6f-40d2-9a46-1561153d61c0",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "cef2d704b8ecba56f0e2c24edc4505a7bfa76f11c61e47782a36ae0e723781a3",
+      "response_path": "releases/0e0f1ab0-69c3-4c74-9710-2752cf28393a.json",
+      "musicbrainz_title": "Raymond Scott Conducts The Rock 'N Roll Symphony",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ebe0163b-ff6f-40d2-9a46-1561153d61c0",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "0e118fd4-21eb-42ca-95af-fb8a92be795c",
       "album_title": "Howard McGhee All Stars",
       "artist": "",
@@ -4360,6 +4420,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "0e182a24-5417-47e0-8d0b-fea669393367",
+      "album_title": "With Lester Young & Red Callender",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0e182a24-5417-47e0-8d0b-fea669393367",
+      "discovery": {
+        "release_group_mbid": "45ab6ffe-3cfe-481a-b119-e671a4e9dff3",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "eb9c37f0a181c11872ece607da13c228e745f45d24f9b84d0e4ada97800a878e",
+      "response_path": "releases/0e182a24-5417-47e0-8d0b-fea669393367.json",
+      "musicbrainz_title": "With Lester Young & Red Callender",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "45ab6ffe-3cfe-481a-b119-e671a4e9dff3",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
+    },
+    {
       "release_mbid": "0e19c431-4cb5-4a30-8544-50c3d48f76cd",
       "album_title": "Piano Solo",
       "artist": "",
@@ -4388,6 +4478,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "0e43de5d-8bef-49ba-bc16-6fb35f36c410",
+      "album_title": "With Vocal Refrain By....Dickie Valentine",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0e43de5d-8bef-49ba-bc16-6fb35f36c410",
+      "discovery": {
+        "release_group_mbid": "35f58a3f-a8f7-4739-ac36-427b86d2044f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "758ad38f921773a7a7159d52fcdf78d9e68acda05a0d2495a54c53c423a54917",
+      "response_path": "releases/0e43de5d-8bef-49ba-bc16-6fb35f36c410.json",
+      "musicbrainz_title": "With Vocal Refrain By....Dickie Valentine",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "35f58a3f-a8f7-4739-ac36-427b86d2044f",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "0e9ed626-af83-4563-a05d-78bb6b86f727",
@@ -5490,7 +5610,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "71fd6268d48f64db4aecc8582d8f8d7f677ca381772014db69544cfa015895e2",
       "response_path": "releases/10e128be-af31-47b8-8d8d-01eb9c30b51f.json",
       "musicbrainz_title": "Man, We're Wailin'",
@@ -7080,7 +7200,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1959a2699d17fa5c2c5ba8da6851213b3e99b4500741b2ae60abff48ec051cfc",
       "response_path": "releases/16cbbc85-211f-4137-a946-a5f0d7016330.json",
       "musicbrainz_title": "Paris One Night Stand",
@@ -7200,7 +7320,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0a24bbd13f2f0efebddde12b43fccf2f745488c4e0751c8e8cba1921e02f2bf9",
       "response_path": "releases/16f8e990-ab8b-4adb-9230-9a191971c45f.json",
       "musicbrainz_title": "The Benny Goodman Sextet",
@@ -9210,7 +9330,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "350601ba67dd5f382b37db5a883df72524fff43314885f7904f67eff2dbaea7a",
       "response_path": "releases/1d55ec79-257a-4ba3-b501-eb98712a9b94.json",
       "musicbrainz_title": "The Left Bank Bearcats Take George M. Cohan to Dixieland",
@@ -12029,7 +12149,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "621a6e200855ca05afa59a89a85a10be4d288fe205424b346008ade179f9c1a0",
       "response_path": "releases/2709380e-69fe-4f20-b215-b9ce99f53750.json",
       "musicbrainz_title": "New Bottle Old Wine",
@@ -12569,7 +12689,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6345b99752f6530763e24fbfb1b1bd4c6f1f7113249f6b253c171868cdf42b41",
       "response_path": "releases/2927d760-3887-4482-b3d3-0d847c1391c6.json",
       "musicbrainz_title": "Dynamic! Dakota Staton",
@@ -15640,7 +15760,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f55a6581ef1b7750ade6338e57dd793237fe37647815a520b617a27505cd9df4",
       "response_path": "releases/33c38a92-6eab-41a2-85c2-1f60fef8648d.json",
       "musicbrainz_title": "Mambo en sax",
@@ -17369,6 +17489,36 @@
       "expected_track_count": 11
     },
     {
+      "release_mbid": "3a1c8160-9f36-4d7c-9ab1-e0b5ad56d309",
+      "album_title": "The Music Man Goes Dixieland",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3a1c8160-9f36-4d7c-9ab1-e0b5ad56d309",
+      "discovery": {
+        "release_group_mbid": "67a53ef4-001f-4167-9763-8011be7e9719",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e7100b759b451825e3c0b489f5239933c205deb2e25a757f2023975fd9843833",
+      "response_path": "releases/3a1c8160-9f36-4d7c-9ab1-e0b5ad56d309.json",
+      "musicbrainz_title": "The Music Man Goes Dixieland",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "67a53ef4-001f-4167-9763-8011be7e9719",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "3a289553-1d65-47de-bd39-8ec34b528a07",
       "album_title": "The Misty Miss Christy",
       "artist": "",
@@ -18226,7 +18376,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c425e0626c5d162d9e890b8e433c0f1b9a4feeb10a24e47ba6fa34f2b4b658d8",
       "response_path": "releases/3d2f181c-e7f7-40c6-8e9f-7fc28f53f603.json",
       "musicbrainz_title": "With a Little Bit of Swing",
@@ -18466,7 +18616,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7c4d0a848e24b3cc3c4c479fe368ef1d9853161d24d3c20b781ee70d05752673",
       "response_path": "releases/3dcc07b5-31b0-4ef8-a48d-f35b8e093895.json",
       "musicbrainz_title": "Jimmy Raney Visits Paris",
@@ -19890,6 +20040,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "429cfc96-ccaa-460f-8738-cceb52aed9bd",
+      "album_title": "Cole Porter Ala Dixie",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/429cfc96-ccaa-460f-8738-cceb52aed9bd",
+      "discovery": {
+        "release_group_mbid": "ef297752-1e2d-49c2-9c3f-602c5da5e37a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7ad097b123b8172c84e32e6564c69eb26353593080bac09c915fb8731c8deb20",
+      "response_path": "releases/429cfc96-ccaa-460f-8738-cceb52aed9bd.json",
+      "musicbrainz_title": "Cole Porter Ala Dixie",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ef297752-1e2d-49c2-9c3f-602c5da5e37a",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "42addfa3-f07e-49c2-9a28-ed3ca819c8d9",
@@ -22412,7 +22592,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1bcc9f5ee80d4f1e227ad5c708d61d21ab468cb9259e1c3105795c09a61ce63d",
       "response_path": "releases/4cb26ab8-3cb4-405b-98f0-74e0cde987e2.json",
       "musicbrainz_title": "Out of This World!",
@@ -26401,7 +26581,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b6b0b642971698525dd2bc04c5a8a9da0f3ebd22e45c9d4b20a96fb09c585241",
       "response_path": "releases/5c5230bc-50a8-4140-b001-9a6b53a5c2c8.json",
       "musicbrainz_title": "Yours Sincerely",
@@ -27991,7 +28171,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a04fb23fd6ba916ef3647d879d543a3bb74778d7da95dbea77e7615072b2f3bc",
       "response_path": "releases/611bb6ab-87b1-482d-a977-1e1d67527acf.json",
       "musicbrainz_title": "Chris Craft",
@@ -31492,7 +31672,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2606cdde968838609f55ab9ec9114608afda95c2287a04ebbf6f6df3c2b56ee7",
       "response_path": "releases/6cba898f-db65-4b06-ab0f-9a357ee706d2.json",
       "musicbrainz_title": "Shock Music In Hi-Fi",
@@ -32349,6 +32529,36 @@
       "media_count": 1,
       "observed_track_count": 25,
       "expected_track_count": 25
+    },
+    {
+      "release_mbid": "6f1baa9e-f7ef-4b78-8a5d-086902391812",
+      "album_title": "Clambake on Bourbon St.",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/6f1baa9e-f7ef-4b78-8a5d-086902391812",
+      "discovery": {
+        "release_group_mbid": "180e8e95-0517-4927-9acd-e186b5bee332",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "96eea52d8ab4737837fa40218772175c3829d107c8ffe47aad024b16aff94f1c",
+      "response_path": "releases/6f1baa9e-f7ef-4b78-8a5d-086902391812.json",
+      "musicbrainz_title": "Clambake on Bourbon St.",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "180e8e95-0517-4927-9acd-e186b5bee332",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
     },
     {
       "release_mbid": "6f23b17e-3266-4edb-ac84-6fd9820943de",
@@ -34378,7 +34588,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a7e87d44175067109ace762e678deb3736fc0a6205a82dab7b505cfb14b663f1",
       "response_path": "releases/762ba6f1-1a26-416d-a867-6fbaa3af53b3.json",
       "musicbrainz_title": "Cole español",
@@ -36778,6 +36988,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "7dde634f-212d-4774-9e8c-6595029362cd",
+      "album_title": "Sail Along Silv’ry Moon",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7dde634f-212d-4774-9e8c-6595029362cd",
+      "discovery": {
+        "release_group_mbid": "16fc6f41-2c15-416d-89eb-23b8dd7ee757",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a05b1e3d292e2c2ee970e61a5d08bf8d40569bbf43a4808fe8d32eb140316289",
+      "response_path": "releases/7dde634f-212d-4774-9e8c-6595029362cd.json",
+      "musicbrainz_title": "Sail Along Silv’ry Moon",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "16fc6f41-2c15-416d-89eb-23b8dd7ee757",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "7de4c99e-87ad-416a-a6ac-99fd2f140e1f",
       "album_title": "Mademoiselle From Paree! Music of Bill McGuffie",
       "artist": "",
@@ -37136,6 +37376,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "7fd75552-243b-4927-888b-d62df83cf6e9",
+      "album_title": "Swinging Like Tate",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7fd75552-243b-4927-888b-d62df83cf6e9",
+      "discovery": {
+        "release_group_mbid": "a1a3875b-c3bc-478b-8366-f7e197b56c33",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "54568425913791ace30444f5b9a4263f5c6c3d2879e1f400e86cdbf83d9b0684",
+      "response_path": "releases/7fd75552-243b-4927-888b-d62df83cf6e9.json",
+      "musicbrainz_title": "Swinging Like Tate",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "a1a3875b-c3bc-478b-8366-f7e197b56c33",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "802d0d98-b77f-46e8-8f7d-46e9007f4c8e",
@@ -38276,6 +38546,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "8482d7bc-a77c-44e8-a682-bca8e1ad2301",
+      "album_title": "Sing Me a Swing Song",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8482d7bc-a77c-44e8-a682-bca8e1ad2301",
+      "discovery": {
+        "release_group_mbid": "f4d39df9-0e42-4788-b842-d897295b0cd6",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "96dece2700c35f096e4ddad74590bd699e5e6670988edca49dd7808cc6f0768b",
+      "response_path": "releases/8482d7bc-a77c-44e8-a682-bca8e1ad2301.json",
+      "musicbrainz_title": "Sing Me a Swing Song",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f4d39df9-0e42-4788-b842-d897295b0cd6",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
     },
     {
       "release_mbid": "849cda57-d096-4539-ad1a-421e60d32b9f",
@@ -41655,7 +41955,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "270694a6982248c608a7dc3618890db14f5391df3e743bdeb47c25d13b672010",
       "response_path": "releases/8ff6a5f4-fde7-4955-85c2-943e1a676b3f.json",
       "musicbrainz_title": "The Many Sides of Pat Suzuki",
@@ -41685,7 +41985,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0c894c88305f80b675480f8be47cbd81de539d67a54eb1c4734a8e46b939d6ae",
       "response_path": "releases/901fbd61-3142-48a5-a378-ccfb11160995.json",
       "musicbrainz_title": "Legrand Jazz",
@@ -43869,6 +44169,36 @@
       "expected_track_count": 15
     },
     {
+      "release_mbid": "96f9fe97-6339-4f01-91c6-cac634bdfef8",
+      "album_title": "The Left Bank Bearcats in Hi-Fi!",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/96f9fe97-6339-4f01-91c6-cac634bdfef8",
+      "discovery": {
+        "release_group_mbid": "efa7fef4-90da-4195-ae37-024e5a19eee5",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4569f5d1754faced89d9a134d440c84f7b4f74e2b0688fd7015f3c71227cce64",
+      "response_path": "releases/96f9fe97-6339-4f01-91c6-cac634bdfef8.json",
+      "musicbrainz_title": "The Left Bank Bearcats in Hi-Fi!",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "efa7fef4-90da-4195-ae37-024e5a19eee5",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "976be5ae-2d27-4dde-ba93-df28fa5bc1df",
       "album_title": "Judy",
       "artist": "",
@@ -45838,7 +46168,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f17150bf4408758563d5a714720cdd55a97bcecea85d793b5db4eb0142884919",
       "response_path": "releases/9de5d822-5352-4efa-910c-4c5f217cd8f5.json",
       "musicbrainz_title": "Teresa Brewer and the Dixieland Band",
@@ -47832,6 +48162,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "a428662f-e3d0-4d12-8e23-d418208f8683",
+      "album_title": "Star Dust",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a428662f-e3d0-4d12-8e23-d418208f8683",
+      "discovery": {
+        "release_group_mbid": "53eb61cf-9263-42d7-bbcd-c27b92a194e1",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "18139eb8931766e3c3d1e0544a42f2a6aa873043dee2dc269afb66abb5a73f9d",
+      "response_path": "releases/a428662f-e3d0-4d12-8e23-d418208f8683.json",
+      "musicbrainz_title": "Star Dust",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "53eb61cf-9263-42d7-bbcd-c27b92a194e1",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
+    },
+    {
       "release_mbid": "a44f4b3a-bc95-4b54-8b49-842833608a57",
       "album_title": "Jazz in Paris: René Urtreger joue Bud Powell",
       "artist": "",
@@ -48580,6 +48940,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "a7be4607-a8f4-46e0-8b4d-7c8ac805a24c",
+      "album_title": "Como’s Golden Records",
+      "artist": "",
+      "seed_release_year": "1958-08",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a7be4607-a8f4-46e0-8b4d-7c8ac805a24c",
+      "discovery": {
+        "release_group_mbid": "ad90590e-1108-446b-9da4-7f147811ab19",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "cb85cf6cde91ab9674b8a779f380bd092aba08803b3ca00739fafae043032be6",
+      "response_path": "releases/a7be4607-a8f4-46e0-8b4d-7c8ac805a24c.json",
+      "musicbrainz_title": "Como’s Golden Records",
+      "musicbrainz_date": "1958-08",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ad90590e-1108-446b-9da4-7f147811ab19",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
     },
     {
       "release_mbid": "a7e074db-d7c7-4144-83b2-7d33f1003216",
@@ -57260,6 +57650,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "c4026c1a-4dc0-437a-bd37-f2f234ed59d1",
+      "album_title": "Red Plays the Blues",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c4026c1a-4dc0-437a-bd37-f2f234ed59d1",
+      "discovery": {
+        "release_group_mbid": "a2db6165-ac2f-4d00-9cbf-fe27770e857d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f62590d4cf0555f84bcab9f2c9ed96384a5409aa585a28460014524371ace043",
+      "response_path": "releases/c4026c1a-4dc0-437a-bd37-f2f234ed59d1.json",
+      "musicbrainz_title": "Red Plays the Blues",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "a2db6165-ac2f-4d00-9cbf-fe27770e857d",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
+    },
+    {
       "release_mbid": "c408bdf6-9579-4245-a353-b9cdc84034d0",
       "album_title": "Hoagy Carmichael Plays, Sings and Whistles His Own Compositions",
       "artist": "",
@@ -57708,6 +58128,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "c5d7b8e2-52ac-4d2b-b4fe-d2a83fbd7cc4",
+      "album_title": "Marching Along With...The Phenomenal Dukes Of Dixieland, Volume 3",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c5d7b8e2-52ac-4d2b-b4fe-d2a83fbd7cc4",
+      "discovery": {
+        "release_group_mbid": "4b0d9161-d51e-400b-8166-6a102e1fe91a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "81e124a46bfa55073bfa172c2f66c3f3817debac02387ad041a4ee33e022eb5e",
+      "response_path": "releases/c5d7b8e2-52ac-4d2b-b4fe-d2a83fbd7cc4.json",
+      "musicbrainz_title": "Marching Along With...The Phenomenal Dukes Of Dixieland, Volume 3",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4b0d9161-d51e-400b-8166-6a102e1fe91a",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "c5dbb64c-4375-49d0-a8e8-2d0bf85317b8",
@@ -60914,7 +61364,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "030edbfa5bc931a9cc16d2c1f9ea0896ce11a480e603d4d2182876189f07ee0c",
       "response_path": "releases/d1613561-a3a4-4fd8-a2fd-4a6df9e49b2d.json",
       "musicbrainz_title": "Young Romance",
@@ -61799,6 +62249,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "d47d5761-3b03-4408-ae06-50753b8c7991",
+      "album_title": "The Movies Swing!",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d47d5761-3b03-4408-ae06-50753b8c7991",
+      "discovery": {
+        "release_group_mbid": "035d2178-220e-413b-a0a8-79ae13dcc425",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:37:59.815476+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "afe8c44e6f7ab80e56e47d479c73ad2fef4856d02255e3bf9d02b78018325609",
+      "response_path": "releases/d47d5761-3b03-4408-ae06-50753b8c7991.json",
+      "musicbrainz_title": "The Movies Swing!",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "035d2178-220e-413b-a0a8-79ae13dcc425",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "d480d66e-bd57-4dad-a905-c106e6791f66",
       "album_title": "Elmo Hope Quintet",
       "artist": "",
@@ -62086,7 +62566,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a1375594854d8afae212bb10fe17883d6ce9c0ff7b9d06d5e141971a46e7fe8a",
       "response_path": "releases/d618192e-4498-42a2-b3da-4506e5712930.json",
       "musicbrainz_title": "Jungle Fantastique!",
@@ -62146,7 +62626,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a4a8938f308d5a419220523d068823c2e0a9a281f85ca59cd4fe81597a2ac503",
       "response_path": "releases/d66ff7a5-6fcb-4dba-9dce-a18f94ba18b3.json",
       "musicbrainz_title": "Buck Clayton Special",
@@ -68092,7 +68572,7 @@
         "discovered_at": "2026-12-26T15:30:55.520338+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "06b538cc5f431a5af239371fdae42ed175a1930a92f764a4966e5e47642faeed",
       "response_path": "releases/ec349b51-58f0-4304-b242-c2a1d171aaf5.json",
       "musicbrainz_title": "Premiere Performance! George Byron Sings New & Rediscovered Jerome Kern Songs",
