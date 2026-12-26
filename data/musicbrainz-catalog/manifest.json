@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T16:01:49.606747+00:00",
+  "fetched_at": "2026-12-26T16:09:23.875443+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 2531,
+  "seed_release_count": 2553,
   "fetched_count": 22,
-  "reused_count": 2509,
+  "reused_count": 2531,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 2531,
+  "release_count": 2553,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -325,6 +325,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "00db3173-1e14-461a-8cf1-69eb65c7d3f3",
+      "album_title": "Jazz Lab",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/00db3173-1e14-461a-8cf1-69eb65c7d3f3",
+      "discovery": {
+        "release_group_mbid": "54a76ccf-e4a2-4f95-94cb-63c34b75f3be",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b6f8836c3ed868a3536874472262a26cf5bc4043bb60f99cadd5df2519de41bd",
+      "response_path": "releases/00db3173-1e14-461a-8cf1-69eb65c7d3f3.json",
+      "musicbrainz_title": "Jazz Lab",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "54a76ccf-e4a2-4f95-94cb-63c34b75f3be",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
     },
     {
       "release_mbid": "0120b1f0-0c2a-49d4-a368-4f030128a700",
@@ -1255,6 +1285,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "0499216b-e1d2-4e9c-92fc-bef89d2ba360",
+      "album_title": "Houseboat",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0499216b-e1d2-4e9c-92fc-bef89d2ba360",
+      "discovery": {
+        "release_group_mbid": "9478d104-aff1-4720-b675-aa172dd8cc41",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "977c95e2f828e7d8330ec809a78b8e1865e99d3d3e9edbdc3c18746aa3305425",
+      "response_path": "releases/0499216b-e1d2-4e9c-92fc-bef89d2ba360.json",
+      "musicbrainz_title": "Houseboat",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9478d104-aff1-4720-b675-aa172dd8cc41",
+      "media_count": 1,
+      "observed_track_count": 17,
+      "expected_track_count": 17
     },
     {
       "release_mbid": "04b07396-30d0-44c3-bf50-1da1f87676cb",
@@ -3811,6 +3871,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "JP",
       "release_group_mbid": "5705fe23-ebd9-3389-976b-2ebdd6dc8549",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "0c677055-62e4-41cd-9c22-c1d3661d96d3",
+      "album_title": "Paul Anka",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0c677055-62e4-41cd-9c22-c1d3661d96d3",
+      "discovery": {
+        "release_group_mbid": "94e37faf-a2a3-4cca-8e9c-e301bad5f764",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b2fb5e2b94818a169293cd2a50c575b20307a17014d92eb6f010630e1844a413",
+      "response_path": "releases/0c677055-62e4-41cd-9c22-c1d3661d96d3.json",
+      "musicbrainz_title": "Paul Anka",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "94e37faf-a2a3-4cca-8e9c-e301bad5f764",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
@@ -8773,6 +8863,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "1b3304dd-8bc0-41af-8b6f-4235132a9851",
+      "album_title": "Concert Modern",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1b3304dd-8bc0-41af-8b6f-4235132a9851",
+      "discovery": {
+        "release_group_mbid": "3d293d5b-d27b-45e5-9749-d92fdd263486",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "42318b0b82a1da2786108f2625ea59001c33c6817d51cd1bb4ad6ce993d6aa6f",
+      "response_path": "releases/1b3304dd-8bc0-41af-8b6f-4235132a9851.json",
+      "musicbrainz_title": "Concert Modern",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "3d293d5b-d27b-45e5-9749-d92fdd263486",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
+    },
+    {
       "release_mbid": "1b3a3fb0-9636-42bf-a0e1-5f3d4f91b743",
       "album_title": "Piano A-la-mode",
       "artist": "",
@@ -12359,7 +12479,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "53c3b445ec820fac27d2fa9f4cd84d9adc6831bba066018ad7be4c7a619bbbd9",
       "response_path": "releases/2713b859-a50e-4517-a5ce-3f1b52cf07c1.json",
       "musicbrainz_title": "Dance Awhile With Doggett",
@@ -15893,6 +16013,36 @@
       "expected_track_count": 31
     },
     {
+      "release_mbid": "3355a6a1-6475-43ca-a31b-e26e834b1f9e",
+      "album_title": "The Greatest!",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3355a6a1-6475-43ca-a31b-e26e834b1f9e",
+      "discovery": {
+        "release_group_mbid": "4d4c6cbc-04d9-4a34-ae54-f3b8287f14ff",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b3198dc0fe55f6858fd84b7663385e4db213edf316031424e0b75a1fff85586d",
+      "response_path": "releases/3355a6a1-6475-43ca-a31b-e26e834b1f9e.json",
+      "musicbrainz_title": "The Greatest!",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4d4c6cbc-04d9-4a34-ae54-f3b8287f14ff",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "336d5f08-106f-43c7-b90e-6d5bde1c2e87",
       "album_title": "Dancing in the Dark",
       "artist": "",
@@ -17999,6 +18149,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "3ae00c13-c3d4-40d1-bdf9-e9a4e771d33f",
+      "album_title": "Just for You",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3ae00c13-c3d4-40d1-bdf9-e9a4e771d33f",
+      "discovery": {
+        "release_group_mbid": "b754d661-7c36-47ca-a519-5eeae12b14f8",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1025db495b3058fbf399395cb772aa3377b04c81561d87d867907f5ef324e2e4",
+      "response_path": "releases/3ae00c13-c3d4-40d1-bdf9-e9a4e771d33f.json",
+      "musicbrainz_title": "Just for You",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "b754d661-7c36-47ca-a519-5eeae12b14f8",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "3ae795cc-8436-4f3d-96f6-1141a245d694",
       "album_title": "The Swinging Guitar of Tal Farlow",
       "artist": "",
@@ -18136,7 +18316,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1298eafae562aac33c346f6158e5459b5850488e8e50f09092409a55b27096c0",
       "response_path": "releases/3b33d02d-3cb4-4ecf-917b-38e3f40db6c9.json",
       "musicbrainz_title": "Sings the Blues",
@@ -18354,6 +18534,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "DE",
       "release_group_mbid": "c7f17c21-4115-333d-81ac-1a6b9c03614c",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "3be50cbf-2345-46cb-9801-12f8e1231535",
+      "album_title": "At the Bal Masque",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3be50cbf-2345-46cb-9801-12f8e1231535",
+      "discovery": {
+        "release_group_mbid": "9674b63a-33c7-4f3e-80f5-3fc28943a609",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f1bdc47e6f2c0f71c9606bb4df998dbba61a863a0d00927007249a8370d22ab6",
+      "response_path": "releases/3be50cbf-2345-46cb-9801-12f8e1231535.json",
+      "musicbrainz_title": "At the Bal Masque",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9674b63a-33c7-4f3e-80f5-3fc28943a609",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
@@ -18946,7 +19156,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d27f5113de9e9eb8c7f9e70eef2cdacf4cb933af900ea76ddbdfd495337a8220",
       "response_path": "releases/3dcee55d-0a82-4282-87da-a291fa6fe201.json",
       "musicbrainz_title": "Moods in Music",
@@ -19336,7 +19546,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b869b15514bffaeaf56ec86f03203498a4aeabea2dc5fa0dcbcf2bc48c9ba7e4",
       "response_path": "releases/3fea35bb-e233-44bd-8002-c77f3c16c787.json",
       "musicbrainz_title": "Gigi Gryce",
@@ -23162,7 +23372,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ede358fdc9f8dc468a447622aa803177f572f7776fed2790ffdec803df49cf9f",
       "response_path": "releases/4d28ed6e-1c24-448f-9792-ef072a6359c8.json",
       "musicbrainz_title": "Great Song Hits of the Tommy & Jimmy Dorsey Orchestras",
@@ -25454,7 +25664,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9ff41df0b0caa36f5f9162854217d62a5ea3fe3b0fc7399268d7e4968df04be4",
       "response_path": "releases/557138db-8e38-4c81-8ae9-62825900f240.json",
       "musicbrainz_title": "Trip to Mars",
@@ -31221,6 +31431,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "676d6bb0-ddaf-410d-91bf-ba97f8af97d3",
+      "album_title": "Once in a Blue Moon",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/676d6bb0-ddaf-410d-91bf-ba97f8af97d3",
+      "discovery": {
+        "release_group_mbid": "bd68ad60-4f91-4f36-9178-8794bf55d62a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "84c8748b09efb680d71b57e0aca5f06cb623b9208600d7736217aed0cf3ce9db",
+      "response_path": "releases/676d6bb0-ddaf-410d-91bf-ba97f8af97d3.json",
+      "musicbrainz_title": "Once in a Blue Moon",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "bd68ad60-4f91-4f36-9178-8794bf55d62a",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
+    },
+    {
       "release_mbid": "67aa5fde-1912-40ba-a72b-6d563f0a5195",
       "album_title": "South of the Border",
       "artist": "",
@@ -31508,7 +31748,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "17f32e58497b7ea420b300361938e8cdb0b064b6fbd05764ad110c5d768ea895",
       "response_path": "releases/694dd935-1e94-4763-a37f-468e099a9f53.json",
       "musicbrainz_title": "All Through the Night",
@@ -31669,6 +31909,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "6a036d9f-224c-4df4-9ce0-fe15b1a6bcbd",
+      "album_title": "Dizzy Gillespie and His Original Orchestra",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/6a036d9f-224c-4df4-9ce0-fe15b1a6bcbd",
+      "discovery": {
+        "release_group_mbid": "84037672-21b7-4672-8c83-454b1debf9d0",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d8ef227cee38916d0da88aee650b82a53d6a0088dc20acb6d1688a105d5f3808",
+      "response_path": "releases/6a036d9f-224c-4df4-9ce0-fe15b1a6bcbd.json",
+      "musicbrainz_title": "Dizzy Gillespie and His Original Orchestra",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "84037672-21b7-4672-8c83-454b1debf9d0",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
     },
     {
       "release_mbid": "6a1b5042-ca2c-4bb1-becb-6b520c88fa02",
@@ -33341,6 +33611,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "6f29520b-f164-4e04-bd7c-d4e0d8810f48",
+      "album_title": "The Jazz Couriers",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/6f29520b-f164-4e04-bd7c-d4e0d8810f48",
+      "discovery": {
+        "release_group_mbid": "7429806a-8ce5-4e87-b954-928ace8a3457",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "56d1e32090441e12f25138f097006c7f4b196a8a901b67ad0d99576689777927",
+      "response_path": "releases/6f29520b-f164-4e04-bd7c-d4e0d8810f48.json",
+      "musicbrainz_title": "The Jazz Couriers",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "7429806a-8ce5-4e87-b954-928ace8a3457",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "6f7d8040-ef15-45dd-89d7-9377eb60b561",
       "album_title": "Ōbōn",
       "artist": "",
@@ -33669,6 +33969,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "70511081-d62b-4490-93a4-8e0deceaff52",
+      "album_title": "In Orbit",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/70511081-d62b-4490-93a4-8e0deceaff52",
+      "discovery": {
+        "release_group_mbid": "b280ea34-986b-36da-a84a-54faab5ce33d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ebf7d98b7692a6caf2827adf8d887a04cbe4d9a17a222b2e0b7c844a10250fa4",
+      "response_path": "releases/70511081-d62b-4490-93a4-8e0deceaff52.json",
+      "musicbrainz_title": "In Orbit",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "b280ea34-986b-36da-a84a-54faab5ce33d",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
     },
     {
       "release_mbid": "706395c8-8935-45bc-a166-a433323b3824",
@@ -35442,6 +35772,36 @@
       "media_count": 1,
       "observed_track_count": 5,
       "expected_track_count": 5
+    },
+    {
+      "release_mbid": "7680b967-f15e-4fee-8aca-a0591ca37224",
+      "album_title": "Sounds of the Great Bands",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7680b967-f15e-4fee-8aca-a0591ca37224",
+      "discovery": {
+        "release_group_mbid": "f0d121a3-42a2-4f50-b450-8e2aa8cba9ce",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "69fe824067af09b26198688c91ae125710b400cbfee3a0bf7ce31fe74a33f4ff",
+      "response_path": "releases/7680b967-f15e-4fee-8aca-a0591ca37224.json",
+      "musicbrainz_title": "Sounds of the Great Bands",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f0d121a3-42a2-4f50-b450-8e2aa8cba9ce",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "7688438f-6bd3-4347-8bef-fb500909f87c",
@@ -37755,7 +38115,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "19a0d2d0db9628c461dc7cd6dcf013c4f67b88c9d3131e944c64f7aa6033fb45",
       "response_path": "releases/7dd56965-3197-4925-9387-56f5f08214a8.json",
       "musicbrainz_title": "The Mighty Wurlitzer and The Roaring Hi-Fi Twenties",
@@ -39315,7 +39675,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c471bd44ee98cbf9daf4a7983e910134a42c45577f9d9d61a5637ceba4dbffc6",
       "response_path": "releases/839d2594-9e04-470e-8dc0-4a708fd19e9b.json",
       "musicbrainz_title": "Pat Suzuki",
@@ -39326,6 +39686,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "83d23142-c6b6-45ab-adc5-889666368692",
+      "album_title": "Judy in Love",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/83d23142-c6b6-45ab-adc5-889666368692",
+      "discovery": {
+        "release_group_mbid": "9c0e8f8e-e820-4dbb-af74-9730972471b2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8cb9c4ce734362dd6f215d632d89ad514f69434806e87adf1ca554a6f7a6c0c5",
+      "response_path": "releases/83d23142-c6b6-45ab-adc5-889666368692.json",
+      "musicbrainz_title": "Judy in Love",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9c0e8f8e-e820-4dbb-af74-9730972471b2",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
     },
     {
       "release_mbid": "840c63c0-5491-4c5d-9729-c6e8e73ec26b",
@@ -40995,7 +41385,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "8c6460b3fb12358b107586d9ec47fdbfe62738773e552df8cbe8299264a72954",
       "response_path": "releases/896539f4-c553-4664-b02e-a87d4d5a4ede.json",
       "musicbrainz_title": "Something Old, New, Borrowed, and Blue",
@@ -41235,7 +41625,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5f3602d2a6993b5c4ea1f7951977252dc5b73f4945c7b7581d8d32c5b5c2cbdd",
       "response_path": "releases/8ab6f323-2298-4f99-98c9-58d12fc5b3b9.json",
       "musicbrainz_title": "Tommy Potter's Hard Funk",
@@ -41516,6 +41906,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "8bc1dce4-c111-4a18-9617-ff43f9cb50c8",
+      "album_title": "Harry's Choice",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8bc1dce4-c111-4a18-9617-ff43f9cb50c8",
+      "discovery": {
+        "release_group_mbid": "78fd6522-9cef-4d27-99a4-61351585c077",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "286ecfc530a45b6e4f9a5090a9138ab1bc71afecd495c5168b23f58edd3c5720",
+      "response_path": "releases/8bc1dce4-c111-4a18-9617-ff43f9cb50c8.json",
+      "musicbrainz_title": "Harry's Choice",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "78fd6522-9cef-4d27-99a4-61351585c077",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "8bc21a22-0638-4abf-b241-e58fee749f39",
@@ -41835,7 +42255,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "62d896fc73e3b0b5334bfa7bd5f39161465c142419460707673352b8d736f0c7",
       "response_path": "releases/8c61f4ac-56e2-4325-8da0-987b252a0be9.json",
       "musicbrainz_title": "Scobey & Clancy Raid The Juke Box",
@@ -47668,7 +48088,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "df35038ca3225d5e13e5a18317080137fd666e52af40ffc1833885e3af85fd6a",
       "response_path": "releases/9efc97b4-099d-4acd-a204-9037d9d94e18.json",
       "musicbrainz_title": "Afro-Frenetic (Tambores de Cuba)",
@@ -47829,6 +48249,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "9fb985ca-27ad-40cf-871b-a9b0e1932566",
+      "album_title": "Harpo At Work",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/9fb985ca-27ad-40cf-871b-a9b0e1932566",
+      "discovery": {
+        "release_group_mbid": "38588ccb-ade7-4080-a0c3-ec5acfe9950a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "acd44b7e4499db9e7357552f7d27dbd6042b12f113617ea84ac85bc1ab0d53a0",
+      "response_path": "releases/9fb985ca-27ad-40cf-871b-a9b0e1932566.json",
+      "musicbrainz_title": "Harpo At Work",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "38588ccb-ade7-4080-a0c3-ec5acfe9950a",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "9fd736b7-54d2-455c-99bd-8066cfc54ae8",
@@ -48388,7 +48838,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "70decebe626d08f030f5c6ab64e554e7b852f9405934c16d7c9950d5ba292742",
       "response_path": "releases/a1ae5b3b-b545-47a4-96fc-725e10eba4e8.json",
       "musicbrainz_title": "Out of a Dream",
@@ -50009,7 +50459,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "09a7336bdb4110ff67d48760d6135cc683aaa806291dad8a1e95c64661fb7ffc",
       "response_path": "releases/a7364ef1-750b-4a4c-97eb-efb7f4ef8cfb.json",
       "musicbrainz_title": "Happy Days!",
@@ -53138,6 +53588,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "baaed65c-3e5d-46c6-ae60-0095f1e02ec3",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
+      "release_mbid": "b22a7ad5-1dc0-41e8-917d-b33a54561a55",
+      "album_title": "I'm Entitled To You!!",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b22a7ad5-1dc0-41e8-917d-b33a54561a55",
+      "discovery": {
+        "release_group_mbid": "aae70d80-547d-42b5-be3f-e32ea41a360d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1deb240cb1f4394f1f49a4f47c5417e85054d92817875cd38c94ace655528d2f",
+      "response_path": "releases/b22a7ad5-1dc0-41e8-917d-b33a54561a55.json",
+      "musicbrainz_title": "I'm Entitled To You!!",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "aae70d80-547d-42b5-be3f-e32ea41a360d",
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
@@ -56627,6 +57107,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "bb47c851-a389-4c52-8533-daa80ad17f3b",
+      "album_title": "Sophisticat in Cuba",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/bb47c851-a389-4c52-8533-daa80ad17f3b",
+      "discovery": {
+        "release_group_mbid": "6b4c6073-c416-40a2-8381-257b9a6f73b2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "307130ecafca67b75feda8b4728d6ddca1c4dc104c24806eb582b789ec3d0a56",
+      "response_path": "releases/bb47c851-a389-4c52-8533-daa80ad17f3b.json",
+      "musicbrainz_title": "Sophisticat in Cuba",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "6b4c6073-c416-40a2-8381-257b9a6f73b2",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "bb54f8d1-b738-40e3-a9dd-879b10e071c8",
       "album_title": "The \"Johnny Smith\" Foursome",
       "artist": "",
@@ -57495,6 +58005,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "be6327c6-402d-419f-acd1-fb8a1f59bb12",
+      "album_title": "Canadian Sunset",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/be6327c6-402d-419f-acd1-fb8a1f59bb12",
+      "discovery": {
+        "release_group_mbid": "527b3120-38eb-43ff-928e-7d02dbd6ac49",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "fade548cbe2d03b7f89d7cc27e750467e4073ac7d34169ba4d50c6a6bd57a36c",
+      "response_path": "releases/be6327c6-402d-419f-acd1-fb8a1f59bb12.json",
+      "musicbrainz_title": "Canadian Sunset",
+      "musicbrainz_date": "",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "527b3120-38eb-43ff-928e-7d02dbd6ac49",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "be8f1e78-b031-4bad-9ea6-d207979ae7d3",
@@ -58578,6 +59118,36 @@
       "media_count": 1,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "c1e5b23c-e790-44fa-9ef1-b9e9ef74c5d4",
+      "album_title": "Hits I Missed",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c1e5b23c-e790-44fa-9ef1-b9e9ef74c5d4",
+      "discovery": {
+        "release_group_mbid": "bb253438-ce8c-441b-ac74-2c9593b32012",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "508e4e1f3966db314c61ebb91566a9c93f58da08031fbc78d2fa23f7ecc34bb9",
+      "response_path": "releases/c1e5b23c-e790-44fa-9ef1-b9e9ef74c5d4.json",
+      "musicbrainz_title": "Hits I Missed",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "bb253438-ce8c-441b-ac74-2c9593b32012",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "c1ef5322-307b-41a2-9ef8-6942011af3f5",
@@ -60517,7 +61087,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "42e147c562c138acdb8b48da9d3a0aff8c4caefba0ac7c65dfd7a7789cffca62",
       "response_path": "releases/c9231787-c371-4ec9-8fa6-0e6e195250e6.json",
       "musicbrainz_title": "The Bay Big Band's Latin Beat",
@@ -61514,7 +62084,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d4db14fbd0503dfe4877b88f087e72d6a65599a243e7a790742e4ea469422c77",
       "response_path": "releases/cc256571-58d9-44c9-a0ec-0a8386df5b93.json",
       "musicbrainz_title": "Benny In Brussels Volume 2",
@@ -62534,7 +63104,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6415c919c2117ef24ffef284d8591cba9ed53a32e8875f64883097029b26777d",
       "response_path": "releases/cf5e3b76-4e12-4544-8ae0-55a003cfc3b0.json",
       "musicbrainz_title": "Latin Lace",
@@ -62924,7 +63494,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4ac48d05f769e6b60a3c15c647f3c06d95177c0979ff9e80088a88b7172b2649",
       "response_path": "releases/d106b78e-1b84-40fb-ad31-014b72ce8637.json",
       "musicbrainz_title": "Little Niles",
@@ -66995,6 +67565,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "e07397b4-0303-4c50-a52d-7b51e28f6326",
+      "album_title": "Blues in Trinity",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e07397b4-0303-4c50-a52d-7b51e28f6326",
+      "discovery": {
+        "release_group_mbid": "f2deafa8-150c-4d9f-93e3-614e1310d958",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1b794b9d233eb467604cdd5be4591d380815d5ef8bef6cb50c51fc0727d6ecd9",
+      "response_path": "releases/e07397b4-0303-4c50-a52d-7b51e28f6326.json",
+      "musicbrainz_title": "Blues in Trinity",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f2deafa8-150c-4d9f-93e3-614e1310d958",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "e07b716a-c043-42ab-b359-c1dc24e88053",
       "album_title": "Acquainted With the Night",
       "artist": "",
@@ -69243,6 +69843,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "e702d1bf-dca0-46a8-8a92-1c7036ecf26c",
+      "album_title": "Let's Dance with...",
+      "artist": "",
+      "seed_release_year": "1958-03",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e702d1bf-dca0-46a8-8a92-1c7036ecf26c",
+      "discovery": {
+        "release_group_mbid": "2c1e1b0e-0059-4893-b1e4-1a641188a40a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "cffcbb0bb48d5896967f0f60323b201985f63a15954eb01be1e4ca5e8a2704bb",
+      "response_path": "releases/e702d1bf-dca0-46a8-8a92-1c7036ecf26c.json",
+      "musicbrainz_title": "Let's Dance with...",
+      "musicbrainz_date": "1958-03",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2c1e1b0e-0059-4893-b1e4-1a641188a40a",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "e711da2c-8323-4472-8078-75e7cc640972",
@@ -71513,7 +72143,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "68252497fb34a4a3310935fd8757a5b29773b0636790f49f78dbe7fe648f087d",
       "response_path": "releases/ef50efb7-17ad-43d1-a148-277ccc0aaa93.json",
       "musicbrainz_title": "Oscar Pettiford Orchestra in Hi-Fi, Volume Two",
@@ -71723,7 +72353,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4f0f8e3e166442ea4a42935efedf9966dc60096a5e655fbc71c88e72c1e62305",
       "response_path": "releases/f003355e-be28-446c-88e7-f3c9489872de.json",
       "musicbrainz_title": "Burnished Brass",
@@ -74830,6 +75460,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "f9976948-5f15-4e77-87fc-d5d3ca13a8ca",
+      "album_title": "Tropicale",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f9976948-5f15-4e77-87fc-d5d3ca13a8ca",
+      "discovery": {
+        "release_group_mbid": "9a97be1d-cb0a-41f8-948a-cbc328f0039e",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T16:07:05.819778+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "038c53cd8f6ceed9a2fff9721ad0fe38aa58a7dba97e702a2d7d0c2cec10ed68",
+      "response_path": "releases/f9976948-5f15-4e77-87fc-d5d3ca13a8ca.json",
+      "musicbrainz_title": "Tropicale",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9a97be1d-cb0a-41f8-948a-cbc328f0039e",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "f9b8c887-a91b-4236-971f-a6065fbfe80f",
       "album_title": "The Famous 1938 Carnegie Hall Jazz Concert",
       "artist": "",
@@ -75147,7 +75807,7 @@
         "discovered_at": "2026-12-26T15:59:55.337643+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4d6d30fb1586770bf6a2019fe338139b91dad684dc85ef653b358e2241440e83",
       "response_path": "releases/fb398d2a-d640-4b50-a09d-1aa3f71a3902.json",
       "musicbrainz_title": "I'm in the Mood",
