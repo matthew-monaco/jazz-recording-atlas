@@ -1,0 +1,86 @@
+name: MusicBrainz jazz shadow snapshot ingestion
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/musicbrainz-jazz-shadow-ingestion.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: musicbrainz-jazz-shadow-snapshot
+  cancel-in-progress: false
+
+jobs:
+  shadow-ingest:
+    runs-on: [self-hosted, linux, x64, musicbrainz-large-disk]
+    timeout-minutes: 360
+    env:
+      MUSICBRAINZ_SHADOW_ROOT: /mnt/jazz-recording-atlas-shadow/data/raw/musicbrainz
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Verify isolated storage and runner prerequisites
+        run: |
+          set -euo pipefail
+          for command in curl tar xz zstd; do command -v "$command"; done
+          mkdir -p "$MUSICBRAINZ_SHADOW_ROOT"
+          free_gib="$(df -BG "$MUSICBRAINZ_SHADOW_ROOT" | awk 'NR==2 {gsub(/G/, "", $4); print $4}')"
+          echo "Shadow volume free space: ${free_gib} GiB"
+          if [ "$free_gib" -lt 400 ]; then
+            echo "At least 400 GiB free is required for an isolated snapshot copy."
+            exit 1
+          fi
+          if [ "$MUSICBRAINZ_SHADOW_ROOT" = "/mnt/jazz-recording-atlas/data/raw/musicbrainz" ]; then
+            echo "Refusing to use the existing full-snapshot pipeline root."
+            exit 1
+          fi
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile and test shadow selector
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/discover_musicbrainz_jazz_dump_candidates.py scripts/run_musicbrainz_snapshot_pipeline.py
+          python -m unittest discover -s tests -p 'test_musicbrainz_jazz_dump_candidates.py' -v
+      - name: Download and checksum official MusicBrainz snapshots
+        run: python scripts/download_musicbrainz_snapshots.py --root "$MUSICBRAINZ_SHADOW_ROOT"
+      - name: Validate inputs and build local album/entity graph
+        run: python scripts/run_musicbrainz_snapshot_pipeline.py --root "$MUSICBRAINZ_SHADOW_ROOT"
+      - name: Select jazz-tagged album families into shadow namespace
+        run: |
+          set -euo pipefail
+          FINAL_FAMILIES="$(python -c 'import json,os; p=os.path.join(os.environ["MUSICBRAINZ_SHADOW_ROOT"], "run-summary.json"); print(json.load(open(p, encoding="utf-8"))["final_album_review_file"])')"
+          python scripts/discover_musicbrainz_jazz_dump_candidates.py \
+            --entities-db "$MUSICBRAINZ_SHADOW_ROOT/work/entities.sqlite" \
+            --families "$FINAL_FAMILIES" \
+            --output "$MUSICBRAINZ_SHADOW_ROOT/shadow/jazz-album-families.jsonl" \
+            --summary "$MUSICBRAINZ_SHADOW_ROOT/shadow/jazz-discovery-summary.json"
+      - name: Compare shadow candidates with the live API snapshot by exact IDs
+        run: |
+          set -euo pipefail
+          python scripts/compare_musicbrainz_shadow_candidates.py \
+            --live-manifest data/musicbrainz-catalog/manifest.json \
+            --shadow-families "$MUSICBRAINZ_SHADOW_ROOT/shadow/jazz-album-families.jsonl" \
+            --output "$MUSICBRAINZ_SHADOW_ROOT/shadow/live-comparison.json"
+      - name: Upload shadow-only review artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: musicbrainz-jazz-shadow-${{ github.run_id }}
+          path: |
+            /mnt/jazz-recording-atlas-shadow/data/raw/musicbrainz/run-summary.json
+            /mnt/jazz-recording-atlas-shadow/data/raw/musicbrainz/preflight-report.json
+            /mnt/jazz-recording-atlas-shadow/data/raw/musicbrainz/work/ingestion-manifest.json
+            /mnt/jazz-recording-atlas-shadow/data/raw/musicbrainz/shadow/jazz-discovery-summary.json
+            /mnt/jazz-recording-atlas-shadow/data/raw/musicbrainz/shadow/jazz-album-families.jsonl
+            /mnt/jazz-recording-atlas-shadow/data/raw/musicbrainz/shadow/live-comparison.json
+          if-no-files-found: warn
+          retention-days: 30
+
+# Intentionally manual-only for the first validated shadow run.
+# No main-branch writes, live-catalogue changes, or publication are permitted.
