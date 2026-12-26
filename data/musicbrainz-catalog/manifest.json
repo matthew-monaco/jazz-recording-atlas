@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T07:39:50.386586+00:00",
+  "fetched_at": "2026-12-26T07:46:20.260276+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 1920,
-  "fetched_count": 25,
-  "reused_count": 1895,
+  "seed_release_count": 1938,
+  "fetched_count": 18,
+  "reused_count": 1920,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 1920,
+  "release_count": 1938,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -807,6 +807,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "044a1619-2dad-4b13-94de-335bdbd75417",
+      "album_title": "Trio and Solo",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/044a1619-2dad-4b13-94de-335bdbd75417",
+      "discovery": {
+        "release_group_mbid": "fe4a7281-f70f-4a32-af69-88cafe61acc1",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "21d7467f0cd16974cdd0367e22eb54599b535b5d29aa17125f35faa8b8ab0868",
+      "response_path": "releases/044a1619-2dad-4b13-94de-335bdbd75417.json",
+      "musicbrainz_title": "Trio and Solo",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "fe4a7281-f70f-4a32-af69-88cafe61acc1",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "04511474-9aeb-415b-b9eb-b1af3a86c50f",
       "album_title": "Gee Baby Ain’t I Good to You",
       "artist": "",
@@ -824,7 +854,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f4343a64e85d91147a143054200db01a5de9388c408b7d5782b622c6aa86754f",
       "response_path": "releases/04511474-9aeb-415b-b9eb-b1af3a86c50f.json",
       "musicbrainz_title": "Gee Baby Ain’t I Good to You",
@@ -835,6 +865,36 @@
       "media_count": 1,
       "observed_track_count": 7,
       "expected_track_count": 7
+    },
+    {
+      "release_mbid": "048c2249-8803-4173-86b0-f03dcd88934c",
+      "album_title": "More Swinging Sounds, Volume 5",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/048c2249-8803-4173-86b0-f03dcd88934c",
+      "discovery": {
+        "release_group_mbid": "6ccb21df-9bca-402e-ae41-ff5946cdf5a7",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "36dde536103d19102810e869168b390d0760706ebd4edb56f233cc99000c7dea",
+      "response_path": "releases/048c2249-8803-4173-86b0-f03dcd88934c.json",
+      "musicbrainz_title": "More Swinging Sounds, Volume 5",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "6ccb21df-9bca-402e-ae41-ff5946cdf5a7",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
     },
     {
       "release_mbid": "04937660-f9b6-4555-b391-23a028196ef1",
@@ -1034,7 +1094,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "235323ce1e7924e8f722840e254870deb478c58af87583bdf188ef8b48baf79c",
       "response_path": "releases/05288aff-fc61-4c15-8144-5b6a9d840a5d.json",
       "musicbrainz_title": "The Best of Irving Garner",
@@ -1495,7 +1555,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "3aea236e3d08f730e0b460ff93ccccacd7f94ec84c0828c733dbb94519ec5e8c",
       "response_path": "releases/0755226e-2a60-4169-b4e8-d616adf25302.json",
       "musicbrainz_title": "Brass in Hi-Fi",
@@ -4904,6 +4964,36 @@
       "expected_track_count": 14
     },
     {
+      "release_mbid": "1318f1b8-f4f9-4148-9303-016169fd440b",
+      "album_title": "The Modern Art of Jazz by Randy Weston",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1318f1b8-f4f9-4148-9303-016169fd440b",
+      "discovery": {
+        "release_group_mbid": "4a771c3c-5a40-4a54-b7bd-3c4a6b1053ca",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "588ad93ef427cc410b822b6e264b96da5900f49a4b85fa024b825a1c6685e4f7",
+      "response_path": "releases/1318f1b8-f4f9-4148-9303-016169fd440b.json",
+      "musicbrainz_title": "The Modern Art of Jazz by Randy Weston",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "4a771c3c-5a40-4a54-b7bd-3c4a6b1053ca",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "13190438-865f-4fc9-9380-79574038e76b",
       "album_title": "The Man With the Golden Trumpet",
       "artist": "",
@@ -5041,7 +5131,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "889c43ca1d5c1f01a8aceef3f5f758a13ed4768483578fbcd3c44e6c99219e49",
       "response_path": "releases/13863a7e-f92f-491f-bcc9-7065cc55f23f.json",
       "musicbrainz_title": "Wild Kitten",
@@ -5850,7 +5940,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4cc7cda5660384410591eeb6da4b52cc37b4602e33b4f177586b7cef0a359ba3",
       "response_path": "releases/17fa047c-6ac7-44e5-9547-e754409be7a6.json",
       "musicbrainz_title": "Improvisations By The Don Shirley Duo",
@@ -6641,6 +6731,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "1adc81e9-2ec4-42ce-b6c8-caceef2b33a8",
+      "album_title": "Word From Bird",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1adc81e9-2ec4-42ce-b6c8-caceef2b33a8",
+      "discovery": {
+        "release_group_mbid": "9e4e9551-05a6-417c-a64c-cdb278e5ebe2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "04fe962777a5ff3cac9b4eb0241836611343883346a9865348919655db1dc3e4",
+      "response_path": "releases/1adc81e9-2ec4-42ce-b6c8-caceef2b33a8.json",
+      "musicbrainz_title": "Word From Bird",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9e4e9551-05a6-417c-a64c-cdb278e5ebe2",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "1afc0d2e-6fde-47fc-a17b-2359aade3432",
@@ -8310,7 +8430,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "ddc383b3748f3193568fbb60c4ac847357f2b1998fad5bb881e0033fb5240acd",
       "response_path": "releases/236f9ab4-d183-4068-b40f-5c57d6ee7ac2.json",
       "musicbrainz_title": "Sammy Jumps With Joya",
@@ -9880,6 +10000,36 @@
       "media_count": 1,
       "observed_track_count": 2,
       "expected_track_count": 2
+    },
+    {
+      "release_mbid": "29a9eace-dfd6-4469-b488-8dde7e7f0e61",
+      "album_title": "A Salute to Fats",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/29a9eace-dfd6-4469-b488-8dde7e7f0e61",
+      "discovery": {
+        "release_group_mbid": "af58d351-3f3b-4baa-87a7-fd6d236eaf24",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "41ff6fbf5cd2c4592ec38b395b86ca36760965e44b85c291b182546d462349de",
+      "response_path": "releases/29a9eace-dfd6-4469-b488-8dde7e7f0e61.json",
+      "musicbrainz_title": "A Salute to Fats",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "af58d351-3f3b-4baa-87a7-fd6d236eaf24",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "29ad0ae2-60af-477f-8319-19ff70707ab1",
@@ -13649,6 +13799,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "3a33a6a2-8498-428c-a934-558e15b0f363",
+      "album_title": "Jazz at Hotchkiss",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3a33a6a2-8498-428c-a934-558e15b0f363",
+      "discovery": {
+        "release_group_mbid": "9720b643-075c-4fd9-8135-a2769d8de4fe",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9f0bea85d00919946778954ee94917d88fe23d9eb149781810c716e00e368a37",
+      "response_path": "releases/3a33a6a2-8498-428c-a934-558e15b0f363.json",
+      "musicbrainz_title": "Jazz at Hotchkiss",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9720b643-075c-4fd9-8135-a2769d8de4fe",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
+    },
+    {
       "release_mbid": "3a78f206-0b1b-461c-9ef4-5e2a34519c59",
       "album_title": "Sweet and Hot",
       "artist": "",
@@ -15679,7 +15859,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "bf0e9d8f758f42d81a5f31a54242d6e55ac63d130aab62fa96bd4328998e3931",
       "response_path": "releases/42addfa3-f07e-49c2-9a28-ed3ca819c8d9.json",
       "musicbrainz_title": "The One and Only Pearl Bailey Sings",
@@ -16459,7 +16639,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "57a8a681e004bd9d7241ea397100119a87bc69da9d162843e3e885f6f819ee78",
       "response_path": "releases/468c38f1-2ff1-4d04-8ef1-3b184b0da3a7.json",
       "musicbrainz_title": "Autumn Leaves Buddy Defranco and His Clarinet",
@@ -18018,6 +18198,36 @@
       "expected_track_count": 13
     },
     {
+      "release_mbid": "4fee6cd8-fd12-4a3c-8d61-819b9d735bb2",
+      "album_title": "Squeeze Me",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4fee6cd8-fd12-4a3c-8d61-819b9d735bb2",
+      "discovery": {
+        "release_group_mbid": "95f39668-e896-4ba4-a1d9-071cd674c92d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1cc6bfef6b41f9d3c78c38de02f5c646245ed7937dac5813ad2587e3f2a2d3ed",
+      "response_path": "releases/4fee6cd8-fd12-4a3c-8d61-819b9d735bb2.json",
+      "musicbrainz_title": "Squeeze Me",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "95f39668-e896-4ba4-a1d9-071cd674c92d",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "4fefa092-e96d-49bd-969f-a8dbb4d57330",
       "album_title": "Soft Sands",
       "artist": "",
@@ -18035,7 +18245,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2ec3b55fab2e940f2b0c6f781a1f4fccc16e5875dacd5126b26fd0a14d5a8689",
       "response_path": "releases/4fefa092-e96d-49bd-969f-a8dbb4d57330.json",
       "musicbrainz_title": "Soft Sands",
@@ -18395,7 +18605,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "cb06a0057e8dc76a07f3d7489c1619771bb7a0b74afcecf0ca8a9385604bdf75",
       "response_path": "releases/517f4cb8-3e48-4933-82cd-f139aac70e81.json",
       "musicbrainz_title": "At Newport",
@@ -18913,6 +19123,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "GB",
       "release_group_mbid": "70e8c8f5-28b3-3ebf-8dee-48279d301aae",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
+      "release_mbid": "53cc90b1-f4af-47ae-8d8c-680d114abdba",
+      "album_title": "The Jazz Modes Play Excerpts From the Frank Loesser Musical the Most Happy Fella",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/53cc90b1-f4af-47ae-8d8c-680d114abdba",
+      "discovery": {
+        "release_group_mbid": "cea84853-5a33-4a25-914f-ac7c4a66a2ac",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7559d1ed04a247786cca7ed1f571397c404fa494045982da2459607c6e0c4709",
+      "response_path": "releases/53cc90b1-f4af-47ae-8d8c-680d114abdba.json",
+      "musicbrainz_title": "The Jazz Modes Play Excerpts From the Frank Loesser Musical the Most Happy Fella",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "cea84853-5a33-4a25-914f-ac7c4a66a2ac",
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
@@ -19831,7 +20071,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5967159cc2d356ab522c9bf58b97be9e5407d5a7aa07eb7a5580476987befa36",
       "response_path": "releases/5739664d-2693-4668-a682-92ce4b82b4c2.json",
       "musicbrainz_title": "Tilt",
@@ -19992,6 +20232,36 @@
       "media_count": 1,
       "observed_track_count": 7,
       "expected_track_count": 7
+    },
+    {
+      "release_mbid": "58099eeb-056e-40bc-85d7-1e99a9c6605e",
+      "album_title": "My Kind of Jazz",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/58099eeb-056e-40bc-85d7-1e99a9c6605e",
+      "discovery": {
+        "release_group_mbid": "9f854cec-29f4-4c55-85ce-bb380adcd617",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "472a5bc731ead0c21739804026c880803c4620d091aaa5a520fa4088ca039493",
+      "response_path": "releases/58099eeb-056e-40bc-85d7-1e99a9c6605e.json",
+      "musicbrainz_title": "My Kind of Jazz",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9f854cec-29f4-4c55-85ce-bb380adcd617",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "582757f3-1890-4045-8190-0b892a5e492f",
@@ -21931,7 +22201,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "3cea7e3b54693f5a9f148a9c7f43c1998774739ca3e6e0de57903ace6773512f",
       "response_path": "releases/618c6abb-09d5-4b66-bf0c-8566ed42cb61.json",
       "musicbrainz_title": "Gavern",
@@ -24832,7 +25102,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "89e10ac1a45066a51821a6d062fd3527c616cdf94b7ea408ce75dba7683428b1",
       "response_path": "releases/6d9f2dca-a82b-46b3-bc7c-012af42c59a1.json",
       "musicbrainz_title": "Jimmie Lunceford In Hi-Fi",
@@ -27974,6 +28244,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "7a460d13-9e9e-4f5c-8061-1eaf83b5fcf8",
+      "album_title": "Vic's Boston Story",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7a460d13-9e9e-4f5c-8061-1eaf83b5fcf8",
+      "discovery": {
+        "release_group_mbid": "d43fa891-6b28-4859-8216-5a3531a13791",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "67d8e384da00cdeb89d93efa84dbeb8b5c89572b1023be7cdd97978c2efe1f76",
+      "response_path": "releases/7a460d13-9e9e-4f5c-8061-1eaf83b5fcf8.json",
+      "musicbrainz_title": "Vic's Boston Story",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d43fa891-6b28-4859-8216-5a3531a13791",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "7a6f2dd0-28a6-4299-8f8d-7aaca1d2f5bf",
       "album_title": "Dave Brubeck and Jay & Kai At Newport",
       "artist": "",
@@ -28334,6 +28634,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "7bef63f7-f6e5-42a5-8887-01337507a9d1",
+      "album_title": "The Songs of Bobby Short - Speaking of Love",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7bef63f7-f6e5-42a5-8887-01337507a9d1",
+      "discovery": {
+        "release_group_mbid": "ebaeb2cd-91fb-4218-8e65-1642d8dddda2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9cb1e168c6fb2b4ac4d042353a2ad1a18bd34ca229832af3c3185381b429bc98",
+      "response_path": "releases/7bef63f7-f6e5-42a5-8887-01337507a9d1.json",
+      "musicbrainz_title": "The Songs of Bobby Short - Speaking of Love",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ebaeb2cd-91fb-4218-8e65-1642d8dddda2",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
     },
     {
       "release_mbid": "7c0b9cb7-261e-4ce9-a085-f8e405e1216a",
@@ -28785,7 +29115,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9eb6f1a4d816fddeb7b0f67b0fa54d1132a2eb35f2638b76e7cbdee8522fb8ab",
       "response_path": "releases/7db895bf-7005-4f3a-921a-91cd67a85d90.json",
       "musicbrainz_title": "Dance Time",
@@ -29355,7 +29685,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c24447f70762b559c207f6c4e92055380755f9e3b18e3dff33fb38980922fc0b",
       "response_path": "releases/811c416e-8c33-44f4-8fb1-cc2e07e1eacd.json",
       "musicbrainz_title": "Swing's The Thing",
@@ -31826,6 +32156,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "8c77b720-b520-46ba-8aa7-ddcb06117a30",
+      "album_title": "Ain't Misbehavin': A Tribute to Fats Waller",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8c77b720-b520-46ba-8aa7-ddcb06117a30",
+      "discovery": {
+        "release_group_mbid": "cfc07766-052f-4082-8d9f-271d0f08b3fa",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f3b9638c53e9ef8074b3aa3fcb8045b71dacb09d8263034925d3d28cb94d9e81",
+      "response_path": "releases/8c77b720-b520-46ba-8aa7-ddcb06117a30.json",
+      "musicbrainz_title": "Ain't Misbehavin': A Tribute to Fats Waller",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "cfc07766-052f-4082-8d9f-271d0f08b3fa",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "8ced90c5-f067-494f-9219-62438e00f693",
@@ -34828,7 +35188,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9ae671910244c4cf71688960cea016bf616cbf215774b36e52b8c9f4c5256bd0",
       "response_path": "releases/99a9fd3e-4e5d-4d66-bf2f-76a01d34c3e8.json",
       "musicbrainz_title": "New Sounds",
@@ -36148,7 +36508,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f3b878bd5a4f8b3026393f7d6b6689813a195731f3d0795eb439109cde6908b1",
       "response_path": "releases/9f8d3a1a-8ad8-462f-8d6d-c1810dfec2e1.json",
       "musicbrainz_title": "The \"Johnny Smith\" Foursome Volume II",
@@ -37289,7 +37649,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "637e11d00130e1b96652af966c56f3c3d3ebfeba5c94d85d9e91fed78aabdf7d",
       "response_path": "releases/a36d19a0-c6ec-48c5-9877-d48507a91bfb.json",
       "musicbrainz_title": "Jazz Will-O-The-Wisp",
@@ -38251,6 +38611,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "a97d1ae8-2040-42e5-a6c1-aa6b513d9035",
+      "album_title": "Now Hear This",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a97d1ae8-2040-42e5-a6c1-aa6b513d9035",
+      "discovery": {
+        "release_group_mbid": "85787d8b-7b3f-4a1c-a3a4-80051633509e",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9f1df6a608fe2cd1ef00dc0029c16fcfea1e1e18833ff3521fd906e738af238f",
+      "response_path": "releases/a97d1ae8-2040-42e5-a6c1-aa6b513d9035.json",
+      "musicbrainz_title": "Now Hear This",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "85787d8b-7b3f-4a1c-a3a4-80051633509e",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "a9801d03-68a2-4da0-8a6e-17f426d086ac",
       "album_title": "Ferrante and Teicher",
       "artist": "",
@@ -38825,6 +39215,36 @@
       "media_count": 3,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "abd89c05-3664-45dd-b8eb-1fdbe7452065",
+      "album_title": "At the Varsity Drag",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/abd89c05-3664-45dd-b8eb-1fdbe7452065",
+      "discovery": {
+        "release_group_mbid": "84ce32e6-da53-4ae6-8c7c-2507d390c857",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e7e5f0fb3200ed69fe4cba7f47dc7e2323d095029113b2ce7fd6e861f13f4207",
+      "response_path": "releases/abd89c05-3664-45dd-b8eb-1fdbe7452065.json",
+      "musicbrainz_title": "At the Varsity Drag",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "84ce32e6-da53-4ae6-8c7c-2507d390c857",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "abdb387d-03cf-444f-8460-2935dbfb96f2",
@@ -40740,7 +41160,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1afa0d72557062792731d05c92a6beef715ae99e31adfbf047350e07876bc2c6",
       "response_path": "releases/b3ac75ea-e922-4971-82af-9c655c866e48.json",
       "musicbrainz_title": "Softly, Baby",
@@ -41160,7 +41580,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "500163b86630eb599b07cc892a8b7be1950fd9af97e5d71df14876c6861532f8",
       "response_path": "releases/b4f99768-9c51-484a-bd73-7e6abe118aa1.json",
       "musicbrainz_title": "Barney Wilen Quintet",
@@ -42394,7 +42814,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "28925d13f6365430c137188a7229113480956acabcf70b425794fd8125cd6c33",
       "response_path": "releases/b893d2ee-03d7-4a18-901b-79967f4a551e.json",
       "musicbrainz_title": "Plays",
@@ -43714,7 +44134,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "80b23c1127312e90aa9f3182ab6d9684cda974b3bc69ee98639dde2ca7d8796d",
       "response_path": "releases/be20f615-46c1-4abd-bdd9-9b5de9f5a7ce.json",
       "musicbrainz_title": "Tony",
@@ -46497,6 +46917,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "cb5f9ec0-39cf-44ba-9179-c06092228bcb",
+      "album_title": "Jazz Kaleidoscope",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/cb5f9ec0-39cf-44ba-9179-c06092228bcb",
+      "discovery": {
+        "release_group_mbid": "16caf33d-3ec7-47ed-9d14-e974c6e4f6ba",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a7e644ab54c41c747e5dd6992146e41df99b92f12260ade111c2f3ff9ad6e2fa",
+      "response_path": "releases/cb5f9ec0-39cf-44ba-9179-c06092228bcb.json",
+      "musicbrainz_title": "Jazz Kaleidoscope",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "16caf33d-3ec7-47ed-9d14-e974c6e4f6ba",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
+    },
+    {
       "release_mbid": "cb6792c5-eaab-4b12-bd49-f3d675a35a62",
       "album_title": "Stan Kenton Presents",
       "artist": "",
@@ -48616,7 +49066,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "140ac03aecedf47c430a9acdea63435214e5158ce11da910c1357cd4325c5b12",
       "response_path": "releases/d6c11174-df9b-4962-89c4-cbd185f8bdb1.json",
       "musicbrainz_title": "When Lights Are Low",
@@ -48777,6 +49227,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "d7bddec3-3ac4-464e-ac69-f6e7c6de1c15",
+      "album_title": "Bobby Jaspar Quintet",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d7bddec3-3ac4-464e-ac69-f6e7c6de1c15",
+      "discovery": {
+        "release_group_mbid": "697267a9-dd6c-4626-8034-f9b68cfbcfba",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3d61eceb46dde2e6a24a8249ef79b8fcce704efe39ebfe86c5f992f71350cfa2",
+      "response_path": "releases/d7bddec3-3ac4-464e-ac69-f6e7c6de1c15.json",
+      "musicbrainz_title": "Bobby Jaspar Quintet",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "697267a9-dd6c-4626-8034-f9b68cfbcfba",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "d7c90c5f-6c89-4128-abf0-26293d5bfe90",
@@ -51815,6 +52295,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "e4f34050-b267-44ca-be35-67001dfe4993",
+      "album_title": "Mood Jazz",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e4f34050-b267-44ca-be35-67001dfe4993",
+      "discovery": {
+        "release_group_mbid": "de88d72f-a088-4d0d-b50b-05c8822bb8c2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3516d9d44d6f0ea034c6a899d31b2df44e262169cf648e1641fad928bc0ff067",
+      "response_path": "releases/e4f34050-b267-44ca-be35-67001dfe4993.json",
+      "musicbrainz_title": "Mood Jazz",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "de88d72f-a088-4d0d-b50b-05c8822bb8c2",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "e503a66f-eda9-4c67-be87-a6c91ad67ba3",
       "album_title": "Barefoot Ballet",
       "artist": "",
@@ -53963,7 +54473,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0bb306e5b9cf861974433437d7b5ad2197b68f86d9288117e6bde312fa446742",
       "response_path": "releases/ef4e6bc1-4ddb-455b-a272-0ac9e3e02d7d.json",
       "musicbrainz_title": "Trombone Panorama",
@@ -54203,7 +54713,7 @@
         "discovered_at": "2026-12-26T07:38:03.333151+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9fcb20731f3558cb25a122466d9d74951985d60d4efb5761e2ecb86b9149ffe6",
       "response_path": "releases/f024f8b5-cd82-431b-9fec-372cca9351e7.json",
       "musicbrainz_title": "Rooms",
@@ -57523,6 +58033,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "fe140b85-db04-478e-9871-05cc0ee39721",
+      "album_title": "Singing Trumpets",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/fe140b85-db04-478e-9871-05cc0ee39721",
+      "discovery": {
+        "release_group_mbid": "7f7a9ecc-4711-4086-9e7c-7357cd0dfa89",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T07:45:03.669292+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "68ac4cb6db5d0e5533c28273b1adf6d5487a0fd4c061a19818d08b6a79d51200",
+      "response_path": "releases/fe140b85-db04-478e-9871-05cc0ee39721.json",
+      "musicbrainz_title": "Singing Trumpets",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "7f7a9ecc-4711-4086-9e7c-7357cd0dfa89",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "fe57e8a0-a1b0-4c49-bc5f-4ea4d30f7d89",
