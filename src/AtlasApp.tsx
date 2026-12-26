@@ -295,7 +295,7 @@ export default function AtlasApp() {
   ) : null;
 
   return (
-    <main className="atlas-shell" onClick={(event) => {
+    <main className="atlas-shell" onPointerDownCapture={(event) => {
       if (!(event.target as HTMLElement).closest(".atlas-search-field")) setActiveSearch(null);
     }}>
       <header className="atlas-header">
