@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T08:06:24.754922+00:00",
+  "fetched_at": "2026-12-26T08:12:55.302919+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 2005,
-  "fetched_count": 25,
-  "reused_count": 1980,
+  "seed_release_count": 2023,
+  "fetched_count": 18,
+  "reused_count": 2005,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 2005,
+  "release_count": 2023,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -3366,6 +3366,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "0d3556a1-d8e4-438f-aae0-dccb3d2368f7",
+      "album_title": "After Hours",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0d3556a1-d8e4-438f-aae0-dccb3d2368f7",
+      "discovery": {
+        "release_group_mbid": "a8e9ea9c-0036-371c-a985-748925312070",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "883205eec78959552976d74dcf410b4bd96253eeff4cb5931619dd795ad635f4",
+      "response_path": "releases/0d3556a1-d8e4-438f-aae0-dccb3d2368f7.json",
+      "musicbrainz_title": "After Hours",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "a8e9ea9c-0036-371c-a985-748925312070",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
+    },
+    {
       "release_mbid": "0d493c24-83d6-40ba-a946-345ea152f1f0",
       "album_title": "Wilder ’n’ Wilder",
       "artist": "",
@@ -3413,7 +3443,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5625e6940e9462a7299fe814089d4521adcb10139437223a0db93f1c245fd662",
       "response_path": "releases/0d5e079a-c81a-44d6-8a74-b6d7171f97f5.json",
       "musicbrainz_title": "Bud! The Amazing Bud Powell, Volume 3",
@@ -4347,7 +4377,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "378eb72a7d44ba6f8eff29cbbfbfc759b47e321ae5f52cb7f0caf5e85f19752d",
       "response_path": "releases/107b5c80-e2c0-46f8-b064-86f3e0298c2a.json",
       "musicbrainz_title": "The Poll Winners: Barney Kessel With Shelly Manne and Ray Brown",
@@ -6060,7 +6090,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d31e7767455e59635a966772ea217176d1c69174a0eddc5b3e5fdbf15f034ac9",
       "response_path": "releases/17bb5ee8-caf5-4e80-85c9-888290e4a37a.json",
       "musicbrainz_title": "Jazz for the Thinker",
@@ -6458,6 +6488,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "3c240ce2-a3cc-41db-9cd5-2a8db4bb9fff",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "195210e9-532e-3e9e-b7d1-6f38bc806704",
+      "album_title": "Dizzy Gillespie and His Big Band in Concert",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/195210e9-532e-3e9e-b7d1-6f38bc806704",
+      "discovery": {
+        "release_group_mbid": "fb054ed4-397f-3a19-9546-5bfa2f263715",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5e0d10f6a7ea6ed22e7da1198b471cdd9d7b98593e60ecda4f4745d05dd6c921",
+      "response_path": "releases/195210e9-532e-3e9e-b7d1-6f38bc806704.json",
+      "musicbrainz_title": "Dizzy Gillespie and His Big Band in Concert",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "fb054ed4-397f-3a19-9546-5bfa2f263715",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -6900,7 +6960,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7e1a77b820dedfad6129feeaea6310c92e3715208beb5a624926613585324cb7",
       "response_path": "releases/1a9e2b24-58f9-4927-ad6f-3a6c09dc644b.json",
       "musicbrainz_title": "Selections From Lerner and Loewe's",
@@ -7453,6 +7513,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "1da8f039-23e6-4a53-b50f-05a3a51936b7",
+      "album_title": "Kenny Burrell",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1da8f039-23e6-4a53-b50f-05a3a51936b7",
+      "discovery": {
+        "release_group_mbid": "c76507a1-6c60-31a6-b929-2f281a688547",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2c8a307b6749f678518545c9965c0cd3562fd997e43c0747f1e7e38af7d5b725",
+      "response_path": "releases/1da8f039-23e6-4a53-b50f-05a3a51936b7.json",
+      "musicbrainz_title": "Kenny Burrell",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "c76507a1-6c60-31a6-b929-2f281a688547",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
+    },
+    {
       "release_mbid": "1dcbc525-4c4a-499f-99bf-ffdf0821de20",
       "album_title": "Lullaby of Birdland",
       "artist": "",
@@ -7710,7 +7800,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c98ac21f68b82c3d6d795ccd6fdcfaca97a814623b749cece97a03553d570b11",
       "response_path": "releases/1ebe0130-abb3-45c4-b79d-5a65ff23c230.json",
       "musicbrainz_title": "Earthy",
@@ -9539,7 +9629,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d542545f4f894aded7b8c86861c25b9810272fc048fe3124420af508a99fd6ae",
       "response_path": "releases/268d57d5-c006-4bca-b184-b4884b9fce34.json",
       "musicbrainz_title": "Now's The Time",
@@ -12503,6 +12593,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "32d20306-1494-466e-a34c-457e29a26e69",
+      "album_title": "The Dizzy Gillespie Story",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/32d20306-1494-466e-a34c-457e29a26e69",
+      "discovery": {
+        "release_group_mbid": "39f9450c-1dd6-4e99-b6c0-0f1fde5ed5c7",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4e87efd9f880c0ec0b6c094c1c04292f89febcfa6624043cd9f98abf64316cd0",
+      "response_path": "releases/32d20306-1494-466e-a34c-457e29a26e69.json",
+      "musicbrainz_title": "The Dizzy Gillespie Story",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "39f9450c-1dd6-4e99-b6c0-0f1fde5ed5c7",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "32d2475c-cbd7-42e8-bbd0-03c26da8b11b",
       "album_title": "The Trio with Guests",
       "artist": "",
@@ -14866,7 +14986,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a2e10be25e85b0ed01a4ad5b8ad7af35a54f52da10be36dc7e922b739a690a5a",
       "response_path": "releases/3ce1eb8b-fe01-4ef4-834a-32308ade5a82.json",
       "musicbrainz_title": "A Night at the Five Spot",
@@ -14956,7 +15076,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "71669cf0943f98354fab710753e49c2ac6cd4706d963954fe846087ab18f715f",
       "response_path": "releases/3d37dcd6-b432-4499-bfbc-4980a478968a.json",
       "musicbrainz_title": "Presenting Red Mitchell",
@@ -15136,7 +15256,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e9155bcd0ffda5febafdf3f4a2ecae783477d3555c264817a80800a0ccbb9bf6",
       "response_path": "releases/3de69ac9-adcb-4d46-a8d8-8cd19b365c23.json",
       "musicbrainz_title": "Les Jazz Modes",
@@ -16527,6 +16647,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "bc67bdaa-02b5-4ed7-b123-f902ad589605",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "434478e2-0a69-4963-8f76-953881498b38",
+      "album_title": "John Jenkins with Kenny Burrell",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/434478e2-0a69-4963-8f76-953881498b38",
+      "discovery": {
+        "release_group_mbid": "6758780e-0e98-4244-83fb-311394d90d6f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "cb290c0795ce5d3d66a8974e5200919773b47623af4faca310d0a4e20277b710",
+      "response_path": "releases/434478e2-0a69-4963-8f76-953881498b38.json",
+      "musicbrainz_title": "John Jenkins with Kenny Burrell",
+      "musicbrainz_date": "1996",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "6758780e-0e98-4244-83fb-311394d90d6f",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -22741,7 +22891,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c0c084c9dddfbc83da29624b5ed031025ecce619e0e87b910fd97c65e47d4be3",
       "response_path": "releases/61507fc4-7424-4739-9f40-42432ee1836a.json",
       "musicbrainz_title": "A Midnight Session With The Jazz Messengers",
@@ -23536,6 +23686,36 @@
       "media_count": 1,
       "observed_track_count": 5,
       "expected_track_count": 5
+    },
+    {
+      "release_mbid": "62e3e9f4-71f7-47aa-97e9-6e3cc01a1f68",
+      "album_title": "2 Guitars",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/62e3e9f4-71f7-47aa-97e9-6e3cc01a1f68",
+      "discovery": {
+        "release_group_mbid": "082a31a0-9f98-3be9-b507-3c6f6cd26ea3",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "beb7756a84f46956e78841a7f1f278f6e03ca4128207393d4eccedd12e0c95cd",
+      "response_path": "releases/62e3e9f4-71f7-47aa-97e9-6e3cc01a1f68.json",
+      "musicbrainz_title": "2 Guitars",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "082a31a0-9f98-3be9-b507-3c6f6cd26ea3",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
     },
     {
       "release_mbid": "631a7f25-31bd-4dbd-9428-0ffef8258960",
@@ -25192,7 +25372,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4156a12a4825cd9d675da1efe4a2f7c31603451a03808c66f3b34cea7dff5310",
       "response_path": "releases/6aae4563-f46e-4104-9f82-39f28f678fdf.json",
       "musicbrainz_title": "Volume 3",
@@ -27161,6 +27341,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "722a96fa-b918-4b38-8a8e-03ccc4b24a67",
+      "album_title": "All Night Long",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/722a96fa-b918-4b38-8a8e-03ccc4b24a67",
+      "discovery": {
+        "release_group_mbid": "8f0d6978-dde9-30f4-8821-68546b10e638",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b8d7973b33c7b801949ad861883f78108bc5f23f5ce7038ec2d9e4d110826e28",
+      "response_path": "releases/722a96fa-b918-4b38-8a8e-03ccc4b24a67.json",
+      "musicbrainz_title": "All Night Long",
+      "musicbrainz_date": "1964",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "8f0d6978-dde9-30f4-8821-68546b10e638",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
+    },
+    {
       "release_mbid": "722b4644-a62d-4873-984f-2c56f9d37456",
       "album_title": "Original Album Classics",
       "artist": "",
@@ -27568,7 +27778,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5ad440b8fd163075b5ff74020d88d42e8209585e9e049f2215a4eb872cff9902",
       "response_path": "releases/73efbdf4-e096-42be-9805-926eaef6836a.json",
       "musicbrainz_title": "The Cool Voice of Rita Reys",
@@ -33615,7 +33825,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "74835f87aed8afca88935aadf2ad3b6a47f90e68299055ecdd3dfeb60f082756",
       "response_path": "releases/8e3f72ab-e989-4d35-a152-a001e3c6632b.json",
       "musicbrainz_title": "Kaleidoscope",
@@ -34463,6 +34673,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "7196d614-2eaf-4764-b9d6-4dfc6a9a97ed",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "911e83a8-cb8a-4512-9e34-5e9909a1695c",
+      "album_title": "The Genius of Coleman Hawkins",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/911e83a8-cb8a-4512-9e34-5e9909a1695c",
+      "discovery": {
+        "release_group_mbid": "dfa518df-2c7b-38ed-871c-1bfa10b34a5c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "cdf4a7f024130bbe8a6398beec41341675b5b523109bbffd50ccd8a1c11ab0a3",
+      "response_path": "releases/911e83a8-cb8a-4512-9e34-5e9909a1695c.json",
+      "musicbrainz_title": "The Genius of Coleman Hawkins",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "DE",
+      "release_group_mbid": "dfa518df-2c7b-38ed-871c-1bfa10b34a5c",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
@@ -35606,7 +35846,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "38c68f09ab948e3737331c0b8ac2816a2848f12bab5f7d295f33e0f00d7ba42b",
       "response_path": "releases/9676f01a-6c6c-40a8-9994-85ec32bd9886.json",
       "musicbrainz_title": "The Fabulous Fats Navarro Volume 1",
@@ -35636,7 +35876,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c3f5877aa9948e5fbf9cb4acec078b832cb8eda3166b970a6839be1ff448b70c",
       "response_path": "releases/96849630-0320-4c5e-8ca7-7005bcac8e67.json",
       "musicbrainz_title": "Phil and Quill",
@@ -36658,7 +36898,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e288e632b03ad0863c3145b7f90aac9c9b3ba8b0e1ac2b0da6b6adb2f378beaf",
       "response_path": "releases/9ac60ed6-346a-4d09-8689-ada9630105ea.json",
       "musicbrainz_title": "Sonny Stitt With the New Yorkers",
@@ -38248,7 +38488,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e82d65de62b550c62c2c3335afd293fa82b6eab6e71c2487ea191b020ecb9b37",
       "response_path": "releases/a152a327-8fba-4cf1-8f40-6ae44e78d48c.json",
       "musicbrainz_title": "Jazz Mood",
@@ -38819,7 +39059,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5abd6a56f90368314ccfd1a05ac79e9c1ec66fc3dad74b52dcc68c90661608d9",
       "response_path": "releases/a2acaa9c-2b54-4dc2-a327-f89b2845cc51.json",
       "musicbrainz_title": "At The Opera House",
@@ -39779,7 +40019,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d64cd2a751669e099f8287680fba6f2cdc36243f056875bea02a27ef2fbedac4",
       "response_path": "releases/a8262e5f-45d4-49f7-b90c-8bdfde80399a.json",
       "musicbrainz_title": "Dave Digs Disney",
@@ -41773,6 +42013,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "b07c0c41-0dbf-441e-81c5-8d7ab885f130",
+      "album_title": "Go West, Man!",
+      "artist": "",
+      "seed_release_year": "1957-10-17",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b07c0c41-0dbf-441e-81c5-8d7ab885f130",
+      "discovery": {
+        "release_group_mbid": "53875aae-9199-4c8d-a4ce-a1db6fc0f272",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "51a1b7e1aad71187212cb0b2c2b4363fbf34347fd342cb628a4f81c0919ea46d",
+      "response_path": "releases/b07c0c41-0dbf-441e-81c5-8d7ab885f130.json",
+      "musicbrainz_title": "Go West, Man!",
+      "musicbrainz_date": "1957-10-17",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "53875aae-9199-4c8d-a4ce-a1db6fc0f272",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "b0a4351b-4019-4c66-bff3-f8c26cf364fd",
       "album_title": "Darling of Paris",
       "artist": "",
@@ -42223,6 +42493,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "b2535f2c-9939-4a2c-a6d4-deb29a53e73e",
+      "album_title": "Jazz in ¾ Time",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b2535f2c-9939-4a2c-a6d4-deb29a53e73e",
+      "discovery": {
+        "release_group_mbid": "9cf01888-68d0-4780-ad1d-7363e2a4e593",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5b6dcd9b9aedd9c27a3d4cfdfd3e26bc737142f54dc1011de34dad42deadf21d",
+      "response_path": "releases/b2535f2c-9939-4a2c-a6d4-deb29a53e73e.json",
+      "musicbrainz_title": "Jazz in 3/4 Time",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9cf01888-68d0-4780-ad1d-7363e2a4e593",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "b2539276-ab30-4d07-91df-4d1600665a47",
       "album_title": "The Cool Classics",
       "artist": "",
@@ -42330,7 +42630,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4758a6685cdf02bf6c232875950eb0d5a49a97c18a021fb248d602a0a4eb5a8e",
       "response_path": "releases/b2902c47-d8de-40ef-a77d-19c9d0d11254.json",
       "musicbrainz_title": "Phil and Quill With Prestige",
@@ -43813,6 +44113,36 @@
       "expected_track_count": 19
     },
     {
+      "release_mbid": "b733b2f9-d3df-42c7-ba96-6e1bda7c3738",
+      "album_title": "Jazz Eyes",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b733b2f9-d3df-42c7-ba96-6e1bda7c3738",
+      "discovery": {
+        "release_group_mbid": "9687cafc-3698-4ace-a3c0-99578f89127c",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "24ae89ab1624e6f10cdeb2dcd75b6d12b3fab09e352dae4588cfab995d8a78dc",
+      "response_path": "releases/b733b2f9-d3df-42c7-ba96-6e1bda7c3738.json",
+      "musicbrainz_title": "Jazz Eyes",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9687cafc-3698-4ace-a3c0-99578f89127c",
+      "media_count": 1,
+      "observed_track_count": 4,
+      "expected_track_count": 4
+    },
+    {
       "release_mbid": "b747489e-edf8-4d8b-86a0-873776782204",
       "album_title": "Music For Peace Of Mind",
       "artist": "",
@@ -44344,7 +44674,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1b1c0aca95e378bf4a6f16592179a77faab820b1be2316339a7902e8675b6ac7",
       "response_path": "releases/b8e41c79-a5c3-4018-92f6-5cd7926686a5.json",
       "musicbrainz_title": "Triple Threat",
@@ -45617,6 +45947,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "bdd0a0ce-ff3b-4d8c-a054-b2cb6cdf4e9f",
+      "album_title": "From A to Z",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/bdd0a0ce-ff3b-4d8c-a054-b2cb6cdf4e9f",
+      "discovery": {
+        "release_group_mbid": "44c91b75-30e1-3071-b33e-266144d48141",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "915edd09fa93e9757aa3a1d980ad4feb41122f0309743f40c96b30479efea881",
+      "response_path": "releases/bdd0a0ce-ff3b-4d8c-a054-b2cb6cdf4e9f.json",
+      "musicbrainz_title": "From A to Z",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "44c91b75-30e1-3071-b33e-266144d48141",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "be06eefd-a470-4495-b783-21c671bbf3cb",
       "album_title": "Raymond Scott's Drawing Room",
       "artist": "",
@@ -45978,6 +46338,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "bfbb147e-d99c-417d-b931-b9321f597e44",
+      "album_title": "Dizzy Gillespie and Stuff Smith",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/bfbb147e-d99c-417d-b931-b9321f597e44",
+      "discovery": {
+        "release_group_mbid": "a8939008-4ca2-4865-906d-7eaebc40a886",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e028b0b33ce80edbacf293e49225309cc85d1d3e1a45db4c5a3ed2ea0c66d32a",
+      "response_path": "releases/bfbb147e-d99c-417d-b931-b9321f597e44.json",
+      "musicbrainz_title": "Dizzy Gillespie and Stuff Smith",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "a8939008-4ca2-4865-906d-7eaebc40a886",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
     },
     {
       "release_mbid": "bfcf470e-b321-48d8-8b2f-c8e59a83ae3e",
@@ -47497,7 +47887,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "90b171b95193e57560b5524821716ce0587fa79919596c448a2caa92814c8151",
       "response_path": "releases/c62368aa-d3f8-4576-ae7a-4f17bc6642fe.json",
       "musicbrainz_title": "The Genius of Charlie Parker, Volume 7: Jazz Perennial",
@@ -47718,6 +48108,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "c7ee0df8-f67b-4352-baff-8afc35350b77",
+      "album_title": "School Days",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c7ee0df8-f67b-4352-baff-8afc35350b77",
+      "discovery": {
+        "release_group_mbid": "f7f21129-39b5-4a36-8c71-96abdb8dac4f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1eff5e795fbf57ff4065258754ea7dbe4286986c403f6062afa954153a31d766",
+      "response_path": "releases/c7ee0df8-f67b-4352-baff-8afc35350b77.json",
+      "musicbrainz_title": "School Days",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f7f21129-39b5-4a36-8c71-96abdb8dac4f",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "c7f34e98-48f8-4b95-926f-15df0e4aca16",
@@ -50416,7 +50836,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "8ac7bea32cb243c06fb7e1a282ee3da0be07623ba87b3dc2242ef4244ec40d2b",
       "response_path": "releases/d396dcfe-fe9d-4a2e-b736-28b33122c438.json",
       "musicbrainz_title": "Before Dawn",
@@ -50514,6 +50934,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "19e574a4-1b65-4c11-bdbd-f85c6329f2d2",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
+      "release_mbid": "d45c3e2d-04cd-46fb-8ff0-876d2204bab1",
+      "album_title": "The Jimmy Giuffre 3",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d45c3e2d-04cd-46fb-8ff0-876d2204bab1",
+      "discovery": {
+        "release_group_mbid": "2670912b-16f5-3e29-8413-1defaf645a43",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a2453722fe8faebd93f739287c6c6ef4ab756730823d98a0fb98fda5fea3c1f7",
+      "response_path": "releases/d45c3e2d-04cd-46fb-8ff0-876d2204bab1.json",
+      "musicbrainz_title": "The Jimmy Giuffre 3",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2670912b-16f5-3e29-8413-1defaf645a43",
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
@@ -50626,7 +51076,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b766818adb6d531b0a00058cc1b3065f7b620d4a2285ad1f17507575cc5c3a90",
       "response_path": "releases/d541e39a-f294-4995-b57e-d2491456a01d.json",
       "musicbrainz_title": "Tour de Force",
@@ -50727,6 +51177,36 @@
       "media_count": 1,
       "observed_track_count": 13,
       "expected_track_count": 13
+    },
+    {
+      "release_mbid": "d5d18d14-6975-4721-be24-66118aed349b",
+      "album_title": "Dizzy at Home and Abroad",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d5d18d14-6975-4721-be24-66118aed349b",
+      "discovery": {
+        "release_group_mbid": "75df359d-8766-41cf-9aa5-aec6cf3a03bc",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "428d2c8a61383efa01fd4a421f30581fef15547de57ede37860ceb456812f199",
+      "response_path": "releases/d5d18d14-6975-4721-be24-66118aed349b.json",
+      "musicbrainz_title": "Dizzy at Home and Abroad",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "75df359d-8766-41cf-9aa5-aec6cf3a03bc",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "d6c11174-df9b-4962-89c4-cbd185f8bdb1",
@@ -53435,6 +53915,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "e2cceef2-5707-4c91-b298-92e602d8a3e7",
+      "album_title": "Stan Getz and The Oscar Peterson Trio",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e2cceef2-5707-4c91-b298-92e602d8a3e7",
+      "discovery": {
+        "release_group_mbid": "dd46e67f-6a0f-3a16-9455-ed3d614de89a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c7f337a9f05812b19c2ddcc7e018de6447015aa0b04b5140c493771eb3a997f5",
+      "response_path": "releases/e2cceef2-5707-4c91-b298-92e602d8a3e7.json",
+      "musicbrainz_title": "Stan Getz and The Oscar Peterson Trio",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "dd46e67f-6a0f-3a16-9455-ed3d614de89a",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
+    },
+    {
       "release_mbid": "e2dd987b-dc06-4297-bc13-b085ba5d84b7",
       "album_title": "Intimate Listening",
       "artist": "",
@@ -54772,7 +55282,7 @@
         "discovered_at": "2026-12-26T08:04:41.150207+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b87762d0e100cbeffe54941153bd669ec4adf07fd2f69f934cddd873de085837",
       "response_path": "releases/e718dad0-6a11-4f61-a333-7359040578ca.json",
       "musicbrainz_title": "Jazz Impressions of the U.S.A.",
@@ -55864,6 +56374,36 @@
       "media_count": 1,
       "observed_track_count": 5,
       "expected_track_count": 5
+    },
+    {
+      "release_mbid": "ed3f1fa7-6405-4339-a24f-08d537b98dcc",
+      "album_title": "Pretty for the People",
+      "artist": "",
+      "seed_release_year": "1957",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ed3f1fa7-6405-4339-a24f-08d537b98dcc",
+      "discovery": {
+        "release_group_mbid": "10724d9b-e00f-41e1-8dfe-3cecaeaa3669",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1957",
+        "discovered_at": "2026-12-26T08:11:36.852253+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "70f82add06db21a1891b7f51dd3b2ffe5266616b8f4da8720fd4381e484aeef7",
+      "response_path": "releases/ed3f1fa7-6405-4339-a24f-08d537b98dcc.json",
+      "musicbrainz_title": "Pretty for the People",
+      "musicbrainz_date": "1957",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "10724d9b-e00f-41e1-8dfe-3cecaeaa3669",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "ed4dcc92-1b47-4cce-8baa-2f0ab562e498",
