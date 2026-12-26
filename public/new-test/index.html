@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10110f">
+<title>Wikipedia Metadata Test — Jazz Recording Atlas</title>
+<style>
+:root{color-scheme:dark;--bg:#10110f;--panel:#191713;--line:#393229;--text:#e9e3d8;--muted:#a69b8b;--gold:#d4ad78;--warn:#e5bd78;--red:#e59a8e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1180px;margin:auto;padding:38px 24px 90px}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font:500 clamp(30px,5vw,48px)/1.1 Georgia,serif;margin:9px 0 10px;letter-spacing:-.035em}
+.intro{max-width:760px;color:var(--muted);margin:0 0 26px}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px;border:1px solid var(--line);background:var(--panel);margin:24px 0}
+input,select{background:#100f0d;color:var(--text);border:1px solid var(--line);padding:10px 12px;font:inherit;min-height:42px}
+input{flex:1;min-width:220px}.stats{margin-left:auto;color:var(--muted);font:11px ui-monospace,monospace}
+.album{border:1px solid var(--line);background:var(--panel);margin:20px 0 28px}
+.album-head{padding:20px 22px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,#211d17,#171511)}
+.album-head h2{font:500 25px Georgia,serif;margin:0 0 4px}.album-meta{color:var(--muted);font:11px ui-monospace,monospace}
+.track{padding:20px 22px;border-bottom:1px solid #302a22}.track:last-child{border-bottom:0}
+.track-top{display:flex;justify-content:space-between;gap:16px;align-items:baseline}.track h3{font:500 18px Georgia,serif;margin:0 0 12px}.duration{font:12px ui-monospace,monospace;color:var(--gold);white-space:nowrap}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+.field{min-width:0}.field.wide{grid-column:1/-1}.field dt{font:9px ui-monospace,monospace;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}.field dd{margin:0;overflow-wrap:anywhere}
+ul.personnel{list-style:none;margin:0;padding:0}ul.personnel li{padding:2px 0}.role{color:var(--muted)}
+.missing{color:var(--warn)}.not-applicable{color:var(--muted);font-style:italic}.reissue{color:var(--gold);font-weight:600}
+.source a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.empty,.error{padding:24px;border:1px dashed var(--line);color:var(--muted)}
+footer{margin-top:36px;color:var(--muted);font-size:11px}
+@media(max-width:650px){main{padding:26px 14px 60px}.fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.album-head,.track{padding:16px}.stats{width:100%;margin-left:0}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Isolated research workspace · not connected to the live catalogue</div>
+<h1>Wikipedia track metadata test</h1>
+<p class="intro">A review-only page for track-level album metadata. Each track stores its own album context and its own personnel credits. Records are appended to the experimental JSON file; nothing here publishes to the live Atlas.</p>
+<section class="toolbar" aria-label="Filter records">
+<input id="search" type="search" placeholder="Search album, track, artist, musician, composer…" aria-label="Search records">
+<select id="sort" aria-label="Sort albums"><option value="album">Album title</option><option value="year">Original release year</option><option value="artist">Album artist</option></select>
+<span class="stats" id="stats">Loading records…</span>
+</section>
+<div id="results" aria-live="polite"><div class="empty">Loading experimental database…</div></div>
+<footer>Experimental data only. Missing required fields are displayed explicitly. Personnel should be recorded only when supported for that specific track; album-wide credits are not silently copied to every track.</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isMissing=v=>typeof v==="string"&&/NOT FOUND$/.test(v);
+const show=(label,value)=>'<div class="field"><dt>'+esc(label)+'</dt><dd class="'+(isMissing(value)?"missing":value==="NOT APPLICABLE"?"not-applicable":"")+'">'+esc(value||"CATEGORY "+label.toUpperCase()+" NOT FOUND")+'</dd></div>';
+let tracks=[];
+function render(){
+ const q=$("#search").value.trim().toLocaleLowerCase(),sort=$("#sort").value;
+ const filtered=tracks.filter(t=>JSON.stringify(t).toLocaleLowerCase().includes(q));
+ const albums=new Map();
+ for(const t of filtered){const key=[t.album_artist,t.album_title,t.release_year].join("|");if(!albums.has(key))albums.set(key,[]);albums.get(key).push(t)}
+ const groups=[...albums.values()];
+ groups.sort((a,b)=>sort==="year"?String(a[0].release_year).localeCompare(String(b[0].release_year))||a[0].album_title.localeCompare(b[0].album_title):sort==="artist"?a[0].album_artist.localeCompare(b[0].album_artist)||a[0].album_title.localeCompare(b[0].album_title):a[0].album_title.localeCompare(b[0].album_title));
+ $("#stats").textContent=filtered.length+" tracks · "+groups.length+" albums";
+ if(!groups.length){$("#results").innerHTML='<div class="empty">'+(tracks.length?"No records match this search.":"No albums have been added yet. Send the first Wikipedia link when ready.")+'</div>';return}
+ $("#results").innerHTML=groups.map(group=>{
+  const a=group[0];
+  return '<section class="album"><header class="album-head"><h2>'+esc(a.album_title||"ALBUM TITLE NOT FOUND")+'</h2><div class="album-meta">'+esc(a.album_artist||"ALBUM ARTIST NOT FOUND")+' · '+esc(a.release_year||"RELEASE YEAR NOT FOUND")+' · '+esc(a.record_label||"RECORD LABEL NOT FOUND")+'</div></header>'+
+  group.map(t=>'<article class="track"><div class="track-top"><h3>'+(t.note&&t.note.startsWith("*")?'<span class="reissue">*</span>':"")+esc(t.track_name||"TRACK NAME NOT FOUND")+'</h3><span class="duration">'+esc(t.track_duration||"TRACK DURATION NOT FOUND")+'</span></div><dl class="fields">'+
+  show("Composer",t.composer)+show("Lyricist",t.lyricist||"NOT APPLICABLE")+
+  '<div class="field wide"><dt>Track-specific personnel</dt><dd>'+(Array.isArray(t.personnel)&&t.personnel.length?'<ul class="personnel">'+t.personnel.map(p=>'<li>'+esc(p.name||"PERSON NOT FOUND")+' <span class="role">— '+esc(p.instrument||"INSTRUMENT NOT FOUND")+'</span></li>').join("")+'</ul>': '<span class="missing">'+esc(t.personnel_status||"PERSONNEL NOT FOUND")+'</span>')+(t.personnel_scope?'<div class="role">Credit scope: '+esc(t.personnel_scope)+'</div>':"")+'</dd></div>'+
+  show("Recording date",t.recording_date)+show("Note",t.note||"")+
+  '<div class="field wide"><dt>Extra notes</dt><dd>'+esc(t.extra_notes||"—")+'</dd></div>'+
+  '<div class="field wide source"><dt>Wikipedia source</dt><dd>'+(t.source_url?'<a href="'+esc(t.source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(t.source_url)+'</a>': '<span class="missing">SOURCE URL NOT FOUND</span>')+'</dd></div></dl></article>').join("")+'</section>';
+ }).join("");
+}
+fetch("./tracks.json").then(r=>{if(!r.ok)throw new Error("Could not load tracks.json");return r.json()}).then(data=>{tracks=Array.isArray(data.tracks)?data.tracks:[];render()}).catch(e=>{$("#stats").textContent="Data load error";$("#results").innerHTML='<div class="error">'+esc(e.message)+'</div>'});
+$("#search").addEventListener("input",render);$("#sort").addEventListener("change",render);
+</script></body></html>
