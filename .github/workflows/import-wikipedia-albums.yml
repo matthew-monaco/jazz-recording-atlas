@@ -1,0 +1,52 @@
+name: Import Wikipedia jazz albums (no AI)
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "One English Wikipedia album URL per line. Defaults to the five test pages."
+        required: true
+        type: string
+        default: |
+          https://en.wikipedia.org/wiki/Miles_Davis,_Vol._3
+          https://en.wikipedia.org/wiki/Miles_Davis_Quartet_(album)
+          https://en.wikipedia.org/wiki/Miles_Davis_All_Star_Sextet
+          https://en.wikipedia.org/wiki/Miles_Davis_Quintet_(album)
+          https://en.wikipedia.org/wiki/Miles_Davis_with_Sonny_Rollins
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wikipedia-album-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Install parser dependency
+        run: python -m pip install beautifulsoup4
+      - name: Process URL queue
+        env:
+          IMPORT_URLS: ${{ inputs.urls }}
+        run: python scripts/import_wikipedia_albums.py
+      - name: Commit successful imports
+        run: |
+          if git diff --quiet -- public/new-test/tracks.json; then
+            echo "No new album records to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/new-test/tracks.json
+          git commit -m "Import Wikipedia jazz album track metadata"
+          git push origin HEAD:main
