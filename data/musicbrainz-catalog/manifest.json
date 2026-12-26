@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T15:12:30.911295+00:00",
+  "fetched_at": "2026-12-26T15:18:29.997389+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 2393,
-  "fetched_count": 20,
-  "reused_count": 2373,
+  "seed_release_count": 2401,
+  "fetched_count": 8,
+  "reused_count": 2393,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 2393,
+  "release_count": 2401,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -1334,7 +1334,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "91c93230081dc97ba8791a64a896a56a3708e9690071a8802ce351c2411ed961",
       "response_path": "releases/0504066a-2eeb-45f0-80d8-de9160d62593.json",
       "musicbrainz_title": "June's Got Rhythm",
@@ -3563,7 +3563,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "30faf8c8d9fa2513bad1853570f5210ed125e8980642324c50a26ec980238dd6",
       "response_path": "releases/0c46db91-4fc9-4801-a6f2-213fd058c4c3.json",
       "musicbrainz_title": "Chet Baker in New York",
@@ -5791,7 +5791,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e9fe40cab77ab41768fb8548abd4923a6d55a047ca35a8f34313ece42ccef1d8",
       "response_path": "releases/12a3e5c7-0c24-490a-ab81-ef4af8be3996.json",
       "musicbrainz_title": "Bird Feathers",
@@ -6551,6 +6551,36 @@
       "media_count": 5,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "14c2f88b-fa3b-448b-a479-dfeef92ba917",
+      "album_title": "The Sound of Jazz",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/14c2f88b-fa3b-448b-a479-dfeef92ba917",
+      "discovery": {
+        "release_group_mbid": "57779823-644c-3ffd-84ac-a0f10b177c32",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:17:47.110047+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5579df60b8fabe23109835e726464e6e0a64316d6e1737b3030df41f0bf06e5e",
+      "response_path": "releases/14c2f88b-fa3b-448b-a479-dfeef92ba917.json",
+      "musicbrainz_title": "The Sound of Jazz",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "57779823-644c-3ffd-84ac-a0f10b177c32",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "150e9d4e-ecec-4f97-8ecc-d027ac8fb8ea",
@@ -10980,7 +11010,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "adfeeebf58af5aa6deb812a5bcabeb97a8975bf60e36a876ffa0c9fcc04355ad",
       "response_path": "releases/25419032-7b39-48bf-ab8f-a62d5dbd9501.json",
       "musicbrainz_title": "Jazz At The Showboat",
@@ -14274,6 +14304,36 @@
       "expected_track_count": 11
     },
     {
+      "release_mbid": "3001433c-2029-4ea2-b014-c415935af974",
+      "album_title": "Ramsey Lewis and the Gentlemen of Jazz, Volume 2",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3001433c-2029-4ea2-b014-c415935af974",
+      "discovery": {
+        "release_group_mbid": "a1452b5a-e037-4056-b599-8c6288dcaa43",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:17:47.110047+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9f57ec19aaec315f4bf838760939e9a805fa7ad448134f91b0c2fd6f91f51129",
+      "response_path": "releases/3001433c-2029-4ea2-b014-c415935af974.json",
+      "musicbrainz_title": "Ramsey Lewis and the Gentlemen of Jazz, Volume 2",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "a1452b5a-e037-4056-b599-8c6288dcaa43",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "3002bf0b-6946-45e5-a044-31eb12aba826",
       "album_title": "Crystal Illusions (Crystal Noir Jazz)",
       "artist": "",
@@ -14411,7 +14471,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c535cd42c03747395a9ebbf0fc6b956dbb5edbd5fdf7cb245014d960389ff6e9",
       "response_path": "releases/30bc2c95-fea6-4453-a973-245658b3efa0.json",
       "musicbrainz_title": "The Swingin'est",
@@ -15100,7 +15160,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f65a774cce9032df4bdd0d42de3eea0bb8064a65f1439e4312ecad7a8a92212c",
       "response_path": "releases/333eacea-46b7-4204-b85d-193ffa3662dc.json",
       "musicbrainz_title": "Ella Fitzgerald Sings the Irving Berlin Songbook",
@@ -15340,7 +15400,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c6ad6f4c782d74ab280b88ab5b067f5cf6bfb8a83bf79fa8835fba425c66eef0",
       "response_path": "releases/34531d3e-545e-4d61-b200-08e95eba789d.json",
       "musicbrainz_title": "Two Bones",
@@ -21932,7 +21992,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "3bf7fa207153141ebb807b5956622983ef27b453d244cdce131f4966206973a6",
       "response_path": "releases/4d41b24e-1ecc-414f-b9f9-8c1ec81c6ed0.json",
       "musicbrainz_title": "The High and Mighty Hawk",
@@ -22355,7 +22415,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "8966dc3148d978c8b629206a82151b94da0a99c87ad61bee9f3f92a528de02f9",
       "response_path": "releases/4f348359-bc31-474c-aa2c-c8618e9c149f.json",
       "musicbrainz_title": "Louis Under the Stars",
@@ -23023,6 +23083,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "45ab7ba0-6b58-453f-9a52-f226d1041c38",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "523156ad-4ed7-4519-83b7-c95ea67274fd",
+      "album_title": "Dance To The Music Man",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/523156ad-4ed7-4519-83b7-c95ea67274fd",
+      "discovery": {
+        "release_group_mbid": "e7e4c55d-fc8d-4d8b-8705-a852298c6dc0",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:17:47.110047+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7176f8f8a45d885f842525d24bc66bf3f8da8b0b1157671c7ab00c4c9076873e",
+      "response_path": "releases/523156ad-4ed7-4519-83b7-c95ea67274fd.json",
+      "musicbrainz_title": "Dance To The Music Man",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "e7e4c55d-fc8d-4d8b-8705-a852298c6dc0",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
@@ -25561,7 +25651,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "07f86c85472f7f0a6f497a3ca2aa0ef0f388d0e0b835db4f4d9ff3e3dc6d8733",
       "response_path": "releases/5be47a06-8a49-4f9a-8ec0-d1a765b905ef.json",
       "musicbrainz_title": "The First Lady of Song",
@@ -36508,6 +36598,36 @@
       "expected_track_count": 21
     },
     {
+      "release_mbid": "814be108-b3cb-3aec-9dea-a7fbafa89255",
+      "album_title": "Things Are Getting Better",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/814be108-b3cb-3aec-9dea-a7fbafa89255",
+      "discovery": {
+        "release_group_mbid": "2641bbe8-1842-344c-9e8c-177051fd6de5",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:17:47.110047+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "52bf653847d7cc7eea5ca52cec73004974094b72e717d6c2f8a77e47562cb33e",
+      "response_path": "releases/814be108-b3cb-3aec-9dea-a7fbafa89255.json",
+      "musicbrainz_title": "Things Are Getting Better",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2641bbe8-1842-344c-9e8c-177051fd6de5",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
+    },
+    {
       "release_mbid": "815c8b37-4fda-4d4c-9d23-462b40022ed6",
       "album_title": "Soulful Saxophone",
       "artist": "",
@@ -36525,7 +36645,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9ffdb370655dc1a4a9a9df48e7b39a7501cebea7d220715074c33679b39dbbdd",
       "response_path": "releases/815c8b37-4fda-4d4c-9d23-462b40022ed6.json",
       "musicbrainz_title": "Soulful Saxophone",
@@ -36705,7 +36825,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "00320be56aead65c0d808ea46465e5c717b920cd77833ecc1fbfbca2eb693241",
       "response_path": "releases/81fe89b3-6bba-423e-bf8f-9e4497b5739f.json",
       "musicbrainz_title": "Overseas",
@@ -40485,7 +40605,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c18f14f8a041680c5f1540ac18ed8eb9c2f1bd09b250c5f6dc41a1fb0ac8d696",
       "response_path": "releases/8f25032c-8743-42df-9ffb-9bc8b75f0daf.json",
       "musicbrainz_title": "Swedish Schnapps",
@@ -43888,7 +44008,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9963510604745a4e0fbb216362c955f9a1703809af60fd6a9d333cc8bf4a6b0a",
       "response_path": "releases/9ac76361-591e-4aef-b106-3ccd4235c0c0.json",
       "musicbrainz_title": "Winner’s Circle",
@@ -46649,7 +46769,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2bc50ac480b324d502ed642f26cecc56c5343ca9c3b036256b9b754fbe3d606b",
       "response_path": "releases/a42759a8-a9ba-4132-bac6-0309d4df9208.json",
       "musicbrainz_title": "The Gilded Hawk",
@@ -47129,7 +47249,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d61cc3a90b41a559370b4e01bf6bd6c6813184a28153ea576a0b42db8172c4ee",
       "response_path": "releases/a5caf05f-c714-4b1f-a532-374ae57fb5ef.json",
       "musicbrainz_title": "Stay With Me",
@@ -48817,6 +48937,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "ada09d63-b7ec-4204-b39b-0c8d458ed56c",
+      "album_title": "Perform a Tribute to Clifford Brown",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ada09d63-b7ec-4204-b39b-0c8d458ed56c",
+      "discovery": {
+        "release_group_mbid": "7075d0c1-e19f-4c9a-9bfa-d606af918c08",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:17:47.110047+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "19a1ef91af53c24580b2448dac7334273927bdf0d51042af9f53dd00adaafeed",
+      "response_path": "releases/ada09d63-b7ec-4204-b39b-0c8d458ed56c.json",
+      "musicbrainz_title": "Perform a Tribute to Cifford Brown",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "7075d0c1-e19f-4c9a-9bfa-d606af918c08",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "adafb83a-1f34-49f1-b4e3-635299811506",
       "album_title": "In Concert",
       "artist": "",
@@ -49104,7 +49254,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5c54598e7ee926a239bf08d18a159c38c32d542d6ff7859d26d6cbe154b00d8b",
       "response_path": "releases/af41c7ed-0ae0-45ff-81be-3c2e11e5da9a.json",
       "musicbrainz_title": "Trav'lin' Light",
@@ -51908,6 +52058,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "c626d7a0-d86d-4d62-8763-1ab958ad2ac8",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "b69a3b9f-288f-3b8d-907b-b7a3ffeb9162",
+      "album_title": "Jazz in Silhouette",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b69a3b9f-288f-3b8d-907b-b7a3ffeb9162",
+      "discovery": {
+        "release_group_mbid": "9e656f56-9d0d-34fa-82f0-b31062305588",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:17:47.110047+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "576ce6127a45501d27f622ed1e0401819aa8102375f092033021210a7dc36dfa",
+      "response_path": "releases/b69a3b9f-288f-3b8d-907b-b7a3ffeb9162.json",
+      "musicbrainz_title": "Jazz in Silhouette",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9e656f56-9d0d-34fa-82f0-b31062305588",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -56887,7 +57067,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e9c665f38a79576369c636e9dec7efd47e177515f08b739f6a6b11ceb533881e",
       "response_path": "releases/c79ecffd-13e1-4baf-a7c8-46d202204d29.json",
       "musicbrainz_title": "Swedish Sensation",
@@ -56988,6 +57168,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "c7f8df3e-af34-4f9d-a8f7-1971339db885",
+      "album_title": "Volume IV",
+      "artist": "",
+      "seed_release_year": "1958",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c7f8df3e-af34-4f9d-a8f7-1971339db885",
+      "discovery": {
+        "release_group_mbid": "9382e84d-013d-4f64-9853-e5556e67e5df",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:17:47.110047+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8da1ee7cfc594a1262ca4dd1bde03d88681be62e82b3ab81338feb8a66719094",
+      "response_path": "releases/c7f8df3e-af34-4f9d-a8f7-1971339db885.json",
+      "musicbrainz_title": "Volume IV",
+      "musicbrainz_date": "1958",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9382e84d-013d-4f64-9853-e5556e67e5df",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "c81c80c9-1618-4db3-b6ab-112307c514d9",
@@ -61846,7 +62056,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "27b6a849ebe83c0967d44b6ba13e094c4e1c82622f3532665cf857c440ce0958",
       "response_path": "releases/dab6a33e-9e0f-4eba-beff-7a354faf7ffe.json",
       "musicbrainz_title": "Blue Gene",
@@ -66322,7 +66532,7 @@
         "discovered_at": "2026-12-26T15:10:56.702853+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d33178ed1aaa05d5112dfa4f8cb1dd7585a19c78dccfd06c7d76d78bf156c969",
       "response_path": "releases/eb260330-7e68-47c5-b7f1-f356c50b9c7b.json",
       "musicbrainz_title": "Sea Shells",
@@ -69636,6 +69846,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "f5f52036-1996-4907-85cd-9d6ffea5e380",
+      "album_title": "In the Night",
+      "artist": "",
+      "seed_release_year": "1958-05",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f5f52036-1996-4907-85cd-9d6ffea5e380",
+      "discovery": {
+        "release_group_mbid": "00e4b9ca-3a3b-3498-a8f4-992bb9eee6b2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1958",
+        "discovered_at": "2026-12-26T15:17:47.110047+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ca218c06f2ad109dc01cd40a77a6da0b5c72b452e5318cc5487d861799a8fe3c",
+      "response_path": "releases/f5f52036-1996-4907-85cd-9d6ffea5e380.json",
+      "musicbrainz_title": "In the Night",
+      "musicbrainz_date": "1958-05",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "00e4b9ca-3a3b-3498-a8f4-992bb9eee6b2",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "f616065d-a36f-4916-99d8-fc055f43c1da",
