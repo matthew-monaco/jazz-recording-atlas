@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T17:23:26.252642+00:00",
+  "fetched_at": "2026-12-26T17:30:16.248960+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 2748,
-  "fetched_count": 12,
-  "reused_count": 2736,
+  "seed_release_count": 2767,
+  "fetched_count": 19,
+  "reused_count": 2748,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 2748,
+  "release_count": 2767,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -704,7 +704,7 @@
         "discovered_at": "2026-12-26T17:22:25.215155+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "e20252279a9583dfa01c2efa54ffa9c85fe06696812fd7f8ff56ed3781465429",
       "response_path": "releases/02871d25-8af9-4aa7-b738-aaceb6a7dd5c.json",
       "musicbrainz_title": "The Piano Scene of Ahmad Jamal",
@@ -1642,6 +1642,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "f66cb5a9-9830-4158-abfc-c5c69cc3f6a5",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "051897e0-d479-4bfd-81a9-3541c5d2eaf6",
+      "album_title": "Tribute to the Lady",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/051897e0-d479-4bfd-81a9-3541c5d2eaf6",
+      "discovery": {
+        "release_group_mbid": "901fe148-fe66-33b1-8543-a41db2424da1",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "386c50728f00978f472b1cca03f1a5ce5463f9972e088a9571817a574efdbda3",
+      "response_path": "releases/051897e0-d479-4bfd-81a9-3541c5d2eaf6.json",
+      "musicbrainz_title": "Tribute to the Lady",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "901fe148-fe66-33b1-8543-a41db2424da1",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
@@ -5127,7 +5157,7 @@
         "discovered_at": "2026-12-26T17:22:25.215155+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "204736a0197247bc555a8609b7bdff74f071c37088b5000c71f803eb0412a36d",
       "response_path": "releases/0e857b41-5fb4-439f-b1d2-7664e541cccc.json",
       "musicbrainz_title": "In the Limelight",
@@ -6401,6 +6431,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "113f1e3c-3aa5-4f27-815b-dd99c112ebb4",
+      "album_title": "Basie & Eckstine Incorporated",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/113f1e3c-3aa5-4f27-815b-dd99c112ebb4",
+      "discovery": {
+        "release_group_mbid": "f2f05fd5-48e7-34a8-bc06-3ec6e281da95",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "876887b9395992e9a43e02e90fca534a2b09d8e5fdf4dccf867378055c2653cc",
+      "response_path": "releases/113f1e3c-3aa5-4f27-815b-dd99c112ebb4.json",
+      "musicbrainz_title": "Basie & Eckstine Incorporated",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f2f05fd5-48e7-34a8-bc06-3ec6e281da95",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
     },
     {
       "release_mbid": "1148829b-2e5d-4926-825e-3a2d187a00be",
@@ -12913,6 +12973,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "259d58d7-9d37-4517-983e-5c9313c0c4aa",
+      "album_title": "Portfolio of Ahmad Jamal",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/259d58d7-9d37-4517-983e-5c9313c0c4aa",
+      "discovery": {
+        "release_group_mbid": "8c0cb67b-34b6-48a3-a51c-5a02c7b0f427",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "8944f76ba5aacd997837c1e2ef27a8c0763a07c0b31f993a851f49ed393aa8ef",
+      "response_path": "releases/259d58d7-9d37-4517-983e-5c9313c0c4aa.json",
+      "musicbrainz_title": "Portfolio of Ahmad Jamal",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "8c0cb67b-34b6-48a3-a51c-5a02c7b0f427",
+      "media_count": 1,
+      "observed_track_count": 15,
+      "expected_track_count": 15
+    },
+    {
       "release_mbid": "25b47eb8-3f2a-4725-b9c5-78a9df80e324",
       "album_title": "The Persuasive Sax of Russ Procope",
       "artist": "",
@@ -14467,6 +14557,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "2af0a012-6b48-3fd1-be02-807731286f90",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "295af56b-faf0-45e4-ab0a-8a3a397789c2",
+      "album_title": "Late Date With Ruth Brown",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/295af56b-faf0-45e4-ab0a-8a3a397789c2",
+      "discovery": {
+        "release_group_mbid": "63d46e6d-2a6e-471a-b503-9454186bb402",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ebca59f1c080f821ba1d64ce07573ced1f97468c9ce873970634fe537bb0a3b3",
+      "response_path": "releases/295af56b-faf0-45e4-ab0a-8a3a397789c2.json",
+      "musicbrainz_title": "Late Date With Ruth Brown",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "63d46e6d-2a6e-471a-b503-9454186bb402",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
@@ -17843,6 +17963,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "34514215-4497-4566-87cf-3914ced2e0da",
+      "album_title": "Shadows In The Casbah",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/34514215-4497-4566-87cf-3914ced2e0da",
+      "discovery": {
+        "release_group_mbid": "13b2044a-5fd9-4b45-86e2-c5448e92b6fd",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7d19cb22dc7f7317f7f1b9766b25b2dd2f28261a1ac5224ac16ffa50a42bb66f",
+      "response_path": "releases/34514215-4497-4566-87cf-3914ced2e0da.json",
+      "musicbrainz_title": "Shadows In The Casbah",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "13b2044a-5fd9-4b45-86e2-c5448e92b6fd",
+      "media_count": 1,
+      "observed_track_count": 13,
+      "expected_track_count": 13
+    },
+    {
       "release_mbid": "34531d3e-545e-4d61-b200-08e95eba789d",
       "album_title": "Two Bones",
       "artist": "",
@@ -20369,6 +20519,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "3c1bb68b-a6c7-46aa-b4cd-6ee1ff4f9184",
+      "album_title": "The Four Brothers Sound",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/3c1bb68b-a6c7-46aa-b4cd-6ee1ff4f9184",
+      "discovery": {
+        "release_group_mbid": "6f0d87d3-367d-4387-bc98-b7c204eec400",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "27ffe96f3ff7ad6c4bcbd7c7dd62ab5b31d258efb64e4e055079222d1a06a378",
+      "response_path": "releases/3c1bb68b-a6c7-46aa-b4cd-6ee1ff4f9184.json",
+      "musicbrainz_title": "The Four Brothers Sound",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "6f0d87d3-367d-4387-bc98-b7c204eec400",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "3c39bd4a-4113-464d-babe-0f1e6a80e011",
       "album_title": "The Sounds of Jimmy Smith",
       "artist": "",
@@ -21449,6 +21629,36 @@
       "expected_track_count": 4
     },
     {
+      "release_mbid": "400bcfcf-9ef2-42ba-961d-54865cf1b650",
+      "album_title": "The Toast of the Nation’s Critics",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/400bcfcf-9ef2-42ba-961d-54865cf1b650",
+      "discovery": {
+        "release_group_mbid": "1ead7ab5-c2dd-4b87-bcc9-c14b5a38221f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "61d9a53b85990524efaf032d7954859996304cf4113669b847d4e585fecf75a5",
+      "response_path": "releases/400bcfcf-9ef2-42ba-961d-54865cf1b650.json",
+      "musicbrainz_title": "The Toast of the Nation’s Critics",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1ead7ab5-c2dd-4b87-bcc9-c14b5a38221f",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
       "release_mbid": "40130145-631b-423b-b1c6-0e98fb93f837",
       "album_title": "BRASILIAN SKIES",
       "artist": "",
@@ -22502,6 +22712,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "42b3ec50-999d-4f4c-8a91-4b1a6d94bcd4",
+      "album_title": "Festival Session",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/42b3ec50-999d-4f4c-8a91-4b1a6d94bcd4",
+      "discovery": {
+        "release_group_mbid": "aad26981-8f5d-32d8-a280-ea5b2eb9d492",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "008e2ca7d0f0ee09bca1dff1ee84d8c83bde34043972a3abb42d58b8b36651a3",
+      "response_path": "releases/42b3ec50-999d-4f4c-8a91-4b1a6d94bcd4.json",
+      "musicbrainz_title": "Festival Session",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "aad26981-8f5d-32d8-a280-ea5b2eb9d492",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "42b9ce24-9d9d-4154-837a-53275132ac5d",
       "album_title": "Ragtime Jamboree",
       "artist": "",
@@ -22590,6 +22830,36 @@
       "media_count": 1,
       "observed_track_count": 6,
       "expected_track_count": 6
+    },
+    {
+      "release_mbid": "42ddcc69-1da4-4b51-acef-daad15d74ea1",
+      "album_title": "Blowin’ Up a Storm",
+      "artist": "",
+      "seed_release_year": "1959-08",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/42ddcc69-1da4-4b51-acef-daad15d74ea1",
+      "discovery": {
+        "release_group_mbid": "9a4e8ce2-2b09-4877-8f29-0c66abc42826",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ed3895d17c7aa55ad55098195f813b1f739d01387783ab7ac23bf2a237af1582",
+      "response_path": "releases/42ddcc69-1da4-4b51-acef-daad15d74ea1.json",
+      "musicbrainz_title": "Blowin’ Up a Storm",
+      "musicbrainz_date": "1959-08",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "9a4e8ce2-2b09-4877-8f29-0c66abc42826",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "42fe8e9b-fc07-4210-8dd1-d6ea3cecad8c",
@@ -26088,6 +26358,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "4f360f6d-a584-4e81-aead-13d5de3fcc7c",
+      "album_title": "Jam Session in Rome",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4f360f6d-a584-4e81-aead-13d5de3fcc7c",
+      "discovery": {
+        "release_group_mbid": "9d856347-d7f4-4627-80bc-9fa857c83da8",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6946a918e93e9a7243421787357a30ec6277980b2d4145cc2b636279908afd80",
+      "response_path": "releases/4f360f6d-a584-4e81-aead-13d5de3fcc7c.json",
+      "musicbrainz_title": "Jam Session in Rome",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "IT",
+      "release_group_mbid": "9d856347-d7f4-4627-80bc-9fa857c83da8",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "4f3babd6-7263-46c2-81f4-9c4640d7335a",
       "album_title": "The Hank Jones Quartet-Quintet",
       "artist": "",
@@ -26446,6 +26746,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "506ba89d-2776-4728-a52b-6f689335fda0",
+      "album_title": "Lee Konitz Meets Jimmy Giuffre",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/506ba89d-2776-4728-a52b-6f689335fda0",
+      "discovery": {
+        "release_group_mbid": "7b0f82dc-0107-4d2e-849d-cf424d706aba",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4bc3d14564f7e26a4926d7cfb9a2fbd3894cc2d5e9cdbfd32c3267004984386c",
+      "response_path": "releases/506ba89d-2776-4728-a52b-6f689335fda0.json",
+      "musicbrainz_title": "Lee Konitz Meets Jimmy Giuffre",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "7b0f82dc-0107-4d2e-849d-cf424d706aba",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
     },
     {
       "release_mbid": "5084d323-0141-4bc6-9e0b-a1dbd5b5dbe5",
@@ -28921,7 +29251,7 @@
         "discovered_at": "2026-12-26T17:22:25.215155+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "770752493ba7b91172760b6b6527cd7d14d65833d67fd5e9b0ca7707a5057f97",
       "response_path": "releases/58288585-b338-4a42-97af-bc0a46056673.json",
       "musicbrainz_title": "SteveIreneO!",
@@ -30661,7 +30991,7 @@
         "discovered_at": "2026-12-26T17:22:25.215155+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9ee223f9cd2b4f9668cd5fdaf1c186b132571a53abae66a556f5c0ff7c383dc5",
       "response_path": "releases/5e4b2504-e54e-4467-bc1c-e61bdb9714fb.json",
       "musicbrainz_title": "The Fabulous Banjo of Danny Barker",
@@ -37468,7 +37798,7 @@
         "discovered_at": "2026-12-26T17:22:25.215155+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "51673ba87ad84318cd6699f1cba3ab051e94d05d2389833ef53e38b920aec502",
       "response_path": "releases/72f0e9b6-6efa-4422-a1be-70e2428d6730.json",
       "musicbrainz_title": "Roland Hanna Plays Harold Rome's \"Destry Rides Again\"",
@@ -37918,7 +38248,7 @@
         "discovered_at": "2026-12-26T17:22:25.215155+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "2d77dc7cc0d412620feb03bdaa3bb2937078a619780f568b92f1b2f585fee272",
       "response_path": "releases/749868b3-d20f-4c5e-a2e1-6c3407700024.json",
       "musicbrainz_title": "Art Pepper & Sonny Redd",
@@ -38802,6 +39132,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "76bf12c5-b34e-416b-a11a-c6e58d9e7c26",
+      "album_title": "Looking Ahead!",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/76bf12c5-b34e-416b-a11a-c6e58d9e7c26",
+      "discovery": {
+        "release_group_mbid": "d52115e1-63b8-3894-b3ef-e217c008f665",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1af2e178648a0b874cf1afeb4b21ebf7125abd5ec2e0966b5b1eb2369753dbd0",
+      "response_path": "releases/76bf12c5-b34e-416b-a11a-c6e58d9e7c26.json",
+      "musicbrainz_title": "Looking Ahead!",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d52115e1-63b8-3894-b3ef-e217c008f665",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "76dad37e-ecf5-4440-a614-0cdc0fd1576b",
@@ -43245,7 +43605,7 @@
         "discovered_at": "2026-12-26T17:22:25.215155+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "8655319fa7e36ea6ad38d63f25d285f5efa033d612850905feda8a38d3cc113a",
       "response_path": "releases/84ef85ba-f336-465f-864a-026aeb08c620.json",
       "musicbrainz_title": "High Strung",
@@ -43515,7 +43875,7 @@
         "discovered_at": "2026-12-26T17:22:25.215155+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "bfc32e650bdd96402181881834a611364d6cc09fed1888d40023cffc28fe6b90",
       "response_path": "releases/8587351b-cb59-4a08-9f94-68b44924cd0c.json",
       "musicbrainz_title": "At the Roundtable",
@@ -44115,7 +44475,7 @@
         "discovered_at": "2026-12-26T17:22:25.215155+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f2df9f4a0ebcae114e2f6afa5ddeea052e0e0322f03d47720f04131f7b928c74",
       "response_path": "releases/86fbc13e-42ef-4c8b-8f70-60731786953e.json",
       "musicbrainz_title": "Quincy - Here We Come",
@@ -44216,6 +44576,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "8755dcce-643a-4f73-9e05-a5e628bbf800",
+      "album_title": "You’ve Got a Date With the Blues",
+      "artist": "",
+      "seed_release_year": "1959-05",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/8755dcce-643a-4f73-9e05-a5e628bbf800",
+      "discovery": {
+        "release_group_mbid": "f2f18b54-e264-3f15-9e2a-f23e6ae5d1cc",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2d787882d8cc0e1e891f4385bb7e7e835498d3437e2741204bdd3cf43cd13e1c",
+      "response_path": "releases/8755dcce-643a-4f73-9e05-a5e628bbf800.json",
+      "musicbrainz_title": "You’ve Got a Date With the Blues",
+      "musicbrainz_date": "1959-05",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f2f18b54-e264-3f15-9e2a-f23e6ae5d1cc",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
     },
     {
       "release_mbid": "8777bae6-c2b6-4fa3-8088-cd34933d3ab3",
@@ -44895,7 +45285,7 @@
         "discovered_at": "2026-12-26T17:22:25.215155+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "87e789104279f79bb02ad79e8df34c641050336b47f2a389b46b4863c1a98de8",
       "response_path": "releases/8970b8e2-bcd0-44c0-ac5a-2772827baa64.json",
       "musicbrainz_title": "Piano & Pen",
@@ -50066,7 +50456,7 @@
         "discovered_at": "2026-12-26T17:22:25.215155+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "27c135af0ea5a6fe0675facc1b6fbed123076d9e146722d8419d2ae80e346149",
       "response_path": "releases/997041e8-de6e-4ec9-b43e-653e3ce67065.json",
       "musicbrainz_title": "Watts's Cooking",
@@ -56407,6 +56797,36 @@
       "expected_track_count": 9
     },
     {
+      "release_mbid": "ae3c7e69-1a55-4632-a519-6708030f444a",
+      "album_title": "Golden Vibes",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ae3c7e69-1a55-4632-a519-6708030f444a",
+      "discovery": {
+        "release_group_mbid": "33fc881c-4349-43ec-928d-c1dc9109a992",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "51886e4a4f3169624ac72287e21c8f8f874ca30ae0e128b8134a330b458e6a15",
+      "response_path": "releases/ae3c7e69-1a55-4632-a519-6708030f444a.json",
+      "musicbrainz_title": "Golden Vibes",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": null,
+      "release_group_mbid": "33fc881c-4349-43ec-928d-c1dc9109a992",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "ae821877-f7cb-4dbc-8b0b-9a26f7da4516",
       "album_title": "Lionel Hampton's All Star Groups",
       "artist": "",
@@ -57371,6 +57791,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "b09031d6-7348-4c76-a78f-549e16b206f0",
+      "album_title": "New York N.Y.",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b09031d6-7348-4c76-a78f-549e16b206f0",
+      "discovery": {
+        "release_group_mbid": "63857b19-de71-3432-9ef1-de53c0e8d3b8",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "2d8670ac71a1c68b566e1b1edd9a47e6ba4552ecee3893a9475e34bc34b71493",
+      "response_path": "releases/b09031d6-7348-4c76-a78f-549e16b206f0.json",
+      "musicbrainz_title": "New York N.Y.",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "63857b19-de71-3432-9ef1-de53c0e8d3b8",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
     },
     {
       "release_mbid": "b093fa28-e97c-4de8-bbf8-8af63d1eb5c3",
@@ -58980,7 +59430,7 @@
         "discovered_at": "2026-12-26T17:22:25.215155+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "85f359c40f3b15dd1cff97d4989032146e6dee08e1a63f40adaafeef6031e4b3",
       "response_path": "releases/b4ef3332-cc9c-4daa-917d-5008ab4ca802.json",
       "musicbrainz_title": "Like Who?",
@@ -61907,6 +62357,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "bc73a774-c8d5-426c-8d6a-897b68d5bdc7",
+      "album_title": "The Queen",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/bc73a774-c8d5-426c-8d6a-897b68d5bdc7",
+      "discovery": {
+        "release_group_mbid": "bbd5cc11-0051-4dd2-9d7c-9e02b51cbdf5",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "725ba07b07f7af09f5313422bc1ab5484d7165a45418fc8fe864193e6e31e943",
+      "response_path": "releases/bc73a774-c8d5-426c-8d6a-897b68d5bdc7.json",
+      "musicbrainz_title": "The Queen",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "bbd5cc11-0051-4dd2-9d7c-9e02b51cbdf5",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "bc819c6b-d517-4d2a-a4d1-0c9051f64bd1",
       "album_title": "Duets",
       "artist": "",
@@ -63705,6 +64185,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "01d06bf1-8cd1-414f-8325-a38dfc9864f1",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "c207ca29-852e-4cda-a6e4-899b4ad69af1",
+      "album_title": "The Sound of New York -- A Music-Sound Portrait",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c207ca29-852e-4cda-a6e4-899b4ad69af1",
+      "discovery": {
+        "release_group_mbid": "12b634c2-2e68-44ac-90ce-a265d4f6b005",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "f625ba42968d71cf3e6288cd200e1e8d24fdfed22007344c7fc0501b2bde9d8a",
+      "response_path": "releases/c207ca29-852e-4cda-a6e4-899b4ad69af1.json",
+      "musicbrainz_title": "The Sound of New York -- A Music-Sound Portrait",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "12b634c2-2e68-44ac-90ce-a265d4f6b005",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
@@ -66685,6 +67195,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "cb948adf-1ccb-48aa-a832-ada7976fe34c",
+      "album_title": "Tomorrow Is the Question! The New Music of Ornette Coleman!",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/cb948adf-1ccb-48aa-a832-ada7976fe34c",
+      "discovery": {
+        "release_group_mbid": "97d0eec5-13fb-3c1d-88e1-bc30cc8cf5d0",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "616b78947f308b25cbdd29ca6af2c7f387b1c294e4e9061a91f422b286a380fa",
+      "response_path": "releases/cb948adf-1ccb-48aa-a832-ada7976fe34c.json",
+      "musicbrainz_title": "Tomorrow Is the Question! The New Music of Ornette Coleman!",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "97d0eec5-13fb-3c1d-88e1-bc30cc8cf5d0",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
     },
     {
       "release_mbid": "cbc4d92e-a693-477f-b8ae-56666a629c81",
@@ -79356,6 +79896,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "f4341b0f-3884-4351-bb08-467b30ebbc48",
+      "album_title": "Reflections: Steve Lacy Plays Thelonious Monk",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f4341b0f-3884-4351-bb08-467b30ebbc48",
+      "discovery": {
+        "release_group_mbid": "1c5b009d-89b0-38ea-97ca-0450a6508ed9",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:28:41.608445+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "25cf9500bd25b31729d72d75abd2f7133d346608d6eb32c2c40973d242cf4dd7",
+      "response_path": "releases/f4341b0f-3884-4351-bb08-467b30ebbc48.json",
+      "musicbrainz_title": "Reflections: Steve Lacy Plays Thelonious Monk",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "1c5b009d-89b0-38ea-97ca-0450a6508ed9",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
     },
     {
       "release_mbid": "f474adf3-e57e-40c8-85ea-e20503b65350",
