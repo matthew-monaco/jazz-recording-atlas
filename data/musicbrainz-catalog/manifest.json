@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T17:37:37.235130+00:00",
+  "fetched_at": "2026-12-26T17:44:46.556074+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 2791,
+  "seed_release_count": 2815,
   "fetched_count": 24,
-  "reused_count": 2767,
+  "reused_count": 2791,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 2791,
+  "release_count": 2815,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -374,7 +374,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b9e4faf00ae46eab5fd34ddb1a403b3028bcfe3d96d8b01407e501a097de954d",
       "response_path": "releases/0106a50c-93e2-4103-9b77-21f2851e63df.json",
       "musicbrainz_title": "Christmas With Kate",
@@ -1094,7 +1094,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "bd08223e980fd046befdbac19b2f3949fb00258abac08b4354c9880dcc987352",
       "response_path": "releases/03765dd9-718c-4b55-87d1-c0b00ff45f4e.json",
       "musicbrainz_title": "Great Jazz Standards",
@@ -4373,7 +4373,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9b5b58d19c0cdb4c6a1bb7d576236d866e64b3da77cb274e997d3c35ac1e4c40",
       "response_path": "releases/0c5edfdb-eb9f-495b-b2df-ea80355cd2d5.json",
       "musicbrainz_title": "Red In Bluesville",
@@ -5067,7 +5067,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "96af771a86bdc791b1cea6aedb17234c061c084afc49243861c709644c2c52e8",
       "response_path": "releases/0dd50200-567f-4fb1-9cc3-3fd01ab66151.json",
       "musicbrainz_title": "Great Scott!",
@@ -6600,7 +6600,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f1c1d0d59f00b9b72685ba9b2899f39c3827ae5d65cda2dbf5440f7cbeeb6094",
       "response_path": "releases/114150f6-d610-474a-bb7d-c55a7d04145d.json",
       "musicbrainz_title": "At The Jazz Corner Of The World Vol. 1",
@@ -7903,6 +7903,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "14fb5677-dfa5-4931-b213-9c0ffd69a17f",
+      "album_title": "The Soft Swing",
+      "artist": "",
+      "seed_release_year": "1959-01-01",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/14fb5677-dfa5-4931-b213-9c0ffd69a17f",
+      "discovery": {
+        "release_group_mbid": "2b06d4e8-8279-4543-b2f4-c69dec06c1a2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "cbd649097d1b36c6ee4e4f8572df9a6193c760be1aea0187e16a579a4a6768d0",
+      "response_path": "releases/14fb5677-dfa5-4931-b213-9c0ffd69a17f.json",
+      "musicbrainz_title": "The Soft Swing",
+      "musicbrainz_date": "1959-01-01",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2b06d4e8-8279-4543-b2f4-c69dec06c1a2",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
+    },
+    {
       "release_mbid": "150e9d4e-ecec-4f97-8ecc-d027ac8fb8ea",
       "album_title": "New 52nd Street Jazz",
       "artist": "",
@@ -8351,6 +8381,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "170c8d62-10b2-4e50-bfaf-80d9665f177a",
+      "album_title": "Beauty and the Beat!",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/170c8d62-10b2-4e50-bfaf-80d9665f177a",
+      "discovery": {
+        "release_group_mbid": "e55cb821-7119-35a7-88e8-2512c485c37d",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9f8fdb1cbcebc7f022b8971064794abbe4e16abb797ad8ede3f68edc21f18b77",
+      "response_path": "releases/170c8d62-10b2-4e50-bfaf-80d9665f177a.json",
+      "musicbrainz_title": "Beauty and the Beat!",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "e55cb821-7119-35a7-88e8-2512c485c37d",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
     },
     {
       "release_mbid": "170f7b74-b06a-4262-96f9-c868550ded61",
@@ -12283,6 +12343,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "236e234a-cd30-4c59-920d-4f2d671fa155",
+      "album_title": "The Birth of a Band",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/236e234a-cd30-4c59-920d-4f2d671fa155",
+      "discovery": {
+        "release_group_mbid": "cf06a5dd-3ea9-30e0-bce5-c454232b4a2a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "bc2322825802c1145aded586e6dc4c755d67508d2302b504bac775e9ccbd45c4",
+      "response_path": "releases/236e234a-cd30-4c59-920d-4f2d671fa155.json",
+      "musicbrainz_title": "The Birth of a Band",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "cf06a5dd-3ea9-30e0-bce5-c454232b4a2a",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "236e3fd6-1479-4d15-abef-752feeb843be",
       "album_title": "Last Train From Overbrook",
       "artist": "",
@@ -13140,7 +13230,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "efe21bdc96435cf855227a9a98b9c204b4f376e48acaabbde3ec65d066cafacc",
       "response_path": "releases/25910177-91bd-4ec7-9e2e-2e9a9fd8ba86.json",
       "musicbrainz_title": "Thelonious Alone in San Francisco",
@@ -19199,6 +19289,36 @@
       "expected_track_count": 11
     },
     {
+      "release_mbid": "38434936-e62b-3a77-b4bc-548818a2af1b",
+      "album_title": "LD + 3",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/38434936-e62b-3a77-b4bc-548818a2af1b",
+      "discovery": {
+        "release_group_mbid": "d87be59e-cc62-3c41-b245-a393bb48cfde",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5ad51b3947b278cac1186624fbc4de90de2856c5e8caf2b42b8aec9c1f131de2",
+      "response_path": "releases/38434936-e62b-3a77-b4bc-548818a2af1b.json",
+      "musicbrainz_title": "LD + 3",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d87be59e-cc62-3c41-b245-a393bb48cfde",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
+    },
+    {
       "release_mbid": "385052e6-c0c8-4b9a-8010-8c54d9db9468",
       "album_title": "Perfume Set to Music",
       "artist": "",
@@ -19769,6 +19889,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "399f19c6-db1c-411d-b437-92e76d59b6e3",
+      "album_title": "Hawk Eyes",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/399f19c6-db1c-411d-b437-92e76d59b6e3",
+      "discovery": {
+        "release_group_mbid": "9de79295-c4b7-3deb-98aa-6297f3f639a3",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "5e6f29ffa61e9b01f20dc618324a1719364f1b7a3a31331dfcd3ac8b85f94228",
+      "response_path": "releases/399f19c6-db1c-411d-b437-92e76d59b6e3.json",
+      "musicbrainz_title": "Hawk Eyes!",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "9de79295-c4b7-3deb-98aa-6297f3f639a3",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "39aa46e9-e964-4be3-b1c8-07ceb19aba89",
       "album_title": "House Party",
       "artist": "",
@@ -19827,6 +19977,36 @@
       "media_count": 1,
       "observed_track_count": 7,
       "expected_track_count": 7
+    },
+    {
+      "release_mbid": "39edc446-d4b5-412a-a956-174a593c358c",
+      "album_title": "All Kinds of Weather",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/39edc446-d4b5-412a-a956-174a593c358c",
+      "discovery": {
+        "release_group_mbid": "fca9e28b-981c-3512-9b41-e4705a690e85",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e5eac0421243107ec2c09de57c658641222fcbdb53980cde0736acb9836e552c",
+      "response_path": "releases/39edc446-d4b5-412a-a956-174a593c358c.json",
+      "musicbrainz_title": "All Kinds of Weather",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "fca9e28b-981c-3512-9b41-e4705a690e85",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "39ffc024-d9c5-4956-a13e-2e1fd81d4c9d",
@@ -25292,7 +25472,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1c67c86b32e016305e68cef02276e775d18bddd20f531f2fcb8274ed13938a70",
       "response_path": "releases/4a6b230b-9375-4c43-a558-4d37e6176d87.json",
       "musicbrainz_title": "Art Pepper + Eleven: Modern Jazz Classics",
@@ -25573,6 +25753,36 @@
       "media_count": 4,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "4b77ca86-9d0b-4e77-90aa-066a8b93086b",
+      "album_title": "Aspects",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/4b77ca86-9d0b-4e77-90aa-066a8b93086b",
+      "discovery": {
+        "release_group_mbid": "7ff296c1-587c-3bc0-9a0b-4027adb5a287",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "6b593fb167a0b4b44e3686ac07d147d83d0ba5456ce1907dec5d9d0a24c102f9",
+      "response_path": "releases/4b77ca86-9d0b-4e77-90aa-066a8b93086b.json",
+      "musicbrainz_title": "Aspects",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "7ff296c1-587c-3bc0-9a0b-4027adb5a287",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "4b7b9e36-f30f-4c79-a557-9947d9cf9e15",
@@ -26072,7 +26282,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "690f1cec998bd0733523d5b3a070b71e0d1f1ba61af4fe98892399cdd6eae8d3",
       "response_path": "releases/4d5d5b9d-15cc-4686-aec1-fabf52c1529e.json",
       "musicbrainz_title": "Almost Seventeen",
@@ -31904,6 +32114,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "602d7479-d2af-43ee-ac68-caddf70ae597",
+      "album_title": "On the Town With the Oscar Peterson Trio",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/602d7479-d2af-43ee-ac68-caddf70ae597",
+      "discovery": {
+        "release_group_mbid": "85f041df-33a7-3ef6-b8d4-4d204068db28",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c93b2f0bcdb7fd18ae433eb1c1502352701272f55757754c50c51ca0b7aaf9cd",
+      "response_path": "releases/602d7479-d2af-43ee-ac68-caddf70ae597.json",
+      "musicbrainz_title": "A Night On The Town With The Oscar Peterson Trio",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "85f041df-33a7-3ef6-b8d4-4d204068db28",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
+    },
+    {
       "release_mbid": "605ba9f2-4b25-4265-9980-89c710c69f70",
       "album_title": "At The Hickory House Volume 2",
       "artist": "",
@@ -34058,7 +34298,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1c1ae5bb5054c2887d331f5f171ae999dc7e9ca1525c117c82754058b821c80a",
       "response_path": "releases/6572cd13-3d5f-4cee-8eef-403cc2496870.json",
       "musicbrainz_title": "Jamal at the Penthouse",
@@ -37721,6 +37961,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "71d1fdd8-238d-4fbc-9660-ee89c362d786",
+      "album_title": "Davis Cup",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/71d1fdd8-238d-4fbc-9660-ee89c362d786",
+      "discovery": {
+        "release_group_mbid": "1950a8b8-625d-43d0-80b3-441049b8ad08",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4f81ff3935963c332dcc966e8620e2154dcea7109c1cee1af4f62ad74c13724d",
+      "response_path": "releases/71d1fdd8-238d-4fbc-9660-ee89c362d786.json",
+      "musicbrainz_title": "Davis Cup",
+      "musicbrainz_date": "1998-09-30",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "JP",
+      "release_group_mbid": "1950a8b8-625d-43d0-80b3-441049b8ad08",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "72054eb7-588c-433a-a645-e879ff10ba01",
       "album_title": "Helen Merrill With Strings",
       "artist": "",
@@ -40891,7 +41161,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "da4ef2df99f5f9b9127365e7b6892b4b3a908763e42f37293a934b323e629ea3",
       "response_path": "releases/7b9ebeb3-e800-447b-8110-8694db6971cf.json",
       "musicbrainz_title": "New Soil",
@@ -42358,6 +42628,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "7f5c9b03-e91c-46b7-9291-5bcb05148a3e",
+      "album_title": "Miss Wonderful",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/7f5c9b03-e91c-46b7-9291-5bcb05148a3e",
+      "discovery": {
+        "release_group_mbid": "414fa5bd-1134-38f8-9fbc-b00084053dec",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "295a39a84e8efa4eb15056e58aaaeacff7a0fafe0a7643a7ec6c8564feaa4810",
+      "response_path": "releases/7f5c9b03-e91c-46b7-9291-5bcb05148a3e.json",
+      "musicbrainz_title": "Miss Wonderful",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "414fa5bd-1134-38f8-9fbc-b00084053dec",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "7f9f176b-edb7-4d83-933c-f9d55a3fe762",
       "album_title": "The Band’s Best",
       "artist": "",
@@ -42836,6 +43136,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "81a736ab-01dc-4aa0-b93e-18c5fdcd6373",
+      "album_title": "Blow Arnett, Blow",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/81a736ab-01dc-4aa0-b93e-18c5fdcd6373",
+      "discovery": {
+        "release_group_mbid": "836534e9-f1ea-3386-b334-57ba4b3a17d8",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ac8629230d1dac38e489ab67691c38bbb1a87eb56e815c15afeeca1ec6bfe7f5",
+      "response_path": "releases/81a736ab-01dc-4aa0-b93e-18c5fdcd6373.json",
+      "musicbrainz_title": "Blow Arnett, Blow",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "836534e9-f1ea-3386-b334-57ba4b3a17d8",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "81b0cad7-5083-44ef-8920-0b6a0044c9b3",
@@ -47745,7 +48075,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d2e31bba586afa9fbc8b9e4a2fc58ac5c6d24b849a6f64b599c4fe94b41fa313",
       "response_path": "releases/8f874645-3de5-4d8a-b31f-9d29b6c00f69.json",
       "musicbrainz_title": "Vol. 1, The Scobey Story",
@@ -48165,7 +48495,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1bc4060b3f0d68b116489c062f5c2e175be4b862f3b0a62a492942a5b258d768",
       "response_path": "releases/9096f1bf-5e73-4fa2-adc1-bb31ff12f37c.json",
       "musicbrainz_title": "The Scobey Story, Vol. 2",
@@ -49297,6 +49627,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "941cce29-6685-4ee7-9e0a-b89708f5e584",
+      "album_title": "The Golden Saxophone Of Gene Ammons",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/941cce29-6685-4ee7-9e0a-b89708f5e584",
+      "discovery": {
+        "release_group_mbid": "c2272c0f-5e9e-4d28-a8cb-35d308047824",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "d33d7706abd0931ad376d3d4bead0d819e9137e20fdda7424038821f1cd33334",
+      "response_path": "releases/941cce29-6685-4ee7-9e0a-b89708f5e584.json",
+      "musicbrainz_title": "The Golden Saxophone Of Gene Ammons",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "c2272c0f-5e9e-4d28-a8cb-35d308047824",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "9452fcc3-7189-4d42-a71c-18d9abe36193",
@@ -56784,7 +57144,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d5cb7d8f18cbec75388ac3eb7777b890a46691937ec1b3a490960bc020d66bff",
       "response_path": "releases/abf726cc-f5c7-4dc0-9735-136529cdf3f4.json",
       "musicbrainz_title": "James Moody",
@@ -57204,7 +57564,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "90825be67f8c7d7589d740377e37ac6ed8ec4767599fd1da56f95406785520bc",
       "response_path": "releases/adf4b206-17be-404a-8f1a-642055e30659.json",
       "musicbrainz_title": "Please Mr. Jackson",
@@ -57384,7 +57744,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d387b0070555a8463f0d3983daee5b16ca57d160c1db540879bf9f0a9349d14d",
       "response_path": "releases/aec5a392-40a6-4a79-a68b-fc6ac6bd0c9c.json",
       "musicbrainz_title": "This Must Be The Plas",
@@ -58440,7 +58800,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "0d1be7f31706f72f3743a96abecbe7dc2e6ccda344c8a5d19a4da0bbfce78758",
       "response_path": "releases/b0e7f4fb-7827-46b8-8515-c64810c5e95b.json",
       "musicbrainz_title": "Oscar Peterson Plays the Jerome Kern Songbook",
@@ -58530,7 +58890,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b5c0c3ec4446c8f4909dfe17b119db14270bf42a78da7774d2e26051894556c1",
       "response_path": "releases/b113a972-a0cf-461e-8f48-1f1b6175d8e7.json",
       "musicbrainz_title": "The Benny Carter Jazz Calendar",
@@ -60433,6 +60793,36 @@
       "expected_track_count": 13
     },
     {
+      "release_mbid": "b62a540e-9591-4105-b354-9d795d709e26",
+      "album_title": "At the Crossroads",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/b62a540e-9591-4105-b354-9d795d709e26",
+      "discovery": {
+        "release_group_mbid": "af023d15-cd22-4817-8edd-48db9e111a4f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "98147ec8cda20d9ce84fc5f70dfd2e715a20d73a80d05e04da564864f12b5452",
+      "response_path": "releases/b62a540e-9591-4105-b354-9d795d709e26.json",
+      "musicbrainz_title": "At the Crossroads",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "af023d15-cd22-4817-8edd-48db9e111a4f",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
+    },
+    {
       "release_mbid": "b62f1c62-a614-4f95-9b23-df81415fc411",
       "album_title": "Firehouse Five Plus Two Volume Four - The FH5 Story, Part IV",
       "artist": "",
@@ -61264,7 +61654,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9a35d3c18d5ec76545a84c61edf8d8105c5258821a5c00ddf6bff105d8fc3d45",
       "response_path": "releases/b7e2ad1c-5c2b-4594-a3ba-4367a0ddf09a.json",
       "musicbrainz_title": "Much Brass",
@@ -63274,7 +63664,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "31a120e3d6217a49d6a5e4e70831ccc71a18a519f0f19f7f2cdd8cd6f3ec0941",
       "response_path": "releases/bdb1a852-8ad8-4e0e-8ad1-c3c36e144ced.json",
       "musicbrainz_title": "One for Fun",
@@ -63544,7 +63934,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "92260ba844a80c2e65e95cfa543abae484b4a87edd8fe40deefc85835786041c",
       "response_path": "releases/be3974af-ab14-43b2-849c-33a8eb938855.json",
       "musicbrainz_title": "Swingin' Dixie! (At Dan's Pier 600 New Orleans), Volume 2",
@@ -63678,6 +64068,36 @@
       "media_count": 1,
       "observed_track_count": 5,
       "expected_track_count": 5
+    },
+    {
+      "release_mbid": "bf1b93ec-4144-4480-8fea-c111b7b16763",
+      "album_title": "L'Immortel Charlie Parker, Tome 1",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/bf1b93ec-4144-4480-8fea-c111b7b16763",
+      "discovery": {
+        "release_group_mbid": "0ba4ead9-339b-4b6b-9836-11374eb477a6",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "e1cf7890a18ee35411aeddb13b36779e7871714cf24ef7233a57bb8c69db872d",
+      "response_path": "releases/bf1b93ec-4144-4480-8fea-c111b7b16763.json",
+      "musicbrainz_title": "L'Immortel Charlie Parker, Tome 1",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "0ba4ead9-339b-4b6b-9836-11374eb477a6",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
     },
     {
       "release_mbid": "bf36f5d0-50d0-4c4a-8782-463d5b3a9f1b",
@@ -65737,7 +66157,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5f76abfc748678427f7a4c362b4fddc81dea76ead5355b0f5883cf9536b18123",
       "response_path": "releases/c5182c9e-b5b5-4977-96ed-955b04b846a1.json",
       "musicbrainz_title": "Improvised Meditations & Excursions",
@@ -67735,6 +68155,36 @@
       "media_count": 1,
       "observed_track_count": 14,
       "expected_track_count": 14
+    },
+    {
+      "release_mbid": "cb647c4f-3db9-4f9b-9ddf-cfe6153d659a",
+      "album_title": "Very Saxy",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/cb647c4f-3db9-4f9b-9ddf-cfe6153d659a",
+      "discovery": {
+        "release_group_mbid": "57a99969-9548-49e6-beae-de52de0df25a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a5a31e223b5e75d90b678ccaab934b2c22e6574f74487a8c9c026937c6dabf55",
+      "response_path": "releases/cb647c4f-3db9-4f9b-9ddf-cfe6153d659a.json",
+      "musicbrainz_title": "Very Saxy",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "57a99969-9548-49e6-beae-de52de0df25a",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
     },
     {
       "release_mbid": "cb6792c5-eaab-4b12-bd49-f3d675a35a62",
@@ -70829,6 +71279,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "d53e9ea3-16bd-458f-b7db-7d08ed71696f",
+      "album_title": "The Curtis Fuller Jazztet",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d53e9ea3-16bd-458f-b7db-7d08ed71696f",
+      "discovery": {
+        "release_group_mbid": "99e7c306-2578-3316-8f12-7fafe89f0e8a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a8f09413cc57e633b1b03518fcc22c95d2acdabdd36095fe5d615437105291d7",
+      "response_path": "releases/d53e9ea3-16bd-458f-b7db-7d08ed71696f.json",
+      "musicbrainz_title": "The Curtis Fuller Jazztet",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "99e7c306-2578-3316-8f12-7fafe89f0e8a",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
+    },
+    {
       "release_mbid": "d541e39a-f294-4995-b57e-d2491456a01d",
       "album_title": "Tour de Force",
       "artist": "",
@@ -72299,6 +72779,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "daa260d0-cab5-4fbf-a574-c5a5ae5a325c",
+      "album_title": "Bottoms Up!",
+      "artist": "",
+      "seed_release_year": "1959-02-11",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/daa260d0-cab5-4fbf-a574-c5a5ae5a325c",
+      "discovery": {
+        "release_group_mbid": "e788608b-fe2c-4893-ad31-661a7a078f79",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ad5864469a420e979d6d3e772a0b11a68bf4f20fe38f3d3f5956f31dd6d2d5c4",
+      "response_path": "releases/daa260d0-cab5-4fbf-a574-c5a5ae5a325c.json",
+      "musicbrainz_title": "Bottoms Up!",
+      "musicbrainz_date": "1959-02-11",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "e788608b-fe2c-4893-ad31-661a7a078f79",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "dab6a33e-9e0f-4eba-beff-7a354faf7ffe",
       "album_title": "Blue Gene",
       "artist": "",
@@ -73409,6 +73919,36 @@
       "expected_track_count": 5
     },
     {
+      "release_mbid": "de5cb034-259b-403f-9bdc-f6ec75ac692f",
+      "album_title": "A Jazz Portrait of Frank Sinatra",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/de5cb034-259b-403f-9bdc-f6ec75ac692f",
+      "discovery": {
+        "release_group_mbid": "ccd7f10b-0d3b-334b-8eae-7c1716e858a5",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "0df9358a45aa16f1d757d8016dee598d86dc8533f28d7e3b199f716db1a6af96",
+      "response_path": "releases/de5cb034-259b-403f-9bdc-f6ec75ac692f.json",
+      "musicbrainz_title": "A Jazz Portrait of Frank Sinatra",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "ccd7f10b-0d3b-334b-8eae-7c1716e858a5",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "de710cc1-8754-4d0c-bf6b-e64a8179a314",
       "album_title": "Clark Terry",
       "artist": "",
@@ -73587,6 +74127,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "defcebf1-27eb-4747-ae48-c8f9c813e776",
+      "album_title": "Other Sounds",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/defcebf1-27eb-4747-ae48-c8f9c813e776",
+      "discovery": {
+        "release_group_mbid": "f81df722-e16d-3962-9d7b-085daa42bc66",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "052ec05facc2bbd83a8e770f5914040d63381b69f86ca728b80e45537472ec73",
+      "response_path": "releases/defcebf1-27eb-4747-ae48-c8f9c813e776.json",
+      "musicbrainz_title": "Other Sounds",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "f81df722-e16d-3962-9d7b-085daa42bc66",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "df1ad050-46ff-4422-9f38-5704f9a2d68d",
@@ -74452,7 +75022,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "09afdba7d7508d11e9e4ceccbad83adbca2517cec5b0eebb1793e0387dd0a086",
       "response_path": "releases/e1e0f76a-7ce1-484c-9dfc-9238babd3319.json",
       "musicbrainz_title": "Swing, Swang, Swingin'",
@@ -78606,6 +79176,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "ee9bf547-b287-4970-bd29-79820950cc7a",
+      "album_title": "Diz 'n' Bird in Concert",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ee9bf547-b287-4970-bd29-79820950cc7a",
+      "discovery": {
+        "release_group_mbid": "54cd9603-8090-4a8c-a93e-408932053949",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "00800b3dea26f9c455a4a2c83fe82cc38f33980cd16d374df9266242f9eb29b9",
+      "response_path": "releases/ee9bf547-b287-4970-bd29-79820950cc7a.json",
+      "musicbrainz_title": "Diz 'n' Bird in Concert",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "54cd9603-8090-4a8c-a93e-408932053949",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
+    },
+    {
       "release_mbid": "eea105ea-0652-4c04-87c7-f56677c45ad0",
       "album_title": "Jay & Kai",
       "artist": "",
@@ -78713,7 +79313,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "f2b4e31796b751a667594c0282423c258da8871d58971e0c93dd6c0a68e7872c",
       "response_path": "releases/eeeb36f2-117e-4aaf-a374-24ef90db7920.json",
       "musicbrainz_title": "The Cash Box",
@@ -81878,6 +82478,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "f7c1dd45-ba80-4950-9084-074364eacd49",
+      "album_title": "Meet Oliver Nelson",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f7c1dd45-ba80-4950-9084-074364eacd49",
+      "discovery": {
+        "release_group_mbid": "78e8a8ee-aaf8-4d3a-b0bc-ca31fee1c0b0",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1d7b826e2d18a2db4dd5d8f9d9d90e313f63f05c9c5f30edaa579548faca417a",
+      "response_path": "releases/f7c1dd45-ba80-4950-9084-074364eacd49.json",
+      "musicbrainz_title": "Meet Oliver Nelson",
+      "musicbrainz_date": "1992-01-25",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "78e8a8ee-aaf8-4d3a-b0bc-ca31fee1c0b0",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
+    },
+    {
       "release_mbid": "f7ce74d8-dd04-4693-bb29-cc5db8dcff3b",
       "album_title": "The Eminent Jay Jay Johnson, Volume 1",
       "artist": "",
@@ -81985,7 +82615,7 @@
         "discovered_at": "2026-12-26T17:35:33.958580+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "35fe9a6af87dffb66c7246eab34047ef19c8c89b43b3be9a0a726075b55f08bd",
       "response_path": "releases/f7e53345-9185-4688-8476-8b1ae8c6b976.json",
       "musicbrainz_title": "Oscar Peterson Plays the Harold Arlen Song Book",
@@ -82026,6 +82656,36 @@
       "media_count": 1,
       "observed_track_count": 14,
       "expected_track_count": 14
+    },
+    {
+      "release_mbid": "f8659a2c-b55f-459a-99a0-083fbcd723ab",
+      "album_title": "Piano Portraits By Phineas Newborn",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f8659a2c-b55f-459a-99a0-083fbcd723ab",
+      "discovery": {
+        "release_group_mbid": "d40d6024-c247-46aa-b925-319a3ad953a8",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c82a8fecb3663274b296d2fabdf0ddc9c4841092813b228c93aa35ada102ebb6",
+      "response_path": "releases/f8659a2c-b55f-459a-99a0-083fbcd723ab.json",
+      "musicbrainz_title": "Piano Portraits By Phineas Newborn",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d40d6024-c247-46aa-b925-319a3ad953a8",
+      "media_count": 1,
+      "observed_track_count": 10,
+      "expected_track_count": 10
     },
     {
       "release_mbid": "f868d83e-df3a-4011-ae68-d0aa407aa8e5",
@@ -82538,6 +83198,36 @@
       "media_count": 2,
       "observed_track_count": 23,
       "expected_track_count": 23
+    },
+    {
+      "release_mbid": "f9c5e09d-5c50-4097-abc3-9250a7e683a3",
+      "album_title": "Ben Webster and Associates",
+      "artist": "",
+      "seed_release_year": "1959",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/f9c5e09d-5c50-4097-abc3-9250a7e683a3",
+      "discovery": {
+        "release_group_mbid": "3fbff397-e54c-34be-8c6d-f76d1f0b8573",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "dd3311f2c24ccc03693fea5f26d47f60fe34d044a6f3369bef1ab0b41ba4f25f",
+      "response_path": "releases/f9c5e09d-5c50-4097-abc3-9250a7e683a3.json",
+      "musicbrainz_title": "Ben Webster and Associates",
+      "musicbrainz_date": "1959",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "3fbff397-e54c-34be-8c6d-f76d1f0b8573",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
     },
     {
       "release_mbid": "f9c82b48-6d1c-4221-9abe-d0a5a0bbad90",
@@ -83897,6 +84587,36 @@
       "media_count": 2,
       "observed_track_count": 4,
       "expected_track_count": 4
+    },
+    {
+      "release_mbid": "ffad5a7f-a515-4938-8599-07cb27db6f59",
+      "album_title": "Blues À La Mode",
+      "artist": "",
+      "seed_release_year": "1959-03",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ffad5a7f-a515-4938-8599-07cb27db6f59",
+      "discovery": {
+        "release_group_mbid": "74f394ef-4787-4345-ba17-98c8ea3b8118",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1959",
+        "discovered_at": "2026-12-26T17:42:50.253699+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "1b12556bad0b13b2e95a03a8d2658be8f176d08133e2302ea131173191dfe33d",
+      "response_path": "releases/ffad5a7f-a515-4938-8599-07cb27db6f59.json",
+      "musicbrainz_title": "Blues À La Mode",
+      "musicbrainz_date": "1959-03",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "GB",
+      "release_group_mbid": "74f394ef-4787-4345-ba17-98c8ea3b8118",
+      "media_count": 1,
+      "observed_track_count": 6,
+      "expected_track_count": 6
     },
     {
       "release_mbid": "ffc4c965-4825-41dd-9f32-cbf9cb92941c",
