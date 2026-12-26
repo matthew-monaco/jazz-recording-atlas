@@ -1,6 +1,6 @@
 {
   "dataset": "musicbrainz-curated-release-api-snapshot",
-  "fetched_at": "2026-12-26T03:08:38.622199+00:00",
+  "fetched_at": "2026-12-26T03:15:45.217852+00:00",
   "source": "MusicBrainz Web Service v2",
   "request_includes": [
     "recordings",
@@ -14,12 +14,12 @@
     "work-level-rels"
   ],
   "seed_manifest_directory": "data/album-pipeline",
-  "seed_release_count": 1377,
-  "fetched_count": 22,
-  "reused_count": 1355,
+  "seed_release_count": 1401,
+  "fetched_count": 24,
+  "reused_count": 1377,
   "failed_skipped_count": 0,
   "failures": [],
-  "release_count": 1377,
+  "release_count": 1401,
   "releases": [
     {
       "release_mbid": "0007f76d-c78d-316f-b4e3-e900e70d6114",
@@ -1178,6 +1178,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "0766997b-6cbd-4cbd-a150-c1255f4b2d9b",
+      "album_title": "The Sound",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0766997b-6cbd-4cbd-a150-c1255f4b2d9b",
+      "discovery": {
+        "release_group_mbid": "741bcf41-969c-468d-b945-1b08a8c74cfa",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4d6899ece1383bae0d922509b29dba5895520d76c1aba32a5f54ebfef1a47240",
+      "response_path": "releases/0766997b-6cbd-4cbd-a150-c1255f4b2d9b.json",
+      "musicbrainz_title": "The Sound",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "741bcf41-969c-468d-b945-1b08a8c74cfa",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "076724ab-d102-4cca-9f71-e184ae4e2c67",
       "album_title": "Conclusions",
       "artist": "",
@@ -1255,7 +1285,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "d90d2dd5345d8f37a7abf5d84c87161ce9efea793f25b8371b9853c374ce154d",
       "response_path": "releases/0789910d-27d6-4218-b060-e86e56d19dc2.json",
       "musicbrainz_title": "Tamboo!",
@@ -1448,6 +1478,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "0846b558-8430-488f-983b-3718f4764c65",
+      "album_title": "Manhattan At Midnight",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/0846b558-8430-488f-983b-3718f4764c65",
+      "discovery": {
+        "release_group_mbid": "4689283b-edd6-4f81-9cab-a54899a4103f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9faf16601ea583110f343b388ff3be642fea88a3f021a4af80d2fe1145589e3f",
+      "response_path": "releases/0846b558-8430-488f-983b-3718f4764c65.json",
+      "musicbrainz_title": "Manhattan At Midnight",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": null,
+      "release_group_mbid": "4689283b-edd6-4f81-9cab-a54899a4103f",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
+    },
+    {
       "release_mbid": "0879e012-cc03-4388-a090-76ec9aadeeae",
       "album_title": "Lay Your Hands On Me",
       "artist": "",
@@ -1626,6 +1686,36 @@
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
+    },
+    {
+      "release_mbid": "09146600-b795-40a5-8bb8-1b97b6c54e20",
+      "album_title": "He Loves Me, He Loves Me Not",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/09146600-b795-40a5-8bb8-1b97b6c54e20",
+      "discovery": {
+        "release_group_mbid": "69af1737-9832-4ac3-b699-03c635abb0f5",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "9a939f53cbd25fabcda123b3d0978d6bcbb2c29e41a0625cfc19853f73404629",
+      "response_path": "releases/09146600-b795-40a5-8bb8-1b97b6c54e20.json",
+      "musicbrainz_title": "He Loves Me, He Loves Me Not",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "69af1737-9832-4ac3-b699-03c635abb0f5",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "093ed7c5-ac52-4c68-9351-eb3bd7e3c0ef",
@@ -3360,7 +3450,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "42522c13d4856d3653a005aa8b9c64350eed03653aa9a8344c366c3d94479628",
       "response_path": "releases/11a64e5a-0fa7-44d5-8e75-e624e28f218e.json",
       "musicbrainz_title": "Music From the South, Volume 1: Country Brass Bands",
@@ -3960,7 +4050,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c205fea2bee1a8fcb411dee346dae5e27078afa12a0181da4694030b53f10254",
       "response_path": "releases/14531cff-a53b-411a-acc3-8aba1fcf73b2.json",
       "musicbrainz_title": "George Feyer's Echoes of Hollywood",
@@ -4410,7 +4500,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "7f3405cc139cf800246d6404a04d829c8bedcf2d290a52da2ebb8782afb9d749",
       "response_path": "releases/1900aa20-7699-417f-a24f-8eeec1e6849f.json",
       "musicbrainz_title": "Kaleidoscope",
@@ -4933,6 +5023,36 @@
       "expected_track_count": 6
     },
     {
+      "release_mbid": "1bfb3e62-a007-473d-becb-b75599937511",
+      "album_title": "Russ Freeman Trio / Richard Twardzik Trio",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/1bfb3e62-a007-473d-becb-b75599937511",
+      "discovery": {
+        "release_group_mbid": "fb2f7973-880d-33cc-a0cc-77a0b17411ba",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "24f3817fde700b7f3092de2e7a95d1f9b6ab3baf31e947c0ae015a5acce13163",
+      "response_path": "releases/1bfb3e62-a007-473d-becb-b75599937511.json",
+      "musicbrainz_title": "Russ Freeman Trio / Richard Twardzik Trio",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "fb2f7973-880d-33cc-a0cc-77a0b17411ba",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "1c1d2d75-9d57-4e99-965c-7a470e6780c1",
       "album_title": "Benny Goodman and His Orchestra and Sextet; Vocals by Peggy Lee",
       "artist": "",
@@ -5190,7 +5310,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "fd12fceac9bc6e0b36c890be99995b7bd4f82d8c4a6d85bef79ce22935edbdbb",
       "response_path": "releases/1dcbc525-4c4a-499f-99bf-ffdf0821de20.json",
       "musicbrainz_title": "Lullaby of Birdland",
@@ -5310,7 +5430,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "26a3ef52c51d14e41bacfe9c94931be2cb8e370bb247241e5faab5eca7401b6a",
       "response_path": "releases/1e1ca03e-f71e-431c-9017-7adba0de9e63.json",
       "musicbrainz_title": "Adventure in Carols",
@@ -5430,7 +5550,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "605859db3a2ee0d00a45f539dad4c4fed856ec31d79fa84ac105507cfdb7e6f6",
       "response_path": "releases/1f18c213-eb65-46af-acc9-372ebc809e50.json",
       "musicbrainz_title": "Sings and Plays With Bud Shank, Russ Freeman and Strings",
@@ -6613,6 +6733,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "266e6a8f-48e4-4fb6-a07b-bbe4dc6bb703",
+      "album_title": "Latin American Stylings",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/266e6a8f-48e4-4fb6-a07b-bbe4dc6bb703",
+      "discovery": {
+        "release_group_mbid": "0044cfa3-483f-45c1-add4-11e60126f59e",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4858408ff37bc033cdd56d2c1734d64a6d83937a6e2e329126bc983ecaac8bca",
+      "response_path": "releases/266e6a8f-48e4-4fb6-a07b-bbe4dc6bb703.json",
+      "musicbrainz_title": "Latin American Stylings",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "0044cfa3-483f-45c1-add4-11e60126f59e",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "2671da88-8051-4f34-9745-8548a3aab125",
       "album_title": "L.A.",
       "artist": "",
@@ -7349,7 +7499,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c97d0d1226efc4f851dbb187f57a26a10a942c1757b5f5de07ec7b2caf869d71",
       "response_path": "releases/2a0c1247-0690-4dd2-812a-2d998f8aabf7.json",
       "musicbrainz_title": "The Benny Goodman Story, Vol. 1",
@@ -8890,7 +9040,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "1d4d9c2fac84c0cffb99f0e73ea6eab07313ba1f82c312fed14f13de98b11485",
       "response_path": "releases/34126fa5-51d1-4e91-bd53-0e19eef0544d.json",
       "musicbrainz_title": "Lotte Lenya singt Kurt Weill",
@@ -9316,7 +9466,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "98401547a84df07eefeb2523d296912a79001d080fe6604e8a32bb2d7c14cf37",
       "response_path": "releases/37d1480a-75b3-4d99-90c2-b26440697b5f.json",
       "musicbrainz_title": "Concert at the Palladium, Vol 1",
@@ -9436,7 +9586,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "8b10f963349b086692c7a69ee23f490e18bf368e6a7ca867d8f3b3c24c88a7a2",
       "response_path": "releases/3832f98b-0297-4a50-b6df-9d309798c4cc.json",
       "musicbrainz_title": "Mambo!",
@@ -12392,7 +12542,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5edca937c9b3298fbf2c78a640cc28200f13a973e25f74b6b06820f92c2a1513",
       "response_path": "releases/4a98856f-afe0-43f0-a897-ac7a0f057352.json",
       "musicbrainz_title": "Henri Salvador chante ses derniers succès",
@@ -12572,7 +12722,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "5022e4310e09abebf9c93c842a089c301e607015990a36395d38c3d63c2be4ac",
       "response_path": "releases/4b7b9e36-f30f-4c79-a557-9947d9cf9e15.json",
       "musicbrainz_title": "Young Bing Crosby",
@@ -15194,6 +15344,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "5d46e5e3-4ccd-4355-a41d-37eeb69da248",
+      "album_title": "Surprise-partie à l'olympia",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/5d46e5e3-4ccd-4355-a41d-37eeb69da248",
+      "discovery": {
+        "release_group_mbid": "bf68c926-90de-4bd9-bff2-91351ef152c2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "4a81884719a58006cf8e086c7d361802047894350db991ed79e342953c58ab15",
+      "response_path": "releases/5d46e5e3-4ccd-4355-a41d-37eeb69da248.json",
+      "musicbrainz_title": "Surprise-partie à l'olympia",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "bf68c926-90de-4bd9-bff2-91351ef152c2",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "5d4da47c-b56c-46a9-8a4f-1609c89844fb",
       "album_title": "Cosmic Funk & Spiritual Sounds: The Flying Dutchman Masters",
       "artist": "",
@@ -16911,6 +17091,36 @@
       "expected_track_count": 14
     },
     {
+      "release_mbid": "65cc700c-5503-49fa-be6a-40ca75a97327",
+      "album_title": "Jazz at Cal-Tech",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/65cc700c-5503-49fa-be6a-40ca75a97327",
+      "discovery": {
+        "release_group_mbid": "a48d99c9-d803-3690-b144-ec66519a374e",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "45edf21217f1d0c4d2bb0a8a80db017e8a94bae9af3cc40b06144519b1e7a5ee",
+      "response_path": "releases/65cc700c-5503-49fa-be6a-40ca75a97327.json",
+      "musicbrainz_title": "Jazz at Cal-Tech",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "a48d99c9-d803-3690-b144-ec66519a374e",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "65d0e251-c6f8-4d01-95e2-553750f21273",
       "album_title": "Blue Note Trip, Volume 6: Somethin’ Old / Somethin’ Blue",
       "artist": "",
@@ -17138,7 +17348,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "6f2f4a4b3fcf284ad97f0a70aa957e8c685c13d0219daa773f7223308860fa65",
       "response_path": "releases/66f1c7ae-8f7e-4573-90c4-0b4325f8b5ca.json",
       "musicbrainz_title": "Theremin With Vocal Group and Orchestra",
@@ -17421,6 +17631,36 @@
       "expected_track_count": 14
     },
     {
+      "release_mbid": "69501f4a-66a2-4e48-a91f-bb9ed3554e3d",
+      "album_title": "Shorty Rogers and His Giants",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/69501f4a-66a2-4e48-a91f-bb9ed3554e3d",
+      "discovery": {
+        "release_group_mbid": "d7372cb4-b754-45d1-bb0f-6991df6d581b",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "ef4dafe35948b401277a0cc26205c8927575d4976f01a2900099d16edc38f0a2",
+      "response_path": "releases/69501f4a-66a2-4e48-a91f-bb9ed3554e3d.json",
+      "musicbrainz_title": "Shorty Rogers and His Giants",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "d7372cb4-b754-45d1-bb0f-6991df6d581b",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "6969bdca-920f-4d20-bcaa-50e86330cab5",
       "album_title": "Groovy Vol. 6 - A Collection Of Rare Jazzy Club Tracks",
       "artist": "",
@@ -17572,7 +17812,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "54789ce5c42377bb4058fdc2eb687df354ffaf74538fcd48de503188976f322d",
       "response_path": "releases/6a673cc7-d1bb-4827-aa3e-88057c45644c.json",
       "musicbrainz_title": "In the Wee Small Hours, Part 2",
@@ -17915,6 +18155,36 @@
       "expected_track_count": 7
     },
     {
+      "release_mbid": "6cf7b9e5-5b6c-4187-838f-acf95e358579",
+      "album_title": "Wiggin With Wig",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/6cf7b9e5-5b6c-4187-838f-acf95e358579",
+      "discovery": {
+        "release_group_mbid": "a96f6aae-3ffa-44aa-ab3e-d11ade1c54f9",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7723842189dd39109ff05f04d2fea577833d373b307ff1ab20d2cf6178134c2e",
+      "response_path": "releases/6cf7b9e5-5b6c-4187-838f-acf95e358579.json",
+      "musicbrainz_title": "Wiggin With Wig",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "a96f6aae-3ffa-44aa-ab3e-d11ade1c54f9",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "6da205cf-002b-4e6a-804f-5c597b6bfae0",
       "album_title": "Star Portrait",
       "artist": "",
@@ -18208,7 +18478,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "b91e59955383e63a995ef442344de7e2bade65614d453bef19f02416883a4b09",
       "response_path": "releases/6ed76f46-c0c9-44e5-ba98-0f786b524cad.json",
       "musicbrainz_title": "Trio / Quintet",
@@ -21765,7 +22035,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "4deaf6e506412e539c8e907d0eb64bd852e7771979f714664ec4ea2791d7cd3e",
       "response_path": "releases/8560751d-09fa-473e-a2c3-a7b266b94907.json",
       "musicbrainz_title": "Ritual of the Savage",
@@ -22256,6 +22526,66 @@
       "media_count": 1,
       "observed_track_count": 15,
       "expected_track_count": 15
+    },
+    {
+      "release_mbid": "87e962a5-82b2-4297-a7a0-8d014f674990",
+      "album_title": "The Saxophone Artistry of Bud Shank",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/87e962a5-82b2-4297-a7a0-8d014f674990",
+      "discovery": {
+        "release_group_mbid": "7375d72f-cd14-4836-b803-fd09460f5a26",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "65baf2ced8e6d72650daf4e72cc2541013b7b12c1f9527fe6d6753ddf0e97185",
+      "response_path": "releases/87e962a5-82b2-4297-a7a0-8d014f674990.json",
+      "musicbrainz_title": "The Saxophone Artistry of Bud Shank",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "7375d72f-cd14-4836-b803-fd09460f5a26",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
+    },
+    {
+      "release_mbid": "880037f8-71cd-4d49-a177-c02903321484",
+      "album_title": "Arranged / Played / Composed by Jack Montrose With Bob Gordon",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/880037f8-71cd-4d49-a177-c02903321484",
+      "discovery": {
+        "release_group_mbid": "981531ac-5e2c-469f-8d86-0610297022a8",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "58497ca97a846d1bfb6e300c560aade2172ba97db57e6a056fd99a7e8e204f32",
+      "response_path": "releases/880037f8-71cd-4d49-a177-c02903321484.json",
+      "musicbrainz_title": "Arranged / Played / Composed by Jack Montrose With Bob Gordon",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "981531ac-5e2c-469f-8d86-0610297022a8",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
     },
     {
       "release_mbid": "883c803f-f6fc-40fc-84fd-dceb92a81c6e",
@@ -25288,7 +25618,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "c37f124d8521862f8719eef3f3a3182592f61dde40c4221601d9b4f4165941fb",
       "response_path": "releases/9a4fa5b7-ff5d-4121-80b9-f16f508dae99.json",
       "musicbrainz_title": "Juke Box Jamboree",
@@ -25869,6 +26199,36 @@
       "media_count": 1,
       "observed_track_count": 11,
       "expected_track_count": 11
+    },
+    {
+      "release_mbid": "9dd5d299-51df-4189-876a-a92219462136",
+      "album_title": "Dream of You",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/9dd5d299-51df-4189-876a-a92219462136",
+      "discovery": {
+        "release_group_mbid": "cce0c957-1f82-4cf9-ae73-f16a4014ea20",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "13926e538396a94cf97af6f5275aaabb824223f4b3540fbf1e7411f1e02065cb",
+      "response_path": "releases/9dd5d299-51df-4189-876a-a92219462136.json",
+      "musicbrainz_title": "Dream of You",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "cce0c957-1f82-4cf9-ae73-f16a4014ea20",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "9df02f35-9e0d-4684-a0cb-1a28ee6a0567",
@@ -26548,7 +26908,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "9eca562ee0d58e06fae2a2af9c173d9719a12c7140b5330caeb92cb99efe43a3",
       "response_path": "releases/a1faa85f-de38-40d9-a0af-c94012758575.json",
       "musicbrainz_title": "Nicla Di Bruno",
@@ -26650,6 +27010,36 @@
       "media_count": 1,
       "observed_track_count": 4,
       "expected_track_count": 4
+    },
+    {
+      "release_mbid": "a23d6dc1-1b33-420d-a111-fef8088d741e",
+      "album_title": "Les Classiques Du Jazz",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a23d6dc1-1b33-420d-a111-fef8088d741e",
+      "discovery": {
+        "release_group_mbid": "e1cfe52e-d5e2-48fc-b713-aea1dcce1e45",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "24fb4ca6854b0ab1ae172564f9e0fc7a4c0cd0422ec1eb2b5da69aa717dacc83",
+      "response_path": "releases/a23d6dc1-1b33-420d-a111-fef8088d741e.json",
+      "musicbrainz_title": "Les Classiques Du Jazz",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "FR",
+      "release_group_mbid": "e1cfe52e-d5e2-48fc-b713-aea1dcce1e45",
+      "media_count": 1,
+      "observed_track_count": 11,
+      "expected_track_count": 11
     },
     {
       "release_mbid": "a2417fc7-9643-4e2d-a9ee-ab4976a90194",
@@ -27661,6 +28051,36 @@
       "expected_track_count": 12
     },
     {
+      "release_mbid": "a96c726a-87a3-4cba-bb38-7d3a8fcefd7e",
+      "album_title": "The Brothers",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/a96c726a-87a3-4cba-bb38-7d3a8fcefd7e",
+      "discovery": {
+        "release_group_mbid": "b4208863-6c33-3ff9-993e-0f0aeef988bf",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3ff573fec8b2279aad7bf9ab0dba216cdb33e77593ede3f240483118f552f1b3",
+      "response_path": "releases/a96c726a-87a3-4cba-bb38-7d3a8fcefd7e.json",
+      "musicbrainz_title": "The Brothers",
+      "musicbrainz_date": "1982",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "b4208863-6c33-3ff9-993e-0f0aeef988bf",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
       "release_mbid": "a9801d03-68a2-4da0-8a6e-17f426d086ac",
       "album_title": "Ferrante and Teicher",
       "artist": "",
@@ -28147,6 +28567,36 @@
       "expected_track_count": 10
     },
     {
+      "release_mbid": "abe23878-2af2-4bf7-b3e3-85444227070a",
+      "album_title": "A Musical Offering by Don Elliott",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/abe23878-2af2-4bf7-b3e3-85444227070a",
+      "discovery": {
+        "release_group_mbid": "523a55a6-1a64-4ac2-a38d-8e8e4649cc5a",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7834c4fed2fd2a6e05506834eb1e3d62180390c153127a6e38419ce9f1d181a5",
+      "response_path": "releases/abe23878-2af2-4bf7-b3e3-85444227070a.json",
+      "musicbrainz_title": "A Musical Offering by Don Elliott",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "523a55a6-1a64-4ac2-a38d-8e8e4649cc5a",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "abea41be-d2b2-4aa1-a09c-45f6463ac0bf",
       "album_title": "Artie Shaw Plays Cole Porter",
       "artist": "",
@@ -28265,6 +28715,36 @@
       "media_count": 1,
       "observed_track_count": 9,
       "expected_track_count": 9
+    },
+    {
+      "release_mbid": "ad242745-8700-46ef-a84f-4279d3baae50",
+      "album_title": "Zoot!",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ad242745-8700-46ef-a84f-4279d3baae50",
+      "discovery": {
+        "release_group_mbid": "2f59297a-0dca-3a7e-a344-7402d61bc22f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "7802e6cdb7d0f2e7ade873c3fe6fd83e8b84bb879a402cca2f73e3acbe1c79ea",
+      "response_path": "releases/ad242745-8700-46ef-a84f-4279d3baae50.json",
+      "musicbrainz_title": "Zoot!",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "2f59297a-0dca-3a7e-a344-7402d61bc22f",
+      "media_count": 1,
+      "observed_track_count": 7,
+      "expected_track_count": 7
     },
     {
       "release_mbid": "ad44f7c3-08ef-47e3-b21e-f429b1e679fc",
@@ -32180,6 +32660,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "c0f3511a-19aa-3441-805c-facba5c9e8de",
+      "album_title": "Opus In Swing",
+      "artist": "",
+      "seed_release_year": "1956-06-20",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c0f3511a-19aa-3441-805c-facba5c9e8de",
+      "discovery": {
+        "release_group_mbid": "50a56c22-6dc1-3e0d-ad3d-9c041c503bf9",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "96dfd83e7627fd3eb50825b931243991a82e2720aca125cd0b7c4838cc2451bd",
+      "response_path": "releases/c0f3511a-19aa-3441-805c-facba5c9e8de.json",
+      "musicbrainz_title": "Opus In Swing",
+      "musicbrainz_date": "1956-06-20",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "50a56c22-6dc1-3e0d-ad3d-9c041c503bf9",
+      "media_count": 1,
+      "observed_track_count": 5,
+      "expected_track_count": 5
+    },
+    {
       "release_mbid": "c1094d3b-f6ca-4a0c-bde9-3ab028940d88",
       "album_title": "Hands",
       "artist": "",
@@ -33015,6 +33525,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "2f5cea4a-48ed-40a1-b15e-be9bff9c5247",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
+    },
+    {
+      "release_mbid": "c5dbb64c-4375-49d0-a8e8-2d0bf85317b8",
+      "album_title": "In Stockholm",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/c5dbb64c-4375-49d0-a8e8-2d0bf85317b8",
+      "discovery": {
+        "release_group_mbid": "8285ad8a-fb99-38ca-8585-88aa10ddd663",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c2a591f29afc29e94a24f26e58d3308ad62f52cd9b39b8fad2ab6fe24221b041",
+      "response_path": "releases/c5dbb64c-4375-49d0-a8e8-2d0bf85317b8.json",
+      "musicbrainz_title": "In Stockholm",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "8285ad8a-fb99-38ca-8585-88aa10ddd663",
       "media_count": 1,
       "observed_track_count": 8,
       "expected_track_count": 8
@@ -33914,7 +34454,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "166a93d2fd22832bdbc1751ddfa5bf93bf99c6ba6bc55719993d7a76c44e1296",
       "response_path": "releases/cc280984-6ea8-4098-9fb3-ae6ee8c6cc14.json",
       "musicbrainz_title": "Popular Favorites By Stan Kenton",
@@ -34045,6 +34585,36 @@
       "media_count": 5,
       "observed_track_count": 10,
       "expected_track_count": 10
+    },
+    {
+      "release_mbid": "ccdc903b-7d6c-4044-ac8b-f3f93bcbd058",
+      "album_title": "Sings Lullabys of Birdland",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/ccdc903b-7d6c-4044-ac8b-f3f93bcbd058",
+      "discovery": {
+        "release_group_mbid": "84ff2a8c-4940-3728-b607-fcd169f1fd7f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "c833c1ad713af2301737f0f08578e6a2f7ca619167ef240180d5e341a1f35fc6",
+      "response_path": "releases/ccdc903b-7d6c-4044-ac8b-f3f93bcbd058.json",
+      "musicbrainz_title": "Sings Lullabys of Birdland",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "84ff2a8c-4940-3728-b607-fcd169f1fd7f",
+      "media_count": 1,
+      "observed_track_count": 14,
+      "expected_track_count": 14
     },
     {
       "release_mbid": "cce0b67d-4a2c-4773-8248-094010f0b2f6",
@@ -35099,6 +35669,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "d3d0d8c3-df63-414b-8a38-76f6187358ac",
+      "album_title": "Stu Williamson",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/d3d0d8c3-df63-414b-8a38-76f6187358ac",
+      "discovery": {
+        "release_group_mbid": "19e574a4-1b65-4c11-bdbd-f85c6329f2d2",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "abd0646d7a47b90989ecbea63759cee4b71c74375fd64417a76287e0a65e4e2b",
+      "response_path": "releases/d3d0d8c3-df63-414b-8a38-76f6187358ac.json",
+      "musicbrainz_title": "Stu Williamson",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "19e574a4-1b65-4c11-bdbd-f85c6329f2d2",
+      "media_count": 1,
+      "observed_track_count": 9,
+      "expected_track_count": 9
+    },
+    {
       "release_mbid": "d47304ce-5ba7-45d7-993d-763a2f5cfdd0",
       "album_title": "Chattin With Chet",
       "artist": "",
@@ -35937,6 +36537,36 @@
       "media_count": 1,
       "observed_track_count": 5,
       "expected_track_count": 5
+    },
+    {
+      "release_mbid": "db30a1d8-5e61-41b8-b0c4-5136a4486ac4",
+      "album_title": "The Big Shorty Rogers Express",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/db30a1d8-5e61-41b8-b0c4-5136a4486ac4",
+      "discovery": {
+        "release_group_mbid": "715a7a5e-250e-4ca2-ad90-494b76d480ea",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "3e6174d72b5684df1b8fbcfa1eba4353cbc6a3e43c71f75ef9e2bd02ed77c55b",
+      "response_path": "releases/db30a1d8-5e61-41b8-b0c4-5136a4486ac4.json",
+      "musicbrainz_title": "The Big Shorty Rogers Express",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "715a7a5e-250e-4ca2-ad90-494b76d480ea",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
     },
     {
       "release_mbid": "db9ed34b-b10c-489a-9903-4871ba6f7473",
@@ -37732,7 +38362,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "56495fadaa387a291a98d41ab459cc5d588a4112a2a931c1fb3b2a9a025a8248",
       "response_path": "releases/e64ed0af-3da8-4c27-9974-750a5c07a193.json",
       "musicbrainz_title": "Candlelight and Wine",
@@ -37773,6 +38403,36 @@
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
+    },
+    {
+      "release_mbid": "e6ec582f-77a3-4337-891c-3c3bb5ae67ab",
+      "album_title": "Bobby Scott and 2 Horns",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/e6ec582f-77a3-4337-891c-3c3bb5ae67ab",
+      "discovery": {
+        "release_group_mbid": "e12da269-6a97-4c3b-822e-954c47b4e06f",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "836b9671a396b11ad9eef35cca3f37ccc5e20d2c44cfcbb80465a1d7d4f1d4dc",
+      "response_path": "releases/e6ec582f-77a3-4337-891c-3c3bb5ae67ab.json",
+      "musicbrainz_title": "Bobby Scott and 2 Horns",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "e12da269-6a97-4c3b-822e-954c47b4e06f",
+      "media_count": 1,
+      "observed_track_count": 8,
+      "expected_track_count": 8
     },
     {
       "release_mbid": "e711da2c-8323-4472-8078-75e7cc640972",
@@ -39383,7 +40043,7 @@
         "discovered_at": "2026-12-26T03:06:42.558193+00:00",
         "candidate_status": "unreviewed"
       },
-      "fetch_state": "fetched",
+      "fetch_state": "reused",
       "response_sha256": "a3a7e414b5ff487ea20d1be532704f6e8559c0ea42949a38de3dd65fd3d1c3ac",
       "response_path": "releases/f247c510-83e7-4851-8ec1-8664a97fd605.json",
       "musicbrainz_title": "Miles Davis and Milt Jackson Quintet/Sextet",
@@ -40810,6 +41470,36 @@
       "expected_track_count": 8
     },
     {
+      "release_mbid": "fa4e4586-a046-417e-b73b-8570110f5583",
+      "album_title": "Love Story",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/fa4e4586-a046-417e-b73b-8570110f5583",
+      "discovery": {
+        "release_group_mbid": "6504228d-986c-4f5a-84cc-68840b1d8eb6",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "a571540d3ede3d5d467c8a3ca5529ac41195e249a924f0eee6f395f43b40b3b2",
+      "response_path": "releases/fa4e4586-a046-417e-b73b-8570110f5583.json",
+      "musicbrainz_title": "Love Story",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "6504228d-986c-4f5a-84cc-68840b1d8eb6",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
       "release_mbid": "fb099166-4ccc-44d6-b31c-248999072502",
       "album_title": "The Hawk Returns",
       "artist": "",
@@ -40835,6 +41525,36 @@
       "musicbrainz_status": "Official",
       "musicbrainz_country": "US",
       "release_group_mbid": "10a3c151-900b-3862-a181-25f0c2c84cb9",
+      "media_count": 1,
+      "observed_track_count": 12,
+      "expected_track_count": 12
+    },
+    {
+      "release_mbid": "fb580c20-a599-4017-af02-4abf4a05a3ee",
+      "album_title": "The West Coast Sound, Volume 1",
+      "artist": "",
+      "seed_release_year": "1956",
+      "source_batches": [
+        "automated-musicbrainz-discovery"
+      ],
+      "seed_track_titles": [],
+      "original_release_assertion": null,
+      "original_release_note": "Automated MusicBrainz jazz-tag discovery candidate; original pressing not verified.",
+      "source_page": "https://musicbrainz.org/release/fb580c20-a599-4017-af02-4abf4a05a3ee",
+      "discovery": {
+        "release_group_mbid": "89385c29-684e-31fd-9ae9-c0c769700b76",
+        "discovery_query": "tag:jazz AND primarytype:album AND firstreleasedate:1956",
+        "discovered_at": "2026-12-26T03:13:48.312465+00:00",
+        "candidate_status": "unreviewed"
+      },
+      "fetch_state": "fetched",
+      "response_sha256": "b4e2bce078b3b75c5c8817b8f3b482e8ebe74701d14ee78f7a8385f8f05aac31",
+      "response_path": "releases/fb580c20-a599-4017-af02-4abf4a05a3ee.json",
+      "musicbrainz_title": "The West Coast Sound, Volume 1",
+      "musicbrainz_date": "1956",
+      "musicbrainz_status": "Official",
+      "musicbrainz_country": "US",
+      "release_group_mbid": "89385c29-684e-31fd-9ae9-c0c769700b76",
       "media_count": 1,
       "observed_track_count": 12,
       "expected_track_count": 12
