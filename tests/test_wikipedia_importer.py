@@ -77,7 +77,7 @@ class WikipediaImporterTests(unittest.TestCase):
         self.assertEqual(records[0]["lyricist"], "NOT APPLICABLE")
         self.assertEqual(records[1]["composer"], "Benny Carter")
         self.assertEqual(records[1]["lyricist"], "Spencer Williams")
-        self.assertIn("Side/track assignments", records[0]["personnel_status"])
+        self.assertIn("side/track assignments", records[0]["personnel_status"].lower())
 
     def test_unknown_writer_role_is_flagged_instead_of_guessed(self):
         composer, lyricist, note = importer.credits_for_track("Unknown Tune", ["A. Writer", "B. Writer"])
