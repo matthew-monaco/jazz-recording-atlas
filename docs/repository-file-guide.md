@@ -30,7 +30,7 @@ This is the file-by-file map of the tracked repository. It is intended as the fi
 | `docs/metadata-field-hierarchy.md` | Field-by-field metadata source priorities and gap-filling strategy. |
 | `docs/metadata-source-hierarchy.md` | Detailed policy for choosing sources per metadata field and distinguishing integrated sources from planned research leads. |
 | `docs/related-discography-projects-and-identity-strategy.md` | Survey of related discography projects and implications for identity resolution and cross-catalog linking. |
-| `docs/repository-file-guide.md` | This file: tracked-file inventory and maintenance map. |
+| `docs/repository-file-guide.md` | This file: tracked-file inventory and maintenance map. |\n| `docs/research/catalog-refresh-history.md` | Structured timeline, historical workflow outcomes, scope-aware metrics ledger, evidence links, and unresolved questions for the catalog refresh/rebuild. |\n| `docs/research/conversation-capture-2026-12-26.md` | Preservation copy of the key findings from the 2026-12-26 ChatGPT investigation; secondary evidence only, with links to primary GitHub records. |
 | `docs/sources-and-licensing.md` | Source inventory, licensing/redistribution boundaries, provenance requirements, and safe import order. |
 | `docs/specialist-discography-ingestion.md` | Design and safety rules for specialist session-discography ingestion and candidate matching. |
 | `docs/wikipedia-album-evidence-ingestion.md` | Policy and implementation notes for extracting Wikipedia album/track evidence without treating citations as verified session facts. |
