@@ -116,11 +116,10 @@ compilation, expanded-edition, and programme differences remain for review.
 ## Execution guardrails
 
 - The workflow is manual-only and only runs when dispatched from `main`.
-- It targets a Windows self-hosted runner carrying the explicit
-  `atlas-dumps` label.
-- Register this runner with the `atlas-dumps` label only; do not add the
-  existing `musicbrainz-shadow` label, which would make a separate,
-  broader MusicBrainz shadow workflow eligible to run on the same machine.
+- It targets the existing Linux x64 self-hosted runner carrying the
+  `musicbrainz-shadow` label. The source files are accessed through `/mnt/e`.
+- The same existing Linux runner is used for both workflows. Its workspace
+  must be outside `/mnt/e`.
 - These path allow-lists constrain this workflow's own file operations; they
   are not an operating-system sandbox. Before registering the runner, its
   Windows service account and filesystem permissions must be reviewed so the
@@ -139,6 +138,5 @@ compilation, expanded-edition, and programme differences remain for review.
   recording identities. Its output is source-preserving staging data for
   subsequent ingestion and reconciliation.
 
-The workflow is integrated into `main`. It cannot run until the official
-GitHub self-hosted runner is installed and registered with the `atlas-dumps`
-label. No runner has been installed or registered by this change.
+The workflow is ready on this PR branch. It cannot run until the existing
+GitHub self-hosted runner is online and the change is merged to `main`.
