@@ -7,8 +7,9 @@ from pathlib import Path
 
 from scripts.ingest_discogs import (
     credit_applies_to_position, import_releases, instrument_names,
-    iter_staged_discogs_releases, match_recording, normalize_name, resolve_person,
+    iter_staged_discogs_releases, normalize_name, resolve_person,
 )
+from scripts.recording_matcher import match_recording
 
 
 class DiscogsMatchingTests(unittest.TestCase):
@@ -28,25 +29,29 @@ class DiscogsMatchingTests(unittest.TestCase):
         self.assertFalse(credit_applies_to_position(credit, "B1", positions))
         self.assertFalse(credit_applies_to_position({"tracks": ""}, "A1", positions))
 
-    def test_match_requires_exact_title_duration_and_artist(self):
+    def test_fuzzy_title_match_uses_artist_and_soft_duration(self):
         index = {
-            "so what": [{
-                "id": "r1", "duration_ms": 562000,
-                "artist_names": {"miles davis"},
-            }]
+            "so": [{"id":"r1","title":"So What","duration_ms":562000,"artist_names":{"miles davis"}}],
+            "what": [{"id":"r1","title":"So What","duration_ms":562000,"artist_names":{"miles davis"}}],
         }
-        track = {
-            "title": "So What", "duration_ms": 564000,
-            "artists": [{"name": "Miles Davis"}],
-        }
+        track = {"title":"So-Whatt","duration_ms":570000,"artists":[{"name":"Miles Davis"}]}
         self.assertEqual(match_recording(track, [], index), "r1")
-        track["duration_ms"] = 566000
+        track["duration_ms"] = None
+        self.assertEqual(match_recording(track, [], index), "r1")
+        track["artists"] = [{"name":"John Coltrane"}]
         self.assertIsNone(match_recording(track, [], index))
-        track["duration_ms"] = 562000
-        track["artists"] = [{"name": "John Coltrane"}]
+
+    def test_explicit_alternate_takes_never_match_each_other(self):
+        candidate = {"id":"take1","title":"All Blues (Take 1)","duration_ms":600000,"artist_names":{"miles davis"}}
+        index = {"all":[candidate],"blues":[candidate]}
+        track = {"title":"All Blues (Take 2)","duration_ms":600000,"artists":[{"name":"Miles Davis"}]}
         self.assertIsNone(match_recording(track, [], index))
-        track["artists"] = []
-        self.assertIsNone(match_recording(track, [{"name": "Miles Davis"}], index))
+
+    def test_take_marker_omission_is_not_automatic_merge(self):
+        candidate = {"id":"take1","title":"All Blues (Take 1)","duration_ms":600000,"artist_names":{"miles davis"}}
+        index = {"all":[candidate],"blues":[candidate]}
+        track = {"title":"All Blues","duration_ms":600000,"artists":[{"name":"Miles Davis"}]}
+        self.assertIsNone(match_recording(track, [], index))
 
     def test_ambiguous_recording_matches_are_skipped(self):
         index = {"so what": [
