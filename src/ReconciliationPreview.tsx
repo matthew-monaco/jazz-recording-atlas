@@ -24,8 +24,8 @@ type Pair = {
   confidence: string;
   mergeEligible: boolean;
   durationDifferenceSeconds: number | null;
-  titleSimilarity?: number;
-  artistSimilarity?: number;
+  titleSimilarity?: number | null;
+  artistSimilarity?: number | null;
   sharedArtists: string[];
   evidence: string[];
   sharedReleaseCount: number;
