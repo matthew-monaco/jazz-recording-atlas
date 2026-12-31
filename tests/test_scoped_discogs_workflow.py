@@ -35,6 +35,10 @@ class ScopedDiscogsWorkflowTests(unittest.TestCase):
         self.assertIn("$env:RUNNER_WORKSPACE", workflow)
         self.assertIn("Runner workspace must not be inside the source dump folder.", workflow)
         self.assertIn("Derived output must not be inside the source dump folder.", workflow)
+        self.assertLess(
+            workflow.index("Verify runner workspace and derived output are outside source folder"),
+            workflow.index("Check out trusted main branch"),
+        )
 
 
 if __name__ == "__main__":
