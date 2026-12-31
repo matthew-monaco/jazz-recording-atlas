@@ -143,6 +143,34 @@ def title_similarity(left: str, right: str) -> float:
     return max(token_score, SequenceMatcher(None, a, b).ratio())
 
 
+def shared_release_track_positions(left: dict, right: dict) -> list[dict]:
+    """Find independent appearances where both IDs claim the same release track."""
+    def positions(record: dict) -> dict[tuple[str, str], dict]:
+        result = {}
+        for appearance in record.get("releaseAppearances", []):
+            release_id = appearance.get("releaseId")
+            track_position = appearance.get("position")
+            if track_position is None:
+                disc = appearance.get("discNumber", 1)
+                track = appearance.get("trackNumber")
+                track_position = f"{disc}:{track}" if track is not None else None
+            if release_id and track_position is not None:
+                key_value = (str(release_id), str(track_position))
+                result[key_value] = appearance
+        return result
+
+    a, b = positions(left), positions(right)
+    shared = []
+    for release_id, position in sorted(set(a) & set(b)):
+        shared.append({
+            "releaseId": release_id,
+            "position": position,
+            "leftTrackTitle": a[(release_id, position)].get("trackTitle"),
+            "rightTrackTitle": b[(release_id, position)].get("trackTitle"),
+        })
+    return shared
+
+
 def fuzzy_candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[dict]:
     """Find jazz-aware review candidates; qualifiers/date disagreements stay visible."""
     valid = [r for r in records if r.get("id") and r.get("title")]
@@ -166,14 +194,16 @@ def fuzzy_candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> l
                 ids = tuple(sorted((left["id"], right["id"])))
                 if ids in pairs:
                     continue
+                shared_positions = shared_release_track_positions(left, right)
                 ld, rd = left.get("durationSeconds"), right.get("durationSeconds")
-                if not (isinstance(ld, (int, float)) and isinstance(rd, (int, float))):
+                has_durations = isinstance(ld, (int, float)) and isinstance(rd, (int, float))
+                if not has_durations and not shared_positions:
                     continue
                 left_match = {
                     "id": left["id"], "title": left["title"],
                     "disambiguation": left.get("disambiguation"),
                     "notes": left.get("notes"),
-                    "duration_ms": int(ld * 1000),
+                    "duration_ms": int(ld * 1000) if has_durations else None,
                     "recording_date": left.get("recordingDate"),
                     "artists": [a.get("name", "") for a in left.get("artistCredits", [])],
                 }
@@ -181,7 +211,7 @@ def fuzzy_candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> l
                     "id": right["id"], "title": right["title"],
                     "disambiguation": right.get("disambiguation"),
                     "notes": right.get("notes"),
-                    "duration_ms": int(rd * 1000),
+                    "duration_ms": int(rd * 1000) if has_durations else None,
                     "recording_date": right.get("recordingDate"),
                     "artists": [a.get("name", "") for a in right.get("artistCredits", [])],
                 }
@@ -190,7 +220,10 @@ def fuzzy_candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> l
                     duration_tolerance_ms=duration_tolerance * 1000,
                     duration_variant_tolerance_ms=duration_tolerance * 1000,
                 )
-                if result["classification"] not in {"high_confidence_candidate", "review_candidate"}:
+                allowed_classes = {"high_confidence_candidate", "review_candidate"}
+                if shared_positions:
+                    allowed_classes.add("review_candidate_missing_duration")
+                if result["classification"] not in allowed_classes:
                     continue
                 evidence = []
                 if "fuzzy_title" in result["evidence"]:
@@ -201,6 +234,8 @@ def fuzzy_candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> l
                     evidence.append("artist_name_similarity")
                 if "duration_within_tolerance" in result["evidence"]:
                     evidence.append("close_duration")
+                if shared_positions:
+                    evidence.append("same_release_track_position")
                 evidence.extend(
                     item for item in result["evidence"]
                     if item not in {
@@ -216,7 +251,11 @@ def fuzzy_candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> l
                     "bestArtistNameMatch": best_artist_match(left, right),
                     "titleSimilarity": result["titleSimilarity"],
                     "artistSimilarity": result["artistSimilarity"],
-                    "durationDifferenceSeconds": round(result["durationDifferenceMs"] / 1000, 3),
+                    "durationDifferenceSeconds": (
+                        round(result["durationDifferenceMs"] / 1000, 3)
+                        if result["durationDifferenceMs"] is not None else None
+                    ),
+                    "sharedReleaseTrackPositions": shared_positions,
                     "evidence": list(dict.fromkeys(evidence)),
                     "classification": "fuzzy_review_candidate",
                     "matchClassification": result["classification"],
