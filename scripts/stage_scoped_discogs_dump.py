@@ -3,7 +3,7 @@
 
 Only the allow-listed releases XML.GZ file is opened. Jazz master IDs come from
 the already-staged derived JSONL; the artists and labels dumps remain untouched.
-Derived JSONL and its summary are written to a separate, fixed output directory.
+Derived JSONL and its summary are written inside the checked-out runner workspace, never on E:.
 """
 from __future__ import annotations
 
@@ -18,9 +18,10 @@ if str(ROOT) not in sys.path:
 
 from scripts.parse_discogs import iter_jazz_releases
 
-SOURCE_DIR = Path(r"E:\MusicBrainzShadow\discogs-dumps\2026-12-01")
+SOURCE_DIR = Path("/mnt/e/MusicBrainzShadow/discogs-dumps/2026-12-01")
 SOURCE_FILE = SOURCE_DIR / "discogs_20261201_releases.xml.gz"
-OUTPUT_DIR = Path(r"E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01")
+DERIVED_ROOT = ROOT / "artifacts"
+OUTPUT_DIR = DERIVED_ROOT / "discogs-2026-12-01"
 OUTPUT_FILE = OUTPUT_DIR / "jazz-releases.jsonl"
 MASTER_JSONL = OUTPUT_DIR / "jazz-masters.jsonl"
 SUMMARY_FILE = OUTPUT_DIR / "stage-summary.json"
@@ -38,6 +39,9 @@ def validate_paths(source: Path, output: Path) -> None:
     source_dir = SOURCE_DIR.resolve(strict=False)
     if output == source_dir or source_dir in output.parents or output in source_dir.parents:
         raise ValueError("Derived output must be separate from the source dump directory")
+    derived_root = DERIVED_ROOT.resolve(strict=False)
+    if output != derived_root and derived_root not in output.parents:
+        raise ValueError(f"Derived output must stay inside the runner workspace: {output}")
     if output == source or output == source.with_suffix(""):
         raise ValueError("Derived output must not overwrite the source dump")
 
@@ -46,6 +50,9 @@ def stage(source: Path = SOURCE_FILE, output: Path = OUTPUT_FILE) -> dict:
     validate_paths(source, output)
     master_jsonl = MASTER_JSONL.resolve(strict=True)
     source_dir = SOURCE_DIR.resolve(strict=False)
+    derived_root = DERIVED_ROOT.resolve(strict=False)
+    if master_jsonl != derived_root and derived_root not in master_jsonl.parents:
+        raise ValueError("Jazz Masters staging input must be inside the runner workspace artifacts")
     if source_dir in master_jsonl.parents:
         raise ValueError("Jazz Masters staging input must be outside the source dump directory")
     master_ids = set()

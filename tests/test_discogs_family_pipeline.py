@@ -58,13 +58,13 @@ class DiscogsFamilyPipelineTests(unittest.TestCase):
 
             with patch.multiple(
                 pipeline,
+                DERIVED_ROOT=derived,
                 DERIVED_DIR=discogs_stage,
                 DATABASE=database,
                 FAMILY_REPORT=report_path,
                 SUMMARY=summary_path,
                 RELEASE_JSONL=release_jsonl,
                 MASTER_JSONL=master_jsonl,
-                DUMP_CONTAINER=dump_container,
             ):
                 summary = pipeline.run()
 
@@ -87,11 +87,12 @@ class DiscogsFamilyPipelineTests(unittest.TestCase):
             self.assertTrue(summary_path.is_file())
             self.assertTrue(database.is_file())
 
-    def test_refuses_staged_jsonl_inside_dump_container(self):
+    def test_refuses_staged_jsonl_outside_runner_workspace(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            dump_container = root / "discogs-dumps"
-            source = dump_container / "2026-12-01"
+            derived_root = root / "derived"
+            derived_root.mkdir()
+            source = root / "outside-workspace"
             source.mkdir(parents=True)
             release_jsonl = source / "jazz-releases.jsonl"
             master_jsonl = source / "jazz-masters.jsonl"
@@ -99,14 +100,14 @@ class DiscogsFamilyPipelineTests(unittest.TestCase):
             master_jsonl.write_text("", encoding="utf-8")
             with patch.multiple(
                 pipeline,
-                DATABASE=root / "derived" / "atlas.sqlite3",
-                FAMILY_REPORT=root / "derived" / "family.json",
-                SUMMARY=root / "derived" / "summary.json",
+                DERIVED_ROOT=derived_root,
+                DATABASE=derived_root / "atlas.sqlite3",
+                FAMILY_REPORT=derived_root / "family.json",
+                SUMMARY=derived_root / "summary.json",
                 RELEASE_JSONL=release_jsonl,
                 MASTER_JSONL=master_jsonl,
-                DUMP_CONTAINER=dump_container,
             ):
-                with self.assertRaisesRegex(ValueError, "outside the source dump container"):
+                with self.assertRaisesRegex(ValueError, "inside the runner workspace"):
                     pipeline.validate_paths()
 
 

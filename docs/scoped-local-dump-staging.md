@@ -29,19 +29,29 @@ directory, or inspect any other path on E:.
 
 ## Derived output
 
-All staged data and summaries are written separately:
+All staged data, the derived database, and summaries are written inside the checked-out repository's `artifacts/` directory on the runner workspace. The workflow refuses to run if that workspace is on E:, so it does not create or inspect any other E: path. These outputs are uploaded to GitHub as a time-limited Actions artifact:
 
-- `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\jazz-releases.jsonl`
-- `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\stage-summary.json`
-- `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\jazz-masters.jsonl`
-- `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\masters-stage-summary.json`
-- `E:\MusicBrainzShadow\atlas-derived\atlas.sqlite3`
-- `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\master-family-candidates.json`
-- `E:\MusicBrainzShadow\atlas-derived\family-pipeline-summary.json`
+- `artifacts\discogs-2026-12-01\jazz-releases.jsonl`
+- `artifacts\discogs-2026-12-01\stage-summary.json`
+- `artifacts\discogs-2026-12-01\jazz-masters.jsonl`
+- `artifacts\discogs-2026-12-01\masters-stage-summary.json`
+- `artifacts\atlas.sqlite3`
+- `artifacts\discogs-2026-12-01\master-family-candidates.json`
+- `artifacts\discogs-2026-12-01\family-pipeline-summary.json`
 
 Both source archives are opened read-only. Temporary and final output files are
-created only in the derived-data directory. No source file is renamed, moved,
+created only in the runner workspace; the source dump folder is never used for output. No source file is renamed, moved,
 truncated, or deleted. A failed parse removes only the temporary derived output.
+
+## MusicBrainz archive completion check
+
+The previously observed MusicBrainz release archive is:
+
+`E:\\MusicBrainzShadow\\runner-work\\jazz-recording-atlas\\_musicbrainz_shadow\\data\\raw\\musicbrainz\\archives\\release.tar.xz.partial`
+
+Its last recorded size was 23,818,877,904 bytes, but the `.partial` suffix means its completion was not established. The new manual-only workflow `Verify approved MusicBrainz release archive` checks only this exact file. It streams the XZ data to completion, verifies the XZ end marker/checksums and the first tar header, and confirms the file size and modification time did not change during the check. It does not extract files or write anything to E:.
+
+A successful result confirms that the file is a complete, readable XZ-compressed tar archive even if the filename still ends in `.partial`. A failed result leaves the file untouched and reports that completion is unconfirmed. The workflow uses the same dedicated `atlas-dumps` runner and is manual-only; it cannot run until that runner is registered. It does not search `E:\\MusicBrainzDumps` or any other folder.
 
 ## Reusing the staged data
 
@@ -51,9 +61,9 @@ build:
 
 ```powershell
 python scripts/ingest_discogs.py `
-  --input 'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\jazz-releases.jsonl' `
+  --input 'artifacts\discogs-2026-12-01\jazz-releases.jsonl' `
   --input-format jsonl `
-  --db 'E:\MusicBrainzShadow\atlas-derived\atlas.sqlite3'
+  --db 'artifacts\atlas.sqlite3'
 ```
 
 Run this only after the MusicBrainz database has been built in that separate
@@ -65,9 +75,9 @@ The Masters JSONL is imported independently:
 
 ```powershell
 python scripts/ingest_discogs_masters.py `
-  --input 'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\jazz-masters.jsonl' `
+  --input 'artifacts\discogs-2026-12-01\jazz-masters.jsonl' `
   --snapshot-label 2026-12-01 `
-  --db 'E:\MusicBrainzShadow\atlas-derived\atlas.sqlite3'
+  --db 'artifacts\atlas.sqlite3'
 ```
 
 Master records are stored as source records with their own source locator and
@@ -93,8 +103,8 @@ After both JSONL imports, build a read-only family-candidate report:
 
 ```powershell
 python scripts/audit_discogs_master_families.py `
-  --db 'E:\MusicBrainzShadow\atlas-derived\atlas.sqlite3' `
-  --output 'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\master-family-candidates.json'
+  --db 'artifacts\atlas.sqlite3' `
+  --output 'artifacts\discogs-2026-12-01\master-family-candidates.json'
 ```
 
 The report compares release dates and tracklists across releases sharing a
@@ -106,30 +116,27 @@ compilation, expanded-edition, and programme differences remain for review.
 ## Execution guardrails
 
 - The workflow is manual-only and only runs when dispatched from `main`.
-- It targets a Windows self-hosted runner carrying the explicit
-  `atlas-dumps` label.
-- Register this runner with the `atlas-dumps` label only; do not add the
-  existing `musicbrainz-shadow` label, which would make a separate,
-  broader MusicBrainz shadow workflow eligible to run on the same machine.
+- It targets the existing Linux x64 self-hosted runner carrying the
+  `musicbrainz-shadow` label. The source files are accessed through `/mnt/e`.
+- The same existing Linux runner is used for both workflows. Its workspace
+  must be outside `/mnt/e`.
 - These path allow-lists constrain this workflow's own file operations; they
   are not an operating-system sandbox. Before registering the runner, its
   Windows service account and filesystem permissions must be reviewed so the
   runner cannot read unrelated personal files. Do not run it under the normal
   everyday account if that account has broad access to E:.
-- Before checkout, it verifies that both the runner workspace and derived
-  output directory are outside the entire `discogs-dumps` container. This
-  prevents checkout or generated files from landing beside the source archives.
+- Before checkout, it verifies that the runner workspace is not on E: and is
+  outside the approved dump folder. All derived files live under the checkout's
+  `artifacts/` directory and are uploaded as a GitHub Actions artifact.
 - It checks out trusted `main`, not pull-request code, and does not persist the
   checkout token in Git configuration.
-- Both staging scripts hard-code one approved file each and a separate output
-  directory. They fail closed if the source path differs or the output overlaps
-  the source folder.
+- Both staging scripts hard-code one approved file each and write only to the
+  checked-out workspace's `artifacts/` directory. They fail closed if the source
+  path differs or the output overlaps the source folder.
 - The scripts do not need the MusicBrainz partial archive and do not touch it.
 - The workflow does not publish to the live website or change canonical
   recording identities. Its output is source-preserving staging data for
   subsequent ingestion and reconciliation.
 
-The workflow is prepared in the reconciliation pull request. It cannot run until
-that code is integrated into `main` and the user explicitly installs/registers
-the official GitHub runner with the `atlas-dumps` label. No runner has been
-installed or registered by this change.
+The workflow is ready on this PR branch. It cannot run until the existing
+GitHub self-hosted runner is online and the change is merged to `main`.

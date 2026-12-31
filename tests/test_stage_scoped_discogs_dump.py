@@ -37,6 +37,7 @@ class ScopedDiscogsStageTests(unittest.TestCase):
                 stage,
                 SOURCE_DIR=source_dir,
                 SOURCE_FILE=source,
+                DERIVED_ROOT=output.parent.parent,
                 OUTPUT_DIR=output.parent,
                 OUTPUT_FILE=output,
                 MASTER_JSONL=master_jsonl,

@@ -15,13 +15,13 @@ from scripts.audit_discogs_master_families import build_report
 from scripts.ingest_discogs import import_releases, iter_staged_discogs_releases
 from scripts.ingest_discogs_masters import import_master_records, iter_master_jsonl
 
-DERIVED_DIR = Path(r"E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01")
-DATABASE = Path(r"E:\MusicBrainzShadow\atlas-derived\atlas.sqlite3")
+DERIVED_ROOT = ROOT / "artifacts"
+DERIVED_DIR = DERIVED_ROOT / "discogs-2026-12-01"
+DATABASE = DERIVED_ROOT / "atlas.sqlite3"
 FAMILY_REPORT = DERIVED_DIR / "master-family-candidates.json"
 SUMMARY = DERIVED_DIR / "family-pipeline-summary.json"
 RELEASE_JSONL = DERIVED_DIR / "jazz-releases.jsonl"
 MASTER_JSONL = DERIVED_DIR / "jazz-masters.jsonl"
-DUMP_CONTAINER = Path(r"E:\MusicBrainzShadow\discogs-dumps")
 
 
 def _atomic_json(path: Path, value: dict) -> None:
@@ -32,17 +32,14 @@ def _atomic_json(path: Path, value: dict) -> None:
 
 
 def validate_paths() -> None:
-    dump_container = DUMP_CONTAINER.resolve(strict=False)
-    for path in (DATABASE, FAMILY_REPORT, SUMMARY):
+    derived_root = DERIVED_ROOT.resolve(strict=False)
+    for path in (DATABASE, FAMILY_REPORT, SUMMARY, RELEASE_JSONL, MASTER_JSONL):
         resolved = path.resolve(strict=False)
-        if resolved == dump_container or dump_container in resolved.parents:
-            raise ValueError(f"Derived output must not be written inside the source dump container: {resolved}")
+        if resolved != derived_root and derived_root not in resolved.parents:
+            raise ValueError(f"All generated and staged files must remain inside the runner workspace: {resolved}")
     for path in (RELEASE_JSONL, MASTER_JSONL):
         if not path.is_file():
             raise FileNotFoundError(f"Required staged input is missing: {path}")
-        resolved = path.resolve(strict=True)
-        if dump_container in resolved.parents:
-            raise ValueError(f"Staged JSONL must be outside the source dump container: {resolved}")
 
 
 def run() -> dict:
@@ -71,6 +68,7 @@ def run() -> dict:
             "status": "completed",
             "source_dump_access": "none; this stage consumes only the two staged JSONL files",
             "database": str(DATABASE),
+            "derived_output_root": str(DERIVED_ROOT),
             "database_is_derived": True,
             "releases_scanned": releases_scanned,
             "recording_matches": recordings_matched,
