@@ -34,11 +34,12 @@ class ScopedDiscogsWorkflowTests(unittest.TestCase):
         self.assertIn("No directory listing or recursive search will be performed.", workflow)
         self.assertIn("python scripts/run_discogs_family_pipeline.py", workflow)
         self.assertIn("$env:RUNNER_WORKSPACE", workflow)
-        self.assertIn("Runner workspace must not be inside the Discogs dump container.", workflow)
-        self.assertIn("Derived output must not be inside the Discogs dump container.", workflow)
-        self.assertIn("Runner workspace and derived output must be separate directories.", workflow)
+        self.assertIn("Runner workspace must be on a drive other than E:.", workflow)
+        self.assertIn("E: access is limited to the approved Discogs dump folder.", workflow)
+        self.assertIn("actions/upload-artifact@", workflow)
+        self.assertIn("discogs-jazz-family-review", workflow)
         self.assertLess(
-            workflow.index("Verify runner workspace and derived output are outside dump container"),
+            workflow.index("Verify runner workspace is not on E:"),
             workflow.index("Check out trusted main branch"),
         )
 
