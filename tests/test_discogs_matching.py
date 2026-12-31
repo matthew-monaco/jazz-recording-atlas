@@ -44,6 +44,8 @@ class DiscogsMatchingTests(unittest.TestCase):
         track["duration_ms"] = 562000
         track["artists"] = [{"name": "John Coltrane"}]
         self.assertIsNone(match_recording(track, [], index))
+        track["artists"] = []
+        self.assertIsNone(match_recording(track, [{"name": "Miles Davis"}], index))
 
     def test_ambiguous_recording_matches_are_skipped(self):
         index = {"so what": [
