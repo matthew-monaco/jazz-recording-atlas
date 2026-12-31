@@ -35,6 +35,9 @@ All staged data and summaries are written separately:
 - `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\stage-summary.json`
 - `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\jazz-masters.jsonl`
 - `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\masters-stage-summary.json`
+- `E:\MusicBrainzShadow\atlas-derived\atlas.sqlite3`
+- `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\master-family-candidates.json`
+- `E:\MusicBrainzShadow\atlas-derived\family-pipeline-summary.json`
 
 Both source archives are opened read-only. Temporary and final output files are
 created only in the derived-data directory. No source file is renamed, moved,
