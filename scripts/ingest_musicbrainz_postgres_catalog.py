@@ -92,12 +92,17 @@ def import_catalog(db, release_csv, track_csv, recording_csv):
         rid=stable_id("release",mbid)
         release_date,date_precision=precision(row.get("date"))
         title=str(row.get("title") or "Untitled release")
+        labels=json_value(row.get("labels_json"))
+        primary_label=next((item for item in labels if item.get("name")),{})
+        label_name=primary_label.get("name")
+        catalog_number=primary_label.get("catalog_number")
         db.execute("""INSERT OR IGNORE INTO release
-          (id,title,release_date,release_date_precision,country,musicbrainz_release_id)
-          VALUES(?,?,?,?,?,?)""",(rid,title,release_date,date_precision,row.get("country") or None,mbid))
+          (id,title,release_date,release_date_precision,country,label,catalog_number,musicbrainz_release_id)
+          VALUES(?,?,?,?,?,?,?,?)""",(rid,title,release_date,date_precision,row.get("country") or None,label_name,catalog_number,mbid))
         db.execute("""UPDATE release SET title=COALESCE(NULLIF(title,''),?),
           release_date=COALESCE(release_date,?),release_date_precision=CASE WHEN release_date IS NULL THEN ? ELSE release_date_precision END,
-          country=COALESCE(country,?) WHERE id=?""",(title,release_date,date_precision,row.get("country") or None,rid))
+          country=COALESCE(country,?),label=COALESCE(label,?),catalog_number=COALESCE(catalog_number,?) WHERE id=?""",
+          (title,release_date,date_precision,row.get("country") or None,label_name,catalog_number,rid))
         xid(db,"release",rid,"musicbrainz-release",mbid)
         db.execute("INSERT OR REPLACE INTO mb_release_stage VALUES(?,?,?,?,?)",
                    (mbid,rid,row.get("release_group_mbid") or None,row.get("release_group_title") or title,release_date))
@@ -107,7 +112,6 @@ def import_catalog(db, release_csv, track_csv, recording_csv):
               VALUES(?,?,?,?,?,1)""",
               (stable_id("mb-release-credit",mbid),rid,SOURCE_ID,row.get("release_artist_credit_id") or None,row["release_artist_credit"]))
         release_credits += import_release_credit(db,rid,json_value(row.get("release_artist_credits_json")))
-        labels=json_value(row.get("labels_json"))
         for label in labels:
             if not label.get("name"): continue
             db.execute("""INSERT OR IGNORE INTO release_label
