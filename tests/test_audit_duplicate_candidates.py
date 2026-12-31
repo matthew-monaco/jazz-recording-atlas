@@ -44,12 +44,15 @@ class DuplicateCandidateTests(unittest.TestCase):
         self.assertEqual(len(pairs), 1)
         self.assertEqual(pairs[0]["classification"], "fuzzy_review_candidate")
 
-    def test_fuzzy_candidates_still_reject_explicit_alternate_takes(self):
+    def test_fuzzy_candidates_hold_unpaired_take_marker_for_review(self):
         records = [
             self.record("a", "Blue Bossa", 300, "1963", artist="Kenny Dorham"),
             self.record("b", "Blue Bossa (Take 2)", 301, "1963", artist="Kenny Dorham"),
         ]
-        self.assertEqual(candidate_pairs(records), [])
+        pairs = candidate_pairs(records)
+        self.assertEqual(len(pairs), 1)
+        self.assertEqual(pairs[0]["classification"], "fuzzy_review_candidate")
+        self.assertIn("performance_qualifier_metadata_incomplete", pairs[0]["evidence"])
 
     def test_fuzzy_candidates_reject_initial_only_artist_credits(self):
         records = [
@@ -75,12 +78,15 @@ class DuplicateCandidateTests(unittest.TestCase):
         self.assertEqual(candidate_pairs(records), [])
 
 
-    def test_fuzzy_candidates_reject_mono_stereo_mix_variants(self):
+    def test_fuzzy_candidates_hold_mono_stereo_mix_variants_for_review(self):
         records = [
             self.record("a", "Blue Bossa (Mono)", 300, "1963", artist="Kenny Dorham"),
             self.record("b", "Blue Bossa (Stereo)", 301, "1963", artist="Kenny Dorham"),
         ]
-        self.assertEqual(candidate_pairs(records), [])
+        pairs = candidate_pairs(records)
+        self.assertEqual(len(pairs), 1)
+        self.assertEqual(pairs[0]["classification"], "fuzzy_review_candidate")
+        self.assertIn("mono_stereo_mix_difference", pairs[0]["evidence"])
 
     def test_fuzzy_candidates_reject_vocal_instrumental_variants(self):
         records = [
@@ -89,22 +95,28 @@ class DuplicateCandidateTests(unittest.TestCase):
         ]
         self.assertEqual(candidate_pairs(records), [])
 
-    def test_fuzzy_candidates_reject_original_and_remix_variants(self):
+    def test_fuzzy_candidates_hold_original_and_remix_variants_for_review(self):
         records = [
             self.record("a", "Song", 180, "1980", artist="Artist"),
             self.record("b", "Song (Radio Edit Remix)", 181, "1980", artist="Artist"),
         ]
-        self.assertEqual(candidate_pairs(records), [])
+        pairs = candidate_pairs(records)
+        self.assertEqual(len(pairs), 1)
+        self.assertEqual(pairs[0]["classification"], "fuzzy_review_candidate")
+        self.assertFalse(pairs[0]["mergeEligible"])
 
 
-    def test_fuzzy_candidates_reject_non_overlapping_recording_sessions(self):
+    def test_fuzzy_candidates_surface_non_overlapping_recording_dates_for_review(self):
         records = [
             self.record("a", "Zat You Santa Claus?", 169, "2003", artist="Louis Armstrong",
                         recordingDate={"value": "1958-05-01", "precision": "day"}),
             self.record("b", "Zat You Santa Clause", 170, "2003", artist="Louis Armstrng",
                         recordingDate={"value": "1958-06-14", "precision": "day"}),
         ]
-        self.assertEqual(candidate_pairs(records), [])
+        pairs = candidate_pairs(records)
+        self.assertEqual(len(pairs), 1)
+        self.assertTrue(pairs[0]["recordingDateConflict"])
+        self.assertFalse(pairs[0]["mergeEligible"])
 
     def test_fuzzy_candidates_allow_year_precision_within_same_year(self):
         records = [
@@ -115,14 +127,17 @@ class DuplicateCandidateTests(unittest.TestCase):
         ]
         self.assertEqual(len(candidate_pairs(records)), 1)
 
-    def test_exact_title_candidates_reject_non_overlapping_sessions(self):
+    def test_exact_title_candidates_surface_non_overlapping_sessions_for_review(self):
         records = [
             self.record("a", "Blue Bossa", 300, "1963", artist="Kenny Dorham",
                         recordingDate={"value": "1963-01-01", "precision": "day"}),
             self.record("b", "Blue Bossa", 301, "1963", artist="Kenny Dorham",
                         recordingDate={"value": "1964-01-01", "precision": "day"}),
         ]
-        self.assertEqual(candidate_pairs(records), [])
+        pairs = candidate_pairs(records)
+        self.assertEqual(len(pairs), 1)
+        self.assertEqual(pairs[0]["classification"], "review_candidate")
+        self.assertTrue(pairs[0]["recordingDateConflict"])
 
     def test_partial_recording_dates_are_compatible_at_supplied_precision(self):
         left = {"recordingDate": {"value": "1958", "precision": "year"}}
