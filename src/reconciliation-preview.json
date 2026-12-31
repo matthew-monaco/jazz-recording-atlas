@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "catalogGeneratedAt": "2026-12-24T05:59:51.155519+00:00",
+  "scope": {
+    "albums": 14,
+    "recordings": 146,
+    "source": "data/rebuild/published/catalog.json"
+  },
+  "candidatePairCount": 1,
+  "candidateRecordingCount": 2,
+  "automaticMergesPerformed": 0,
+  "policy": "Pairwise candidates only. Shared title, artist, duration, identifiers, or release appearances are evidence to inspect, not permission to merge. Alternate takes and explicit performance distinctions remain separate. Every proposed identity decision stays reversible.",
+  "limitations": "This preview uses the currently committed clean-rebuild catalogue only. It does not claim that the MusicBrainz or Discogs dumps on the external drive have been ingested.",
+  "pairs": [
+    {
+      "id": "8e8c1753-dea8-4f59-beb7-63392d0f9451::24c8db41-4747-41c2-9ae4-e90c9f28e167",
+      "title": "The Sidewinder",
+      "classification": "shared_release_appearance_candidate",
+      "confidence": "strong review candidate",
+      "mergeEligible": false,
+      "durationDifferenceSeconds": 3,
+      "titleSimilarity": 1,
+      "artistSimilarity": 1,
+      "sharedArtists": [
+        "lee morgan"
+      ],
+      "evidence": [
+        "normalized_title",
+        "shared_artist_credit",
+        "close_duration",
+        "same_release_ids",
+        "same_release_track_position"
+      ],
+      "sharedReleaseCount": 14,
+      "sameTrackPositionCount": 11,
+      "members": [
+        {
+          "id": "8e8c1753-dea8-4f59-beb7-63392d0f9451",
+          "title": "The Sidewinder",
+          "artist": "Lee Morgan",
+          "durationMs": 624000,
+          "recordingDate": "not found yet",
+          "earliestReleaseYear": "1968",
+          "artistCredits": [
+            "Lee Morgan"
+          ],
+          "releaseAppearanceCount": 30
+        },
+        {
+          "id": "24c8db41-4747-41c2-9ae4-e90c9f28e167",
+          "title": "The Sidewinder",
+          "artist": "Lee Morgan",
+          "durationMs": 621000,
+          "recordingDate": "not found yet",
+          "earliestReleaseYear": "1983",
+          "artistCredits": [
+            "Lee Morgan"
+          ],
+          "releaseAppearanceCount": 15
+        }
+      ],
+      "sharedAppearances": [
+        {
+          "releaseId": "4c52752f-b6df-4456-aac8-b63a15023390",
+          "title": "The Sidewinder",
+          "date": "1983"
+        },
+        {
+          "releaseId": "8c4a19db-a5a5-48a1-8533-1c65ff008a09",
+          "title": "The Sidewinder",
+          "date": "1984"
+        },
+        {
+          "releaseId": "f2e6c9fa-32ac-4981-add6-fd219e816a9a",
+          "title": "The Sidewinder",
+          "date": "1986-08-22"
+        },
+        {
+          "releaseId": "90abe30a-332c-4ddc-ba6c-6f54e1793080",
+          "title": "The Sidewinder",
+          "date": "1998-07-23"
+        },
+        {
+          "releaseId": "17aa1d82-17ae-402c-8679-c36a28e9c11f",
+          "title": "The Sidewinder",
+          "date": "1999"
+        },
+        {
+          "releaseId": "4d1c4613-4d68-45d0-b8a0-d99fc9eacbf5",
+          "title": "The Sidewinder",
+          "date": "2008"
+        },
+        {
+          "releaseId": "8c97de6d-97a8-4262-9132-25d47d015504",
+          "title": "The Sidewinder",
+          "date": "2009"
+        },
+        {
+          "releaseId": "e0032a9f-06ba-43cc-ac37-56a0fe87cdff",
+          "title": "The Sidewinder",
+          "date": "2010"
+        },
+        {
+          "releaseId": "0043e609-7a46-49d0-a697-39fb90612885",
+          "title": "The Sidewinder",
+          "date": "2012"
+        },
+        {
+          "releaseId": "d38cf4d5-df56-4a6d-ac33-4e8cf85c17e2",
+          "title": "The Sidewinder",
+          "date": "2013-04-07"
+        },
+        {
+          "releaseId": "b755bfbf-d7c0-49df-a534-ef45a79b4560",
+          "title": "The Sidewinder",
+          "date": "2014-09-26"
+        },
+        {
+          "releaseId": "0c41b95e-3210-428d-89ba-7b5ba5e475c7",
+          "title": "The Sidewinder",
+          "date": "2016-09-28"
+        },
+        {
+          "releaseId": "f29dbc01-fbe9-422b-af56-609b55bcddb5",
+          "title": "The Sidewinder",
+          "date": "2020-05"
+        },
+        {
+          "releaseId": "0e0933eb-306b-41a6-b356-2811aded29f0",
+          "title": "The Sidewinder",
+          "date": "2023-03"
+        }
+      ]
+    }
+  ]
+}
