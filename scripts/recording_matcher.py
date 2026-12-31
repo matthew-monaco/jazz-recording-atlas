@@ -56,7 +56,10 @@ def score_candidate(track, candidate, release_artists=None):
     target_take, target_alt = take_identity(target_title)
     if source_take and target_take and source_take != target_take: return None
     if bool(source_take) != bool(target_take): return None
+    if source_alt != target_alt: return None
+    if source_alt and not (source_take and target_take and source_take == target_take): return None
     if version_conflict(source_title, target_title): return None
+    if bool(LIVE_RE.search(source_title)) != bool(LIVE_RE.search(target_title)): return None
     title_score = title_similarity(source_title, target_title)
     if title_score < .86: return None
     track_names = {normalize(x.get("anv") or x.get("name")) for x in (track.get("artists") or []) if isinstance(x,dict)}
