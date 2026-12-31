@@ -1,6 +1,5 @@
 name: Stage approved Discogs dumps
 
-# Manual-only; runs from trusted main on the user-managed Windows runner.
 on:
   workflow_dispatch:
 
@@ -14,22 +13,16 @@ concurrency:
 jobs:
   stage-approved-discogs-files:
     if: github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, Windows, X64, atlas-dumps]
+    runs-on: [self-hosted, Linux, X64, musicbrainz-shadow]
     timeout-minutes: 720
     steps:
-      - name: Verify runner workspace is not on E:
-        shell: pwsh
+      - name: Verify runner workspace is outside the E: data mount
+        shell: bash
         run: |
-          $sourceContainer = [System.IO.Path]::GetFullPath('E:\MusicBrainzShadow\discogs-dumps')
-          $sourcePrefix = $sourceContainer.TrimEnd('\') + '\'
-          $runnerWorkspace = [System.IO.Path]::GetFullPath($env:RUNNER_WORKSPACE)
-          $workspaceDrive = [System.IO.Path]::GetPathRoot($runnerWorkspace)
-          if ($workspaceDrive -ieq 'E:\') {
-            throw 'Runner workspace must be on a drive other than E:. E: access is limited to the approved Discogs dump folder.'
-          }
-          if ($runnerWorkspace.StartsWith($sourcePrefix, [System.StringComparison]::OrdinalIgnoreCase) -or $runnerWorkspace -eq $sourceContainer) {
-            throw 'Runner workspace must not be inside the approved Discogs dump folder.'
-          }
+          workspace="$(realpath -m "$RUNNER_WORKSPACE")"
+          case "$workspace/" in
+            /mnt/e/*) echo "Runner workspace must not be on the E: data drive." >&2; exit 1 ;;
+          esac
 
       - name: Check out trusted main branch
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -38,51 +31,41 @@ jobs:
           persist-credentials: false
 
       - name: Confirm the two explicitly approved inputs exist
-        shell: pwsh
+        shell: bash
         run: |
-          $approved = @(
-            'E:\MusicBrainzShadow\discogs-dumps\2026-12-01\discogs_20261201_releases.xml.gz',
-            'E:\MusicBrainzShadow\discogs-dumps\2026-12-01\discogs_20261201_masters.xml.gz'
-          )
-          foreach ($source in $approved) {
-            if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
-              throw "An explicitly allow-listed Discogs dump was not found: $source"
-            }
-            if ($source.EndsWith('.partial')) {
-              throw 'Partial files are never accepted as source inputs.'
-            }
-          }
-          Write-Host 'Using exactly two allow-listed files: releases and masters.'
-          Write-Host 'No directory listing or recursive search will be performed.'
+          test -f /mnt/e/MusicBrainzShadow/discogs-dumps/2026-12-01/discogs_20261201_releases.xml.gz
+          test -f /mnt/e/MusicBrainzShadow/discogs-dumps/2026-12-01/discogs_20261201_masters.xml.gz
+          echo "Using exactly two allow-listed files: releases and masters."
+          echo "No directory listing or recursive search will be performed."
 
       - name: Stage Jazz masters in the runner workspace
-        shell: pwsh
-        run: python scripts/stage_scoped_discogs_masters.py
+        shell: bash
+        run: python3 scripts/stage_scoped_discogs_masters.py
 
       - name: Stage Jazz releases in the runner workspace, including editions of Jazz masters
-        shell: pwsh
-        run: python scripts/stage_scoped_discogs_dump.py
+        shell: bash
+        run: python3 scripts/stage_scoped_discogs_dump.py
 
       - name: Build the Discogs-only family review database and report
-        shell: pwsh
-        run: python scripts/run_discogs_family_pipeline.py
+        shell: bash
+        run: python3 scripts/run_discogs_family_pipeline.py
 
       - name: Record staging summaries
         if: always()
-        shell: pwsh
+        shell: bash
         run: |
-          $summaries = @(
-            (Join-Path $env:GITHUB_WORKSPACE 'artifacts/discogs-2026-12-01/stage-summary.json'),
-            (Join-Path $env:GITHUB_WORKSPACE 'artifacts/discogs-2026-12-01/masters-stage-summary.json'),
-            (Join-Path $env:GITHUB_WORKSPACE 'artifacts/discogs-2026-12-01/family-pipeline-summary.json')
+          summaries=(
+            "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01/stage-summary.json"
+            "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01/masters-stage-summary.json"
+            "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01/family-pipeline-summary.json"
           )
-          foreach ($summary in $summaries) {
-            if (Test-Path -LiteralPath $summary -PathType Leaf) {
-              Get-Content -LiteralPath $summary -Raw | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
-            } else {
-              "No completed staging summary: $summary" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
-            }
-          }
+          for summary in "${summaries[@]}"; do
+            if [ -f "$summary" ]; then
+              cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "No completed staging summary: $summary" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
 
       - name: Upload derived family review outputs
         if: always()
