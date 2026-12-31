@@ -155,7 +155,9 @@ def is_jazz_release(record: dict) -> bool:
     )
 
 
-def iter_jazz_releases(\n    stream: BinaryIO, limit: int | None = None, include_master_ids: set[str] | None = None\n) -> Iterator[dict]:
+def iter_jazz_releases(
+    stream: BinaryIO, limit: int | None = None, include_master_ids: set[str] | None = None
+) -> Iterator[dict]:
     emitted = 0
     context = ET.iterparse(stream, events=("start", "end"))
     _event, root = next(context)
