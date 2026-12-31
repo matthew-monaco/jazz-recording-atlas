@@ -50,6 +50,10 @@ def run() -> dict:
     with sqlite3.connect(DATABASE) as db:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
+        if not JTD_ARCHIVE.is_file():
+            raise FileNotFoundError(f"Approved JTD metadata archive is missing: {JTD_ARCHIVE}")
+        with open_jtd_archive(str(JTD_ARCHIVE)) as archive:
+            jtd_seen, jtd_created, jtd_performers, jtd_leaders = import_records(db, iter_jtd_records(archive))
         with RELEASE_JSONL.open("rb") as release_stream:
             releases_scanned, recordings_matched, track_credits = import_releases(
                 db, iter_staged_discogs_releases(release_stream)
@@ -58,10 +62,6 @@ def run() -> dict:
             masters_imported = import_master_records(
                 db, iter_master_jsonl(master_stream), "2026-12-01"
             )
-        if not JTD_ARCHIVE.is_file():
-            raise FileNotFoundError(f"Approved JTD metadata archive is missing: {JTD_ARCHIVE}")
-        with open_jtd_archive(str(JTD_ARCHIVE)) as archive:
-            jtd_seen, jtd_created, jtd_performers, jtd_leaders = import_records(db, iter_jtd_records(archive))
         report = build_report(db)
         report["database_context"] = {
             "musicbrainz_recordings_available": db.execute("SELECT COUNT(*) FROM recording").fetchone()[0],
