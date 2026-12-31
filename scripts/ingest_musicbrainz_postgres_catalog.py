@@ -80,8 +80,10 @@ def import_release_credit(db, release_id, credits):
 def import_catalog(db, release_csv, track_csv):
     register_source(db)
     db.execute("PRAGMA foreign_keys=ON")
-    release_map={}
-    family_members=defaultdict(list)
+    db.execute("DROP TABLE IF EXISTS temp.mb_release_stage")
+    db.execute("""CREATE TEMP TABLE mb_release_stage(
+      release_mbid TEXT PRIMARY KEY, release_id TEXT NOT NULL,
+      release_group_mbid TEXT, release_group_title TEXT, release_date TEXT)""")
     release_count=track_count=recording_count=recording_credits=personnel=work_links=release_credits=0
 
     for row in rows(release_csv):
@@ -97,8 +99,8 @@ def import_catalog(db, release_csv, track_csv):
           release_date=COALESCE(release_date,?),release_date_precision=CASE WHEN release_date IS NULL THEN ? ELSE release_date_precision END,
           country=COALESCE(country,?) WHERE id=?""",(title,release_date,date_precision,row.get("country") or None,rid))
         xid(db,"release",rid,"musicbrainz-release",mbid)
-        release_map[mbid]={"id":rid,"title":title,"date":release_date,"group":row.get("release_group_mbid") or "",
-                           "group_title":row.get("release_group_title") or title}
+        db.execute("INSERT OR REPLACE INTO mb_release_stage VALUES(?,?,?,?,?)",
+                   (mbid,rid,row.get("release_group_mbid") or None,row.get("release_group_title") or title,release_date))
         if row.get("release_artist_credit"):
             db.execute("""INSERT OR IGNORE INTO release_source_artist_credit
               (id,release_id,source_id,source_artist_id,credited_name,display_order)
@@ -120,15 +122,13 @@ def import_catalog(db, release_csv, track_csv):
                   VALUES(?,?,?,?,?,?,?,'high','candidate')""",
                   (stable_id(f"mb-release-{field}",mbid), "release",rid,field,str(value),SOURCE_ID,
                    f"https://musicbrainz.org/release/{mbid}"))
-        if row.get("release_group_mbid"):
-            family_members[row["release_group_mbid"]].append((rid,release_date,row.get("release_group_title") or title))
         release_count+=1
 
     seen_recordings=set()
     track_positions=defaultdict(int)
     for row in rows(track_csv):
         release_mbid=str(row.get("release_mbid") or "").strip()
-        if release_mbid not in release_map: continue
+        if not release_mbid: continue
         recording_mbid=str(row.get("recording_mbid") or "").strip()
         recording_id=None
         if recording_mbid:
@@ -161,7 +161,7 @@ def import_catalog(db, release_csv, track_csv):
         track_positions[key]+=1
         if position<1: position=track_positions[key]
         track_mbid=str(row.get("track_mbid") or f"{medium}:{position}")
-        release_id=release_map[release_mbid]["id"]
+        release_id=stable_id("release",release_mbid)
         track_id=stable_id("release-track",f"{release_mbid}:{track_mbid}")
         track_title=str(row.get("track_title") or row.get("recording_title") or "Untitled track")
         duration=int(row["recording_length_ms"]) if str(row.get("recording_length_ms") or "").isdigit() and int(row["recording_length_ms"])>0 else None
@@ -175,26 +175,34 @@ def import_catalog(db, release_csv, track_csv):
               VALUES(?,?,?,?,1)""",(stable_id("mb-track-credit",f"{track_id}:{track_credit}"),track_id,track_credit,SOURCE_ID))
         track_count+=1
 
-    # Exact MusicBrainz release-group IDs define album families. The earliest
-    # known edition is a candidate original, never silently declared verified.
+    # Exact MusicBrainz release-group IDs define album families. Keep the
+    # release index on disk so millions of editions never live in Python RAM.
     family_count=0
-    for group_mbid,members in family_members.items():
-        members.sort(key=lambda x:(x[1] or "9999",x[0]))
-        original_id=members[0][0]
+    groups=db.execute("""SELECT release_group_mbid,MIN(release_group_title)
+      FROM mb_release_stage WHERE release_group_mbid IS NOT NULL
+      GROUP BY release_group_mbid ORDER BY release_group_mbid""")
+    for group_mbid,family_title in groups:
+        original=db.execute("""SELECT release_id FROM mb_release_stage
+          WHERE release_group_mbid=?
+          ORDER BY CASE WHEN release_date IS NULL OR release_date='' THEN 1 ELSE 0 END,
+                   release_date,release_mbid LIMIT 1""",(group_mbid,)).fetchone()
+        if not original: continue
+        original_id=original[0]
         family_id=stable_id("release-family",group_mbid)
-        family_title=members[0][2]
         db.execute("""INSERT OR IGNORE INTO release_family
           (id,title,original_release_id,review_status,original_tracklist_status,notes)
           VALUES(?,?,?,'candidate','candidate',?)""",
-          (family_id,family_title,original_id,"MusicBrainz release-group family; earliest supplied release date is a candidate original, not historically verified."))
-        for rid,release_date,_ in members:
-            db.execute("""INSERT OR IGNORE INTO release_family_member
-              (family_id,release_id,edition_type,review_status,tracklist_status,source_id,source_url,source_locator,notes)
-              VALUES(?,?,?,'candidate','candidate',?,?,?,?)""",
-              (family_id,rid,"original" if rid==original_id else "reissue",SOURCE_ID,
-               f"https://musicbrainz.org/release-group/{group_mbid}",group_mbid,
-               "Exact MusicBrainz release-group membership; edition role remains a candidate."))
+          (family_id,family_title or "Untitled release group",original_id,
+           "MusicBrainz release-group family; earliest supplied release date is a candidate original, not historically verified."))
+        db.execute("""INSERT OR IGNORE INTO release_family_member
+          (family_id,release_id,edition_type,review_status,tracklist_status,source_id,source_url,source_locator,notes)
+          SELECT ?,release_id,CASE WHEN release_id=? THEN 'original' ELSE 'reissue' END,
+                 'candidate','candidate',?,?,?,?
+          FROM mb_release_stage WHERE release_group_mbid=?""",
+          (family_id,original_id,SOURCE_ID,f"https://musicbrainz.org/release-group/{group_mbid}",
+           group_mbid,"Exact MusicBrainz release-group membership; edition role remains a candidate.",group_mbid))
         family_count+=1
+    db.execute("DROP TABLE mb_release_stage")
 
     db.execute("""UPDATE recording SET earliest_release_date=(
       SELECT MIN(r.release_date) FROM release_track rt JOIN release r ON r.id=rt.release_id
