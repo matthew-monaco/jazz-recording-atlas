@@ -1,5 +1,6 @@
 """Tests conservative matching of Discogs track credits to existing MusicBrainz recording identities."""
 
+import json
 import sqlite3
 import unittest
 from pathlib import Path
@@ -340,17 +341,17 @@ class DiscogsStagedJsonlTests(unittest.TestCase):
             "title": "A Jazz Album",
             "tracks": [{"title": "A Tune"}],
         }
-        stream = io.BytesIO((__import__("json").dumps(record) + "\\n").encode("utf-8"))
+        stream = io.BytesIO((json.dumps(record) + "\n").encode("utf-8"))
         self.assertEqual(list(iter_staged_discogs_releases(stream)), [record])
 
     def test_rejects_invalid_or_incomplete_jsonl_rows(self):
         import io
         with self.assertRaisesRegex(ValueError, "invalid staged Discogs JSONL"):
-            list(iter_staged_discogs_releases(io.BytesIO(b"{bad json}\\n")))
+            list(iter_staged_discogs_releases(io.BytesIO(b"{bad json}\n")))
         with self.assertRaisesRegex(ValueError, "must be an object"):
-            list(iter_staged_discogs_releases(io.BytesIO(b"[]\\n")))
+            list(iter_staged_discogs_releases(io.BytesIO(b"[]\n")))
         with self.assertRaisesRegex(ValueError, "lacks a release ID"):
-            list(iter_staged_discogs_releases(io.BytesIO(b'{"tracks":[]}\\n')))
+            list(iter_staged_discogs_releases(io.BytesIO(b'{"tracks":[]}\n')))
 
 
 if __name__ == "__main__":
