@@ -12,6 +12,7 @@ on:
       - "scripts/ingest_discogs*.py"
       - "scripts/run_discogs_family_pipeline.py"
       - "scripts/ingest_musicbrainz_postgres_catalog.py"
+      - "scripts/ingest_musicbrainz.py"
       - "scripts/musicbrainz_postgres_exports.sql"
       - "scripts/ingest_jtd.py"
       - "data/schema.sql"
