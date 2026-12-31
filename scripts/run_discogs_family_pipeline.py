@@ -39,7 +39,7 @@ def _atomic_json(path: Path, value: dict) -> None:
 
 def validate_paths() -> None:
     derived_root = DERIVED_ROOT.resolve(strict=False)
-    for path in (DATABASE, FAMILY_REPORT, SUMMARY, RELEASE_JSONL, MASTER_JSONL):
+    for path in (DATABASE, FAMILY_REPORT, SUMMARY, RELEASE_JSONL, MASTER_JSONL, MUSICBRAINZ_RELEASE_CSV, MUSICBRAINZ_TRACK_CSV, MUSICBRAINZ_RECORDING_CSV):
         resolved = path.resolve(strict=False)
         if resolved != derived_root and derived_root not in resolved.parents:
             raise ValueError(f"All generated and staged files must remain inside the runner workspace: {resolved}")
