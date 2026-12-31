@@ -1,0 +1,44 @@
+name: Verify approved MusicBrainz release archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-approved-musicbrainz-archive
+  cancel-in-progress: false
+
+jobs:
+  verify-one-approved-archive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Windows, X64, atlas-dumps]
+    timeout-minutes: 720
+    steps:
+      - name: Verify runner workspace is not on E:
+        shell: pwsh
+        run: |
+          $workspace = [System.IO.Path]::GetFullPath($env:RUNNER_WORKSPACE)
+          if ([System.IO.Path]::GetPathRoot($workspace) -ieq 'E:\') {
+            throw 'Runner workspace must be on a drive other than E:. E: reads are limited to the explicitly approved MusicBrainzShadow and MusicBrainzDumps roots.'
+          }
+
+      - name: Check out trusted main branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Verify the one previously observed archive
+        shell: pwsh
+        run: python scripts/verify_musicbrainz_release_archive.py
+
+      - name: Upload verification summary only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: musicbrainz-release-archive-verification
+          path: artifacts/musicbrainz-archive-verification.json
+          if-no-files-found: warn
+          retention-days: 30
