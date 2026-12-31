@@ -7,9 +7,13 @@ on:
     paths:
       - ".github/workflows/stage-approved-discogs-dump.yml"
       - "scripts/stage_scoped_discogs_*.py"
+      - "scripts/reuse_scoped_discogs_stage.py"
       - "scripts/parse_discogs*.py"
       - "scripts/ingest_discogs*.py"
       - "scripts/run_discogs_family_pipeline.py"
+      - "scripts/ingest_musicbrainz_postgres_catalog.py"
+      - "scripts/ingest_musicbrainz.py"
+      - "scripts/musicbrainz_postgres_exports.sql"
       - "scripts/ingest_jtd.py"
       - "data/schema.sql"
 
@@ -26,11 +30,20 @@ jobs:
     runs-on: [self-hosted, Linux, X64, musicbrainz-shadow]
     timeout-minutes: 720
     steps:
+      - name: Verify runner workspace is outside the E: data mount
+        shell: bash
+        run: |
+          workspace="$(realpath -m "$RUNNER_WORKSPACE")"
+          case "$workspace/" in
+            /mnt/e/*|/media/*) echo "Runner workspace must not be on the E: data drive." >&2; exit 1 ;;
+          esac
+
       - name: Check out trusted main branch
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: main
           persist-credentials: false
+          clean: false
 
       - name: Confirm the two explicitly approved inputs exist
         shell: bash
@@ -40,15 +53,54 @@ jobs:
           echo "Using exactly two allow-listed files: releases and masters."
           echo "No directory listing or recursive search will be performed."
 
-      - name: Stage Jazz masters in the runner workspace
+      - name: Export the approved local MusicBrainz PostgreSQL catalog
         shell: bash
-        run: python3 scripts/stage_scoped_discogs_masters.py
+        run: |
+          set -euo pipefail
+          MB_ROOT=/mnt/e/MusicBrainzDumps/20261216-002810
+          MB_STAGE="$MB_ROOT/archive-extract/.mb-stage-bewf4g0x"
+          for table in area.tsv country_area.tsv artist.tsv artist_credit.tsv artist_credit_name.tsv event.tsv instrument.tsv label.tsv link.tsv link_type.tsv link_attribute.tsv link_attribute_type.tsv l_artist_recording.tsv l_artist_work.tsv l_event_place.tsv l_event_recording.tsv l_place_recording.tsv l_recording_work.tsv medium.tsv place.tsv recording.tsv release.tsv release_group.tsv release_label.tsv track.tsv; do
+            test -s "$MB_STAGE/$table" || { echo "Missing approved MusicBrainz table: $table" >&2; exit 1; }
+          done
+          test -s "$MB_ROOT/postgres.env"
+          command -v psql >/dev/null
+          set -a
+          source "$MB_ROOT/postgres.env"
+          set +a
+          recording_count="$(psql --no-psqlrc -v ON_ERROR_STOP=1 -Atqc 'SELECT COUNT(*) FROM recording')"
+          test "$recording_count" -gt 0
+          echo "Connected to the local MusicBrainz database ($recording_count recording rows)."
+          mkdir -p "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01"
+          cd "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01"
+          rm -f musicbrainz-release-export.csv musicbrainz-release-track-export.csv musicbrainz-recording-export.csv
+          psql --no-psqlrc -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/scripts/musicbrainz_postgres_exports.sql"
 
-      - name: Stage Jazz releases in the runner workspace, including editions of Jazz masters
+      - name: Reuse or stage Jazz masters in the runner workspace
         shell: bash
-        run: python3 scripts/stage_scoped_discogs_dump.py
+        run: |
+          if python3 scripts/reuse_scoped_discogs_stage.py --kind masters; then
+            echo "Reusing validated staged Jazz Masters JSONL."
+          else
+            python3 scripts/stage_scoped_discogs_masters.py
+          fi
 
-      - name: Build the linked Jazz catalog from Discogs and JTD
+      - name: Reuse or stage Jazz releases in the runner workspace
+        shell: bash
+        run: |
+          if python3 scripts/reuse_scoped_discogs_stage.py --kind releases; then
+            echo "Reusing validated staged Jazz releases JSONL."
+          else
+            python3 scripts/stage_scoped_discogs_dump.py
+          fi
+
+      - name: Reset derived catalog database while retaining validated source stages
+        shell: bash
+        run: |
+          rm -f "$GITHUB_WORKSPACE/artifacts/atlas.sqlite3"
+          rm -f "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01/master-family-candidates.json"
+          rm -f "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01/family-pipeline-summary.json"
+
+      - name: Build the linked Jazz catalog from MusicBrainz, Discogs, and JTD
         shell: bash
         run: python3 scripts/run_discogs_family_pipeline.py
 
@@ -80,5 +132,7 @@ jobs:
             artifacts/discogs-2026-12-01/stage-summary.json
             artifacts/discogs-2026-12-01/masters-stage-summary.json
             artifacts/discogs-2026-12-01/master-family-candidates.json
+            artifacts/discogs-2026-12-01/jazz-releases.jsonl
+            artifacts/discogs-2026-12-01/jazz-masters.jsonl
           if-no-files-found: warn
           retention-days: 30

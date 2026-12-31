@@ -25,6 +25,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.parse_discogs import iter_jazz_releases
+from scripts.recording_matcher import match_recording_sqlite, title_similarity
 SOURCE_ID = "discogs-data-dump"
 SOURCE_URL = "https://www.discogs.com/"
 NAMESPACE = uuid.UUID("4a8d3d7d-14c8-4bb8-9f3b-40c71a12c8e7")
@@ -227,51 +228,13 @@ def open_discogs_dump(input_path: str | None = None, dump_date: str | None = Non
     raise RuntimeError(f"Could not open a Discogs monthly releases dump: {last_error}")
 
 
-def build_recording_index(db: sqlite3.Connection) -> tuple[dict[str, list[dict]], dict[str, set[str]]]:
-    credits: dict[str, set[str]] = defaultdict(set)
-    for recording_id, credited_name in db.execute(
-        "SELECT recording_id, credited_name FROM recording_artist_credit"
-    ):
-        key = normalize_name(credited_name)
-        if key:
-            credits[recording_id].add(key)
-    index: dict[str, list[dict]] = defaultdict(list)
-    for recording_id, title, duration in db.execute(
-        "SELECT id, canonical_title, duration_ms FROM recording WHERE duration_ms IS NOT NULL"
-    ):
-        key = normalize_name(title)
-        if key:
-            index[key].append({
-                "id": recording_id,
-                "duration_ms": int(duration),
-                "artist_names": credits.get(recording_id, set()),
-            })
-    return index, credits
-
-
-def match_recording(
-    track: dict, release_artists: list[dict], index: dict[str, list[dict]]
-) -> str | None:
-    title_key = normalize_name(track.get("title"))
-    if not title_key or track.get("duration_ms") is None:
-        return None
-    # Release-level credits are not proof of who is credited on an individual
-    # track (especially compilations and leader-led albums). Keep them as weaker
-    # evidence in the review-only fuzzy audit; never use them for an automatic link.
-    artist_credits = track.get("artists") or []
-    artist_keys = {
-        normalize_name(credit.get("anv") or credit.get("name"))
-        for credit in artist_credits
-    }
-    artist_keys.discard("")
-    if not artist_keys:
-        return None
-    candidates = [
-        candidate for candidate in index.get(title_key, [])
-        if abs(candidate["duration_ms"] - int(track["duration_ms"])) <= DURATION_TOLERANCE_MS
-        and artist_keys.intersection(candidate["artist_names"])
-    ]
-    return candidates[0]["id"] if len(candidates) == 1 else None
+def ensure_recording_search_index(db: sqlite3.Connection) -> int:
+    """Build a persistent FTS5 index on disk; the full MB catalog stays out of RAM."""
+    db.execute("""CREATE VIRTUAL TABLE IF NOT EXISTS recording_fts
+        USING fts5(recording_id UNINDEXED,title,tokenize='unicode61 remove_diacritics 2')""")
+    db.execute("DELETE FROM recording_fts")
+    db.execute("INSERT INTO recording_fts(recording_id,title) SELECT id,canonical_title FROM recording")
+    return db.execute("SELECT COUNT(*) FROM recording_fts").fetchone()[0]
 
 
 def register_source(db: sqlite3.Connection) -> None:
@@ -491,7 +454,7 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
         ).fetchall()
         matches = [
             row for row in possible
-            if normalize_name(row[1]) == normalize_name(title)
+            if title_similarity(row[1], title) >= 0.90
             and normalize_name(row[2]) == normalize_name(label)
             and (not country or not row[3] or row[3].casefold() == country.casefold())
         ]
@@ -756,10 +719,12 @@ def iter_staged_discogs_releases(stream: BinaryIO) -> Iterator[dict]:
         yield record
 
 
+
+
 def import_releases(db: sqlite3.Connection, releases: Iterator[dict]) -> tuple[int, int, int]:
     register_source(db)
     ensure_release_source_identifier_table(db)
-    recording_index, _ = build_recording_index(db)
+    ensure_recording_search_index(db)
     person_index = build_person_index(db)
     matched_tracks = credits_added = releases_seen = 0
     for release in releases:
@@ -768,7 +733,7 @@ def import_releases(db: sqlite3.Connection, releases: Iterator[dict]) -> tuple[i
         positions = [str(track.get("position") or "").strip().upper() for track in release["tracks"]]
         release_credits = release.get("credits") or []
         for track in release["tracks"]:
-            recording_id = match_recording(track, release.get("artists") or [], recording_index)
+            recording_id = match_recording_sqlite(db, track, release.get("artists") or [])
             if release_id:
                 link_release_track(db, release_id, track, recording_id)
             if not recording_id:

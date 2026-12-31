@@ -6,9 +6,10 @@ import unittest
 from pathlib import Path
 
 from scripts.ingest_discogs import (
-    credit_applies_to_position, import_releases, instrument_names,
-    iter_staged_discogs_releases, match_recording, normalize_name, resolve_person,
+    credit_applies_to_position, ensure_recording_search_index, import_releases, instrument_names,
+    iter_staged_discogs_releases, normalize_name, resolve_person,
 )
+from scripts.recording_matcher import match_recording, match_recording_sqlite
 
 
 class DiscogsMatchingTests(unittest.TestCase):
@@ -28,30 +29,51 @@ class DiscogsMatchingTests(unittest.TestCase):
         self.assertFalse(credit_applies_to_position(credit, "B1", positions))
         self.assertFalse(credit_applies_to_position({"tracks": ""}, "A1", positions))
 
-    def test_match_requires_exact_title_duration_and_artist(self):
+    def test_fuzzy_title_match_uses_artist_and_soft_duration(self):
         index = {
-            "so what": [{
-                "id": "r1", "duration_ms": 562000,
-                "artist_names": {"miles davis"},
-            }]
+            "so": [{"id":"r1","title":"So What","duration_ms":562000,"artist_names":{"miles davis"}}],
+            "what": [{"id":"r1","title":"So What","duration_ms":562000,"artist_names":{"miles davis"}}],
         }
-        track = {
-            "title": "So What", "duration_ms": 564000,
-            "artists": [{"name": "Miles Davis"}],
-        }
+        track = {"title":"So-Whatt","duration_ms":570000,"artists":[{"name":"Miles Davis"}]}
         self.assertEqual(match_recording(track, [], index), "r1")
-        track["duration_ms"] = 566000
+        track["duration_ms"] = None
+        self.assertEqual(match_recording(track, [], index), "r1")
+        track["artists"] = [{"name":"Miles Davis (2)"}]
+        self.assertEqual(match_recording(track, [], index), "r1")
+        track["artists"] = [{"name":"John Coltrane"}]
         self.assertIsNone(match_recording(track, [], index))
-        track["duration_ms"] = 562000
-        track["artists"] = [{"name": "John Coltrane"}]
+
+    def test_sqlite_fts_matcher_finds_fuzzy_titles_without_catalog_ram_index(self):
+        db = sqlite3.connect(":memory:")
+        db.executescript((Path(__file__).resolve().parents[1] / "data" / "schema.sql").read_text(encoding="utf-8"))
+        db.execute("INSERT INTO person(id,canonical_name) VALUES('p1','Miles Davis')")
+        db.execute("INSERT INTO recording(id,canonical_title,duration_ms) VALUES('r1','So What',562000)")
+        db.execute("""INSERT INTO recording_artist_credit
+          (id,recording_id,artist_mbid,credited_name,artist_type,person_id)
+          VALUES('c1','r1','mb-artist-1','Miles Davis','person','p1')""")
+        ensure_recording_search_index(db)
+        track = {"title":"So-Whatt","duration_ms":570000,"artists":[{"name":"Miles Davis"}]}
+        self.assertEqual(match_recording_sqlite(db,track,[]),"r1")
+        take_track = {"title":"So What (Take 2)","duration_ms":562000,"artists":[{"name":"Miles Davis"}]}
+        self.assertIsNone(match_recording_sqlite(db,take_track,[]))
+        db.close()
+
+    def test_explicit_alternate_takes_never_match_each_other(self):
+        candidate = {"id":"take1","title":"All Blues (Take 1)","duration_ms":600000,"artist_names":{"miles davis"}}
+        index = {"all":[candidate],"blues":[candidate]}
+        track = {"title":"All Blues (Take 2)","duration_ms":600000,"artists":[{"name":"Miles Davis"}]}
         self.assertIsNone(match_recording(track, [], index))
-        track["artists"] = []
-        self.assertIsNone(match_recording(track, [{"name": "Miles Davis"}], index))
+
+    def test_take_marker_omission_is_not_automatic_merge(self):
+        candidate = {"id":"take1","title":"All Blues (Take 1)","duration_ms":600000,"artist_names":{"miles davis"}}
+        index = {"all":[candidate],"blues":[candidate]}
+        track = {"title":"All Blues","duration_ms":600000,"artists":[{"name":"Miles Davis"}]}
+        self.assertIsNone(match_recording(track, [], index))
 
     def test_ambiguous_recording_matches_are_skipped(self):
         index = {"so what": [
-            {"id": "r1", "duration_ms": 562000, "artist_names": {"miles davis"}},
-            {"id": "r2", "duration_ms": 563000, "artist_names": {"miles davis"}},
+            {"id": "r1", "title": "So What", "duration_ms": 562000, "artist_names": {"miles davis"}},
+            {"id": "r2", "title": "So What", "duration_ms": 563000, "artist_names": {"miles davis"}},
         ]}
         track = {"title": "So What", "duration_ms": 562000, "artists": [{"name": "Miles Davis"}]}
         self.assertIsNone(match_recording(track, [], index))
