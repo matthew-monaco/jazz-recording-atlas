@@ -93,3 +93,51 @@ def match_recording(track, release_artists, index):
     if not ranked or ranked[0]["score"] < .88: return None
     if len(ranked)>1 and ranked[0]["score"]-ranked[1]["score"] < .06: return None
     return ranked[0]["recording_id"]
+
+
+def match_recording_sqlite(db, track, release_artists=None, candidate_limit=1000):
+    """Query a disk-backed FTS index; do not materialize the MusicBrainz catalog in RAM."""
+    tokens = sorted(set(title_core(track.get("title")).split()))
+    if not tokens:
+        return None
+    queries = []
+    if len(tokens) > 1:
+        queries.append(" AND ".join('"' + token.replace('"', '""') + '"' for token in tokens))
+    queries.append(" OR ".join('"' + token.replace('"', '""') + '"' for token in tokens))
+    ranked = []
+    seen = set()
+    for query in queries:
+        try:
+            candidates = db.execute(
+                """SELECT f.recording_id,r.canonical_title,r.duration_ms,
+                          GROUP_CONCAT(rac.credited_name, char(31)) AS artist_names
+                   FROM recording_fts f
+                   JOIN recording r ON r.id=f.recording_id
+                   LEFT JOIN recording_artist_credit rac ON rac.recording_id=r.id
+                   WHERE recording_fts MATCH ?
+                   GROUP BY f.recording_id,r.canonical_title,r.duration_ms
+                   ORDER BY bm25(recording_fts)
+                   LIMIT ?""",
+                (query, candidate_limit),
+            ).fetchall()
+        except Exception as error:
+            if "fts5" in str(error).casefold() or "no such table" in str(error).casefold():
+                raise RuntimeError("SQLite FTS5 recording index is required for memory-safe full MusicBrainz matching") from error
+            raise
+        for recording_id,title,duration,credits in candidates:
+            if recording_id in seen:
+                continue
+            seen.add(recording_id)
+            candidate={"id":recording_id,"title":title,"duration_ms":duration,
+                       "artist_names":set((credits or "").split(chr(31))) - {""}}
+            result=score_candidate(track,candidate,release_artists)
+            if result:
+                ranked.append(result)
+        if ranked:
+            break
+    ranked.sort(key=lambda x:(-x["score"],x["recording_id"]))
+    if not ranked or ranked[0]["score"] < .88:
+        return None
+    if len(ranked)>1 and ranked[0]["score"]-ranked[1]["score"] < .06:
+        return None
+    return ranked[0]["recording_id"]
