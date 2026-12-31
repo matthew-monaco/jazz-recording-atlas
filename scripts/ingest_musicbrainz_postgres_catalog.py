@@ -35,8 +35,13 @@ def xid(db, entity_type, entity_id, namespace, external_id):
       (id,entity_type,entity_id,namespace,external_id,source_id) VALUES(?,?,?,?,?,?)""",
       (stable_id(f"{entity_type}-xid",external_id),entity_type,entity_id,namespace,external_id,SOURCE_ID))
 
+def normalized_credit_entries(credits):
+    api_shape=[{"name":x.get("name"),"artist":{"id":x.get("id"),"name":x.get("name"),"type":x.get("type")}}
+               for x in (credits or []) if x.get("id") and x.get("name")]
+    return artist_credit_entries(api_shape)
+
 def import_credit_people(db, recording_id, credits):
-    entries=artist_credit_entries(credits)
+    entries=normalized_credit_entries(credits)
     imported=import_recording_artist_credits(db,recording_id,entries)
     for credit in credits or []:
         mbid=str(credit.get("id") or "")
@@ -54,7 +59,7 @@ def import_credit_people(db, recording_id, credits):
 
 def import_release_credit(db, release_id, credits):
     imported=0
-    for order,credit in enumerate(artist_credit_entries(credits),1):
+    for order,credit in enumerate(normalized_credit_entries(credits),1):
         kind=credit["entityType"]; mbid=credit["id"]; name=credit["name"]
         person_id=group_id=None
         if kind=="person":
