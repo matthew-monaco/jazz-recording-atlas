@@ -606,7 +606,7 @@ def register_source(db: sqlite3.Connection) -> None:
         SOURCE_ID, "MusicBrainz Core", "database", SOURCE_URL, "CC0 1.0",
         "https://musicbrainz.org/doc/About/Data_License",
         "Data from MusicBrainz; core database data is made available under CC0.",
-        "Starter ingestion via the public web service. Verify source-specific terms before combining datasets.",
+        "Core MusicBrainz data imported from the local PostgreSQL database dump through read-only exports; recording, release, work, and artist assertions retain MusicBrainz identifiers.",
     ))
     # Keep the source row durable if a later per-artist transaction rolls back.
     db.commit()
