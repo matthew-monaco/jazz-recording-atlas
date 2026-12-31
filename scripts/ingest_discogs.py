@@ -550,18 +550,50 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
             (stable_id("discogs-release-identifier", f"{discogs_id}:{identifier_type}:{value}:{description or ''}"),
              release_id, identifier_type, value, description, SOURCE_ID),
         )
-    if not is_musicbrainz_release:
-        for track in release.get("tracks") or []:
-            order = int(track.get("order") or 0)
-            if order <= 0:
-                continue
-            position = str(track.get("position") or "").strip() or None
+    for track in release.get("tracks") or []:
+        order = int(track.get("order") or 0)
+        if order <= 0:
+            continue
+        position = str(track.get("position") or "").strip() or None
+        track_id = stable_id("discogs-release-track", f"{discogs_id}:{order}")
+        if not is_musicbrainz_release:
             db.execute(
                 """INSERT OR IGNORE INTO release_track
                    (id,release_id,disc_number,track_number,position,track_title,duration_ms)
                    VALUES(?,?,1,?,?,?,?)""",
-                (stable_id("discogs-release-track", f"{discogs_id}:{order}"),
-                 release_id, order, position, str(track.get("title") or "Untitled"), track.get("duration_ms")),
+                (track_id, release_id, order, position,
+                 str(track.get("title") or "Untitled"), track.get("duration_ms")),
+            )
+        else:
+            # When a Discogs edition was uniquely coalesced with a MusicBrainz
+            # release, attach track artist credits only to a uniquely matching
+            # release track. Never guess between repeated titles/alternate takes.
+            candidates = []
+            for row in db.execute(
+                "SELECT id,track_title,duration_ms FROM release_track WHERE release_id=?",
+                (release_id,),
+            ):
+                if normalize_name(row[1]) != normalize_name(str(track.get("title") or "")):
+                    continue
+                source_duration, target_duration = track.get("duration_ms"), row[2]
+                if source_duration and target_duration and abs(int(source_duration) - int(target_duration)) > DURATION_TOLERANCE_MS:
+                    continue
+                candidates.append(row)
+            if len(candidates) != 1:
+                continue
+            track_id = candidates[0][0]
+        for index, artist in enumerate(track.get("artists") or [], start=1):
+            credited_name = str(artist.get("anv") or artist.get("name") or "").strip()
+            if not credited_name:
+                continue
+            artist_id = str(artist.get("discogs_artist_id") or "").strip() or None
+            db.execute(
+                """INSERT OR IGNORE INTO release_track_artist_credit
+                   (id,release_track_id,discogs_artist_id,credited_name,join_text,source_id,display_order)
+                   VALUES(?,?,?,?,?,?,?)""",
+                (stable_id("discogs-track-artist-credit",
+                           f"{discogs_id}:{order}:{artist_id or credited_name}:{index}"),
+                 track_id, artist_id, credited_name, artist.get("join"), SOURCE_ID, index),
             )
     return release_id
 
