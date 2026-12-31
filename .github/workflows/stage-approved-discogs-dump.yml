@@ -41,13 +41,13 @@ jobs:
           Write-Host 'Using exactly two allow-listed files: releases and masters.'
           Write-Host 'No directory listing or recursive search will be performed.'
 
-      - name: Stage Jazz releases to the separate derived-data folder
-        shell: pwsh
-        run: python scripts/stage_scoped_discogs_dump.py
-
       - name: Stage Jazz masters to the separate derived-data folder
         shell: pwsh
         run: python scripts/stage_scoped_discogs_masters.py
+
+      - name: Stage Jazz releases, including editions of Jazz masters
+        shell: pwsh
+        run: python scripts/stage_scoped_discogs_dump.py
 
       - name: Record staging summaries
         if: always()
