@@ -59,7 +59,7 @@ jobs:
           set -euo pipefail
           MB_ROOT=/mnt/e/MusicBrainzDumps/20261216-002810
           MB_STAGE="$MB_ROOT/archive-extract/.mb-stage-bewf4g0x"
-          for table in artist.tsv artist_credit.tsv artist_credit_name.tsv recording.tsv release.tsv release_group.tsv medium.tsv track.tsv link.tsv link_type.tsv l_artist_recording.tsv l_recording_work.tsv l_artist_work.tsv link_attribute.tsv link_attribute_type.tsv; do
+          for table in area.tsv country_area.tsv artist.tsv artist_credit.tsv artist_credit_name.tsv event.tsv instrument.tsv label.tsv link.tsv link_type.tsv link_attribute.tsv link_attribute_type.tsv l_artist_recording.tsv l_artist_work.tsv l_event_place.tsv l_event_recording.tsv l_place_recording.tsv l_recording_work.tsv medium.tsv place.tsv recording.tsv release.tsv release_group.tsv release_label.tsv track.tsv; do
             test -s "$MB_STAGE/$table" || { echo "Missing approved MusicBrainz table: $table" >&2; exit 1; }
           done
           test -s "$MB_ROOT/postgres.env"
