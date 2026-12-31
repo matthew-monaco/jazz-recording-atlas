@@ -55,11 +55,11 @@ jobs:
           Write-Host 'Using exactly two allow-listed files: releases and masters.'
           Write-Host 'No directory listing or recursive search will be performed.'
 
-      - name: Stage Jazz masters to the separate derived-data folder
+      - name: Stage Jazz masters in the runner workspace
         shell: pwsh
         run: python scripts/stage_scoped_discogs_masters.py
 
-      - name: Stage Jazz releases, including editions of Jazz masters
+      - name: Stage Jazz releases in the runner workspace, including editions of Jazz masters
         shell: pwsh
         run: python scripts/stage_scoped_discogs_dump.py
 
@@ -72,9 +72,9 @@ jobs:
         shell: pwsh
         run: |
           $summaries = @(
-            'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\stage-summary.json',
-            'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\masters-stage-summary.json',
-            'E:\MusicBrainzShadow\atlas-derived\family-pipeline-summary.json'
+            (Join-Path $env:GITHUB_WORKSPACE 'artifacts/discogs-2026-12-01/stage-summary.json'),
+            (Join-Path $env:GITHUB_WORKSPACE 'artifacts/discogs-2026-12-01/masters-stage-summary.json'),
+            (Join-Path $env:GITHUB_WORKSPACE 'artifacts/family-pipeline-summary.json')
           )
           foreach ($summary in $summaries) {
             if (Test-Path -LiteralPath $summary -PathType Leaf) {
@@ -83,3 +83,17 @@ jobs:
               "No completed staging summary: $summary" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
             }
           }
+
+      - name: Upload derived family review outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: discogs-jazz-family-review
+          path: |
+            artifacts/atlas.sqlite3
+            artifacts/family-pipeline-summary.json
+            artifacts/discogs-2026-12-01/stage-summary.json
+            artifacts/discogs-2026-12-01/masters-stage-summary.json
+            artifacts/discogs-2026-12-01/master-family-candidates.json
+          if-no-files-found: warn
+          retention-days: 30
