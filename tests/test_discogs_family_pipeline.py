@@ -64,7 +64,7 @@ class DiscogsFamilyPipelineTests(unittest.TestCase):
             mb_recording_csv = discogs_stage / "musicbrainz-recording-export.csv"
             mb_release_csv.write_text("release_mbid,title,release_group_mbid,release_group_title,date,country,release_artist_credit,release_artist_credit_id,release_artist_credits_json,labels_json\n", encoding="utf-8")
             mb_track_csv.write_text("release_mbid,medium_position,track_position,printed_track_number,track_title,track_mbid,recording_mbid,recording_length_ms,track_artist_credit\n", encoding="utf-8")
-            mb_recording_csv.write_text("recording_mbid,recording_title,recording_length_ms,recording_artist_credits_json,recording_artist_relations_json,recording_work_relations_json\n", encoding="utf-8")
+            mb_recording_csv.write_text("recording_mbid,recording_title,recording_length_ms,recording_artist_credits_json,recording_artist_relations_json,recording_work_relations_json,recording_session_relations_json\n", encoding="utf-8")
             mb_recording_csv.write_text("recording_mbid,recording_title,recording_length_ms,recording_artist_credits_json,recording_artist_relations_json,recording_work_relations_json\n", encoding="utf-8")
 
             with patch.multiple(
