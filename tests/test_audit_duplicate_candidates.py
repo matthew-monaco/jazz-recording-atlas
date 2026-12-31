@@ -168,10 +168,13 @@ class DuplicateCandidateTests(unittest.TestCase):
                  self.record("b","Song (Take 2)",180,"1950")]
         self.assertEqual(candidate_pairs(records),[])
 
-    def test_unmarked_and_explicit_take_are_held_out_for_review(self):
+    def test_unmarked_and_explicit_take_are_held_for_review_not_merge(self):
         records=[self.record("a","Song",180,"1950"),
                  self.record("b","Song (Alternate Take)",180,"1950")]
-        self.assertEqual(candidate_pairs(records),[])
+        pairs = candidate_pairs(records)
+        self.assertEqual(len(pairs), 1)
+        self.assertEqual(pairs[0]["classification"], "fuzzy_review_candidate")
+        self.assertFalse(pairs[0]["mergeEligible"])
 
     def test_isrc_with_title_artist_and_duration_is_high_confidence(self):
         ids=[{"namespace":"isrc","value":"USAAA0000001"}]
