@@ -26,6 +26,7 @@ concurrency:
 
 jobs:
   stage-approved-discogs-files:
+    if: github.ref == 'refs/heads/main'
     runs-on: [self-hosted, Linux, X64, musicbrainz-shadow]
     timeout-minutes: 720
     steps:
