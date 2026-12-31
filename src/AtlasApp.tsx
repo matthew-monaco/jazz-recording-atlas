@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import catalogJson from "./atlas-catalog.json";
+import ReconciliationPreview from "./ReconciliationPreview";
 import "./atlas.css";
 
 type Person = { name: string; lifeDates?: string | null; instruments?: unknown };
@@ -310,6 +311,8 @@ export default function AtlasApp() {
           <div><strong>{personnelCount.toLocaleString()}</strong><span>personnel cited</span></div>
         </div>
       </header>
+
+      <ReconciliationPreview />
 
       <section className="atlas-controls" aria-label="Catalogue search and filters">
         <div className="atlas-search-grid">

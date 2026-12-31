@@ -17,7 +17,7 @@ The relational schema is in ../data/schema.sql. It is normalized so that new met
 | Credit instrument | One or more instruments for a performer on a recording |
 | Release and release track | Every album/single/reissue appearance |
 | Source assertion | Source-backed claim about an entity field |
-| External identifier | MusicBrainz, Discogs, Wikidata, and other IDs |
+| External identifier | Globally unique entity IDs such as MusicBrainz and Discogs release IDs |\n| Release source identifier | Source-scoped IDs that can legitimately identify multiple releases, such as a Discogs Master ID |
 | Merge decision | Auditable and reversible identity resolution |
 | Spotify match | Optional track match and confidence metadata |
 
@@ -32,6 +32,18 @@ Composer and lyricist credits belong to the musical work, not automatically to e
 ## Dates
 
 Dates use ISO-like strings plus precision (year, month, day, unknown). Confidence and source assertions preserve why a date is believed. Recording date and earliest known release date are independent. Release appearances remain queryable so earliest date can be recalculated as evidence improves.
+
+Discogs Master IDs are stored in `release_source_identifier`, a many-to-many
+source-evidence table. A single Master ID can be associated with multiple
+release editions, and one release can retain more than one source assertion if
+catalogue evidence conflicts. They are candidate album-family evidence only;
+they do not create or verify `release_family` membership by themselves.
+
+The Discogs Masters dump is retained separately in
+`discogs_master_source_record`, including its `main_release` pointer, title,
+year, artist credits, genres, styles, source URL, and snapshot locator. Multiple
+monthly snapshots can coexist. A mapped `main_release` pointer is a Discogs
+claim to review, not automatic proof that the release is the original issue.
 
 ## Extending the schema
 

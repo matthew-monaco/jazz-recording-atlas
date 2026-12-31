@@ -35,6 +35,44 @@ def stable_id(kind: str, value: str) -> str:
     return str(uuid.uuid5(NAMESPACE, f"{kind}:{value}"))
 
 
+def ensure_release_source_identifier_table(db: sqlite3.Connection) -> None:
+    """Create the many-to-many source-ID table and migrate legacy master links."""
+    db.execute(
+        """CREATE TABLE IF NOT EXISTS release_source_identifier (
+             id TEXT PRIMARY KEY,
+             release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,
+             source_id TEXT NOT NULL REFERENCES source(id),
+             namespace TEXT NOT NULL,
+             external_id TEXT NOT NULL,
+             source_url TEXT,
+             source_locator TEXT,
+             UNIQUE(release_id,source_id,namespace,external_id)
+           )"""
+    )
+    db.execute(
+        """CREATE INDEX IF NOT EXISTS idx_release_source_identifier_lookup
+           ON release_source_identifier(namespace,external_id)"""
+    )
+    # Older imports stored a Discogs master as if it uniquely identified one
+    # release. Preserve that surviving assertion while new imports fan the same
+    # master ID out to every edition that Discogs associates with it.
+    legacy = db.execute(
+        """SELECT entity_id,external_id,source_id FROM external_identifier
+           WHERE entity_type='release' AND namespace='discogs-master'"""
+    ).fetchall()
+    for release_id, master_id, source_id in legacy:
+        db.execute(
+            """INSERT OR IGNORE INTO release_source_identifier
+               (id,release_id,source_id,namespace,external_id,source_url,source_locator)
+               VALUES(?,?,?,?,?,?,?)""",
+            (stable_id("discogs-master-source-id", f"{release_id}:{master_id}"),
+             release_id, source_id or SOURCE_ID, "discogs-master", master_id,
+             f"https://www.discogs.com/master/{master_id}", "Legacy release master_id field"),
+        )
+
+
+
+
 def normalize_name(value: str | None) -> str:
     if not value:
         return ""
@@ -217,7 +255,10 @@ def match_recording(
     title_key = normalize_name(track.get("title"))
     if not title_key or track.get("duration_ms") is None:
         return None
-    artist_credits = track.get("artists") or release_artists
+    # Release-level credits are not proof of who is credited on an individual
+    # track (especially compilations and leader-led albums). Keep them as weaker
+    # evidence in the review-only fuzzy audit; never use them for an automatic link.
+    artist_credits = track.get("artists") or []
     artist_keys = {
         normalize_name(credit.get("anv") or credit.get("name"))
         for credit in artist_credits
@@ -242,7 +283,7 @@ def register_source(db: sqlite3.Connection) -> None:
             SOURCE_ID, "Discogs monthly data dump", "database", SOURCE_URL,
             "CC0 1.0", "https://support.discogs.com/hc/en-us/articles/360009334333-Terms-of-Service",
             "Discogs monthly release data dump; no artwork, marketplace, or user data imported.",
-            "Credits are imported as candidates only after an exact title, close duration, and artist-credit match.",
+            "Automatic recording links require an exact title, close duration, and track-level artist-credit match; album-level credits remain separate.",
         ),
     )
     db.commit()
@@ -487,13 +528,29 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
            VALUES(?, 'release', ?, 'discogs-release', ?, ?)""",
         (stable_id("discogs-release-xid", discogs_id), release_id, discogs_id, SOURCE_ID),
     )
+    for index, artist in enumerate(release.get("artists") or [], start=1):
+        credited_name = str(artist.get("anv") or artist.get("name") or "").strip()
+        if not credited_name:
+            continue
+        artist_id = str(artist.get("discogs_artist_id") or "").strip() or None
+        db.execute(
+            """INSERT OR IGNORE INTO release_source_artist_credit
+               (id,release_id,source_id,source_artist_id,credited_name,join_text,display_order)
+               VALUES(?,?,?,?,?,?,?)""",
+            (stable_id("discogs-release-artist-credit",
+                       f"{discogs_id}:{artist_id or credited_name}:{index}"),
+             release_id, SOURCE_ID, artist_id, credited_name, artist.get("join"), index),
+        )
     master_id = str(release.get("discogs_master_id") or "").strip()
     if master_id:
         db.execute(
-            """INSERT OR IGNORE INTO external_identifier
-               (id,entity_type,entity_id,namespace,external_id,source_id)
-               VALUES(?, 'release', ?, 'discogs-master', ?, ?)""",
-            (stable_id("discogs-master-xid", master_id), release_id, master_id, SOURCE_ID),
+            """INSERT OR IGNORE INTO release_source_identifier
+               (id,release_id,source_id,namespace,external_id,source_url,source_locator)
+               VALUES(?,?,?,?,?,?,?)""",
+            (stable_id("discogs-master-source-id", f"{release_id}:{master_id}"),
+             release_id, SOURCE_ID, "discogs-master",
+             master_id, f"https://www.discogs.com/master/{master_id}",
+             f"Discogs release {discogs_id} master_id"),
         )
     assertions = {
         "title": title, "release_date": release_date, "country": country,
@@ -550,18 +607,50 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
             (stable_id("discogs-release-identifier", f"{discogs_id}:{identifier_type}:{value}:{description or ''}"),
              release_id, identifier_type, value, description, SOURCE_ID),
         )
-    if not is_musicbrainz_release:
-        for track in release.get("tracks") or []:
-            order = int(track.get("order") or 0)
-            if order <= 0:
-                continue
-            position = str(track.get("position") or "").strip() or None
+    for track in release.get("tracks") or []:
+        order = int(track.get("order") or 0)
+        if order <= 0:
+            continue
+        position = str(track.get("position") or "").strip() or None
+        track_id = stable_id("discogs-release-track", f"{discogs_id}:{order}")
+        if not is_musicbrainz_release:
             db.execute(
                 """INSERT OR IGNORE INTO release_track
                    (id,release_id,disc_number,track_number,position,track_title,duration_ms)
                    VALUES(?,?,1,?,?,?,?)""",
-                (stable_id("discogs-release-track", f"{discogs_id}:{order}"),
-                 release_id, order, position, str(track.get("title") or "Untitled"), track.get("duration_ms")),
+                (track_id, release_id, order, position,
+                 str(track.get("title") or "Untitled"), track.get("duration_ms")),
+            )
+        else:
+            # When a Discogs edition was uniquely coalesced with a MusicBrainz
+            # release, attach track artist credits only to a uniquely matching
+            # release track. Never guess between repeated titles/alternate takes.
+            candidates = []
+            for row in db.execute(
+                "SELECT id,track_title,duration_ms FROM release_track WHERE release_id=?",
+                (release_id,),
+            ):
+                if normalize_name(row[1]) != normalize_name(str(track.get("title") or "")):
+                    continue
+                source_duration, target_duration = track.get("duration_ms"), row[2]
+                if source_duration and target_duration and abs(int(source_duration) - int(target_duration)) > DURATION_TOLERANCE_MS:
+                    continue
+                candidates.append(row)
+            if len(candidates) != 1:
+                continue
+            track_id = candidates[0][0]
+        for index, artist in enumerate(track.get("artists") or [], start=1):
+            credited_name = str(artist.get("anv") or artist.get("name") or "").strip()
+            if not credited_name:
+                continue
+            artist_id = str(artist.get("discogs_artist_id") or "").strip() or None
+            db.execute(
+                """INSERT OR IGNORE INTO release_track_artist_credit
+                   (id,release_track_id,discogs_artist_id,credited_name,join_text,source_id,display_order)
+                   VALUES(?,?,?,?,?,?,?)""",
+                (stable_id("discogs-track-artist-credit",
+                           f"{discogs_id}:{order}:{artist_id or credited_name}:{index}"),
+                 track_id, artist_id, credited_name, artist.get("join"), SOURCE_ID, index),
             )
     return release_id
 
@@ -651,8 +740,25 @@ def link_release_track(
             )
 
 
+def iter_staged_discogs_releases(stream: BinaryIO) -> Iterator[dict]:
+    """Read the losslessly staged Jazz-release JSONL without reparsing the XML dump."""
+    for line_number, raw_line in enumerate(stream, start=1):
+        if not raw_line.strip():
+            continue
+        try:
+            record = json.loads(raw_line)
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise ValueError(f"invalid staged Discogs JSONL at line {line_number}: {error}") from error
+        if not isinstance(record, dict):
+            raise ValueError(f"staged Discogs JSONL line {line_number} must be an object")
+        if not record.get("discogs_release_id") or not isinstance(record.get("tracks"), list):
+            raise ValueError(f"staged Discogs JSONL line {line_number} lacks a release ID or track list")
+        yield record
+
+
 def import_releases(db: sqlite3.Connection, releases: Iterator[dict]) -> tuple[int, int, int]:
     register_source(db)
+    ensure_release_source_identifier_table(db)
     recording_index, _ = build_recording_index(db)
     person_index = build_person_index(db)
     matched_tracks = credits_added = releases_seen = 0
@@ -686,11 +792,18 @@ def import_releases(db: sqlite3.Connection, releases: Iterator[dict]) -> tuple[i
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", default=None, help="Optional local Discogs releases XML.GZ dump; otherwise stream the latest monthly dump")
+    parser.add_argument("--input", default=None, help="Optional local Discogs releases XML.GZ or staged JSONL file; otherwise stream the latest monthly dump")
+    parser.add_argument("--input-format", choices=("auto", "xml", "jsonl"), default="auto",
+                        help="Input parser; auto selects JSONL for .jsonl files and XML otherwise")
     parser.add_argument("--dump-date", default=None, help="Optional exact dump date (YYYYMMDD) when downloading")
     parser.add_argument("--db", default=str(ROOT / "data" / "atlas.sqlite3"))
     parser.add_argument("--limit", type=int, default=None, help="Optional Jazz release limit for smoke tests")
     args = parser.parse_args()
+    input_format = args.input_format
+    if input_format == "auto":
+        input_format = "jsonl" if args.input and Path(args.input).suffix.casefold() == ".jsonl" else "xml"
+    if input_format == "jsonl" and not args.input:
+        parser.error("--input is required when --input-format=jsonl")
     # A monthly dump is streamed over one long-lived HTTP connection. If that
     # connection drops mid-gzip stream, restart the scan: imports use stable IDs
     # and INSERT OR IGNORE, so already committed batches are safe to replay.
@@ -700,7 +813,14 @@ def main() -> None:
             with open_discogs_dump(args.input, args.dump_date) as source, sqlite3.connect(args.db) as db:
                 db.execute("PRAGMA foreign_keys=ON")
                 db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
-                releases = iter_jazz_releases(source, args.limit)
+                releases = (
+                    iter_staged_discogs_releases(source)
+                    if input_format == "jsonl"
+                    else iter_jazz_releases(source, args.limit)
+                )
+                if input_format == "jsonl" and args.limit is not None:
+                    import itertools
+                    releases = itertools.islice(releases, args.limit)
                 scanned, matched, credits = import_releases(db, releases)
             print(f"Discogs scanned {scanned} Jazz releases; matched {matched} tracks; added {credits} performer credits.")
             return

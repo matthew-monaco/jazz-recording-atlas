@@ -155,7 +155,9 @@ def is_jazz_release(record: dict) -> bool:
     )
 
 
-def iter_jazz_releases(stream: BinaryIO, limit: int | None = None) -> Iterator[dict]:
+def iter_jazz_releases(
+    stream: BinaryIO, limit: int | None = None, include_master_ids: set[str] | None = None
+) -> Iterator[dict]:
     emitted = 0
     context = ET.iterparse(stream, events=("start", "end"))
     _event, root = next(context)
@@ -164,7 +166,8 @@ def iter_jazz_releases(stream: BinaryIO, limit: int | None = None) -> Iterator[d
             continue
         record = parse_release(element)
         root.remove(element)
-        if not is_jazz_release(record):
+        master_id = str(record.get("discogs_master_id") or "").strip()
+        if not is_jazz_release(record) and not (include_master_ids and master_id in include_master_ids):
             continue
         yield record
         emitted += 1

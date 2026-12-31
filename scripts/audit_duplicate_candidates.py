@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Generate pairwise, take-aware duplicate candidates; never merges automatically."""
 from __future__ import annotations
-import argparse, json, re, unicodedata
+import argparse, json, re, sys, unicodedata
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from datetime import date
 from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from scripts.fuzzy_recording_match import performance_conflict, score_pair
 
 TAKE_PATTERNS = (
     re.compile(r"\b(?:take|tk)\s*[-#:]?\s*(\d+|[a-z])\b", re.I),
@@ -78,14 +82,8 @@ def take_signals(record: dict) -> set[str]:
     return signals
 
 def contradiction(left: dict, right: dict) -> str | None:
-    left_takes, right_takes = take_signals(left), take_signals(right)
-    if left_takes and right_takes and left_takes.isdisjoint(right_takes):
-        return "conflicting_explicit_take_or_performance_markers"
-    # A single explicit alternate/take marker against an unmarked title is not
-    # proof of a different take, but it is insufficient evidence for merging.
-    if left_takes != right_takes and (left_takes or right_takes):
-        return "inconsistent_take_or_performance_metadata"
-    return None
+    """Only explicit, incompatible performance identities are hard exclusions."""
+    return performance_conflict(left, right)
 
 def artist_names(record: dict) -> set[str]:
     return {str(a.get("name", "")).strip() for a in record.get("artistCredits", []) if str(a.get("name", "")).strip()}
@@ -97,30 +95,33 @@ def _distinctive_artist_name(value: str) -> bool:
     return bool(tokens) and any(len(token) >= 4 for token in tokens)
 
 
+def _artist_name_pair_score(left: str, right: str) -> float:
+    ka, kb = key(left), key(right)
+    if not ka or not kb or not _distinctive_artist_name(left) or not _distinctive_artist_name(right):
+        return 0.0
+    ta, tb = set(ka.split()), set(kb.split())
+    token_score = len(ta & tb) / max(len(ta), len(tb))
+    sorted_score = SequenceMatcher(None, " ".join(sorted(ta)), " ".join(sorted(tb))).ratio()
+    containment = len(ta & tb) / min(len(ta), len(tb)) if min(len(ta), len(tb)) >= 2 else 0.0
+    return max(token_score, sorted_score, containment, SequenceMatcher(None, ka, kb).ratio())
+
+
 def artist_similarity(left: dict, right: dict) -> float:
-    """Compare credited artist names conservatively, ignoring token order."""
-    best = 0.0
-    for a in artist_names(left):
-        for b in artist_names(right):
-            ka, kb = key(a), key(b)
-            if not ka or not kb or not _distinctive_artist_name(a) or not _distinctive_artist_name(b):
-                continue
-            ta, tb = set(ka.split()), set(kb.split())
-            token_score = len(ta & tb) / max(len(ta), len(tb))
-            sequence_score = SequenceMatcher(None, ka, kb).ratio()
-            best = max(best, token_score, sequence_score)
-    return best
+    """Compare names with spelling, order, and leader/ensemble-credit variants."""
+    return max(
+        (_artist_name_pair_score(a, b) for a in artist_names(left) for b in artist_names(right)),
+        default=0.0,
+    )
+
 
 def best_artist_match(left: dict, right: dict) -> dict | None:
     """Return the strongest explicit artist-name comparison for human review."""
     best = None
     for a in sorted(artist_names(left)):
         for b in sorted(artist_names(right)):
-            ka, kb = key(a), key(b)
-            if not ka or not kb or not _distinctive_artist_name(a) or not _distinctive_artist_name(b):
+            score = _artist_name_pair_score(a, b)
+            if score <= 0:
                 continue
-            token_score = len(set(ka.split()) & set(kb.split())) / max(len(set(ka.split())), len(set(kb.split())))
-            score = max(token_score, SequenceMatcher(None, ka, kb).ratio())
             if best is None or score > best["similarity"]:
                 best = {"left": a, "right": b, "similarity": round(score, 4)}
     return best
@@ -142,66 +143,132 @@ def title_similarity(left: str, right: str) -> float:
     return max(token_score, SequenceMatcher(None, a, b).ratio())
 
 
-def fuzzy_candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[dict]:
-    """Find review-only fuzzy matches using rare title-token blocking.
+def shared_release_track_positions(left: dict, right: dict) -> list[dict]:
+    """Find independent appearances where both IDs claim the same release track."""
+    def positions(record: dict) -> dict[tuple[str, str], dict]:
+        result = {}
+        for appearance in record.get("releaseAppearances", []):
+            release_id = appearance.get("releaseId")
+            track_position = appearance.get("position")
+            if track_position is None:
+                disc = appearance.get("discNumber", 1)
+                track = appearance.get("trackNumber")
+                track_position = f"{disc}:{track}" if track is not None else None
+            if release_id and track_position is not None:
+                key_value = (str(release_id), str(track_position))
+                result[key_value] = appearance
+        return result
 
-    Fuzzy similarity can only add review candidates. It never makes a pair
-    merge-eligible, and explicit take/performance conflicts always win.
-    """
+    a, b = positions(left), positions(right)
+    shared = []
+    for release_id, position in sorted(set(a) & set(b)):
+        shared.append({
+            "releaseId": release_id,
+            "position": position,
+            "leftTrackTitle": a[(release_id, position)].get("trackTitle"),
+            "rightTrackTitle": b[(release_id, position)].get("trackTitle"),
+        })
+    return shared
+
+
+def fuzzy_candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[dict]:
+    """Find jazz-aware review candidates; qualifiers/date disagreements stay visible."""
     valid = [r for r in records if r.get("id") and r.get("title")]
     token_index = defaultdict(list)
     for record in valid:
         tokens = {token for token in key(record["title"]).split()
                   if len(token) > 2 and token not in {"the", "and", "from", "with"}}
-        # Exact token blocks keep common-title comparisons cheap. Character
-        # trigrams also let one-edit spelling variants meet without an all-pairs
-        # scan (e.g. "trouble" and "troubble").
         blocking_keys = set()
         for token in tokens:
             blocking_keys.add("w:" + token)
             blocking_keys.update("g:" + token[i:i + 3] for i in range(len(token) - 2))
         for block_key in blocking_keys:
             token_index[block_key].append(record)
+
     pairs = {}
-    for token, group in token_index.items():
-        # Very common words create noisy, expensive blocks with little value.
+    for group in token_index.values():
         if len(group) > 250:
             continue
         for i, left in enumerate(group):
             for right in group[i + 1:]:
                 ids = tuple(sorted((left["id"], right["id"])))
-                if ids in pairs or contradiction(left, right):
+                if ids in pairs:
                     continue
-                if not recording_dates_compatible(left, right):
-                    continue
-                title_score = title_similarity(left["title"], right["title"])
-                artist_score = artist_similarity(left, right)
+                shared_positions = shared_release_track_positions(left, right)
                 ld, rd = left.get("durationSeconds"), right.get("durationSeconds")
-                if not (isinstance(ld, (int, float)) and isinstance(rd, (int, float))):
+                has_durations = isinstance(ld, (int, float)) and isinstance(rd, (int, float))
+                if not has_durations and not shared_positions:
                     continue
-                duration_difference = abs(ld - rd)
-                if duration_difference > duration_tolerance:
+                left_match = {
+                    "id": left["id"], "title": left["title"],
+                    "disambiguation": left.get("disambiguation"),
+                    "notes": left.get("notes"),
+                    "duration_ms": int(ld * 1000) if has_durations else None,
+                    "recording_date": left.get("recordingDate"),
+                    "artists": [a.get("name", "") for a in left.get("artistCredits", [])],
+                }
+                right_match = {
+                    "id": right["id"], "title": right["title"],
+                    "disambiguation": right.get("disambiguation"),
+                    "notes": right.get("notes"),
+                    "duration_ms": int(rd * 1000) if has_durations else None,
+                    "recording_date": right.get("recordingDate"),
+                    "artists": [a.get("name", "") for a in right.get("artistCredits", [])],
+                }
+                result = score_pair(
+                    left_match, right_match,
+                    duration_tolerance_ms=duration_tolerance * 1000,
+                    duration_variant_tolerance_ms=duration_tolerance * 1000,
+                )
+                allowed_classes = {"high_confidence_candidate", "review_candidate"}
+                if shared_positions:
+                    allowed_classes.add("review_candidate_missing_duration")
+                if result["classification"] not in allowed_classes:
                     continue
-                # Require both signals: a close title alone is not identity.
-                if title_score < 0.86 or artist_score < 0.88:
-                    continue
-                # A stronger title can tolerate a modest artist-credit variation,
-                # but the thresholds remain deliberately conservative.
+                evidence = []
+                if "fuzzy_title" in result["evidence"]:
+                    evidence.append("fuzzy_title_similarity")
+                else:
+                    evidence.append("normalized_title")
+                if "artist_credit_similarity" in result["evidence"]:
+                    evidence.append("artist_name_similarity")
+                if "duration_within_tolerance" in result["evidence"]:
+                    evidence.append("close_duration")
+                if shared_positions:
+                    evidence.append("same_release_track_position")
+                evidence.extend(
+                    item for item in result["evidence"]
+                    if item not in {
+                        "fuzzy_title", "normalized_base_title_exact",
+                        "artist_credit_similarity", "duration_within_tolerance",
+                    }
+                )
                 pairs[ids] = {
                     "recordingIds": list(ids),
                     "normalizedTitle": key(left["title"]),
                     "titleVariants": {left["id"]: left["title"], right["id"]: right["title"]},
                     "sharedArtists": sorted(artists(left) & artists(right)),
                     "bestArtistNameMatch": best_artist_match(left, right),
-                    "titleSimilarity": round(title_score, 4),
-                    "artistSimilarity": round(artist_score, 4),
-                    "durationDifferenceSeconds": duration_difference,
-                    "evidence": ["fuzzy_title_similarity", "artist_name_similarity", "close_duration"],
+                    "titleSimilarity": result["titleSimilarity"],
+                    "artistSimilarity": result["artistSimilarity"],
+                    "durationDifferenceSeconds": (
+                        round(result["durationDifferenceMs"] / 1000, 3)
+                        if result["durationDifferenceMs"] is not None else None
+                    ),
+                    "sharedReleaseTrackPositions": shared_positions,
+                    "evidence": list(dict.fromkeys(evidence)),
                     "classification": "fuzzy_review_candidate",
+                    "matchClassification": result["classification"],
+                    "recordingDateConflict": "recording_date_conflict_requires_source_review" in result["evidence"],
+                    "performanceWarnings": [
+                        item for item in result["evidence"]
+                        if item.endswith("_difference") or item.startswith("performance_")
+                        or item.endswith("_incomplete")
+                    ],
+                    "score": result["score"],
                     "mergeEligible": False,
                 }
     return sorted(pairs.values(), key=lambda item: (item["normalizedTitle"], item["recordingIds"]))
-
 
 
 def candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[dict]:
@@ -217,19 +284,53 @@ def candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[di
         for i, left in enumerate(group):
             for right in group[i + 1:]:
                 conflict = contradiction(left, right)
-                if conflict or not recording_dates_compatible(left, right):
+                if conflict:
                     continue
                 shared_artists = artists(left) & artists(right)
                 ld, rd = left.get("durationSeconds"), right.get("durationSeconds")
                 if (shared_artists and isinstance(ld, (int, float)) and
                     isinstance(rd, (int, float)) and abs(ld-rd) <= duration_tolerance):
                     ids = tuple(sorted((left["id"], right["id"])))
+                    left_match = {
+                        "title": left["title"], "disambiguation": left.get("disambiguation"),
+                        "notes": left.get("notes"), "duration_ms": int(ld * 1000),
+                        "recording_date": left.get("recordingDate"),
+                        "artists": [a.get("name", "") for a in left.get("artistCredits", [])],
+                    }
+                    right_match = {
+                        "title": right["title"], "disambiguation": right.get("disambiguation"),
+                        "notes": right.get("notes"), "duration_ms": int(rd * 1000),
+                        "recording_date": right.get("recordingDate"),
+                        "artists": [a.get("name", "") for a in right.get("artistCredits", [])],
+                    }
+                    result = score_pair(
+                        left_match, right_match,
+                        duration_tolerance_ms=duration_tolerance * 1000,
+                        duration_variant_tolerance_ms=duration_tolerance * 1000,
+                    )
+                    if result["classification"] not in {"high_confidence_candidate", "review_candidate"}:
+                        continue
+                    warnings = [
+                        item for item in result["evidence"]
+                        if item.endswith("_difference") or item.startswith("performance_")
+                        or item.endswith("_incomplete")
+                    ]
+                    date_conflict = "recording_date_conflict_requires_source_review" in result["evidence"]
                     pairs[ids] = {
                         "recordingIds": list(ids), "normalizedTitle": normalized,
                         "sharedArtists": sorted(shared_artists),
                         "durationDifferenceSeconds": abs(ld-rd),
-                        "evidence": ["normalized_title", "shared_artist_credit", "close_duration"],
-                        "classification": "likely_duplicate",
+                        "evidence": [
+                            "normalized_title", "shared_artist_credit", "close_duration",
+                            *(["recording_date_conflict_requires_source_review"] if date_conflict else []),
+                            *warnings,
+                        ],
+                        "classification": "review_candidate" if warnings or date_conflict else "likely_duplicate",
+                        "titleSimilarity": result["titleSimilarity"],
+                        "artistSimilarity": result["artistSimilarity"],
+                        "score": result["score"],
+                        "recordingDateConflict": date_conflict,
+                        "performanceWarnings": warnings,
                         "mergeEligible": False,
                     }
     # Fuzzy title/artist comparisons widen the review queue only. They never
@@ -290,8 +391,13 @@ def build_report(records: list[dict]) -> dict:
             key=lambda item: (item[0], item[1]),
         )
         pair = dict(pair)
-        pair["suggestedCanonicalId"] = dated[0][1] if dated else None
-        pair["earliestKnownReleaseDate"] = dated[0][0] if dated else None
+        can_suggest_canonical = (
+            pair.get("classification") in {"likely_duplicate", "high_confidence_duplicate"}
+            and not pair.get("recordingDateConflict")
+            and not pair.get("performanceWarnings")
+        )
+        pair["suggestedCanonicalId"] = dated[0][1] if dated and can_suggest_canonical else None
+        pair["earliestKnownReleaseDate"] = dated[0][0] if dated and can_suggest_canonical else None
         pair["members"] = [{
             "id": r["id"], "title": r["title"],
             "durationSeconds": r.get("durationSeconds"),

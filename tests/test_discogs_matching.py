@@ -1,12 +1,13 @@
 """Tests conservative matching of Discogs track credits to existing MusicBrainz recording identities."""
 
+import json
 import sqlite3
 import unittest
 from pathlib import Path
 
 from scripts.ingest_discogs import (
     credit_applies_to_position, import_releases, instrument_names,
-    match_recording, normalize_name, resolve_person,
+    iter_staged_discogs_releases, match_recording, normalize_name, resolve_person,
 )
 
 
@@ -44,6 +45,8 @@ class DiscogsMatchingTests(unittest.TestCase):
         track["duration_ms"] = 562000
         track["artists"] = [{"name": "John Coltrane"}]
         self.assertIsNone(match_recording(track, [], index))
+        track["artists"] = []
+        self.assertIsNone(match_recording(track, [{"name": "Miles Davis"}], index))
 
     def test_ambiguous_recording_matches_are_skipped(self):
         index = {"so what": [
@@ -124,10 +127,23 @@ class DiscogsMatchingTests(unittest.TestCase):
             "SELECT title,release_date,release_date_precision,country,label,catalog_number,format,discogs_release_id FROM release"
         ).fetchone()
         self.assertEqual(row, ("Kind of Blue", "1959-08-17", "day", "US", "Columbia", "CL 1355", "2 x Vinyl, LP, Album", "901"))
+        self.assertEqual(
+            db.execute(
+                """SELECT source_artist_id,credited_name,display_order
+                   FROM release_source_artist_credit"""
+            ).fetchall(),
+            [("1", "Miles Davis", 1)],
+        )
         track = db.execute(
             "SELECT recording_id,position,track_title,duration_ms FROM release_track"
         ).fetchone()
         self.assertEqual(track, ("r1", "A1", "So What", 562000))
+        self.assertEqual(
+            db.execute(
+                "SELECT discogs_artist_id,credited_name,display_order FROM release_track_artist_credit"
+            ).fetchall(),
+            [(None, "Miles Davis", 1)],
+        )
         self.assertEqual(
             db.execute("SELECT tag,tag_type FROM release_tag ORDER BY tag_type").fetchall(),
             [("Jazz", "genre"), ("Modal", "style")],
@@ -315,6 +331,81 @@ class DiscogsMatchingTests(unittest.TestCase):
         self.assertEqual(assertion["person_id"], db.execute(
             "SELECT person_id FROM recording_credit WHERE credited_as='Cannonball Adderley'"
         ).fetchone()[0])
+
+
+    def test_migrates_legacy_unique_master_identifier_to_many_to_many_table(self):
+        db = sqlite3.connect(":memory:")
+        schema = Path(__file__).resolve().parents[1] / "data" / "schema.sql"
+        db.executescript(schema.read_text(encoding="utf-8"))
+        db.execute(
+            "INSERT INTO source(id,name,source_type) VALUES('discogs-data-dump','Discogs dump','database')"
+        )
+        db.execute("INSERT INTO release(id,title) VALUES('r1','Kind of Blue')")
+        db.execute(
+            """INSERT INTO external_identifier
+               (id,entity_type,entity_id,namespace,external_id,source_id)
+               VALUES('old-master-id','release','r1','discogs-master','77','discogs-data-dump')"""
+        )
+        import_releases(db, iter([]))
+        row = db.execute(
+            """SELECT release_id,external_id FROM release_source_identifier
+               WHERE namespace='discogs-master'"""
+        ).fetchone()
+        self.assertEqual(row, ("r1", "77"))
+
+
+    def test_shared_discogs_master_id_is_retained_for_each_release_edition(self):
+        db = sqlite3.connect(":memory:")
+        schema = Path(__file__).resolve().parents[1] / "data" / "schema.sql"
+        db.executescript(schema.read_text(encoding="utf-8"))
+        releases = [
+            {
+                "discogs_release_id": "1001", "discogs_master_id": "77",
+                "title": "Kind of Blue", "year": "1959",
+                "artists": [{"name": "Miles Davis", "discogs_artist_id": "1"}],
+                "tracks": [],
+            },
+            {
+                "discogs_release_id": "1002", "discogs_master_id": "77",
+                "title": "Kind of Blue", "year": "1960",
+                "artists": [{"name": "Miles Davis", "discogs_artist_id": "1"}],
+                "tracks": [],
+            },
+        ]
+        scanned, matched, added = import_releases(db, iter(releases))
+        self.assertEqual((scanned, matched, added), (2, 0, 0))
+        rows = db.execute(
+            """SELECT r.discogs_release_id, x.external_id, x.source_locator
+               FROM release_source_identifier x JOIN release r ON r.id=x.release_id
+               WHERE x.namespace='discogs-master' ORDER BY r.discogs_release_id"""
+        ).fetchall()
+        self.assertEqual(
+            [(row[0], row[1]) for row in rows],
+            [("1001", "77"), ("1002", "77")],
+        )
+        self.assertIn("release 1001", rows[0][2])
+        self.assertIn("release 1002", rows[1][2])
+
+
+class DiscogsStagedJsonlTests(unittest.TestCase):
+    def test_reads_valid_staged_release_records(self):
+        import io
+        record = {
+            "discogs_release_id": "123",
+            "title": "A Jazz Album",
+            "tracks": [{"title": "A Tune"}],
+        }
+        stream = io.BytesIO((json.dumps(record) + "\n").encode("utf-8"))
+        self.assertEqual(list(iter_staged_discogs_releases(stream)), [record])
+
+    def test_rejects_invalid_or_incomplete_jsonl_rows(self):
+        import io
+        with self.assertRaisesRegex(ValueError, "invalid staged Discogs JSONL"):
+            list(iter_staged_discogs_releases(io.BytesIO(b"{bad json}\n")))
+        with self.assertRaisesRegex(ValueError, "must be an object"):
+            list(iter_staged_discogs_releases(io.BytesIO(b"[]\n")))
+        with self.assertRaisesRegex(ValueError, "lacks a release ID"):
+            list(iter_staged_discogs_releases(io.BytesIO(b'{"tracks":[]}\n')))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,90 @@
+name: Stage approved Discogs dumps
+
+# Manual-only; runs from trusted main on the user-managed Windows runner.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scoped-discogs-dump-stage
+  cancel-in-progress: false
+
+jobs:
+  stage-approved-discogs-files:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Windows, X64, atlas-dumps]
+    timeout-minutes: 720
+    steps:
+      - name: Verify runner workspace and derived output are outside dump container
+        shell: pwsh
+        run: |
+          $sourceContainer = [System.IO.Path]::GetFullPath('E:\MusicBrainzShadow\discogs-dumps')
+          $sourcePrefix = $sourceContainer.TrimEnd('\') + '\'
+          $derivedRoot = [System.IO.Path]::GetFullPath('E:\MusicBrainzShadow\atlas-derived')
+          $runnerWorkspace = [System.IO.Path]::GetFullPath($env:RUNNER_WORKSPACE)
+          $derivedPrefix = $derivedRoot.TrimEnd('\') + '\'
+          $runnerPrefix = $runnerWorkspace.TrimEnd('\') + '\'
+          if ($runnerWorkspace.StartsWith($sourcePrefix, [System.StringComparison]::OrdinalIgnoreCase) -or $runnerWorkspace -eq $sourceContainer) {
+            throw 'Runner workspace must not be inside the Discogs dump container.'
+          }
+          if ($derivedRoot.StartsWith($sourcePrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Derived output must not be inside the Discogs dump container.'
+          }
+          if ($runnerWorkspace.StartsWith($derivedPrefix, [System.StringComparison]::OrdinalIgnoreCase) -or $derivedRoot.StartsWith($runnerPrefix, [System.StringComparison]::OrdinalIgnoreCase) -or $runnerWorkspace -eq $derivedRoot) {
+            throw 'Runner workspace and derived output must be separate directories.'
+          }
+
+      - name: Check out trusted main branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Confirm the two explicitly approved inputs exist
+        shell: pwsh
+        run: |
+          $approved = @(
+            'E:\MusicBrainzShadow\discogs-dumps\2026-12-01\discogs_20261201_releases.xml.gz',
+            'E:\MusicBrainzShadow\discogs-dumps\2026-12-01\discogs_20261201_masters.xml.gz'
+          )
+          foreach ($source in $approved) {
+            if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
+              throw "An explicitly allow-listed Discogs dump was not found: $source"
+            }
+            if ($source.EndsWith('.partial')) {
+              throw 'Partial files are never accepted as source inputs.'
+            }
+          }
+          Write-Host 'Using exactly two allow-listed files: releases and masters.'
+          Write-Host 'No directory listing or recursive search will be performed.'
+
+      - name: Stage Jazz masters to the separate derived-data folder
+        shell: pwsh
+        run: python scripts/stage_scoped_discogs_masters.py
+
+      - name: Stage Jazz releases, including editions of Jazz masters
+        shell: pwsh
+        run: python scripts/stage_scoped_discogs_dump.py
+
+      - name: Build the Discogs-only family review database and report
+        shell: pwsh
+        run: python scripts/run_discogs_family_pipeline.py
+
+      - name: Record staging summaries
+        if: always()
+        shell: pwsh
+        run: |
+          $summaries = @(
+            'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\stage-summary.json',
+            'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\masters-stage-summary.json',
+            'E:\MusicBrainzShadow\atlas-derived\family-pipeline-summary.json'
+          )
+          foreach ($summary in $summaries) {
+            if (Test-Path -LiteralPath $summary -PathType Leaf) {
+              Get-Content -LiteralPath $summary -Raw | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
+            } else {
+              "No completed staging summary: $summary" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
+            }
+          }
