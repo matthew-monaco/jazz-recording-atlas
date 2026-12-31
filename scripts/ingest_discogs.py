@@ -699,6 +699,22 @@ def link_release_track(
             )
 
 
+def iter_staged_discogs_releases(stream: BinaryIO) -> Iterator[dict]:
+    """Read the losslessly staged Jazz-release JSONL without reparsing the XML dump."""
+    for line_number, raw_line in enumerate(stream, start=1):
+        if not raw_line.strip():
+            continue
+        try:
+            record = json.loads(raw_line)
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise ValueError(f"invalid staged Discogs JSONL at line {line_number}: {error}") from error
+        if not isinstance(record, dict):
+            raise ValueError(f"staged Discogs JSONL line {line_number} must be an object")
+        if not record.get("discogs_release_id") or not isinstance(record.get("tracks"), list):
+            raise ValueError(f"staged Discogs JSONL line {line_number} lacks a release ID or track list")
+        yield record
+
+
 def import_releases(db: sqlite3.Connection, releases: Iterator[dict]) -> tuple[int, int, int]:
     register_source(db)
     recording_index, _ = build_recording_index(db)
@@ -734,11 +750,18 @@ def import_releases(db: sqlite3.Connection, releases: Iterator[dict]) -> tuple[i
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", default=None, help="Optional local Discogs releases XML.GZ dump; otherwise stream the latest monthly dump")
+    parser.add_argument("--input", default=None, help="Optional local Discogs releases XML.GZ or staged JSONL file; otherwise stream the latest monthly dump")
+    parser.add_argument("--input-format", choices=("auto", "xml", "jsonl"), default="auto",
+                        help="Input parser; auto selects JSONL for .jsonl files and XML otherwise")
     parser.add_argument("--dump-date", default=None, help="Optional exact dump date (YYYYMMDD) when downloading")
     parser.add_argument("--db", default=str(ROOT / "data" / "atlas.sqlite3"))
     parser.add_argument("--limit", type=int, default=None, help="Optional Jazz release limit for smoke tests")
     args = parser.parse_args()
+    input_format = args.input_format
+    if input_format == "auto":
+        input_format = "jsonl" if args.input and Path(args.input).suffix.casefold() == ".jsonl" else "xml"
+    if input_format == "jsonl" and not args.input:
+        parser.error("--input is required when --input-format=jsonl")
     # A monthly dump is streamed over one long-lived HTTP connection. If that
     # connection drops mid-gzip stream, restart the scan: imports use stable IDs
     # and INSERT OR IGNORE, so already committed batches are safe to replay.
@@ -748,7 +771,14 @@ def main() -> None:
             with open_discogs_dump(args.input, args.dump_date) as source, sqlite3.connect(args.db) as db:
                 db.execute("PRAGMA foreign_keys=ON")
                 db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
-                releases = iter_jazz_releases(source, args.limit)
+                releases = (
+                    iter_staged_discogs_releases(source)
+                    if input_format == "jsonl"
+                    else iter_jazz_releases(source, args.limit)
+                )
+                if input_format == "jsonl" and args.limit is not None:
+                    import itertools
+                    releases = itertools.islice(releases, args.limit)
                 scanned, matched, credits = import_releases(db, releases)
             print(f"Discogs scanned {scanned} Jazz releases; matched {matched} tracks; added {credits} performer credits.")
             return
