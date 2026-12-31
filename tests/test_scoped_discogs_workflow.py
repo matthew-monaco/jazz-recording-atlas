@@ -14,6 +14,7 @@ class ScopedDiscogsWorkflowTests(unittest.TestCase):
         self.assertIn("persist-credentials: false", workflow)
         self.assertNotIn("pull_request:", workflow)
         self.assertIn("python3 scripts/run_discogs_family_pipeline.py", workflow)
+        self.assertIn("group: scoped-discogs-dump-stage-${{ github.run_id }}", workflow)
         self.assertIn("Upload derived family review outputs", workflow)
         self.assertNotIn("Get-ChildItem", workflow)
 
