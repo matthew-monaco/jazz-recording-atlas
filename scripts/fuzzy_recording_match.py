@@ -201,13 +201,18 @@ def _recording_date_conflict(left: dict[str, Any], right: dict[str, Any]) -> boo
     return bool(a and b and max(a[0], b[0]) > min(a[1], b[1]))
 
 
-def score_pair(left: dict[str, Any], right: dict[str, Any]) -> dict[str, Any]:
+def score_pair(
+    left: dict[str, Any],
+    right: dict[str, Any],
+    duration_tolerance_ms: int | None = None,
+    duration_variant_tolerance_ms: int = 30000,
+) -> dict[str, Any]:
     """Return transparent scores and a conservative, review-oriented classification."""
     conflict, qualifier_warnings = _qualifier_assessment(left, right)
     title = _title_score(left.get("title", ""), right.get("title", ""))
     artist = _artist_score(left, right)
     delta = _duration_delta(left, right)
-    tolerance = _duration_tolerance(left, right)
+    tolerance = duration_tolerance_ms if duration_tolerance_ms is not None else _duration_tolerance(left, right)
     duration_ok = delta is not None and delta <= tolerance
     duration_score = max(0.0, 1 - delta / tolerance) if duration_ok and tolerance else 0.0
     date_conflict = _recording_date_conflict(left, right)
@@ -242,7 +247,10 @@ def score_pair(left: dict[str, Any], right: dict[str, Any]) -> dict[str, Any]:
         )
     elif title >= title_threshold and artist >= artist_threshold and delta is None:
         classification = "review_candidate_missing_duration"
-    elif title >= title_threshold and artist >= artist_threshold and delta is not None and delta <= 30000:
+    elif (
+        title >= title_threshold and artist >= artist_threshold
+        and delta is not None and delta <= duration_variant_tolerance_ms
+    ):
         classification = "review_candidate_duration_variant"
     elif title >= title_threshold and artist >= artist_threshold and duration_ok:
         classification = "review_candidate"
