@@ -26,6 +26,14 @@ jobs:
     runs-on: [self-hosted, Linux, X64, musicbrainz-shadow]
     timeout-minutes: 720
     steps:
+      - name: Verify runner workspace is outside the E: data mount
+        shell: bash
+        run: |
+          workspace="$(realpath -m "$RUNNER_WORKSPACE")"
+          case "$workspace/" in
+            /mnt/e/*|/media/*) echo "Runner workspace must not be on the E: data drive." >&2; exit 1 ;;
+          esac
+
       - name: Check out trusted main branch
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
