@@ -22,6 +22,7 @@ SOURCE_DIR = Path(r"E:\MusicBrainzShadow\discogs-dumps\2026-12-01")
 SOURCE_FILE = SOURCE_DIR / "discogs_20261201_releases.xml.gz"
 OUTPUT_DIR = Path(r"E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01")
 OUTPUT_FILE = OUTPUT_DIR / "jazz-releases.jsonl"
+MASTER_JSONL = OUTPUT_DIR / "jazz-masters.jsonl"
 SUMMARY_FILE = OUTPUT_DIR / "stage-summary.json"
 
 
@@ -43,12 +44,29 @@ def validate_paths(source: Path, output: Path) -> None:
 
 def stage(source: Path = SOURCE_FILE, output: Path = OUTPUT_FILE) -> dict:
     validate_paths(source, output)
+    master_jsonl = MASTER_JSONL.resolve(strict=True)
+    source_dir = SOURCE_DIR.resolve(strict=False)
+    if source_dir in master_jsonl.parents:
+        raise ValueError("Jazz Masters staging input must be outside the source dump directory")
+    master_ids = set()
+    with master_jsonl.open(encoding="utf-8") as master_stream:
+        for line_number, line in enumerate(master_stream, start=1):
+            if not line.strip():
+                continue
+            try:
+                master = json.loads(line)
+            except json.JSONDecodeError as error:
+                raise ValueError(f"invalid staged Jazz Masters JSONL at line {line_number}: {error}") from error
+            master_id = str(master.get("discogs_master_id") or "").strip()
+            if not master_id:
+                raise ValueError(f"staged Jazz Masters JSONL line {line_number} lacks a master ID")
+            master_ids.add(master_id)
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_name(output.name + ".partial")
     count = 0
     try:
         with gzip.open(source, "rb") as stream, temporary.open("w", encoding="utf-8", newline="\n") as target:
-            for record in iter_jazz_releases(stream):
+            for record in iter_jazz_releases(stream, include_master_ids=master_ids):
                 target.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
                 count += 1
         temporary.replace(output)
