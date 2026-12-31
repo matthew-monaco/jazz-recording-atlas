@@ -55,8 +55,8 @@ class DiscogsMatchingTests(unittest.TestCase):
 
     def test_ambiguous_recording_matches_are_skipped(self):
         index = {"so what": [
-            {"id": "r1", "duration_ms": 562000, "artist_names": {"miles davis"}},
-            {"id": "r2", "duration_ms": 563000, "artist_names": {"miles davis"}},
+            {"id": "r1", "title": "So What", "duration_ms": 562000, "artist_names": {"miles davis"}},
+            {"id": "r2", "title": "So What", "duration_ms": 563000, "artist_names": {"miles davis"}},
         ]}
         track = {"title": "So What", "duration_ms": 562000, "artists": [{"name": "Miles Davis"}]}
         self.assertIsNone(match_recording(track, [], index))
