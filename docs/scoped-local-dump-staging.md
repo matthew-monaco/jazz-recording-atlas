@@ -45,6 +45,29 @@ derived workspace. The importer adds Discogs release/source assertions to the
 derived database; it does not edit either source dump. The staged JSONL is also
 retained, so later imports can be repeated without rereading the 11+ GB XML.GZ.
 
+## Discogs Master family candidates
+
+Each release's Discogs Master ID is stored in a many-to-many
+`release_source_identifier` table, not as a globally unique release identifier.
+That lets the same Master ID remain attached to every edition and preserves the
+source URL and release locator. It also permits conflicting source claims to be
+retained without overwriting them.
+
+After the staged JSONL has been imported, build a read-only family-candidate
+report:
+
+```powershell
+python scripts/audit_discogs_master_families.py `
+  --db 'E:\\MusicBrainzShadow\\atlas-derived\\atlas.sqlite3' `
+  --output 'E:\\MusicBrainzShadow\\atlas-derived\\discogs-2026-12-01\\master-family-candidates.json'
+```
+
+The report compares release dates and tracklists across releases sharing a
+Discogs Master ID. It suggests a date-based earliest-edition lead but does not
+treat that as proof of the original issue. It never creates or verifies a
+`release_family`; compilation, expanded-edition, and programme differences
+remain for review.
+
 ## Execution guardrails
 
 - The workflow is manual-only and only runs when dispatched from `main`.
