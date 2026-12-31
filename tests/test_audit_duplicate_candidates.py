@@ -77,6 +77,33 @@ class DuplicateCandidateTests(unittest.TestCase):
         ]
         self.assertEqual(candidate_pairs(records), [])
 
+    def test_shared_release_track_position_can_surface_missing_duration_pair(self):
+        appearance = {
+            "releaseId": "release-1", "discNumber": 1,
+            "trackNumber": 4, "trackTitle": "Blue Bossa",
+        }
+        left = self.record("a", "Blue Bossa", None, "1963",
+                           releaseAppearances=[appearance])
+        right = self.record("b", "Blue Bossa", None, "1963",
+                            releaseAppearances=[appearance])
+        pairs = candidate_pairs([left, right])
+        self.assertEqual(len(pairs), 1)
+        self.assertEqual(pairs[0]["matchClassification"], "review_candidate_missing_duration")
+        self.assertIn("same_release_track_position", pairs[0]["evidence"])
+        self.assertIsNone(pairs[0]["durationDifferenceSeconds"])
+        self.assertFalse(pairs[0]["mergeEligible"])
+
+    def test_different_release_track_positions_are_not_identity_evidence(self):
+        left = self.record(
+            "a", "Blue Bossa", None, "1963",
+            releaseAppearances=[{"releaseId": "release-1", "trackNumber": 4}],
+        )
+        right = self.record(
+            "b", "Blue Bossa", None, "1963",
+            releaseAppearances=[{"releaseId": "release-1", "trackNumber": 5}],
+        )
+        self.assertEqual(candidate_pairs([left, right]), [])
+
 
     def test_fuzzy_candidates_hold_mono_stereo_mix_variants_for_review(self):
         records = [
