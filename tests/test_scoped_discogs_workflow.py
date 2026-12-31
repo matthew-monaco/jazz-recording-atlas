@@ -32,6 +32,9 @@ class ScopedDiscogsWorkflowTests(unittest.TestCase):
         self.assertNotIn("Get-ChildItem -Recurse", workflow)
         self.assertNotIn("Get-ChildItem E:", workflow)
         self.assertIn("No directory listing or recursive search will be performed.", workflow)
+        self.assertIn("$env:RUNNER_WORKSPACE", workflow)
+        self.assertIn("Runner workspace must not be inside the source dump folder.", workflow)
+        self.assertIn("Derived output must not be inside the source dump folder.", workflow)
 
 
 if __name__ == "__main__":
