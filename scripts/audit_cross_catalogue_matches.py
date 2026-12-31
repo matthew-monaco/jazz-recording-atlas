@@ -15,6 +15,12 @@ from pathlib import Path
 from scripts.fuzzy_recording_match import candidate_pairs
 
 
+def _table_exists(db: sqlite3.Connection, name: str) -> bool:
+    return db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (name,)
+    ).fetchone() is not None
+
+
 def load_catalogues(db: sqlite3.Connection):
     recording_artists = defaultdict(list)
     for recording_id, name in db.execute(
@@ -23,11 +29,13 @@ def load_catalogues(db: sqlite3.Connection):
         recording_artists[recording_id].append(name)
 
     recordings = []
-    for rid, title, duration in db.execute(
-        "SELECT id, canonical_title, duration_ms FROM recording WHERE canonical_title IS NOT NULL"
+    for rid, title, duration, recording_date in db.execute(
+        """SELECT id, canonical_title, duration_ms, recording_date
+           FROM recording WHERE canonical_title IS NOT NULL"""
     ):
         recordings.append({
             "id": rid, "title": title, "duration_ms": duration,
+            "recording_date": recording_date,
             "artists": recording_artists.get(rid, []), "catalogue": "MusicBrainz",
         })
 
@@ -36,6 +44,15 @@ def load_catalogues(db: sqlite3.Connection):
         "SELECT release_id, credited_name FROM release_artist_credit ORDER BY display_order"
     ):
         release_artists[release_id].append(name)
+
+    has_track_credits = _table_exists(db, "release_track_artist_credit")
+    track_artists = defaultdict(list)
+    if has_track_credits:
+        for track_id, name in db.execute(
+            """SELECT release_track_id, credited_name
+               FROM release_track_artist_credit ORDER BY display_order"""
+        ):
+            track_artists[track_id].append(name)
 
     tracks = []
     query = """
@@ -46,12 +63,15 @@ def load_catalogues(db: sqlite3.Connection):
     """
     for row in db.execute(query):
         track_id, release_id, title, duration, position, release_title, date, label, catno, discogs_id = row
+        exact_track_artists = track_artists.get(track_id, [])
         tracks.append({
             "id": track_id, "title": title, "duration_ms": duration,
-            "artists": release_artists.get(release_id, []), "catalogue": "Discogs",
-            "releaseId": release_id, "discogsReleaseId": discogs_id,
-            "releaseTitle": release_title, "releaseDate": date,
-            "label": label, "catalogNumber": catno, "position": position,
+            "artists": exact_track_artists or release_artists.get(release_id, []),
+            "artist_credit_scope": "track" if exact_track_artists else "release_fallback",
+            "catalogue": "Discogs", "releaseId": release_id,
+            "discogsReleaseId": discogs_id, "releaseTitle": release_title,
+            "releaseDate": date, "label": label, "catalogNumber": catno,
+            "position": position,
         })
     return tracks, recordings
 
@@ -69,25 +89,30 @@ def build_report(tracks: list[dict], recordings: list[dict]) -> dict:
             "discogs": {
                 key: left.get(key) for key in (
                     "id", "title", "releaseId", "discogsReleaseId", "releaseTitle",
-                    "releaseDate", "label", "catalogNumber", "position", "artists", "duration_ms"
+                    "releaseDate", "label", "catalogNumber", "position", "artists",
+                    "artist_credit_scope", "duration_ms"
                 )
             },
             "musicbrainz": {
-                key: right.get(key) for key in ("id", "title", "artists", "duration_ms")
+                key: right.get(key) for key in (
+                    "id", "title", "artists", "duration_ms", "recording_date"
+                )
             },
             "decision": "unreviewed",
             "linkApplied": False,
         })
     return {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "discogsUnlinkedTrackCount": len(tracks),
         "musicbrainzRecordingCount": len(recordings),
         "candidatePairCount": len(results),
         "automaticLinksApplied": 0,
         "policy": (
-            "Fuzzy matching broadens discovery across Discogs and MusicBrainz. "
-            "Scores and evidence are review aids, not identity decisions. Explicit "
-            "take/performance conflicts are excluded. No links or merges are applied."
+            "Track-level Discogs artist credits are preferred. Album-level artist "
+            "credits are explicitly marked as weaker fallback evidence and require "
+            "near-exact title and artist agreement. Explicit take/live-studio/vocal "
+            "conflicts are excluded; date and mix differences are surfaced for review. "
+            "No links or merges are applied."
         ),
         "pairs": results,
     }
@@ -103,7 +128,7 @@ def main() -> None:
     report = build_report(tracks, recordings)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     print(
         f"Found {report['candidatePairCount']} cross-catalogue candidates from "
         f"{report['discogsUnlinkedTrackCount']} unlinked Discogs tracks and "
