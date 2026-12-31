@@ -1,6 +1,11 @@
 name: Inventory approved E drive data sources
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/inventory_approved_e_drive_sources.py
+      - .github/workflows/inventory-approved-e-drive-sources.yml
   workflow_dispatch:
 
 permissions:
