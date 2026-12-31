@@ -25,6 +25,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.parse_discogs import iter_jazz_releases
+from scripts.recording_matcher import match_recording
 SOURCE_ID = "discogs-data-dump"
 SOURCE_URL = "https://www.discogs.com/"
 NAMESPACE = uuid.UUID("4a8d3d7d-14c8-4bb8-9f3b-40c71a12c8e7")
@@ -237,41 +238,21 @@ def build_recording_index(db: sqlite3.Connection) -> tuple[dict[str, list[dict]]
             credits[recording_id].add(key)
     index: dict[str, list[dict]] = defaultdict(list)
     for recording_id, title, duration in db.execute(
-        "SELECT id, canonical_title, duration_ms FROM recording WHERE duration_ms IS NOT NULL"
+        "SELECT id, canonical_title, duration_ms FROM recording"
     ):
         key = normalize_name(title)
         if key:
-            index[key].append({
+            candidate = {
                 "id": recording_id,
-                "duration_ms": int(duration),
+                "title": title,
+                "duration_ms": int(duration) if duration is not None else None,
                 "artist_names": credits.get(recording_id, set()),
-            })
+            }
+            index[key].append(candidate)
+            for token in set(key.split()):
+                if len(token) > 1:
+                    index[token].append(candidate)
     return index, credits
-
-
-def match_recording(
-    track: dict, release_artists: list[dict], index: dict[str, list[dict]]
-) -> str | None:
-    title_key = normalize_name(track.get("title"))
-    if not title_key or track.get("duration_ms") is None:
-        return None
-    # Release-level credits are not proof of who is credited on an individual
-    # track (especially compilations and leader-led albums). Keep them as weaker
-    # evidence in the review-only fuzzy audit; never use them for an automatic link.
-    artist_credits = track.get("artists") or []
-    artist_keys = {
-        normalize_name(credit.get("anv") or credit.get("name"))
-        for credit in artist_credits
-    }
-    artist_keys.discard("")
-    if not artist_keys:
-        return None
-    candidates = [
-        candidate for candidate in index.get(title_key, [])
-        if abs(candidate["duration_ms"] - int(track["duration_ms"])) <= DURATION_TOLERANCE_MS
-        and artist_keys.intersection(candidate["artist_names"])
-    ]
-    return candidates[0]["id"] if len(candidates) == 1 else None
 
 
 def register_source(db: sqlite3.Connection) -> None:
@@ -283,7 +264,7 @@ def register_source(db: sqlite3.Connection) -> None:
             SOURCE_ID, "Discogs monthly data dump", "database", SOURCE_URL,
             "CC0 1.0", "https://support.discogs.com/hc/en-us/articles/360009334333-Terms-of-Service",
             "Discogs monthly release data dump; no artwork, marketplace, or user data imported.",
-            "Automatic recording links require an exact title, close duration, and track-level artist-credit match; album-level credits remain separate.",
+            "Recording links use evidence-weighted fuzzy title, artist, and soft duration matching; conflicting explicit take numbers and live/studio conflicts are never auto-linked. Album-level credits are weaker evidence.",
         ),
     )
     db.commit()
@@ -423,7 +404,7 @@ def import_credit(
         (assertion_id, recording_id, json.dumps(assertion, ensure_ascii=False),
          SOURCE_ID, source_url,
          f"Release {release.get('discogs_release_id')}; track {track.get('position') or 'unspecified'}",
-         "Matched by exact normalized title, duration within 3 seconds, and artist credit."),
+         "Matched by evidence-weighted title, artist-credit, and soft duration similarity; conflicting explicit takes are excluded."),
     )
     return 1
 
