@@ -1,0 +1,114 @@
+import json
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import run_discogs_family_pipeline as pipeline
+
+
+class DiscogsFamilyPipelineTests(unittest.TestCase):
+    def test_builds_review_report_from_staged_jsonl_without_source_dump_access(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            derived = root / "atlas-derived"
+            discogs_stage = derived / "discogs-2026-12-01"
+            discogs_stage.mkdir(parents=True)
+            releases = [
+                {
+                    "discogs_release_id": "1001",
+                    "discogs_master_id": "77",
+                    "title": "Kind of Blue",
+                    "year": "1959",
+                    "artists": [],
+                    "labels": [],
+                    "tracks": [{"order": 1, "position": "A1", "title": "So What", "duration_ms": 540000}],
+                },
+                {
+                    "discogs_release_id": "1002",
+                    "discogs_master_id": "77",
+                    "title": "Kind of Blue",
+                    "year": "1960",
+                    "artists": [],
+                    "labels": [],
+                    "tracks": [{"order": 1, "position": "A1", "title": "So What", "duration_ms": 540000}],
+                },
+            ]
+            release_jsonl = discogs_stage / "jazz-releases.jsonl"
+            release_jsonl.write_text("".join(json.dumps(item) + "\n" for item in releases), encoding="utf-8")
+            master_jsonl = discogs_stage / "jazz-masters.jsonl"
+            master_jsonl.write_text(
+                json.dumps({
+                    "discogs_master_id": "77",
+                    "main_release_discogs_id": "1001",
+                    "title": "Kind of Blue",
+                    "year": "1959",
+                    "artists": [],
+                    "genres": ["Jazz"],
+                    "styles": ["Modal"],
+                    "source_url": "https://www.discogs.com/master/77",
+                }) + "\n",
+                encoding="utf-8",
+            )
+            database = derived / "atlas.sqlite3"
+            report_path = discogs_stage / "master-family-candidates.json"
+            summary_path = derived / "family-pipeline-summary.json"
+            dump_container = root / "discogs-dumps"
+
+            with patch.multiple(
+                pipeline,
+                DERIVED_DIR=discogs_stage,
+                DATABASE=database,
+                FAMILY_REPORT=report_path,
+                SUMMARY=summary_path,
+                RELEASE_JSONL=release_jsonl,
+                MASTER_JSONL=master_jsonl,
+                DUMP_CONTAINER=dump_container,
+            ):
+                summary = pipeline.run()
+
+            self.assertEqual(summary["status"], "completed")
+            self.assertEqual(summary["releases_scanned"], 2)
+            self.assertEqual(summary["recording_matches"], 0)
+            self.assertEqual(summary["musicbrainz_recordings_available"], 0)
+            self.assertEqual(summary["review_required_family_candidates"], 1)
+            self.assertEqual(summary["automatic_family_verifications"], 0)
+            self.assertEqual(summary["source_dump_access"], "none; this stage consumes only the two staged JSONL files")
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            family = report["release_family_candidates"][0]
+            self.assertEqual(family["discogs_master_id"], "77")
+            self.assertEqual(family["mapped_discogs_main_release_candidate_ids"], [
+                next(
+                    release["release_id"] for release in family["releases"]
+                    if release["discogs_release_id"] == "1001"
+                )
+            ])
+            self.assertTrue(summary_path.is_file())
+            self.assertTrue(database.is_file())
+
+    def test_refuses_staged_jsonl_inside_dump_container(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            dump_container = root / "discogs-dumps"
+            source = dump_container / "2026-12-01"
+            source.mkdir(parents=True)
+            release_jsonl = source / "jazz-releases.jsonl"
+            master_jsonl = source / "jazz-masters.jsonl"
+            release_jsonl.write_text("", encoding="utf-8")
+            master_jsonl.write_text("", encoding="utf-8")
+            with patch.multiple(
+                pipeline,
+                DATABASE=root / "derived" / "atlas.sqlite3",
+                FAMILY_REPORT=root / "derived" / "family.json",
+                SUMMARY=root / "derived" / "summary.json",
+                RELEASE_JSONL=release_jsonl,
+                MASTER_JSONL=master_jsonl,
+                DUMP_CONTAINER=dump_container,
+            ):
+                with self.assertRaisesRegex(ValueError, "outside the source dump container"):
+                    pipeline.validate_paths()
+
+
+if __name__ == "__main__":
+    unittest.main()
