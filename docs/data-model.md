@@ -39,6 +39,12 @@ release editions, and one release can retain more than one source assertion if
 catalogue evidence conflicts. They are candidate album-family evidence only;
 they do not create or verify `release_family` membership by themselves.
 
+The Discogs Masters dump is retained separately in
+`discogs_master_source_record`, including its `main_release` pointer, title,
+year, artist credits, genres, styles, source URL, and snapshot locator. Multiple
+monthly snapshots can coexist. A mapped `main_release` pointer is a Discogs
+claim to review, not automatic proof that the release is the original issue.
+
 ## Extending the schema
 
 Add rows, controlled vocabularies, and migrations rather than artist-specific columns. New source types, identifiers, roles, instruments, genres, and review states should be documented. Never delete raw source evidence when canonical entities are merged.
