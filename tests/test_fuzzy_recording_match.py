@@ -87,6 +87,20 @@ class FuzzyRecordingMatchTests(unittest.TestCase):
                             self.rec("b", "Blue Monk (Studio)"))
         self.assertEqual(result["classification"], "excluded_performance_conflict")
 
+    def test_arbitrary_parenthetical_text_is_preserved(self):
+        result = score_pair(
+            self.rec("a", "I Love You (And Don't You Forget It)"),
+            self.rec("b", "I Love You"),
+        )
+        self.assertEqual(result["classification"], "not_candidate")
+
+    def test_large_duration_drift_is_review_only_when_identity_text_is_strong(self):
+        result = score_pair(
+            self.rec("a", "Blue Monk", 180000),
+            self.rec("b", "Blue Monk", 195000),
+        )
+        self.assertEqual(result["classification"], "review_candidate_duration_variant")
+
     def test_duration_tolerance_is_capped_for_long_tracks(self):
         left, right = self.rec("a", "A Love Supreme", 1_200_000), self.rec("b", "A Love Supreme", 1_210_000)
         result = score_pair(left, right)
