@@ -43,6 +43,16 @@ Both source archives are opened read-only. Temporary and final output files are
 created only in the runner workspace; the source dump folder is never used for output. No source file is renamed, moved,
 truncated, or deleted. A failed parse removes only the temporary derived output.
 
+## MusicBrainz archive completion check
+
+The previously observed MusicBrainz release archive is:
+
+`E:\\MusicBrainzShadow\\runner-work\\jazz-recording-atlas\\_musicbrainz_shadow\\data\\raw\\musicbrainz\\archives\\release.tar.xz.partial`
+
+Its last recorded size was 23,818,877,904 bytes, but the `.partial` suffix means its completion was not established. The new manual-only workflow `Verify approved MusicBrainz release archive` checks only this exact file. It streams the XZ data to completion, verifies the XZ end marker/checksums and the first tar header, and confirms the file size and modification time did not change during the check. It does not extract files or write anything to E:.
+
+A successful result confirms that the file is a complete, readable XZ-compressed tar archive even if the filename still ends in `.partial`. A failed result leaves the file untouched and reports that completion is unconfirmed. The workflow uses the same dedicated `atlas-dumps` runner and is manual-only; it cannot run until that runner is registered. It does not search `E:\\MusicBrainzDumps` or any other folder.
+
 ## Reusing the staged data
 
 The importer consumes the staged release JSONL directly, so the large compressed
