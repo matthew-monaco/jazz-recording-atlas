@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Generate pairwise, take-aware duplicate candidates; never merges automatically."""
 from __future__ import annotations
-import argparse, json, re, unicodedata
+import argparse, json, re, sys, unicodedata
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from datetime import date
 from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from scripts.fuzzy_recording_match import performance_conflict, score_pair
 
 TAKE_PATTERNS = (
