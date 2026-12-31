@@ -1,6 +1,6 @@
 # Cross-catalogue recording reconciliation
 
-The first reconciliation pass is intentionally **discovery-first**. It widens the candidate pool beyond exact title matching without changing recording identities.
+The reconciliation pipeline separates **safe exact linking** from **fuzzy discovery**. Existing automatic Discogs-to-MusicBrainz links now require a track-level artist credit as well as exact normalized title and close duration. Album-level artist credits alone cannot auto-link an individual track. The fuzzy audit then widens discovery for the unmatched remainder without changing recording identities.
 
 ## Run the Discogs ↔ MusicBrainz candidate audit
 
@@ -16,7 +16,7 @@ The audit compares unlinked Discogs release tracks with MusicBrainz recordings. 
 
 ## Evidence model
 
-- **Title:** Unicode/diacritic normalization, punctuation-insensitive token overlap, and character-sequence similarity. Parenthetical text is preserved unless it is a known performance or edition annotation; arbitrary subtitles are not discarded.
+- **Title:** Unicode/diacritic normalization, punctuation-insensitive token overlap, token-order comparison, and character-sequence similarity. Leading articles and known suffix/parenthetical performance annotations are normalized; arbitrary subtitles are preserved. A one-word or surname overlap is not enough.
 - **Artist credit:** token overlap, spelling similarity, and token-order-independent comparison. Discogs track-level artist credits are now preserved separately on each release track and take precedence. If only the album artist is known, the candidate is explicitly marked as using weaker release-level fallback evidence and must meet stricter similarity thresholds.
 - **Duration:** allows the greater of 4 seconds or 1.5% of the longer duration, capped at 10 seconds. This accounts for whole-second Discogs durations versus millisecond MusicBrainz durations without allowing a loose percentage window on long tracks. Differences up to 30 seconds can still surface as review-only duration variants when title and artist evidence are exceptionally strong.
 - **Recording date:** incompatible known session dates are surfaced as a conflict requiring source review, not treated as absolute proof of different recordings. Dates can themselves be wrong or refer to different recording-session conventions.
@@ -28,4 +28,4 @@ The score is a sorting aid, not a probability and not merge authorization. Candi
 
 Candidate generation uses shared title tokens and character trigrams to avoid an unrestricted all-pairs comparison. It is a candidate-generation stage, not a final entity-resolution model. The next stage should incorporate release-family overlap, label/catalogue numbers, Discogs master IDs, MusicBrainz/ISRC identifiers, track positions, composition identity, and source-specific take/session evidence. Conflicting source assertions remain independently stored.
 
-No source dump is modified. No merge is applied by this audit. Any later consolidation should record a reversible merge decision and retain the original identifiers and provenance.
+No source dump is modified. The exact importer only links when track-level credit corroborates title and duration. The fuzzy audit itself remains read-only and does not merge records. Any later consolidation should record a reversible merge decision and retain the original identifiers and provenance.
