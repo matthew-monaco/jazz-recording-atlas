@@ -15,7 +15,8 @@ from scripts.parse_discogs_masters import iter_jazz_masters
 
 SOURCE_DIR = Path(r"E:\MusicBrainzShadow\discogs-dumps\2026-12-01")
 SOURCE_FILE = SOURCE_DIR / "discogs_20261201_masters.xml.gz"
-OUTPUT_DIR = Path(r"E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01")
+DERIVED_ROOT = ROOT / "artifacts"
+OUTPUT_DIR = DERIVED_ROOT / "discogs-2026-12-01"
 OUTPUT_FILE = OUTPUT_DIR / "jazz-masters.jsonl"
 SUMMARY_FILE = OUTPUT_DIR / "masters-stage-summary.json"
 
@@ -30,6 +31,9 @@ def validate_paths(source: Path, output: Path) -> None:
     source_dir = SOURCE_DIR.resolve(strict=False)
     if output == source_dir or source_dir in output.parents or output in source_dir.parents:
         raise ValueError("Derived output must be separate from the source dump directory")
+    derived_root = DERIVED_ROOT.resolve(strict=False)
+    if output != derived_root and derived_root not in output.parents:
+        raise ValueError(f"Derived output must stay inside the runner workspace: {output}")
     if output == source:
         raise ValueError("Derived output must not overwrite the source dump")
 
