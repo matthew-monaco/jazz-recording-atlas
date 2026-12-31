@@ -31,6 +31,12 @@ class DiscogsMasterFamilyAuditTests(unittest.TestCase):
              master_id, f"https://www.discogs.com/master/{master_id}",
              f"Discogs release {discogs_id} master_id"),
         )
+        self.db.execute(
+            """INSERT INTO external_identifier
+               (id,entity_type,entity_id,namespace,external_id,source_id)
+               VALUES(?, 'release', ?, 'discogs-release', ?, 'discogs-data-dump')""",
+            (f"release-xid-{release_id}", release_id, discogs_id),
+        )
         for index, title in enumerate(titles, start=1):
             self.db.execute(
                 """INSERT INTO release_track
@@ -56,6 +62,23 @@ class DiscogsMasterFamilyAuditTests(unittest.TestCase):
             [release["discogs_release_id"] for release in family["releases"]],
             ["1001", "1002"],
         )
+
+    def test_discogs_main_release_pointer_is_reported_as_unverified_claim(self):
+        self.add_release("r1", "1001", "77", "1959", ["So What"])
+        self.add_release("r2", "1002", "77", "1960", ["So What"])
+        self.db.execute(
+            """INSERT INTO discogs_master_source_record
+               (id,master_id,main_release_discogs_id,title,year,artists_json,genres_json,
+                styles_json,source_id,source_url,source_locator)
+               VALUES('master-77','77','1002','Kind of Blue','1959','[]','[\\"Jazz\\"]',
+                      '[\\"Modal\\"]','discogs-data-dump',
+                      'https://www.discogs.com/master/77','Master 77; dump 2026-12-01')"""
+        )
+        family = build_report(self.db)["release_family_candidates"][0]
+        self.assertEqual(family["discogs_main_release_claims"], ["1002"])
+        self.assertEqual(family["mapped_discogs_main_release_candidate_ids"], ["r2"])
+        self.assertIn("not automatically verified", family["main_release_note"])
+        self.assertEqual(family["discogs_master_source_records"][0]["genres"], ["Jazz"])
 
     def test_missing_source_identifier_table_fails_clearly(self):
         db = sqlite3.connect(":memory:")
