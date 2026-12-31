@@ -14,7 +14,7 @@ class FuzzyRecordingMatchTests(unittest.TestCase):
         self.assertEqual(len(pairs), 1)
         self.assertIn(pairs[0]["classification"], {"review_candidate", "high_confidence_candidate"})
         self.assertFalse(pairs[0]["mergeEligible"])
-        self.assertIn("strong_title_similarity", pairs[0]["evidence"])
+        self.assertIn("fuzzy_title", pairs[0]["evidence"])
 
     def test_artist_credit_order_variant_is_matched(self):
         result = score_pair(self.rec("a", "Blue Monk", artist="Thelonious Monk"),
