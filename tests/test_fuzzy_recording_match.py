@@ -27,9 +27,11 @@ class FuzzyRecordingMatchTests(unittest.TestCase):
         self.assertEqual(performance_conflict(a, b), "different_explicit_take_numbers")
         self.assertEqual(score_pair(a, b)["classification"], "excluded_performance_conflict")
 
-    def test_mono_stereo_are_excluded(self):
-        self.assertIsNotNone(performance_conflict(self.rec("a", "Blue Monk (Mono)"),
-                                                  self.rec("b", "Blue Monk (Stereo)")))
+    def test_mono_stereo_is_reviewed_as_a_mix_difference(self):
+        result = score_pair(self.rec("a", "Blue Monk (Mono)"),
+                            self.rec("b", "Blue Monk (Stereo)"))
+        self.assertEqual(result["classification"], "review_candidate")
+        self.assertIn("mono_stereo_mix_difference", result["evidence"])
 
     def test_missing_duration_requires_very_strong_title_and_artist(self):
         result = score_pair(self.rec("a", "Blue Monk", None),
@@ -46,8 +48,29 @@ class FuzzyRecordingMatchTests(unittest.TestCase):
             self.rec("a", "Blue Monk", recordingDate={"value": "1958-05-01"}),
             self.rec("b", "Blue Monk", recordingDate={"value": "1958-06-14"}),
         )
+        self.assertEqual(result["classification"], "review_candidate")
+        self.assertIn("recording_date_conflict_requires_source_review", result["evidence"])
+
+    def test_album_artist_fallback_requires_near_exact_evidence(self):
+        left = self.rec("a", "Blue Monk", artist="Thelonious Monk", artist_credit_scope="release_fallback")
+        right = self.rec("b", "Blue Monke", artist="Thelonious Monk", artist_credit_scope="release_fallback")
+        self.assertEqual(score_pair(left, right)["classification"], "not_candidate")
+
+    def test_remaster_annotation_does_not_change_recording_identity(self):
+        result = score_pair(self.rec("a", "Blue Monk"),
+                            self.rec("b", "Blue Monk (2002 Remastered)"))
+        self.assertEqual(result["classification"], "high_confidence_candidate")
+
+    def test_parenthetical_subtitle_is_not_discarded(self):
+        result = score_pair(self.rec("a", "Blue Monk (Live at the Five Spot)"),
+                            self.rec("b", "Blue Monk (Studio)"))
         self.assertEqual(result["classification"], "excluded_performance_conflict")
-        self.assertEqual(result["exclusionReason"], "incompatible_known_recording_dates")
+
+    def test_duration_tolerance_is_capped_for_long_tracks(self):
+        left, right = self.rec("a", "A Love Supreme", 1_200_000), self.rec("b", "A Love Supreme", 1_210_000)
+        result = score_pair(left, right)
+        self.assertEqual(result["durationToleranceMs"], 10000)
+        self.assertEqual(result["classification"], "high_confidence_candidate")
 
 
 if __name__ == "__main__":
