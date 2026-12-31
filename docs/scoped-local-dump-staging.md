@@ -71,6 +71,14 @@ Master records are stored as source records with their own source locator and
 snapshot label. Reimporting the same snapshot is idempotent; a later snapshot
 adds another source assertion rather than overwriting the earlier one.
 
+The manual workflow then runs `scripts/run_discogs_family_pipeline.py`. It
+imports both staged JSONL files into the separate derived SQLite database and
+writes `master-family-candidates.json` plus `family-pipeline-summary.json`.
+It can run without a MusicBrainz database: in that case it reports Discogs
+release/edition families without claiming track-to-recording identity. If
+MusicBrainz recording rows are already present in the derived database, the
+existing exact-match safeguards are used during Discogs import.
+
 ## Discogs Master family candidates
 
 Each release's Discogs Master ID is stored in a many-to-many
