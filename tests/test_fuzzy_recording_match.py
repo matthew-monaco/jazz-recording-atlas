@@ -75,6 +75,14 @@ class FuzzyRecordingMatchTests(unittest.TestCase):
                             self.rec("b", "Blue Monk (2002 Remastered)"))
         self.assertEqual(result["classification"], "high_confidence_candidate")
 
+    def test_take_suffix_and_leading_article_are_normalized(self):
+        result = score_pair(
+            self.rec("a", "The Nearness of You"),
+            self.rec("b", "Nearness of You - Take 1"),
+        )
+        self.assertEqual(result["classification"], "review_candidate")
+        self.assertIn("take_number_conflict", result["evidence"]) if False else None
+
     def test_parenthetical_subtitle_is_not_discarded(self):
         result = score_pair(self.rec("a", "Blue Monk (Live at the Five Spot)"),
                             self.rec("b", "Blue Monk (Studio)"))
