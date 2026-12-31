@@ -35,24 +35,42 @@ def stable_id(kind: str, value: str) -> str:
     return str(uuid.uuid5(NAMESPACE, f"{kind}:{value}"))
 
 
-def ensure_discogs_master_column(db: sqlite3.Connection) -> None:
-    """Migrate older derived databases without changing any source dump."""
-    columns = {row[1] for row in db.execute("PRAGMA table_info(release)")}
-    if "discogs_master_id" not in columns:
-        db.execute("ALTER TABLE release ADD COLUMN discogs_master_id TEXT")
-    # Older imports incorrectly treated a Discogs master ID as unique to one
-    # release. Recover the one surviving association; reimporting the staged
-    # JSONL fills the same master ID onto every edition.
+def ensure_release_source_identifier_table(db: sqlite3.Connection) -> None:
+    """Create the many-to-many source-ID table and migrate legacy master links."""
     db.execute(
-        """UPDATE release SET discogs_master_id=(
-             SELECT external_id FROM external_identifier
-             WHERE entity_type='release' AND namespace='discogs-master'
-               AND entity_id=release.id LIMIT 1
-           ) WHERE discogs_master_id IS NULL"""
+        """CREATE TABLE IF NOT EXISTS release_source_identifier (
+             id TEXT PRIMARY KEY,
+             release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,
+             source_id TEXT NOT NULL REFERENCES source(id),
+             namespace TEXT NOT NULL,
+             external_id TEXT NOT NULL,
+             source_url TEXT,
+             source_locator TEXT,
+             UNIQUE(release_id,source_id,namespace,external_id)
+           )"""
     )
     db.execute(
-        "CREATE INDEX IF NOT EXISTS idx_release_discogs_master ON release(discogs_master_id)"
+        """CREATE INDEX IF NOT EXISTS idx_release_source_identifier_lookup
+           ON release_source_identifier(namespace,external_id)"""
     )
+    # Older imports stored a Discogs master as if it uniquely identified one
+    # release. Preserve that surviving assertion while new imports fan the same
+    # master ID out to every edition that Discogs associates with it.
+    legacy = db.execute(
+        """SELECT entity_id,external_id,source_id FROM external_identifier
+           WHERE entity_type='release' AND namespace='discogs-master'"""
+    ).fetchall()
+    for release_id, master_id, source_id in legacy:
+        db.execute(
+            """INSERT OR IGNORE INTO release_source_identifier
+               (id,release_id,source_id,namespace,external_id,source_url,source_locator)
+               VALUES(?,?,?,?,?,?,?)""",
+            (stable_id("discogs-master-source-id", f"{release_id}:{master_id}"),
+             release_id, source_id or SOURCE_ID, "discogs-master", master_id,
+             f"https://www.discogs.com/master/{master_id}", "Legacy release master_id field"),
+        )
+
+
 
 
 def normalize_name(value: str | None) -> str:
@@ -489,10 +507,9 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
     is_musicbrainz_release = bool(is_musicbrainz_release and is_musicbrainz_release[0])
     db.execute(
         """INSERT OR IGNORE INTO release
-           (id,title,release_date,release_date_precision,country,label,catalog_number,format,discogs_release_id,discogs_master_id)
-           VALUES(?,?,?,?,?,?,?,?,?,?)""",
-        (release_id, title, release_date, precision, country, label, catalog_number, format_text, discogs_id,
-         str(release.get("discogs_master_id") or "").strip() or None),
+           (id,title,release_date,release_date_precision,country,label,catalog_number,format,discogs_release_id)
+           VALUES(?,?,?,?,?,?,?,?,?)""",
+        (release_id, title, release_date, precision, country, label, catalog_number, format_text, discogs_id),
     )
     # Fill blanks only; the importer never overwrites a previously curated value.
     db.execute(
@@ -501,11 +518,9 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
              release_date_precision=CASE WHEN release_date IS NULL THEN ? ELSE release_date_precision END,
              country=COALESCE(country,?), label=COALESCE(label,?),
              catalog_number=COALESCE(catalog_number,?), format=COALESCE(format,?),
-             discogs_release_id=COALESCE(discogs_release_id,?),
-             discogs_master_id=COALESCE(discogs_master_id,?)
+             discogs_release_id=COALESCE(discogs_release_id,?)
            WHERE id=?""",
-        (release_date, precision, country, label, catalog_number, format_text, discogs_id,
-         str(release.get("discogs_master_id") or "").strip() or None, release_id),
+        (release_date, precision, country, label, catalog_number, format_text, discogs_id, release_id),
     )
     db.execute(
         """INSERT OR IGNORE INTO external_identifier
@@ -526,7 +541,17 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
                        f"{discogs_id}:{artist_id or credited_name}:{index}"),
              release_id, SOURCE_ID, artist_id, credited_name, artist.get("join"), index),
         )
-    master_id = str(release.get("discogs_master_id") or "").strip() or None
+    master_id = str(release.get("discogs_master_id") or "").strip()
+    if master_id:
+        db.execute(
+            """INSERT OR IGNORE INTO release_source_identifier
+               (id,release_id,source_id,namespace,external_id,source_url,source_locator)
+               VALUES(?,?,?,?,?,?,?)""",
+            (stable_id("discogs-master-source-id", f"{release_id}:{master_id}"),
+             release_id, SOURCE_ID, "discogs-master",
+             master_id, f"https://www.discogs.com/master/{master_id}",
+             f"Discogs release {discogs_id} master_id"),
+        )
     assertions = {
         "title": title, "release_date": release_date, "country": country,
         "label": label, "catalog_number": catalog_number, "format": format_text,
@@ -732,7 +757,7 @@ def iter_staged_discogs_releases(stream: BinaryIO) -> Iterator[dict]:
 
 
 def import_releases(db: sqlite3.Connection, releases: Iterator[dict]) -> tuple[int, int, int]:
-    ensure_discogs_master_column(db)
+    ensure_release_source_identifier_table(db)
     register_source(db)
     recording_index, _ = build_recording_index(db)
     person_index = build_person_index(db)
