@@ -7,7 +7,7 @@ from pathlib import Path
 
 from scripts.ingest_musicbrainz import (
     SOURCE_ID, SOURCE_URL, artist_credit_entries, import_recording_artist_credits,
-    import_recording_personnel_relationships, import_work_relationships,
+    import_recording_personnel_relationships, import_recording_session_relationships, import_work_relationships,
     register_source, stable_id,
 )
 
@@ -84,7 +84,7 @@ def import_catalog(db, release_csv, track_csv, recording_csv):
     db.execute("""CREATE TEMP TABLE mb_release_stage(
       release_mbid TEXT PRIMARY KEY, release_id TEXT NOT NULL,
       release_group_mbid TEXT, release_group_title TEXT, release_date TEXT)""")
-    release_count=track_count=recording_count=recording_credits=personnel=work_links=release_credits=0
+    release_count=track_count=recording_count=recording_credits=personnel=work_links=session_links=release_credits=0
 
     for row in rows(release_csv):
         mbid=str(row.get("release_mbid") or "").strip()
@@ -135,10 +135,13 @@ def import_catalog(db, release_csv, track_csv, recording_csv):
         db.execute("UPDATE recording SET duration_ms=COALESCE(duration_ms,?) WHERE id=?",(duration,recording_id))
         xid(db,"recording",recording_id,"musicbrainz-recording",recording_mbid)
         recording_credits+=import_credit_people(db,recording_id,json_value(row.get("recording_artist_credits_json")))
-        relations=json_value(row.get("recording_artist_relations_json"))+json_value(row.get("recording_work_relations_json"))
+        relations=(json_value(row.get("recording_artist_relations_json"))+
+                   json_value(row.get("recording_work_relations_json"))+
+                   json_value(row.get("recording_session_relations_json")))
         recording_data={"id":recording_mbid,"relations":relations}
         personnel+=import_recording_personnel_relationships(db,recording_id,recording_data)
         work_links+=import_work_relationships(db,recording_id,recording_data)
+        session_links+=import_recording_session_relationships(db,recording_id,recording_data)
         for field,value in (("title",title),("duration_ms",duration)):
             if value is not None:
                 db.execute("""INSERT OR IGNORE INTO source_assertion
@@ -212,7 +215,7 @@ def import_catalog(db, release_csv, track_csv, recording_csv):
     return {"releases_imported":release_count,"release_tracks_imported":track_count,
             "recordings_imported":recording_count,"recording_artist_credits_imported":recording_credits,
             "release_artist_credits_imported":release_credits,"recording_personnel_relationships_imported":personnel,
-            "recording_work_links_imported":work_links,"release_group_families_imported":family_count,
+            "recording_work_links_imported":work_links,"recording_session_relationships_imported":session_links,"release_group_families_imported":family_count,
             "policy":"preserve source MBIDs and credits; release-group membership is exact; earliest edition and all inferred cross-source links remain candidates"}
 
 def main():
