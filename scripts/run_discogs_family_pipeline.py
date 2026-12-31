@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a Discogs-only album-family review database from staged JSONL files."""
+"""Build the shared MusicBrainz, Discogs, and JTD jazz catalog from local staged sources."""
 from __future__ import annotations
 
 import json
