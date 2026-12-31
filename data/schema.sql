@@ -51,6 +51,16 @@ CREATE TABLE IF NOT EXISTS release_artist_credit (
  UNIQUE(release_id,artist_mbid,display_order)
 );
 CREATE TABLE IF NOT EXISTS release_track (id TEXT PRIMARY KEY,release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,recording_id TEXT REFERENCES recording(id),disc_number INTEGER NOT NULL DEFAULT 1,track_number INTEGER NOT NULL,position TEXT,track_title TEXT NOT NULL,duration_ms INTEGER,UNIQUE(release_id,disc_number,track_number));
+CREATE TABLE IF NOT EXISTS release_track_artist_credit (
+ id TEXT PRIMARY KEY,
+ release_track_id TEXT NOT NULL REFERENCES release_track(id) ON DELETE CASCADE,
+ discogs_artist_id TEXT,
+ credited_name TEXT NOT NULL,
+ join_text TEXT,
+ source_id TEXT REFERENCES source(id),
+ display_order INTEGER NOT NULL DEFAULT 100,
+ UNIQUE(release_track_id,discogs_artist_id,display_order)
+);
 CREATE TABLE IF NOT EXISTS release_tag (release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,tag TEXT NOT NULL,tag_type TEXT NOT NULL CHECK(tag_type IN ('genre','style')),source_id TEXT REFERENCES source(id),PRIMARY KEY(release_id,tag,tag_type));
 CREATE TABLE IF NOT EXISTS release_label (
  id TEXT PRIMARY KEY,
