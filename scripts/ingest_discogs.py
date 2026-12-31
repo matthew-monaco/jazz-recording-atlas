@@ -245,7 +245,7 @@ def register_source(db: sqlite3.Connection) -> None:
             SOURCE_ID, "Discogs monthly data dump", "database", SOURCE_URL,
             "CC0 1.0", "https://support.discogs.com/hc/en-us/articles/360009334333-Terms-of-Service",
             "Discogs monthly release data dump; no artwork, marketplace, or user data imported.",
-            "Credits are imported as candidates only after an exact title, close duration, and artist-credit match.",
+            "Automatic recording links require an exact title, close duration, and track-level artist-credit match; album-level credits remain separate.",
         ),
     )
     db.commit()
