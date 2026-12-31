@@ -349,8 +349,13 @@ def build_report(records: list[dict]) -> dict:
             key=lambda item: (item[0], item[1]),
         )
         pair = dict(pair)
-        pair["suggestedCanonicalId"] = dated[0][1] if dated else None
-        pair["earliestKnownReleaseDate"] = dated[0][0] if dated else None
+        can_suggest_canonical = (
+            pair.get("classification") in {"likely_duplicate", "high_confidence_duplicate"}
+            and not pair.get("recordingDateConflict")
+            and not pair.get("performanceWarnings")
+        )
+        pair["suggestedCanonicalId"] = dated[0][1] if dated and can_suggest_canonical else None
+        pair["earliestKnownReleaseDate"] = dated[0][0] if dated and can_suggest_canonical else None
         pair["members"] = [{
             "id": r["id"], "title": r["title"],
             "durationSeconds": r.get("durationSeconds"),
