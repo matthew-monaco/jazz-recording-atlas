@@ -48,9 +48,9 @@ class ScopedDiscogsStageTests(unittest.TestCase):
             self.assertFalse(result["source_modified"])
             self.assertEqual(result["folders_enumerated"], 0)
             self.assertTrue(output.is_file())
-            record = json.loads(output.read_text(encoding="utf-8"))
-            self.assertEqual(record["discogs_release_id"], "123")
             records = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
+            record = records[0]
+            self.assertEqual(record["discogs_release_id"], "123")
             self.assertEqual([item["discogs_release_id"] for item in records], ["123", "124"])
             self.assertEqual(record["tracks"][0]["title"], "Test Tune")
             self.assertTrue((output.parent / "stage-summary.json").is_file())
