@@ -13,7 +13,7 @@ def normalize(value):
     if not value: return ""
     value = unicodedata.normalize("NFKD", str(value))
     value = "".join(c for c in value if not unicodedata.combining(c))
-    value = re.sub(r"\\s*\\(\\d+\\)\\s*$", "", value)
+    value = re.sub(r"\s*\(\d+\)\s*$", "", value)
     return " ".join(re.findall(r"[a-z0-9]+", value.casefold()))
 
 def take_identity(value):
