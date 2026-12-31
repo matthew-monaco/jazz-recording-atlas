@@ -21,6 +21,20 @@ class FuzzyRecordingMatchTests(unittest.TestCase):
                             self.rec("b", "Blue Monk", artist="Monk, Thelonious"))
         self.assertGreaterEqual(result["artistSimilarity"], 0.9)
 
+    def test_jazz_leader_credit_matches_ensemble_extension(self):
+        result = score_pair(
+            self.rec("a", "Blue Monk", artist="Thelonious Monk"),
+            self.rec("b", "Blue Monk", artist="Thelonious Monk Quintet"),
+        )
+        self.assertGreaterEqual(result["artistSimilarity"], 0.9)
+
+    def test_single_shared_surname_is_not_enough_artist_evidence(self):
+        result = score_pair(
+            self.rec("a", "Blue Monk", artist="Thelonious Monk"),
+            self.rec("b", "Blue Monk", artist="Charlie Monk"),
+        )
+        self.assertLess(result["artistSimilarity"], 0.82)
+
     def test_different_takes_are_excluded(self):
         a = self.rec("a", "Blue Monk (Take 1)")
         b = self.rec("b", "Blue Monk (Take 2)")
