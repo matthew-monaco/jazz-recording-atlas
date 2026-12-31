@@ -95,6 +95,11 @@ def _qualifier_assessment(left: dict[str, Any], right: dict[str, Any]) -> tuple[
     return None, warnings
 
 
+def performance_conflict(left: dict[str, Any], right: dict[str, Any]) -> str | None:
+    """Backward-compatible accessor for hard identity conflicts only."""
+    return _qualifier_assessment(left, right)[0]
+
+
 def _artist_names(record: dict[str, Any]) -> set[str]:
     values = record.get("artists") or record.get("artistCredits") or []
     result = set()
