@@ -30,6 +30,11 @@ NON_IDENTITY_ANNOTATIONS = re.compile(
     r"\b(?:remaster(?:ed)?|digitally remaster(?:ed)?|bonus track|"
     r"expanded edition|anniversary edition|deluxe edition)\b", re.I
 )
+TAKE_SUFFIX_RE = re.compile(r"\s*[-–—,:]?\s*(?:take|tk)\s*[-#:]?\s*(?:\d+|[a-z])\s*$", re.I)
+VARIANT_SUFFIX_RE = re.compile(
+    r"\s+[-–—:]\s*(?:alternate take|alt\.? take|live|studio|mono|stereo|"
+    r"instrumental|vocal|remix|radio edit)\s*$", re.I
+)
 
 
 def normalize(value: str | None) -> str:
@@ -57,7 +62,13 @@ def _base_title(value: str | None) -> str:
         return match.group(0)
     raw = re.sub(r"\(([^)]*)\)|\[([^]]*)\]", remove, raw)
     raw = NON_IDENTITY_ANNOTATIONS.sub(" ", raw)
-    return normalize(raw)
+    raw = TAKE_SUFFIX_RE.sub(" ", raw)
+    raw = VARIANT_SUFFIX_RE.sub(" ", raw)
+    normalized = normalize(raw)
+    tokens = normalized.split()
+    if len(tokens) > 1 and tokens[0] in {"the", "a", "an"}:
+        normalized = " ".join(tokens[1:])
+    return normalized
 
 
 def _markers(record: dict[str, Any]) -> set[str]:
