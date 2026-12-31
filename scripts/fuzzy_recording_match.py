@@ -114,12 +114,20 @@ def performance_conflict(left: dict[str, Any], right: dict[str, Any]) -> str | N
 def _artist_names(record: dict[str, Any]) -> set[str]:
     values = record.get("artists") or record.get("artistCredits") or []
     result = set()
+    generic_ensemble_terms = {
+        "the", "quintet", "quartet", "trio", "duo", "orchestra",
+        "band", "ensemble", "group",
+    }
     for item in values:
         name = item if isinstance(item, str) else (
             item.get("credited_name") or item.get("anv") or item.get("name") or ""
         )
-        normalized = normalize(name)
-        if normalized and any(len(token) >= 3 for token in normalized.split()):
+        tokens = [
+            token for token in normalize(name).split()
+            if token not in generic_ensemble_terms
+        ]
+        normalized = " ".join(tokens)
+        if normalized and any(len(token) >= 3 for token in tokens):
             result.add(normalized)
     return result
 
