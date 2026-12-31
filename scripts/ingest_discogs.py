@@ -25,7 +25,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.parse_discogs import iter_jazz_releases
-from scripts.recording_matcher import match_recording_sqlite
+from scripts.recording_matcher import match_recording_sqlite, title_similarity
 SOURCE_ID = "discogs-data-dump"
 SOURCE_URL = "https://www.discogs.com/"
 NAMESPACE = uuid.UUID("4a8d3d7d-14c8-4bb8-9f3b-40c71a12c8e7")
@@ -454,7 +454,7 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
         ).fetchall()
         matches = [
             row for row in possible
-            if normalize_name(row[1]) == normalize_name(title)
+            if title_similarity(row[1], title) >= 0.90
             and normalize_name(row[2]) == normalize_name(label)
             and (not country or not row[3] or row[3].casefold() == country.casefold())
         ]
