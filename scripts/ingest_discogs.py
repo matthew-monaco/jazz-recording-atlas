@@ -490,6 +490,19 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
            VALUES(?, 'release', ?, 'discogs-release', ?, ?)""",
         (stable_id("discogs-release-xid", discogs_id), release_id, discogs_id, SOURCE_ID),
     )
+    for index, artist in enumerate(release.get("artists") or [], start=1):
+        credited_name = str(artist.get("anv") or artist.get("name") or "").strip()
+        if not credited_name:
+            continue
+        artist_id = str(artist.get("discogs_artist_id") or "").strip() or None
+        db.execute(
+            """INSERT OR IGNORE INTO release_source_artist_credit
+               (id,release_id,source_id,source_artist_id,credited_name,join_text,display_order)
+               VALUES(?,?,?,?,?,?,?)""",
+            (stable_id("discogs-release-artist-credit",
+                       f"{discogs_id}:{artist_id or credited_name}:{index}"),
+             release_id, SOURCE_ID, artist_id, credited_name, artist.get("join"), index),
+        )
     master_id = str(release.get("discogs_master_id") or "").strip()
     if master_id:
         db.execute(
