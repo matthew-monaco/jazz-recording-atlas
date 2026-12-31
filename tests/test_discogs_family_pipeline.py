@@ -84,7 +84,7 @@ class DiscogsFamilyPipelineTests(unittest.TestCase):
             self.assertEqual(summary["musicbrainz_recordings_available"], 0)
             self.assertEqual(summary["review_required_family_candidates"], 1)
             self.assertEqual(summary["automatic_family_verifications"], 0)
-            self.assertEqual(summary["source_dump_access"], "none; this stage consumes only the two staged JSONL files")
+            self.assertEqual(summary["source_dump_access"], "Discogs staged JSONL, MusicBrainz PostgreSQL exports, and approved JTD metadata archive")
             report = json.loads(report_path.read_text(encoding="utf-8"))
             family = report["release_family_candidates"][0]
             self.assertEqual(family["discogs_master_id"], "77")
