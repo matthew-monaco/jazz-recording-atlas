@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import sys
 from pathlib import Path
@@ -51,7 +52,12 @@ def validate_paths() -> None:
 def run() -> dict:
     validate_paths()
     DATABASE.parent.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(DATABASE) as db:
+    # Build beside the published database and replace it only after the full
+    # three-source import succeeds. A failed rebuild must not destroy the
+    # last completed catalog.
+    build_database = DATABASE.with_name(DATABASE.name + ".building")
+    build_database.unlink(missing_ok=True)
+    with sqlite3.connect(build_database) as db:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
         musicbrainz_summary = import_musicbrainz_catalog(db, MUSICBRAINZ_RELEASE_CSV, MUSICBRAINZ_TRACK_CSV, MUSICBRAINZ_RECORDING_CSV)
@@ -103,7 +109,8 @@ def run() -> dict:
             "family_report": str(FAMILY_REPORT),
             "publication": "not_published",
         }
-        _atomic_json(SUMMARY, summary)
+    os.replace(build_database, DATABASE)
+    _atomic_json(SUMMARY, summary)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return summary
 
