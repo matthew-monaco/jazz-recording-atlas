@@ -91,7 +91,7 @@ jobs:
             python3 scripts/stage_scoped_discogs_dump.py
           fi
 
-      - name: Build the linked Jazz catalog from Discogs and JTD
+      - name: Build the linked Jazz catalog from MusicBrainz, Discogs, and JTD
         shell: bash
         run: python3 scripts/run_discogs_family_pipeline.py
 
