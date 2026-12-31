@@ -13,16 +13,16 @@ concurrency:
 jobs:
   verify-one-approved-archive:
     if: github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, Windows, X64, atlas-dumps]
+    runs-on: [self-hosted, Linux, X64, musicbrainz-shadow]
     timeout-minutes: 720
     steps:
-      - name: Verify runner workspace is not on E:
-        shell: pwsh
+      - name: Verify runner workspace is outside the approved data drive
+        shell: bash
         run: |
-          $workspace = [System.IO.Path]::GetFullPath($env:RUNNER_WORKSPACE)
-          if ([System.IO.Path]::GetPathRoot($workspace) -ieq 'E:\') {
-            throw 'Runner workspace must be on a drive other than E:. E: reads are limited to the explicitly approved MusicBrainzShadow and MusicBrainzDumps roots.'
-          }
+          workspace="$(realpath -m "$RUNNER_WORKSPACE")"
+          case "$workspace/" in
+            /mnt/e/*|/media/*) echo "Runner workspace must not be on the E: data drive." >&2; exit 1 ;;
+          esac
 
       - name: Check out trusted main branch
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -31,19 +31,19 @@ jobs:
           persist-credentials: false
 
       - name: Verify the one previously observed archive
-        shell: pwsh
-        run: python scripts/verify_musicbrainz_release_archive.py
+        shell: bash
+        run: python3 scripts/verify_musicbrainz_release_archive.py
 
       - name: Add verification result to workflow summary
         if: always()
-        shell: pwsh
+        shell: bash
         run: |
-          $summary = Join-Path $env:GITHUB_WORKSPACE 'artifacts/musicbrainz-archive-verification.json'
-          if (Test-Path -LiteralPath $summary -PathType Leaf) {
-            Get-Content -LiteralPath $summary -Raw | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
-          } else {
-            'No completed archive verification report was produced.' | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
-          }
+          summary="$GITHUB_WORKSPACE/artifacts/musicbrainz-archive-verification.json"
+          if [ -f "$summary" ]; then
+            cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No completed archive verification report was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload verification summary only
         if: always()
