@@ -14,11 +14,13 @@ if str(ROOT) not in sys.path:
 from scripts.audit_discogs_master_families import build_report
 from scripts.ingest_discogs import import_releases, iter_staged_discogs_releases
 from scripts.ingest_discogs_masters import import_master_records, iter_master_jsonl
+from scripts.ingest_jtd import open_jtd_archive, iter_jtd_records, import_records
 
 DERIVED_ROOT = ROOT / "artifacts"
 DERIVED_DIR = DERIVED_ROOT / "discogs-2026-12-01"
 DATABASE = DERIVED_ROOT / "atlas.sqlite3"
 FAMILY_REPORT = DERIVED_DIR / "master-family-candidates.json"
+JTD_ARCHIVE = Path("/mnt/e/MusicBrainzShadow/jazz-research-datasets/jtd/jazz-trio-database-v02.zip")
 SUMMARY = DERIVED_DIR / "family-pipeline-summary.json"
 RELEASE_JSONL = DERIVED_DIR / "jazz-releases.jsonl"
 MASTER_JSONL = DERIVED_DIR / "jazz-masters.jsonl"
@@ -56,6 +58,10 @@ def run() -> dict:
             masters_imported = import_master_records(
                 db, iter_master_jsonl(master_stream), "2026-12-01"
             )
+        if not JTD_ARCHIVE.is_file():
+            raise FileNotFoundError(f"Approved JTD metadata archive is missing: {JTD_ARCHIVE}")
+        with open_jtd_archive(str(JTD_ARCHIVE)) as archive:
+            jtd_seen, jtd_created, jtd_performers, jtd_leaders = import_records(db, iter_jtd_records(archive))
         report = build_report(db)
         report["database_context"] = {
             "musicbrainz_recordings_available": db.execute("SELECT COUNT(*) FROM recording").fetchone()[0],
@@ -74,6 +80,11 @@ def run() -> dict:
             "recording_matches": recordings_matched,
             "track_artist_credits_imported": track_credits,
             "masters_imported": masters_imported,
+            "jtd_recordings_processed": jtd_seen,
+            "jtd_recordings_created": jtd_created,
+            "jtd_performer_credits_added": jtd_performers,
+            "jtd_leader_credits_added": jtd_leaders,
+            "jtd_musicbrainz_id_linking": "exact MusicBrainz recording MBID; unmatched Discogs tracks remain unlinked",
             "master_ids_examined": report["master_ids_examined"],
             "review_required_family_candidates": report["candidate_family_count"],
             "musicbrainz_recordings_available": report["database_context"]["musicbrainz_recordings_available"],
