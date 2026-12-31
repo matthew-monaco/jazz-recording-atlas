@@ -52,10 +52,13 @@ class CrossCatalogueAuditTests(unittest.TestCase):
 
     def test_album_artist_is_marked_as_weaker_fallback(self):
         self.db.execute(
-            """INSERT INTO release_artist_credit
-               (id,release_id,artist_mbid,credited_name,artist_type)
-               VALUES('release-ac','dg-release','discogs-album-artist',
-                      'Thelonious Monk','unknown')"""
+            "INSERT INTO source(id,name,source_type) VALUES('discogs-data-dump','Discogs','database')"
+        )
+        self.db.execute(
+            """INSERT INTO release_source_artist_credit
+               (id,release_id,source_id,source_artist_id,credited_name,display_order)
+               VALUES('release-ac','dg-release','discogs-data-dump','discogs-album-artist',
+                      'Thelonious Monk',1)"""
         )
         tracks, _ = load_catalogues(self.db)
         self.assertEqual(tracks[0]["artist_credit_scope"], "track")
