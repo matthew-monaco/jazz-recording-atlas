@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Evidence-weighted fuzzy matching for recording identities across catalogues.
+"""Jazz-aware, evidence-weighted recording candidate generation.
 
-This module proposes candidates; it does not merge records. Explicit performance
-markers and incompatible known session dates are hard exclusions.
+The matcher is deliberately asymmetric about evidence quality: track-level artist
+credits are stronger than release-level credits, explicit take conflicts are
+hard stops, and uncertain metadata creates review candidates rather than merges.
 """
 from __future__ import annotations
 
@@ -12,66 +13,97 @@ from difflib import SequenceMatcher
 from typing import Any
 
 
-PERFORMANCE_MARKERS = {
-    "live": {"live", "concert", "broadcast"},
-    "studio": {"studio"},
-    "rehearsal": {"rehearsal"},
-    "alternate": {"alternate", "alt take"},
-    "take_1": {"take 1", "tk 1"},
-    "take_2": {"take 2", "tk 2"},
-    "mono": {"mono"},
-    "stereo": {"stereo"},
-    "vocal": {"vocal", "vocals"},
-    "instrumental": {"instrumental"},
-    "remix": {"remix", "remixed"},
-    "radio_edit": {"radio edit"},
+TAKE_RE = re.compile(r"\\b(?:take|tk)\\s*[-#:]?\\s*(\\d+|[a-z])\\b", re.I)
+QUALIFIER_PATTERNS = {
+    "live": re.compile(r"\\b(?:live|concert|broadcast)\\b", re.I),
+    "studio": re.compile(r"\\bstudio\\b", re.I),
+    "alternate": re.compile(r"\\b(?:alternate|alt\\.? take)\\b", re.I),
+    "rehearsal": re.compile(r"\\brehearsal\\b", re.I),
+    "remix": re.compile(r"\\bremix(?:ed)?\\b", re.I),
+    "radio_edit": re.compile(r"\\bradio edit\\b", re.I),
+    "vocal": re.compile(r"\\b(?:vocal|vocals|with vocals)\\b", re.I),
+    "instrumental": re.compile(r"\\binstrumental\\b", re.I),
+    "mono": re.compile(r"\\bmono\\b", re.I),
+    "stereo": re.compile(r"\\bstereo\\b", re.I),
 }
+NON_IDENTITY_ANNOTATIONS = re.compile(
+    r"\\b(?:remaster(?:ed)?|digitally remaster(?:ed)?|bonus track|"
+    r"expanded edition|anniversary edition|deluxe edition)\\b", re.I
+)
 
 
 def normalize(value: str | None) -> str:
+    """Normalize typography and punctuation, but do not erase meaningful words."""
     value = unicodedata.normalize("NFKD", str(value or "")).casefold()
     value = "".join(c for c in value if not unicodedata.combining(c))
-    value = re.sub(r"\([^)]*\)", " ", value)
     return " ".join(re.findall(r"[a-z0-9]+", value))
 
 
+def _annotation_text(value: str) -> str:
+    """Extract parenthetical/bracketed text for performance-qualifier inspection."""
+    groups = re.findall(r"\\(([^)]*)\\)|\\[([^]]*)\\]", value or "")
+    return " ".join(a or b for a, b in groups)
+
+
+def _base_title(value: str | None) -> str:
+    """Remove only known edition/performance annotations, not arbitrary subtitles."""
+    raw = str(value or "")
+    def remove(match: re.Match) -> str:
+        note = match.group(1) or match.group(2) or ""
+        if TAKE_RE.search(note) or NON_IDENTITY_ANNOTATIONS.search(note):
+            return " "
+        if any(pattern.search(note) for pattern in QUALIFIER_PATTERNS.values()):
+            return " "
+        return match.group(0)
+    raw = re.sub(r"\\(([^)]*)\\)|\\[([^]]*)\\]", remove, raw)
+    raw = NON_IDENTITY_ANNOTATIONS.sub(" ", raw)
+    return normalize(raw)
+
+
 def _markers(record: dict[str, Any]) -> set[str]:
-    text = " ".join(str(record.get(field) or "") for field in ("title", "disambiguation", "notes")).casefold()
-    found = set()
-    for marker, variants in PERFORMANCE_MARKERS.items():
-        if any(re.search(r"(?<![a-z0-9])" + re.escape(v) + r"(?![a-z0-9])", text) for v in variants):
-            found.add(marker)
-    take = re.search(r"\b(?:take|tk)\s*[-#:]?\s*(\d+|[a-z])\b", text)
+    title = str(record.get("title") or "")
+    text = " ".join([title, str(record.get("disambiguation") or ""), str(record.get("notes") or "")])
+    annotation = _annotation_text(title)
+    search_text = (text + " " + annotation).casefold()
+    found = {name for name, pattern in QUALIFIER_PATTERNS.items() if pattern.search(search_text)}
+    take = TAKE_RE.search(search_text)
     if take:
-        found.add("take:" + take.group(1))
+        found.add("take:" + take.group(1).casefold())
     return found
 
 
-def performance_conflict(left: dict[str, Any], right: dict[str, Any]) -> str | None:
+def _qualifier_assessment(left: dict[str, Any], right: dict[str, Any]) -> tuple[str | None, list[str]]:
     a, b = _markers(left), _markers(right)
-    # Contradictory explicit markers must never be hidden by a high aggregate score.
-    for first, second in (("mono", "stereo"), ("vocal", "instrumental"), ("live", "studio")):
-        if first in a and second in b or second in a and first in b:
-            return f"conflicting_{first}_{second}_markers"
     take_a = {x for x in a if x.startswith("take:")}
     take_b = {x for x in b if x.startswith("take:")}
     if take_a and take_b and take_a != take_b:
-        return "different_explicit_take_numbers"
-    if a and b and a.isdisjoint(b) and (a & {"alternate", "rehearsal", "remix"}) != (b & {"alternate", "rehearsal", "remix"}):
-        return "conflicting_performance_qualifiers"
+        return "different_explicit_take_numbers", ["take_number_conflict"]
+    for first, second in (("live", "studio"), ("vocal", "instrumental")):
+        if first in a and second in b or second in a and first in b:
+            return f"conflicting_{first}_{second}_markers", [f"{first}_{second}_conflict"]
+    # Mono/stereo can be alternate mixes of the same performance; preserve as a
+    # warning rather than treating it as a different take.
+    warnings = []
+    if ("mono" in a and "stereo" in b) or ("stereo" in a and "mono" in b):
+        warnings.append("mono_stereo_mix_difference")
+    identity_qualifiers = {"alternate", "rehearsal", "remix", "radio_edit"}
+    qa, qb = a & identity_qualifiers, b & identity_qualifiers
+    if qa != qb and (qa or qb):
+        warnings.append("performance_qualifier_not_confirmed_on_both_sources")
     if a != b and (a or b):
-        # Unmarked vs marked is a review hold, not a candidate for automatic linking.
-        return "incomplete_performance_qualifier_agreement"
-    return None
+        warnings.append("performance_qualifier_metadata_incomplete")
+    return None, warnings
 
 
 def _artist_names(record: dict[str, Any]) -> set[str]:
     values = record.get("artists") or record.get("artistCredits") or []
     result = set()
     for item in values:
-        name = item if isinstance(item, str) else item.get("name") or item.get("credited_name") or ""
+        name = item if isinstance(item, str) else (
+            item.get("credited_name") or item.get("anv") or item.get("name") or ""
+        )
         normalized = normalize(name)
-        if normalized and any(len(token) >= 4 for token in normalized.split()):
+        if normalized and any(len(token) >= 3 for token in normalized.split()):
             result.add(normalized)
     return result
 
@@ -85,30 +117,43 @@ def _artist_score(left: dict[str, Any], right: dict[str, Any]) -> float:
         for y in b:
             tx, ty = set(x.split()), set(y.split())
             token = len(tx & ty) / max(len(tx), len(ty))
-            best = max(best, token, SequenceMatcher(None, x, y).ratio(),
-                          SequenceMatcher(None, " ".join(sorted(tx)), " ".join(sorted(ty))).ratio())
+            sorted_tokens = SequenceMatcher(None, " ".join(sorted(tx)), " ".join(sorted(ty))).ratio()
+            # Compare both the full credit and token order; handles "Monk, Thelonious"
+            # without letting one shared surname dominate a multi-artist credit.
+            best = max(best, token, sorted_tokens, SequenceMatcher(None, x, y).ratio())
     return best
 
 
 def _title_score(left: str, right: str) -> float:
-    a, b = normalize(left), normalize(right)
+    a, b = _base_title(left), _base_title(right)
     if not a or not b:
         return 0.0
-    ta, tb = set(a.split()), set(b.split())
-    token = len(ta & tb) / max(len(ta), len(tb))
-    return max(token, SequenceMatcher(None, a, b).ratio())
+    ta, tb = a.split(), b.split()
+    token = len(set(ta) & set(tb)) / max(len(set(ta)), len(set(tb)))
+    sorted_token = SequenceMatcher(None, " ".join(sorted(ta)), " ".join(sorted(tb))).ratio()
+    character = SequenceMatcher(None, a, b).ratio()
+    return max(token, sorted_token, character)
 
 
 def _duration_delta(left: dict[str, Any], right: dict[str, Any]) -> int | None:
     a = left.get("duration_ms", left.get("durationMs"))
     b = right.get("duration_ms", right.get("durationMs"))
-    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)) or a <= 0 or b <= 0:
         return None
     return int(abs(a - b))
 
 
-def _recording_dates_compatible(left: dict[str, Any], right: dict[str, Any]) -> bool:
-    """Compare known recording dates at their supplied year/month/day precision."""
+def _duration_tolerance(left: dict[str, Any], right: dict[str, Any]) -> int:
+    a = left.get("duration_ms", left.get("durationMs")) or 0
+    b = right.get("duration_ms", right.get("durationMs")) or 0
+    # Discogs commonly stores whole seconds; MusicBrainz can store milliseconds.
+    # Allow a few seconds of indexing/rounding drift, but cap the tolerance so long
+    # tracks do not get a permissive percentage window.
+    return max(4000, min(10000, int(max(a, b) * 0.015)))
+
+
+def _recording_date_conflict(left: dict[str, Any], right: dict[str, Any]) -> bool:
+    """Return a conflict signal; dates are not hard identity exclusions."""
     from calendar import monthrange
     from datetime import date
 
@@ -132,74 +177,105 @@ def _recording_dates_compatible(left: dict[str, Any], right: dict[str, Any]) -> 
         return None
 
     a, b = interval(left), interval(right)
-    return not a or not b or max(a[0], b[0]) <= min(a[1], b[1])
+    return bool(a and b and max(a[0], b[0]) > min(a[1], b[1]))
 
 
 def score_pair(left: dict[str, Any], right: dict[str, Any]) -> dict[str, Any]:
-    """Return transparent scores and a conservative candidate classification."""
-    conflict = performance_conflict(left, right)
-    if not conflict and not _recording_dates_compatible(left, right):
-        conflict = "incompatible_known_recording_dates"
+    """Return transparent scores and a conservative, review-oriented classification."""
+    conflict, qualifier_warnings = _qualifier_assessment(left, right)
     title = _title_score(left.get("title", ""), right.get("title", ""))
     artist = _artist_score(left, right)
     delta = _duration_delta(left, right)
-    duration_limit = max(5000, int(max(
-        left.get("duration_ms", left.get("durationMs")) or 0,
-        right.get("duration_ms", right.get("durationMs")) or 0,
-    ) * 0.02))
-    duration_score = (max(0.0, 1 - delta / duration_limit) if delta is not None and duration_limit else 0.0)
-    signals = []
-    if title >= 0.86: signals.append("fuzzy_title")
-    if artist >= 0.82: signals.append("fuzzy_artist_credit")
-    if delta is not None and delta <= duration_limit: signals.append("duration_within_tolerance")
-    if normalize(left.get("title")) == normalize(right.get("title")): signals.append("normalized_title_exact")
+    tolerance = _duration_tolerance(left, right)
+    duration_ok = delta is not None and delta <= tolerance
+    duration_score = max(0.0, 1 - delta / tolerance) if duration_ok and tolerance else 0.0
+    date_conflict = _recording_date_conflict(left, right)
+    scope = "release_fallback" if (
+        left.get("artist_credit_scope") == "release_fallback"
+        or right.get("artist_credit_scope") == "release_fallback"
+    ) else "track"
+    # Album-level artist credits are weak evidence for an individual track.
+    title_threshold = 0.97 if scope == "release_fallback" else 0.86
+    artist_threshold = 0.97 if scope == "release_fallback" else 0.82
+    evidence = []
+    if title >= title_threshold:
+        evidence.append("strong_title_similarity")
+    elif title >= 0.86:
+        evidence.append("fuzzy_title")
+    if artist >= artist_threshold:
+        evidence.append("artist_credit_similarity")
+    if duration_ok:
+        evidence.append("duration_within_tolerance")
+    elif delta is not None:
+        evidence.append("duration_difference_outside_tolerance")
+    if _base_title(left.get("title")) == _base_title(right.get("title")):
+        evidence.append("normalized_base_title_exact")
+    if qualifier_warnings:
+        evidence.extend(qualifier_warnings)
+    if date_conflict:
+        evidence.append("recording_date_conflict_requires_source_review")
     if conflict:
         classification = "excluded_performance_conflict"
-    elif title >= 0.94 and artist >= 0.90 and delta is not None and delta <= duration_limit:
-        classification = "high_confidence_candidate"
-    elif title >= 0.86 and artist >= 0.82 and delta is not None and delta <= duration_limit:
-        classification = "review_candidate"
-    elif title >= 0.94 and artist >= 0.90 and delta is None:
+    elif title >= title_threshold and artist >= artist_threshold and duration_ok:
+        classification = "high_confidence_candidate" if not qualifier_warnings and not date_conflict else "review_candidate"
+    elif title >= title_threshold and artist >= artist_threshold and delta is None:
         classification = "review_candidate_missing_duration"
+    elif title >= title_threshold and artist >= artist_threshold and delta is not None and delta <= 30000:
+        classification = "review_candidate_duration_variant"
+    elif title >= title_threshold and artist >= artist_threshold and duration_ok:
+        classification = "review_candidate"
     else:
         classification = "not_candidate"
-    # Scores aid sorting only. They never imply permission to merge.
-    combined = 0.50 * title + 0.35 * artist + 0.15 * duration_score
+    combined = 0.52 * title + 0.33 * artist + 0.15 * duration_score
+    if scope == "release_fallback":
+        combined *= 0.90
+    if qualifier_warnings:
+        combined *= 0.92
+    if date_conflict:
+        combined *= 0.85
     return {
         "classification": classification,
         "score": round(combined, 4),
         "titleSimilarity": round(title, 4),
         "artistSimilarity": round(artist, 4),
+        "artistCreditScope": scope,
         "durationDifferenceMs": delta,
-        "durationToleranceMs": duration_limit,
-        "evidence": signals,
+        "durationToleranceMs": tolerance,
+        "evidence": evidence,
         "exclusionReason": conflict,
         "mergeEligible": False,
     }
 
 
+def _blocking_keys(record: dict[str, Any]) -> set[str]:
+    title = _base_title(record.get("title"))
+    tokens = set(title.split())
+    keys = {"w:" + token for token in tokens if len(token) >= 3}
+    for token in tokens:
+        keys.update("g:" + token[i:i + 3] for i in range(max(0, len(token) - 2)))
+    # Very short titles have too little character evidence; use distinctive artist
+    # tokens as a secondary block, never common initials or articles.
+    for artist in _artist_names(record):
+        for token in artist.split():
+            if len(token) >= 5:
+                keys.add("a:" + token)
+    return keys
+
+
 def candidate_pairs(left_records: list[dict[str, Any]], right_records: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Compare two catalogues using title-token/trigram blocking, not a full cross join."""
+    """Compare likely cross-catalogue pairs using title and artist blocking."""
     blocks: dict[str, list[dict[str, Any]]] = {}
     for record in right_records:
-        title = normalize(record.get("title"))
-        tokens = set(title.split())
-        keys = {"w:" + t for t in tokens if len(t) > 2}
-        for token in tokens:
-            keys.update("g:" + token[i:i + 3] for i in range(max(0, len(token) - 2)))
-        for key in keys:
+        for key in _blocking_keys(record):
             blocks.setdefault(key, []).append(record)
     output, seen = [], set()
     for left in left_records:
-        title = normalize(left.get("title"))
-        tokens = set(title.split())
-        keys = {"w:" + t for t in tokens if len(t) > 2}
-        for token in tokens:
-            keys.update("g:" + token[i:i + 3] for i in range(max(0, len(token) - 2)))
         pool = {}
-        for key in keys:
-            if len(blocks.get(key, ())) <= 500:
-                for right in blocks.get(key, ()):
+        for key in _blocking_keys(left):
+            bucket = blocks.get(key, ())
+            limit = 2000 if key.startswith("a:") else 500
+            if len(bucket) <= limit:
+                for right in bucket:
                     pool[right.get("id", id(right))] = right
         for right in pool.values():
             pair_key = (str(left.get("id")), str(right.get("id")))
@@ -207,7 +283,13 @@ def candidate_pairs(left_records: list[dict[str, Any]], right_records: list[dict
                 continue
             seen.add(pair_key)
             result = score_pair(left, right)
-            if result["classification"] in {"high_confidence_candidate", "review_candidate", "review_candidate_missing_duration"}:
-                output.append({"leftId": left.get("id"), "rightId": right.get("id"),
-                               "leftTitle": left.get("title"), "rightTitle": right.get("title"), **result})
+            if result["classification"] in {
+                "high_confidence_candidate", "review_candidate",
+                "review_candidate_missing_duration", "review_candidate_duration_variant",
+            }:
+                output.append({
+                    "leftId": left.get("id"), "rightId": right.get("id"),
+                    "leftTitle": left.get("title"), "rightTitle": right.get("title"),
+                    **result,
+                })
     return sorted(output, key=lambda row: (-row["score"], str(row["leftId"]), str(row["rightId"])))
