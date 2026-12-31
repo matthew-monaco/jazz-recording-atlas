@@ -35,6 +35,7 @@ class ScopedDiscogsWorkflowTests(unittest.TestCase):
         self.assertIn("$env:RUNNER_WORKSPACE", workflow)
         self.assertIn("Runner workspace must not be inside the Discogs dump container.", workflow)
         self.assertIn("Derived output must not be inside the Discogs dump container.", workflow)
+        self.assertIn("Runner workspace and derived output must be separate directories.", workflow)
         self.assertLess(
             workflow.index("Verify runner workspace and derived output are outside dump container"),
             workflow.index("Check out trusted main branch"),
