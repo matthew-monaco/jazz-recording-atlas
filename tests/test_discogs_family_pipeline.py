@@ -58,6 +58,10 @@ class DiscogsFamilyPipelineTests(unittest.TestCase):
             jtd_archive = root / "jtd-empty.zip"
             with zipfile.ZipFile(jtd_archive, "w"):
                 pass
+            mb_release_csv = discogs_stage / "musicbrainz-release-export.csv"
+            mb_track_csv = discogs_stage / "musicbrainz-release-track-export.csv"
+            mb_release_csv.write_text("release_mbid,title,release_group_mbid,release_group_title,date,country,release_artist_credit,release_artist_credit_id,release_artist_credits_json,labels_json\n", encoding="utf-8")
+            mb_track_csv.write_text("release_mbid,medium_position,track_position,printed_track_number,track_title,track_mbid,recording_mbid,recording_title,recording_length_ms,recording_artist_credits_json,recording_artist_relations_json,recording_work_relations_json,track_artist_credit\n", encoding="utf-8")
 
             with patch.multiple(
                 pipeline,
@@ -69,6 +73,8 @@ class DiscogsFamilyPipelineTests(unittest.TestCase):
                 RELEASE_JSONL=release_jsonl,
                 MASTER_JSONL=master_jsonl,
                 JTD_ARCHIVE=jtd_archive,
+                MUSICBRAINZ_RELEASE_CSV=mb_release_csv,
+                MUSICBRAINZ_TRACK_CSV=mb_track_csv,
             ):
                 summary = pipeline.run()
 
