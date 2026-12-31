@@ -28,6 +28,23 @@ The source dump is opened read-only. Temporary and final output files are create
 only in the derived-data directory. No source file is renamed, moved, truncated,
 or deleted. A failed parse removes only the temporary derived output.
 
+## Reusing the staged data
+
+The importer can consume the staged JSONL directly, so the large compressed XML
+does not need to be decompressed and parsed again for every database build:
+
+```powershell
+python scripts/ingest_discogs.py `
+  --input 'E:\\MusicBrainzShadow\\atlas-derived\\discogs-2026-12-01\\jazz-releases.jsonl' `
+  --input-format jsonl `
+  --db 'E:\\MusicBrainzShadow\\atlas-derived\\atlas.sqlite3'
+```
+
+Run this only after the MusicBrainz database has been built in that separate
+derived workspace. The importer adds Discogs release/source assertions to the
+derived database; it does not edit either source dump. The staged JSONL is also
+retained, so later imports can be repeated without rereading the 11+ GB XML.GZ.
+
 ## Execution guardrails
 
 - The workflow is manual-only and only runs when dispatched from `main`.
