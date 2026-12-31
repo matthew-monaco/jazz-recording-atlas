@@ -79,6 +79,7 @@ class MusicBrainzPostgresCatalogTests(unittest.TestCase):
             self.assertEqual(db.execute("SELECT canonical_name FROM person WHERE musicbrainz_id='pianist-mbid'").fetchone()[0],"Wynton Kelly")
             self.assertEqual(db.execute("SELECT name FROM instrument").fetchone()[0],"piano")
             self.assertEqual(db.execute("SELECT name,catalog_number FROM release_label").fetchone(),("Columbia","CL 1355"))
+            self.assertEqual(db.execute("SELECT label,catalog_number FROM release").fetchone(),("Columbia","CL 1355"))
             self.assertEqual(db.execute("SELECT COUNT(*) FROM release_family_member").fetchone()[0],1)
             self.assertEqual(db.execute("SELECT credited_name FROM release_track_artist_credit").fetchone()[0],"Miles Davis")
             db.close()
