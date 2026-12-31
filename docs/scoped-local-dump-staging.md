@@ -1,0 +1,49 @@
+# Scoped local dump staging
+
+The local-dump workflow is intentionally narrower than a general self-hosted
+runner. It does not inventory or scan the E: drive.
+
+## Approved Discogs input
+
+The only file this stage opens is:
+
+`E:\MusicBrainzShadow\discogs-dumps\2026-12-01\discogs_20261201_releases.xml.gz`
+
+The parser streams that one compressed XML file and retains Jazz release records,
+including the track-level artist credits, labels, catalogue numbers, master IDs,
+release identifiers, and track positions embedded in the releases dump.
+
+It does not open the sibling artists, labels, or masters dumps. Those can be
+integrated in later, separately scoped stages if they prove useful. It does not
+enumerate the source directory or inspect any other path on E:.
+
+## Derived output
+
+The JSONL staging output and run summary are written separately:
+
+- `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\jazz-releases.jsonl`
+- `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\stage-summary.json`
+
+The source dump is opened read-only. Temporary and final output files are created
+only in the derived-data directory. No source file is renamed, moved, truncated,
+or deleted. A failed parse removes only the temporary derived output.
+
+## Execution guardrails
+
+- The workflow is manual-only and only runs when dispatched from `main`.
+- It targets a Windows self-hosted runner carrying the explicit
+  `atlas-dumps` label.
+- It checks out trusted `main`, not pull-request code, and does not persist the
+  checkout token in Git configuration.
+- The Python stage hard-codes the one approved source file and separate output
+  directory. It fails closed if the source path differs or the output overlaps
+  the source folder.
+- The stage does not need the MusicBrainz partial archive and does not touch it.
+- It does not publish to the live website or change canonical recording
+  identities. Its output is source-preserving staging data for subsequent
+  ingestion and reconciliation.
+
+The workflow is prepared in the reconciliation pull request. It cannot run until
+that code is integrated into `main` and the user explicitly installs/registers
+the official GitHub runner with the `atlas-dumps` label. No runner has been
+installed or registered by this change.
