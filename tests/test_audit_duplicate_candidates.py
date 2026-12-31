@@ -138,6 +138,8 @@ class DuplicateCandidateTests(unittest.TestCase):
         self.assertEqual(len(pairs), 1)
         self.assertEqual(pairs[0]["classification"], "review_candidate")
         self.assertTrue(pairs[0]["recordingDateConflict"])
+        report = build_report(records)
+        self.assertIsNone(report["pairs"][0]["suggestedCanonicalId"])
 
     def test_partial_recording_dates_are_compatible_at_supplied_precision(self):
         left = {"recordingDate": {"value": "1958", "precision": "year"}}
