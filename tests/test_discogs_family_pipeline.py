@@ -80,7 +80,6 @@ class DiscogsFamilyPipelineTests(unittest.TestCase):
                 MUSICBRAINZ_RELEASE_CSV=mb_release_csv,
                 MUSICBRAINZ_TRACK_CSV=mb_track_csv,
                 MUSICBRAINZ_RECORDING_CSV=mb_recording_csv,
-                MUSICBRAINZ_RECORDING_CSV=mb_recording_csv,
             ):
                 summary = pipeline.run()
 
