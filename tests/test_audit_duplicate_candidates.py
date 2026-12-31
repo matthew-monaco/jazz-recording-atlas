@@ -124,8 +124,8 @@ class DuplicateCandidateTests(unittest.TestCase):
 
     def test_fuzzy_candidates_hold_original_and_remix_variants_for_review(self):
         records = [
-            self.record("a", "Song", 180, "1980", artist="Artist"),
-            self.record("b", "Song (Radio Edit Remix)", 181, "1980", artist="Artist"),
+            self.record("a", "Song", 180, "1980", artist="Miles Davis"),
+            self.record("b", "Song (Radio Edit Remix)", 181, "1980", artist="Miles Davis"),
         ]
         pairs = candidate_pairs(records)
         self.assertEqual(len(pairs), 1)
@@ -267,10 +267,10 @@ class DuplicateCandidateTests(unittest.TestCase):
         self.assertIsNone(build_report(records)["pairs"][0]["suggestedCanonicalId"])
 
     def test_pairwise_not_transitive_clusters(self):
-        a=self.record("a","Song",180,"1950",artist="Artist A")
-        b=self.record("b","Song",181,"1951",artist="Artist A")
-        c=self.record("c","Song",182,"1952",artist="Artist C")
-        b["artistCredits"].append({"name":"Artist C"})
+        a=self.record("a","Song",180,"1950",artist="Thelonious Monk")
+        b=self.record("b","Song",181,"1951",artist="Thelonious Monk")
+        c=self.record("c","Song",182,"1952",artist="Kenny Dorham")
+        b["artistCredits"].append({"name":"Kenny Dorham"})
         records=[a,b,c]
         pairs=candidate_pairs(records)
         self.assertEqual({tuple(p["recordingIds"]) for p in pairs},
