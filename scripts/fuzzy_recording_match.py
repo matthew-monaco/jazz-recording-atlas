@@ -85,7 +85,8 @@ def _artist_score(left: dict[str, Any], right: dict[str, Any]) -> float:
         for y in b:
             tx, ty = set(x.split()), set(y.split())
             token = len(tx & ty) / max(len(tx), len(ty))
-            best = max(best, token, SequenceMatcher(None, x, y).ratio(),\n                          SequenceMatcher(None, " ".join(sorted(tx)), " ".join(sorted(ty))).ratio())
+            best = max(best, token, SequenceMatcher(None, x, y).ratio(),
+                          SequenceMatcher(None, " ".join(sorted(tx)), " ".join(sorted(ty))).ratio())
     return best
 
 
