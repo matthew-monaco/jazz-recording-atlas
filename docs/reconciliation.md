@@ -1,6 +1,6 @@
 # Cross-catalogue recording reconciliation
 
-The reconciliation pipeline separates **safe exact linking** from **fuzzy discovery**. Existing automatic Discogs-to-MusicBrainz links now require a track-level artist credit as well as exact normalized title and close duration. Album-level artist credits alone cannot auto-link an individual track. The fuzzy audit then widens discovery for the unmatched remainder without changing recording identities.
+The reconciliation pipeline separates **safe exact linking** from **fuzzy discovery**. The same jazz-aware scoring is now shared by the MusicBrainz duplicate audit and the Discogs ↔ MusicBrainz audit, so title normalization, artist-credit variation, duration bounds, and performance warnings are consistent across both. Existing automatic Discogs-to-MusicBrainz links now require a track-level artist credit as well as exact normalized title and close duration. Album-level artist credits alone cannot auto-link an individual track. The fuzzy audit then widens discovery for the unmatched remainder without changing recording identities.
 
 ## Run the Discogs ↔ MusicBrainz candidate audit
 
@@ -22,7 +22,7 @@ The audit compares unlinked Discogs release tracks with MusicBrainz recordings. 
 - **Recording date:** incompatible known session dates are surfaced as a conflict requiring source review, not treated as absolute proof of different recordings. Dates can themselves be wrong or refer to different recording-session conventions.
 - **Performance distinctions:** different explicit take numbers and contradictory live/studio or vocal/instrumental markers are hard exclusions. Mono/stereo differences are review warnings because they may be alternate mixes of the same performance. Alternate-take, rehearsal, remix, and radio-edit qualifiers that appear on only one source become review warnings rather than disappearing during normalization.
 
-The score is a sorting aid, not a probability and not merge authorization. Candidate classes are `high_confidence_candidate`, `review_candidate`, and `review_candidate_missing_duration`. Even high-confidence pairs remain unlinked until corroborated and reviewed.
+The score is a sorting aid, not a probability and not merge authorization. Candidate classes are `high_confidence_candidate`, `review_candidate`, and `review_candidate_missing_duration`. Even high-confidence pairs remain unlinked until corroborated and reviewed. In the MusicBrainz duplicate report, a date or performance-qualifier disagreement remains visible as a review candidate and does not receive a suggested canonical ID.
 
 ## Scale and safety
 
