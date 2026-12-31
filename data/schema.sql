@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS recording_artist_credit (
 CREATE TABLE IF NOT EXISTS recording_credit_instrument (credit_id TEXT NOT NULL REFERENCES recording_credit(id) ON DELETE CASCADE,instrument_id TEXT NOT NULL REFERENCES instrument(id),PRIMARY KEY(credit_id,instrument_id));
 CREATE TABLE IF NOT EXISTS genre (id TEXT PRIMARY KEY,name TEXT NOT NULL UNIQUE,parent_id TEXT REFERENCES genre(id));
 CREATE TABLE IF NOT EXISTS recording_genre (recording_id TEXT NOT NULL REFERENCES recording(id) ON DELETE CASCADE,genre_id TEXT NOT NULL REFERENCES genre(id),PRIMARY KEY(recording_id,genre_id));
-CREATE TABLE IF NOT EXISTS release (id TEXT PRIMARY KEY,title TEXT NOT NULL,release_date TEXT,release_date_precision TEXT NOT NULL DEFAULT 'unknown' CHECK(release_date_precision IN('year','month','day','unknown')),country TEXT,label TEXT,catalog_number TEXT,format TEXT,musicbrainz_release_id TEXT,discogs_release_id TEXT,discogs_master_id TEXT,notes TEXT);
+CREATE TABLE IF NOT EXISTS release (id TEXT PRIMARY KEY,title TEXT NOT NULL,release_date TEXT,release_date_precision TEXT NOT NULL DEFAULT 'unknown' CHECK(release_date_precision IN('year','month','day','unknown')),country TEXT,label TEXT,catalog_number TEXT,format TEXT,musicbrainz_release_id TEXT,discogs_release_id TEXT,notes TEXT);
 CREATE TABLE IF NOT EXISTS release_artist_credit (
  id TEXT PRIMARY KEY, release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,
  artist_mbid TEXT NOT NULL, credited_name TEXT NOT NULL,
@@ -91,6 +91,19 @@ CREATE TABLE IF NOT EXISTS release_identifier (
  UNIQUE(release_id,identifier_type,value,description)
 );
 CREATE TABLE IF NOT EXISTS external_identifier (id TEXT PRIMARY KEY,entity_type TEXT NOT NULL CHECK(entity_type IN('person','work','recording','release','group')),entity_id TEXT NOT NULL,namespace TEXT NOT NULL,external_id TEXT NOT NULL,source_id TEXT REFERENCES source(id),UNIQUE(namespace,external_id));
+CREATE TABLE IF NOT EXISTS release_source_identifier (
+ id TEXT PRIMARY KEY,
+ release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,
+ source_id TEXT NOT NULL REFERENCES source(id),
+ namespace TEXT NOT NULL,
+ external_id TEXT NOT NULL,
+ source_url TEXT,
+ source_locator TEXT,
+ UNIQUE(release_id,source_id,namespace,external_id)
+);
+CREATE INDEX IF NOT EXISTS idx_release_source_identifier_lookup
+ ON release_source_identifier(namespace,external_id);
+
 CREATE TABLE IF NOT EXISTS source_assertion (id TEXT PRIMARY KEY,entity_type TEXT NOT NULL,entity_id TEXT NOT NULL,field_name TEXT NOT NULL,asserted_value TEXT NOT NULL,source_id TEXT NOT NULL REFERENCES source(id),source_url TEXT,source_locator TEXT,confidence TEXT NOT NULL DEFAULT 'medium' CHECK(confidence IN('high','medium','low','unknown')),assertion_status TEXT NOT NULL DEFAULT 'candidate' CHECK(assertion_status IN('accepted','candidate','rejected','disputed')),observed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,notes TEXT);
 CREATE TABLE IF NOT EXISTS merge_decision (id TEXT PRIMARY KEY,entity_type TEXT NOT NULL,survivor_id TEXT NOT NULL,merged_id TEXT NOT NULL,decision TEXT NOT NULL CHECK(decision IN('merged','reversed')),rationale TEXT,decided_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(entity_type,survivor_id,merged_id,decision));
 CREATE TABLE IF NOT EXISTS spotify_match (recording_id TEXT PRIMARY KEY REFERENCES recording(id) ON DELETE CASCADE,spotify_track_id TEXT,spotify_uri TEXT,spotify_url TEXT,match_status TEXT NOT NULL DEFAULT 'pending' CHECK(match_status IN('matched','not_found','pending','needs_review')),match_score REAL,matched_at TEXT,query_used TEXT,notes TEXT);
