@@ -25,7 +25,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.parse_discogs import iter_jazz_releases
-from scripts.recording_matcher import match_recording
+from scripts.recording_matcher import match_recording_sqlite
 SOURCE_ID = "discogs-data-dump"
 SOURCE_URL = "https://www.discogs.com/"
 NAMESPACE = uuid.UUID("4a8d3d7d-14c8-4bb8-9f3b-40c71a12c8e7")
@@ -226,6 +226,15 @@ def open_discogs_dump(input_path: str | None = None, dump_date: str | None = Non
             finally:
                 response.close()
     raise RuntimeError(f"Could not open a Discogs monthly releases dump: {last_error}")
+
+
+def ensure_recording_search_index(db: sqlite3.Connection) -> int:
+    """Build a persistent FTS5 index on disk; the full MB catalog stays out of RAM."""
+    db.execute("""CREATE VIRTUAL TABLE IF NOT EXISTS recording_fts
+        USING fts5(recording_id UNINDEXED,title,tokenize='unicode61 remove_diacritics 2')""")
+    db.execute("DELETE FROM recording_fts")
+    db.execute("INSERT INTO recording_fts(recording_id,title) SELECT id,canonical_title FROM recording")
+    return db.execute("SELECT COUNT(*) FROM recording_fts").fetchone()[0]
 
 
 def build_recording_index(db: sqlite3.Connection) -> tuple[dict[str, list[dict]], dict[str, set[str]]]:
@@ -740,7 +749,7 @@ def iter_staged_discogs_releases(stream: BinaryIO) -> Iterator[dict]:
 def import_releases(db: sqlite3.Connection, releases: Iterator[dict]) -> tuple[int, int, int]:
     register_source(db)
     ensure_release_source_identifier_table(db)
-    recording_index, _ = build_recording_index(db)
+    recording_index_count = ensure_recording_search_index(db)
     person_index = build_person_index(db)
     matched_tracks = credits_added = releases_seen = 0
     for release in releases:
