@@ -74,7 +74,7 @@ jobs:
           $summaries = @(
             (Join-Path $env:GITHUB_WORKSPACE 'artifacts/discogs-2026-12-01/stage-summary.json'),
             (Join-Path $env:GITHUB_WORKSPACE 'artifacts/discogs-2026-12-01/masters-stage-summary.json'),
-            (Join-Path $env:GITHUB_WORKSPACE 'artifacts/family-pipeline-summary.json')
+            (Join-Path $env:GITHUB_WORKSPACE 'artifacts/discogs-2026-12-01/family-pipeline-summary.json')
           )
           foreach ($summary in $summaries) {
             if (Test-Path -LiteralPath $summary -PathType Leaf) {
