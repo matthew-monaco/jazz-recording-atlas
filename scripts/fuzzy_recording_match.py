@@ -118,9 +118,14 @@ def _artist_score(left: dict[str, Any], right: dict[str, Any]) -> float:
             tx, ty = set(x.split()), set(y.split())
             token = len(tx & ty) / max(len(tx), len(ty))
             sorted_tokens = SequenceMatcher(None, " ".join(sorted(tx)), " ".join(sorted(ty))).ratio()
-            # Compare both the full credit and token order; handles "Monk, Thelonious"
-            # without letting one shared surname dominate a multi-artist credit.
-            best = max(best, token, sorted_tokens, SequenceMatcher(None, x, y).ratio())
+            containment = (
+                len(tx & ty) / min(len(tx), len(ty))
+                if min(len(tx), len(ty)) >= 2 else 0.0
+            )
+            # Handles common credited ensemble extensions (e.g. leader vs leader
+            # quintet) while refusing to treat one shared surname as a full match.
+            best = max(best, token, containment, sorted_tokens,
+                       SequenceMatcher(None, x, y).ratio())
     return best
 
 
