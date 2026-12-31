@@ -70,8 +70,8 @@ class DiscogsMasterFamilyAuditTests(unittest.TestCase):
             """INSERT INTO discogs_master_source_record
                (id,master_id,main_release_discogs_id,title,year,artists_json,genres_json,
                 styles_json,source_id,source_url,source_locator)
-               VALUES('master-77','77','1002','Kind of Blue','1959','[]','[\\"Jazz\\"]',
-                      '[\\"Modal\\"]','discogs-data-dump',
+               VALUES('master-77','77','1002','Kind of Blue','1959','[]','["Jazz"]',
+                      '["Modal"]','discogs-data-dump',
                       'https://www.discogs.com/master/77','Master 77; dump 2026-12-01')"""
         )
         family = build_report(self.db)["release_family_candidates"][0]
