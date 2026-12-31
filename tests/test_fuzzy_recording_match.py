@@ -35,6 +35,14 @@ class FuzzyRecordingMatchTests(unittest.TestCase):
         )
         self.assertLess(result["artistSimilarity"], 0.82)
 
+    def test_generic_placeholder_artist_words_are_not_identity_evidence(self):
+        result = score_pair(
+            self.rec("a", "Blue Monk", artist="Artist A"),
+            self.rec("b", "Blue Monk", artist="Artist C"),
+        )
+        self.assertEqual(result["artistSimilarity"], 0.0)
+        self.assertEqual(result["classification"], "not_candidate")
+
     def test_different_takes_are_excluded(self):
         a = self.rec("a", "Blue Monk (Take 1)")
         b = self.rec("b", "Blue Monk (Take 2)")
