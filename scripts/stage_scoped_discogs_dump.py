@@ -83,6 +83,8 @@ def stage(source: Path = SOURCE_FILE, output: Path = OUTPUT_FILE) -> dict:
         "folders_enumerated": 0,
         "other_dump_files_opened": 0,
         "jazz_releases_written": count,
+        "jazz_master_ids_used": len(master_ids),
+        "release_inclusion_rule": "Jazz genres/styles or membership in a staged Jazz Discogs Master",
         "output": str(output),
         "publication": "not_published",
     }
