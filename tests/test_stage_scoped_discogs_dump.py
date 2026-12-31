@@ -16,6 +16,9 @@ class ScopedDiscogsStageTests(unittest.TestCase):
             source_dir.mkdir(parents=True)
             source = source_dir / "discogs_20261201_releases.xml.gz"
             output = root / "atlas-derived" / "discogs-2026-12-01" / "jazz-releases.jsonl"
+            master_jsonl = output.parent / "jazz-masters.jsonl"
+            master_jsonl.parent.mkdir(parents=True)
+            master_jsonl.write_text(json.dumps({"discogs_master_id": "456"}) + "\n", encoding="utf-8")
             xml = b"""<?xml version="1.0" encoding="UTF-8"?>
             <releases>
               <release id="123" master_id="456">
@@ -24,7 +27,8 @@ class ScopedDiscogsStageTests(unittest.TestCase):
                 <artists><artist><id>1</id><name>Test Artist</name></artist></artists>
                 <tracklist><track><position>A1</position><title>Test Tune</title><duration>3:12</duration></track></tracklist>
               </release>
-              <release id="124"><title>Not Jazz</title><genres><genre>Rock</genre></genres></release>
+              <release id="124" master_id="456"><title>Edition without Jazz tags</title><genres><genre>Rock</genre></genres></release>
+              <release id="125"><title>Not in a Jazz master</title><genres><genre>Rock</genre></genres></release>
             </releases>"""
             with gzip.open(source, "wb") as stream:
                 stream.write(xml)
@@ -35,16 +39,19 @@ class ScopedDiscogsStageTests(unittest.TestCase):
                 SOURCE_FILE=source,
                 OUTPUT_DIR=output.parent,
                 OUTPUT_FILE=output,
+                MASTER_JSONL=master_jsonl,
                 SUMMARY_FILE=output.parent / "stage-summary.json",
             ):
                 result = stage.stage(source, output)
 
-            self.assertEqual(result["jazz_releases_written"], 1)
+            self.assertEqual(result["jazz_releases_written"], 2)
             self.assertFalse(result["source_modified"])
             self.assertEqual(result["folders_enumerated"], 0)
             self.assertTrue(output.is_file())
             record = json.loads(output.read_text(encoding="utf-8"))
             self.assertEqual(record["discogs_release_id"], "123")
+            records = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual([item["discogs_release_id"] for item in records], ["123", "124"])
             self.assertEqual(record["tracks"][0]["title"], "Test Tune")
             self.assertTrue((output.parent / "stage-summary.json").is_file())
             self.assertTrue(source.is_file())
