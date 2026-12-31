@@ -758,7 +758,7 @@ def import_releases(db: sqlite3.Connection, releases: Iterator[dict]) -> tuple[i
         positions = [str(track.get("position") or "").strip().upper() for track in release["tracks"]]
         release_credits = release.get("credits") or []
         for track in release["tracks"]:
-            recording_id = match_recording(track, release.get("artists") or [], recording_index)
+            recording_id = match_recording_sqlite(db, track, release.get("artists") or [])
             if release_id:
                 link_release_track(db, release_id, track, recording_id)
             if not recording_id:
