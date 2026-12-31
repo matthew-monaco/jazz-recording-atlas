@@ -95,7 +95,6 @@ jobs:
       - name: Reset derived catalog database while retaining validated source stages
         shell: bash
         run: |
-          rm -f "$GITHUB_WORKSPACE/artifacts/atlas.sqlite3"
           rm -f "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01/master-family-candidates.json"
           rm -f "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01/family-pipeline-summary.json"
 
