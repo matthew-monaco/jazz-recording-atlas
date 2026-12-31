@@ -27,8 +27,8 @@ jobs:
         shell: pwsh
         run: |
           $approved = @(
-            'E:\\MusicBrainzShadow\\discogs-dumps\\2026-12-01\\discogs_20261201_releases.xml.gz',
-            'E:\\MusicBrainzShadow\\discogs-dumps\\2026-12-01\\discogs_20261201_masters.xml.gz'
+            'E:\MusicBrainzShadow\discogs-dumps\2026-12-01\discogs_20261201_releases.xml.gz',
+            'E:\MusicBrainzShadow\discogs-dumps\2026-12-01\discogs_20261201_masters.xml.gz'
           )
           foreach ($source in $approved) {
             if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
@@ -54,8 +54,8 @@ jobs:
         shell: pwsh
         run: |
           $summaries = @(
-            'E:\\MusicBrainzShadow\\atlas-derived\\discogs-2026-12-01\\stage-summary.json',
-            'E:\\MusicBrainzShadow\\atlas-derived\\discogs-2026-12-01\\masters-stage-summary.json'
+            'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\stage-summary.json',
+            'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\masters-stage-summary.json'
           )
           foreach ($summary in $summaries) {
             if (Test-Path -LiteralPath $summary -PathType Leaf) {
