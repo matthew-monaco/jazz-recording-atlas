@@ -107,9 +107,39 @@ def _duration_delta(left: dict[str, Any], right: dict[str, Any]) -> int | None:
     return int(abs(a - b))
 
 
+def _recording_dates_compatible(left: dict[str, Any], right: dict[str, Any]) -> bool:
+    """Compare known recording dates at their supplied year/month/day precision."""
+    from calendar import monthrange
+    from datetime import date
+
+    def interval(record: dict[str, Any]):
+        raw = record.get("recordingDate") or record.get("recording_date")
+        if isinstance(raw, dict):
+            raw = raw.get("value")
+        raw = str(raw or "").strip()
+        try:
+            parts = [int(part) for part in raw.split("-")]
+            if len(parts) == 1:
+                return date(parts[0], 1, 1), date(parts[0], 12, 31)
+            if len(parts) == 2:
+                year, month = parts
+                return date(year, month, 1), date(year, month, monthrange(year, month)[1])
+            if len(parts) == 3:
+                exact = date(parts[0], parts[1], parts[2])
+                return exact, exact
+        except (ValueError, TypeError):
+            return None
+        return None
+
+    a, b = interval(left), interval(right)
+    return not a or not b or max(a[0], b[0]) <= min(a[1], b[1])
+
+
 def score_pair(left: dict[str, Any], right: dict[str, Any]) -> dict[str, Any]:
     """Return transparent scores and a conservative candidate classification."""
     conflict = performance_conflict(left, right)
+    if not conflict and not _recording_dates_compatible(left, right):
+        conflict = "incompatible_known_recording_dates"
     title = _title_score(left.get("title", ""), right.get("title", ""))
     artist = _artist_score(left, right)
     delta = _duration_delta(left, right)
