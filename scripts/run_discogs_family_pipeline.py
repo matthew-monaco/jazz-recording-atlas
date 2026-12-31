@@ -27,6 +27,7 @@ RELEASE_JSONL = DERIVED_DIR / "jazz-releases.jsonl"
 MASTER_JSONL = DERIVED_DIR / "jazz-masters.jsonl"
 MUSICBRAINZ_RELEASE_CSV = DERIVED_DIR / "musicbrainz-release-export.csv"
 MUSICBRAINZ_TRACK_CSV = DERIVED_DIR / "musicbrainz-release-track-export.csv"
+MUSICBRAINZ_RECORDING_CSV = DERIVED_DIR / "musicbrainz-recording-export.csv"
 
 
 def _atomic_json(path: Path, value: dict) -> None:
@@ -42,7 +43,7 @@ def validate_paths() -> None:
         resolved = path.resolve(strict=False)
         if resolved != derived_root and derived_root not in resolved.parents:
             raise ValueError(f"All generated and staged files must remain inside the runner workspace: {resolved}")
-    for path in (RELEASE_JSONL, MASTER_JSONL, MUSICBRAINZ_RELEASE_CSV, MUSICBRAINZ_TRACK_CSV):
+    for path in (RELEASE_JSONL, MASTER_JSONL, MUSICBRAINZ_RELEASE_CSV, MUSICBRAINZ_TRACK_CSV, MUSICBRAINZ_RECORDING_CSV):
         if not path.is_file():
             raise FileNotFoundError(f"Required staged input is missing: {path}")
 
@@ -53,7 +54,7 @@ def run() -> dict:
     with sqlite3.connect(DATABASE) as db:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
-        musicbrainz_summary = import_musicbrainz_catalog(db, MUSICBRAINZ_RELEASE_CSV, MUSICBRAINZ_TRACK_CSV)
+        musicbrainz_summary = import_musicbrainz_catalog(db, MUSICBRAINZ_RELEASE_CSV, MUSICBRAINZ_TRACK_CSV, MUSICBRAINZ_RECORDING_CSV)
         if not JTD_ARCHIVE.is_file():
             raise FileNotFoundError(f"Approved JTD metadata archive is missing: {JTD_ARCHIVE}")
         with open_jtd_archive(str(JTD_ARCHIVE)) as archive:
