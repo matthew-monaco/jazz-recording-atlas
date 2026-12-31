@@ -21,11 +21,11 @@ class ScopedDiscogsWorkflowTests(unittest.TestCase):
             / ".github" / "workflows" / "stage-approved-discogs-dump.yml"
         ).read_text(encoding="utf-8")
         self.assertIn(
-            r"E:\\MusicBrainzShadow\\discogs-dumps\\2026-12-01\\discogs_20261201_releases.xml.gz",
+            r"E:\MusicBrainzShadow\discogs-dumps\2026-12-01\discogs_20261201_releases.xml.gz",
             workflow,
         )
         self.assertIn(
-            r"E:\\MusicBrainzShadow\\discogs-dumps\\2026-12-01\\discogs_20261201_masters.xml.gz",
+            r"E:\MusicBrainzShadow\discogs-dumps\2026-12-01\discogs_20261201_masters.xml.gz",
             workflow,
         )
         self.assertNotIn("Get-ChildItem", workflow)
