@@ -95,30 +95,33 @@ def _distinctive_artist_name(value: str) -> bool:
     return bool(tokens) and any(len(token) >= 4 for token in tokens)
 
 
+def _artist_name_pair_score(left: str, right: str) -> float:
+    ka, kb = key(left), key(right)
+    if not ka or not kb or not _distinctive_artist_name(left) or not _distinctive_artist_name(right):
+        return 0.0
+    ta, tb = set(ka.split()), set(kb.split())
+    token_score = len(ta & tb) / max(len(ta), len(tb))
+    sorted_score = SequenceMatcher(None, " ".join(sorted(ta)), " ".join(sorted(tb))).ratio()
+    containment = len(ta & tb) / min(len(ta), len(tb)) if min(len(ta), len(tb)) >= 2 else 0.0
+    return max(token_score, sorted_score, containment, SequenceMatcher(None, ka, kb).ratio())
+
+
 def artist_similarity(left: dict, right: dict) -> float:
-    """Compare credited artist names conservatively, ignoring token order."""
-    best = 0.0
-    for a in artist_names(left):
-        for b in artist_names(right):
-            ka, kb = key(a), key(b)
-            if not ka or not kb or not _distinctive_artist_name(a) or not _distinctive_artist_name(b):
-                continue
-            ta, tb = set(ka.split()), set(kb.split())
-            token_score = len(ta & tb) / max(len(ta), len(tb))
-            sequence_score = SequenceMatcher(None, ka, kb).ratio()
-            best = max(best, token_score, sequence_score)
-    return best
+    """Compare names with spelling, order, and leader/ensemble-credit variants."""
+    return max(
+        (_artist_name_pair_score(a, b) for a in artist_names(left) for b in artist_names(right)),
+        default=0.0,
+    )
+
 
 def best_artist_match(left: dict, right: dict) -> dict | None:
     """Return the strongest explicit artist-name comparison for human review."""
     best = None
     for a in sorted(artist_names(left)):
         for b in sorted(artist_names(right)):
-            ka, kb = key(a), key(b)
-            if not ka or not kb or not _distinctive_artist_name(a) or not _distinctive_artist_name(b):
+            score = _artist_name_pair_score(a, b)
+            if score <= 0:
                 continue
-            token_score = len(set(ka.split()) & set(kb.split())) / max(len(set(ka.split())), len(set(kb.split())))
-            score = max(token_score, SequenceMatcher(None, ka, kb).ratio())
             if best is None or score > best["similarity"]:
                 best = {"left": a, "right": b, "similarity": round(score, 4)}
     return best
