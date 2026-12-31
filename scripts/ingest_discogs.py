@@ -35,6 +35,26 @@ def stable_id(kind: str, value: str) -> str:
     return str(uuid.uuid5(NAMESPACE, f"{kind}:{value}"))
 
 
+def ensure_discogs_master_column(db: sqlite3.Connection) -> None:
+    """Migrate older derived databases without changing any source dump."""
+    columns = {row[1] for row in db.execute("PRAGMA table_info(release)")}
+    if "discogs_master_id" not in columns:
+        db.execute("ALTER TABLE release ADD COLUMN discogs_master_id TEXT")
+    # Older imports incorrectly treated a Discogs master ID as unique to one
+    # release. Recover the one surviving association; reimporting the staged
+    # JSONL fills the same master ID onto every edition.
+    db.execute(
+        """UPDATE release SET discogs_master_id=(
+             SELECT external_id FROM external_identifier
+             WHERE entity_type='release' AND namespace='discogs-master'
+               AND entity_id=release.id LIMIT 1
+           ) WHERE discogs_master_id IS NULL"""
+    )
+    db.execute(
+        "CREATE INDEX IF NOT EXISTS idx_release_discogs_master ON release(discogs_master_id)"
+    )
+
+
 def normalize_name(value: str | None) -> str:
     if not value:
         return ""
@@ -469,9 +489,10 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
     is_musicbrainz_release = bool(is_musicbrainz_release and is_musicbrainz_release[0])
     db.execute(
         """INSERT OR IGNORE INTO release
-           (id,title,release_date,release_date_precision,country,label,catalog_number,format,discogs_release_id)
-           VALUES(?,?,?,?,?,?,?,?,?)""",
-        (release_id, title, release_date, precision, country, label, catalog_number, format_text, discogs_id),
+           (id,title,release_date,release_date_precision,country,label,catalog_number,format,discogs_release_id,discogs_master_id)
+           VALUES(?,?,?,?,?,?,?,?,?,?)""",
+        (release_id, title, release_date, precision, country, label, catalog_number, format_text, discogs_id,
+         str(release.get("discogs_master_id") or "").strip() or None),
     )
     # Fill blanks only; the importer never overwrites a previously curated value.
     db.execute(
@@ -480,9 +501,11 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
              release_date_precision=CASE WHEN release_date IS NULL THEN ? ELSE release_date_precision END,
              country=COALESCE(country,?), label=COALESCE(label,?),
              catalog_number=COALESCE(catalog_number,?), format=COALESCE(format,?),
-             discogs_release_id=COALESCE(discogs_release_id,?)
+             discogs_release_id=COALESCE(discogs_release_id,?),
+             discogs_master_id=COALESCE(discogs_master_id,?)
            WHERE id=?""",
-        (release_date, precision, country, label, catalog_number, format_text, discogs_id, release_id),
+        (release_date, precision, country, label, catalog_number, format_text, discogs_id,
+         str(release.get("discogs_master_id") or "").strip() or None, release_id),
     )
     db.execute(
         """INSERT OR IGNORE INTO external_identifier
@@ -503,14 +526,7 @@ def import_release_metadata(db: sqlite3.Connection, release: dict) -> str | None
                        f"{discogs_id}:{artist_id or credited_name}:{index}"),
              release_id, SOURCE_ID, artist_id, credited_name, artist.get("join"), index),
         )
-    master_id = str(release.get("discogs_master_id") or "").strip()
-    if master_id:
-        db.execute(
-            """INSERT OR IGNORE INTO external_identifier
-               (id,entity_type,entity_id,namespace,external_id,source_id)
-               VALUES(?, 'release', ?, 'discogs-master', ?, ?)""",
-            (stable_id("discogs-master-xid", master_id), release_id, master_id, SOURCE_ID),
-        )
+    master_id = str(release.get("discogs_master_id") or "").strip() or None
     assertions = {
         "title": title, "release_date": release_date, "country": country,
         "label": label, "catalog_number": catalog_number, "format": format_text,
@@ -716,6 +732,7 @@ def iter_staged_discogs_releases(stream: BinaryIO) -> Iterator[dict]:
 
 
 def import_releases(db: sqlite3.Connection, releases: Iterator[dict]) -> tuple[int, int, int]:
+    ensure_discogs_master_column(db)
     register_source(db)
     recording_index, _ = build_recording_index(db)
     person_index = build_person_index(db)
