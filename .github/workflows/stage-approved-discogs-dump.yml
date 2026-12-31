@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/stage-approved-discogs-dump.yml"
       - "scripts/stage_scoped_discogs_*.py"
+      - "scripts/reuse_scoped_discogs_stage.py"
       - "scripts/parse_discogs*.py"
       - "scripts/ingest_discogs*.py"
       - "scripts/run_discogs_family_pipeline.py"
@@ -41,6 +42,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+          clean: false
 
       - name: Confirm the two explicitly approved inputs exist
         shell: bash
@@ -71,13 +73,23 @@ jobs:
           cd "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01"
           psql --no-psqlrc -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/scripts/musicbrainz_postgres_exports.sql"
 
-      - name: Stage Jazz masters in the runner workspace
+      - name: Reuse or stage Jazz masters in the runner workspace
         shell: bash
-        run: python3 scripts/stage_scoped_discogs_masters.py
+        run: |
+          if python3 scripts/reuse_scoped_discogs_stage.py --kind masters; then
+            echo "Reusing validated staged Jazz Masters JSONL."
+          else
+            python3 scripts/stage_scoped_discogs_masters.py
+          fi
 
-      - name: Stage Jazz releases in the runner workspace, including editions of Jazz masters
+      - name: Reuse or stage Jazz releases in the runner workspace
         shell: bash
-        run: python3 scripts/stage_scoped_discogs_dump.py
+        run: |
+          if python3 scripts/reuse_scoped_discogs_stage.py --kind releases; then
+            echo "Reusing validated staged Jazz releases JSONL."
+          else
+            python3 scripts/stage_scoped_discogs_dump.py
+          fi
 
       - name: Build the linked Jazz catalog from Discogs and JTD
         shell: bash
