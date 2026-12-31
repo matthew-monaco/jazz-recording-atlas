@@ -1,0 +1,44 @@
+name: Inventory approved E drive data sources
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: approved-e-drive-source-inventory
+  cancel-in-progress: false
+
+jobs:
+  inventory-approved-data-roots:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Linux, X64, musicbrainz-shadow]
+    timeout-minutes: 60
+    steps:
+      - name: Verify runner workspace is outside the E drive
+        shell: bash
+        run: |
+          workspace="$(realpath -m "$RUNNER_WORKSPACE")"
+          case "$workspace/" in
+            /mnt/e/*) echo "Runner workspace must not be on the E: data drive." >&2; exit 1 ;;
+          esac
+
+      - name: Check out trusted main branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Inventory only the two approved E drive roots
+        shell: bash
+        run: |
+          python3 scripts/inventory_approved_e_drive_sources.py --output artifacts/e-drive-source-inventory.json
+
+      - name: Upload filename and size inventory
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: approved-e-drive-source-inventory
+          path: artifacts/e-drive-source-inventory.json
+          if-no-files-found: error
+          retention-days: 30
