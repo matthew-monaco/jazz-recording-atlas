@@ -239,19 +239,53 @@ def candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[di
         for i, left in enumerate(group):
             for right in group[i + 1:]:
                 conflict = contradiction(left, right)
-                if conflict or not recording_dates_compatible(left, right):
+                if conflict:
                     continue
                 shared_artists = artists(left) & artists(right)
                 ld, rd = left.get("durationSeconds"), right.get("durationSeconds")
                 if (shared_artists and isinstance(ld, (int, float)) and
                     isinstance(rd, (int, float)) and abs(ld-rd) <= duration_tolerance):
                     ids = tuple(sorted((left["id"], right["id"])))
+                    left_match = {
+                        "title": left["title"], "disambiguation": left.get("disambiguation"),
+                        "notes": left.get("notes"), "duration_ms": int(ld * 1000),
+                        "recording_date": left.get("recordingDate"),
+                        "artists": [a.get("name", "") for a in left.get("artistCredits", [])],
+                    }
+                    right_match = {
+                        "title": right["title"], "disambiguation": right.get("disambiguation"),
+                        "notes": right.get("notes"), "duration_ms": int(rd * 1000),
+                        "recording_date": right.get("recordingDate"),
+                        "artists": [a.get("name", "") for a in right.get("artistCredits", [])],
+                    }
+                    result = score_pair(
+                        left_match, right_match,
+                        duration_tolerance_ms=duration_tolerance * 1000,
+                        duration_variant_tolerance_ms=duration_tolerance * 1000,
+                    )
+                    if result["classification"] == "excluded_performance_conflict":
+                        continue
+                    warnings = [
+                        item for item in result["evidence"]
+                        if item.endswith("_difference") or item.startswith("performance_")
+                        or item.endswith("_incomplete")
+                    ]
+                    date_conflict = "recording_date_conflict_requires_source_review" in result["evidence"]
                     pairs[ids] = {
                         "recordingIds": list(ids), "normalizedTitle": normalized,
                         "sharedArtists": sorted(shared_artists),
                         "durationDifferenceSeconds": abs(ld-rd),
-                        "evidence": ["normalized_title", "shared_artist_credit", "close_duration"],
-                        "classification": "likely_duplicate",
+                        "evidence": [
+                            "normalized_title", "shared_artist_credit", "close_duration",
+                            *(["recording_date_conflict_requires_source_review"] if date_conflict else []),
+                            *warnings,
+                        ],
+                        "classification": "review_candidate" if warnings or date_conflict else "likely_duplicate",
+                        "titleSimilarity": result["titleSimilarity"],
+                        "artistSimilarity": result["artistSimilarity"],
+                        "score": result["score"],
+                        "recordingDateConflict": date_conflict,
+                        "performanceWarnings": warnings,
                         "mergeEligible": False,
                     }
     # Fuzzy title/artist comparisons widen the review queue only. They never
