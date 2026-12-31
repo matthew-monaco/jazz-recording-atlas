@@ -29,7 +29,7 @@ directory, or inspect any other path on E:.
 
 ## Derived output
 
-All staged data and summaries are written separately:
+All staged data, the derived database, and summaries are written inside the checked-out repository's `artifacts/` directory on the runner workspace. The workflow refuses to run if that workspace is on E:, so it does not create or inspect any other E: path. These outputs are uploaded to GitHub as a time-limited Actions artifact:
 
 - `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\jazz-releases.jsonl`
 - `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\stage-summary.json`
@@ -40,7 +40,7 @@ All staged data and summaries are written separately:
 - `E:\MusicBrainzShadow\atlas-derived\family-pipeline-summary.json`
 
 Both source archives are opened read-only. Temporary and final output files are
-created only in the derived-data directory. No source file is renamed, moved,
+created only in the runner workspace; the source dump folder is never used for output. No source file is renamed, moved,
 truncated, or deleted. A failed parse removes only the temporary derived output.
 
 ## Reusing the staged data
@@ -116,13 +116,13 @@ compilation, expanded-edition, and programme differences remain for review.
   Windows service account and filesystem permissions must be reviewed so the
   runner cannot read unrelated personal files. Do not run it under the normal
   everyday account if that account has broad access to E:.
-- Before checkout, it verifies that both the runner workspace and derived
-  output directory are outside the entire `discogs-dumps` container. This
-  prevents checkout or generated files from landing beside the source archives.
+- Before checkout, it verifies that the runner workspace is not on E: and is
+  outside the approved dump folder. All derived files live under the checkout's
+  `artifacts/` directory and are uploaded as a GitHub Actions artifact.
 - It checks out trusted `main`, not pull-request code, and does not persist the
   checkout token in Git configuration.
-- Both staging scripts hard-code one approved file each and a separate output
-  directory. They fail closed if the source path differs or the output overlaps
+- Both staging scripts hard-code one approved file each and write only to the
+  checked-out workspace's `artifacts/` directory. They fail closed if the source path differs or the output overlaps
   the source folder.
 - The scripts do not need the MusicBrainz partial archive and do not touch it.
 - The workflow does not publish to the live website or change canonical
