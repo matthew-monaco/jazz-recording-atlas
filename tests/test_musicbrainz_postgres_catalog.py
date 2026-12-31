@@ -43,6 +43,7 @@ class MusicBrainzPostgresCatalogTests(unittest.TestCase):
                 "artist":{"id":"pianist-mbid","name":"Wynton Kelly","type":"Person"},
                 "attributes":["piano"],
             }]
+            session_relations = [{"target-type":"place","type":"recorded at","begin":"1959-03-02","place":{"id":"studio-mbid","name":"Columbia 30th Street Studio","area":{"name":"New York"}}}]
             recording = {
                 "recording_mbid":"recording-mbid", "recording_title":"So What",
                 "recording_length_ms":"562000",
@@ -51,6 +52,7 @@ class MusicBrainzPostgresCatalogTests(unittest.TestCase):
                 ]),
                 "recording_artist_relations_json":json.dumps(personnel_relations),
                 "recording_work_relations_json":json.dumps(work_relations),
+                "recording_session_relations_json":json.dumps(session_relations),
             }
             track = {
                 "release_mbid":"release-mbid", "medium_position":"1", "track_position":"1",
@@ -69,8 +71,8 @@ class MusicBrainzPostgresCatalogTests(unittest.TestCase):
             self.assertEqual(summary["release_tracks_imported"], 1)
             self.assertEqual(summary["recordings_imported"], 1)
             self.assertEqual(summary["release_group_families_imported"], 1)
-            self.assertEqual(db.execute("SELECT canonical_title,duration_ms,earliest_release_date FROM recording").fetchone(),
-                             ("So What",562000,"1959-08-17"))
+            self.assertEqual(db.execute("SELECT canonical_title,duration_ms,recording_date,earliest_release_date FROM recording").fetchone(),
+                             ("So What",562000,"1959-03-02","1959-08-17"))
             self.assertEqual(db.execute("SELECT credited_name FROM recording_artist_credit").fetchone()[0],"Miles Davis")
             self.assertEqual(db.execute("SELECT canonical_title FROM musical_work").fetchone()[0],"So What")
             self.assertEqual(db.execute("SELECT role FROM work_credit").fetchone()[0],"composer")
