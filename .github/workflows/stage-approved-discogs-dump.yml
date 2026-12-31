@@ -72,6 +72,7 @@ jobs:
           echo "Connected to the local MusicBrainz database ($recording_count recording rows)."
           mkdir -p "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01"
           cd "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01"
+          rm -f musicbrainz-release-export.csv musicbrainz-release-track-export.csv musicbrainz-recording-export.csv
           psql --no-psqlrc -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/scripts/musicbrainz_postgres_exports.sql"
 
       - name: Reuse or stage Jazz masters in the runner workspace
@@ -91,6 +92,13 @@ jobs:
           else
             python3 scripts/stage_scoped_discogs_dump.py
           fi
+
+      - name: Reset derived catalog database while retaining validated source stages
+        shell: bash
+        run: |
+          rm -f "$GITHUB_WORKSPACE/artifacts/atlas.sqlite3"
+          rm -f "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01/master-family-candidates.json"
+          rm -f "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01/family-pipeline-summary.json"
 
       - name: Build the linked Jazz catalog from MusicBrainz, Discogs, and JTD
         shell: bash
