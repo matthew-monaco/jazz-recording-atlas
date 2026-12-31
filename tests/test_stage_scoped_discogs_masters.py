@@ -28,6 +28,7 @@ class ScopedDiscogsMastersStageTests(unittest.TestCase):
                 stage,
                 SOURCE_DIR=source_dir,
                 SOURCE_FILE=source,
+                DERIVED_ROOT=output.parent.parent,
                 OUTPUT_DIR=output.parent,
                 OUTPUT_FILE=output,
                 SUMMARY_FILE=output.parent / "masters-stage-summary.json",
