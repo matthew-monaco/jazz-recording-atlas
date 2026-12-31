@@ -2,7 +2,8 @@
 """Inventory filenames and sizes under the two user-approved E: data roots.
 
 This is a metadata-only discovery pass: it never opens or hashes file contents,
-never follows symlinks, and never reads outside the two fixed roots.
+never follows symlinks, and never reads outside the two fixed roots. The local
+GitHub Actions runner checkout is excluded to prevent self-inventory.
 """
 from __future__ import annotations
 
@@ -16,7 +17,10 @@ ALLOWED_ROOTS = (
     Path("/mnt/e/MusicBrainzShadow"),
     Path("/mnt/e/MusicBrainzDumps"),
 )
-SKIP_DIR_NAMES = {".git", "node_modules", "__pycache__", ".venv", "venv", ".cache"}
+SKIP_DIR_NAMES = {
+    ".git", "node_modules", "__pycache__", ".venv", "venv", ".cache",
+    "runner-work",
+}
 
 
 def inventory_root(root: Path) -> dict:
@@ -68,6 +72,7 @@ def build_inventory(roots: Iterable[Path] = ALLOWED_ROOTS) -> dict:
         "content_read": False,
         "checksums_computed": False,
         "symlinks_followed": False,
+        "excluded_directory_names": sorted(SKIP_DIR_NAMES),
         "roots": [inventory_root(root) for root in roots],
     }
 
