@@ -68,13 +68,18 @@ jobs:
         shell: pwsh
         run: python scripts/stage_scoped_discogs_dump.py
 
+      - name: Build the Discogs-only family review database and report
+        shell: pwsh
+        run: python scripts/run_discogs_family_pipeline.py
+
       - name: Record staging summaries
         if: always()
         shell: pwsh
         run: |
           $summaries = @(
             'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\stage-summary.json',
-            'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\masters-stage-summary.json'
+            'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\masters-stage-summary.json',
+            'E:\MusicBrainzShadow\atlas-derived\family-pipeline-summary.json'
           )
           foreach ($summary in $summaries) {
             if (Test-Path -LiteralPath $summary -PathType Leaf) {
