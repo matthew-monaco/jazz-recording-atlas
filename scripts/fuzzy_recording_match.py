@@ -13,22 +13,22 @@ from difflib import SequenceMatcher
 from typing import Any
 
 
-TAKE_RE = re.compile(r"\\b(?:take|tk)\\s*[-#:]?\\s*(\\d+|[a-z])\\b", re.I)
+TAKE_RE = re.compile(r"\b(?:take|tk)\s*[-#:]?\s*(\d+|[a-z])\b", re.I)
 QUALIFIER_PATTERNS = {
-    "live": re.compile(r"\\b(?:live|concert|broadcast)\\b", re.I),
-    "studio": re.compile(r"\\bstudio\\b", re.I),
-    "alternate": re.compile(r"\\b(?:alternate|alt\\.? take)\\b", re.I),
-    "rehearsal": re.compile(r"\\brehearsal\\b", re.I),
-    "remix": re.compile(r"\\bremix(?:ed)?\\b", re.I),
-    "radio_edit": re.compile(r"\\bradio edit\\b", re.I),
-    "vocal": re.compile(r"\\b(?:vocal|vocals|with vocals)\\b", re.I),
-    "instrumental": re.compile(r"\\binstrumental\\b", re.I),
-    "mono": re.compile(r"\\bmono\\b", re.I),
-    "stereo": re.compile(r"\\bstereo\\b", re.I),
+    "live": re.compile(r"\b(?:live|concert|broadcast)\b", re.I),
+    "studio": re.compile(r"\bstudio\b", re.I),
+    "alternate": re.compile(r"\b(?:alternate|alt\.? take)\b", re.I),
+    "rehearsal": re.compile(r"\brehearsal\b", re.I),
+    "remix": re.compile(r"\bremix(?:ed)?\b", re.I),
+    "radio_edit": re.compile(r"\bradio edit\b", re.I),
+    "vocal": re.compile(r"\b(?:vocal|vocals|with vocals)\b", re.I),
+    "instrumental": re.compile(r"\binstrumental\b", re.I),
+    "mono": re.compile(r"\bmono\b", re.I),
+    "stereo": re.compile(r"\bstereo\b", re.I),
 }
 NON_IDENTITY_ANNOTATIONS = re.compile(
-    r"\\b(?:remaster(?:ed)?|digitally remaster(?:ed)?|bonus track|"
-    r"expanded edition|anniversary edition|deluxe edition)\\b", re.I
+    r"\b(?:remaster(?:ed)?|digitally remaster(?:ed)?|bonus track|"
+    r"expanded edition|anniversary edition|deluxe edition)\b", re.I
 )
 
 
@@ -41,7 +41,7 @@ def normalize(value: str | None) -> str:
 
 def _annotation_text(value: str) -> str:
     """Extract parenthetical/bracketed text for performance-qualifier inspection."""
-    groups = re.findall(r"\\(([^)]*)\\)|\\[([^]]*)\\]", value or "")
+    groups = re.findall(r"\(([^)]*)\)|\[([^]]*)\]", value or "")
     return " ".join(a or b for a, b in groups)
 
 
@@ -55,7 +55,7 @@ def _base_title(value: str | None) -> str:
         if any(pattern.search(note) for pattern in QUALIFIER_PATTERNS.values()):
             return " "
         return match.group(0)
-    raw = re.sub(r"\\(([^)]*)\\)|\\[([^]]*)\\]", remove, raw)
+    raw = re.sub(r"\(([^)]*)\)|\[([^]]*)\]", remove, raw)
     raw = NON_IDENTITY_ANNOTATIONS.sub(" ", raw)
     return normalize(raw)
 
