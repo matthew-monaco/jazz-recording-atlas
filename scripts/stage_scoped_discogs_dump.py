@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Stage the one approved Discogs release dump without exploring the rest of E:.
 
-The source folder is a fixed allow-list. Only the releases XML.GZ file is opened;
-artists, labels, masters, sibling folders, and all other drive contents are untouched.
+Only the allow-listed releases XML.GZ file is opened. Jazz master IDs come from
+the already-staged derived JSONL; the artists and labels dumps remain untouched.
 Derived JSONL and its summary are written to a separate, fixed output directory.
 """
 from __future__ import annotations
