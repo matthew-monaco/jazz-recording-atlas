@@ -20,15 +20,15 @@ jobs:
       - name: Verify runner workspace and derived output are outside source folder
         shell: pwsh
         run: |
-          $sourceRoot = [System.IO.Path]::GetFullPath('E:\MusicBrainzShadow\discogs-dumps\2026-12-01')
-          $sourcePrefix = $sourceRoot.TrimEnd('\') + '\'
+          $sourceContainer = [System.IO.Path]::GetFullPath('E:\MusicBrainzShadow\discogs-dumps')
+          $sourcePrefix = $sourceContainer.TrimEnd('\') + '\'
           $derivedRoot = [System.IO.Path]::GetFullPath('E:\MusicBrainzShadow\atlas-derived')
           $runnerWorkspace = [System.IO.Path]::GetFullPath($env:RUNNER_WORKSPACE)
-          if ($runnerWorkspace.StartsWith($sourcePrefix, [System.StringComparison]::OrdinalIgnoreCase) -or $runnerWorkspace -eq $sourceRoot) {
-            throw 'Runner workspace must not be inside the source dump folder.'
+          if ($runnerWorkspace.StartsWith($sourcePrefix, [System.StringComparison]::OrdinalIgnoreCase) -or $runnerWorkspace -eq $sourceContainer) {
+            throw 'Runner workspace must not be inside the Discogs dump container.'
           }
           if ($derivedRoot.StartsWith($sourcePrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
-            throw 'Derived output must not be inside the source dump folder.'
+            throw 'Derived output must not be inside the Discogs dump container.'
           }
 
       - name: Check out trusted main branch
