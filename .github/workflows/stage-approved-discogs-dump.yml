@@ -27,7 +27,7 @@ jobs:
         shell: pwsh
         run: |
           $sourceRoot = [System.IO.Path]::GetFullPath('E:\MusicBrainzShadow\discogs-dumps\2026-12-01')
-          $sourcePrefix = $sourceRoot.TrimEnd('\\') + '\\'
+          $sourcePrefix = $sourceRoot.TrimEnd('\') + '\'
           $derivedRoot = [System.IO.Path]::GetFullPath('E:\MusicBrainzShadow\atlas-derived')
           $runnerWorkspace = [System.IO.Path]::GetFullPath($env:RUNNER_WORKSPACE)
           if ($runnerWorkspace.StartsWith($sourcePrefix, [System.StringComparison]::OrdinalIgnoreCase) -or $runnerWorkspace -eq $sourceRoot) {
