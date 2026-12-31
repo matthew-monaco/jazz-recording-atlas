@@ -50,6 +50,16 @@ CREATE TABLE IF NOT EXISTS release_artist_credit (
  OR (artist_type='unknown' AND person_id IS NULL AND group_id IS NULL)),
  UNIQUE(release_id,artist_mbid,display_order)
 );
+CREATE TABLE IF NOT EXISTS release_source_artist_credit (
+ id TEXT PRIMARY KEY,
+ release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,
+ source_id TEXT NOT NULL REFERENCES source(id),
+ source_artist_id TEXT,
+ credited_name TEXT NOT NULL,
+ join_text TEXT,
+ display_order INTEGER NOT NULL DEFAULT 100,
+ UNIQUE(release_id,source_id,source_artist_id,display_order)
+);
 CREATE TABLE IF NOT EXISTS release_track (id TEXT PRIMARY KEY,release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,recording_id TEXT REFERENCES recording(id),disc_number INTEGER NOT NULL DEFAULT 1,track_number INTEGER NOT NULL,position TEXT,track_title TEXT NOT NULL,duration_ms INTEGER,UNIQUE(release_id,disc_number,track_number));
 CREATE TABLE IF NOT EXISTS release_track_artist_credit (
  id TEXT PRIMARY KEY,
