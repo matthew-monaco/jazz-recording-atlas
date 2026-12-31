@@ -4,14 +4,15 @@ from __future__ import annotations
 
 import json
 import lzma
-import os
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# The existing Linux runner mounts the user's E: volume at /mnt/e.
+# This is the sole approved input; no directory discovery is performed.
 ARCHIVE = Path(
-    r"E:\MusicBrainzShadow\runner-work\jazz-recording-atlas"
-    r"\_musicbrainz_shadow\data\raw\musicbrainz\archives\release.tar.xz.partial"
+    "/mnt/e/MusicBrainzShadow/runner-work/jazz-recording-atlas/"
+    "_musicbrainz_shadow/data/raw/musicbrainz/archives/release.tar.xz.partial"
 )
 SUMMARY = ROOT / "artifacts" / "musicbrainz-archive-verification.json"
 CHUNK_SIZE = 1024 * 1024
@@ -21,7 +22,7 @@ MAX_OUTPUT = 8 * 1024 * 1024
 def _tar_header_is_valid(header: bytes) -> bool:
     if len(header) != 512 or not any(header):
         return False
-    raw_checksum = header[148:156].strip(b"\0 ")
+    raw_checksum = header[148:156].strip(b"\\0 ")
     try:
         expected = int(raw_checksum or b"0", 8)
     except ValueError:
@@ -94,7 +95,7 @@ def verify(archive: Path = ARCHIVE, summary_path: Path = SUMMARY) -> dict:
         "method": "read-only full XZ decompression/checksum and first tar-header validation",
     }
     summary_path.parent.mkdir(parents=True, exist_ok=True)
-    summary_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    summary_path.write_text(json.dumps(result, indent=2) + "\\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
     return result
 
