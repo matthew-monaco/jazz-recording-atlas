@@ -13,7 +13,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.parse_discogs_masters import iter_jazz_masters
 
-SOURCE_DIR = Path(r"E:\MusicBrainzShadow\discogs-dumps\2026-12-01")
+SOURCE_DIR = Path("/mnt/e/MusicBrainzShadow/discogs-dumps/2026-12-01")
 SOURCE_FILE = SOURCE_DIR / "discogs_20261201_masters.xml.gz"
 DERIVED_ROOT = ROOT / "artifacts"
 OUTPUT_DIR = DERIVED_ROOT / "discogs-2026-12-01"
