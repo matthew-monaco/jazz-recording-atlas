@@ -58,8 +58,8 @@ report:
 
 ```powershell
 python scripts/audit_discogs_master_families.py `
-  --db 'E:\\MusicBrainzShadow\\atlas-derived\\atlas.sqlite3' `
-  --output 'E:\\MusicBrainzShadow\\atlas-derived\\discogs-2026-12-01\\master-family-candidates.json'
+  --db 'E:\MusicBrainzShadow\atlas-derived\atlas.sqlite3' `
+  --output 'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\master-family-candidates.json'
 ```
 
 The report compares release dates and tracklists across releases sharing a
