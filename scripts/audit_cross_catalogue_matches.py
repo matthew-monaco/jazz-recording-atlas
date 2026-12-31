@@ -128,7 +128,7 @@ def main() -> None:
     report = build_report(tracks, recordings)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(
         f"Found {report['candidatePairCount']} cross-catalogue candidates from "
         f"{report['discogsUnlinkedTrackCount']} unlinked Discogs tracks and "
