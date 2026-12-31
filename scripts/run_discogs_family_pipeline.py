@@ -13,6 +13,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.audit_discogs_master_families import build_report
 from scripts.ingest_discogs import import_releases, iter_staged_discogs_releases
+from scripts.ingest_musicbrainz_postgres_catalog import import_catalog as import_musicbrainz_catalog
 from scripts.ingest_discogs_masters import import_master_records, iter_master_jsonl
 from scripts.ingest_jtd import open_jtd_archive, iter_jtd_records, import_records
 
@@ -24,6 +25,8 @@ JTD_ARCHIVE = Path("/mnt/e/MusicBrainzShadow/jazz-research-datasets/jtd/jazz-tri
 SUMMARY = DERIVED_DIR / "family-pipeline-summary.json"
 RELEASE_JSONL = DERIVED_DIR / "jazz-releases.jsonl"
 MASTER_JSONL = DERIVED_DIR / "jazz-masters.jsonl"
+MUSICBRAINZ_RELEASE_CSV = DERIVED_DIR / "musicbrainz-release-export.csv"
+MUSICBRAINZ_TRACK_CSV = DERIVED_DIR / "musicbrainz-release-track-export.csv"
 
 
 def _atomic_json(path: Path, value: dict) -> None:
@@ -39,7 +42,7 @@ def validate_paths() -> None:
         resolved = path.resolve(strict=False)
         if resolved != derived_root and derived_root not in resolved.parents:
             raise ValueError(f"All generated and staged files must remain inside the runner workspace: {resolved}")
-    for path in (RELEASE_JSONL, MASTER_JSONL):
+    for path in (RELEASE_JSONL, MASTER_JSONL, MUSICBRAINZ_RELEASE_CSV, MUSICBRAINZ_TRACK_CSV):
         if not path.is_file():
             raise FileNotFoundError(f"Required staged input is missing: {path}")
 
@@ -50,6 +53,7 @@ def run() -> dict:
     with sqlite3.connect(DATABASE) as db:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript((ROOT / "data" / "schema.sql").read_text(encoding="utf-8"))
+        musicbrainz_summary = import_musicbrainz_catalog(db, MUSICBRAINZ_RELEASE_CSV, MUSICBRAINZ_TRACK_CSV)
         if not JTD_ARCHIVE.is_file():
             raise FileNotFoundError(f"Approved JTD metadata archive is missing: {JTD_ARCHIVE}")
         with open_jtd_archive(str(JTD_ARCHIVE)) as archive:
@@ -65,6 +69,9 @@ def run() -> dict:
         report = build_report(db)
         report["database_context"] = {
             "musicbrainz_recordings_available": db.execute("SELECT COUNT(*) FROM recording").fetchone()[0],
+            "musicbrainz_release_records": musicbrainz_summary["releases_imported"],
+            "musicbrainz_release_tracks": musicbrainz_summary["release_tracks_imported"],
+            "musicbrainz_release_group_families": musicbrainz_summary["release_group_families_imported"],
             "release_records_with_discogs_ids": db.execute(
                 "SELECT COUNT(*) FROM release WHERE discogs_release_id IS NOT NULL"
             ).fetchone()[0],
@@ -72,10 +79,11 @@ def run() -> dict:
         _atomic_json(FAMILY_REPORT, report)
         summary = {
             "status": "completed",
-            "source_dump_access": "none; this stage consumes only the two staged JSONL files",
+            "source_dump_access": "Discogs staged JSONL, MusicBrainz PostgreSQL exports, and approved JTD metadata archive",
             "database": str(DATABASE),
             "derived_output_root": str(DERIVED_ROOT),
             "database_is_derived": True,
+            "musicbrainz_import": musicbrainz_summary,
             "releases_scanned": releases_scanned,
             "recording_matches": recordings_matched,
             "track_artist_credits_imported": track_credits,
@@ -84,6 +92,7 @@ def run() -> dict:
             "jtd_recordings_created": jtd_created,
             "jtd_performer_credits_added": jtd_performers,
             "jtd_leader_credits_added": jtd_leaders,
+            "cross_source_recording_linking": "evidence-weighted fuzzy title and artist matching with soft duration evidence; explicit conflicting take numbers remain distinct",
             "jtd_musicbrainz_id_linking": "exact MusicBrainz recording MBID; unmatched Discogs tracks remain unlinked",
             "master_ids_examined": report["master_ids_examined"],
             "review_required_family_candidates": report["candidate_family_count"],
