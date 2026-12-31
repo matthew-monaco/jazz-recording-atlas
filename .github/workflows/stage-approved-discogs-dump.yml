@@ -10,6 +10,8 @@ on:
       - "scripts/parse_discogs*.py"
       - "scripts/ingest_discogs*.py"
       - "scripts/run_discogs_family_pipeline.py"
+      - "scripts/ingest_musicbrainz_postgres_catalog.py"
+      - "scripts/musicbrainz_postgres_exports.sql"
       - "scripts/ingest_jtd.py"
       - "data/schema.sql"
 
@@ -47,6 +49,27 @@ jobs:
           test -f /mnt/e/MusicBrainzShadow/discogs-dumps/2026-12-01/discogs_20261201_masters.xml.gz
           echo "Using exactly two allow-listed files: releases and masters."
           echo "No directory listing or recursive search will be performed."
+
+      - name: Export the approved local MusicBrainz PostgreSQL catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          MB_ROOT=/mnt/e/MusicBrainzDumps/20261216-002810
+          MB_STAGE="$MB_ROOT/archive-extract/.mb-stage-bewf4g0x"
+          for table in artist.tsv artist_credit.tsv artist_credit_name.tsv recording.tsv release.tsv release_group.tsv medium.tsv track.tsv link.tsv link_type.tsv l_artist_recording.tsv l_recording_work.tsv l_artist_work.tsv link_attribute.tsv link_attribute_type.tsv; do
+            test -s "$MB_STAGE/$table" || { echo "Missing approved MusicBrainz table: $table" >&2; exit 1; }
+          done
+          test -s "$MB_ROOT/postgres.env"
+          command -v psql >/dev/null
+          set -a
+          source "$MB_ROOT/postgres.env"
+          set +a
+          recording_count="$(psql --no-psqlrc -v ON_ERROR_STOP=1 -Atqc 'SELECT COUNT(*) FROM recording')"
+          test "$recording_count" -gt 0
+          echo "Connected to the local MusicBrainz database ($recording_count recording rows)."
+          mkdir -p "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01"
+          cd "$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01"
+          psql --no-psqlrc -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/scripts/musicbrainz_postgres_exports.sql"
 
       - name: Stage Jazz masters in the runner workspace
         shell: bash
@@ -88,5 +111,7 @@ jobs:
             artifacts/discogs-2026-12-01/stage-summary.json
             artifacts/discogs-2026-12-01/masters-stage-summary.json
             artifacts/discogs-2026-12-01/master-family-candidates.json
+            artifacts/discogs-2026-12-01/jazz-releases.jsonl
+            artifacts/discogs-2026-12-01/jazz-masters.jsonl
           if-no-files-found: warn
           retention-days: 30
