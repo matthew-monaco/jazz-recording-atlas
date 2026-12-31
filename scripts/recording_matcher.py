@@ -13,6 +13,7 @@ def normalize(value):
     if not value: return ""
     value = unicodedata.normalize("NFKD", str(value))
     value = "".join(c for c in value if not unicodedata.combining(c))
+    value = re.sub(r"\\s*\\(\\d+\\)\\s*$", "", value)
     return " ".join(re.findall(r"[a-z0-9]+", value.casefold()))
 
 def take_identity(value):
@@ -70,8 +71,13 @@ def score_candidate(track, candidate, release_artists=None):
     if not track_names:
         track_names = {normalize(x.get("anv") or x.get("name")) for x in (release_artists or []) if isinstance(x,dict)}
         track_names.discard("")
-    if not track_names or not candidate_names or not (track_names & candidate_names): return None
-    artist_score = len(track_names & candidate_names) / max(1,len(track_names | candidate_names))
+    if not track_names or not candidate_names: return None
+    artist_score = max(
+        max(SequenceMatcher(None,left,right).ratio(),
+            len(set(left.split()) & set(right.split())) / max(1,len(set(left.split()) | set(right.split()))))
+        for left in track_names for right in candidate_names
+    )
+    if artist_score < .62: return None
     dur_score = duration_score(track.get("duration_ms"), candidate.get("duration_ms"))
     score = .68*title_score + .22*artist_score + .10*dur_score
     if source_take and target_take and source_take == target_take: score = min(1.0,score+.03)
