@@ -21,6 +21,7 @@ class MusicBrainzPostgresCatalogTests(unittest.TestCase):
             tmp = Path(directory)
             release_csv = tmp / "releases.csv"
             track_csv = tmp / "tracks.csv"
+            recording_csv = tmp / "recordings.csv"
             release = {
                 "release_mbid":"release-mbid", "title":"Kind of Blue",
                 "release_group_mbid":"release-group-mbid", "release_group_title":"Kind of Blue",
@@ -42,9 +43,7 @@ class MusicBrainzPostgresCatalogTests(unittest.TestCase):
                 "artist":{"id":"pianist-mbid","name":"Wynton Kelly","type":"Person"},
                 "attributes":["piano"],
             }]
-            track = {
-                "release_mbid":"release-mbid", "medium_position":"1", "track_position":"1",
-                "printed_track_number":"A1", "track_title":"So What", "track_mbid":"track-mbid",
+            recording = {
                 "recording_mbid":"recording-mbid", "recording_title":"So What",
                 "recording_length_ms":"562000",
                 "recording_artist_credits_json":json.dumps([
@@ -52,13 +51,19 @@ class MusicBrainzPostgresCatalogTests(unittest.TestCase):
                 ]),
                 "recording_artist_relations_json":json.dumps(personnel_relations),
                 "recording_work_relations_json":json.dumps(work_relations),
+            }
+            track = {
+                "release_mbid":"release-mbid", "medium_position":"1", "track_position":"1",
+                "printed_track_number":"A1", "track_title":"So What", "track_mbid":"track-mbid",
+                "recording_mbid":"recording-mbid", "recording_length_ms":"562000",
                 "track_artist_credit":"Miles Davis",
             }
             self.write_csv(release_csv, list(release), [release])
             self.write_csv(track_csv, list(track), [track])
+            self.write_csv(recording_csv, list(recording), [recording])
             db = sqlite3.connect(":memory:")
             db.executescript((root / "data" / "schema.sql").read_text(encoding="utf-8"))
-            summary = import_catalog(db, release_csv, track_csv)
+            summary = import_catalog(db, release_csv, track_csv, recording_csv)
 
             self.assertEqual(summary["releases_imported"], 1)
             self.assertEqual(summary["release_tracks_imported"], 1)
