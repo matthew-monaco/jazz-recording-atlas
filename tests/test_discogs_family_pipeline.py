@@ -2,6 +2,7 @@ import json
 import sqlite3
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -54,7 +55,9 @@ class DiscogsFamilyPipelineTests(unittest.TestCase):
             database = derived / "atlas.sqlite3"
             report_path = discogs_stage / "master-family-candidates.json"
             summary_path = derived / "family-pipeline-summary.json"
-            dump_container = root / "discogs-dumps"
+            jtd_archive = root / "jtd-empty.zip"
+            with zipfile.ZipFile(jtd_archive, "w"):
+                pass
 
             with patch.multiple(
                 pipeline,
@@ -65,6 +68,7 @@ class DiscogsFamilyPipelineTests(unittest.TestCase):
                 SUMMARY=summary_path,
                 RELEASE_JSONL=release_jsonl,
                 MASTER_JSONL=master_jsonl,
+                JTD_ARCHIVE=jtd_archive,
             ):
                 summary = pipeline.run()
 
