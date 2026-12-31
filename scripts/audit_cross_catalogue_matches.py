@@ -40,10 +40,19 @@ def load_catalogues(db: sqlite3.Connection):
         })
 
     release_artists = defaultdict(list)
-    for release_id, name in db.execute(
-        "SELECT release_id, credited_name FROM release_artist_credit ORDER BY display_order"
-    ):
-        release_artists[release_id].append(name)
+    if _table_exists(db, "release_source_artist_credit"):
+        for release_id, name in db.execute(
+            """SELECT release_id, credited_name FROM release_source_artist_credit
+               WHERE source_id='discogs-data-dump' ORDER BY display_order"""
+        ):
+            release_artists[release_id].append(name)
+    else:
+        # Compatibility with databases created before source-specific release
+        # credits were added to the schema.
+        for release_id, name in db.execute(
+            "SELECT release_id, credited_name FROM release_artist_credit ORDER BY display_order"
+        ):
+            release_artists[release_id].append(name)
 
     has_track_credits = _table_exists(db, "release_track_artist_credit")
     track_artists = defaultdict(list)
