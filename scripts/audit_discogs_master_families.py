@@ -83,12 +83,47 @@ def build_report(db: sqlite3.Connection) -> dict:
     ):
         grouped[str(master_id)].append((str(release_id), str(source_id), source_url, locator))
 
+    has_master_records = "discogs_master_source_record" in tables
     families = []
     for master_id, evidence_rows in sorted(grouped.items()):
         release_ids = sorted({row[0] for row in evidence_rows})
         if len(release_ids) < 2:
             continue
         releases = [release_snapshot(db, release_id) for release_id in release_ids]
+        master_records = []
+        main_release_claims = set()
+        if has_master_records:
+            for master_row in db.execute(
+                """SELECT main_release_discogs_id,title,year,artists_json,genres_json,
+                          styles_json,source_id,source_url,source_locator
+                   FROM discogs_master_source_record WHERE master_id=?
+                   ORDER BY source_locator""",
+                (master_id,),
+            ):
+                main_release_id = master_row[0]
+                if main_release_id:
+                    main_release_claims.add(str(main_release_id))
+                master_records.append({
+                    "main_release_discogs_id": main_release_id,
+                    "title": master_row[1],
+                    "year": master_row[2],
+                    "artists": json.loads(master_row[3] or "[]"),
+                    "genres": json.loads(master_row[4] or "[]"),
+                    "styles": json.loads(master_row[5] or "[]"),
+                    "source_id": master_row[6],
+                    "source_url": master_row[7],
+                    "source_locator": master_row[8],
+                })
+        mapped_main_release_ids = []
+        for claimed_id in sorted(main_release_claims):
+            mapped = db.execute(
+                """SELECT entity_id FROM external_identifier
+                   WHERE entity_type='release' AND namespace='discogs-release'
+                     AND external_id=?""",
+                (claimed_id,),
+            ).fetchone()
+            if mapped and mapped[0] in release_ids:
+                mapped_main_release_ids.append(mapped[0])
         ordered_by_date = sorted(
             releases,
             key=lambda release: (release["release_date"] or "9999", release["release_id"]),
@@ -107,6 +142,10 @@ def build_report(db: sqlite3.Connection) -> dict:
             "automatic_family_creation": False,
             "possible_earliest_release_id": ordered_by_date[0]["release_id"],
             "earliest_release_note": "Date-based lead only; not proof of original issue.",
+            "discogs_master_source_records": master_records,
+            "discogs_main_release_claims": sorted(main_release_claims),
+            "mapped_discogs_main_release_candidate_ids": mapped_main_release_ids,
+            "main_release_note": "Discogs' main_release pointer is a source claim; it is not automatically verified as the original issue.",
             "release_count": len(releases),
             "releases": releases,
             "pairwise_tracklist_evidence": pairwise,
