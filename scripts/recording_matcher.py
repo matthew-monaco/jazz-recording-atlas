@@ -98,7 +98,7 @@ def match_recording(track, release_artists, index):
     return ranked[0]["recording_id"]
 
 
-def match_recording_sqlite(db, track, release_artists=None, candidate_limit=1000):
+def match_recording_sqlite(db, track, release_artists=None, candidate_limit=500):
     """Query a disk-backed FTS index; do not materialize the MusicBrainz catalog in RAM."""
     tokens = sorted(set(title_core(track.get("title")).split()))
     if not tokens:
@@ -113,12 +113,11 @@ def match_recording_sqlite(db, track, release_artists=None, candidate_limit=1000
         try:
             candidates = db.execute(
                 """SELECT f.recording_id,r.canonical_title,r.duration_ms,
-                          GROUP_CONCAT(rac.credited_name, char(31)) AS artist_names
+                          (SELECT GROUP_CONCAT(rac.credited_name, char(31))
+                           FROM recording_artist_credit rac WHERE rac.recording_id=r.id) AS artist_names
                    FROM recording_fts f
                    JOIN recording r ON r.id=f.recording_id
-                   LEFT JOIN recording_artist_credit rac ON rac.recording_id=r.id
                    WHERE recording_fts MATCH ?
-                   GROUP BY f.recording_id,r.canonical_title,r.duration_ms
                    ORDER BY bm25(recording_fts)
                    LIMIT ?""",
                 (query, candidate_limit),
