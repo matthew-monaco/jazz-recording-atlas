@@ -77,7 +77,7 @@ def import_release_credit(db, release_id, credits):
         imported+=1
     return imported
 
-def import_catalog(db, release_csv, track_csv):
+def import_catalog(db, release_csv, track_csv, recording_csv):
     register_source(db)
     db.execute("PRAGMA foreign_keys=ON")
     db.execute("DROP TABLE IF EXISTS temp.mb_release_stage")
@@ -124,36 +124,36 @@ def import_catalog(db, release_csv, track_csv):
                    f"https://musicbrainz.org/release/{mbid}"))
         release_count+=1
 
-    seen_recordings=set()
+    for row in rows(recording_csv):
+        recording_mbid=str(row.get("recording_mbid") or "").strip()
+        if not recording_mbid: continue
+        recording_id=stable_id("recording",recording_mbid)
+        title=str(row.get("recording_title") or "Untitled recording")
+        duration=int(row["recording_length_ms"]) if str(row.get("recording_length_ms") or "").isdigit() and int(row["recording_length_ms"])>0 else None
+        db.execute("""INSERT OR IGNORE INTO recording(id,canonical_title,duration_ms,review_status)
+          VALUES(?,?,?,'candidate')""",(recording_id,title,duration))
+        db.execute("UPDATE recording SET duration_ms=COALESCE(duration_ms,?) WHERE id=?",(duration,recording_id))
+        xid(db,"recording",recording_id,"musicbrainz-recording",recording_mbid)
+        recording_credits+=import_credit_people(db,recording_id,json_value(row.get("recording_artist_credits_json")))
+        relations=json_value(row.get("recording_artist_relations_json"))+json_value(row.get("recording_work_relations_json"))
+        recording_data={"id":recording_mbid,"relations":relations}
+        personnel+=import_recording_personnel_relationships(db,recording_id,recording_data)
+        work_links+=import_work_relationships(db,recording_id,recording_data)
+        for field,value in (("title",title),("duration_ms",duration)):
+            if value is not None:
+                db.execute("""INSERT OR IGNORE INTO source_assertion
+                  (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,confidence,assertion_status)
+                  VALUES(?,?,?,?,?,?,?,'high','candidate')""",
+                  (stable_id(f"mb-recording-{field}",recording_mbid),"recording",recording_id,field,str(value),
+                   SOURCE_ID,f"https://musicbrainz.org/recording/{recording_mbid}"))
+        recording_count+=1
+
     track_positions=defaultdict(int)
     for row in rows(track_csv):
         release_mbid=str(row.get("release_mbid") or "").strip()
         if not release_mbid: continue
         recording_mbid=str(row.get("recording_mbid") or "").strip()
-        recording_id=None
-        if recording_mbid:
-            recording_id=stable_id("recording",recording_mbid)
-            title=str(row.get("recording_title") or row.get("track_title") or "Untitled recording")
-            duration=int(row["recording_length_ms"]) if str(row.get("recording_length_ms") or "").isdigit() and int(row["recording_length_ms"])>0 else None
-            db.execute("""INSERT OR IGNORE INTO recording(id,canonical_title,duration_ms,review_status)
-              VALUES(?,?,?,'candidate')""",(recording_id,title,duration))
-            db.execute("""UPDATE recording SET duration_ms=COALESCE(duration_ms,?) WHERE id=?""",(duration,recording_id))
-            xid(db,"recording",recording_id,"musicbrainz-recording",recording_mbid)
-            if recording_mbid not in seen_recordings:
-                credits=json_value(row.get("recording_artist_credits_json"))
-                recording_credits+=import_credit_people(db,recording_id,credits)
-                relations=json_value(row.get("recording_artist_relations_json"))+json_value(row.get("recording_work_relations_json"))
-                recording_data={"id":recording_mbid,"relations":relations}
-                personnel+=import_recording_personnel_relationships(db,recording_id,recording_data)
-                work_links+=import_work_relationships(db,recording_id,recording_data)
-                seen_recordings.add(recording_mbid);recording_count+=1
-                for field,value in (("title",title),("duration_ms",duration)):
-                    if value is not None:
-                        db.execute("""INSERT OR IGNORE INTO source_assertion
-                          (id,entity_type,entity_id,field_name,asserted_value,source_id,source_url,confidence,assertion_status)
-                          VALUES(?,?,?,?,?,?,?,'high','candidate')""",
-                          (stable_id(f"mb-recording-{field}",recording_mbid),"recording",recording_id,field,str(value),
-                           SOURCE_ID,f"https://musicbrainz.org/recording/{recording_mbid}"))
+        recording_id=stable_id("recording",recording_mbid) if recording_mbid else None
         medium=int(row.get("medium_position") or 1)
         try: position=int(row.get("track_position") or 0)
         except (TypeError,ValueError): position=0
@@ -220,8 +220,9 @@ def main():
     p.add_argument("--database",type=Path,required=True)
     p.add_argument("--release-csv",type=Path,required=True)
     p.add_argument("--track-csv",type=Path,required=True)
+    p.add_argument("--recording-csv",type=Path,required=True)
     a=p.parse_args()
     with sqlite3.connect(a.database) as db:
         db.executescript((Path(__file__).resolve().parents[1]/"data"/"schema.sql").read_text(encoding="utf-8"))
-        print(json.dumps(import_catalog(db,a.release_csv,a.track_csv),ensure_ascii=False,indent=2))
+        print(json.dumps(import_catalog(db,a.release_csv,a.track_csv,a.recording_csv),ensure_ascii=False,indent=2))
 if __name__=="__main__": main()
