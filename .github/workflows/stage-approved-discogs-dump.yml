@@ -1,7 +1,6 @@
-name: Stage approved Discogs dump
+name: Stage approved Discogs dumps
 
-# This workflow is deliberately manual and runs only from main on the
-# specifically labelled, user-managed Windows runner with the E: dump drive.
+# Manual-only; runs from trusted main on the user-managed Windows runner.
 on:
   workflow_dispatch:
 
@@ -13,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  stage-approved-discogs-file:
+  stage-approved-discogs-files:
     if: github.ref == 'refs/heads/main'
     runs-on: [self-hosted, Windows, X64, atlas-dumps]
     timeout-minutes: 720
@@ -24,30 +23,44 @@ jobs:
           ref: main
           persist-credentials: false
 
-      - name: Confirm the single approved input exists
+      - name: Confirm the two explicitly approved inputs exist
         shell: pwsh
         run: |
-          $source = 'E:\MusicBrainzShadow\discogs-dumps\2026-12-01\discogs_20261201_releases.xml.gz'
-          if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
-            throw "The one approved Discogs releases dump was not found: $source"
+          $approved = @(
+            'E:\\MusicBrainzShadow\\discogs-dumps\\2026-12-01\\discogs_20261201_releases.xml.gz',
+            'E:\\MusicBrainzShadow\\discogs-dumps\\2026-12-01\\discogs_20261201_masters.xml.gz'
+          )
+          foreach ($source in $approved) {
+            if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
+              throw "An explicitly allow-listed Discogs dump was not found: $source"
+            }
+            if ($source.EndsWith('.partial')) {
+              throw 'Partial files are never accepted as source inputs.'
+            }
           }
-          if ($source.EndsWith('.partial')) {
-            throw 'Partial files are never accepted as source inputs.'
-          }
-          Write-Host 'Using exactly one allow-listed Discogs releases file.'
+          Write-Host 'Using exactly two allow-listed files: releases and masters.'
           Write-Host 'No directory listing or recursive search will be performed.'
 
       - name: Stage Jazz releases to the separate derived-data folder
         shell: pwsh
         run: python scripts/stage_scoped_discogs_dump.py
 
-      - name: Record staging summary
+      - name: Stage Jazz masters to the separate derived-data folder
+        shell: pwsh
+        run: python scripts/stage_scoped_discogs_masters.py
+
+      - name: Record staging summaries
         if: always()
         shell: pwsh
         run: |
-          $summary = 'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\stage-summary.json'
-          if (Test-Path -LiteralPath $summary -PathType Leaf) {
-            Get-Content -LiteralPath $summary -Raw | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
-          } else {
-            'No completed staging summary was produced.' | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
+          $summaries = @(
+            'E:\\MusicBrainzShadow\\atlas-derived\\discogs-2026-12-01\\stage-summary.json',
+            'E:\\MusicBrainzShadow\\atlas-derived\\discogs-2026-12-01\\masters-stage-summary.json'
+          )
+          foreach ($summary in $summaries) {
+            if (Test-Path -LiteralPath $summary -PathType Leaf) {
+              Get-Content -LiteralPath $summary -Raw | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
+            } else {
+              "No completed staging summary: $summary" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
+            }
           }
