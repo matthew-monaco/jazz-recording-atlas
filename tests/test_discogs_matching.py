@@ -6,7 +6,7 @@ from pathlib import Path
 
 from scripts.ingest_discogs import (
     credit_applies_to_position, import_releases, instrument_names,
-    match_recording, normalize_name, resolve_person,
+    iter_staged_discogs_releases, match_recording, normalize_name, resolve_person,
 )
 
 
@@ -330,6 +330,27 @@ class DiscogsMatchingTests(unittest.TestCase):
         self.assertEqual(assertion["person_id"], db.execute(
             "SELECT person_id FROM recording_credit WHERE credited_as='Cannonball Adderley'"
         ).fetchone()[0])
+
+
+class DiscogsStagedJsonlTests(unittest.TestCase):
+    def test_reads_valid_staged_release_records(self):
+        import io
+        record = {
+            "discogs_release_id": "123",
+            "title": "A Jazz Album",
+            "tracks": [{"title": "A Tune"}],
+        }
+        stream = io.BytesIO((__import__("json").dumps(record) + "\\n").encode("utf-8"))
+        self.assertEqual(list(iter_staged_discogs_releases(stream)), [record])
+
+    def test_rejects_invalid_or_incomplete_jsonl_rows(self):
+        import io
+        with self.assertRaisesRegex(ValueError, "invalid staged Discogs JSONL"):
+            list(iter_staged_discogs_releases(io.BytesIO(b"{bad json}\\n")))
+        with self.assertRaisesRegex(ValueError, "must be an object"):
+            list(iter_staged_discogs_releases(io.BytesIO(b"[]\\n")))
+        with self.assertRaisesRegex(ValueError, "lacks a release ID"):
+            list(iter_staged_discogs_releases(io.BytesIO(b'{"tracks":[]}\\n')))
 
 
 if __name__ == "__main__":
