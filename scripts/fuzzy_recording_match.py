@@ -219,18 +219,15 @@ def score_pair(left: dict[str, Any], right: dict[str, Any]) -> dict[str, Any]:
     title_threshold = 0.97 if scope == "release_fallback" else 0.86
     artist_threshold = 0.97 if scope == "release_fallback" else 0.82
     evidence = []
+    base_title_exact = _base_title(left.get("title")) == _base_title(right.get("title"))
     if title >= title_threshold:
-        evidence.append("strong_title_similarity")
-    elif title >= 0.86:
-        evidence.append("fuzzy_title")
+        evidence.append("normalized_base_title_exact" if base_title_exact else "fuzzy_title")
     if artist >= artist_threshold:
         evidence.append("artist_credit_similarity")
     if duration_ok:
         evidence.append("duration_within_tolerance")
     elif delta is not None:
         evidence.append("duration_difference_outside_tolerance")
-    if _base_title(left.get("title")) == _base_title(right.get("title")):
-        evidence.append("normalized_base_title_exact")
     if qualifier_warnings:
         evidence.extend(qualifier_warnings)
     if date_conflict:
