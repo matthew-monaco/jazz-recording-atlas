@@ -35,9 +35,9 @@ does not need to be decompressed and parsed again for every database build:
 
 ```powershell
 python scripts/ingest_discogs.py `
-  --input 'E:\\MusicBrainzShadow\\atlas-derived\\discogs-2026-12-01\\jazz-releases.jsonl' `
+  --input 'E:\MusicBrainzShadow\\atlas-derived\\discogs-2026-12-01\\jazz-releases.jsonl' `
   --input-format jsonl `
-  --db 'E:\\MusicBrainzShadow\\atlas-derived\\atlas.sqlite3'
+  --db 'E:\MusicBrainzShadow\\atlas-derived\\atlas.sqlite3'
 ```
 
 Run this only after the MusicBrainz database has been built in that separate
