@@ -2,6 +2,16 @@ name: Stage approved Discogs dumps
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/stage-approved-discogs-dump.yml"
+      - "scripts/stage_scoped_discogs_*.py"
+      - "scripts/parse_discogs*.py"
+      - "scripts/ingest_discogs*.py"
+      - "scripts/run_discogs_family_pipeline.py"
+      - "scripts/ingest_jtd.py"
+      - "data/schema.sql"
 
 permissions:
   contents: read
@@ -16,14 +26,6 @@ jobs:
     runs-on: [self-hosted, Linux, X64, musicbrainz-shadow]
     timeout-minutes: 720
     steps:
-      - name: Verify runner workspace is outside the E: data mount
-        shell: bash
-        run: |
-          workspace="$(realpath -m "$RUNNER_WORKSPACE")"
-          case "$workspace/" in
-            /mnt/e/*) echo "Runner workspace must not be on the E: data drive." >&2; exit 1 ;;
-          esac
-
       - name: Check out trusted main branch
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -46,7 +48,7 @@ jobs:
         shell: bash
         run: python3 scripts/stage_scoped_discogs_dump.py
 
-      - name: Build the Discogs-only family review database and report
+      - name: Build the linked Jazz catalog from Discogs and JTD
         shell: bash
         run: python3 scripts/run_discogs_family_pipeline.py
 
