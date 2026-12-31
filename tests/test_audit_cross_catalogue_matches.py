@@ -67,6 +67,12 @@ class CrossCatalogueAuditTests(unittest.TestCase):
         self.assertEqual(tracks[0]["artist_credit_scope"], "release_fallback")
         report = build_report(tracks, recordings)
         self.assertEqual(report["candidatePairCount"], 0)
+        self.db.execute("UPDATE release_track SET track_title='Round Midnight' WHERE id='dg-track'")
+        tracks, recordings = load_catalogues(self.db)
+        report = build_report(tracks, recordings)
+        self.assertEqual(report["candidatePairCount"], 1)
+        self.assertEqual(report["pairs"][0]["classification"], "review_candidate")
+        self.assertEqual(report["pairs"][0]["artistCreditScope"], "release_fallback")
 
 
 if __name__ == "__main__":
