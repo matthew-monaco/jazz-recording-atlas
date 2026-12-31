@@ -240,10 +240,10 @@ class DuplicateCandidateTests(unittest.TestCase):
         self.assertIsNone(build_report(records)["pairs"][0]["suggestedCanonicalId"])
 
     def test_pairwise_not_transitive_clusters(self):
-        a=self.record("a","Song",180,"1950",artist="A")
-        b=self.record("b","Song",181,"1951",artist="A")
-        c=self.record("c","Song",182,"1952",artist="C")
-        b["artistCredits"].append({"name":"C"})
+        a=self.record("a","Song",180,"1950",artist="Artist A")
+        b=self.record("b","Song",181,"1951",artist="Artist A")
+        c=self.record("c","Song",182,"1952",artist="Artist C")
+        b["artistCredits"].append({"name":"Artist C"})
         records=[a,b,c]
         pairs=candidate_pairs(records)
         self.assertEqual({tuple(p["recordingIds"]) for p in pairs},
