@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS recording_artist_credit (
 CREATE TABLE IF NOT EXISTS recording_credit_instrument (credit_id TEXT NOT NULL REFERENCES recording_credit(id) ON DELETE CASCADE,instrument_id TEXT NOT NULL REFERENCES instrument(id),PRIMARY KEY(credit_id,instrument_id));
 CREATE TABLE IF NOT EXISTS genre (id TEXT PRIMARY KEY,name TEXT NOT NULL UNIQUE,parent_id TEXT REFERENCES genre(id));
 CREATE TABLE IF NOT EXISTS recording_genre (recording_id TEXT NOT NULL REFERENCES recording(id) ON DELETE CASCADE,genre_id TEXT NOT NULL REFERENCES genre(id),PRIMARY KEY(recording_id,genre_id));
-CREATE TABLE IF NOT EXISTS release (id TEXT PRIMARY KEY,title TEXT NOT NULL,release_date TEXT,release_date_precision TEXT NOT NULL DEFAULT 'unknown' CHECK(release_date_precision IN('year','month','day','unknown')),country TEXT,label TEXT,catalog_number TEXT,format TEXT,musicbrainz_release_id TEXT,discogs_release_id TEXT,notes TEXT);
+CREATE TABLE IF NOT EXISTS release (id TEXT PRIMARY KEY,title TEXT NOT NULL,release_date TEXT,release_date_precision TEXT NOT NULL DEFAULT 'unknown' CHECK(release_date_precision IN('year','month','day','unknown')),country TEXT,label TEXT,catalog_number TEXT,format TEXT,musicbrainz_release_id TEXT,discogs_release_id TEXT,discogs_master_id TEXT,notes TEXT);
 CREATE TABLE IF NOT EXISTS release_artist_credit (
  id TEXT PRIMARY KEY, release_id TEXT NOT NULL REFERENCES release(id) ON DELETE CASCADE,
  artist_mbid TEXT NOT NULL, credited_name TEXT NOT NULL,
