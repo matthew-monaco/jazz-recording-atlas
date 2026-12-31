@@ -333,6 +333,39 @@ class DiscogsMatchingTests(unittest.TestCase):
         ).fetchone()[0])
 
 
+    def test_shared_discogs_master_id_is_retained_for_each_release_edition(self):
+        db = sqlite3.connect(":memory:")
+        schema = Path(__file__).resolve().parents[1] / "data" / "schema.sql"
+        db.executescript(schema.read_text(encoding="utf-8"))
+        releases = [
+            {
+                "discogs_release_id": "1001", "discogs_master_id": "77",
+                "title": "Kind of Blue", "year": "1959",
+                "artists": [{"name": "Miles Davis", "discogs_artist_id": "1"}],
+                "tracks": [],
+            },
+            {
+                "discogs_release_id": "1002", "discogs_master_id": "77",
+                "title": "Kind of Blue", "year": "1960",
+                "artists": [{"name": "Miles Davis", "discogs_artist_id": "1"}],
+                "tracks": [],
+            },
+        ]
+        scanned, matched, added = import_releases(db, iter(releases))
+        self.assertEqual((scanned, matched, added), (2, 0, 0))
+        rows = db.execute(
+            """SELECT r.discogs_release_id, x.external_id, x.source_locator
+               FROM release_source_identifier x JOIN release r ON r.id=x.release_id
+               WHERE x.namespace='discogs-master' ORDER BY r.discogs_release_id"""
+        ).fetchall()
+        self.assertEqual(
+            [(row[0], row[1]) for row in rows],
+            [("1001", "77"), ("1002", "77")],
+        )
+        self.assertIn("release 1001", rows[0][2])
+        self.assertIn("release 1002", rows[1][2])
+
+
 class DiscogsStagedJsonlTests(unittest.TestCase):
     def test_reads_valid_staged_release_records(self):
         import io
