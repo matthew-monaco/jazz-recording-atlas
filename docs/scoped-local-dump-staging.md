@@ -97,6 +97,14 @@ compilation, expanded-edition, and programme differences remain for review.
 - The workflow is manual-only and only runs when dispatched from `main`.
 - It targets a Windows self-hosted runner carrying the explicit
   `atlas-dumps` label.
+- Register this runner with the `atlas-dumps` label only; do not add the
+  existing `musicbrainz-shadow` label, which would make a separate,
+  broader MusicBrainz shadow workflow eligible to run on the same machine.
+- These path allow-lists constrain this workflow's own file operations; they
+  are not an operating-system sandbox. Before registering the runner, its
+  Windows service account and filesystem permissions must be reviewed so the
+  runner cannot read unrelated personal files. Do not run it under the normal
+  everyday account if that account has broad access to E:.
 - It checks out trusted `main`, not pull-request code, and does not persist the
   checkout token in Git configuration.
 - Both staging scripts hard-code one approved file each and a separate output
