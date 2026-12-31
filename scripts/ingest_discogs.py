@@ -217,7 +217,10 @@ def match_recording(
     title_key = normalize_name(track.get("title"))
     if not title_key or track.get("duration_ms") is None:
         return None
-    artist_credits = track.get("artists") or release_artists
+    # Release-level credits are not proof of who is credited on an individual
+    # track (especially compilations and leader-led albums). Keep them as weaker
+    # evidence in the review-only fuzzy audit; never use them for an automatic link.
+    artist_credits = track.get("artists") or []
     artist_keys = {
         normalize_name(credit.get("anv") or credit.get("name"))
         for credit in artist_credits
