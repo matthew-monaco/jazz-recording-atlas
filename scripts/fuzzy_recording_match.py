@@ -115,8 +115,8 @@ def _artist_names(record: dict[str, Any]) -> set[str]:
     values = record.get("artists") or record.get("artistCredits") or []
     result = set()
     generic_ensemble_terms = {
-        "the", "quintet", "quartet", "trio", "duo", "orchestra",
-        "band", "ensemble", "group",
+        "the", "artist", "musician", "quintet", "quartet", "trio", "duo",
+        "orchestra", "band", "ensemble", "group",
     }
     for item in values:
         name = item if isinstance(item, str) else (
