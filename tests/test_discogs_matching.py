@@ -38,6 +38,8 @@ class DiscogsMatchingTests(unittest.TestCase):
         self.assertEqual(match_recording(track, [], index), "r1")
         track["duration_ms"] = None
         self.assertEqual(match_recording(track, [], index), "r1")
+        track["artists"] = [{"name":"Miles Davis (2)"}]
+        self.assertEqual(match_recording(track, [], index), "r1")
         track["artists"] = [{"name":"John Coltrane"}]
         self.assertIsNone(match_recording(track, [], index))
 
