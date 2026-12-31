@@ -109,6 +109,7 @@ def run() -> dict:
             "family_report": str(FAMILY_REPORT),
             "publication": "not_published",
         }
+    db.close()
     os.replace(build_database, DATABASE)
     _atomic_json(SUMMARY, summary)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
