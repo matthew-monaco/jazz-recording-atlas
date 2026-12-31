@@ -41,6 +41,14 @@ class FuzzyRecordingMatchTests(unittest.TestCase):
                             self.rec("b", "Blue Monk", 210000))
         self.assertEqual(result["classification"], "not_candidate")
 
+    def test_incompatible_known_recording_dates_are_excluded(self):
+        result = score_pair(
+            self.rec("a", "Blue Monk", recordingDate={"value": "1958-05-01"}),
+            self.rec("b", "Blue Monk", recordingDate={"value": "1958-06-14"}),
+        )
+        self.assertEqual(result["classification"], "excluded_performance_conflict")
+        self.assertEqual(result["exclusionReason"], "incompatible_known_recording_dates")
+
 
 if __name__ == "__main__":
     unittest.main()
