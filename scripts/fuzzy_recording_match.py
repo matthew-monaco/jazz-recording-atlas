@@ -235,7 +235,11 @@ def score_pair(left: dict[str, Any], right: dict[str, Any]) -> dict[str, Any]:
     if conflict:
         classification = "excluded_performance_conflict"
     elif title >= title_threshold and artist >= artist_threshold and duration_ok:
-        classification = "high_confidence_candidate" if not qualifier_warnings and not date_conflict else "review_candidate"
+        classification = (
+            "high_confidence_candidate"
+            if scope == "track" and not qualifier_warnings and not date_conflict
+            else "review_candidate"
+        )
     elif title >= title_threshold and artist >= artist_threshold and delta is None:
         classification = "review_candidate_missing_duration"
     elif title >= title_threshold and artist >= artist_threshold and delta is not None and delta <= 30000:
