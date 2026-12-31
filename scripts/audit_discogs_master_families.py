@@ -145,7 +145,7 @@ def main() -> int:
     with sqlite3.connect(args.db) as db:
         report = build_report(db)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "status": report["status"],
         "master_ids_examined": report["master_ids_examined"],
