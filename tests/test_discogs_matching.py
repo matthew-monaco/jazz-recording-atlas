@@ -129,6 +129,12 @@ class DiscogsMatchingTests(unittest.TestCase):
         ).fetchone()
         self.assertEqual(track, ("r1", "A1", "So What", 562000))
         self.assertEqual(
+            db.execute(
+                "SELECT discogs_artist_id,credited_name,display_order FROM release_track_artist_credit"
+            ).fetchall(),
+            [(None, "Miles Davis", 1)],
+        )
+        self.assertEqual(
             db.execute("SELECT tag,tag_type FROM release_tag ORDER BY tag_type").fetchall(),
             [("Jazz", "genre"), ("Modal", "style")],
         )
