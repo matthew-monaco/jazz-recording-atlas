@@ -105,6 +105,9 @@ compilation, expanded-edition, and programme differences remain for review.
   Windows service account and filesystem permissions must be reviewed so the
   runner cannot read unrelated personal files. Do not run it under the normal
   everyday account if that account has broad access to E:.
+- Before checkout, it verifies that both the runner workspace and derived
+  output directory are outside the entire `discogs-dumps` container. This
+  prevents checkout or generated files from landing beside the source archives.
 - It checks out trusted `main`, not pull-request code, and does not persist the
   checkout token in Git configuration.
 - Both staging scripts hard-code one approved file each and a separate output
