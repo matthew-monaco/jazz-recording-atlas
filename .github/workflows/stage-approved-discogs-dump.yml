@@ -24,11 +24,16 @@ jobs:
           $sourcePrefix = $sourceContainer.TrimEnd('\') + '\'
           $derivedRoot = [System.IO.Path]::GetFullPath('E:\MusicBrainzShadow\atlas-derived')
           $runnerWorkspace = [System.IO.Path]::GetFullPath($env:RUNNER_WORKSPACE)
+          $derivedPrefix = $derivedRoot.TrimEnd('\') + '\'
+          $runnerPrefix = $runnerWorkspace.TrimEnd('\') + '\'
           if ($runnerWorkspace.StartsWith($sourcePrefix, [System.StringComparison]::OrdinalIgnoreCase) -or $runnerWorkspace -eq $sourceContainer) {
             throw 'Runner workspace must not be inside the Discogs dump container.'
           }
           if ($derivedRoot.StartsWith($sourcePrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
             throw 'Derived output must not be inside the Discogs dump container.'
+          }
+          if ($runnerWorkspace.StartsWith($derivedPrefix, [System.StringComparison]::OrdinalIgnoreCase) -or $derivedRoot.StartsWith($runnerPrefix, [System.StringComparison]::OrdinalIgnoreCase) -or $runnerWorkspace -eq $derivedRoot) {
+            throw 'Runner workspace and derived output must be separate directories.'
           }
 
       - name: Check out trusted main branch
