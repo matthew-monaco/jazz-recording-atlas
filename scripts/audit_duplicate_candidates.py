@@ -266,7 +266,7 @@ def candidate_pairs(records: list[dict], duration_tolerance: int = 3) -> list[di
                         duration_tolerance_ms=duration_tolerance * 1000,
                         duration_variant_tolerance_ms=duration_tolerance * 1000,
                     )
-                    if result["classification"] == "excluded_performance_conflict":
+                    if result["classification"] not in {"high_confidence_candidate", "review_candidate"}:
                         continue
                     warnings = [
                         item for item in result["evidence"]
