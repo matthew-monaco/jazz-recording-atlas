@@ -126,6 +126,13 @@ class DiscogsMatchingTests(unittest.TestCase):
             "SELECT title,release_date,release_date_precision,country,label,catalog_number,format,discogs_release_id FROM release"
         ).fetchone()
         self.assertEqual(row, ("Kind of Blue", "1959-08-17", "day", "US", "Columbia", "CL 1355", "2 x Vinyl, LP, Album", "901"))
+        self.assertEqual(
+            db.execute(
+                """SELECT source_artist_id,credited_name,display_order
+                   FROM release_source_artist_credit"""
+            ).fetchall(),
+            [("1", "Miles Davis", 1)],
+        )
         track = db.execute(
             "SELECT recording_id,position,track_title,duration_ms FROM release_track"
         ).fetchone()
