@@ -31,13 +31,13 @@ directory, or inspect any other path on E:.
 
 All staged data, the derived database, and summaries are written inside the checked-out repository's `artifacts/` directory on the runner workspace. The workflow refuses to run if that workspace is on E:, so it does not create or inspect any other E: path. These outputs are uploaded to GitHub as a time-limited Actions artifact:
 
-- `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\jazz-releases.jsonl`
-- `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\stage-summary.json`
-- `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\jazz-masters.jsonl`
-- `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\masters-stage-summary.json`
-- `E:\MusicBrainzShadow\atlas-derived\atlas.sqlite3`
-- `E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\master-family-candidates.json`
-- `E:\MusicBrainzShadow\atlas-derived\family-pipeline-summary.json`
+- `artifacts\discogs-2026-12-01\jazz-releases.jsonl`
+- `artifacts\discogs-2026-12-01\stage-summary.json`
+- `artifacts\discogs-2026-12-01\jazz-masters.jsonl`
+- `artifacts\discogs-2026-12-01\masters-stage-summary.json`
+- `artifacts\atlas.sqlite3`
+- `artifacts\discogs-2026-12-01\master-family-candidates.json`
+- `artifacts\discogs-2026-12-01\family-pipeline-summary.json`
 
 Both source archives are opened read-only. Temporary and final output files are
 created only in the runner workspace; the source dump folder is never used for output. No source file is renamed, moved,
@@ -51,9 +51,9 @@ build:
 
 ```powershell
 python scripts/ingest_discogs.py `
-  --input 'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\jazz-releases.jsonl' `
+  --input 'artifacts\discogs-2026-12-01\jazz-releases.jsonl' `
   --input-format jsonl `
-  --db 'E:\MusicBrainzShadow\atlas-derived\atlas.sqlite3'
+  --db 'artifacts\atlas.sqlite3'
 ```
 
 Run this only after the MusicBrainz database has been built in that separate
@@ -65,9 +65,9 @@ The Masters JSONL is imported independently:
 
 ```powershell
 python scripts/ingest_discogs_masters.py `
-  --input 'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\jazz-masters.jsonl' `
+  --input 'artifacts\discogs-2026-12-01\jazz-masters.jsonl' `
   --snapshot-label 2026-12-01 `
-  --db 'E:\MusicBrainzShadow\atlas-derived\atlas.sqlite3'
+  --db 'artifacts\atlas.sqlite3'
 ```
 
 Master records are stored as source records with their own source locator and
@@ -93,8 +93,8 @@ After both JSONL imports, build a read-only family-candidate report:
 
 ```powershell
 python scripts/audit_discogs_master_families.py `
-  --db 'E:\MusicBrainzShadow\atlas-derived\atlas.sqlite3' `
-  --output 'E:\MusicBrainzShadow\atlas-derived\discogs-2026-12-01\master-family-candidates.json'
+  --db 'artifacts\atlas.sqlite3' `
+  --output 'artifacts\discogs-2026-12-01\master-family-candidates.json'
 ```
 
 The report compares release dates and tracklists across releases sharing a
@@ -122,14 +122,13 @@ compilation, expanded-edition, and programme differences remain for review.
 - It checks out trusted `main`, not pull-request code, and does not persist the
   checkout token in Git configuration.
 - Both staging scripts hard-code one approved file each and write only to the
-  checked-out workspace's `artifacts/` directory. They fail closed if the source path differs or the output overlaps
-  the source folder.
+  checked-out workspace's `artifacts/` directory. They fail closed if the source
+  path differs or the output overlaps the source folder.
 - The scripts do not need the MusicBrainz partial archive and do not touch it.
 - The workflow does not publish to the live website or change canonical
   recording identities. Its output is source-preserving staging data for
   subsequent ingestion and reconciliation.
 
-The workflow is prepared in the reconciliation pull request. It cannot run until
-that code is integrated into `main` and the user explicitly installs/registers
-the official GitHub runner with the `atlas-dumps` label. No runner has been
-installed or registered by this change.
+The workflow is integrated into `main`. It cannot run until the official
+GitHub self-hosted runner is installed and registered with the `atlas-dumps`
+label. No runner has been installed or registered by this change.
