@@ -333,6 +333,27 @@ class DiscogsMatchingTests(unittest.TestCase):
         ).fetchone()[0])
 
 
+    def test_migrates_legacy_unique_master_identifier_to_many_to_many_table(self):
+        db = sqlite3.connect(":memory:")
+        schema = Path(__file__).resolve().parents[1] / "data" / "schema.sql"
+        db.executescript(schema.read_text(encoding="utf-8"))
+        db.execute(
+            "INSERT INTO source(id,name,source_type) VALUES('discogs-data-dump','Discogs dump','database')"
+        )
+        db.execute("INSERT INTO release(id,title) VALUES('r1','Kind of Blue')")
+        db.execute(
+            """INSERT INTO external_identifier
+               (id,entity_type,entity_id,namespace,external_id,source_id)
+               VALUES('old-master-id','release','r1','discogs-master','77','discogs-data-dump')"""
+        )
+        import_releases(db, iter([]))
+        row = db.execute(
+            """SELECT release_id,external_id FROM release_source_identifier
+               WHERE namespace='discogs-master'"""
+        ).fetchone()
+        self.assertEqual(row, ("r1", "77"))
+
+
     def test_shared_discogs_master_id_is_retained_for_each_release_edition(self):
         db = sqlite3.connect(":memory:")
         schema = Path(__file__).resolve().parents[1] / "data" / "schema.sql"
