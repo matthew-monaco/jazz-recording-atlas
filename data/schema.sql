@@ -103,6 +103,22 @@ CREATE TABLE IF NOT EXISTS release_source_identifier (
 );
 CREATE INDEX IF NOT EXISTS idx_release_source_identifier_lookup
  ON release_source_identifier(namespace,external_id);
+CREATE TABLE IF NOT EXISTS discogs_master_source_record (
+ id TEXT PRIMARY KEY,
+ master_id TEXT NOT NULL,
+ main_release_discogs_id TEXT,
+ title TEXT NOT NULL,
+ year TEXT,
+ artists_json TEXT NOT NULL DEFAULT '[]',
+ genres_json TEXT NOT NULL DEFAULT '[]',
+ styles_json TEXT NOT NULL DEFAULT '[]',
+ source_id TEXT NOT NULL REFERENCES source(id),
+ source_url TEXT,
+ source_locator TEXT NOT NULL,
+ UNIQUE(master_id,source_id,source_locator)
+);
+CREATE INDEX IF NOT EXISTS idx_discogs_master_source_record_master
+ ON discogs_master_source_record(master_id);
 
 CREATE TABLE IF NOT EXISTS source_assertion (id TEXT PRIMARY KEY,entity_type TEXT NOT NULL,entity_id TEXT NOT NULL,field_name TEXT NOT NULL,asserted_value TEXT NOT NULL,source_id TEXT NOT NULL REFERENCES source(id),source_url TEXT,source_locator TEXT,confidence TEXT NOT NULL DEFAULT 'medium' CHECK(confidence IN('high','medium','low','unknown')),assertion_status TEXT NOT NULL DEFAULT 'candidate' CHECK(assertion_status IN('accepted','candidate','rejected','disputed')),observed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,notes TEXT);
 CREATE TABLE IF NOT EXISTS merge_decision (id TEXT PRIMARY KEY,entity_type TEXT NOT NULL,survivor_id TEXT NOT NULL,merged_id TEXT NOT NULL,decision TEXT NOT NULL CHECK(decision IN('merged','reversed')),rationale TEXT,decided_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(entity_type,survivor_id,merged_id,decision));
