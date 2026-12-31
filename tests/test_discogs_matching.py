@@ -6,10 +6,10 @@ import unittest
 from pathlib import Path
 
 from scripts.ingest_discogs import (
-    credit_applies_to_position, import_releases, instrument_names,
+    credit_applies_to_position, ensure_recording_search_index, import_releases, instrument_names,
     iter_staged_discogs_releases, normalize_name, resolve_person,
 )
-from scripts.recording_matcher import match_recording
+from scripts.recording_matcher import match_recording, match_recording_sqlite
 
 
 class DiscogsMatchingTests(unittest.TestCase):
@@ -40,6 +40,21 @@ class DiscogsMatchingTests(unittest.TestCase):
         self.assertEqual(match_recording(track, [], index), "r1")
         track["artists"] = [{"name":"John Coltrane"}]
         self.assertIsNone(match_recording(track, [], index))
+
+    def test_sqlite_fts_matcher_finds_fuzzy_titles_without_catalog_ram_index(self):
+        db = sqlite3.connect(":memory:")
+        db.executescript((Path(__file__).resolve().parents[1] / "data" / "schema.sql").read_text(encoding="utf-8"))
+        db.execute("INSERT INTO person(id,canonical_name) VALUES('p1','Miles Davis')")
+        db.execute("INSERT INTO recording(id,canonical_title,duration_ms) VALUES('r1','So What',562000)")
+        db.execute("""INSERT INTO recording_artist_credit
+          (id,recording_id,artist_mbid,credited_name,artist_type,person_id)
+          VALUES('c1','r1','mb-artist-1','Miles Davis','person','p1')""")
+        ensure_recording_search_index(db)
+        track = {"title":"So-Whatt","duration_ms":570000,"artists":[{"name":"Miles Davis"}]}
+        self.assertEqual(match_recording_sqlite(db,track,[]),"r1")
+        take_track = {"title":"So What (Take 2)","duration_ms":562000,"artists":[{"name":"Miles Davis"}]}
+        self.assertIsNone(match_recording_sqlite(db,take_track,[]))
+        db.close()
 
     def test_explicit_alternate_takes_never_match_each_other(self):
         candidate = {"id":"take1","title":"All Blues (Take 1)","duration_ms":600000,"artist_names":{"miles davis"}}
