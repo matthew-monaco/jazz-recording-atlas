@@ -31,7 +31,7 @@ PERFORMANCE_MARKERS = {
 def normalize(value: str | None) -> str:
     value = unicodedata.normalize("NFKD", str(value or "")).casefold()
     value = "".join(c for c in value if not unicodedata.combining(c))
-    value = re.sub(r"\\([^)]*\\)", " ", value)
+    value = re.sub(r"\([^)]*\)", " ", value)
     return " ".join(re.findall(r"[a-z0-9]+", value))
 
 
@@ -41,7 +41,7 @@ def _markers(record: dict[str, Any]) -> set[str]:
     for marker, variants in PERFORMANCE_MARKERS.items():
         if any(re.search(r"(?<![a-z0-9])" + re.escape(v) + r"(?![a-z0-9])", text) for v in variants):
             found.add(marker)
-    take = re.search(r"\\b(?:take|tk)\\s*[-#:]?\\s*(\\d+|[a-z])\\b", text)
+    take = re.search(r"\b(?:take|tk)\s*[-#:]?\s*(\d+|[a-z])\b", text)
     if take:
         found.add("take:" + take.group(1))
     return found
