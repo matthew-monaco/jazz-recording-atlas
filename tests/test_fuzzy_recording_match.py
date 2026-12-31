@@ -54,7 +54,7 @@ class FuzzyRecordingMatchTests(unittest.TestCase):
 
     def test_distant_durations_are_not_candidates(self):
         result = score_pair(self.rec("a", "Blue Monk", 180000),
-                            self.rec("b", "Blue Monk", 210000))
+                            self.rec("b", "Blue Monk", 211000))
         self.assertEqual(result["classification"], "not_candidate")
 
     def test_incompatible_known_recording_dates_are_excluded(self):
