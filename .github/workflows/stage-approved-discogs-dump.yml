@@ -20,8 +20,10 @@ on:
 permissions:
   contents: read
 
+# The single self-hosted runner serializes access to its workspace.
+# Give each run its own group so a long Discogs parse cannot suppress a newer build.
 concurrency:
-  group: scoped-discogs-dump-stage
+  group: scoped-discogs-dump-stage-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
