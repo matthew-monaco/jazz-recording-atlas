@@ -85,5 +85,13 @@ class MusicBrainzPostgresCatalogTests(unittest.TestCase):
             db.close()
 
 
+    def test_recording_session_export_uses_musicbrainz_link_date_components(self):
+        sql = (Path(__file__).resolve().parents[1] / "scripts" / "musicbrainz_postgres_exports.sql").read_text(encoding="utf-8")
+        self.assertIn("l.begin_date_year", sql)
+        self.assertIn("l.end_date_year", sql)
+        self.assertNotIn("NULLIF(l.begin_date,", sql)
+        self.assertNotIn("NULLIF(l.end_date,", sql)
+
+
 if __name__ == "__main__":
     unittest.main()
