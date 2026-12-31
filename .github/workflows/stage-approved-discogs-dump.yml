@@ -17,7 +17,7 @@ jobs:
     runs-on: [self-hosted, Windows, X64, atlas-dumps]
     timeout-minutes: 720
     steps:
-      - name: Verify runner workspace and derived output are outside source folder
+      - name: Verify runner workspace and derived output are outside dump container
         shell: pwsh
         run: |
           $sourceContainer = [System.IO.Path]::GetFullPath('E:\MusicBrainzShadow\discogs-dumps')
