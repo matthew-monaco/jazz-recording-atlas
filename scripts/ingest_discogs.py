@@ -757,8 +757,8 @@ def iter_staged_discogs_releases(stream: BinaryIO) -> Iterator[dict]:
 
 
 def import_releases(db: sqlite3.Connection, releases: Iterator[dict]) -> tuple[int, int, int]:
-    ensure_release_source_identifier_table(db)
     register_source(db)
+    ensure_release_source_identifier_table(db)
     recording_index, _ = build_recording_index(db)
     person_index = build_person_index(db)
     matched_tracks = credits_added = releases_seen = 0
