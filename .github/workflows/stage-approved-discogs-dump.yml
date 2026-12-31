@@ -17,23 +17,18 @@ jobs:
     runs-on: [self-hosted, Windows, X64, atlas-dumps]
     timeout-minutes: 720
     steps:
-      - name: Verify runner workspace and derived output are outside dump container
+      - name: Verify runner workspace is not on E:
         shell: pwsh
         run: |
           $sourceContainer = [System.IO.Path]::GetFullPath('E:\MusicBrainzShadow\discogs-dumps')
           $sourcePrefix = $sourceContainer.TrimEnd('\') + '\'
-          $derivedRoot = [System.IO.Path]::GetFullPath('E:\MusicBrainzShadow\atlas-derived')
           $runnerWorkspace = [System.IO.Path]::GetFullPath($env:RUNNER_WORKSPACE)
-          $derivedPrefix = $derivedRoot.TrimEnd('\') + '\'
-          $runnerPrefix = $runnerWorkspace.TrimEnd('\') + '\'
+          $workspaceDrive = [System.IO.Path]::GetPathRoot($runnerWorkspace)
+          if ($workspaceDrive -ieq 'E:\') {
+            throw 'Runner workspace must be on a drive other than E:. E: access is limited to the approved Discogs dump folder.'
+          }
           if ($runnerWorkspace.StartsWith($sourcePrefix, [System.StringComparison]::OrdinalIgnoreCase) -or $runnerWorkspace -eq $sourceContainer) {
-            throw 'Runner workspace must not be inside the Discogs dump container.'
-          }
-          if ($derivedRoot.StartsWith($sourcePrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
-            throw 'Derived output must not be inside the Discogs dump container.'
-          }
-          if ($runnerWorkspace.StartsWith($derivedPrefix, [System.StringComparison]::OrdinalIgnoreCase) -or $derivedRoot.StartsWith($runnerPrefix, [System.StringComparison]::OrdinalIgnoreCase) -or $runnerWorkspace -eq $derivedRoot) {
-            throw 'Runner workspace and derived output must be separate directories.'
+            throw 'Runner workspace must not be inside the approved Discogs dump folder.'
           }
 
       - name: Check out trusted main branch
