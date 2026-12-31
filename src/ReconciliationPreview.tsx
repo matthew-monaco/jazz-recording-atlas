@@ -102,7 +102,7 @@ export default function ReconciliationPreview() {
               <div className="recon-evidence">
                 <strong>Why these were paired</strong>
                 <ul>
-                  {pair.evidence.map((item) => <li key={item}>{evidenceLabel[item] || item.replaceAll("_", " ")}</li>)}
+                  {pair.evidence.map((item) => <li key={item}>{evidenceLabel[item] || item.replace(/_/g, " ")}</li>)}
                   {pair.durationDifferenceSeconds !== null && <li>Duration difference: {pair.durationDifferenceSeconds} seconds</li>}
                   {pair.sharedReleaseCount > 0 && <li>{pair.sharedReleaseCount} overlapping release appearances</li>}
                   {pair.sameTrackPositionCount > 0 && <li>{pair.sameTrackPositionCount} matching track positions within those releases</li>}
