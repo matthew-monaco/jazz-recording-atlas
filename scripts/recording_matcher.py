@@ -55,6 +55,7 @@ def score_candidate(track, candidate, release_artists=None):
     source_take, source_alt = take_identity(source_title)
     target_take, target_alt = take_identity(target_title)
     if source_take and target_take and source_take != target_take: return None
+    if bool(source_take) != bool(target_take): return None
     if version_conflict(source_title, target_title): return None
     title_score = title_similarity(source_title, target_title)
     if title_score < .86: return None
