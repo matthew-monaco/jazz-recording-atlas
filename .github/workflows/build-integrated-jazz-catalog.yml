@@ -79,7 +79,7 @@ jobs:
           python3 -m pip install --disable-pip-version-check --break-system-packages --target "$MB_EXPORT_DEPS" "psycopg[binary]>=3.2,<4"
           echo "MB_EXPORT_DEPS=$MB_EXPORT_DEPS" >> "$GITHUB_ENV"
           echo "Testing local MusicBrainz PostgreSQL connection and recording table with psycopg..."
-          recording_count="$(PYTHONPATH="$MB_EXPORT_DEPS${PYTHONPATH:+:$PYTHONPATH}" python3 -c 'import psycopg; c=psycopg.connect(); print(c.execute("SELECT COUNT(*) FROM recording").fetchone()[0]); c.close()')"
+          recording_count="$(PYTHONPATH="$GITHUB_WORKSPACE/scripts:$MB_EXPORT_DEPS${PYTHONPATH:+:$PYTHONPATH}" python3 -c 'from musicbrainz_postgres_connection import connect_musicbrainz; c=connect_musicbrainz(); print(c.execute("SELECT COUNT(*) FROM recording").fetchone()[0]); c.close()')"
           if [[ ! "$recording_count" =~ ^[0-9]+$ ]] || (( recording_count == 0 )); then
             echo "::error::MusicBrainz recording table returned invalid/empty count: $recording_count"
             exit 1
