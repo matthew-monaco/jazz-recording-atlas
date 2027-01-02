@@ -7,6 +7,7 @@ Connection settings are read from the standard PG* environment variables.
 from __future__ import annotations
 
 import csv
+import json
 import re
 import sys
 from pathlib import Path
@@ -91,7 +92,7 @@ def main() -> int:
                         rows = cur.fetchmany(10000)
                         if not rows:
                             break
-                        writer.writerows(rows)
+                        writer.writerows([[json.dumps(value, ensure_ascii=False, separators=(",", ":")) if isinstance(value, (dict, list)) else value for value in row] for row in rows])
                         rows_written += len(rows)
             print(f"Wrote {rows_written:,} rows to {output_path}", flush=True)
 
