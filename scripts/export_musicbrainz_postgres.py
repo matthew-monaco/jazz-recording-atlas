@@ -12,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-import psycopg
+from musicbrainz_postgres_connection import connect_musicbrainz
 
 
 def copy_statements(source: str):
@@ -77,7 +77,7 @@ def main() -> int:
     if not statements:
         raise RuntimeError(f"No \\copy statements found in {sql_path}")
 
-    with psycopg.connect() as conn:
+    with connect_musicbrainz() as conn:
         for number, (query, output_path) in enumerate(statements, start=1):
             output_path.parent.mkdir(parents=True, exist_ok=True)
             print(f"Export {number}/{len(statements)}: {output_path}", flush=True)
