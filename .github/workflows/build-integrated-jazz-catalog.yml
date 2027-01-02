@@ -40,8 +40,8 @@ jobs:
           done
           echo "Checking MusicBrainz root: $MB_ROOT"
           ls -ld "$MB_ROOT" "$MB_ROOT/archive-extract" || true
-          if [[ ! -s "$MB_ROOT/postgres.env" ]]; then
-            echo "::error::Missing MusicBrainz postgres.env at $MB_ROOT/postgres.env"
+          if [[ ! -s "/mnt/e/MusicBrainzDumps/postgres.env" ]]; then
+            echo "::error::Missing MusicBrainz postgres.env at /mnt/e/MusicBrainzDumps/postgres.env"
             find /mnt/e/MusicBrainzDumps -maxdepth 4 -type f -name postgres.env -print 2>/dev/null | head -20 || true
             exit 1
           fi
@@ -61,7 +61,7 @@ jobs:
           done
           command -v psql >/dev/null || { echo "::error::psql is not on PATH"; exit 1; }
           set -a
-          source "$MB_ROOT/postgres.env"
+          source "/mnt/e/MusicBrainzDumps/postgres.env"
           set +a
           echo "Testing local MusicBrainz PostgreSQL connection and recording table..."
           recording_count="$(psql --no-psqlrc -v ON_ERROR_STOP=1 -Atqc 'SELECT COUNT(*) FROM recording')"
@@ -78,7 +78,7 @@ jobs:
           set -euo pipefail
           MB_ROOT=/mnt/e/MusicBrainzDumps/20261216-002810
           set -a
-          source "$MB_ROOT/postgres.env"
+          source "/mnt/e/MusicBrainzDumps/postgres.env"
           set +a
           OUT="$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01"
           mkdir -p "$OUT"
