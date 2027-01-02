@@ -59,12 +59,33 @@ jobs:
               exit 1
             fi
           done
-          command -v psql >/dev/null || { echo "::error::psql is not on PATH"; exit 1; }
+          # The runner may have PostgreSQL client binaries installed outside PATH (common on WSL).
+          PSQL_BIN="$(command -v psql || true)"
+          if [[ -z "$PSQL_BIN" ]] && command -v pg_config >/dev/null 2>&1; then
+            pg_bin="$(pg_config --bindir 2>/dev/null || true)"
+            [[ -n "$pg_bin" && -x "$pg_bin/psql" ]] && PSQL_BIN="$pg_bin/psql"
+          fi
+          if [[ -z "$PSQL_BIN" ]]; then
+            for candidate in /usr/lib/postgresql/*/bin/psql /usr/local/pgsql/bin/psql /opt/postgresql/*/bin/psql /mnt/c/Program\ Files/PostgreSQL/*/bin/psql.exe; do
+              if [[ -x "$candidate" ]]; then PSQL_BIN="$candidate"; break; fi
+            done
+          fi
+          if [[ -z "$PSQL_BIN" ]]; then
+            echo "::error::PostgreSQL client executable not found. Installed package and candidate-path diagnostics:"
+            command -v pg_config || true
+            dpkg-query -W -f='${Package} ${Status} ${Version}\\n' 'postgresql-client*' 2>/dev/null || true
+            for root in /usr/lib/postgresql /usr/local/pgsql /opt/postgresql "/mnt/c/Program Files/PostgreSQL"; do
+              [[ -d "$root" ]] && find "$root" -maxdepth 5 -type f \\( -name psql -o -name psql.exe \\) -print 2>/dev/null | head -30
+            done
+            exit 1
+          fi
+          echo "Using PostgreSQL client: $PSQL_BIN"
+          echo "PSQL_BIN=$PSQL_BIN" >> "$GITHUB_ENV"
           set -a
           source "/mnt/e/MusicBrainzDumps/postgres.env"
           set +a
           echo "Testing local MusicBrainz PostgreSQL connection and recording table..."
-          recording_count="$(psql --no-psqlrc -v ON_ERROR_STOP=1 -Atqc 'SELECT COUNT(*) FROM recording')"
+          recording_count="$("$PSQL_BIN" --no-psqlrc -v ON_ERROR_STOP=1 -Atqc 'SELECT COUNT(*) FROM recording')"
           if [[ ! "$recording_count" =~ ^[0-9]+$ ]] || (( recording_count == 0 )); then
             echo "::error::MusicBrainz recording table returned invalid/empty count: $recording_count"
             exit 1
@@ -84,7 +105,9 @@ jobs:
           mkdir -p "$OUT"
           cd "$OUT"
           rm -f musicbrainz-release-export.csv musicbrainz-release-track-export.csv musicbrainz-recording-export.csv
-          psql --no-psqlrc -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/scripts/musicbrainz_postgres_exports.sql"
+          PSQL_BIN="${PSQL_BIN:-$(command -v psql || true)}"
+          if [[ -z "$PSQL_BIN" || ! -x "$PSQL_BIN" ]]; then echo "::error::PostgreSQL client path from preflight is unavailable: $PSQL_BIN"; exit 1; fi
+          "$PSQL_BIN" --no-psqlrc -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/scripts/musicbrainz_postgres_exports.sql"
 
       - name: Reuse or stage Discogs masters JSONL
         shell: bash
