@@ -22,24 +22,53 @@ jobs:
           persist-credentials: false
           clean: false
 
-      - name: Verify approved source inputs and local MusicBrainz database
+      - name: Diagnose and verify approved source inputs
         shell: bash
         run: |
           set -euo pipefail
-          test -f /mnt/e/MusicBrainzShadow/discogs-dumps/2026-12-01/discogs_20261201_releases.xml.gz
-          test -f /mnt/e/MusicBrainzShadow/discogs-dumps/2026-12-01/discogs_20261201_masters.xml.gz
+          DISCogs_ROOT=/mnt/e/MusicBrainzShadow/discogs-dumps/2026-12-01
           MB_ROOT=/mnt/e/MusicBrainzDumps/20261216-002810
-          MB_STAGE="$MB_ROOT/archive-extract/.mb-stage-bewf4g0x"
-          for table in area.tsv country_area.tsv artist.tsv artist_credit.tsv artist_credit_name.tsv event.tsv instrument.tsv label.tsv link.tsv link_type.tsv link_attribute.tsv link_attribute_type.tsv l_artist_recording.tsv l_artist_work.tsv l_event_place.tsv l_event_recording.tsv l_place_recording.tsv l_recording_work.tsv medium.tsv place.tsv recording.tsv release.tsv release_group.tsv release_label.tsv track.tsv; do
-            test -s "$MB_STAGE/$table" || { echo "Missing approved MusicBrainz table: $table" >&2; exit 1; }
+          echo "Checking Discogs source directory: $DISCogs_ROOT"
+          ls -ld /mnt/e /mnt/e/MusicBrainzShadow "$DISCogs_ROOT" || true
+          for dump in discogs_20261201_releases.xml.gz discogs_20261201_masters.xml.gz; do
+            if [[ ! -s "$DISCogs_ROOT/$dump" ]]; then
+              echo "::error::Missing Discogs dump: $DISCogs_ROOT/$dump"
+              find /mnt/e/MusicBrainzShadow -maxdepth 5 -type f -name "$dump" -print 2>/dev/null | head -20 || true
+              exit 1
+            fi
+            echo "Found Discogs dump: $dump"
           done
-          test -s "$MB_ROOT/postgres.env"
-          command -v psql >/dev/null
+          echo "Checking MusicBrainz root: $MB_ROOT"
+          ls -ld "$MB_ROOT" "$MB_ROOT/archive-extract" || true
+          if [[ ! -s "$MB_ROOT/postgres.env" ]]; then
+            echo "::error::Missing MusicBrainz postgres.env at $MB_ROOT/postgres.env"
+            find /mnt/e/MusicBrainzDumps -maxdepth 4 -type f -name postgres.env -print 2>/dev/null | head -20 || true
+            exit 1
+          fi
+          mapfile -t stage_dirs < <(find "$MB_ROOT/archive-extract" -maxdepth 3 -type f -name recording.tsv -printf '%h\n' 2>/dev/null | sort)
+          if [[ ${#stage_dirs[@]} -eq 0 ]]; then
+            echo "::error::No extracted MusicBrainz staging directory containing recording.tsv under $MB_ROOT/archive-extract"
+            find "$MB_ROOT/archive-extract" -maxdepth 3 -type f -name '*.tsv' -printf '%p\n' 2>/dev/null | head -40 || true
+            exit 1
+          fi
+          MB_STAGE="${stage_dirs[0]}"
+          echo "Using MusicBrainz TSV stage: $MB_STAGE"
+          for table in area.tsv country_area.tsv artist.tsv artist_credit.tsv artist_credit_name.tsv event.tsv instrument.tsv label.tsv link.tsv link_type.tsv link_attribute.tsv link_attribute_type.tsv l_artist_recording.tsv l_artist_work.tsv l_event_place.tsv l_event_recording.tsv l_place_recording.tsv l_recording_work.tsv medium.tsv place.tsv recording.tsv release.tsv release_group.tsv release_label.tsv track.tsv; do
+            if [[ ! -s "$MB_STAGE/$table" ]]; then
+              echo "::error::Missing or empty MusicBrainz table: $MB_STAGE/$table"
+              exit 1
+            fi
+          done
+          command -v psql >/dev/null || { echo "::error::psql is not on PATH"; exit 1; }
           set -a
           source "$MB_ROOT/postgres.env"
           set +a
+          echo "Testing local MusicBrainz PostgreSQL connection and recording table..."
           recording_count="$(psql --no-psqlrc -v ON_ERROR_STOP=1 -Atqc 'SELECT COUNT(*) FROM recording')"
-          test "$recording_count" -gt 0
+          if [[ ! "$recording_count" =~ ^[0-9]+$ ]] || (( recording_count == 0 )); then
+            echo "::error::MusicBrainz recording table returned invalid/empty count: $recording_count"
+            exit 1
+          fi
           echo "Local MusicBrainz recording rows: $recording_count"
           echo "Approved Discogs and MusicBrainz inputs verified."
 
