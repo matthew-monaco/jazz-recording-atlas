@@ -42,10 +42,10 @@ class MusicBrainzPostgresConnectionTests(unittest.TestCase):
 
     def test_missing_settings_reports_names_not_values(self):
         with self.assertRaises(RuntimeError) as raised:
-            connection_config({"POSTGRES_PASSWORD": "do-not-print"})
+            connection_config({"MUSICBRAINZ_DUMP_ROOT": "/private/path"})
         message = str(raised.exception)
-        self.assertIn("POSTGRES_PASSWORD", message)
-        self.assertNotIn("do-not-print", message)
+        self.assertIn("MUSICBRAINZ_DUMP_ROOT", message)
+        self.assertNotIn("/private/path", message)
 
 
 if __name__ == "__main__":
