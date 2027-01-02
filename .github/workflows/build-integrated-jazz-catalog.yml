@@ -73,10 +73,10 @@ jobs:
             else
               command -v curl >/dev/null || { echo "::error::Neither pip nor curl is available to bootstrap pip."; exit 1; }
               curl --fail --location --silent --show-error https://bootstrap.pypa.io/get-pip.py --output "$RUNNER_TEMP/get-pip.py"
-              python3 "$RUNNER_TEMP/get-pip.py" --user
+              python3 "$RUNNER_TEMP/get-pip.py" --user --break-system-packages
             fi
           fi
-          python3 -m pip install --disable-pip-version-check --target "$MB_EXPORT_DEPS" "psycopg[binary]>=3.2,<4"
+          python3 -m pip install --disable-pip-version-check --break-system-packages --target "$MB_EXPORT_DEPS" "psycopg[binary]>=3.2,<4"
           echo "MB_EXPORT_DEPS=$MB_EXPORT_DEPS" >> "$GITHUB_ENV"
           echo "Testing local MusicBrainz PostgreSQL connection and recording table with psycopg..."
           recording_count="$(PYTHONPATH="$MB_EXPORT_DEPS${PYTHONPATH:+:$PYTHONPATH}" python3 -c 'import psycopg; c=psycopg.connect(); print(c.execute("SELECT COUNT(*) FROM recording").fetchone()[0]); c.close()')"
