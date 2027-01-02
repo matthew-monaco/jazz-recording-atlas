@@ -59,9 +59,24 @@ jobs:
               exit 1
             fi
           done
-          # Use a private pip target so the runner does not need psql, sudo, or system package changes.
+          # Load the actual PostgreSQL connection settings before testing the DB.
+          set -a
+          source "/mnt/e/MusicBrainzDumps/postgres.env"
+          set +a
+
+          # The runner's distro Python has no pip. Bootstrap pip in the user's
+          # environment without sudo, then install psycopg into RUNNER_TEMP.
           MB_EXPORT_DEPS="$RUNNER_TEMP/musicbrainz-export-deps"
-          python3 -m pip install --disable-pip-version-check --target "$MB_EXPORT_DEPS" "psycopg[binary]>=3.2,<4"
+          if ! python3 -m pip --version >/dev/null 2>&1; then
+            if python3 -m ensurepip --upgrade --user >/dev/null 2>&1; then
+              echo "Bootstrapped pip with ensurepip."
+            else
+              command -v curl >/dev/null || { echo "::error::Neither pip nor curl is available to bootstrap pip."; exit 1; }
+              curl --fail --location --silent --show-error https://bootstrap.pypa.io/get-pip.py --output "$RUNNER_TEMP/get-pip.py"
+              python3 "$RUNNER_TEMP/get-pip.py" --user
+            fi
+          fi
+          python3 -m pip install --disable-pip-version-check --user --target "$MB_EXPORT_DEPS" "psycopg[binary]>=3.2,<4"
           echo "MB_EXPORT_DEPS=$MB_EXPORT_DEPS" >> "$GITHUB_ENV"
           echo "Testing local MusicBrainz PostgreSQL connection and recording table with psycopg..."
           recording_count="$(PYTHONPATH="$MB_EXPORT_DEPS${PYTHONPATH:+:$PYTHONPATH}" python3 -c 'import psycopg; c=psycopg.connect(); print(c.execute("SELECT COUNT(*) FROM recording").fetchone()[0]); c.close()')"
