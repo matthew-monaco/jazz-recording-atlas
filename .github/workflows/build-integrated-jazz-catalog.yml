@@ -6,6 +6,10 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/build-integrated-jazz-catalog.yml"
+      - "scripts/**"
+      - "tests/**"
+      - "requirements*.txt"
+      - "pyproject.toml"
 
 permissions:
   contents: read
