@@ -73,9 +73,9 @@ jobs:
           if [[ -z "$PSQL_BIN" ]]; then
             echo "::error::PostgreSQL client executable not found. Installed package and candidate-path diagnostics:"
             command -v pg_config || true
-            dpkg-query -W -f='${Package} ${Status} ${Version}\\n' 'postgresql-client*' 2>/dev/null || true
+            dpkg-query -W -f='${Package} ${Status} ${Version}\n' 'postgresql-client*' 2>/dev/null || true
             for root in /usr/lib/postgresql /usr/local/pgsql /opt/postgresql "/mnt/c/Program Files/PostgreSQL"; do
-              [[ -d "$root" ]] && find "$root" -maxdepth 5 -type f \\( -name psql -o -name psql.exe \\) -print 2>/dev/null | head -30
+              [[ -d "$root" ]] && find "$root" -maxdepth 5 -type f \( -name psql -o -name psql.exe \) -print 2>/dev/null | head -30
             done
             exit 1
           fi
