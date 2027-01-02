@@ -1,0 +1,94 @@
+name: Build integrated jazz catalog tonight
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-integrated-jazz-catalog.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-integrated-jazz-catalog:
+    runs-on: [self-hosted, Linux, X64, musicbrainz-shadow]
+    timeout-minutes: 720
+    steps:
+      - name: Check out main without deleting staged runner data
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+          clean: false
+
+      - name: Verify approved source inputs and local MusicBrainz database
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f /mnt/e/MusicBrainzShadow/discogs-dumps/2026-12-01/discogs_20261201_releases.xml.gz
+          test -f /mnt/e/MusicBrainzShadow/discogs-dumps/2026-12-01/discogs_20261201_masters.xml.gz
+          MB_ROOT=/mnt/e/MusicBrainzDumps/20261216-002810
+          MB_STAGE="$MB_ROOT/archive-extract/.mb-stage-bewf4g0x"
+          for table in area.tsv country_area.tsv artist.tsv artist_credit.tsv artist_credit_name.tsv event.tsv instrument.tsv label.tsv link.tsv link_type.tsv link_attribute.tsv link_attribute_type.tsv l_artist_recording.tsv l_artist_work.tsv l_event_place.tsv l_event_recording.tsv l_place_recording.tsv l_recording_work.tsv medium.tsv place.tsv recording.tsv release.tsv release_group.tsv release_label.tsv track.tsv; do
+            test -s "$MB_STAGE/$table" || { echo "Missing approved MusicBrainz table: $table" >&2; exit 1; }
+          done
+          test -s "$MB_ROOT/postgres.env"
+          command -v psql >/dev/null
+          set -a
+          source "$MB_ROOT/postgres.env"
+          set +a
+          recording_count="$(psql --no-psqlrc -v ON_ERROR_STOP=1 -Atqc 'SELECT COUNT(*) FROM recording')"
+          test "$recording_count" -gt 0
+          echo "Local MusicBrainz recording rows: $recording_count"
+          echo "Approved Discogs and MusicBrainz inputs verified."
+
+      - name: Export MusicBrainz release, track, and recording data
+        shell: bash
+        run: |
+          set -euo pipefail
+          MB_ROOT=/mnt/e/MusicBrainzDumps/20261216-002810
+          set -a
+          source "$MB_ROOT/postgres.env"
+          set +a
+          OUT="$GITHUB_WORKSPACE/artifacts/discogs-2026-12-01"
+          mkdir -p "$OUT"
+          cd "$OUT"
+          rm -f musicbrainz-release-export.csv musicbrainz-release-track-export.csv musicbrainz-recording-export.csv
+          psql --no-psqlrc -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/scripts/musicbrainz_postgres_exports.sql"
+
+      - name: Reuse or stage Discogs masters JSONL
+        shell: bash
+        run: |
+          if python3 scripts/reuse_scoped_discogs_stage.py --kind masters; then
+            echo "Reusing validated Jazz Masters JSONL."
+          else
+            python3 scripts/stage_scoped_discogs_masters.py
+          fi
+
+      - name: Reuse or stage Discogs releases JSONL
+        shell: bash
+        run: |
+          if python3 scripts/reuse_scoped_discogs_stage.py --kind releases; then
+            echo "Reusing validated Jazz releases JSONL."
+          else
+            python3 scripts/stage_scoped_discogs_dump.py
+          fi
+
+      - name: Build the combined MusicBrainz, Discogs, and JTD catalog
+        shell: bash
+        run: python3 scripts/run_discogs_family_pipeline.py
+
+      - name: Upload integrated catalog and build metrics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: integrated-jazz-catalog-${{ github.run_id }}
+          path: |
+            artifacts/atlas.sqlite3
+            artifacts/discogs-2026-12-01/family-pipeline-summary.json
+            artifacts/discogs-2026-12-01/master-family-candidates.json
+            artifacts/discogs-2026-12-01/stage-summary.json
+            artifacts/discogs-2026-12-01/masters-stage-summary.json
+          if-no-files-found: warn
+          retention-days: 30
